@@ -1,6 +1,6 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Paket 3 erfasst (21/50), unabhängige Prüfung ausstehend; Grundgesamtheit vollständig abgeglichen; Paket 1 unabhängig geprüft und eingearbeitet (7/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Paket 4 erfasst (28/50), unabhängige Prüfung ausstehend; Grundgesamtheit vollständig abgeglichen; Pakete 1–3 unabhängig geprüft und eingearbeitet (21/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
@@ -22,20 +22,20 @@
 | 2     |   60 | Kreissparkasse Ostalb                             | Aalen                  |      2 | geprüft, eingearbeitet |
 | 2     |   77 | Kreissparkasse Ravensburg                         | Ravensburg             |      2 | geprüft, eingearbeitet |
 | 2     |   67 | Kreissparkasse Reutlingen                         | Reutlingen             |      2 | geprüft, eingearbeitet |
-| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | erfasst, Prüfung offen |
-| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | erfasst, Prüfung offen |
-| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | erfasst, Prüfung offen |
-| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | erfasst, Prüfung offen |
-| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | erfasst, Prüfung offen |
-| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | erfasst, Prüfung offen |
-| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | erfasst, Prüfung offen |
-| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | offen                  |
-| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | offen                  |
-| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | offen                  |
-| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | offen                  |
-| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | offen                  |
-| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | offen                  |
-| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | offen                  |
+| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | geprüft, eingearbeitet |
+| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | geprüft, eingearbeitet |
+| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | geprüft, eingearbeitet |
+| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | geprüft, eingearbeitet |
+| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | geprüft, eingearbeitet |
+| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | geprüft, eingearbeitet |
+| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | geprüft, eingearbeitet |
+| 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | erfasst, Prüfung offen |
+| 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | erfasst, Prüfung offen |
+| 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | erfasst, Prüfung offen |
+| 4     |  283 | Sparkasse Hanauerland                             | Kehl                   |      7 | erfasst, Prüfung offen |
+| 4     |   40 | Sparkasse Heidelberg                              | Heidelberg             |      1 | erfasst, Prüfung offen |
+| 4     |  138 | Sparkasse Hochrhein                               | Waldshut-Tiengen       |      4 | erfasst, Prüfung offen |
+| 4     |  285 | Sparkasse Hochschwarzwald                         | Titisee-Neustadt       |      7 | erfasst, Prüfung offen |
 | 5     |  184 | Sparkasse Hohenlohekreis                          | Künzelsau              |      5 | offen                  |
 | 5     |   25 | Sparkasse Karlsruhe                               | Karlsruhe              |      1 | offen                  |
 | 5     |  256 | Sparkasse Kinzigtal                               | Haslach i. K.          |      6 | offen                  |
@@ -135,7 +135,7 @@ Nächster Block: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanau
 
 **Nächste Übergabe: Paket 4** Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald. Paket 3 unabhängig geprüft und eingearbeitet; keine Teilaktivierung.
 
-## Paket 4 – laufende Erfassung (Zwischenstand)
+## Paket 4 – Erfassung (unabhängige Prüfung offen)
 
 - Bühl: [Jahresabschluss 2025](https://www.spk-buehl.de/content/dam/myif/sk-buehl/work/dokumente/pdf/Berichte/Jahresabschluss_2025.pdf?n=true), Anlage 2 S. 1 / PDF 23 (OCR) sechs unmittelbare Träger, Anlage 1 S. 17 / PDF 17 (OCR) SVBW 0,32 %, LBBW 0,02 %, SVB Nr. 9 14,58 %.
 - Engen-Gottmadingen: [Geschäftsbericht 2025](https://www.sparkasse-engo.de/content/dam/myif/spk-engen-gottmadingen/work/download/de/geschaeftsbericht.pdf?n=true), PDF 3 zehn unmittelbare Träger und Doppelsitz, PDF 47 SVBW 0,50 %, SVB Nr. 9 15,83 %.
@@ -143,3 +143,13 @@ Nächster Block: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanau
 - Hanauerland: [Jahresabschluss 2025](https://www.sparkasse-kehl.de/content/dam/myif/spk-hanauerland/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?stref=iconbox), PDF 24 vier unmittelbare Träger; PDF 17 SVBW 0,7 %, SVB Nr. 8 12,5 %. Kommunalberichte Kehl 2022/2023 nennen historische interne Haftung, kein belegter aktueller Gewinn- oder Kapitalanteil.
 
 Alle SVBW-Angaben sind publizierte Gesamt-Kapitalquoten und differenzieren nicht die Kapitalklassen nach § 3 SVBW-Satzung. Keine Ableitung klassenspezifischer Rechte, keine Quoten aus Stimmen. Weitere LBBW-/SVB-Angaben nur Rechercheansatz für den späteren Block. Keine Teilaktivierung.
+
+- Heidelberg: [Geschäftsbericht 2025](https://www.sparkasse-heidelberg.de/content/dam/myif/spk-heidelberg/work/dokumente/pdf/allgemein/SPK-HD_Geschaeftsbericht-2025.pdf?n=true), PDF 4 insgesamt 32 direkte Träger (Dossenheim nur Geschäftsgebiet), PDF 52 SVBW 3,93 %, SVB Nr. 3 19,96 %, Nr. 9 11,12 %.
+- Hochrhein: [Geschäftsbericht 2025](https://www.sparkasse-hochrhein.de/content/dam/myif/spk-hochrhein/work/dokumente/pdf/berichte/Gesch%C3%A4ftsbericht_2025.pdf?n=true), PDF 30 zwanzig direkte Träger, PDF 16 SVBW 1,38 %, SVB Nr. 5 10,28 %. [Satzung gültig ab 18.09.2021](https://www.sparkasse-hochrhein.de/content/dam/myif/spk-hochrhein/work/dokumente/pdf/preise-leistungen/satzung_der_sparkasse_hochrhein.pdf?n=true), § 2 Abs. 3/7 PDF 4: dynamischer Hälfte-Einwohner-/Hälfte-Steuerkraftschlüssel, bezogen auf das Verlustjahr; Überschussabführung gemäß Haftungsquote; keine feste belegte Quote. [Amtsblatt Wutöschingen KW19/2026](https://www.wutoeschingen.de/fileadmin/user_upload/Aktuelles/Amtsblatt/NR-18-KW19-2026_Inserate_und_Textteil.pdf#page=4) beschreibt Spenden, keine Gewinnquote.
+- Hochschwarzwald: [Geschäftsbericht 2025](https://www.sparkasse-hochschwarzwald.de/content/dam/myif/spk-hochschwarzwald/work/dokumente/pdf/hsw/hsw-geschaeftsbericht.pdf?n=true), PDF 27 (OCR) 14 unmittelbare Träger, PDF 53 Doppelsitz Kirchzarten und Titisee-Neustadt, PDF 18 (OCR) SVBW 0,57 %, SVB Nr. 8 10,32 %.
+
+Gezielte negative Suchen: Bank-Impressum und kommunale Satzungs-/RIS-/Gewinnverteilungssuche, Registerindex sowie Beteiligungsberichte (nicht sämtliche Publikationen). [Stadt Bühl, Finanzen](https://www.buehl.de/finanzen) führt Beteiligungsberichte bis 2023; PDF-Direktabruf im Suchwerkzeug nicht möglich. [Engen, Stadt-Firmenverzeichnis](https://www.engen.de/site/Engen_2022_Root/node/3219745/zmdetail_7286970/SparkasseEngenGottmadingen.html?nodeID=7286970) nennt Bank, keinen Schlüssel; Registerindex weist Satzungsänderung 2021 aus, keine zugängliche aktuelle Vollsatzung gefunden. [Freiburg Beteiligungsbericht 2025](https://www.freiburg.de/pb/site/Freiburg/get/params_E758293083/2552433/Beteiligungsbericht_2025.pdf#page=113) nennt die Bank im Kontext anderer Beteiligungen, keinen Sparkassen-Gewinnschlüssel. [Kehl Beteiligungsbericht 2022](https://www.kehl.de/site/Kehl/get/documents_E-95690926/kehl/Dateien/Dokumente/Kehl/Amtliche%20Bekanntmachungen/%C3%96ffentliche%20Bekanntmachung%20der%20Auslegung%20des%20Beteiligungsberichts%20der%20Stadt%20Kehl%20f%C3%BCr%20das%20Haushaltsjahr%202022.pdf#page=120) nennt historischen internen Haftungsschlüssel, nicht die Gewinnverwendung; [2023](https://www.kehl.de/site/Kehl/get/documents_E785665382/kehl/Dateien/Dokumente/Kehl/Amtliche%20Bekanntmachungen/Digitale%20Auslage%20Beteiligungsbericht%202023.pdf#page=121). Heidelberg und Hochschwarzwald: gezielte Suchabfragen zu kommunalen Beteiligungsberichten, Satzungen und Amtsblatt ohne belastbaren Gewinn-/Kapitalschlüssel; Hochschwarzwald-Impressum enthält keinen Satzungslink. Keine CAPTCHA umgangen.
+
+Sieben 2025er Originalberichte geprüft, sieben SVBW-Gesamtquoten belegt. 121 unmittelbare kommunale Träger (auch unmittelbare SVBW-Mitglieder); 121 feste individuelle Gewinn-/Kapitalquoten offen; für Hochrhein der dynamische Gewinnschlüssel belegt. 1.746 GV100AD-Belege im gesamten gestapelten Bestand gegen Originalzeilen geprüft, null Abweichungen. Keine Teilaktivierung.
+
+**Nächster Block: Paket 5** Hohenlohekreis, Karlsruhe, Kinzigtal, Kraichgau, Lörrach-Rheinfelden, Markgräflerland, Neckartal-Odenwald.

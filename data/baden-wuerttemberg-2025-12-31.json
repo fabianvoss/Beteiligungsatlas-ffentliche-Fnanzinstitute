@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 4, 25 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 4, 28 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -416,6 +416,50 @@
       "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
       "publisher": "Sparkasse Hanauerland",
       "url": "https://www.sparkasse-kehl.de/content/dam/myif/spk-hanauerland/work/dokumente/pdf/allgemein/Jahresabschluss_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hd-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Heidelberg",
+      "url": "https://www.sparkasse-heidelberg.de/content/dam/myif/spk-heidelberg/work/dokumente/pdf/allgemein/SPK-HD_Geschaeftsbericht-2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hoc-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Hochrhein",
+      "url": "https://www.sparkasse-hochrhein.de/content/dam/myif/spk-hochrhein/work/dokumente/pdf/berichte/Gesch%C3%A4ftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hoc-satzung",
+      "title": "Satzung gültig ab 18.09.2021",
+      "publisher": "Sparkasse Hochrhein",
+      "url": "https://www.sparkasse-hochrhein.de/content/dam/myif/spk-hochrhein/work/dokumente/pdf/preise-leistungen/satzung_der_sparkasse_hochrhein.pdf?n=true",
+      "version": "2021-09-18",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-hsw-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Hochschwarzwald",
+      "url": "https://www.sparkasse-hochschwarzwald.de/content/dam/myif/spk-hochschwarzwald/work/dokumente/pdf/hsw/hsw-geschaeftsbericht.pdf?n=true",
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
@@ -4317,6 +4361,1797 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8016, Satzart 60",
             "extract": "08317141 · Willstätt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-heidelberg",
+      "short": "Sparkasse Heidelberg",
+      "name": "Sparkasse Heidelberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 40 · PDF-S. 1",
+          "extract": "Sparkasse Heidelberg · Heidelberg · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Heidelberg",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 40 · PDF-S. 1",
+            "extract": "Sparkasse Heidelberg · Heidelberg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7607, Satzart 60",
+            "extract": "08221000 · Heidelberg, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-heidelberg",
+      "short": "Stadt Heidelberg",
+      "name": "Stadt Heidelberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7607, Satzart 60",
+          "extract": "08221000 · Heidelberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heidelberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7607, Satzart 60",
+            "extract": "08221000 · Heidelberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-hockenheim",
+      "short": "Stadt Hockenheim",
+      "name": "Stadt Hockenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7694, Satzart 60",
+          "extract": "08226032 · Hockenheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hockenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7694, Satzart 60",
+            "extract": "08226032 · Hockenheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eppelheim",
+      "short": "Stadt Eppelheim",
+      "name": "Stadt Eppelheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7687, Satzart 60",
+          "extract": "08226018 · Eppelheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eppelheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7687, Satzart 60",
+            "extract": "08226018 · Eppelheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-leimen",
+      "short": "Stadt Leimen",
+      "name": "Stadt Leimen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7699, Satzart 60",
+          "extract": "08226041 · Leimen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Leimen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7699, Satzart 60",
+            "extract": "08226041 · Leimen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neckargemuend",
+      "short": "Stadt Neckargemünd",
+      "name": "Stadt Neckargemünd",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7705, Satzart 60",
+          "extract": "08226056 · Neckargemünd, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neckargemünd",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7705, Satzart 60",
+            "extract": "08226056 · Neckargemünd, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rauenberg",
+      "short": "Stadt Rauenberg",
+      "name": "Stadt Rauenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7711, Satzart 60",
+          "extract": "08226065 · Rauenberg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rauenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7711, Satzart 60",
+            "extract": "08226065 · Rauenberg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schoenau-rhein-neckar-kreis",
+      "short": "Stadt Schönau (Rhein-Neckar-Kreis)",
+      "name": "Stadt Schönau (Rhein-Neckar-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7715, Satzart 60",
+          "extract": "08226080 · Schönau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönau (Rhein-Neckar-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7715, Satzart 60",
+            "extract": "08226080 · Schönau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-schwetzingen",
+      "short": "Stadt Schwetzingen",
+      "name": "Stadt Schwetzingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7718, Satzart 60",
+          "extract": "08226084 · Schwetzingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwetzingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7718, Satzart 60",
+            "extract": "08226084 · Schwetzingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-walldorf",
+      "short": "Stadt Walldorf",
+      "name": "Stadt Walldorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7722, Satzart 60",
+          "extract": "08226095 · Walldorf, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Walldorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7722, Satzart 60",
+            "extract": "08226095 · Walldorf, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wiesloch",
+      "short": "Stadt Wiesloch",
+      "name": "Stadt Wiesloch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7725, Satzart 60",
+          "extract": "08226098 · Wiesloch, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wiesloch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7725, Satzart 60",
+            "extract": "08226098 · Wiesloch, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-altlussheim",
+      "short": "Gemeinde Altlußheim",
+      "name": "Gemeinde Altlußheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7680, Satzart 60",
+          "extract": "08226003 · Altlußheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Altlußheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7680, Satzart 60",
+            "extract": "08226003 · Altlußheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bammental",
+      "short": "Gemeinde Bammental",
+      "name": "Gemeinde Bammental",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7681, Satzart 60",
+          "extract": "08226006 · Bammental"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bammental",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7681, Satzart 60",
+            "extract": "08226006 · Bammental"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bruehl",
+      "short": "Gemeinde Brühl",
+      "name": "Gemeinde Brühl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7682, Satzart 60",
+          "extract": "08226009 · Brühl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Brühl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7682, Satzart 60",
+            "extract": "08226009 · Brühl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dielheim",
+      "short": "Gemeinde Dielheim",
+      "name": "Gemeinde Dielheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7683, Satzart 60",
+          "extract": "08226010 · Dielheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dielheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7683, Satzart 60",
+            "extract": "08226010 · Dielheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gaiberg",
+      "short": "Gemeinde Gaiberg",
+      "name": "Gemeinde Gaiberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7689, Satzart 60",
+          "extract": "08226022 · Gaiberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gaiberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7689, Satzart 60",
+            "extract": "08226022 · Gaiberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-heddesbach",
+      "short": "Gemeinde Heddesbach",
+      "name": "Gemeinde Heddesbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7690, Satzart 60",
+          "extract": "08226027 · Heddesbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heddesbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7690, Satzart 60",
+            "extract": "08226027 · Heddesbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-heiligkreuzsteinach",
+      "short": "Gemeinde Heiligkreuzsteinach",
+      "name": "Gemeinde Heiligkreuzsteinach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7692, Satzart 60",
+          "extract": "08226029 · Heiligkreuzsteinach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heiligkreuzsteinach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7692, Satzart 60",
+            "extract": "08226029 · Heiligkreuzsteinach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ketsch",
+      "short": "Gemeinde Ketsch",
+      "name": "Gemeinde Ketsch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7696, Satzart 60",
+          "extract": "08226037 · Ketsch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ketsch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7696, Satzart 60",
+            "extract": "08226037 · Ketsch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lobbach",
+      "short": "Gemeinde Lobbach",
+      "name": "Gemeinde Lobbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7730, Satzart 60",
+          "extract": "08226104 · Lobbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lobbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7730, Satzart 60",
+            "extract": "08226104 · Lobbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-malsch-rhein-neckar-kreis",
+      "short": "Gemeinde Malsch (Rhein-Neckar-Kreis)",
+      "name": "Gemeinde Malsch (Rhein-Neckar-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7700, Satzart 60",
+          "extract": "08226046 · Malsch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Malsch (Rhein-Neckar-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7700, Satzart 60",
+            "extract": "08226046 · Malsch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-mauer",
+      "short": "Gemeinde Mauer",
+      "name": "Gemeinde Mauer",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7701, Satzart 60",
+          "extract": "08226048 · Mauer"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mauer",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7701, Satzart 60",
+            "extract": "08226048 · Mauer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-meckesheim",
+      "short": "Gemeinde Meckesheim",
+      "name": "Gemeinde Meckesheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7702, Satzart 60",
+          "extract": "08226049 · Meckesheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Meckesheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7702, Satzart 60",
+            "extract": "08226049 · Meckesheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muehlhausen-rhein-neckar-kreis",
+      "short": "Gemeinde Mühlhausen (Rhein-Neckar-Kreis)",
+      "name": "Gemeinde Mühlhausen (Rhein-Neckar-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7703, Satzart 60",
+          "extract": "08226054 · Mühlhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mühlhausen (Rhein-Neckar-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7703, Satzart 60",
+            "extract": "08226054 · Mühlhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neulussheim",
+      "short": "Gemeinde Neulußheim",
+      "name": "Gemeinde Neulußheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7707, Satzart 60",
+          "extract": "08226059 · Neulußheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neulußheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7707, Satzart 60",
+            "extract": "08226059 · Neulußheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-nussloch",
+      "short": "Gemeinde Nußloch",
+      "name": "Gemeinde Nußloch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7708, Satzart 60",
+          "extract": "08226060 · Nußloch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Nußloch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7708, Satzart 60",
+            "extract": "08226060 · Nußloch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oftersheim",
+      "short": "Gemeinde Oftersheim",
+      "name": "Gemeinde Oftersheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7709, Satzart 60",
+          "extract": "08226062 · Oftersheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oftersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7709, Satzart 60",
+            "extract": "08226062 · Oftersheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-plankstadt",
+      "short": "Gemeinde Plankstadt",
+      "name": "Gemeinde Plankstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7710, Satzart 60",
+          "extract": "08226063 · Plankstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Plankstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7710, Satzart 60",
+            "extract": "08226063 · Plankstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-reilingen",
+      "short": "Gemeinde Reilingen",
+      "name": "Gemeinde Reilingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7713, Satzart 60",
+          "extract": "08226068 · Reilingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Reilingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7713, Satzart 60",
+            "extract": "08226068 · Reilingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sandhausen",
+      "short": "Gemeinde Sandhausen",
+      "name": "Gemeinde Sandhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7714, Satzart 60",
+          "extract": "08226076 · Sandhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sandhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7714, Satzart 60",
+            "extract": "08226076 · Sandhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-st-leon-rot",
+      "short": "Gemeinde St. Leon-Rot",
+      "name": "Gemeinde St. Leon-Rot",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7729, Satzart 60",
+          "extract": "08226103 · St. Leon-Rot"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "St. Leon-Rot",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7729, Satzart 60",
+            "extract": "08226103 · St. Leon-Rot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wiesenbach",
+      "short": "Gemeinde Wiesenbach",
+      "name": "Gemeinde Wiesenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7724, Satzart 60",
+          "extract": "08226097 · Wiesenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wiesenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7724, Satzart 60",
+            "extract": "08226097 · Wiesenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wilhelmsfeld",
+      "short": "Gemeinde Wilhelmsfeld",
+      "name": "Gemeinde Wilhelmsfeld",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7726, Satzart 60",
+          "extract": "08226099 · Wilhelmsfeld"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wilhelmsfeld",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7726, Satzart 60",
+            "extract": "08226099 · Wilhelmsfeld"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hochrhein",
+      "short": "Sparkasse Hochrhein",
+      "name": "Sparkasse Hochrhein",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 138 · PDF-S. 4",
+          "extract": "Sparkasse Hochrhein · Waldshut-Tiengen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Waldshut-Tiengen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 138 · PDF-S. 4",
+            "extract": "Sparkasse Hochrhein · Waldshut-Tiengen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8257, Satzart 60",
+            "extract": "08337126 · Waldshut-Tiengen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "eine Anstalt des öffentlichen Rechts mit Sitz in Waldshut-Tiengen",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-albbruck",
+      "short": "Gemeinde Albbruck",
+      "name": "Gemeinde Albbruck",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8228, Satzart 60",
+          "extract": "08337002 · Albbruck"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Albbruck",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8228, Satzart 60",
+            "extract": "08337002 · Albbruck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-saeckingen",
+      "short": "Stadt Bad Säckingen",
+      "name": "Stadt Bad Säckingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8248, Satzart 60",
+          "extract": "08337096 · Bad Säckingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Säckingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8248, Satzart 60",
+            "extract": "08337096 · Bad Säckingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dettighofen",
+      "short": "Gemeinde Dettighofen",
+      "name": "Gemeinde Dettighofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8232, Satzart 60",
+          "extract": "08337030 · Dettighofen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dettighofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8232, Satzart 60",
+            "extract": "08337030 · Dettighofen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-dogern",
+      "short": "Gemeinde Dogern",
+      "name": "Gemeinde Dogern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8233, Satzart 60",
+          "extract": "08337032 · Dogern"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Dogern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8233, Satzart 60",
+            "extract": "08337032 · Dogern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-goerwihl",
+      "short": "Gemeinde Görwihl",
+      "name": "Gemeinde Görwihl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8234, Satzart 60",
+          "extract": "08337038 · Görwihl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Görwihl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8234, Satzart 60",
+            "extract": "08337038 · Görwihl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-herrischried",
+      "short": "Gemeinde Herrischried",
+      "name": "Gemeinde Herrischried",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8237, Satzart 60",
+          "extract": "08337049 · Herrischried"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Herrischried",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8237, Satzart 60",
+            "extract": "08337049 · Herrischried"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hohentengen-am-hochrhein",
+      "short": "Gemeinde Hohentengen am Hochrhein",
+      "name": "Gemeinde Hohentengen am Hochrhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8239, Satzart 60",
+          "extract": "08337053 · Hohentengen am Hochrhein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hohentengen am Hochrhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8239, Satzart 60",
+            "extract": "08337053 · Hohentengen am Hochrhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-jestetten",
+      "short": "Gemeinde Jestetten",
+      "name": "Gemeinde Jestetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8241, Satzart 60",
+          "extract": "08337060 · Jestetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Jestetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8241, Satzart 60",
+            "extract": "08337060 · Jestetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-klettgau",
+      "short": "Gemeinde Klettgau",
+      "name": "Gemeinde Klettgau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8242, Satzart 60",
+          "extract": "08337062 · Klettgau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Klettgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8242, Satzart 60",
+            "extract": "08337062 · Klettgau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kuessaberg",
+      "short": "Gemeinde Küssaberg",
+      "name": "Gemeinde Küssaberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8256, Satzart 60",
+          "extract": "08337125 · Küssaberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Küssaberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8256, Satzart 60",
+            "extract": "08337125 · Küssaberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lauchringen",
+      "short": "Gemeinde Lauchringen",
+      "name": "Gemeinde Lauchringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8243, Satzart 60",
+          "extract": "08337065 · Lauchringen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lauchringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8243, Satzart 60",
+            "extract": "08337065 · Lauchringen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-laufenburg-baden",
+      "short": "Stadt Laufenburg (Baden)",
+      "name": "Stadt Laufenburg (Baden)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8244, Satzart 60",
+          "extract": "08337066 · Laufenburg (Baden), Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Laufenburg (Baden)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8244, Satzart 60",
+            "extract": "08337066 · Laufenburg (Baden), Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lottstetten",
+      "short": "Gemeinde Lottstetten",
+      "name": "Gemeinde Lottstetten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8245, Satzart 60",
+          "extract": "08337070 · Lottstetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lottstetten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8245, Satzart 60",
+            "extract": "08337070 · Lottstetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-murg",
+      "short": "Gemeinde Murg",
+      "name": "Gemeinde Murg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8246, Satzart 60",
+          "extract": "08337076 · Murg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Murg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8246, Satzart 60",
+            "extract": "08337076 · Murg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rickenbach",
+      "short": "Gemeinde Rickenbach",
+      "name": "Gemeinde Rickenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8247, Satzart 60",
+          "extract": "08337090 · Rickenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rickenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8247, Satzart 60",
+            "extract": "08337090 · Rickenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-todtmoos",
+      "short": "Gemeinde Todtmoos",
+      "name": "Gemeinde Todtmoos",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8251, Satzart 60",
+          "extract": "08337108 · Todtmoos"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Todtmoos",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8251, Satzart 60",
+            "extract": "08337108 · Todtmoos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-waldshut-tiengen",
+      "short": "Stadt Waldshut-Tiengen",
+      "name": "Stadt Waldshut-Tiengen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8257, Satzart 60",
+          "extract": "08337126 · Waldshut-Tiengen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldshut-Tiengen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8257, Satzart 60",
+            "extract": "08337126 · Waldshut-Tiengen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wehr",
+      "short": "Stadt Wehr",
+      "name": "Stadt Wehr",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8252, Satzart 60",
+          "extract": "08337116 · Wehr, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wehr",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8252, Satzart 60",
+            "extract": "08337116 · Wehr, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-weilheim-landkreis-waldshut",
+      "short": "Gemeinde Weilheim (Landkreis Waldshut)",
+      "name": "Gemeinde Weilheim (Landkreis Waldshut)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8253, Satzart 60",
+          "extract": "08337118 · Weilheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weilheim (Landkreis Waldshut)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8253, Satzart 60",
+            "extract": "08337118 · Weilheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wutoeschingen",
+      "short": "Gemeinde Wutöschingen",
+      "name": "Gemeinde Wutöschingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8254, Satzart 60",
+          "extract": "08337123 · Wutöschingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wutöschingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8254, Satzart 60",
+            "extract": "08337123 · Wutöschingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hochschwarzwald",
+      "short": "Sparkasse Hochschwarzwald",
+      "name": "Sparkasse Hochschwarzwald",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 285 · PDF-S. 7",
+          "extract": "Sparkasse Hochschwarzwald · Titisee-Neustadt · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-hsw-2025",
+          "location": "PDF-S. 53",
+          "extract": "Sparkasse Hochschwarzwald, Kirchzarten und Titisee-Neustadt",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7894, Satzart 60",
+          "extract": "08315064 · Kirchzarten"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Titisee-Neustadt",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 285 · PDF-S. 7",
+            "extract": "Sparkasse Hochschwarzwald · Titisee-Neustadt · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7911, Satzart 60",
+            "extract": "08315113 · Titisee-Neustadt, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-titisee-neustadt",
+      "short": "Stadt Titisee-Neustadt",
+      "name": "Stadt Titisee-Neustadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7911, Satzart 60",
+          "extract": "08315113 · Titisee-Neustadt, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Titisee-Neustadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7911, Satzart 60",
+            "extract": "08315113 · Titisee-Neustadt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-loeffingen",
+      "short": "Stadt Löffingen",
+      "name": "Stadt Löffingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7896, Satzart 60",
+          "extract": "08315070 · Löffingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Löffingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7896, Satzart 60",
+            "extract": "08315070 · Löffingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kirchzarten",
+      "short": "Gemeinde Kirchzarten",
+      "name": "Gemeinde Kirchzarten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7894, Satzart 60",
+          "extract": "08315064 · Kirchzarten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kirchzarten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7894, Satzart 60",
+            "extract": "08315064 · Kirchzarten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-breitnau",
+      "short": "Gemeinde Breitnau",
+      "name": "Gemeinde Breitnau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7876, Satzart 60",
+          "extract": "08315016 · Breitnau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Breitnau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7876, Satzart 60",
+            "extract": "08315016 · Breitnau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-buchenbach",
+      "short": "Gemeinde Buchenbach",
+      "name": "Gemeinde Buchenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7877, Satzart 60",
+          "extract": "08315020 · Buchenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Buchenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7877, Satzart 60",
+            "extract": "08315020 · Buchenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eisenbach-hochschwarzwald",
+      "short": "Gemeinde Eisenbach (Hochschwarzwald)",
+      "name": "Gemeinde Eisenbach (Hochschwarzwald)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7881, Satzart 60",
+          "extract": "08315031 · Eisenbach (Hochschwarzwald)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eisenbach (Hochschwarzwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7881, Satzart 60",
+            "extract": "08315031 · Eisenbach (Hochschwarzwald)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-feldberg-schwarzwald",
+      "short": "Gemeinde Feldberg (Schwarzwald)",
+      "name": "Gemeinde Feldberg (Schwarzwald)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7883, Satzart 60",
+          "extract": "08315037 · Feldberg (Schwarzwald)"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Feldberg (Schwarzwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7883, Satzart 60",
+            "extract": "08315037 · Feldberg (Schwarzwald)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-friedenweiler",
+      "short": "Gemeinde Friedenweiler",
+      "name": "Gemeinde Friedenweiler",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7884, Satzart 60",
+          "extract": "08315039 · Friedenweiler"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Friedenweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7884, Satzart 60",
+            "extract": "08315039 · Friedenweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hinterzarten",
+      "short": "Gemeinde Hinterzarten",
+      "name": "Gemeinde Hinterzarten",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7891, Satzart 60",
+          "extract": "08315052 · Hinterzarten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hinterzarten",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7891, Satzart 60",
+            "extract": "08315052 · Hinterzarten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-lenzkirch",
+      "short": "Gemeinde Lenzkirch",
+      "name": "Gemeinde Lenzkirch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7895, Satzart 60",
+          "extract": "08315068 · Lenzkirch"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lenzkirch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7895, Satzart 60",
+            "extract": "08315068 · Lenzkirch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oberried",
+      "short": "Gemeinde Oberried",
+      "name": "Gemeinde Oberried",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7901, Satzart 60",
+          "extract": "08315084 · Oberried"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Oberried",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7901, Satzart 60",
+            "extract": "08315084 · Oberried"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-st-maergen",
+      "short": "Gemeinde St. Märgen",
+      "name": "Gemeinde St. Märgen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7903, Satzart 60",
+          "extract": "08315094 · St. Märgen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "St. Märgen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7903, Satzart 60",
+            "extract": "08315094 · St. Märgen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-st-peter",
+      "short": "Gemeinde St. Peter",
+      "name": "Gemeinde St. Peter",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7904, Satzart 60",
+          "extract": "08315095 · St. Peter"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "St. Peter",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7904, Satzart 60",
+            "extract": "08315095 · St. Peter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-stegen",
+      "short": "Gemeinde Stegen",
+      "name": "Gemeinde Stegen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7909, Satzart 60",
+          "extract": "08315109 · Stegen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stegen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7909, Satzart 60",
+            "extract": "08315109 · Stegen"
           }
         ]
       }
@@ -10123,6 +11958,2998 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-heidelberg-mitglied-svbw",
+      "source": "sparkasse-heidelberg",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 40 · PDF-S. 1",
+            "extract": "Sparkasse Heidelberg · Heidelberg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 393,
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 52",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,93 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-heidelberg-sparkasse-heidelberg",
+      "source": "stadt-heidelberg",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-heidelberg-mitglied-svbw",
+      "source": "stadt-heidelberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-hockenheim-sparkasse-heidelberg",
+      "source": "stadt-hockenheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-hockenheim-mitglied-svbw",
+      "source": "stadt-hockenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-eppelheim-sparkasse-heidelberg",
+      "source": "stadt-eppelheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-eppelheim-mitglied-svbw",
+      "source": "stadt-eppelheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-leimen-sparkasse-heidelberg",
+      "source": "stadt-leimen",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-leimen-mitglied-svbw",
+      "source": "stadt-leimen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-neckargemuend-sparkasse-heidelberg",
+      "source": "stadt-neckargemuend",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-neckargemuend-mitglied-svbw",
+      "source": "stadt-neckargemuend",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-rauenberg-sparkasse-heidelberg",
+      "source": "stadt-rauenberg",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-rauenberg-mitglied-svbw",
+      "source": "stadt-rauenberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-schoenau-rhein-neckar-kreis-sparkasse-heidelberg",
+      "source": "stadt-schoenau-rhein-neckar-kreis",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-schoenau-rhein-neckar-kreis-mitglied-svbw",
+      "source": "stadt-schoenau-rhein-neckar-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-schwetzingen-sparkasse-heidelberg",
+      "source": "stadt-schwetzingen",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-schwetzingen-mitglied-svbw",
+      "source": "stadt-schwetzingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-walldorf-sparkasse-heidelberg",
+      "source": "stadt-walldorf",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-walldorf-mitglied-svbw",
+      "source": "stadt-walldorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-wiesloch-sparkasse-heidelberg",
+      "source": "stadt-wiesloch",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-wiesloch-mitglied-svbw",
+      "source": "stadt-wiesloch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-altlussheim-sparkasse-heidelberg",
+      "source": "gemeinde-altlussheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-altlussheim-mitglied-svbw",
+      "source": "gemeinde-altlussheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bammental-sparkasse-heidelberg",
+      "source": "gemeinde-bammental",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bammental-mitglied-svbw",
+      "source": "gemeinde-bammental",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bruehl-sparkasse-heidelberg",
+      "source": "gemeinde-bruehl",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bruehl-mitglied-svbw",
+      "source": "gemeinde-bruehl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dielheim-sparkasse-heidelberg",
+      "source": "gemeinde-dielheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-dielheim-mitglied-svbw",
+      "source": "gemeinde-dielheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gaiberg-sparkasse-heidelberg",
+      "source": "gemeinde-gaiberg",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-gaiberg-mitglied-svbw",
+      "source": "gemeinde-gaiberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-heddesbach-sparkasse-heidelberg",
+      "source": "gemeinde-heddesbach",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-heddesbach-mitglied-svbw",
+      "source": "gemeinde-heddesbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-heiligkreuzsteinach-sparkasse-heidelberg",
+      "source": "gemeinde-heiligkreuzsteinach",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-heiligkreuzsteinach-mitglied-svbw",
+      "source": "gemeinde-heiligkreuzsteinach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ketsch-sparkasse-heidelberg",
+      "source": "gemeinde-ketsch",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ketsch-mitglied-svbw",
+      "source": "gemeinde-ketsch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lobbach-sparkasse-heidelberg",
+      "source": "gemeinde-lobbach",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-lobbach-mitglied-svbw",
+      "source": "gemeinde-lobbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-malsch-rhein-neckar-kreis-sparkasse-heidelberg",
+      "source": "gemeinde-malsch-rhein-neckar-kreis",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-malsch-rhein-neckar-kreis-mitglied-svbw",
+      "source": "gemeinde-malsch-rhein-neckar-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-mauer-sparkasse-heidelberg",
+      "source": "gemeinde-mauer",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-mauer-mitglied-svbw",
+      "source": "gemeinde-mauer",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-meckesheim-sparkasse-heidelberg",
+      "source": "gemeinde-meckesheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-meckesheim-mitglied-svbw",
+      "source": "gemeinde-meckesheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muehlhausen-rhein-neckar-kreis-sparkasse-heidelberg",
+      "source": "gemeinde-muehlhausen-rhein-neckar-kreis",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-muehlhausen-rhein-neckar-kreis-mitglied-svbw",
+      "source": "gemeinde-muehlhausen-rhein-neckar-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neulussheim-sparkasse-heidelberg",
+      "source": "gemeinde-neulussheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-neulussheim-mitglied-svbw",
+      "source": "gemeinde-neulussheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-nussloch-sparkasse-heidelberg",
+      "source": "gemeinde-nussloch",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-nussloch-mitglied-svbw",
+      "source": "gemeinde-nussloch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oftersheim-sparkasse-heidelberg",
+      "source": "gemeinde-oftersheim",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-oftersheim-mitglied-svbw",
+      "source": "gemeinde-oftersheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-plankstadt-sparkasse-heidelberg",
+      "source": "gemeinde-plankstadt",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-plankstadt-mitglied-svbw",
+      "source": "gemeinde-plankstadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-reilingen-sparkasse-heidelberg",
+      "source": "gemeinde-reilingen",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-reilingen-mitglied-svbw",
+      "source": "gemeinde-reilingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sandhausen-sparkasse-heidelberg",
+      "source": "gemeinde-sandhausen",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-sandhausen-mitglied-svbw",
+      "source": "gemeinde-sandhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-st-leon-rot-sparkasse-heidelberg",
+      "source": "gemeinde-st-leon-rot",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-st-leon-rot-mitglied-svbw",
+      "source": "gemeinde-st-leon-rot",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wiesenbach-sparkasse-heidelberg",
+      "source": "gemeinde-wiesenbach",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wiesenbach-mitglied-svbw",
+      "source": "gemeinde-wiesenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wilhelmsfeld-sparkasse-heidelberg",
+      "source": "gemeinde-wilhelmsfeld",
+      "target": "sparkasse-heidelberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wilhelmsfeld-mitglied-svbw",
+      "source": "gemeinde-wilhelmsfeld",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hd-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse Heidelberg sind die Städte Heidelberg, Hockenheim, Eppelheim, Leimen, Neckargemünd, Rauenberg, Schönau, Schwetzingen, Walldorf und Wiesloch sowie die Gemeinden Altlußheim, Bammental, Brühl, Dielheim, Gaiberg, Heddesbach, Heiligkreuzsteinach, Ketsch, Lobbach, Malsch, Mauer, Meckesheim, Mühlhausen, Neulußheim, Nußloch, Oftersheim, Plankstadt, Reilingen, Sandhausen, St. Leon-Rot, Wiesenbach und Wilhelmsfeld.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-hochrhein-mitglied-svbw",
+      "source": "sparkasse-hochrhein",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 138 · PDF-S. 4",
+            "extract": "Sparkasse Hochrhein · Waldshut-Tiengen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 138,
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 16",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,38 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "gemeinde-albbruck-sparkasse-hochrhein",
+      "source": "gemeinde-albbruck",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-albbruck-mitglied-svbw",
+      "source": "gemeinde-albbruck",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-bad-saeckingen-sparkasse-hochrhein",
+      "source": "stadt-bad-saeckingen",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-bad-saeckingen-mitglied-svbw",
+      "source": "stadt-bad-saeckingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dettighofen-sparkasse-hochrhein",
+      "source": "gemeinde-dettighofen",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-dettighofen-mitglied-svbw",
+      "source": "gemeinde-dettighofen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-dogern-sparkasse-hochrhein",
+      "source": "gemeinde-dogern",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-dogern-mitglied-svbw",
+      "source": "gemeinde-dogern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-goerwihl-sparkasse-hochrhein",
+      "source": "gemeinde-goerwihl",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-goerwihl-mitglied-svbw",
+      "source": "gemeinde-goerwihl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-herrischried-sparkasse-hochrhein",
+      "source": "gemeinde-herrischried",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-herrischried-mitglied-svbw",
+      "source": "gemeinde-herrischried",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hohentengen-am-hochrhein-sparkasse-hochrhein",
+      "source": "gemeinde-hohentengen-am-hochrhein",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hohentengen-am-hochrhein-mitglied-svbw",
+      "source": "gemeinde-hohentengen-am-hochrhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-jestetten-sparkasse-hochrhein",
+      "source": "gemeinde-jestetten",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-jestetten-mitglied-svbw",
+      "source": "gemeinde-jestetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-klettgau-sparkasse-hochrhein",
+      "source": "gemeinde-klettgau",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-klettgau-mitglied-svbw",
+      "source": "gemeinde-klettgau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kuessaberg-sparkasse-hochrhein",
+      "source": "gemeinde-kuessaberg",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-kuessaberg-mitglied-svbw",
+      "source": "gemeinde-kuessaberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lauchringen-sparkasse-hochrhein",
+      "source": "gemeinde-lauchringen",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-lauchringen-mitglied-svbw",
+      "source": "gemeinde-lauchringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-laufenburg-baden-sparkasse-hochrhein",
+      "source": "stadt-laufenburg-baden",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-laufenburg-baden-mitglied-svbw",
+      "source": "stadt-laufenburg-baden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lottstetten-sparkasse-hochrhein",
+      "source": "gemeinde-lottstetten",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-lottstetten-mitglied-svbw",
+      "source": "gemeinde-lottstetten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-murg-sparkasse-hochrhein",
+      "source": "gemeinde-murg",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-murg-mitglied-svbw",
+      "source": "gemeinde-murg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rickenbach-sparkasse-hochrhein",
+      "source": "gemeinde-rickenbach",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-rickenbach-mitglied-svbw",
+      "source": "gemeinde-rickenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-todtmoos-sparkasse-hochrhein",
+      "source": "gemeinde-todtmoos",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-todtmoos-mitglied-svbw",
+      "source": "gemeinde-todtmoos",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-waldshut-tiengen-sparkasse-hochrhein",
+      "source": "stadt-waldshut-tiengen",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-waldshut-tiengen-mitglied-svbw",
+      "source": "stadt-waldshut-tiengen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-wehr-sparkasse-hochrhein",
+      "source": "stadt-wehr",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-wehr-mitglied-svbw",
+      "source": "stadt-wehr",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-weilheim-landkreis-waldshut-sparkasse-hochrhein",
+      "source": "gemeinde-weilheim-landkreis-waldshut",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-weilheim-landkreis-waldshut-mitglied-svbw",
+      "source": "gemeinde-weilheim-landkreis-waldshut",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wutoeschingen-sparkasse-hochrhein",
+      "source": "gemeinde-wutoeschingen",
+      "target": "sparkasse-hochrhein",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 4",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-hoc-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 4",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-wutoeschingen-mitglied-svbw",
+      "source": "gemeinde-wutoeschingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hoc-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse sind die Städte und Gemeinden Albbruck, Bad Säckingen, Dettighofen, Dogern, Görwihl, Herrischried, Hohentengen, Jestetten, Klettgau, Küssaberg, Lauchringen, Laufenburg, Lottstetten, Murg, Rickenbach, Todtmoos, Waldshut-Tiengen, Wehr, Weilheim und Wutöschingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-hochschwarzwald-mitglied-svbw",
+      "source": "sparkasse-hochschwarzwald",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 285 · PDF-S. 7",
+            "extract": "Sparkasse Hochschwarzwald · Titisee-Neustadt · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 57,
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 18",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,57 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-titisee-neustadt-sparkasse-hochschwarzwald",
+      "source": "stadt-titisee-neustadt",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-titisee-neustadt-mitglied-svbw",
+      "source": "stadt-titisee-neustadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-loeffingen-sparkasse-hochschwarzwald",
+      "source": "stadt-loeffingen",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-loeffingen-mitglied-svbw",
+      "source": "stadt-loeffingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kirchzarten-sparkasse-hochschwarzwald",
+      "source": "gemeinde-kirchzarten",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-kirchzarten-mitglied-svbw",
+      "source": "gemeinde-kirchzarten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-breitnau-sparkasse-hochschwarzwald",
+      "source": "gemeinde-breitnau",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-breitnau-mitglied-svbw",
+      "source": "gemeinde-breitnau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-buchenbach-sparkasse-hochschwarzwald",
+      "source": "gemeinde-buchenbach",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-buchenbach-mitglied-svbw",
+      "source": "gemeinde-buchenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eisenbach-hochschwarzwald-sparkasse-hochschwarzwald",
+      "source": "gemeinde-eisenbach-hochschwarzwald",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-eisenbach-hochschwarzwald-mitglied-svbw",
+      "source": "gemeinde-eisenbach-hochschwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-feldberg-schwarzwald-sparkasse-hochschwarzwald",
+      "source": "gemeinde-feldberg-schwarzwald",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-feldberg-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-feldberg-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-friedenweiler-sparkasse-hochschwarzwald",
+      "source": "gemeinde-friedenweiler",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-friedenweiler-mitglied-svbw",
+      "source": "gemeinde-friedenweiler",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hinterzarten-sparkasse-hochschwarzwald",
+      "source": "gemeinde-hinterzarten",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-hinterzarten-mitglied-svbw",
+      "source": "gemeinde-hinterzarten",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-lenzkirch-sparkasse-hochschwarzwald",
+      "source": "gemeinde-lenzkirch",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-lenzkirch-mitglied-svbw",
+      "source": "gemeinde-lenzkirch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oberried-sparkasse-hochschwarzwald",
+      "source": "gemeinde-oberried",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-oberried-mitglied-svbw",
+      "source": "gemeinde-oberried",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-st-maergen-sparkasse-hochschwarzwald",
+      "source": "gemeinde-st-maergen",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-st-maergen-mitglied-svbw",
+      "source": "gemeinde-st-maergen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-st-peter-sparkasse-hochschwarzwald",
+      "source": "gemeinde-st-peter",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-st-peter-mitglied-svbw",
+      "source": "gemeinde-st-peter",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-stegen-sparkasse-hochschwarzwald",
+      "source": "gemeinde-stegen",
+      "target": "sparkasse-hochschwarzwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-stegen-mitglied-svbw",
+      "source": "gemeinde-stegen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hsw-2025",
+            "location": "PDF-S. 27",
+            "extract": "Träger der Sparkasse sind die Städte Titisee-Neustadt und Löffingen sowie die Gemeinden Kirchzarten, Breitnau, Buchenbach, Eisenbach (Hochschwarzwald), Feldberg (Schwarzwald), Friedenweiler, Hinterzarten, Lenzkirch, Oberried, St. Märgen, St. Peter und Stegen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -10133,7 +14960,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "25 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "28 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -10271,7 +15098,76 @@
         "stadt-kehl",
         "stadt-lichtenau",
         "stadt-rheinau",
-        "gemeinde-willstaett"
+        "gemeinde-willstaett",
+        "sparkasse-heidelberg",
+        "stadt-heidelberg",
+        "stadt-hockenheim",
+        "stadt-eppelheim",
+        "stadt-leimen",
+        "stadt-neckargemuend",
+        "stadt-rauenberg",
+        "stadt-schoenau-rhein-neckar-kreis",
+        "stadt-schwetzingen",
+        "stadt-walldorf",
+        "stadt-wiesloch",
+        "gemeinde-altlussheim",
+        "gemeinde-bammental",
+        "gemeinde-bruehl",
+        "gemeinde-dielheim",
+        "gemeinde-gaiberg",
+        "gemeinde-heddesbach",
+        "gemeinde-heiligkreuzsteinach",
+        "gemeinde-ketsch",
+        "gemeinde-lobbach",
+        "gemeinde-malsch-rhein-neckar-kreis",
+        "gemeinde-mauer",
+        "gemeinde-meckesheim",
+        "gemeinde-muehlhausen-rhein-neckar-kreis",
+        "gemeinde-neulussheim",
+        "gemeinde-nussloch",
+        "gemeinde-oftersheim",
+        "gemeinde-plankstadt",
+        "gemeinde-reilingen",
+        "gemeinde-sandhausen",
+        "gemeinde-st-leon-rot",
+        "gemeinde-wiesenbach",
+        "gemeinde-wilhelmsfeld",
+        "sparkasse-hochrhein",
+        "gemeinde-albbruck",
+        "stadt-bad-saeckingen",
+        "gemeinde-dettighofen",
+        "gemeinde-dogern",
+        "gemeinde-goerwihl",
+        "gemeinde-herrischried",
+        "gemeinde-hohentengen-am-hochrhein",
+        "gemeinde-jestetten",
+        "gemeinde-klettgau",
+        "gemeinde-kuessaberg",
+        "gemeinde-lauchringen",
+        "stadt-laufenburg-baden",
+        "gemeinde-lottstetten",
+        "gemeinde-murg",
+        "gemeinde-rickenbach",
+        "gemeinde-todtmoos",
+        "stadt-waldshut-tiengen",
+        "stadt-wehr",
+        "gemeinde-weilheim-landkreis-waldshut",
+        "gemeinde-wutoeschingen",
+        "sparkasse-hochschwarzwald",
+        "stadt-titisee-neustadt",
+        "stadt-loeffingen",
+        "gemeinde-kirchzarten",
+        "gemeinde-breitnau",
+        "gemeinde-buchenbach",
+        "gemeinde-eisenbach-hochschwarzwald",
+        "gemeinde-feldberg-schwarzwald",
+        "gemeinde-friedenweiler",
+        "gemeinde-hinterzarten",
+        "gemeinde-lenzkirch",
+        "gemeinde-oberried",
+        "gemeinde-st-maergen",
+        "gemeinde-st-peter",
+        "gemeinde-stegen"
       ],
       "evidence": [
         {
