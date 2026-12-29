@@ -7,7 +7,7 @@ import type { Item, Label, Selection } from "../src/frame.ts";
 import { atlas } from "../src/model.ts";
 import { center, holds, type Point } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
-import { recordedLines, type Line } from "../src/surroundings.ts";
+import { recordedLines, touches, type Line } from "../src/surroundings.ts";
 import { hintAt, hit, sceneOf, type Tappable } from "../src/touch.ts";
 
 const width = 400,
@@ -166,7 +166,7 @@ test("Eine Linie der Auswahl geht vor einer fremden, die etwas näher liegt", ()
       ],
     },
   );
-  assert.equal(told(hit(net, { x: 200, y: 106 })), ab);
+  assert.equal(told(hit(net, { x: 200, y: 106.2 })), ab);
   assert.equal(told(hit(net, { x: 200, y: 109 })), cd);
   assert.equal(hit(net, { x: 200, y: 122 }), undefined);
 });
@@ -204,6 +204,8 @@ test("Eine blasse Linie öffnet nur, wo keine andere nahe ist", () => {
   const shown = { recorded: [far, near], own: [] };
   const net = frame(at, { ...how, shown });
   assert.equal(told(hit(net, { x: 300, y: 500 })), far);
+  assert.equal(told(hit(net, { x: 300, y: 506.5 })), far);
+  assert.equal(hit(net, { x: 300, y: 507.5 }), undefined);
   assert.equal(hit(net, { x: 50, y: 503 }), undefined);
   // Through the middle, where the selection stands, none is opened.
   const middle = frame({ ...at, focus: [200, 450] }, { ...how, shown });
@@ -310,7 +312,6 @@ function net({ count = 12, named = true } = {}): Tappable {
   return {
     ...all,
     symbols: new Set(all.items),
-    items: all.items,
     labels: new Map(
       all.items.flatMap((item) =>
         named
@@ -320,12 +321,12 @@ function net({ count = 12, named = true } = {}): Tappable {
                 label(
                   item.x - 40,
                   item.y + 17,
-                  own
-                    .filter(
-                      ({ value, source, target }) =>
-                        value && (source === item.id || target === item.id),
-                    )
-                    .filter(() => item.id !== "focus"),
+                  own.filter(
+                    (line) =>
+                      line.value &&
+                      item.id !== "focus" &&
+                      touches(line, item.id),
+                  ),
                 ),
               ] as const,
             ]
