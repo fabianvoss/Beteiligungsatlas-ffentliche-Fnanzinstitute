@@ -2,8 +2,8 @@
 // that drawing and tapping need to know about it.
 import type { Institution } from "./atlas.ts";
 import type { OpenSky, Screen } from "./open-sky.ts";
-import type { Point, Rect } from "./point.ts";
-import type { Line } from "./surroundings.ts";
+import { crosses, off, type Point, type Rect } from "./point.ts";
+import { touches, type Line } from "./surroundings.ts";
 import type { Side } from "./way-layout.ts";
 
 export type Camera = Point & { k: number };
@@ -128,3 +128,70 @@ export type Frame = Readonly<{
   /** How much of the net is told around each institution, if one is chosen. */
   clear: ReadonlyMap<string, number>;
 }>;
+
+/** From so many times the whole sky on, single lines are told. */
+export const tellsLines = 4;
+/** What stands under the name of an institution without any line. */
+export const loneNote = ["noch ohne erfasste", "Beziehungen"];
+
+type Chosen = "active" | "selection";
+/** What is still chosen, unlike one of which only the light remains. */
+export const chosen = ({ active, selection }: Pick<Frame, Chosen>) =>
+  active ? selection : undefined;
+
+/** Whether an institution has no line, neither recorded nor calculated. */
+export const lone = (
+  id: string,
+  { shown, sky }: Pick<Frame, "shown"> & { sky: Pick<OpenSky, "degree"> },
+) => !sky.degree(id) && !shown.own.some((line) => touches(line, id));
+
+/** Whether the lines of the selection already tell this one. */
+export const isOwn = (line: Line, { id, way }: Readonly<Selection>) =>
+  way ? way.told.has(line) : touches(line, id);
+
+/** Between which points a line runs, in its lane. */
+export function ends(
+  line: Line,
+  { positions, lanes }: Pick<Frame, "positions" | "lanes">,
+): [Point, Point] {
+  const from = positions.get(line.source)!,
+    to = positions.get(line.target)!;
+  const lane = lanes.get(line);
+  if (!lane) return [from, to];
+  const d = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+  const x = (-(to.y - from.y) / d) * lane,
+    y = ((to.x - from.x) / d) * lane;
+  return [
+    { x: from.x + x, y: from.y + y },
+    { x: to.x + x, y: to.y + y },
+  ];
+}
+
+/** Whether a line between these two can be in the picture. */
+export const visible = (a: Point, b: Point, { width, height }: Screen) =>
+  Math.max(a.x, b.x) > 0 &&
+  Math.min(a.x, b.x) < width &&
+  Math.max(a.y, b.y) > 0 &&
+  Math.min(a.y, b.y) < height;
+
+/** Whether a line leaves the middle free, where the selection opens. */
+export function remote(
+  focus: Point,
+  a: Point,
+  b: Point,
+  frame: Pick<Frame, "screen" | "camera" | Chosen>,
+) {
+  const { width, height } = frame.screen;
+  const active = chosen(frame);
+  if (active?.way) {
+    const { left, right, top, bottom } = active.way.box;
+    const z = frame.camera.k / active.k0;
+    return !crosses(a, b, {
+      left: focus.x + left * z,
+      right: focus.x + right * z,
+      top: focus.y + top * z,
+      bottom: focus.y + bottom * z,
+    });
+  }
+  return off(focus, a, b) >= Math.min(width, height) * 0.3;
+}

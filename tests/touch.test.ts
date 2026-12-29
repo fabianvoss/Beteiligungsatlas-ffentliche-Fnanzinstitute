@@ -1,0 +1,449 @@
+// Was ein Tipp auf die Karte bedeutet (#167), ohne Browser: Jedes Einzelbild ist
+// hier aus Daten gebaut. An den wirklichen Netzen misst tests/all-nets.spec.ts nach.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { ends, visible } from "../src/frame.ts";
+import type { Item, Label, Selection } from "../src/frame.ts";
+import { atlas } from "../src/model.ts";
+import { center, holds, type Point } from "../src/point.ts";
+import { boxOf, direction, separate, sky } from "../src/sky.ts";
+import { recordedLines, type Line } from "../src/surroundings.ts";
+import { hintAt, hit, sceneOf, type Tappable } from "../src/touch.ts";
+
+const width = 400,
+  height = 600;
+const line = (source: string, target: string, value?: string): Line => ({
+  id: source + ">" + target + (value ?? ""),
+  source,
+  target,
+  kind: "Trägerschaft",
+  style: "recorded",
+  value,
+  name: `${source} → ${target}`,
+  share: null,
+});
+/** A name of one line whose small text below it tells these lines. */
+const label = (left: number, top: number, told: Line[] = []): Label => ({
+  left,
+  top,
+  right: left + 80,
+  bottom: top + 14 + told.length * 13,
+  lines: ["Name"],
+  rows: told.map((line) => ({ text: line.value!, line })),
+  align: "center",
+});
+
+/** The line a tap opens. */
+const told = (found: ReturnType<typeof hit>) =>
+  found && "line" in found ? found.line : undefined;
+
+/** What is chosen, with its neighbors or a way from it. */
+function chosenOf(
+  id: string,
+  { own = [], way }: { own?: Line[]; way?: Line[] } = {},
+): Selection {
+  const lines = way ?? own;
+  const ids = new Set(lines.flatMap((l) => [l.source, l.target]));
+  const nowhere = { left: 0, right: 0, top: 0, bottom: 0 };
+  return {
+    id,
+    members: new Map([...ids].filter((n) => n !== id).map((n) => [n, 1])),
+    own,
+    lines,
+    way: way && {
+      lines: way,
+      told: new Set(way),
+      sides: new Map([...ids].map((id) => [id, 0])),
+      box: nowhere,
+      middle: { x: 0, y: 0 },
+    },
+    figures: new Map(),
+    net: new Map([id, ...ids].map((id) => [id, { x: 0, y: 0 }])),
+    extent: nowhere,
+    k0: 5,
+    opens: 5,
+    roomy: 1,
+    sides: [],
+  };
+}
+
+/** Who stands where, in the open sky if nothing else is told. */
+function frame(
+  at: Record<string, readonly [x: number, y: number]>,
+  {
+    labels = {},
+    open = [],
+    ...more
+  }: Partial<Omit<Tappable, "labels" | "open">> & {
+    labels?: Record<string, Label>;
+    /** Lines that can be opened, those of the selection first. */
+    open?: { line: Line; own: boolean }[];
+  } = {},
+): Tappable {
+  const positions = new Map<string, Point>(
+    Object.entries(at).map(([id, [x, y]]) => [id, { x, y }]),
+  );
+  const items = [...positions].map(([id, p]): Item => ({
+    id,
+    ...p,
+    alpha: 1,
+    rank: 0,
+    clear: 1,
+    size: 0,
+  }));
+  return {
+    screen: { width, height, foot: 0, narrow: true },
+    sky: { fit: 1, degree: () => 1 },
+    institutions: new Map(
+      items.map(({ id }) => [id, { id, short: id, kind: "Bank" }]),
+    ),
+    shown: { recorded: open.map(({ line }) => line), own: [] },
+    lanes: new Map(),
+    camera: { x: 0, y: 0, k: 5 },
+    away: false,
+    active: false,
+    morph: 0,
+    positions,
+    items,
+    symbols: new Set(),
+    labels: new Map(
+      items.flatMap((item) =>
+        labels[item.id] ? [[item, labels[item.id]] as const] : [],
+      ),
+    ),
+    figures: [],
+    open: open.map(({ line, own }) => ({
+      line,
+      own,
+      from: positions.get(line.source)!,
+      to: positions.get(line.target)!,
+    })),
+    ...more,
+  };
+}
+
+test("Ein Tipp trifft die nächste Institution, daneben nichts", () => {
+  const sky = frame({ a: [100, 100], b: [130, 100] });
+  assert.deepEqual(hit(sky, { x: 112, y: 100 }), { institution: "a" });
+  assert.deepEqual(hit(sky, { x: 118, y: 100 }), { institution: "b" });
+  assert.equal(hit(sky, { x: 100, y: 121 }), undefined);
+});
+
+test("Eine Zahl geht vor der Institution, auf der sie steht", () => {
+  const ab = line("a", "b", "50 %");
+  const at = { a: [100, 100], b: [300, 100] } as const;
+  const under = frame(
+    { ...at, c: [300, 125] },
+    { labels: { b: label(260, 105, [ab]) } },
+  );
+  // First the name, below it the figure.
+  assert.deepEqual(hit(under, { x: 285, y: 110 }), { institution: "b" });
+  assert.deepEqual(hit(under, { x: 300, y: 125 }), { line: ab });
+  const box = { left: 90, right: 130, top: 93, bottom: 107 };
+  const beside = frame(at, { figures: [{ ...box, text: "50 %", line: ab }] });
+  assert.equal(told(hit(beside, { x: 100, y: 100 })), ab);
+});
+
+test("Der Name öffnet seine Institution, auch weit neben ihr", () => {
+  const sky = frame({ a: [100, 100] }, { labels: { a: label(120, 93) } });
+  assert.deepEqual(hit(sky, { x: 195, y: 100 }), { institution: "a" });
+});
+
+test("Kaum zu sehen, ist eine Institution nicht zu treffen", () => {
+  const sky = frame({ a: [100, 100] });
+  const faint = { ...sky, items: sky.items.map((n) => ({ ...n, alpha: 0.1 })) };
+  assert.equal(hit(faint, { x: 100, y: 100 }), undefined);
+});
+
+test("Eine Linie der Auswahl geht vor einer fremden, die etwas näher liegt", () => {
+  const [ab, cd] = [line("a", "b"), line("c", "d")];
+  const net = frame(
+    { a: [50, 100], b: [350, 100], c: [50, 110], d: [350, 110] },
+    {
+      open: [
+        { line: ab, own: true },
+        { line: cd, own: false },
+      ],
+    },
+  );
+  assert.equal(told(hit(net, { x: 200, y: 106 })), ab);
+  assert.equal(told(hit(net, { x: 200, y: 109 })), cd);
+  assert.equal(hit(net, { x: 200, y: 122 }), undefined);
+});
+
+test("Ein Weg geht vor allem, was blass hinter ihm steht", () => {
+  const ab = line("a", "b");
+  const at = {
+    a: [50, 100],
+    b: [350, 100],
+    pale: [200, 100],
+  } as const;
+  const open = [{ line: ab, own: true }];
+  const selection = chosenOf("a", { way: [ab] });
+  const net = frame(at, { open, selection, active: true, morph: 1 });
+  assert.equal(told(hit(net, { x: 200, y: 100 })), ab);
+  assert.deepEqual(hit(net, { x: 335, y: 100 }), { institution: "b" });
+  // Once it is left, only its light remains, and it folds into the sky.
+  for (const sky of [
+    { ...net, active: false },
+    { ...net, morph: 0.4 },
+  ])
+    assert.deepEqual(hit(sky, { x: 200, y: 100 }), { institution: "pale" });
+});
+
+test("Eine blasse Linie öffnet nur, wo keine andere nahe ist", () => {
+  const [far, near] = [line("a", "b"), line("c", "d")];
+  const at = {
+    focus: [200, 100],
+    a: [20, 500],
+    b: [380, 500],
+    c: [20, 505],
+    d: [380, 560],
+  } as const;
+  const how = { selection: chosenOf("focus"), active: true, morph: 1 };
+  const shown = { recorded: [far, near], own: [] };
+  const net = frame(at, { ...how, shown });
+  assert.equal(told(hit(net, { x: 300, y: 500 })), far);
+  assert.equal(hit(net, { x: 50, y: 503 }), undefined);
+  // Through the middle, where the selection stands, none is opened.
+  const middle = frame({ ...at, focus: [200, 450] }, { ...how, shown });
+  assert.equal(hit(middle, { x: 300, y: 500 }), undefined);
+});
+
+test("Wer keinen Namen im Bild hat, bekommt ihn als Hinweis", () => {
+  const sky = frame(
+    { a: [100, 100], b: [200, 200] },
+    { labels: { b: label(160, 215) } },
+  );
+  assert.deepEqual(hintAt(sky, "a"), { x: 100, y: 100, text: "a" });
+  assert.equal(hintAt(sky, "b"), undefined);
+  assert.equal(hintAt(sky, "nicht im Bild"), undefined);
+});
+
+test("Der Hinweis sagt, wenn keine Beziehung erfasst ist", () => {
+  const sky = frame({ a: [9, 9] }, { sky: { fit: 1, degree: () => 0 } });
+  assert.equal(hintAt(sky, "a")!.text, "a noch ohne erfasste Beziehungen");
+  // One that is only calculated counts as well.
+  const own = [line("a", "b")];
+  const net = { ...sky, shown: { recorded: [], own } };
+  assert.equal(hintAt(net, "a")!.text, "a");
+});
+
+const places = separate(
+  sky(atlas.graph, 0.75, (id) => direction(atlas.landsOf(id))).positions,
+);
+const recorded = recordedLines(atlas.graph);
+/** The recorded lines in the open sky, seen from this close at one spot. */
+function closeTo(spot: string, zoom: number): Tappable {
+  const { left, right } = boxOf(places);
+  const fit = width / (right - left);
+  const { x, y } = places.get(spot)!;
+  const k = fit * zoom;
+  const all = frame(
+    Object.fromEntries(
+      [...places].map(([id, p]) => [
+        id,
+        [(p.x - x) * k + width / 2, (p.y - y) * k + height / 2] as const,
+      ]),
+    ),
+    { camera: { x, y, k }, sky: { fit, degree: () => 1 } },
+  );
+  return {
+    ...all,
+    shown: { recorded, own: [] },
+    items: all.items.filter(
+      ({ x, y }) => x > -40 && y > -40 && x < width + 40 && y < height + 40,
+    ),
+    open: recorded.flatMap((line) => {
+      const [from, to] = ends(line, all);
+      return visible(from, to, all.screen)
+        ? [{ line, own: true, from, to }]
+        : [];
+    }),
+  };
+}
+/** The lines whose button opens something else, by their names. */
+const wrong = (frame: Tappable) =>
+  sceneOf(frame)
+    .lines.filter(({ line, box }) => told(hit(frame, center(box))) !== line)
+    .map(({ line }) => line.name);
+
+test("Jede Linie öffnet an ihrer Stelle sich selbst: der erfasste Himmel", () => {
+  for (const spot of ["nordlb", "helaba", "lbbw", "bayernlb"])
+    for (const zoom of [4, 7, 12]) {
+      const sky = closeTo(spot, zoom);
+      assert.ok(sceneOf(sky).lines.length > 5, `${spot}, ${zoom}`);
+      assert.deepEqual(wrong(sky), [], `${spot}, ${zoom}`);
+    }
+});
+
+/** A selection in the middle with its neighbors around it, all of them named. */
+function net({ count = 12, named = true } = {}): Tappable {
+  const ids = Array.from({ length: count }, (_, i) => "n" + i);
+  // Every third is told by two lines, which run side by side.
+  const own = ids.flatMap((id, i) => [
+    line("focus", id, i % 2 ? "50 %" : undefined),
+    ...(i % 3 ? [] : [line(id, "focus", "10 %")]),
+  ]);
+  const among = ids.map((id, i) => line(id, ids[(i + 5) % count]));
+  const at = Object.fromEntries([
+    ["focus", [200, 300] as const],
+    ...ids.map((id, i) => {
+      const turn = (2 * Math.PI * i) / count;
+      const p = [200 + 150 * Math.sin(turn), 300 - 230 * Math.cos(turn)];
+      return [id, p as [number, number]] as const;
+    }),
+  ]);
+  const all = frame(at, {
+    selection: chosenOf("focus", { own }),
+    active: true,
+    morph: 1,
+    lanes: new Map(
+      own.flatMap((back, i) =>
+        back.target === "focus"
+          ? [[own[i - 1], 3.5] as const, [back, 3.5] as const]
+          : [],
+      ),
+    ),
+    shown: { recorded: [...own, ...among], own },
+  });
+  return {
+    ...all,
+    symbols: new Set(all.items),
+    items: all.items,
+    labels: new Map(
+      all.items.flatMap((item) =>
+        named
+          ? [
+              [
+                item,
+                label(
+                  item.x - 40,
+                  item.y + 17,
+                  own
+                    .filter(
+                      ({ value, source, target }) =>
+                        value && (source === item.id || target === item.id),
+                    )
+                    .filter(() => item.id !== "focus"),
+                ),
+              ] as const,
+            ]
+          : [],
+      ),
+    ),
+    open: [...own, ...among].map((line, i) => {
+      const [from, to] = ends(line, all);
+      return { line, own: i < own.length, from, to };
+    }),
+  };
+}
+
+test("Jede Linie öffnet an ihrer Stelle sich selbst: ein Netz mit Anteilen", () => {
+  for (const count of [3, 12, 24])
+    for (const named of [true, false]) {
+      const around = net({ count, named });
+      const { lines } = sceneOf(around);
+      const own = around.open.filter((o) => o.own).length;
+      assert.equal(lines.filter((l) => l.own).length, own, `${count}`);
+      assert.deepEqual(wrong(around), [], `${count}, ${named}`);
+    }
+});
+
+test("Keine Schaltfläche einer Linie ragt in die Mitte einer anderen", () => {
+  for (const frame of [closeTo("nordlb", 7), net({ count: 24 })]) {
+    const { lines } = sceneOf(frame);
+    for (const { line, box, figure } of lines)
+      for (const other of lines)
+        if (other.line !== line && !figure)
+          assert.ok(!holds(box, center(other.box)), line.name);
+  }
+});
+
+test("Zwei Zeilen zu einer Linie sind eine Schaltfläche", () => {
+  const ab = line("a", "b", "50 %");
+  const two = label(260, 317, [ab, ab]);
+  const sky = frame(
+    { a: [100, 300], b: [300, 300] },
+    { labels: { b: two }, open: [{ line: ab, own: true }] },
+  );
+  const [button, ...others] = sceneOf(sky).lines;
+  assert.deepEqual(others, []);
+  assert.equal(button.figure, true);
+  assert.deepEqual([button.box.top, button.box.bottom], [331, 357]);
+  // The name above them belongs to the institution.
+  assert.equal(sceneOf(sky).institutions[1].name!.bottom, 331);
+});
+
+test("Im weiten Himmel sind nur Zeichen und Namen Schaltflächen, nah alle", () => {
+  const at = { star: [50, 50], symbol: [150, 50], named: [250, 50] } as const;
+  const all = frame(at, { labels: { named: label(210, 65) } });
+  const [star, symbol, named] = all.items;
+  const sky = {
+    ...all,
+    symbols: new Set([{ ...symbol, size: 30 }]),
+    // Only in a large stock are there too many of them.
+    institutions: new Map(
+      atlas.graph.institutions.slice(0, 101).map((n) => [n.id, n]),
+    ),
+  };
+  const items = [star, ...sky.symbols, named];
+  const from = (k: number) =>
+    sceneOf({ ...sky, items, camera: { x: 0, y: 0, k } }).institutions.map(
+      ({ id, size }) => [id, size],
+    );
+  assert.deepEqual(from(3.9), [
+    ["symbol", 30],
+    ["named", 24],
+  ]);
+  assert.deepEqual(from(4), [
+    ["star", 24],
+    ["symbol", 30],
+    ["named", 24],
+  ]);
+});
+
+test("Um eine Auswahl folgen die Nachbarn einander wie auf dem Kreis", () => {
+  const around = net({ count: 6 });
+  const mixed = { ...around, items: [...around.items].reverse() };
+  const { focus, institutions } = sceneOf(mixed);
+  assert.equal(focus, "focus");
+  assert.deepEqual(
+    institutions.map((n) => n.id),
+    ["focus", "n0", "n1", "n2", "n3", "n4", "n5"],
+  );
+});
+
+test("Blass ist, wer nicht zur Auswahl gehört und nicht angesehen wird", () => {
+  const around = net({ count: 3 });
+  const extra = (id: string, clear: number): Item => ({
+    ...{ id, x: 40, y: 40, alpha: 1, rank: 0, size: 28 },
+    clear,
+  });
+  const others = [extra("blass", 0.4), extra("angesehen", 0.6)];
+  const scene = sceneOf({
+    ...around,
+    items: [...around.items.map((n) => ({ ...n, clear: 0 })), ...others],
+    symbols: new Set(others),
+    labels: new Map(),
+  });
+  assert.deepEqual(
+    scene.institutions.filter((n) => n.pale).map((n) => n.id),
+    ["blass"],
+  );
+});
+
+test("Fehlt einem Nachbarn der Name, sagt es die Karte, bis alle Platz haben", () => {
+  const seen = (named: boolean, more: Partial<Tappable> = {}) => {
+    const all = net({ named });
+    // Opened at a zoom of 5, all have their room at twice that.
+    const selection = { ...all.selection!, roomy: 2 };
+    return sceneOf({ ...all, selection, ...more }).unnamed;
+  };
+  const from = (k: number) => ({ camera: { x: 0, y: 0, k } });
+  assert.equal(seen(true), false);
+  assert.equal(seen(false), true);
+  assert.equal(seen(false, { active: false }), false);
+  assert.equal(seen(false, from(9)), true);
+  assert.equal(seen(false, from(10)), false);
+});

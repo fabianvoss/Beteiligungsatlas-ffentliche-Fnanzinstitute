@@ -6,18 +6,32 @@ import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import { room, split, type Member } from "./circle.ts";
 import { closeUp, sides, spots } from "./closeup.ts";
+import type { Screen } from "./open-sky.ts";
 import {
+  byLength,
+  center,
   clamp,
+  crosses,
   gap,
   mix,
   off,
   overlaps,
+  passage,
   phoneWidth,
   smooth,
   square,
   type Point,
   type Rect,
 } from "./point.ts";
+import {
+  ends,
+  isOwn,
+  lone,
+  loneNote,
+  remote,
+  tellsLines,
+  visible,
+} from "./frame.ts";
 import type {
   Camera,
   Figure,
@@ -29,7 +43,13 @@ import type {
   Selection,
   Shown,
 } from "./frame.ts";
-import { figureFont, Lettering, lineHeight, nameFont } from "./lettering.ts";
+import {
+  figureFont,
+  Lettering,
+  lineHeight,
+  nameFont,
+  rowBox,
+} from "./lettering.ts";
 import { atlas, hyphenated } from "./model.ts";
 import {
   boxOf,
@@ -53,6 +73,7 @@ import {
 } from "./stars.ts";
 import { membersOf, touches, type Line } from "./surroundings.ts";
 import { relationshipColors } from "./symbols.ts";
+import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
 import {
   figurePlace,
   layoutWay,
@@ -61,6 +82,8 @@ import {
   type Side,
   type WayLayout,
 } from "./way-layout.ts";
+
+export type { Drawn, Placed, Scene } from "./touch.ts";
 
 /**
  * What to come back to: a camera independent of the screen, whose zoom counts
@@ -85,39 +108,6 @@ type Texts = {
 
 /** Where the camera goes with it. */
 export type Aim = "opening" | "home" | "here" | Place;
-
-/** An institution as it stands there. */
-export type Placed = Point & {
-  id: string;
-  /** Full symbol or only a point of light. */
-  symbol: boolean;
-  size: number;
-  /** Neither the focus nor one of its neighbors or its way, and not looked at. */
-  pale: boolean;
-  name?: Rect & { lines: string[]; align: CanvasTextAlign };
-};
-export type Drawn = {
-  line: Line;
-  /** The focus is at one end or it is a step of the way, or there is no focus. */
-  own: boolean;
-  from: Point;
-  to: Point;
-  /** Where the figure stands, or where a line without one is best tapped. */
-  box: Rect;
-  figure: boolean;
-};
-/** What stands in the picture once it has come to rest. */
-export type Scene = {
-  focus?: string;
-  institutions: Placed[];
-  lines: Drawn[];
-  /** Some neighbors stand without their name, or some of the way without theirs. */
-  unnamed: boolean;
-  /** Not the whole sky in the middle. */
-  away: boolean;
-  /** So much is covered at the bottom. */
-  foot: number;
-};
 
 /**
  * How large the symbol of an institution is drawn, as it grows and shrinks, how
@@ -148,47 +138,8 @@ type Composed = Pick<
   | "morph"
 >;
 
-const holds = (b: Rect, { x, y }: Point) =>
-  x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
-/**
- * Compares two lengths. Lines that mirror each other are equally long, and the
- * last digits, which differ with the way there, must not decide.
- */
-const byLength = (a: number, b: number) =>
-  Math.round(a * 10) - Math.round(b * 10);
-/** How far the nearest other point is, by the longer of both directions. */
-function distance(p: Point, all: Point[]) {
-  let least = Infinity;
-  for (const o of all)
-    if (o !== p)
-      least = Math.min(
-        least,
-        Math.max(Math.abs(o.x - p.x), Math.abs(o.y - p.y)),
-      );
-  return least;
-}
 /** What lines say, to notice whether anything changed. */
 const wording = (lines: Line[] = []) => lines.map((l) => l.id + l.name).join();
-/** Between which parts of its way a line passes through a rectangle. */
-function passage(a: Point, b: Point, r: Rect): [number, number] | undefined {
-  let from = 0,
-    to = 1;
-  for (const [start, way, low, high] of [
-    [a.x, b.x - a.x, r.left, r.right],
-    [a.y, b.y - a.y, r.top, r.bottom],
-  ]) {
-    if (Math.abs(way) < 1e-9) {
-      if (start < low || start > high) return;
-      continue;
-    }
-    const s = (low - start) / way,
-      t = (high - start) / way;
-    from = Math.max(from, Math.min(s, t));
-    to = Math.min(to, Math.max(s, t));
-  }
-  if (from < to) return [from, to];
-}
-const crosses = (a: Point, b: Point, r: Rect) => !!passage(a, b, r);
 /**
  * The head of an arrow that ends so many pixels before `to`, and before the
  * name there.
@@ -217,16 +168,6 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seat = (id: string) => direction(atlas.landsOf(id));
 const textOf = ({ lines, rows }: Pick<Label, "lines" | "rows">) =>
   lines.length * lineHeight.name + rows.length * lineHeight.figure;
-/** Where the small text under a name stands. */
-const rowBox = (label: Label, i: number): Rect => {
-  const top =
-    label.top + label.lines.length * lineHeight.name + i * lineHeight.figure;
-  return { ...label, top, bottom: top + lineHeight.figure };
-};
-const center = (b: Rect): Point => ({
-  x: (b.left + b.right) / 2,
-  y: (b.top + b.bottom) / 2,
-});
 /** The figure of a line, in as many rows as it takes. */
 const rowsOf = (line: Line): Row[] => [
   { text: [line.before, line.value].filter(Boolean).join(" "), line },
@@ -241,8 +182,6 @@ const textFor = (line: Line) =>
 
 /** The height of the line that tells how to see more. */
 const hintHeight = 20;
-/** From so many times the whole sky on, single lines are told. */
-const tellsLines = 4;
 /** How wide a name may get in pixels before it breaks. */
 const nameWidth = 92;
 /** So much closer or further away it counts as zooming, not as a tremble. */
@@ -262,8 +201,6 @@ const figureColors = Object.fromEntries(
         .join(""),
   ]),
 );
-const loneNote = ["noch ohne erfasste", "Beziehungen"];
-
 export class Picture {
   /** Lines and clouds, and above them symbols and names. */
   private below: CanvasRenderingContext2D;
@@ -485,9 +422,11 @@ export class Picture {
   private get narrow() {
     return this.width <= phoneWidth;
   }
-  private degree(id: string) {
-    return this.sky.neighbors.get(id)!.size;
+  private get screen(): Screen {
+    const { width, height, foot, narrow } = this;
+    return { width, height, foot, narrow };
   }
+  private degree = (id: string) => this.sky.neighbors.get(id)!.size;
 
   /** What symbol, name and figure of an institution take up. */
   private extent = (id: string): Extent => {
@@ -931,10 +870,7 @@ export class Picture {
   }
   /** Whether it has no line, neither recorded nor calculated. */
   private lone(id: string) {
-    return (
-      !this.degree(id) &&
-      !this.shown.own.some((l) => l.source === id || l.target === id)
-    );
+    return lone(id, { shown: this.shown, sky: { degree: this.degree } });
   }
   /** What a neighbor takes up with its name and figures under its symbol. */
   private under(id: string, rows: Row[]): Extent {
@@ -1325,87 +1261,31 @@ export class Picture {
   /* What is where */
 
   /** What a tap at a point of the picture means. */
-  hit(p: Point): { institution: string } | { line: Line } | undefined {
-    const { last } = this;
-    if (!last) return;
-    for (const label of last.labels.values()) {
-      const i = label.rows.findIndex(
-        ({ line }, i) => line && holds(rowBox(label, i), p),
-      );
-      if (i >= 0) return { line: label.rows[i].line! };
-    }
-    const figure = last.figures.find((box) => holds(box, p));
-    if (figure) return figure;
-    const step = this.onWay(p, last);
-    if (step) return step;
-    let found: string | undefined;
-    let best = 20 ** 2;
-    for (const item of last.items) {
-      if (item.alpha < 0.2) continue;
-      const d = (item.x - p.x) ** 2 + (item.y - p.y) ** 2;
-      if (d < best) [best, found] = [d, item.id];
-    }
-    if (found) return { institution: found };
-    for (const [item, label] of last.labels)
-      if (holds(label, p)) return { institution: item.id };
-    let line: Line | undefined;
-    best = 14;
-    for (const { from, to, line: other, own } of last.open) {
-      // The lines of the selection come first.
-      const d = off(p, from, to) + (own ? 0 : 3);
-      if (d < best) [best, line] = [d, other];
-    }
-    line ??= this.paleLine(p, last);
-    return line && { line };
+  hit(p: Point) {
+    return this.last && hit(this.touched(this.last), p);
   }
-  /** The way comes before all that is pale behind it. */
-  private onWay(p: Point, { items, labels, open, morph }: Composed) {
-    const { active } = this;
-    if (!active?.way || morph < 0.5) return;
-    const own = items.filter(({ id }) => active.way!.sides.has(id));
-    for (const item of own)
-      if (Math.hypot(item.x - p.x, item.y - p.y) < 20)
-        return { institution: item.id };
-    for (const item of own) {
-      const label = labels.get(item);
-      if (label && holds(label, p)) return { institution: item.id };
-    }
-    let line: Line | undefined;
-    let best = 12;
-    for (const { from, to, line: other, own } of open) {
-      const d = off(p, from, to);
-      if (own && d < best) [best, line] = [d, other];
-    }
-    return line && { line };
-  }
-  /** A pale line far from others, so that a tap beside it opens nothing. */
-  private paleLine(p: Point, { positions, morph }: Composed) {
-    const { active } = this;
-    if (!active || morph < 0.9) return;
-    const focus = positions.get(active.id)!;
-    let found: Line | undefined;
-    let best = Infinity,
-      next = Infinity;
-    for (const line of this.shown.recorded) {
-      if (this.isOwn(line, active)) continue;
-      const [a, b] = this.ends(line, positions);
-      if (!this.visible(a, b) || !this.remote(focus, a, b)) continue;
-      const d = off(p, a, b);
-      if (d < best) [found, best, next] = [line, d, best];
-      else next = Math.min(next, d);
-    }
-    return best < 7 && next > best + 7 ? found : undefined;
-  }
-
   /** What a pointer on an institution tells, if the picture doesn't. */
-  hint(id: string): (Point & { text: string }) | undefined {
-    const item = this.last?.items.find((item) => item.id === id);
-    if (!item || this.last!.labels.has(item)) return;
-    const { short } = this.byId.get(id)!;
+  hint(id: string) {
+    return this.last && hintAt(this.touched(this.last), id);
+  }
+  /**
+   * The last picture together with what the map shows and has chosen by now.
+   * Both differ until the next picture, as when zooming has just released the
+   * selection and then asks what it is at. So nobody may keep this.
+   */
+  private touched(last: Composed): Tappable {
+    const { screen, selection } = this;
     return {
-      x: item.x,
-      y: item.y,
-      text: this.lone(id) ? [short, ...loneNote].join(" ") : short,
+      ...last,
+      screen,
+      sky: { fit: this.fit(), degree: this.degree },
+      institutions: this.byId,
+      shown: this.shown,
+      lanes: this.lanes,
+      camera: this.camera,
+      away: this.away,
+      selection,
+      active: !!this.active,
     };
   }
 
@@ -1420,139 +1300,6 @@ export class Picture {
     const { items, labels } = this.last!;
     const name = labels.get(items.find((item) => item.id === id)!);
     return { x: at.x, y: at.y, degree: this.degree(id), name };
-  }
-
-  private scene({ items, symbols, labels, figures, open, camera }: Composed) {
-    const { active } = this;
-    const close =
-      this.graph.institutions.length <= 100 ||
-      camera.k >= this.fit() * tellsLines;
-    const isOwn = (id: string) => id === active?.id || active?.members.has(id);
-    const shown = items.filter(
-      (item) =>
-        labels.has(item) ||
-        isOwn(item.id) ||
-        // Of the others at the edge at least half is in the picture.
-        (this.holds(item) && (symbols.has(item) || (!active && close))),
-    );
-    // The neighbors follow each other as they do on the circle, or on the way.
-    const order = !active
-      ? []
-      : active.way
-        ? [...active.net.keys()]
-        : [active.id, ...active.net.keys()];
-    if (active) shown.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    const figureOf = new Map<Line, Rect>(figures.map((f) => [f.line, f]));
-    for (const label of labels.values())
-      label.rows.forEach(({ line }, i) => {
-        if (!line) return;
-        const box = rowBox(label, i),
-          known = figureOf.get(line);
-        figureOf.set(line, { ...box, top: known?.top ?? box.top });
-      });
-    const lines: Drawn[] = [];
-    const set: Point[] = [];
-    for (const { line, own, from, to } of open) {
-      const box = figureOf.get(line);
-      if (!box) continue;
-      lines.push({ line, own, from, to, box, figure: true });
-      set.push(center(box));
-    }
-    // The other lines get a place to tap. Those of the selection choose first,
-    // and among them the shorter ones, which have less choice.
-    const bare = open
-      .filter(({ line }) => !figureOf.has(line))
-      .map((o) => ({ ...o, part: this.inside(o) }))
-      .sort(
-        (a, b) =>
-          Number(b.own) - Number(a.own) ||
-          byLength(a.part.length, b.part.length),
-      )
-      .flatMap((o) => {
-        const at = this.tapping(o, set);
-        // Where others lie this close, there is room once one comes closer.
-        if (!at || (!(active && o.own) && distance(at, set) < 3)) return [];
-        set.push(at);
-        const { part: _, ...open } = o;
-        return [{ ...open, at }];
-      });
-    // None reaches the middle of another, also once the browser has rounded
-    // both to whole pixels.
-    for (const { at, ...o } of bare) {
-      const half = Math.max(1, Math.min(12, distance(at, set) - 2));
-      lines.push({ ...o, box: square(at, half), figure: false });
-    }
-    return {
-      focus: active?.id,
-      institutions: shown.map((item): Placed => {
-        const label = labels.get(item);
-        return {
-          id: item.id,
-          x: item.x,
-          y: item.y,
-          symbol: symbols.has(item),
-          size: symbols.has(item) ? item.size : 24,
-          pale: !!active && !isOwn(item.id) && item.clear < 0.5,
-          name: label && {
-            ...label,
-            bottom: label.top + label.lines.length * lineHeight.name,
-          },
-        };
-      }),
-      lines,
-      unnamed:
-        !!active &&
-        // Close enough for all, only the edge of the picture cuts names off.
-        camera.k < active.roomy * active.k0 * 0.999 &&
-        (items.some((item) => isOwn(item.id) && !labels.has(item)) ||
-          (!!active.way &&
-            open.some((o) => o.own && o.line.value && !figureOf.has(o.line)))),
-      away: this.away,
-      foot: this.foot,
-    };
-  }
-  /** The part of a line that is in the picture. */
-  private inside({ from, to }: Open) {
-    let start = 0.07,
-      end = 0.93;
-    for (const [a, b, size] of [
-      [from.x, to.x, this.width],
-      [from.y, to.y, this.height],
-    ]) {
-      if (a === b) continue;
-      const [t, u] = [(4 - a) / (b - a), (size - 4 - a) / (b - a)];
-      start = Math.max(start, Math.min(t, u));
-      end = Math.min(end, Math.max(t, u));
-    }
-    const length = (end - start) * Math.hypot(to.x - from.x, to.y - from.y);
-    return { start, end, length };
-  }
-  /** Where a tap opens this line and nothing else, clear of the places set. */
-  private tapping(
-    { line, from, to, part }: Open & { part: { start: number; end: number } },
-    set: Point[],
-  ) {
-    const { start, end } = part;
-    if (start > end) return;
-    let best = 0;
-    let found: Point | undefined;
-    // From its middle outward to both ends, and closer still where many lines
-    // run side by side.
-    for (const [steps, enough] of [
-      [26, 13],
-      [151, 4],
-    ])
-      for (let i = 0; i < steps && best <= enough; i++) {
-        const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
-        const t = mix(start, end, way);
-        const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-        const room = distance(p, set);
-        if (room <= best) continue;
-        const hit = this.hit(p);
-        if (hit && "line" in hit && hit.line === line)
-          [best, found] = [room, p];
-      }
-    return found;
   }
 
   /* Drawing */
@@ -1573,7 +1320,7 @@ export class Picture {
   private rest = () => {
     if (this.held) return;
     this.quiet = true;
-    if (this.last) this.report.rest(this.scene(this.last));
+    if (this.last) this.report.rest(sceneOf(this.touched(this.last)));
   };
 
   private render = (now: number) => {
@@ -2370,8 +2117,8 @@ export class Picture {
   }
 
   /** Whether the lines of the selection already tell this one. */
-  private isOwn(line: Line, { id, way }: Selection) {
-    return way ? way.told.has(line) : touches(line, id);
+  private isOwn(line: Line, selection: Selection) {
+    return isOwn(line, selection);
   }
 
   /** Lines between the same two run side by side. */
@@ -2391,32 +2138,14 @@ export class Picture {
           this.lanes.set(line, line.source < line.target ? lane : -lane);
         });
   }
-  private ends(
-    line: Line,
-    positions: ReadonlyMap<string, Point>,
-  ): [Point, Point] {
-    const from = positions.get(line.source)!,
-      to = positions.get(line.target)!;
-    const lane = this.lanes.get(line);
-    if (!lane) return [from, to];
-    const d = Math.hypot(to.x - from.x, to.y - from.y) || 1;
-    const x = (-(to.y - from.y) / d) * lane,
-      y = ((to.x - from.x) / d) * lane;
-    return [
-      { x: from.x + x, y: from.y + y },
-      { x: to.x + x, y: to.y + y },
-    ];
+  private ends(line: Line, positions: ReadonlyMap<string, Point>) {
+    return ends(line, { positions, lanes: this.lanes });
   }
   private holds({ x, y }: Point) {
     return x >= 0 && y >= 0 && x <= this.width && y <= this.height;
   }
   private visible(a: Point, b: Point) {
-    return (
-      Math.max(a.x, b.x) > 0 &&
-      Math.min(a.x, b.x) < this.width &&
-      Math.max(a.y, b.y) > 0 &&
-      Math.min(a.y, b.y) < this.height
-    );
+    return visible(a, b, this.screen);
   }
 
   /** Draws a frame and says whether something still fades in or out. */
@@ -2720,17 +2449,8 @@ export class Picture {
   }
   /** Whether a line leaves the middle free, where the selection opens. */
   private remote(focus: Point, a: Point, b: Point) {
-    const { active, camera } = this;
-    if (active?.way) {
-      const { left, right, top, bottom } = active.way.box;
-      const z = camera.k / active.k0;
-      return !crosses(a, b, {
-        left: focus.x + left * z,
-        right: focus.x + right * z,
-        top: focus.y + top * z,
-        bottom: focus.y + bottom * z,
-      });
-    }
-    return off(focus, a, b) >= Math.min(this.width, this.height) * 0.3;
+    const { screen, camera, active: selection } = this;
+    const active = !!selection;
+    return remote(focus, a, b, { screen, camera, selection, active });
   }
 }
