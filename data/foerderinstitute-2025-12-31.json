@@ -388,6 +388,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-eib-statute-2025",
+      "title": "Statute and other treaty provisions, version dated 15 March 2025",
+      "publisher": "Europäische Investitionsbank",
+      "url": "https://www.eib.org/files/publications/20250065_statute_and_other_treaty_provisions_en.pdf",
+      "version": "2025-03-15",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1138,7 +1149,17 @@
           "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
           "asOf": "2025-12-31"
         }
-      ]
+      ],
+      "function": {
+        "value": "Förderung der Entwicklung des EU-Binnenmarkts durch Darlehen und Bürgschaften",
+        "evidence": [
+          {
+            "source": "funktion-180-eib-statute-2025",
+            "location": "Art. 309 AEUV (PDF-S. 27)",
+            "extract": "The task of the European Investment Bank shall be to contribute, by having recourse to the capital market and utilising its own resources, to the balanced and steady development of the internal market in the interest of the Union. For this purpose the Bank shall, operating on a non-profit-making basis, grant loans and give guarantees which facilitate the financing of the following projects in all sectors of the economy:"
+          }
+        ]
+      }
     },
     {
       "id": "eu",
@@ -1640,7 +1661,17 @@
           }
         ]
       },
-      "context": []
+      "context": [],
+      "function": {
+        "value": "Universalbank mit Pfandbrief- und Finanzdienstleistungsgeschäft",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "PDF-S. 12 · Rechtsgrundlagen · Art der Geschäftstätigkeit",
+            "extract": "Betrieb von Bankgeschäften jeder Art sowie der Betrieb von Geschäften einer Pfandbriefbank, die Erbringung von Finanzdienstleistungen"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-bank-ag",
@@ -1683,7 +1714,17 @@
           "extract": "Deutsche Bank AG · 611.901,34 · 11,82",
           "asOf": "2022-12-31"
         }
-      ]
+      ],
+      "function": {
+        "value": "Universalbank für Privat-, Unternehmens- und institutionelle Kunden",
+        "evidence": [
+          {
+            "source": "foerder-db-profil",
+            "location": "Unternehmensprofil",
+            "extract": "Die Deutsche Bank AG ist eine deutsche Universalbank mit Sitz in Frankfurt am Main. […] Die Deutsche Bank AG betreibt das Einlagen-, Kredit- und Wertpapiergeschäft und erbringt Zahlungsverkehrs- und Vermögensverwaltungsleistungen für Privatkunden, Unternehmen und institutionelle Kunden."
+          }
+        ]
+      }
     },
     {
       "id": "mbg-niedersachsen",

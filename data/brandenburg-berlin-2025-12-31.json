@@ -355,6 +355,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-ibb-gesetz-2025",
+      "title": "Gesetz über die Investitionsbank Berlin (IBB-Gesetz), Fassung vom 3. Juni 2025",
+      "publisher": "Land Berlin",
+      "url": "https://www.ibb.de/media/dokumente/ueber-die-ibb/rechtliche-grundlagen/ibb-gesetz.pdf",
+      "version": "2025-06-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1545,6 +1556,16 @@
             "extract": "mit dem Sitz in Düsseldorf und"
           }
         ]
+      },
+      "function": {
+        "value": "Förderbank für Struktur-, Wirtschafts-, Sozial- und Wohnraumpolitik in NRW",
+        "evidence": [
+          {
+            "source": "nrwbank-gesetz",
+            "location": "§ 3 Abs. 1 (PDF-S. 1)",
+            "extract": "Die NRW.BANK hat den staatlichen Auftrag, das Land und seine kommunalen Körperschaften bei der Erfüllung ihrer öffentlichen Aufgaben, insbesondere in den Bereichen der Struktur-, Wirtschafts-, Sozial- und Wohnraumpolitik, zu unterstützen und dabei Fördermaßnahmen im Einklang mit den Beihilfevorschriften der Europäischen Gemeinschaft durchzuführen und zu verwalten."
+          }
+        ]
       }
     },
     {
@@ -1581,6 +1602,16 @@
             "location": "PDF-S. 12",
             "extract": "Die IBB hat ihren Sitz in Berlin",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Struktur- und Förderbank des Landes Berlin",
+        "evidence": [
+          {
+            "source": "funktion-180-ibb-gesetz-2025",
+            "location": "§ 1 (PDF-S. 2)",
+            "extract": "Sie ist die Struktur- und Förderbank des Landes Berlin."
           }
         ]
       }

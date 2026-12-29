@@ -1603,6 +1603,16 @@
             "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
           }
         ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Freistaats Sachsen",
+        "evidence": [
+          {
+            "source": "sn-foerdbankg",
+            "location": "§ 2 Abs. 1 (PDF-S. 2)",
+            "extract": "Die Bank ist das zentrale Förderinstitut des Freistaats."
+          }
+        ]
       }
     },
     {

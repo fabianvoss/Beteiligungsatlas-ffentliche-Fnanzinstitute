@@ -1057,6 +1057,16 @@
             "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
           }
         ]
+      },
+      "function": {
+        "value": "Kompetenzzentrum für Factoring und Forderungsmanagement der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · General information about the Bank",
+            "extract": "Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) has its registered office in Bremen and is the competence centre for factoring and receivables management of the Savings Banks Finance Group."
+          }
+        ]
       }
     },
     {

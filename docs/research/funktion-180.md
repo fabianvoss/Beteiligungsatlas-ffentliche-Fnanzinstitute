@@ -45,23 +45,23 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 | P1    | `buergschaftsbank-sachsen-anhalt`                     | Bürgschaftsbank Sachsen-Anhalt             | `data/nordlb-beteiligungen-2025-12-31.json`     | belegt              |
 | P1    | `buergschaftsbank-schleswig-holstein`                 | Bürgschaftsbank Schleswig-Holstein         | `data/schleswig-holstein-2025-12-31.json`       | belegt              |
 | P1    | `buergschaftsbank-thueringen`                         | Bürgschaftsbank Thüringen                  | `data/thueringen-2025-12-31.json`               | belegt              |
-| P2    | `aka`                                                 | AKA                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
-| P2    | `dekabank`                                            | DekaBank                                   | `data/versicherer-lbs-2025-12-31.json`          | offen               |
-| P2    | `deutsche-factoring-bank`                             | Deutsche Factoring Bank                    | `data/bremen-hamburg-2025-12-31.json`           | offen               |
-| P2    | `dkb`                                                 | DKB                                        | `data/bayern-2025-12-31.json`                   | offen               |
-| P2    | `deutsche-leasing-finance`                            | DL Finance                                 | `data/verbundunternehmen-2025-12-31.json`       | offen               |
-| P2    | `fbg-deutschland`                                     | Frankfurter Bankgesellschaft (Deutschland) | `data/hessen-2025-12-31.json`                   | offen               |
-| P2    | `fbg-schweiz`                                         | Frankfurter Bankgesellschaft (Schweiz)     | `data/hessen-2025-12-31.json`                   | offen               |
-| P2    | `hcob`                                                | HCOB                                       | `data/verbundunternehmen-2025-12-31.json`       | offen               |
-| P2    | `ibsh`                                                | IB.SH                                      | `data/schleswig-holstein-2025-12-31.json`       | offen               |
-| P2    | `ibb`                                                 | IBB                                        | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
-| P2    | `nrw-bank`                                            | NRW.BANK                                   | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
-| P2    | `olb`                                                 | OLB                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
-| P2    | `sab`                                                 | SAB                                        | `data/sachsen-2025-12-31.json`                  | offen               |
-| P2    | `sikb`                                                | SIKB                                       | `data/saarland-2025-12-31.json`                 | offen               |
-| P2    | `eib`                                                 | EIB                                        | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
-| P2    | `unicredit-bank-gmbh`                                 | UniCredit Bank                             | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
-| P2    | `deutsche-bank-ag`                                    | Deutsche Bank                              | `data/foerderinstitute-2025-12-31.json`         | offen (#43 ergänzt) |
+| P2    | `aka`                                                 | AKA                                        | `data/verbundunternehmen-2025-12-31.json`       | belegt              |
+| P2    | `dekabank`                                            | DekaBank                                   | `data/versicherer-lbs-2025-12-31.json`          | belegt              |
+| P2    | `deutsche-factoring-bank`                             | Deutsche Factoring Bank                    | `data/bremen-hamburg-2025-12-31.json`           | belegt              |
+| P2    | `dkb`                                                 | DKB                                        | `data/bayern-2025-12-31.json`                   | belegt              |
+| P2    | `deutsche-leasing-finance`                            | DL Finance                                 | `data/verbundunternehmen-2025-12-31.json`       | belegt              |
+| P2    | `fbg-deutschland`                                     | Frankfurter Bankgesellschaft (Deutschland) | `data/hessen-2025-12-31.json`                   | belegt              |
+| P2    | `fbg-schweiz`                                         | Frankfurter Bankgesellschaft (Schweiz)     | `data/hessen-2025-12-31.json`                   | belegt              |
+| P2    | `hcob`                                                | HCOB                                       | `data/verbundunternehmen-2025-12-31.json`       | belegt              |
+| P2    | `ibsh`                                                | IB.SH                                      | `data/schleswig-holstein-2025-12-31.json`       | belegt              |
+| P2    | `ibb`                                                 | IBB                                        | `data/brandenburg-berlin-2025-12-31.json`       | belegt              |
+| P2    | `nrw-bank`                                            | NRW.BANK                                   | `data/brandenburg-berlin-2025-12-31.json`       | belegt              |
+| P2    | `olb`                                                 | OLB                                        | `data/verbundunternehmen-2025-12-31.json`       | belegt              |
+| P2    | `sab`                                                 | SAB                                        | `data/sachsen-2025-12-31.json`                  | belegt              |
+| P2    | `sikb`                                                | SIKB                                       | `data/saarland-2025-12-31.json`                 | belegt              |
+| P2    | `eib`                                                 | EIB                                        | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
+| P2    | `unicredit-bank-gmbh`                                 | UniCredit Bank                             | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
+| P2    | `deutsche-bank-ag`                                    | Deutsche Bank                              | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
 | P3    | `bavariadirekt`                                       | BavariaDirekt                              | `data/bayern-2025-12-31.json`                   | offen               |
 | P3    | `bayerische-beamtenkrankenkasse`                      | Bayerische Beamtenkrankenkasse             | `data/bayern-2025-12-31.json`                   | offen               |
 | P3    | `bayerische-landesbrandversicherung`                  | Bayerische Landesbrandversicherung         | `data/bayern-2025-12-31.json`                   | offen               |
@@ -294,3 +294,9 @@ Zwölf Kurzfunktionen aus Geschäftsberichten und offiziellen Eigenseiten; Beleg
 - Unabhängig geprüft: ausschließlich zwölf Funktionsfelder und sechs Quellen in acht Datenfragmenten geändert. Aktives Modell 2.197 Institutionen und 3.350 Beziehungen; alle zwölf Funktionen geladen. Rohbestand 2.216 eindeutige Institutionen, 1.299 Orte, 1.129 Quellen und 16.577 Belegverweise, keine fehlenden Referenzen oder Quellenkonflikte. Keine Datenkorrektur erforderlich. Das bereits im Vorgänger bestehende, sachfremde Formatproblem der Schleswig-Holstein-Datei bleibt unangetastet.
 
 P1 ist damit geprüft; P2 (17 übrige Banken einschließlich Förderbanken) folgt gemäß Manifest.
+
+## P2 – Erfassung (29.12.2026)
+
+- 17 Kurzfunktionen erfasst (29–83 Zeichen), davon 14 im aktiven Datenbestand und drei im weiterhin inaktiven Förderinstitute-Fragment (#175). Fünf neue Quellen, zwölf vorhandene Quellen wiederverwendet.
+- 15 Quellen direkt am Original kontrolliert; bei AKA und UniCredit Bank bestätigte der offiziell indexierte PDF-Text die Originalpassage, während der direkte PDF-Abruf technisch scheiterte. Keine Stichtagsbehauptung aus undatierten Eigenseiten oder anderen Fassungsständen.
+- Ausschließlich die Funktionsfelder und notwendigen Quellen ergänzt; keine Aktivierung oder Änderung an übrigen Profilfeldern. Die unabhängige Belegprüfung folgt.

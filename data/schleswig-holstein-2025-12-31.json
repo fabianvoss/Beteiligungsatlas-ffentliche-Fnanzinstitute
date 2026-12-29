@@ -2204,6 +2204,16 @@
             "extract": "Die Investitionsbank Schleswig-Holstein wird mit einem Stammkapital von 100 Millionen Euro aus"
           }
         ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Landes Schleswig-Holstein",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "§ 6 Abs. 1 (PDF-S. 4)",
+            "extract": "Die Investitionsbank Schleswig-Holstein ist das zentrale Förderinstitut des Landes Schleswig-Holstein und unterstützt das Land bei der Erfüllung der öffentlichen Aufgaben in der Regel in Schleswig-Holstein."
+          }
+        ]
       }
     },
     {

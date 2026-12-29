@@ -975,6 +975,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Landesförderinstitut und Durchleitbank für Sparkassen und Genossenschaftsbanken",
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "Die Saarländische Investitionskreditbank AG (SIKB) ist das Landesförderinstitut im Saarland und begleitet in diesem Zusammenhang verschiedene Förderprogramme im Auftrag des Landes. Zusätzlich fungiert die SIKB als Durchleitinstitut für die Sparkassen und Genossenschaftsbanken im Saarland"
+          }
+        ]
       }
     },
     {

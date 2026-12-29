@@ -2010,7 +2010,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Investitionskredite, Bürgschaften und Händlereinkaufsfinanzierungen",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 18",
+            "extract": "Die Deutsche Leasing Finance GmbH (DLF) erweitert das Produktangebot der Deutsche Leasing Gruppe durch verschiedene Kreditprodukte. In ihrer Eigenschaft als Kreditinstitut stellt sie den Kunden der Deutsche Leasing Gruppe hauptsächlich Investitionskredite, Bürgschaften und Händlereinkaufsfinanzierungen zur Verfügung"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-factoring-gmbh",
@@ -3601,7 +3611,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Private Geschäftsbank für Unternehmens- und Spezialfinanzierungen",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 3 · Profil",
+            "extract": "Als deutsche private Geschäftsbank und Spezialfinanzierer bietet die HCOB maßgeschneiderte Finanzierungslösungen für ihre oft langjährigen Geschäftskunden in ihrem Heimatmarkt Deutschland und in Europa an."
+          }
+        ]
+      }
     },
     {
       "id": "euro-kartensysteme",
@@ -3718,7 +3738,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Universalbank für Privat- und Unternehmenskunden",
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "PDF-S. 7",
+            "extract": "Die Oldenburgische Landesbank AG (OLB) ist eine Universalbank für Privat- und Unternehmenskunden in Deutschland und ausgewählten europäischen Nachbarländern."
+          }
+        ]
+      }
     },
     {
       "id": "aka",
@@ -3800,6 +3830,16 @@
             "location": "S. 63 (PDF-S. 63) · Balance sheet · Liabilities and equity",
             "extract": "a) Paid up capital · 20,500,000.00 · 20,500",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Spezialbank für internationale Export- und Handelsfinanzierung",
+        "evidence": [
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "S. 24 · Fundamentals of the business model",
+            "extract": "Since 1952, AKA has worked as a specialised credit institution for international Export and Trade Finance."
           }
         ]
       }

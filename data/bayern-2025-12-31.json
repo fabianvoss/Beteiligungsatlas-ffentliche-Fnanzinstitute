@@ -11802,6 +11802,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Digitalbank für Privat- und Geschäftskunden",
+        "evidence": [
+          {
+            "source": "by-dkb-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Klare Strukturen und verständliche Prozesse unterstützen Privat- und Geschäftskund*innen dabei, ihre Bankgeschäfte einfach und effizient online zu erledigen."
+          }
+        ]
       }
     },
     {

@@ -642,6 +642,28 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-fbg-deutschland-gb-2025",
+      "title": "Geschäftsbericht 2025 Frankfurter Bankgesellschaft (Deutschland) AG",
+      "publisher": "Frankfurter Bankgesellschaft (Deutschland) AG",
+      "url": "https://www.frankfurter-bankgesellschaft.com/de/download/de/media/geschaeftsbericht-2025-frankfurter-bankgesellschaft-deutschland-ag",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-fbg-schweiz-gb-2025",
+      "title": "Geschäftsbericht 2025 Frankfurter Bankgesellschaft (Schweiz) AG",
+      "publisher": "Frankfurter Bankgesellschaft (Schweiz) AG",
+      "url": "https://www.frankfurter-bankgesellschaft.com/de/download/de/media/geschaeftsbericht-schweiz-2025",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -5040,6 +5062,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Betreuung vermögender Kunden über die Sparkassen in Deutschland",
+        "evidence": [
+          {
+            "source": "funktion-180-fbg-deutschland-gb-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Diese fokussiert sich auf die Akquisition und Betreuung von vermögenden Kundinnen und Kunden über die Sparkassen in Deutschland."
+          }
+        ]
       }
     },
     {
@@ -5065,6 +5097,16 @@
             "location": "Anteilsbesitz Nr. 75 · PDF-S. 104",
             "extract": "75 Frankfurter Bankgesellschaft (Schweiz) AG, Zürich, Schweiz 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Vermögensverwaltung in der Schweiz für Kunden der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "funktion-180-fbg-schweiz-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Frankfurter Bankgesellschaft (Schweiz) AG erweitert das Leistungsangebot der Sparkassen-Finanzgruppe um die exklusive Option einer Vermögensverwaltung «made in Switzerland»."
           }
         ]
       }
