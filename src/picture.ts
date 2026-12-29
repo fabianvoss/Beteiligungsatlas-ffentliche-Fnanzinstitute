@@ -109,7 +109,6 @@ export class Picture {
   /** So much of the height a note below covers. */
   private foot = 0;
   private gone = false;
-  private graph: Graph;
   private byId: Map<string, Institution>;
   private ids: string[];
   private skies: Skies;
@@ -182,7 +181,6 @@ export class Picture {
       below.getContext("2d")!,
       above.getContext("2d")!,
     );
-    this.graph = graph;
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
     this.ids = [...this.byId.keys()].sort();
     this.text = new Lettering((id) => hyphenated(this.byId.get(id)!.short));

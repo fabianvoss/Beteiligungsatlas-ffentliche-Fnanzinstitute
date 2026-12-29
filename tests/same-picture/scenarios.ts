@@ -26,6 +26,11 @@ const home = (stage: Stage): Step => [
  * any more: another has to be looked for.
  */
 const tight = "landkreis-mittelsachsen";
+/**
+ * It has so many neighbors that two names side by side settle how close one has
+ * to come for all of them, and with that how close one gets.
+ */
+const crowded = "svwl";
 
 const scenarios = {
   /** 1: Opens the sky and comes closer at several places, also turning back. */
@@ -56,7 +61,9 @@ const scenarios = {
   *Auswahl(stage: Stage, part: Part, view: View): Steps {
     const { middle, picture } = stage;
     let previous: string | undefined;
-    for (const id of stage.some(part)) {
+    const ids = stage.some(part);
+    if (view === "direct" && !part.from) ids.unshift(crowded);
+    for (const id of ids) {
       const net = stage.net(id, view);
       if (!net) continue;
       const shown = view === "direct" ? { ...net, previous } : net;
@@ -67,6 +74,8 @@ const scenarios = {
       yield* zoom(middle, [1.5, 1.5]);
       yield drag(middle, 220, -140);
       yield ["von selbst heran", () => picture.zoomBy(1.25)];
+      // As close as one gets.
+      if (id === crowded) yield* zoom(middle, [4]);
       yield ["loslassen", () => stage.show(stage.sky(), "here")];
     }
   },
