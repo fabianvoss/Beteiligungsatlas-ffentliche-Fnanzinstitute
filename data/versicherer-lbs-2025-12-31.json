@@ -1458,7 +1458,7 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Rheinische Sparkassen- und Giroverband mit 34 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
+        "value": "§ 3 Abs. 2 der Satzung nennt den exakten Stammkapitalanteil: der Rheinische Sparkassen- und Giroverband mit 34 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
@@ -1522,7 +1522,7 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
+        "value": "§ 3 Abs. 2 der Satzung nennt den exakten Stammkapitalanteil: der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
@@ -1593,7 +1593,7 @@
       },
       "quotePrecision": 1,
       "note": {
-        "value": "Satzung nennt exakten Anteil: der Landschaftsverband Rheinland mit 32 2/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
+        "value": "§ 3 Abs. 2 der Satzung nennt den exakten Stammkapitalanteil: der Landschaftsverband Rheinland mit 32 2/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst. § 14 Abs. 3 und § 16 der Satzung geben Ausschüttung bzw. Liquidationsvermögen im Verhältnis des Stammkapitals an die Gewährträger.",
         "evidence": [
           {
             "source": "versicherer-provinzial-prh-satzung-2020",
@@ -1615,7 +1615,7 @@
           }
         ]
       },
-      "open": "LVR nennt nominal 65.340 T€ und 32,67 %, Satzung exakt 32 2/3 %; kein auf ganze Euro abweichender Betrag aus der Rundungsangabe übernommen."
+      "open": "LVR nennt nominal 65.340 T€ und 32,67 %, § 3 Abs. 2 der Satzung exakt 32 2/3 % von 200 Mio. EUR (rechnerisch 65.333.333 1/3 EUR). Die Abweichung ist nicht allein durch Rundung des nominalen Betrags auf T€ erklärt. Kein nominaler Betrag übernommen; Konflikt offen."
     },
     {
       "id": "landschaftsverband-westfalen-lippe-westfaelisch-lippische-vermoegensverwaltung",
@@ -1694,7 +1694,8 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "quotePrecision": 1
     },
     {
       "id": "svwl-provinzial-holding",
@@ -1951,7 +1952,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "VöV-Unternehmensporträt 2025, Provinzial Konzernabschluss und Gruppen-SFCR 2025 sowie Einzelabschlüsse; gemeinsame ÖRAG/DA in Paket 3",
-      "reason": "Vier fehlende Erstversicherer, tatsächliche Zwischenholding Next, beide Landschaftsverbände und deren unmittelbare Beteiligungsträger neu. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Alte Bestandsfragmente sind in der Einarbeitung zu präzisieren; Gemeinschaftsunternehmen folgen in Paket 3.",
+      "reason": "Neun neue Identitäten (vier Erstversicherer, Next, PRH/WLV und zwei Landschaftsverbände), 13 unmittelbare Beziehungen unabhängig beleggeprüft und eingearbeitet. Elf Versicherer der 13 SFCR-Kerngruppenpositionen einschließlich PH, ÖRAG und DA; Next und OCC keine Versicherer. SGVSH-Quote bereits im Bestand, die übrigen drei PH-Aktionäre und alle drei PRH-Gewährträger ergänzt. Nominalbetrag LVR→PRH offen aufgrund Abweichung vom Satzungsanteil. Präzisierungen älterer Bestandsfragmente bei der abschließenden Aktivierung; Gemeinschaftsunternehmen folgen in Paket 3, PBG/OCC/Lippische Pensionsfonds gesondert #28.",
       "institutions": [
         "provinzial-holding",
         "provinzial-versicherung",
