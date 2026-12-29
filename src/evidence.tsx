@@ -1,3 +1,4 @@
+import { evidenceHref } from "./evidence-location.ts";
 import { ArrowUpRight } from "lucide-react";
 import { atlas, date } from "./model.ts";
 import type { Evidence, SourceConflict } from "./atlas.ts";
@@ -12,11 +13,7 @@ function Reference({
   referral: Evidence[number];
   asOf: string;
 }) {
-  const page =
-    referral.location.match(/PDF-S\. (\d+)/)?.[1] ??
-    source.url.match(/#page=(\d+)/)?.[1] ??
-    referral.location.match(/S\. (\d+)/)?.[1];
-  const href = page ? source.url.split("#")[0] + "#page=" + page : source.url;
+  const href = evidenceHref(source.url, referral.location);
   return (
     <article>
       <a href={href} target="_blank" rel="noopener noreferrer">
