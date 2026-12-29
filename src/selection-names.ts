@@ -11,6 +11,10 @@ import { focusRooms, placeTexts, type Want } from "./texts.ts";
 
 type Places = Map<string, Point>;
 
+// Several hundred members belong to the separate star-cloud design (#174).
+// Preserve the original divided circle until that design is implemented.
+const starCloudMembers = 200;
+
 /** Ask the place giver whether the dense ring leaves a room for the name.
  * If not, try moving only points that physically occupy that room, along
  * their own radius, retaining every previously placed neighbor name. */
@@ -24,7 +28,7 @@ export function namedCircle(
   measure: Measure,
 ) {
   const circle = split(members, space);
-  if (members.length <= 24) return circle;
+  if (members.length <= 24 || members.length >= starCloudMembers) return circle;
   const middle = {
     x: screen.width / 2,
     y: (screen.height - screen.foot) / 2,

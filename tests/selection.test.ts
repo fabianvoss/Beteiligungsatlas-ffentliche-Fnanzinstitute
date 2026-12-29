@@ -13,7 +13,7 @@ import { plexWidth } from "./plex-widths.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, overlaps, type Point, type Rect } from "../src/point.ts";
 import { Nets, type Chosen, type Selection } from "../src/selection.ts";
-import { outwardSides } from "../src/selection-names.ts";
+import { namedCircle, outwardSides } from "../src/selection-names.ts";
 import { membersOf, recordedLines, stepLines } from "../src/surroundings.ts";
 import { room, split } from "../src/circle.ts";
 import { graph, reversed } from "./graphs.ts";
@@ -300,4 +300,22 @@ test("Auch der Mittelpunkt eines Netzes mit 54 bis 69 Linien trägt seinen volls
       );
     assert.equal(new Set(wants.map(({ x, y }) => `${x},${y}`)).size, count + 1);
   }
+});
+
+test("Das Wolkennetz mit hunderten Mitgliedern behält bis #174 seinen ursprünglichen Kreis", () => {
+  const id = "Verband";
+  const ids = Array.from({ length: 205 }, (_, i) => `Ort ${i}`);
+  const stock = graph(
+    [id, ...ids],
+    ids.map((other) => [other, id]),
+  );
+  const screen = { ...phone, foot: 28 };
+  const measure = new Lettering(hyphenated, plexWidth);
+  const own = recordedLines(stock);
+  const sky = new Skies(stock, measure).for(screen);
+  const members = membersOf(stock, id, own);
+  const space = room(screen.width, screen.height - screen.foot, members.length);
+  const before = split(members, space);
+  const after = namedCircle(id, members, own, sky, space, screen, measure);
+  assert.deepEqual(after, before);
 });
