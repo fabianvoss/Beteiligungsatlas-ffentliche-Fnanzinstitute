@@ -36,17 +36,19 @@ const crowded = "svwl";
  * An institution of the whole sky, and a point so far beside it that is still
  * closer to it than to any other.
  */
-function lonely({ ids, picture, setting }: Stage, far: number) {
+function lonely({ stars, picture, setting }: Stage, far: number) {
   const { width, height } = setting;
-  const stars = ids.map((id) => ({ id, ...picture.look(id)! }));
-  for (const { id, x, y } of stars)
+  for (const { x, y } of stars) {
+    const hit = picture.hit({ x, y });
+    if (!hit || !("institution" in hit)) continue;
+    const others = stars.filter((star) => star.x !== x || star.y !== y);
     for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 8) {
       const on = { x: x + far * Math.cos(angle), y: y + far * Math.sin(angle) };
       if (on.x < 0 || on.y < 0 || on.x > width || on.y > height) continue;
-      const others = stars.filter((star) => star.id !== id);
       if (others.every((o) => Math.hypot(o.x - on.x, o.y - on.y) > far + 1))
-        return { id, on };
+        return { id: hit.institution, on };
     }
+  }
 }
 
 const scenarios = {

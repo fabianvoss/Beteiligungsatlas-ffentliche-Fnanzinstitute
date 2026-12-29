@@ -44,6 +44,8 @@ export class Stage {
   readonly ids: string[];
   /** What the map last reported at rest. */
   scene!: Scene;
+  /** Where the last picture shows a star. */
+  stars: Point[] = [];
   /** What the page would show as chosen now. */
   focus?: string;
   private last: Shown;
@@ -76,6 +78,11 @@ export class Stage {
         height,
       }));
       this.tell("Bild", [...layers, ...this.commands]);
+      this.stars = this.commands.flatMap(({ image, x, y, width }) =>
+        String(image).startsWith("Stern")
+          ? [{ x: +x! + +width! / 2, y: +y! + +width! / 2 }]
+          : [],
+      );
       this.commands = [];
       this.reply();
     });
