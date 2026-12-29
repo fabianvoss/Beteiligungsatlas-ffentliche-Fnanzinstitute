@@ -1,0 +1,41 @@
+name: Diagnostic solid line (temporary)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [common, baseline]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - run: |
+          cp tests/solid-line-diagnostic.spec.ts /tmp/solid-line-diagnostic.spec.ts
+          if [ "${{ matrix.version }}" = baseline ]; then
+            git checkout --detach 00fe882e8c688f28a8470ca29ddec8871d4e7746
+            cp /tmp/solid-line-diagnostic.spec.ts tests/solid-line-diagnostic.spec.ts
+          fi
+          git rev-parse HEAD
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - run: pnpm exec playwright test solid-line-diagnostic.spec --project=iPhone --workers=1 --reporter=list
+        env:
+          WEBKIT: "1"
+      - run: pnpm exec playwright test holdings.spec --grep "Um einen Versicherer" --project=iPhone --workers=1 --reporter=list
+        env:
+          WEBKIT: "1"
