@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften; P4e weitere zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen. P4e: Bei qards sind vier der sieben Halter bereits im Altbestand, drei weitere nur mit eigener undatierter Liste und Fusions-/Folgetagskontext; 31.12.2025-Quoten einschließlich der DSV-Zwischenkette nicht rückdatiert. SPM→Sparkassen Pensionsfonds sowie DSV/S-Payment→SRC und PAYONE-Holding→PAYONE sind nur aktuell oder unmittelbar nach Stichtag beziffert. Worldline-Konzernquoten sind keine unmittelbaren Rechtsinhaberquoten. OEV: zwei belegte Anteile 1,93 und 4,19 %, sieben Halter laut undatierter Liste; restliche Stichtagsquoten offen. Assistance partner, CYCO und Reha Assist weitere unmittelbare Halter und Kapitalbasis teilweise offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -471,6 +471,160 @@
       "title": "EURO Kartensysteme – girocard Scheme Management",
       "publisher": "EURO Kartensysteme GmbH",
       "url": "https://www.eurokartensysteme.de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-s-payment-impressum",
+      "title": "Impressum",
+      "publisher": "S-Payment GmbH",
+      "url": "https://www.s-payment.com/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-s-payment-profil",
+      "title": "Über uns",
+      "publisher": "S-Payment GmbH",
+      "url": "https://www.s-payment.com/ueber-uns.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-src-impressum",
+      "title": "Impressum",
+      "publisher": "SRC Security Research & Consulting GmbH",
+      "url": "https://src-gmbh.de/impressum/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-worldline-urd-2025",
+      "title": "Universal Registration Document 2025",
+      "publisher": "Worldline SA",
+      "url": "https://worldline.com/content/dam/worldline-shared/documents/legal/universal-registration-document/worldline-urd-2025-en.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-spm-profil",
+      "title": "Unternehmen",
+      "publisher": "S-PensionsManagement GmbH",
+      "url": "https://www.s-pension.de/unternehmen.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-spm-nachhaltigkeit",
+      "title": "Nachhaltigkeit",
+      "publisher": "S-PensionsManagement GmbH",
+      "url": "https://www.s-pension.de/unternehmen/nachhaltigkeit.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-oev-profil",
+      "title": "Über uns",
+      "publisher": "OEV Online Dienste GmbH",
+      "url": "https://oev-solutions.de/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-oev-gesellschafter",
+      "title": "Gesellschafter",
+      "publisher": "OEV Online Dienste GmbH",
+      "url": "https://oev-online.de/ueber-uns/gesellschafter/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-oevb-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Öffentliche Versicherung Braunschweig",
+      "url": "https://www.oeffentliche.de/dam/jcr%3A8d3cf04f-fae0-4ae8-a563-2bdf51dae54d/Gesch%C3%A4ftsbericht%202025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-da-profil",
+      "title": "Über uns",
+      "publisher": "Deutsche Assistance Versicherung AG",
+      "url": "https://www.deutsche-assistance.de/ueber_uns.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dav-gb-2023",
+      "title": "Geschäftsbericht 2023",
+      "publisher": "Deutsche Assistance Versicherung AG",
+      "url": "https://www.deutsche-assistance.de/dam/jcr%3A82867b17-0d4a-446f-882c-fc0a674a72ce/Geschaeftsbericht-Deutsche-Assistance-Versicherung-2023.pdf",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-assistance-partner-gesellschafter",
+      "title": "Gesellschafter",
+      "publisher": "assistance partner GmbH & Co. KG",
+      "url": "https://www.assistancepartner.de/gesellschafter",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-assistance-partner-impressum",
+      "title": "Impressum",
+      "publisher": "assistance partner GmbH & Co. KG",
+      "url": "https://www.assistancepartner.de/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-spm-impressum",
+      "title": "Anbieterkennung / Impressum",
+      "publisher": "S-PensionsManagement GmbH",
+      "url": "https://www.s-pension.de/impressum.html",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -3462,6 +3616,621 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "s-payment",
+      "short": "S-Payment",
+      "name": "S-Payment GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-s-payment-impressum",
+          "location": "Impressum",
+          "extract": "S-Payment GmbH"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Payment GmbH · 100 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "qards GmbH · 12,03 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "SRC Security Research & Consulting GmbH · 22,5 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "Worldline PAYONE Holding GmbH · 40 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-s-payment-impressum",
+            "location": "Impressum",
+            "extract": "S-Payment GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "verbund-s-payment-profil",
+            "location": "Kontakt",
+            "extract": "Stuttgart (Hauptsitz)"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "bayern-card-services-beteiligungs-kg",
+      "short": "Bayern Card-Services Beteiligung",
+      "name": "Bayern Card-Services Beteiligungs GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+        }
+      ],
+      "context": [
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung 23.07.2024",
+          "extract": "Anteilseigner der qards GmbH sind zu 26,086 Prozent die Deutsche Kreditbank AG (DKB) sowie zu 25,982 Prozent die Bayern Card-Services Beteiligungs GmbH & Co. KG",
+          "asOf": "2024-07-23"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"]
+    },
+    {
+      "id": "foerderungsgesellschaft-svn",
+      "short": "Förderungsgesellschaft SVN",
+      "name": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "src-security-research",
+      "short": "SRC",
+      "name": "SRC Security Research & Consulting GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-src-impressum",
+          "location": "Impressum",
+          "extract": "SRC Security Research & Consulting GmbH"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "SRC Security Research & Consulting GmbH · 22,5 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-src-impressum",
+            "location": "Impressum",
+            "extract": "SRC Security Research & Consulting GmbH"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bonn",
+        "evidence": [
+          {
+            "source": "verbund-src-impressum",
+            "location": "Impressum",
+            "extract": "Bonn"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "worldline-payone-holding",
+      "short": "Worldline PAYONE Holding",
+      "name": "Worldline PAYONE Holding GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 302 (PDF-S. 302) · Note 21 · Main entities part of scope of consolidation as of December 31, 2025",
+          "extract": "Worldline PAYONE Holding GmbH · Germany · Global integration · 60%",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "Worldline PAYONE Holding GmbH · 40 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "PAYONE GmbH · 100 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-worldline-urd-2025",
+            "location": "S. 302 (PDF-S. 302) · Note 21 · Main entities part of scope of consolidation as of December 31, 2025",
+            "extract": "Worldline PAYONE Holding GmbH · Germany · Global integration · 60%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "payone",
+      "short": "PAYONE",
+      "name": "PAYONE GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+          "extract": "Payone GmbH is a limited liability company incorporated and existing under the laws of Germany with a share capital of € 28,786, having its registered office at Lyoner Strasse 15, 60528, Frankfurt am Main, Germany"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+          "extract": "The Company holds indirectly 60% of PAYONE GmbH’s share capital and voting rights.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+          "extract": "Payone GmbH is a limited liability company incorporated and existing under the laws of Germany with a share capital of € 28,786, having its registered office at Lyoner Strasse 15, 60528, Frankfurt am Main, Germany"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-worldline-urd-2025",
+            "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+            "extract": "Payone GmbH is a limited liability company incorporated and existing under the laws of Germany with a share capital of € 28,786, having its registered office at Lyoner Strasse 15, 60528, Frankfurt am Main, Germany"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Frankfurt am Main",
+        "evidence": [
+          {
+            "source": "verbund-worldline-urd-2025",
+            "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+            "extract": "Payone GmbH is a limited liability company incorporated and existing under the laws of Germany with a share capital of € 28,786, having its registered office at Lyoner Strasse 15, 60528, Frankfurt am Main, Germany"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "sparkassen-pensionsfonds",
+      "short": "Sparkassen Pensionsfonds",
+      "name": "Sparkassen Pensionsfonds AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-spm-profil",
+          "location": "Sparkassen Pensionsfonds AG",
+          "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+        },
+        {
+          "source": "verbund-spm-impressum",
+          "location": "Anbieterkennung / Impressum · Sparkassen Pensionsfonds AG",
+          "extract": "Handelsregister Köln HRB 62141"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-spm-nachhaltigkeit",
+          "location": "Angaben gemäß Verordnung (EU) Nr. 2019/2088 (Stand: 21.12.2023)",
+          "extract": "Die Sparkassen Pensionskasse AG (LEI: 967600DX5Z4YBX4KWE43) und die Sparkassen Pensionsfonds AG (LEI: 967600CRH5V9PTM0J223) sind als Einrichtungen der betrieblichen Altersversorgung sogenannte Finanzmarktteilnehmer",
+          "asOf": "2023-12-21"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 479 (PDF-S. 479) · Töchter und Beteiligungen der DekaBank (Stand: 1. März 2026)",
+          "extract": "Sparkassen Pensionsfonds AG, Köln · 50,0 %",
+          "asOf": "2026-03-01"
+        }
+      ],
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "verbund-spm-profil",
+            "location": "Sparkassen Pensionsfonds AG",
+            "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "verbund-spm-impressum",
+            "location": "Anbieterkennung / Impressum · Sparkassen Pensionsfonds AG",
+            "extract": "Handelsregister Köln HRB 62141"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oev-online-dienste",
+      "short": "OEV",
+      "name": "OEV Online Dienste GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-oev-profil",
+          "location": "Über uns",
+          "extract": "Die OEV Online Dienste GmbH ist ein gemeinsames Unternehmen der Gruppe öffentlicher Versicherer im Verbund mit den Sparkassen."
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "1,93 % OEV Online Dienste GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter (Transkription)",
+          "extract": "Versicherungskammer Bayern · SV SparkassenVersicherung Gebäudeversicherung AG · Provinzial Versicherung Aktiengesellschaft · Provinzial Holding Aktiengesellschaft · VöV Rückversicherung KöR · Provinzial Nord Brandkasse AG · Öffentliche Sachversicherung Braunschweig · Sparkassen-Versicherung Sachsen (S.V. Holding AG) · ÖRAG Rechtschutzversicherungs-Aktiengesellschaft"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-oev-profil",
+            "location": "Über uns",
+            "extract": "Die OEV Online Dienste GmbH ist ein gemeinsames Unternehmen der Gruppe öffentlicher Versicherer im Verbund mit den Sparkassen."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "verbund-oev-profil",
+            "location": "Über uns",
+            "extract": "Sitz der Gesellschaft ist Düsseldorf."
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "deutsche-assistance-service",
+      "short": "Deutsche Assistance Service",
+      "name": "Deutsche Assistance Service GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % Deutsche Assistance Service GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-da-profil",
+          "location": "Über uns",
+          "extract": "Als Dienstleister für die öffentlichen Versicherer und die S-Finanzgruppe kümmern sich die Mitarbeitenden bei der Deutschen Assistance Service Gesellschaft um die Versicherten"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % Deutsche Assistance Service GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "Deutsche Assistance Service GmbH, Düsseldorf² · 100 · 4.627 · -5.829",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "da-shared-service",
+      "short": "DA Shared Service",
+      "name": "DA Shared Service GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % DA Shared Service GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dav-gb-2023",
+          "location": "S. 15 (PDF-S. 15) · Tochterunternehmen",
+          "extract": "Als Orchestrator und Realisierungspartner entwickelt und bedient die DA Shared Service GmbH zentrale Themen für und im Verbund der öffentlichen Versicherer.",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % DA Shared Service GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "DA Shared Service GmbH, Düsseldorf² · 100 · 945 · -682",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "cyco-cyber-competence",
+      "short": "CYCO",
+      "name": "CYCO Cyber Competence Center GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "66 % CYCO Cyber Competence Center GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dav-gb-2023",
+          "location": "S. 15 (PDF-S. 15) · Tochterunternehmen",
+          "extract": "Sie bietet den öffentlichen Versicherern und der Sparkassen-Finanzgruppe somit ganzheitliche Unterstützung im Bereich der Cyber-Risiken",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "66 % CYCO Cyber Competence Center GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "CYCO Cyber Competence Center GmbH, Hannover1 · 66 · -1.843 · -388",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "reha-assist",
+      "short": "Reha Assist",
+      "name": "Reha Assist GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "71 % Reha Assist GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dav-gb-2023",
+          "location": "S. 15 (PDF-S. 15) · Tochterunternehmen",
+          "extract": "Die Reha Assist GmbH mit Sitz in Arnsberg hat sich mit ihren Rehabilitations-Dienstleistungen auf die Betreuung von Unfallopfern und Schwerkranken spezialisiert.",
+          "asOf": "2023-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "71 % Reha Assist GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Arnsberg",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "Reha Assist GmbH, Arnsberg¹ · 71 · -1.843 · -1.141",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "assistance-partner",
+      "short": "assistance partner",
+      "name": "assistance partner GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "12,5 % assistance partner GmbH & Co. KG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-assistance-partner-impressum",
+          "location": "Impressum",
+          "extract": "assistance partner GmbH & Co. KG"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-assistance-partner-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "assistance partner ist ein Joint Venture von sieben Notrufgesellschaften führender Versicherungskonzerne."
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "12,5 % assistance partner GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "verbund-assistance-partner-impressum",
+            "location": "Impressum",
+            "extract": "HRA: 79707, München"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "assistance-partner-verwaltung",
+      "short": "assistance partner Verwaltung",
+      "name": "assistance partner Verwaltungs-GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % assistance partner Verwaltungs-GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-assistance-partner-impressum",
+          "location": "Impressum",
+          "extract": "Komplementär: assistance partner Verwaltungs-GmbH, München"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % assistance partner Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "verbund-assistance-partner-impressum",
+            "location": "Impressum",
+            "extract": "Komplementär: assistance partner Verwaltungs-GmbH, München"
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -6412,6 +7181,402 @@
           }
         ]
       }
+    },
+    {
+      "id": "dsv-s-payment",
+      "source": "dsv",
+      "target": "s-payment",
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Payment GmbH · 100 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Eigene Gruppenstruktur am 01.01.2026, am 31.12.2025 nicht ausdrücklich bezifferte unmittelbare Rechtsbeziehung."
+    },
+    {
+      "id": "s-payment-qards",
+      "source": "s-payment",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "S-Payment GmbH (DSV-Gruppe) beteiligt mit 12,031 Prozent"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "qards GmbH · 12,03 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Eigener undatierter 12,031-%-Stand und DSV-Grafik vom Folgetag (12,03 %), kein ausdrücklich stichtagsbezogener Kapitalbeleg."
+    },
+    {
+      "id": "bayern-card-services-qards",
+      "source": "bayern-card-services-beteiligungs-kg",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+        },
+        {
+          "source": "sl-qards-dkb-2024",
+          "location": "Pressemitteilung 23.07.2024",
+          "extract": "Anteilseigner der qards GmbH sind zu 26,086 Prozent die Deutsche Kreditbank AG (DKB) sowie zu 25,982 Prozent die Bayern Card-Services Beteiligungs GmbH & Co. KG",
+          "asOf": "2024-07-23"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Fusion 2024 und aktuelle undatierte Liste: 25,982 %; taggenaue Quote nicht bestätigt."
+    },
+    {
+      "id": "foerderungsgesellschaft-svn-qards",
+      "source": "foerderungsgesellschaft-svn",
+      "target": "qards",
+      "context": [
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Halterliste 8,957 %, kein Stichtagsanteil ausdrücklich belegt."
+    },
+    {
+      "id": "s-payment-src",
+      "source": "s-payment",
+      "target": "src-security-research",
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "SRC Security Research & Consulting GmbH · 22,5 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "DSV-Grafik am 01.01.2026; unmittelbare Rechtsinhaberschaft zum Stichtag nicht ausdrücklich belegt."
+    },
+    {
+      "id": "s-payment-worldline-holding",
+      "source": "s-payment",
+      "target": "worldline-payone-holding",
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "Worldline PAYONE Holding GmbH · 40 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Eigenes DSV-Organigramm am 01.01.2026, taggenaue direkte Rechtsbeziehung nicht ausdrücklich. Worldline-Konzern 60 % nicht als unmittelbarer Gegenanteil angesetzt."
+    },
+    {
+      "id": "worldline-holding-payone",
+      "source": "worldline-payone-holding",
+      "target": "payone",
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "PAYONE GmbH · 100 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+          "extract": "The Company holds indirectly 60% of PAYONE GmbH’s share capital and voting rights.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Worldline-Konzern weist zum 31.12.2025 60 % indirekt aus. DSV-Grafik vom 01.01.2026 weist Holding→PAYONE100 % aus; keine ungekennzeichnete Rückdatierung."
+    },
+    {
+      "id": "spm-sparkassen-pensionsfonds",
+      "source": "s-pensionsmanagement",
+      "target": "sparkassen-pensionsfonds",
+      "context": [
+        {
+          "source": "verbund-spm-profil",
+          "location": "Sparkassen Pensionsfonds AG",
+          "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 479 (PDF-S. 479) · Töchter und Beteiligungen der DekaBank (Stand: 1. März 2026)",
+          "extract": "Sparkassen Pensionsfonds AG, Köln · 50,0 %",
+          "asOf": "2026-03-01"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Heutige eigene 100-%-Tochterstellung und Deka 50 % direkt oder indirekt zum 01.03.2026; keine eindeutige stichtagsbezogene unmittelbare Quote."
+    },
+    {
+      "id": "oerag-oev-online",
+      "source": "oerag",
+      "target": "oev-online-dienste",
+      "quote": {
+        "value": 193,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "1,93 % OEV Online Dienste GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oevb-sach-oev-online",
+      "source": "oevb-sach",
+      "target": "oev-online-dienste",
+      "quote": {
+        "value": 419,
+        "evidence": [
+          {
+            "source": "verbund-oevb-gb-2025",
+            "location": "S. 132 (PDF-S. 132) · Angaben zur Bilanz · Anteilsbesitz",
+            "extract": "OEV Online Dienste GmbH · 4,19% · 2024 · 610.196,80 · 3.446.220,96 · 109.813,92",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dav-deutsche-assistance-service",
+      "source": "deutsche-assistance-versicherung",
+      "target": "deutsche-assistance-service",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % Deutsche Assistance Service GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "Deutsche Assistance Service GmbH, Düsseldorf² · 100 · 4.627 · -5.829",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "dav-da-shared-service",
+      "source": "deutsche-assistance-versicherung",
+      "target": "da-shared-service",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % DA Shared Service GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "DA Shared Service GmbH, Düsseldorf² · 100 · 945 · -682",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "dav-cyco",
+      "source": "deutsche-assistance-versicherung",
+      "target": "cyco-cyber-competence",
+      "quote": {
+        "value": 6600,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "66 % CYCO Cyber Competence Center GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "CYCO Cyber Competence Center GmbH, Hannover1 · 66 · -1.843 · -388",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "dav-reha-assist",
+      "source": "deutsche-assistance-versicherung",
+      "target": "reha-assist",
+      "quote": {
+        "value": 7100,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "71 % Reha Assist GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "Reha Assist GmbH, Arnsberg¹ · 71 · -1.843 · -1.141",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "deutsche-assistance-service-assistance-partner",
+      "source": "deutsche-assistance-service",
+      "target": "assistance-partner",
+      "quote": {
+        "value": 1250,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "12,5 % assistance partner GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "assistance-partner-assistance-partner-verwaltung",
+      "source": "assistance-partner",
+      "target": "assistance-partner-verwaltung",
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % assistance partner Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "vkb-oev-online",
+      "source": "vkb",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Versicherungskammer Bayern"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "sv-gebaeude-oev-online",
+      "source": "sv-gebaeude",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "SV SparkassenVersicherung Gebäudeversicherung AG"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "provinzial-versicherung-oev-online",
+      "source": "provinzial-versicherung",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Provinzial Versicherung Aktiengesellschaft"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "provinzial-holding-oev-online",
+      "source": "provinzial-holding",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Provinzial Holding Aktiengesellschaft"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "voev-rueck-oev-online",
+      "source": "voev-rueck",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "VöV Rückversicherung KöR"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "provinzial-nord-brandkasse-oev-online",
+      "source": "provinzial-nord-brandkasse",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Provinzial Nord Brandkasse AG"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
+    },
+    {
+      "id": "sv-holding-dresden-oev-online",
+      "source": "sv-holding-dresden",
+      "target": "oev-online-dienste",
+      "context": [
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter",
+          "extract": "Sparkassen-Versicherung Sachsen (S.V. Holding AG)"
+        }
+      ],
+      "capitalParticipation": { "value": true, "evidence": [] },
+      "open": "Undatierte eigene Gesellschafterliste; unmittelbare Rechtsinhaberschaft und Quote ausdrücklich zum Stichtag nicht nachgewiesen."
     }
   ],
   "coverage": [
@@ -7346,6 +8511,136 @@
           "source": "verbund-aka-annual-report-2025",
           "location": "S. 63 (PDF-S. 63) · Balance sheet · Liabilities and equity",
           "extract": "a) Paid up capital · 20,500,000.00 · 20,500",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Zentrale Zahlungsverkehrs-, Pensions- und Versicherungsdienstleister",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "DSV-Gruppenstruktur 01.01.2026, qards eigene Halterliste, DKB 2025, ÖRAG SFCR 2025, OEV und SPM eigene Profile",
+      "reason": "Zentrale Gesellschaften und nachweisbare 2025er unmittelbare Direktbeziehungen erfasst. qards-Stichtagsquoten und weitere Zahlungsverkehrs-/Pensionsfonds-Ketten sowie sieben OEV-Halter bleiben offen; historische, undatierte und Folgetagsangaben nur Kontext.",
+      "institutions": [
+        "s-payment",
+        "bayern-card-services-beteiligungs-kg",
+        "foerderungsgesellschaft-svn",
+        "qards",
+        "src-security-research",
+        "worldline-payone-holding",
+        "payone",
+        "sparkassen-pensionsfonds",
+        "oev-online-dienste",
+        "deutsche-assistance-service",
+        "da-shared-service",
+        "cyco-cyber-competence",
+        "reha-assist",
+        "assistance-partner",
+        "assistance-partner-verwaltung"
+      ],
+      "evidence": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Payment GmbH · 100 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+        },
+        {
+          "source": "sl-qards-ueber",
+          "location": "Eigentümerstruktur & Aufsichtsrat",
+          "extract": "S-Payment GmbH (DSV-Gruppe) beteiligt mit 12,031 Prozent"
+        },
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 302 (PDF-S. 302) · Note 21 · Main entities part of scope of consolidation as of December 31, 2025",
+          "extract": "Worldline PAYONE Holding GmbH · Germany · Global integration · 60%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-worldline-urd-2025",
+          "location": "S. 496 (PDF-S. 496) · F.5.1 Important subsidiaries",
+          "extract": "The Company holds indirectly 60% of PAYONE GmbH’s share capital and voting rights.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-spm-profil",
+          "location": "Sparkassen Pensionsfonds AG",
+          "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 479 (PDF-S. 479) · Töchter und Beteiligungen der DekaBank (Stand: 1. März 2026)",
+          "extract": "Sparkassen Pensionsfonds AG, Köln · 50,0 %",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "verbund-oev-profil",
+          "location": "Über uns",
+          "extract": "Die OEV Online Dienste GmbH ist ein gemeinsames Unternehmen der Gruppe öffentlicher Versicherer im Verbund mit den Sparkassen."
+        },
+        {
+          "source": "verbund-oev-gesellschafter",
+          "location": "Gesellschafter (Transkription)",
+          "extract": "Versicherungskammer Bayern · SV SparkassenVersicherung Gebäudeversicherung AG · Provinzial Versicherung Aktiengesellschaft · Provinzial Holding Aktiengesellschaft · VöV Rückversicherung KöR · Provinzial Nord Brandkasse AG · Öffentliche Sachversicherung Braunschweig · Sparkassen-Versicherung Sachsen (S.V. Holding AG) · ÖRAG Rechtschutzversicherungs-Aktiengesellschaft"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "1,93 % OEV Online Dienste GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-oevb-gb-2025",
+          "location": "S. 132 (PDF-S. 132) · Angaben zur Bilanz · Anteilsbesitz",
+          "extract": "OEV Online Dienste GmbH · 4,19% · 2024 · 610.196,80 · 3.446.220,96 · 109.813,92",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % Deutsche Assistance Service GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % DA Shared Service GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "66 % CYCO Cyber Competence Center GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "71 % Reha Assist GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "12,5 % assistance partner GmbH & Co. KG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % assistance partner Verwaltungs-GmbH",
           "asOf": "2025-12-31"
         }
       ]
