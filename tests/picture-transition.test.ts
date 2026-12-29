@@ -76,7 +76,12 @@ function pictureOf(t: TestContext, focus = "nordlb") {
     flush();
     return scene;
   };
-  return { picture, at, flush, scene: () => scene };
+  const sky = () => {
+    picture.show({ recorded, own: [] }, "opening");
+    flush();
+    return scene;
+  };
+  return { picture, at, flush, sky, scene: () => scene };
 }
 
 const symbols = (s: Scene) =>
@@ -189,10 +194,10 @@ test("Auch zwischen Himmel und Netz bleibt Platz für Zeichen und Namen", (t) =>
 test("Die SV Holding Stuttgart bleibt beim stufenweisen Heranzoomen auffindbar", (t) => {
   const focus = "sv-holding-stuttgart";
   const { picture, at, flush, scene } = pictureOf(t, focus);
-  at(1.599999);
+  at(1.250001);
   for (const zoom of [
-    1.599999, 1.65, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8,
-    2.9, 2.95, 3.000001,
+    1.250001, 1.3, 1.4, 1.5, 1.599999, 1.65, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3,
+    2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.95, 3.000001,
   ]) {
     picture.move(zoom / picture.place().zoom, { x: 393 / 2, y: 566 / 2 });
     flush();
@@ -204,4 +209,34 @@ test("Die SV Holding Stuttgart bleibt beim stufenweisen Heranzoomen auffindbar",
       "selected hit at " + zoom,
     );
   }
+});
+
+test("Die Auswahl behält beim Lösen ihren Namen, auch wenn Knotenpunkte Platz machen", (t) => {
+  const focus = "sv-holding-stuttgart";
+  const { picture, at, flush, scene } = pictureOf(t, focus);
+  const before = at(1.250001);
+  const selected = before.institutions.find((i) => i.id === focus)!;
+  assert.ok(selected?.name);
+  assert.equal(before.focus, focus);
+  picture.move(1.249999 / picture.place().zoom, { x: 393 / 2, y: 566 / 2 });
+  flush();
+  assert.equal(scene().focus, undefined);
+  sameNames(before, scene());
+  const after = scene().institutions.find((i) => i.id === focus)!;
+  assert.ok(after?.name);
+  const hit = picture.hit(after);
+  assert.ok(hit && "institution" in hit && hit.institution === focus);
+});
+
+test("Die Gesamtansicht vergibt wieder die normalen Plätze", (t) => {
+  const { picture, at, flush, sky, scene } = pictureOf(
+    t,
+    "sv-holding-stuttgart",
+  );
+  const ordinary = sky();
+  at(1.250001);
+  picture.move(1 / picture.place().zoom, { x: 393 / 2, y: 566 / 2 });
+  flush();
+  assert.equal(scene().focus, undefined);
+  sameNames(ordinary, scene());
 });

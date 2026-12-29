@@ -461,35 +461,42 @@ function inSky(all: readonly Want[], board: Board): Given {
     if (keepChosen)
       for (let side = 8; side < 16; side++)
         if (!order.includes(side)) order.push(side);
-    for (const width of widths) {
-      const block = measure.block(want.id, want.rows, width);
-      const labelOf = sizes
-        .get(want)!
-        .map((size, i) =>
-          labelAt(at(want, i), Math.max(star, size / 2), block),
-        );
-      for (const side of order) {
-        const room = labelOf.map((of) => of(side));
-        if (!board.inside(room[0]) || !board.free(...room)) continue;
-        // Slanting beside it, a name reaches into the corner of its own symbol.
-        const isOther = (other: Want) => other !== want;
-        const hidden = stars.cover(room, isOther)
-          ? [...stars.near(room)].filter(
-              (other) => isOther(other) && meet(room, roomOf(other)),
-            )
-          : [];
-        const firm = (other: Want) =>
-          !over ||
-          settled.has(other) ||
-          (least(other) &&
-            meet(
-              room,
-              room.map((_, i) => square(at(other, i), hubStar)),
-            ));
-        if (hidden.some(firm)) continue;
-        if (best && hidden.length) continue;
-        best = { side, room, hidden };
-        if (!hidden.length) break;
+    // Only the chosen name may make the largest stars give way, and
+    // only after every ordinary room has failed. Their centers remain hit
+    // targets; the temporary symbol size is still bounded by real room.
+    for (const firstOfAll of keepChosen ? [false, true] : [false]) {
+      for (const width of widths) {
+        const block = measure.block(want.id, want.rows, width);
+        const labelOf = sizes
+          .get(want)!
+          .map((size, i) =>
+            labelAt(at(want, i), Math.max(star, size / 2), block),
+          );
+        for (const side of order) {
+          const room = labelOf.map((of) => of(side));
+          if (!board.inside(room[0]) || !board.free(...room)) continue;
+          // Slanting beside it, a name reaches into the corner of its own symbol.
+          const isOther = (other: Want) => other !== want;
+          const hidden = stars.cover(room, isOther)
+            ? [...stars.near(room)].filter(
+                (other) => isOther(other) && meet(room, roomOf(other)),
+              )
+            : [];
+          const firm = (other: Want) =>
+            !over ||
+            settled.has(other) ||
+            (!firstOfAll &&
+              least(other) &&
+              meet(
+                room,
+                room.map((_, i) => square(at(other, i), hubStar)),
+              ));
+          if (hidden.some(firm)) continue;
+          if (best && hidden.length) continue;
+          best = { side, room, hidden };
+          if (!hidden.length) break;
+        }
+        if (best) break;
       }
       if (best) break;
     }

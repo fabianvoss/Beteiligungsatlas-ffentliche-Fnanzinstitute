@@ -8,6 +8,8 @@ import {
   omitted,
   sampleWayIds,
   waySurvey,
+  calculatedLineCount,
+  indirectShareLabels,
 } from "./stock.ts";
 import { graph, grown, stressCount } from "./graphs.ts";
 
@@ -115,4 +117,48 @@ test("Die Weg-Stichprobe rechnet jede Ansicht je Institution nur einmal und beh�
   });
   assert.equal(assets, 2);
   assert.equal(influence, 2);
+});
+
+test("Die Zahl der Linien schließt auch einen Träger ohne offene Quote ein", () => {
+  const net = loadAtlas(example);
+  const a = net.assetsNet("Bank A");
+  const i = net.influenceNet("Bank A");
+  // A closed supported line still has an accessible button, without a figure.
+  const closed = {
+    id: "closed",
+    source: "Verband",
+    target: "Bank A",
+    open: false,
+  };
+  const views = {
+    assetsNet: () => ({ ...a, supported: [closed] }),
+    influenceNet: () => ({
+      ...i,
+      supported: [closed, { ...closed, id: "second" }],
+    }),
+  };
+  assert.equal(calculatedLineCount(views, "Bank A", "Vermögen"), 2);
+  assert.equal(calculatedLineCount(views, "Bank A", "Einfluss"), 3);
+});
+
+test("Das Profil nennt jede mittelbare Beteiligung einschließlich beider Richtungen", () => {
+  const net = loadAtlas(example);
+  const chains = {
+    capitalChains: () => ({
+      holders: [
+        { id: "Land", indirect: true },
+        { id: "Holding", indirect: false },
+      ],
+      investments: [
+        { id: "Land", indirect: true },
+        { id: "Bank B", indirect: true },
+      ],
+    }),
+    profile: net.profile,
+  };
+  assert.deepEqual(indirectShareLabels(chains, "Bank A"), [
+    "Bank B",
+    "Land",
+    "Land",
+  ]);
 });

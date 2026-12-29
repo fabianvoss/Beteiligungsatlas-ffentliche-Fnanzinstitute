@@ -132,3 +132,26 @@ export function waySurvey(atlas: Pick<Atlas, "assetsNet" | "influenceNet">) {
     return result;
   };
 }
+
+/** One accessible line per calculated stake or supporting relationship. */
+export function calculatedLineCount(
+  atlas: Pick<Atlas, "assetsNet" | "influenceNet">,
+  id: string,
+  sight: "Einfluss" | "Vermögen",
+) {
+  const net =
+    sight === "Einfluss" ? atlas.influenceNet(id) : atlas.assetsNet(id);
+  return net.stakes.length + net.supported.length;
+}
+
+/** All indirect profile rows, including a holder who is also an investment. */
+export function indirectShareLabels(
+  atlas: Pick<Atlas, "capitalChains" | "profile">,
+  id: string,
+) {
+  const { holders, investments } = atlas.capitalChains(id);
+  return [...holders, ...investments]
+    .filter((other) => other.indirect)
+    .map((other) => atlas.profile(other.id).short)
+    .sort();
+}

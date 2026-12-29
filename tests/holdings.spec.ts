@@ -14,7 +14,11 @@ import {
 import { pathToFileURL } from "node:url";
 import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
-import { assetExpectation, institutionId } from "./stock.ts";
+import {
+  assetExpectation,
+  indirectShareLabels,
+  institutionId,
+} from "./stock.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -235,9 +239,42 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
     0,
   );
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await expect(
-    panel.getByRole("button", { name: "VöV Rück" }).first(),
-  ).toBeVisible();
+  const expected = indirectShareLabels(
+    atlas,
+    institutionId(atlas, "Sparkasse Hannover"),
+  );
+  const voev = institutionId(atlas, "VöV Rück");
+  const incoming = atlas.graph.relationships.filter((r) => r.target === voev);
+  expect(incoming.length).toBeGreaterThan(0);
+  // A nominal membership without a capital right is not a capital chain.
+  if (
+    incoming.every((r) => r.bp === null && r.kinds.includes("Mitgliedschaft"))
+  )
+    expect(expected).not.toContain("VöV Rück");
+  else {
+    expect(incoming.some((r) => r.bp !== null)).toBe(true);
+    expect(expected).toContain("VöV Rück");
+  }
+  const indirect = panel.getByRole("region", {
+    name: "Mittelbare Beteiligungen",
+  });
+  const voevRow = indirect.getByRole("button", { name: /^VöV Rück/ });
+  if (expected.includes("VöV Rück"))
+    await expect(voevRow.first()).toBeVisible();
+  else await expect(voevRow).toHaveCount(0);
+  await expect
+    .poll(async () =>
+      (
+        await indirect
+          .locator(".share-row")
+          .evaluateAll((rows) =>
+            rows.map(
+              (row) => row.querySelector("span")?.firstChild?.textContent ?? "",
+            ),
+          )
+      ).sort(),
+    )
+    .toEqual(expected);
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
