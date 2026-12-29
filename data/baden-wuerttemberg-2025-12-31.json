@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – alle 50 Sparkassen erfasst, Förderinstitute in Recherche; nicht aktiviert.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen und Förder-/Garantiegesellschaften erfasst, weitere LBBW- und Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -905,6 +905,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-bb-mbg-2025",
+      "title": "Geschäftsbericht 2025 Bürgschaftsbank und MBG Baden-Württemberg",
+      "publisher": "Bürgschaftsbank Baden-Württemberg und MBG Baden-Württemberg",
+      "url": "https://bw.ermoeglicher.de/media/documents/GB_2025_Web_002.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -14520,6 +14531,401 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8330, Satzart 40",
             "extract": "08417 · Zollernalbkreis · Balingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buergschaftsbank-baden-wuerttemberg",
+      "name": "Bürgschaftsbank Baden-Württemberg Gesellschaft mit beschränkter Haftung",
+      "short": "Bürgschaftsbank Baden-Württemberg",
+      "kind": "Bank",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "bw-bb-mbg-2025",
+          "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+          "extract": "Bürgschaftsbank Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+            "extract": "Bürgschaftsbank Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+            "extract": "Bürgschaftsbank Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2400000000",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 77 (PDF-S. 77) · Passiva",
+            "extract": "a) gezeichnetes Kapital · 24.000.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 77 (PDF-S. 77) · Passiva",
+            "extract": "a) gezeichnetes Kapital · 24.000.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mbg-baden-wuerttemberg",
+      "name": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung",
+      "short": "MBG Baden-Württemberg",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "bw-bb-mbg-2025",
+          "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "359183100",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 109 (PDF-S. 109) · Passiva",
+            "extract": "I. Gezeichnetes Kapital · 3.591.831,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 109 (PDF-S. 109) · Passiva",
+            "extract": "I. Gezeichnetes Kapital · 3.591.831,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-handwerk-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG Handwerk BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199",
+          "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,76",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199",
+            "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,76",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199",
+            "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-handel-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG Handel BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198",
+          "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,14",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198",
+            "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,14",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198",
+            "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-industrie-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG Industrie, Verkehr, Gastgewerbe BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196",
+          "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 15,28",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196",
+            "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 15,28",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196",
+            "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 15,28",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-freie-berufe-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG Freie Berufe BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195",
+          "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,76",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-bb-mbg-2025",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter",
+          "extract": "Bürgschaftsbank Baden-Württemberg GmbH, treuhänderisch für den LFB Landesverband der Freien Berufe Baden-Württemberg e. V.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195",
+            "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,76",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195",
+            "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-gartenbau-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG Gartenbau BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197",
+          "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,50",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197",
+            "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197",
+            "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kgg-allgemein-baden-wuerttemberg",
+      "name": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH",
+      "short": "KGG allgemein BW",
+      "kind": "Gesellschaft",
+      "structure": "teilweise",
+      "identity": [
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
+          "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
+            "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
+            "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -36299,6 +36705,538 @@
         ]
       },
       "open": "Aktueller Gesamtanteil 2025 nicht im gekürzten Jahresabschluss gefunden."
+    },
+    {
+      "id": "lbbw-kgg-handwerk-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-handwerk-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 87 (PDF-S. 87) · Gesellschafter Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199",
+            "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 976,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199",
+            "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-handwerk-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-handwerk-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 87 (PDF-S. 87) · Gesellschafter Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-handwerk-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-handwerk-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft des Handwerks Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbbw-kgg-handel-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-handel-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 88 (PDF-S. 88) · Gesellschafter Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198",
+            "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 914,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198",
+            "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 9,14",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-handel-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-handel-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 88 (PDF-S. 88) · Gesellschafter Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-handel-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-handel-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft des Handels Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbbw-kgg-industrie-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-industrie-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 89 (PDF-S. 89) · Gesellschafter Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196",
+            "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 15,28",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 1528,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196",
+            "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 15,28",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-industrie-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-industrie-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 89 (PDF-S. 89) · Gesellschafter Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-industrie-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-industrie-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft der Industrie, des Verkehrsgewerbes und des Gastgewerbes Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbbw-kgg-freie-berufe-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-freie-berufe-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 90 (PDF-S. 90) · Gesellschafter Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195",
+            "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 476,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195",
+            "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,76",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-freie-berufe-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-freie-berufe-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 90 (PDF-S. 90) · Gesellschafter Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-freie-berufe-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-freie-berufe-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft der Freien Berufe Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbbw-kgg-gartenbau-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-gartenbau-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 91 (PDF-S. 91) · Gesellschafter Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197",
+            "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 450,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197",
+            "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 4,50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-gartenbau-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-gartenbau-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 91 (PDF-S. 91) · Gesellschafter Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-gartenbau-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-gartenbau-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft des Gartenbaues Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbbw-kgg-allgemein-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "kgg-allgemein-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 91 (PDF-S. 91) · Gesellschafter Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
+            "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152",
+            "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH · Stuttgart · 20,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-kgg-allgemein-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "kgg-allgemein-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 91 (PDF-S. 91) · Gesellschafter Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "kgg-allgemein-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "source": "kgg-allgemein-baden-wuerttemberg",
+      "target": "buergschaftsbank-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 86 (PDF-S. 86) · Gesellschafter",
+            "extract": "Kreditgarantiegemeinschaft in Baden-Württemberg Verwaltungs-GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote am 31.12.2025 nicht aus dem gekürzten Geschäftsbericht oder öffentlich zugänglichen Primärquellen ermittelt."
+    },
+    {
+      "id": "lbank-mbg-baden-wuerttemberg",
+      "source": "lbank",
+      "target": "mbg-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 117 (PDF-S. 117) · Gesellschafter",
+            "extract": "Landeskreditbank Baden-Württemberg -Förderbank",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 (PDF-S. 219) · Anteilbesitz Nr. 20",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg GmbH · Stuttgart · 26,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 2680,
+        "evidence": [
+          {
+            "source": "lbbw-lbank-bericht2025",
+            "location": "S. 219 (PDF-S. 219) · Anteilbesitz Nr. 20",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg GmbH · Stuttgart · 26,80",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "lbbw-mbg-baden-wuerttemberg",
+      "source": "lbbw",
+      "target": "mbg-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 117 (PDF-S. 117) · Gesellschafter",
+            "extract": "Landesbank Baden-Württemberg",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quote": {
+        "value": 994,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "svbw-mbg-baden-wuerttemberg",
+      "source": "svbw",
+      "target": "mbg-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 117 (PDF-S. 117) · Gesellschafter",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
+    },
+    {
+      "id": "buergschaftsbank-baden-wuerttemberg-mbg-baden-wuerttemberg",
+      "source": "buergschaftsbank-baden-wuerttemberg",
+      "target": "mbg-baden-wuerttemberg",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 117 (PDF-S. 117) · Gesellschafter",
+            "extract": "Bürgschaftsbank Baden-Württemberg GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelkapitalquote zum 31.12.2025 nicht primär veröffentlicht gefunden."
     }
   ],
   "coverage": [
@@ -36819,6 +37757,52 @@
           "source": "bw-dsgv-2025",
           "location": "Rang 261 · PDF-S. 6",
           "extract": "Bezirkssparkasse Reichenau · Reichenau · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "Öffentliche Förderinstitute und Garantie-/Beteiligungsgesellschaften",
+      "relationship": "Trägerschaft und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "L-Bank, Bürgschaftsbank Baden-Württemberg, MBG und sechs Kreditgarantiegemeinschaften",
+      "reason": "L-Bank bestehend; BB/MBG und sechs unmittelbare BB-Gesellschafter erfasst, LBBW-Quoten belegt, übrige Einzelquoten offen; unabhängige Prüfung ausstehend.",
+      "institutions": [
+        "lbank",
+        "buergschaftsbank-baden-wuerttemberg",
+        "mbg-baden-wuerttemberg",
+        "kgg-handwerk-baden-wuerttemberg",
+        "kgg-handel-baden-wuerttemberg",
+        "kgg-industrie-baden-wuerttemberg",
+        "kgg-freie-berufe-baden-wuerttemberg",
+        "kgg-gartenbau-baden-wuerttemberg",
+        "kgg-allgemein-baden-wuerttemberg"
+      ],
+      "evidence": [
+        {
+          "source": "bw-bb-mbg-2025",
+          "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+          "extract": "Bürgschaftsbank Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-bb-mbg-2025",
+          "location": "S. 116 (PDF-S. 116) · Organe der Gesellschaft",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung, Stuttgart",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-lbank-bericht2025",
+          "location": "S. 219 (PDF-S. 219) · Anteilbesitz Nr. 20",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg GmbH · Stuttgart · 26,80",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
           "asOf": "2025-12-31"
         }
       ]

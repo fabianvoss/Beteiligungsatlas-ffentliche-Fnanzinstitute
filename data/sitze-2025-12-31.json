@@ -12388,6 +12388,11 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7001",
           "extract": "08 · 1 · 11 · 0000 · 000 · Stuttgart, Landeshauptstadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+          "extract": "08111000 · Stuttgart, Landeshauptstadt"
         }
       ]
     },
