@@ -997,6 +997,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bestandsverwaltung betrieblicher Altersversorgung ohne Neugeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 20 (PDF-S. 22) · Entwicklung der neue leben Pensionskasse AG",
+            "extract": "Deshalb hat die neue leben Pensionskasse AG das Neugeschäft zum 1.1.2024 eingestellt. Alle bestehenden Versicherungsverträge bleiben von der Einstellung des Neugeschäfts unberührt. Die neue leben Pensionskasse wird die zugesagten Leistungen unverändert erfüllen."
+          }
+        ]
       }
     },
     {
@@ -1323,6 +1333,16 @@
             "location": "PDF-S. 61",
             "extract": "Das gezeichnete Kapital in Höhe von unverändert 288.288.288 Euro ist wie im Vorjahr eingeteilt in 288.288.288 Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Managementholding und aktiver Rückversicherer des Provinzial Konzerns",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Einbindung in den Provinzial Konzern",
+            "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns und fungiert als Managementholding. Sie hält die strategischen Beteiligungen an den Versicherungsunternehmen des Provinzial Konzerns und übernimmt deren Führung und Steuerung. Darüber hinaus betreibt sie das aktive Rückversicherungsgeschäft."
           }
         ]
       }

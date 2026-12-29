@@ -62,18 +62,18 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 | P2    | `eib`                                                 | EIB                                        | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
 | P2    | `unicredit-bank-gmbh`                                 | UniCredit Bank                             | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
 | P2    | `deutsche-bank-ag`                                    | Deutsche Bank                              | `data/foerderinstitute-2025-12-31.json`         | belegt (#43 ergänzt) |
-| P3    | `bavariadirekt`                                       | BavariaDirekt                              | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `bayerische-beamtenkrankenkasse`                      | Bayerische Beamtenkrankenkasse             | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `bayerische-landesbrandversicherung`                  | Bayerische Landesbrandversicherung         | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `bayerischer-versicherungsverband`                    | Bayerischer Versicherungsverband           | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `union-krankenversicherung`                           | UKV                                        | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `union-reiseversicherung`                             | URV                                        | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `vkb-konzern-rueck`                                   | VKB Konzern-Rück                           | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `vkb-pensionskasse`                                   | VKB Pensionskasse                          | `data/bayern-2025-12-31.json`                   | offen                |
-| P3    | `feuersozietaet-bb`                                   | Feuersozietät Berlin Brandenburg           | `data/brandenburg-berlin-2025-12-31.json`       | offen                |
-| P3    | `vkb`                                                 | Versicherungskammer Bayern                 | `data/brandenburg-berlin-2025-12-31.json`       | offen                |
-| P3    | `neue-leben-pensionskasse`                            | neue leben Pensionskasse                   | `data/bremen-hamburg-2025-12-31.json`           | offen                |
-| P3    | `provinzial-holding`                                  | Provinzial Holding AG                      | `data/bremen-hamburg-2025-12-31.json`           | offen                |
+| P3    | `bavariadirekt`                                       | BavariaDirekt                              | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `bayerische-beamtenkrankenkasse`                      | Bayerische Beamtenkrankenkasse             | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `bayerische-landesbrandversicherung`                  | Bayerische Landesbrandversicherung         | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `bayerischer-versicherungsverband`                    | Bayerischer Versicherungsverband           | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `union-krankenversicherung`                           | UKV                                        | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `union-reiseversicherung`                             | URV                                        | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `vkb-konzern-rueck`                                   | VKB Konzern-Rück                           | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `vkb-pensionskasse`                                   | VKB Pensionskasse                          | `data/bayern-2025-12-31.json`                   | belegt               |
+| P3    | `feuersozietaet-bb`                                   | Feuersozietät Berlin Brandenburg           | `data/brandenburg-berlin-2025-12-31.json`       | belegt               |
+| P3    | `vkb`                                                 | Versicherungskammer Bayern                 | `data/brandenburg-berlin-2025-12-31.json`       | belegt               |
+| P3    | `neue-leben-pensionskasse`                            | neue leben Pensionskasse                   | `data/bremen-hamburg-2025-12-31.json`           | belegt               |
+| P3    | `provinzial-holding`                                  | Provinzial Holding AG                      | `data/bremen-hamburg-2025-12-31.json`           | belegt               |
 | P4    | `provinzial-versicherung`                             | Provinzial Versicherung AG                 | `data/bremen-hamburg-2025-12-31.json`           | offen                |
 | P4    | `saarland-feuerversicherung`                          | SAARLAND Feuerversicherung AG              | `data/saarland-2025-12-31.json`                 | offen                |
 | P4    | `bayern-versicherung-leben`                           | Bayern-Versicherung Leben                  | `data/sachsen-2025-12-31.json`                  | offen                |
@@ -308,3 +308,9 @@ P1 ist damit geprüft; P2 (17 übrige Banken einschließlich Förderbanken) folg
 - Gegenüber dem geprüften P1-Stand ausschließlich 17 Funktionsfelder und fünf ergänzte Quellen, keine anderen Datenfelder. Aktives Modell 2.197 Institutionen und 3.350 Beziehungen; 14 P2-Funktionen darin geladen, drei im weiterhin inaktiven Förderinstitute-Fragment separat per Schema/composeSnapshot geprüft. Rohbestand 2.216 eindeutige Institutionen, 1.299 Orte, 1.134 Quellen und 16.594 Belegverweise; 3.438 rohe Beziehungen, keine fehlenden Referenzen oder Quellenkonflikte. Das bestehende sachfremde Formatproblem der Schleswig-Holstein-Datei bleibt unangetastet.
 
 P2 ist damit geprüft; P3 (zwölf Versicherer) folgt gemäß Manifest.
+
+## P3 – Erfassung (29.12.2026)
+
+- Zwölf Kurzfunktionen aus den Originalgeschäftsberichten 2025 erfasst; sieben neu aufgenommene amtlich hinterlegte Originalberichte, fünf vorhandene Quellen wiederverwendet. Alle Original-PDFs direkt gelesen; der Geschäftsbericht des Bayerischen Versicherungsverbands war über die bestehende Original-URL technisch nicht abrufbar, die identische Fassung liegt im [Lobbyregister](https://www.lobbyregister.bundestag.de/media/80/dc/784095/VKB_GB25_BVV.pdf) (PDF-S. 10) vor und die offizielle Original-URL ist mit derselben Passage indexiert.
+- Die eigene Erst- und Rückversicherungstätigkeit der VKB AöR wurde von ihrer Holdingrolle getrennt beschrieben, der Bayerische Versicherungsverband ist nicht mit der Konzern-Rückversicherung gleichzusetzen; Provinzial Holding betreibt selbst aktives Rückversicherungsgeschäft. Die neue leben Pensionskasse hat das Neugeschäft zum 1.1.2024 eingestellt und erfüllt bestehende Verträge weiter.
+- Ausschließlich die zwölf Funktionsfelder und sieben erforderlichen Quellen in drei Datenfragmenten ergänzt. Die unabhängige Belegprüfung folgt. P3 ohne offene Fundstellen; 41 der 245 Fälle erfasst, 204 in den Folgepaketen.

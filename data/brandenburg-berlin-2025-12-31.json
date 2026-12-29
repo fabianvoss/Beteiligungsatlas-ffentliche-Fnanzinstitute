@@ -1730,6 +1730,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Konzernholding, Erstversicherer öffentlicher Einrichtungen und Rückversicherer",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Geschäft",
+            "extract": "Die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, mit Sitz in München, übt als übergeordnete Gesellschaft die Funktion der Konzernholding aus. Ferner betreibt sie in Bayern und in der Pfalz als Erstversicherer das Versicherungsgeschäft mit kommunalen Gebietskörperschaften und sonstigen öffentlich-rechtlichen Einrichtungen sowie in Rückdeckung übernommenes Geschäft im Rahmen des Naturkatastrophen-Schadenpool-Deckungskonzeptes der öffentlichen Versicherer."
+          }
+        ]
       }
     },
     {
@@ -1794,6 +1804,16 @@
             "location": "Anhang · PDF-S. 55",
             "extract": "Das gezeichnete Kapital beträgt 10.000.000 Euro.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer in Berlin und Brandenburg",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "S. 11 (PDF-S. 11) · Geschäft",
+            "extract": "Der Versicherer ist in der Region Berlin-Brandenburg tätig und gehört zum Konzern Versicherungskammer. Die Produktpalette der Feuersozietät Berlin Brandenburg umfasst Verbundene Wohngebäude-, Kraftfahrt-, Haftpflicht-, Verbundene Hausrat-, Unfall-, Feuer- sowie weitere Sachversicherungen."
           }
         ]
       }

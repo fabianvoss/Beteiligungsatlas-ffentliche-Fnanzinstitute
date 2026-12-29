@@ -1114,6 +1114,83 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-bavariadirekt-gb-2025",
+      "title": "Geschäftsbericht 2025 – BavariaDirekt Versicherung AG",
+      "publisher": "BavariaDirekt Versicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/97/2e/784214/BDAG_Geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-bbkk-gb-2025",
+      "title": "Geschäftsbericht 2025 – Bayerische Beamtenkrankenkasse AG",
+      "publisher": "Bayerische Beamtenkrankenkasse AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/0c/37/794398/VKB_GB25_BK.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-blbv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Bayerische Landesbrandversicherung AG",
+      "publisher": "Bayerische Landesbrandversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/cc/59/784071/VKB_GB25_BLBV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-ukv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Union Krankenversicherung AG",
+      "publisher": "Union Krankenversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/33/53/794436/VKB_GB25_UKV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-urv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Union Reiseversicherung AG",
+      "publisher": "Union Reiseversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/fb/03/794194/VKB_GB25_URV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-vkb-rueck-gb-2025",
+      "title": "Geschäftsbericht 2025 – Versicherungskammer Bayern Konzern-Rückversicherung AG",
+      "publisher": "Versicherungskammer Bayern Konzern-Rückversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/e1/ec/784167/VKB_GB25_Rueck.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-vkb-pk-gb-2025",
+      "title": "Geschäftsbericht 2025 – Versicherungskammer Bayern Pensionskasse AG",
+      "publisher": "Versicherungskammer Bayern Pensionskasse AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/4d/66/793980/PK-AG_Geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -11850,6 +11927,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer mit konzerninternem Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "betreibt im selbst abgeschlossenen Geschäft alle Zweige der Schaden- und Unfallversicherung"
+          },
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Im in Rückdeckung übernommenen Geschäft übernimmt der Bayerischer Versicherungsverband das gesamte selbst abgeschlossene Geschäft der BavariaDirekt Versicherung AG"
+          }
+        ]
       }
     },
     {
@@ -11886,6 +11978,16 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Versicherungskammer Bayern Konzern-Rückversicherung Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelt die Rückversicherung des Konzerns Versicherungskammer",
+        "evidence": [
+          {
+            "source": "funktion-180-vkb-rueck-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "bündelt die Rückversicherungsaktivitäten des Konzerns Versicherungskammer und stärkt damit die Marktposition seiner Erstversicherer am Rückversicherungsmarkt."
           }
         ]
       }
@@ -11926,6 +12028,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Gebäude- und Sachversicherer in Bayern und der Pfalz, Konzerndienstleistungen",
+        "evidence": [
+          {
+            "source": "funktion-180-blbv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Der in Bayern und der Pfalz regional tätige Schaden- und Unfallversicherer bietet Feuer-, Wohngebäude-, Elementarschaden- und andere Sachversicherungen an."
+          },
+          {
+            "source": "funktion-180-blbv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Neben dem Betrieb der Schaden- und Unfallversicherung übernimmt die Bayerische Landesbrandversicherung zentrale Dienstleistungsaufgaben für Unternehmen des Konzerns Versicherungskammer."
+          }
+        ]
       }
     },
     {
@@ -11962,6 +12079,16 @@
             "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
             "extract": "BavariaDirekt Versicherung AG · Berlin · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer für Privatkunden im Direktvertrieb",
+        "evidence": [
+          {
+            "source": "funktion-180-bavariadirekt-gb-2025",
+            "location": "S. 11 (PDF-S. 11) · Geschäft",
+            "extract": "Der Schaden- und Unfallversicherer bietet für private Kunden Versicherungsschutz in den Sparten Kraftfahrt-, Haftpflicht-, Unfall-, Hausrat-, Wohngebäude- und Beistandsleistungsversicherungen. Der Schwerpunkt der Geschäftstätigkeit liegt auf dem Direktvertrieb."
           }
         ]
       }
@@ -12002,6 +12129,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Private Kranken- und Pflegeversicherung, auch Beihilfeablöseversicherung",
+        "evidence": [
+          {
+            "source": "funktion-180-bbkk-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Die Unternehmen bieten eine umfassende Produktpalette mit bedarfsorientierten und leistungsstarken Krankheitskostenvoll- und Krankheitskostenzusatzversicherungen sowie Pflegeversicherungen, Beamtenversicherungen und betrieblichen Krankenversicherungen. In der Beihilfeablöseversicherung ist die Bayerische Beamtenkrankenkasse Marktführer in Deutschland."
+          },
+          {
+            "source": "funktion-180-bbkk-gb-2025",
+            "location": "S. 21 (PDF-S. 21) · Chancenbericht",
+            "extract": "Die Beihilfeablöseversicherung ist eine Versicherung für beihilfeverpflichtete Arbeitgeber (zum Beispiel Kommunen und kirchliche Einrichtungen)."
+          }
+        ]
       }
     },
     {
@@ -12040,6 +12182,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Private Kranken- und Pflegeversicherung, auch für Auslandsreisen",
+        "evidence": [
+          {
+            "source": "funktion-180-ukv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Die Unternehmen bieten eine umfassende Produktpalette mit bedarfsorientierten und leistungsstarken Krankheitskostenvoll- und Krankheitskostenzusatzversicherungen sowie mit Pflegeversicherungen und betrieblichen Krankenversicherungen. Bei der Auslandsreise-Krankenversicherung gehört die Union Krankenversicherung zu den führenden Anbietern in Deutschland."
+          }
+        ]
       }
     },
     {
@@ -12076,6 +12228,16 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Union Reiseversicherung Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Reiseversicherer, vor allem Reiserücktrittskostenversicherung",
+        "evidence": [
+          {
+            "source": "funktion-180-urv-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Ertragslage · Beiträge",
+            "extract": "Mit gebuchten Bruttobeiträgen von 82,2 (82,7) Mio. Euro war die Reise-Rücktrittskosten-Versicherung nach wie vor die beitragsstärkste Versicherungsart."
           }
         ]
       }
@@ -12156,6 +12318,16 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Versicherungskammer Bayern Pensionskasse Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Betriebliche Altersvorsorge mit Schutz bei Berufsunfähigkeit und für Hinterbliebene",
+        "evidence": [
+          {
+            "source": "funktion-180-vkb-pk-gb-2025",
+            "location": "S. 6 (PDF-S. 6) · Geschäft",
+            "extract": "bietet ihren Kunden im Rahmen der betrieblichen Altersvorsorge Versicherungsschutz zur Absicherung von Lebensrisiken. Die Kunden können für ihr Alter finanziell vorsorgen, sich gegen Berufsunfähigkeit absichern und Vorsorge für ihre Hinterbliebenen treffen."
           }
         ]
       }
