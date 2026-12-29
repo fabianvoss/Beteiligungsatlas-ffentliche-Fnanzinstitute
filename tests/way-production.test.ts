@@ -196,3 +196,112 @@ test("Helaba-S-MM: der lange reale Weg bleibt am Handy vollständig erreichbar",
     ],
     0,
   ));
+
+// A clamped way cannot fit completely. Moving its opening center must not
+// clip a figure that was visible before the centering correction.
+test("SVB-BGG: am kleinsten Maßstab bleibt der bisher sichtbare BayBG-Anteil im Bild", () => {
+  const names = [
+    "SVB",
+    "BGG Bayern",
+    "BayBG",
+    "BayernLB Holding AG",
+    "BayernLB",
+    "KGG Handel Bayern",
+    "Bürgschaftsbank Bayern",
+    "KGG Handwerk Bayern",
+    "KGG HoGa Bayern",
+    "KGG Gartenbau Bayern",
+    "Versicherungskammer Bayern",
+    "Bayern-Versicherung Leben",
+  ];
+  const steps: [number, number, string][] = [
+    [0, 1, "4,63 %"],
+    [0, 2, "9,35 %"],
+    [2, 1, "offen"],
+    [0, 3, "19,83 %"],
+    [3, 4, "100,00 %"],
+    [4, 1, "8,20 %"],
+    [0, 5, "5,88 %"],
+    [5, 6, "offen"],
+    [6, 1, "offen"],
+    [0, 7, "10,00 %"],
+    [7, 6, "offen"],
+    [0, 8, "7,14 %"],
+    [8, 6, "offen"],
+    [0, 9, "7,81 %"],
+    [9, 6, "offen"],
+    [4, 2, "12,90 %"],
+    [0, 10, "14,22 %"],
+    [10, 11, "75,00 %"],
+    [11, 2, "6,80 %"],
+    [4, 5, "5,80 %"],
+    [4, 7, "9,90 %"],
+    [4, 8, "6,90 %"],
+    [4, 9, "6,10 %"],
+  ];
+  const lettering = new Lettering(
+    (id) => hyphenated(names[Number(id)]),
+    plexWidth,
+  );
+  const nodes = names.map((_, i) => ({
+    id: String(i),
+    radius: halfSymbol(i === 0, true),
+    ...lettering.block(String(i)),
+  }));
+  const edges = steps.map(([f, t, v]) => ({
+    from: String(f),
+    to: String(t),
+    figure: plexWidth(v, figureFont) + 6,
+  }));
+  const way = layoutWay(nodes, edges, screen);
+  assert.ok(way.zoom >= 0.2);
+  const display = new Map(
+    [...way.places].map(([id, p]) => [
+      id,
+      {
+        ...p,
+        x: (p.x - way.middle.x) * way.zoom,
+        y: (p.y - way.middle.y) * way.zoom,
+      },
+    ]),
+  );
+  const boxes = nodes.flatMap((n) => {
+    const p = display.get(n.id)!;
+    return [
+      square(p, n.radius),
+      nameBox(p, p.side, n.radius, n.width, n.height),
+    ];
+  });
+  const faults = figureFaults(display, edges, boxes, {
+    left: -194.5,
+    right: 194.5,
+    top: -205.5,
+    bottom: 205.5,
+  });
+  const known = new Set([
+    "Zahl 3 → 4 ohne Platz",
+    "Zahl 4 → 9 ohne Platz",
+    "Zahl 0 → 7 ohne Platz",
+  ]);
+  assert.deepEqual(
+    faults.filter((f) => !known.has(f)),
+    [],
+    "kein zuvor sichtbarer Anteil verschwindet",
+  );
+  // In the clamped fallback (not a future complete layout), the original
+  // left/right and top/bottom imbalance was 5.009 and 8.919 pixels.
+  if (way.zoom === 0.2) {
+    assert.ok(
+      Math.abs(
+        Math.min(...boxes.map((b) => b.left)) +
+          Math.max(...boxes.map((b) => b.right)),
+      ) < 5.009,
+    );
+    assert.ok(
+      Math.abs(
+        Math.min(...boxes.map((b) => b.top)) +
+          Math.max(...boxes.map((b) => b.bottom)),
+      ) < 8.919,
+    );
+  }
+});

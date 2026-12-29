@@ -443,7 +443,7 @@ export function layoutWay(
 
   // A candidate is a replacement only after its complete geometry has been
   // checked in the actual frame. A failed search leaves the stable way intact.
-  if (sharedThreeHubFan(edges)) return layout;
+  if (sharedThreeHubFan(edges)) return keepVisibleAtClamp(layout);
   // The actual focus carries a larger ring than its peers. For a wide fan
   // with an insufficient opening zoom, optimize two scales rather than
   // requiring every text at opening, then repeating an expensive search.
@@ -476,6 +476,56 @@ export function layoutWay(
     if (sound(candidate) && noWorse(candidate, layout)) return candidate;
   }
   return layout;
+
+  function keepVisibleAtClamp(candidate: WayLayout): WayLayout {
+    if (candidate.zoom !== 0.2) return candidate;
+    const old = measured(candidate.places, nodes, area, true);
+    // Translation does not alter the nine-slot choice, only whether its box
+    // is inside the current frame. Protect everything that previously fit
+    // while moving as far towards the corrected center as possible.
+    const at = displayedPlaces(candidate);
+    const occupied = nodes.flatMap((n) => {
+      const p = at.get(n.id)!;
+      return [
+        {
+          left: p.x - n.radius,
+          right: p.x + n.radius,
+          top: p.y - n.radius,
+          bottom: p.y + n.radius,
+        },
+        nameBox(p, p.side, n.radius, n.width, n.height),
+      ];
+    });
+    const frame = (middle: Point): Rect => ({
+      left: middle.x * 0.2 - area.width / 2 + 2,
+      right: middle.x * 0.2 + area.width / 2 - 2,
+      top: middle.y * 0.2 - area.height / 2 + 2,
+      bottom: middle.y * 0.2 + area.height / 2 - 2,
+    });
+    const inside = (b: Rect, f: Rect) =>
+      b.left >= f.left &&
+      b.right <= f.right &&
+      b.top >= f.top &&
+      b.bottom <= f.bottom;
+    const originalFrame = frame(old.middle);
+    const visible = occupied.filter((b) => inside(b, originalFrame));
+    const originalFaults = new Set(
+      figureFaults(at, edges, occupied, originalFrame),
+    );
+    for (let i = 8; i > 0; i--) {
+      const middle = {
+        x: old.middle.x + ((candidate.middle.x - old.middle.x) * i) / 8,
+        y: old.middle.y + ((candidate.middle.y - old.middle.y) * i) / 8,
+      };
+      const f = frame(middle);
+      if (
+        visible.every((b) => inside(b, f)) &&
+        figureFaults(at, edges, occupied, f).every((v) => originalFaults.has(v))
+      )
+        return { ...candidate, middle };
+    }
+    return old;
+  }
 
   function twoScaleSound(candidate: WayLayout) {
     const at = displayedPlaces(candidate),
@@ -657,6 +707,7 @@ function measured(
   places: WayLayout["places"],
   nodes: WayNode[],
   area: Area,
+  originalCenter = false,
 ): WayLayout {
   const middle = {
     left: Infinity,
@@ -699,11 +750,11 @@ function measured(
     (area.height - 2 * margin - top - bottom) /
       Math.max(1, middle.bottom - middle.top),
   );
-  if (rawZoom >= 0.2) {
+  if (rawZoom >= 0.2 || originalCenter) {
     return {
       places,
       box,
-      zoom: rawZoom,
+      zoom: Math.max(0.2, rawZoom),
       middle: {
         x: (middle.left + middle.right) / 2 + (right - left) / 2 / rawZoom,
         y: (middle.top + middle.bottom) / 2 + (bottom - top) / 2 / rawZoom,
