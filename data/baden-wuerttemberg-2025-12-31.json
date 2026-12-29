@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – alle 50 Sparkassen und Förder-/Garantiegesellschaften erfasst, weitere LBBW- und Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen und Förder-/Garantiegesellschaften unabhängig geprüft, weitere LBBW- und Versicherungsbeteiligungen in Recherche; nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -37183,8 +37183,8 @@
           },
           {
             "source": "lbbw-hgb2025",
-            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
-            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
+            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204 (Kapitalanteil / Abw. Stimmrechte)",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · 8,33",
             "asOf": "2025-12-31"
           }
         ]
@@ -37194,8 +37194,8 @@
         "evidence": [
           {
             "source": "lbbw-hgb2025",
-            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
-            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
+            "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204 (Kapitalanteil / Abw. Stimmrechte)",
+            "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · 8,33",
             "asOf": "2025-12-31"
           }
         ]
@@ -37247,7 +37247,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "50 von 50 erfasst; unabhängige Prüfung Paket 8 ausstehend.",
+      "reason": "50 von 50 Sparkassen unabhängig geprüft; offene Einzelquoten und Quellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -37768,7 +37768,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "L-Bank, Bürgschaftsbank Baden-Württemberg, MBG und sechs Kreditgarantiegemeinschaften",
-      "reason": "L-Bank bestehend; BB/MBG und sechs unmittelbare BB-Gesellschafter erfasst, LBBW-Quoten belegt, übrige Einzelquoten offen; unabhängige Prüfung ausstehend.",
+      "reason": "L-Bank bestehend; BB/MBG und sechs unmittelbare BB-Gesellschafter erfasst, LBBW-Quoten belegt, übrige Einzelquoten offen; unabhängig am Original geprüft.",
       "institutions": [
         "lbank",
         "buergschaftsbank-baden-wuerttemberg",
@@ -37801,8 +37801,8 @@
         },
         {
           "source": "lbbw-hgb2025",
-          "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204",
-          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · abweichende Stimmrechte 8,33",
+          "location": "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204 (Kapitalanteil / Abw. Stimmrechte)",
+          "extract": "MBG Mittelständische Beteiligungsgesellschaft Baden-Württemberg Gesellschaft mit beschränkter Haftung · Stuttgart · 9,94 · 8,33",
           "asOf": "2025-12-31"
         }
       ]
