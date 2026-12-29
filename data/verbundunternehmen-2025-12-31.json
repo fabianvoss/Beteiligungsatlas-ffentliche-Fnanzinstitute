@@ -927,6 +927,105 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-by-hra-69478-ad",
+      "title": "Amtsgericht München, HRA 69478 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht München",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-104205-ad",
+      "title": "Amtsgericht München, HRB 104205 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht München",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-nw-hrb-17112-ad",
+      "title": "Amtsgericht Münster, HRB 17112 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Münster",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oevx-provinzial-pm-2025",
+      "title": "Provinzial Konzern und Konzern Versicherungskammer stärken mit der ÖVX GmbH ihre strategische Partnerschaft",
+      "publisher": "Provinzial Holding AG / Konzern Versicherungskammer",
+      "url": "https://www.provinzial-konzern.de/dam/jcr%3A17e4d031-b110-455b-bcd8-50bf82eff859/2025-12-05%20Pressemitteilung%20%C3%96VX-final.pdf",
+      "version": "2025-12-05",
+      "published": "2025-12-05",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-payone-datenschutz",
+      "title": "Datenschutzinformationen für Karteninhaber",
+      "publisher": "PAYONE GmbH",
+      "url": "https://www.payone.com/DE-de/dsgvo",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-reha-assist-privat",
+      "title": "Privatpersonen – Rehabilitation und Vorsorge",
+      "publisher": "reha assist GmbH",
+      "url": "https://www.reha-assist.com/privatpersonen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-s-schufa-osna-gb-2022",
+      "title": "Geschäftsbericht 2022 – Sparkasse Osnabrück",
+      "publisher": "Sparkasse Osnabrück",
+      "url": "https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2022.pdf?n=true",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-s-servicepartner-produkte",
+      "title": "Verlässliche Leistungen am Puls der Zeit",
+      "publisher": "S-Servicepartner Deutschland GmbH",
+      "url": "https://www.s-servicepartner.de/S-Servicepartner/Produkte/index.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-schufa-trust",
+      "title": "SCHUFA Trust Center – Sicherheitsmaßnahmen",
+      "publisher": "SCHUFA Holding AG",
+      "url": "https://trust.schufa.de/controls",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1675,7 +1774,32 @@
       "aliases": [
         "IZB SOFT Verwaltungs-GmbH & Co. KG",
         "SBG Verwaltungs-GmbH & Co. KG"
-      ]
+      ],
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der Finanz Informatik",
+        "evidence": [
+          {
+            "source": "verbund-fi-gesellschaftsstruktur",
+            "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+            "extract": "SBG Bayern mbH & Co. KG."
+          },
+          {
+            "source": "verbund-fi-nhb-2023",
+            "location": "PDF-S. 7 · Unsere Gesellschafter",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Ziffer 15",
+            "extract": "SBG Verwaltungs-GmbH & Co. KG, München (vormals IZB SOFT Verwaltungs-GmbH & Co. KG, München)"
+          },
+          {
+            "source": "funktion-by-hra-69478-ad",
+            "location": "PDF-S. 1 Nr. 5c",
+            "extract": "Kommanditist(en): Kreis- und Stadtsparkasse Erding-Dorfen, Sitz: Erding-Dorfen (AG München HRA 76084), Haftsumme: 13.293,59 EUR"
+          }
+        ]
+      }
     },
     {
       "id": "sbg-bayern-verwaltung",
@@ -1736,7 +1860,27 @@
           }
         ]
       },
-      "aliases": ["IZB Soft Verwaltungs-GmbH"]
+      "aliases": ["IZB Soft Verwaltungs-GmbH"],
+      "function": {
+        "value": "Komplementärin der SBG Bayern mbH & Co. KG; Geschäftsführungs- und Haftungsfunktion laut Satzung",
+        "evidence": [
+          {
+            "source": "funktion-by-hra-69478-ad",
+            "location": "PDF-S. 1 Nr. 3b",
+            "extract": "Persönlich haftender Gesellschafter: SBG Bayern - Verwaltungs-GmbH, Sitz: München (AG München HRB 104205)"
+          },
+          {
+            "source": "funktion-by-hrb-104205-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Übernahme der Geschäftsführungs- und Haftungsfunktion eines Vollhafters in einer Personenhandelsgesellschaft, die Erwerb und Verwaltung von Beteiligungen an Unternehmen zum Gegenstand hat."
+          },
+          {
+            "source": "funktion-by-hrb-104205-ad",
+            "location": "PDF-S. 1 Nr. 6a",
+            "extract": "Zuletzt geändert durch Beschluss vom 08.10.2025"
+          }
+        ]
+      }
     },
     {
       "id": "si-bw-kg",
@@ -1811,7 +1955,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält eine Beteiligung an der Finanz Informatik",
+        "evidence": [
+          {
+            "source": "verbund-fi-gesellschaftsstruktur",
+            "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart"
+          },
+          {
+            "source": "verbund-fi-nhb-2023",
+            "location": "PDF-S. 7 · Unsere Gesellschafter",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-kg",
@@ -4132,7 +4291,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt Lösungen für bargeldloses Bezahlen für Sparkassen und ihre Kunden",
+        "evidence": [
+          {
+            "source": "verbund-s-payment-profil",
+            "location": "Willkommen bei S-Payment",
+            "extract": "Wir entwickeln passgenaue Lösungen für Sparkassen, deren Kund:innen und Whitelabel-Partner."
+          },
+          {
+            "source": "verbund-s-payment-profil",
+            "location": "Willkommen bei S-Payment",
+            "extract": "Egal ob am Point of Sale, beim mobilen Bezahlen via Smartphone oder im digitalen Ökosystem"
+          }
+        ]
+      }
     },
     {
       "id": "bayern-card-services-beteiligungs-kg",
@@ -4389,7 +4563,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "E-Geld- und Zahlungsinstitut für bargeldlose Zahlungen und Bezahllösungen",
+        "evidence": [
+          {
+            "source": "funktion-payone-datenschutz",
+            "location": "Datenschutzinformationen für Karteninhaber",
+            "extract": "Die PAYONE GmbH (im Folgenden „PAYONE“ oder „wir“) ist ein E-Geld- und Zahlungsinstitut im Sinne des Zahlungsdiensteaufsichtsgesetzes (ZAG)"
+          },
+          {
+            "source": "funktion-payone-datenschutz",
+            "location": "Datenschutzinformationen für Karteninhaber",
+            "extract": "Insbesondere wickelt PAYONE den kartengestützten bargeldlosen Zahlungsverkehr für die Handels- und Dienstleistungsbranche im Rahmen ihrer Payment Services ab"
+          }
+        ]
+      }
     },
     {
       "id": "sparkassen-pensionsfonds",
@@ -4728,7 +4917,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Begleitet Rehabilitation nach Unfall oder schwerer Erkrankung und organisiert Pflege",
+        "evidence": [
+          {
+            "source": "funktion-reha-assist-privat",
+            "location": "Rehabilitation und Vorsorge",
+            "extract": "Seit über 20 Jahren begleitet die reha assist GmbH Menschen nach einem Unfall oder einer schweren Erkrankung auf ihrem Weg zurück in den Alltag und in den Beruf, organisiert die Pflege oder häusliche Umbauten."
+          }
+        ]
+      }
     },
     {
       "id": "assistance-partner",
@@ -5055,7 +5254,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "2025 gegründete Plattform für Dienstleistungen ab 2026; Nachhaltigkeit, Energie, Gebäude und Daten",
+        "evidence": [
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 1 · Presseinformation 5. Dezember 2025",
+            "extract": "fassen Mehrwert-Services unter der neugegründeten ÖVX GmbH zusammen"
+          },
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 1 · Presseinformation 5. Dezember 2025",
+            "extract": "Geschäftsmodelle in den Bereichen Nachhaltigkeit, Energie, Gebäude und Daten."
+          },
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 2 · Synergien für nachhaltige Entwicklung",
+            "extract": "Das Unternehmen geht zu Beginn des Jahres 2026 an den Start."
+          }
+        ]
+      }
     },
     {
       "id": "idf",
@@ -5163,7 +5382,22 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Verwaltet Unternehmensbeteiligungen; andsafe- und OCC-Anteile rückwirkend zum 1. Januar 2025 an Provinzial Next AG übertragen",
+        "evidence": [
+          {
+            "source": "funktion-nw-hrb-17112-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Gegenstand des Unternehmens der Gesellschaft ist der Erwerb, die Verwaltung und die Veräußerung von Beteiligungen"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 12 · Änderung der Konzernstruktur",
+            "extract": "hat die Provinzial Beteiligungsgesellschaft mbH sämtliche Aktien an der andsafe AG und sämtliche Geschäftsanteile an der OCC Assekuradeur GmbH rückwirkend zum 1. Januar 2025 auf die Provinzial Next AG als übernehmenden Rechtsträger übertragen."
+          }
+        ]
+      }
     },
     {
       "id": "sv-informatik",
@@ -5270,7 +5504,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Beauftragt Betrieb und Weiterentwicklung des S-Versicherungsmanagers für Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-svm-pm-2024",
+            "location": "PDF-S. 1 · Technologiepartnerschaft",
+            "extract": "Die Inverso betreibt im Auftrag der S-VM GmbH den S-Versicherungsmanager (S-VM) und entwickelt diesen weiter."
+          }
+        ]
+      }
     },
     {
       "id": "s-broker",
@@ -5392,7 +5636,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Komplementärgesellschaft der S Broker AG & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-sbroker-profil",
+            "location": "Das ist der S Broker",
+            "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft"
+          }
+        ]
+      }
     },
     {
       "id": "swiat",
@@ -5522,7 +5776,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Marktfolge- und weitere Bankbetriebsdienstleistungen für Sparkassen; Vertrag mit BSK 2025, Übernahme deren Berliner Marktfolgegeschäfts am 1. Januar 2026",
+        "evidence": [
+          {
+            "source": "funktion-s-servicepartner-produkte",
+            "location": "Verlässliche Leistungen am Puls der Zeit",
+            "extract": "Unser Portfolio reicht von der Marktfolge Aktiv und Passiv über die Regulatorik und Banksteuerung bis zur Personalverwaltung."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 117 · Anhang",
+            "extract": "Die BSK ist im Geschäftsjahr 2025 einen langfristigen Dienstleistungsvertrag mit der S-Servicepartner Deutschland GmbH eingegangen."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Zum 1. Januar 2026 erfolgt außerdem die Übergabe des Marktfolgegeschäfts von der Gesellschaft zur S-Servicepartner Deutschland GmbH."
+          }
+        ]
+      }
     },
     {
       "id": "s-servicepartner-berlin",
@@ -5572,7 +5846,27 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Marktfolge-Dienstleister der Berliner Sparkasse (2025); Marktfolgegeschäft zum 1. Januar 2026 an S-Servicepartner Deutschland übergeben",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 8 · Lagebericht",
+            "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Als Marktfolgedienstleister unterstützt die Gesellschaft die BSK dabei, ihre Kernkompetenzen im Vertrieb weiter zu stärken."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Zum 1. Januar 2026 erfolgt außerdem die Übergabe des Marktfolgegeschäfts von der Gesellschaft zur S-Servicepartner Deutschland GmbH."
+          }
+        ]
+      }
     },
     {
       "id": "finmas",
@@ -5771,6 +6065,26 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt SCHUFA-Aktien und damit strategische Interessen der Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-s-schufa-osna-gb-2022",
+            "location": "PDF-S. 9 · Beteiligungen / Anteilsbesitz",
+            "extract": "SCHUFA Holding AG Aktien im Rahmen einer Sacheinbringung in die im Berichtsjahr gegründete S-Schufa Poolinggesellschaft mbH & Co. KG eingebracht."
+          },
+          {
+            "source": "funktion-s-schufa-osna-gb-2022",
+            "location": "PDF-S. 9 · Beteiligungen / Anteilsbesitz",
+            "extract": "Mit der Einbringung ist eine Bündelung der strategischen Interessen der Sparkassen-Finanzgruppe verbunden"
+          },
+          {
+            "source": "verbund-pooling-dortmund-2025",
+            "location": "PDF-S. 14 · Beteiligungen",
+            "extract": "24,4 Mio. EUR (7,9 %) auf die Beteiligung an der S-SCHUFA Poolinggesellschaft mbH & Co. KG"
+          }
+        ]
       }
     },
     {
@@ -5835,6 +6149,21 @@
             "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
             "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Auskunftei für Bonitätsinformationen und Risikobewertungen",
+        "evidence": [
+          {
+            "source": "funktion-schufa-trust",
+            "location": "SCHUFA Holding AG",
+            "extract": "Die SCHUFA ist Deutschlands führende Auskunftei für Bonitätsinformationen."
+          },
+          {
+            "source": "funktion-schufa-trust",
+            "location": "SCHUFA Holding AG",
+            "extract": "erstellt Bonitätsscores und bietet Lösungen zum Schutz vor Betrug sowie zur Geldwäscheprävention."
           }
         ]
       }
