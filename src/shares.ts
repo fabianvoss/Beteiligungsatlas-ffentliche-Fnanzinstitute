@@ -8,7 +8,7 @@ export const basisKinds = {
 } as const satisfies Record<string, RelationshipKind>;
 export type Basis = keyof typeof basisKinds;
 
-export type Ratio = { numerator: bigint; denominator: bigint };
+type Ratio = { numerator: bigint; denominator: bigint };
 const none: Ratio = { numerator: 0n, denominator: 1n };
 export const whole: Ratio = { numerator: 1n, denominator: 1n };
 export const half: Ratio = { numerator: 1n, denominator: 2n };
@@ -1022,7 +1022,6 @@ export function capitalShares(
     const upwards = capitalShares(connections, profile, hidden, last);
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
-    const known = new Set([...last, ...reached, ...between]);
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
       paths.some((p) => p.steps.length > 1 || p.own.length > 0);
     const divided = ownersOf(
@@ -1083,15 +1082,6 @@ export function capitalShares(
         skipped.below.length > 0 ||
         stakes.some((s) => s.indirect),
       skipped,
-      /** Relationships to those who are Träger of the institution or the reverse, but without a share. */
-      supported: connections
-        .filter(
-          (r) =>
-            r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)) &&
-            ((r.target === id && !known.has(r.source)) ||
-              (r.source === id && !known.has(r.target))),
-        )
-        .map((r) => r.id),
     };
   }
   /** What the views on top of the calculation build on. */
