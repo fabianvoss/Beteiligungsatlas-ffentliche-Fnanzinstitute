@@ -2,18 +2,38 @@
 
 ## Regeln
 
-Alle vom 2026-12-23.
+Zusammengefasst am 2026-12-29 aus den Einträgen darunter. Weicht ein älterer Eintrag ab, gilt diese Liste. Reihenfolge und Stand: [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1). Umfang: [Umfang und Aufnahmekriterien](../umfang.md).
 
-- Leitung: eine Claude-Sitzung mit dem Skill `ea`. Entscheidungen zu Umfang und Darstellung trifft der Projektinhaber.
-- Pull Requests werden ohne Rückfrage gemergt, sobald die CI grün ist. Ein Merge auf `main` veröffentlicht den Atlas auf GitHub Pages.
-- Dokumentation darf direkt auf `main`. Daten und Code laufen über Pull Requests, damit die CI vor der Veröffentlichung prüft.
+**Rollen**
+
+- Umfang und Darstellung entscheidet der Projektinhaber. Er beurteilt das Ergebnis im Browser über GitHub Pages, am Handy und am Laptop, und prüft keinen Code.
+- Die Leitung plant, beauftragt, prüft und mergt. Jede Umsetzung gibt sie ab, auch kleine.
+- Gemeldet werden fertige Ergebnisse mit Link, offene Entscheidungen und ernsthafte Blockaden, keine Zwischenstände. Umfang und Dauer nennt die Leitung vor dem Start.
+
+**Planen**
+
+- Fragerunde, wo nötig Entwurf als eigene private Seite, dann Spec mit Bausteinen und Schnittstellen, dann Tickets. Gleich nach jeder Runde festhalten.
+- Für einen klar begrenzten Fehler genügt ein Ticket mit Ursache, Ziel und Abnahme.
+- Ein Ticket beginnt, wenn seine Voraussetzungen auf `main` sind und der Projektinhaber den Schritt freigegeben hat. `ready-for-agent` heißt nur, dass es fertig beschrieben ist.
+- Verschwindet etwas Sichtbares, das der Projektinhaber nicht selbst genannt hat, vorher fragen.
+
+**Umsetzen**
+
+- Immer nur ein Auftrag zur Zeit. Knapp ist das Nutzungslimit, nicht die Zeit. Zu jedem Auftrag gehört ein geplanter Blick, ob er noch läuft.
+- Einzelnes Ticket nach `implement`. Eine Spec mit mehreren Tickets nach `implement-spec`: ein gemeinsamer Branch, je Ticket ein frischer Agent mit `tdd`, am Ende ein `code-review`.
+- Modellstufen: klein für Mechanisches, mittel für Recherche und übliche Umsetzung, groß mit hohem Denkaufwand für Karte und Beteiligungsrechnung.
+- Tests werden nicht gelockert, übersprungen oder wiederholt, bis sie grün sind. Daten werden nicht geändert, damit die Karte besteht.
+- Recherchen laufen nach [Recherche und Belegprüfung](../agents/recherche.md). Pakete vergibt der Projektinhaber.
+
+**Veröffentlichen**
+
+- Pull Requests werden ohne Rückfrage gemergt, sobald die CI grün ist, einer nach dem anderen und mit dem Stand von `main`. Jeder Merge geht online. Dokumentation darf direkt auf `main`.
 - Vorgaben im Repository dürfen angepasst werden.
-- Abnahme im Browser über GitHub Pages. Nach jeder Etappe geht ein Link mit einem Hinweis auf das Neue an den Projektinhaber.
-- Gemeldet werden fertige Ergebnisse, offene Entscheidungen und ernsthafte Blockaden, keine Zwischenstände.
-- Je Aufgabe das günstigste Modell, das sie zuverlässig erledigt (Stufen klein, mittel, groß in der Spec). Bei wesentlichen Fehlern eine Stufe höher wiederholen; häufen sie sich, die Stufe der ganzen Aufgabenart anheben.
-- Recherche ist ohne Einschränkung erlaubt und läuft in Sitzungen der Umgebung „Recherche“, siehe [Cloud-Umgebung](cloud-umgebung.md).
-- Jede Recherche prüft ein zweiter Agent ohne Kenntnis der Erfassung am Original. Das überträgt das Muster von `code-review` (`mattpocock/skills@6634aff`) auf Daten.
-- Das Wiki ist öffentlich: nur Regeln und Entscheidungen, keine Angaben zu Personen.
+
+**Festhalten**
+
+- Regeln und Entscheidungen kommen datiert ins Wiki. Es ist öffentlich: keine Angaben zu Personen.
+- Retro nach etwa jeder fünften Sitzung, Lint des Wikis nach jedem Länderpaket, beides auch in Pausen.
 
 ## Entscheidungen und Erfahrungen
 
@@ -81,3 +101,4 @@ Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
 - **2026-12-29**: Kosten des Kartenvergleichs (#165) nach Listenpreis: 15,90 $, große Stufe mit hohem Denkaufwand.
 - **2026-12-29**: Regel des Projektinhabers: Unteragenten und Umsetzungssitzungen arbeiten nacheinander, nicht nebeneinander. Knapp ist das Nutzungslimit, nicht die Zeit. Das weicht bewusst von `implement-spec` ab. Beleg vom selben Tag: #166 und #167 liefen gleichzeitig, brauchten dieselben Helfer und mussten danach aufwendig zusammengeführt und erneut verglichen werden.
 - **2026-12-29**: Kosten des Entwurfs der Datenblätter auf der mittleren Stufe mit beiden Runden: 7,31 $.
+- **2026-12-29**: Auf Wunsch des Projektinhabers sind die Tickets neu geordnet, damit jede Leitung sie übernehmen kann: [#1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1) ist die Roadmap bis zur Version 1, die dauerhaften Regeln zum Umfang stehen in [Umfang und Aufnahmekriterien](../umfang.md). Neue Labels: `spec`, `recherche`, `zurückgestellt`. Der Meilenstein „Version 1“ enthält alles, was dafür nötig ist.

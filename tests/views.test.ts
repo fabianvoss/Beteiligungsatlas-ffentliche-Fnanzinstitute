@@ -478,6 +478,36 @@ test("Die vier Fälle des Entwurfs", () => {
   }
 });
 
+test("Hinter einem Zweckverband mit bekannten Anteilen stehen in Vermögen seine Mitglieder", () => {
+  const bank = "sparkasse-minden-luebbecke";
+  assert.deepEqual(owners(atlas.assetsNet(bank), bank), {
+    "kreis-minden-luebbecke": 4900,
+    "stadt-minden": 4200,
+    "stadt-petershagen": 900,
+  });
+});
+
+test("Kein Zweckverband mit vollständigen Anteilen steht in Vermögen als Eigentümer", () => {
+  let checked = 0;
+  for (const { id } of atlas.graph.institutions) {
+    const { type, association } = atlas.profile(id);
+    if (type !== "Sparkassenzweckverband" || !association?.complete) continue;
+    for (const { target: bank } of atlas.profile(id).sponsorships) {
+      checked++;
+      const { assetsNet } = atlas;
+      const stated = Object.keys(owners(assetsNet(bank), bank));
+      assert.ok(!stated.includes(id), id);
+      for (const { source } of association.rows)
+        assert.ok(stated.includes(source), `${source} fehlt an ${bank}`);
+    }
+  }
+  assert.ok(checked > 50, String(checked));
+});
+
+test("Ein Zweckverband mit unbekannten Anteilen bleibt in Vermögen stehen", () => {
+  assert.deepEqual(owners(atlas.assetsNet("mbs"), "mbs"), { "zv-mbs": 10000 });
+});
+
 test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellschaften", () => {
   const funds = ["sicherungsreserve", "sparkassenstuetzungsfonds"];
   // Part of the Helaba belongs to itself, by way of the Frankfurter Sparkasse

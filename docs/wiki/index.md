@@ -1,10 +1,10 @@
 # Projekt-Wiki
 
-Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten halten fest, was wann galt. Den aktuellen Stand zeigen Code, [Spec #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1) und die Tickets. Überholte Einträge bleiben stehen und werden als überholt markiert.
+Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten halten fest, was wann galt. Was noch fehlt und in welcher Reihenfolge, zeigt die [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1), den Umfang [Umfang und Aufnahmekriterien](../umfang.md). Überholte Einträge bleiben stehen und werden als überholt markiert.
 
 ## Zusammenarbeit
 
-- [Arbeitsweise und Befugnisse](arbeitsweise.md): Regeln für Leitung, Merge, Abnahme und Modellwahl, dazu Erfahrungen
+- [Arbeitsweise und Befugnisse](arbeitsweise.md): oben die geltenden Regeln für Leitung, Merge, Abnahme und Modellwahl, darunter Entscheidungen und Erfahrungen
 - [Skills](skills.md): welche Skills aufgenommen und welche ausgelassen wurden, mit Gründen
 
 ## Umgebung
