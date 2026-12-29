@@ -3,6 +3,7 @@
 import type { Page } from "@playwright/test";
 import type { Point } from "../src/point.ts";
 import { settled } from "./controls.ts";
+import { drawnStroke } from "./drawn-stroke.ts";
 
 /** Where institutions stand on the screen, by their names. */
 export async function places(page: Page) {
@@ -54,7 +55,7 @@ export async function drawn(page: Page, from: string, to: string) {
     await onLine(page, from, to, 0),
     await onLine(page, from, to, 1),
   ];
-  return page
+  const samples = await page
     .locator(".viewport canvas")
     .first()
     .evaluate((el, [a, b]) => {
@@ -78,39 +79,9 @@ export async function drawn(page: Page, from: string, to: string) {
         });
         samples.push(pixels.sort((p, q) => q[3] - p[3])[0]);
       }
-      const bright = [...samples].sort((p, q) => q[3] - p[3]);
-      const [red, green, blue, most] = bright[
-        Math.floor(bright.length / 20)
-      ] ?? [0, 0, 0, 0];
-      // Where pieces begin, and how long the longest is. A crossing line or
-      // the gap around a name disturbs only a few of them.
-      const starts: number[] = [];
-      let [piece, longest] = [0, 0];
-      samples.forEach(([, , , alpha], i) => {
-        if (alpha > most / 3) {
-          if (!piece) starts.push(i / 2);
-          piece += 0.5;
-          longest = Math.max(longest, piece);
-        } else piece = 0;
-      });
-      const periods = starts
-        .slice(1)
-        .map((at, i) => at - starts[i])
-        .sort((p, q) => p - q);
-      const period = periods[periods.length >> 1];
-      return {
-        color: [red, green, blue],
-        strength: most,
-        dash:
-          most < 20
-            ? "none"
-            : longest > 14
-              ? "solid"
-              : period > 7.5
-                ? "dashed"
-                : "dotted",
-      };
+      return samples;
     }, ends);
+  return drawnStroke(samples);
 }
 
 /** At which of its two ends the line between two institutions has its arrow. */
