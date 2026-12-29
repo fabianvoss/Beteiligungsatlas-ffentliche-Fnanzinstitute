@@ -45,7 +45,14 @@ import { Nets, type Selection } from "./selection.ts";
 import { outwardSides } from "./selection-names.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
-import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
+import {
+  chooseCompact,
+  hintAt,
+  hit,
+  sceneOf,
+  type Scene,
+  type Tappable,
+} from "./touch.ts";
 import {
   keepsSides,
   placeTexts,
@@ -81,6 +88,7 @@ type View = {
   glide?: { from: ReadonlyMap<string, Point>; part: number };
   /** Where the texts stood last, and where they will in the end. */
   memory: Memory;
+  compactSky?: boolean;
   goal?: Ground["goal"];
 };
 
@@ -159,7 +167,17 @@ export class Picture {
     );
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
     this.ids = [...this.byId.keys()].sort();
-    this.text = new Lettering((id) => hyphenated(this.byId.get(id)!.short));
+    const compact = graph.institutions.some((i) => i.compactDisplay)
+      ? (id: string) => {
+          const label = this.byId.get(id)?.compactDisplay;
+          return label && hyphenated(label.text);
+        }
+      : undefined;
+    this.text = new Lettering(
+      (id) => hyphenated(this.byId.get(id)!.short),
+      undefined,
+      compact,
+    );
     this.skies = new Skies(graph, this.text);
     this.nets = new Nets(graph, this.text);
     // WebKit neither loads a font for a canvas nor reports one that is there.
@@ -501,6 +519,7 @@ export class Picture {
       active: this.active,
       focusing: journey.focusing,
       glide,
+      compactSky: !moving && !this.held && !glide,
       memory: this.memory,
       goal: {
         sides: this.coming?.sides,
@@ -665,6 +684,7 @@ export class Picture {
         screen: this.screen,
         zoom: camera.k / this.sky.fit,
         nearSky: !active && !glide && camera.k / sky.fit >= sky.near * 0.999,
+        compactSky: view.compactSky && !active && !glide,
         sparse: this.sky.sparse,
         open,
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
@@ -716,6 +736,21 @@ export class Picture {
       clear,
       morph,
     };
+    const compact =
+      placed.compactCandidates &&
+      chooseCompact(frame, placed.compactCandidates);
+    if (compact)
+      return {
+        frame: {
+          ...frame,
+          labels: new Map([
+            ...frame.labels,
+            [byItem.get(compact.id)!, compact.label],
+          ]),
+          names: [...frame.names, compact.label],
+        },
+        memory: placed.memory,
+      };
     return { frame, memory: placed.memory };
   }
 

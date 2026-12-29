@@ -116,6 +116,12 @@ function Profile({
         Auf Karte zeigen
       </button>
       <Proof items={p.identity} label="Identitätsnachweis" />
+      {p.compactDisplay && (
+        <Proof
+          items={p.compactDisplay.evidence}
+          label={"Kompakte Kartenbeschriftung · " + p.compactDisplay.text}
+        />
+      )}
       {fields.some(([, field]) => field) && (
         <dl>
           {fields.map(

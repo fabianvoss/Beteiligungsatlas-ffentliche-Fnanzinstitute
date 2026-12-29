@@ -88,6 +88,13 @@ const institution = z.strictObject({
   /** One node that stands for several, which are not recorded one by one. */
   collective: z.literal(true).optional(),
   aliases: z.array(text).default([]),
+  /** A documented alternate label only for a still missing name in the close sky. */
+  compactDisplay: z
+    .strictObject({
+      text,
+      evidence: evidence.refine((items) => items.length > 0),
+    })
+    .optional(),
   identity: evidence,
   context: evidence,
   form: fact(text).optional(),
@@ -368,6 +375,16 @@ function validate(data: Snapshot) {
   }
   for (const i of institutions) {
     check(i.identity, true);
+    if (i.compactDisplay) {
+      const { text, evidence } = i.compactDisplay;
+      if (
+        !i.identity.length ||
+        text.length >= i.short.length ||
+        !evidence.some((ref) => ref.extract.includes(text))
+      )
+        throw Error("Ungültige kompakte Kartenbeschriftung: " + i.id);
+      check(evidence, true);
+    }
     check(i.context, true);
     for (const value of [
       i.form,
@@ -448,6 +465,7 @@ function sum(rows: Amount[]) {
 export type Institution = {
   id: string;
   short: string;
+  compactDisplay?: z.infer<typeof institution>["compactDisplay"];
   kind: z.infer<typeof institution>["kind"];
   type?: z.infer<typeof institution>["type"];
 };

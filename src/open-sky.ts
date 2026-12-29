@@ -38,6 +38,11 @@ export type Block = Readonly<{
 export type Measure = Readonly<{
   /** The name of an institution, broken where it gets wider than `wrap`. */
   block(id: string, rows?: readonly Row[], wrap?: number): Block;
+  compactBlock?(
+    id: string,
+    rows?: readonly Row[],
+    wrap?: number,
+  ): Block | undefined;
   /** The width of a line of small text, such as a figure. */
   row(row: Row): number;
 }>;
