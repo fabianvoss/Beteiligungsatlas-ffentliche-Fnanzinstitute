@@ -19,7 +19,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: node scripts/observer-mutations-temp.mjs
-      - uses: actions/upload-artifact@b7c566a772e6b6fb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: observer-mutation-mobil
@@ -42,7 +42,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: node scripts/observer-mutations-temp.mjs
-      - uses: actions/upload-artifact@b7c566a772e6b6fb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: observer-mutation-iphone
