@@ -56,44 +56,20 @@ jobs:
       - name: Trace actual gesture and resize without modifying assertions
         shell: bash
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          file=Path("tests/picture-observer.ts")
-          text=file.read_text()
-          hook = """
-          // Diagnostic-only wrapper in disposable runner.
-          function capture(p: any) {
-            const j = p.journey, grip = j.grip;
-            const on = grip && p.look(grip.id);
-            return {screen:p.screen, top:p.top, fit:p.sky?.fit, view:{...j.view},
-              active:j.active, grip:grip && {...grip}, hold:j.hold, on};
-          }
-          for (const method of ["resize","move","show"] as const) {
-            const old = Picture.prototype[method] as any;
-            (Picture.prototype as any)[method] = function(...args: any[]) {
-              const before = capture(this);
-              try { return Reflect.apply(old,this,args); }
-              finally { console.log("ANCHOR_TRACE " + JSON.stringify({
-                method, args:method==="show"?[args[0]?.focus,args[1]]:args,
-                before, after:capture(this)
-              })); }
-            }
-          }
-          """
-          file.write_text(text+"\n"+hook)
-          file=Path("tests/release.spec.ts")
-          text=file.read_text()
-          a='test.beforeEach(async ({ page }) => {'
-          assert text.count(a)==1
-          text=text.replace(a,a+'\n  page.on("console", (msg) => { if(msg.text().startsWith("ANCHOR_TRACE ")) console.log(msg.text()); });')
-          a='const { name, place } = await faraway(page);'
-          assert text.count(a)==1
-          text=text.replace(a,a+'\n        console.log("ANCHOR_TARGET", name, place);')
-          a='if (there) seen.push(Math.round(gap(there, place)));'
-          assert text.count(a)==1
-          text=text.replace(a,a+'\n          console.log("ANCHOR_PAINTED", i, name, there, place);')
-          file.write_text(text)
-          PY
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path='tests/picture-observer.ts';
+          fs.appendFileSync(path, "\n// Diagnostic-only wrapper in disposable runner.\nfunction capture(p: any) {\n  const j = p.journey, grip = j.grip;\n  const on = grip && p.look(grip.id);\n  return {screen:p.screen, top:p.top, fit:p.sky?.fit, view:{...j.view},\n    active:j.active, grip:grip && {...grip}, hold:j.hold, on};\n}\nfor (const method of [\"resize\",\"move\",\"show\"] as const) {\n  const old = Picture.prototype[method] as any;\n  (Picture.prototype as any)[method] = function(...args: any[]) {\n    const before = capture(this);\n    try { return Reflect.apply(old,this,args); }\n    finally { console.log(\"ANCHOR_TRACE \" + JSON.stringify({\n      method, args:method===\"show\"?[args[0]?.focus,args[1]]:args,\n      before, after:capture(this)\n    })); }\n  }\n}\n");
+          const file='tests/release.spec.ts';
+          let text=fs.readFileSync(file,'utf8');
+          for (const [a,b] of [
+            ['test.beforeEach(async ({ page }) => {', '\n  page.on("console", (msg) => { if(msg.text().startsWith("ANCHOR_TRACE ")) console.log(msg.text()); });'],
+            ['const { name, place } = await faraway(page);','\n        console.log("ANCHOR_TARGET", name, place);'],
+            ['if (there) seen.push(Math.round(gap(there, place)));','\n          console.log("ANCHOR_PAINTED", i, name, there, place);']
+          ]) { if(text.split(a).length!==2)throw new Error('anchor missing: '+a); text=text.replace(a,a+b);}
+          fs.writeFileSync(file,text);
+          
+          JS
           pnpm exec playwright test tests/release.spec.ts --project="${{ matrix.project }}" --workers=1 --grep 'Halb herausgezoomt und anderswo heran' --reporter=list
       - name: Verify immutable stock after tests
         if: always()
