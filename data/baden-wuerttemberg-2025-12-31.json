@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 2, 14 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 3, 21 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -267,6 +267,105 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-rw-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Rottweil",
+      "url": "https://www.sparkasse-rottweil.de/content/dam/myif/ksk-rottweil/work/dokumente/pdf/ksk_rw/Gesch%C3%A4ftsbericht/Gesch%C3%A4ftsbericht_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-tut-satzung",
+      "title": "Satzung gültig ab 01.01.2021",
+      "publisher": "Kreissparkasse Tuttlingen",
+      "url": "https://www.ksk-tut.de/content/dam/myif/ksk-tuttlingen/work/dokumente/pdf/preise-leistungen/satzung-ksk-tut-zum-01-01-2021-if.pdf",
+      "version": "2021-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-tue-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Tübingen",
+      "url": "https://www.ksk-tuebingen.de/content/dam/myif/ksk-tuebingen/work/dokumente/pdf/x-pdf-ksk-tuebingen/ihre_sparkasse_vor_ort/bekanntmachung-jahresabschluss-ksktue.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-wn-offenlegung-2021",
+      "title": "Offenlegungsbericht 2021",
+      "publisher": "Kreissparkasse Waiblingen",
+      "url": "https://www.kskwn.de/content/dam/myif/ksk-waiblingen/work/dokumente/pdf/sparkasse/zahlenfakten/Offenlegungsbericht_Kreissparkasse_Waiblingen_2021.pdf?n=true#page=25",
+      "version": "2021-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-wn-dnk-2024",
+      "title": "DNK-Erklärung 2024",
+      "publisher": "Kreissparkasse Waiblingen",
+      "url": "https://datenbank2.deutscher-nachhaltigkeitskodex.de/Profile/MainMenuHandler/1_1?AspxAutoDetectCookieSupport=1&company=8930&culture=de&lang=de&year=2024",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-bbg-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Baden-Baden Gaggenau",
+      "url": "https://www.spk-bbg.de/content/dam/myif/spk-bb-gaggenau/work/dokumente/pdf/allgemein/geschaeftsbericht2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-bod-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Bodensee",
+      "url": "https://www.sparkasse-bodensee.de/content/dam/myif/spk-bodensee/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-bod-satzung",
+      "title": "Satzung der Sparkasse Bodensee, Änderung 17.09.2021",
+      "publisher": "Sparkasse Bodensee",
+      "url": "https://www.sparkasse-bodensee.de/content/dam/myif/spk-bodensee/work/dokumente/pdf/preise-leistungen/Satzung_der_Sparkasse_Bodensee.pdf?n=true",
+      "version": "2021-09-17",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-bon-2025",
+      "title": "Geschäftsbericht / Jahresabschluss und Lagebericht 2025",
+      "publisher": "Sparkasse Bonndorf-Stühlingen",
+      "url": "https://www.sparkasse-bonndorf-stuehlingen.de/content/dam/myif/sk-bonndorf-stuehlingen/work/dokumente/geschaeftsbericht/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -1687,6 +1786,912 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8262, Satzart 40",
             "extract": "08415 · Reutlingen · Reutlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-rottweil",
+      "short": "Kreissparkasse Rottweil",
+      "name": "Kreissparkasse Rottweil",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 151 · PDF-S. 4",
+          "extract": "Kreissparkasse Rottweil · Rottweil/N. · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Rottweil",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 151 · PDF-S. 4",
+            "extract": "Kreissparkasse Rottweil · Rottweil/N. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8043, Satzart 60",
+            "extract": "08325049 · Rottweil, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 7",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-rottweil",
+      "short": "Landkreis Rottweil",
+      "name": "Landkreis Rottweil",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8025, Satzart 40",
+          "extract": "08325 · Rottweil · Rottweil"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rottweil",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8025, Satzart 40",
+            "extract": "08325 · Rottweil · Rottweil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-tuttlingen",
+      "short": "Kreissparkasse Tuttlingen",
+      "name": "Kreissparkasse Tuttlingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 113 · PDF-S. 3",
+          "extract": "Kreissparkasse Tuttlingen · Tuttlingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Tuttlingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 113 · PDF-S. 3",
+            "extract": "Kreissparkasse Tuttlingen · Tuttlingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8121, Satzart 60",
+            "extract": "08327050 · Tuttlingen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-tut-satzung",
+            "location": "PDF-S. 2",
+            "extract": "rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-tuttlingen",
+      "short": "Landkreis Tuttlingen",
+      "name": "Landkreis Tuttlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8085, Satzart 40",
+          "extract": "08327 · Tuttlingen · Tuttlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tuttlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8085, Satzart 40",
+            "extract": "08327 · Tuttlingen · Tuttlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-tuebingen",
+      "short": "Kreissparkasse Tübingen",
+      "name": "Kreissparkasse Tübingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 59 · PDF-S. 2",
+          "extract": "Kreissparkasse Tübingen · Tübingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Tübingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 59 · PDF-S. 2",
+            "extract": "Kreissparkasse Tübingen · Tübingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8326, Satzart 60",
+            "extract": "08416041 · Tübingen, Universitätsstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "PDF-S. 23",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-tuebingen",
+      "short": "Landkreis Tübingen",
+      "name": "Landkreis Tübingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8306, Satzart 40",
+          "extract": "08416 · Tübingen · Tübingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Tübingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8306, Satzart 40",
+            "extract": "08416 · Tübingen · Tübingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-waiblingen",
+      "short": "Kreissparkasse Waiblingen",
+      "name": "Kreissparkasse Waiblingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 30 · PDF-S. 1",
+          "extract": "Kreissparkasse Waiblingen · Waiblingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Waiblingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 30 · PDF-S. 1",
+            "extract": "Kreissparkasse Waiblingen · Waiblingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7251, Satzart 60",
+            "extract": "08119079 · Waiblingen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-wn-dnk-2024",
+            "location": "Allgemeine Informationen",
+            "extract": "Die Kreissparkasse Waiblingen ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Waiblingen im Rems-Murr-Kreis."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rems-murr-kreis",
+      "short": "Rems-Murr-Kreis",
+      "name": "Rems-Murr-Kreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7213, Satzart 40",
+          "extract": "08119 · Rems-Murr-Kreis · Waiblingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waiblingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7213, Satzart 40",
+            "extract": "08119 · Rems-Murr-Kreis · Waiblingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau",
+      "short": "Sparkasse Baden-Baden Gaggenau",
+      "name": "Sparkasse Baden-Baden Gaggenau",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 219 · PDF-S. 5",
+          "extract": "Sparkasse Baden-Baden Gaggenau · Baden-Baden · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Baden-Baden",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 219 · PDF-S. 5",
+            "extract": "Sparkasse Baden-Baden Gaggenau · Baden-Baden · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7510, Satzart 60",
+            "extract": "08211000 · Baden-Baden, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-baden-baden",
+      "short": "Stadt Baden-Baden",
+      "name": "Stadt Baden-Baden",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7510, Satzart 60",
+          "extract": "08211000 · Baden-Baden, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Baden-Baden",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7510, Satzart 60",
+            "extract": "08211000 · Baden-Baden, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gaggenau",
+      "short": "Stadt Gaggenau",
+      "name": "Stadt Gaggenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7589, Satzart 60",
+          "extract": "08216015 · Gaggenau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gaggenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7589, Satzart 60",
+            "extract": "08216015 · Gaggenau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kuppenheim",
+      "short": "Stadt Kuppenheim",
+      "name": "Stadt Kuppenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7593, Satzart 60",
+          "extract": "08216024 · Kuppenheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kuppenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7593, Satzart 60",
+            "extract": "08216024 · Kuppenheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bischweier",
+      "short": "Gemeinde Bischweier",
+      "name": "Gemeinde Bischweier",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7583, Satzart 60",
+          "extract": "08216006 · Bischweier"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bischweier",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7583, Satzart 60",
+            "extract": "08216006 · Bischweier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bodensee",
+      "short": "Sparkasse Bodensee",
+      "name": "Sparkasse Bodensee",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 91 · PDF-S. 3",
+          "extract": "Sparkasse Bodensee · Friedrichshafen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-bod-2025",
+          "location": "PDF-S. 5",
+          "extract": "mit Sitz in Friedrichshafen und Konstanz",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Friedrichshafen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 91 · PDF-S. 3",
+            "extract": "Sparkasse Bodensee · Friedrichshafen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8509, Satzart 60",
+            "extract": "08435016 · Friedrichshafen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bodenseekreis",
+      "short": "Bodenseekreis",
+      "name": "Bodenseekreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8496, Satzart 40",
+          "extract": "08435 · Bodenseekreis · Friedrichshafen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Friedrichshafen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8496, Satzart 40",
+            "extract": "08435 · Bodenseekreis · Friedrichshafen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-konstanz",
+      "short": "Stadt Konstanz",
+      "name": "Stadt Konstanz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8147, Satzart 60",
+          "extract": "08335043 · Konstanz, Universitätsstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Konstanz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8147, Satzart 60",
+            "extract": "08335043 · Konstanz, Universitätsstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ueberlingen",
+      "short": "Stadt Überlingen",
+      "name": "Stadt Überlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8525, Satzart 60",
+          "extract": "08435059 · Überlingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Überlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8525, Satzart 60",
+            "extract": "08435059 · Überlingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-markdorf",
+      "short": "Stadt Markdorf",
+      "name": "Stadt Markdorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8515, Satzart 60",
+          "extract": "08435034 · Markdorf, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Markdorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8515, Satzart 60",
+            "extract": "08435034 · Markdorf, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-meersburg",
+      "short": "Stadt Meersburg",
+      "name": "Stadt Meersburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8517, Satzart 60",
+          "extract": "08435036 · Meersburg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Meersburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8517, Satzart 60",
+            "extract": "08435036 · Meersburg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hagnau-am-bodensee",
+      "short": "Gemeinde Hagnau am Bodensee",
+      "name": "Gemeinde Hagnau am Bodensee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8510, Satzart 60",
+          "extract": "08435018 · Hagnau am Bodensee"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hagnau am Bodensee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8510, Satzart 60",
+            "extract": "08435018 · Hagnau am Bodensee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-owingen",
+      "short": "Gemeinde Owingen",
+      "name": "Gemeinde Owingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8520, Satzart 60",
+          "extract": "08435047 · Owingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Owingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8520, Satzart 60",
+            "extract": "08435047 · Owingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sipplingen",
+      "short": "Gemeinde Sipplingen",
+      "name": "Gemeinde Sipplingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8522, Satzart 60",
+          "extract": "08435053 · Sipplingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sipplingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8522, Satzart 60",
+            "extract": "08435053 · Sipplingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-daisendorf",
+      "short": "Gemeinde Daisendorf",
+      "name": "Gemeinde Daisendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8506, Satzart 60",
+          "extract": "08435010 · Daisendorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Daisendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8506, Satzart 60",
+            "extract": "08435010 · Daisendorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-stetten-bodenseekreis",
+      "short": "Gemeinde Stetten (Bodenseekreis)",
+      "name": "Gemeinde Stetten (Bodenseekreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8523, Satzart 60",
+          "extract": "08435054 · Stetten"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stetten (Bodenseekreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8523, Satzart 60",
+            "extract": "08435054 · Stetten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-bonndorf-stuehlingen",
+      "short": "Sparkasse Bonndorf-Stühlingen",
+      "name": "Sparkasse Bonndorf-Stühlingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 329 · PDF-S. 8",
+          "extract": "Sparkasse Bonndorf-Stühlingen · Bonndorf · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Bonndorf im Schwarzwald",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 329 · PDF-S. 8",
+            "extract": "Sparkasse Bonndorf-Stühlingen · Bonndorf · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8230, Satzart 60",
+            "extract": "08337022 · Bonndorf im Schwarzwald, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bonndorf-im-schwarzwald",
+      "short": "Stadt Bonndorf im Schwarzwald",
+      "name": "Stadt Bonndorf im Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8230, Satzart 60",
+          "extract": "08337022 · Bonndorf im Schwarzwald, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bonndorf im Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8230, Satzart 60",
+            "extract": "08337022 · Bonndorf im Schwarzwald, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-stuehlingen",
+      "short": "Stadt Stühlingen",
+      "name": "Stadt Stühlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8250, Satzart 60",
+          "extract": "08337106 · Stühlingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stühlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8250, Satzart 60",
+            "extract": "08337106 · Stühlingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eggingen",
+      "short": "Gemeinde Eggingen",
+      "name": "Gemeinde Eggingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8255, Satzart 60",
+          "extract": "08337124 · Eggingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eggingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8255, Satzart 60",
+            "extract": "08337124 · Eggingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-grafenhausen",
+      "short": "Gemeinde Grafenhausen",
+      "name": "Gemeinde Grafenhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8235, Satzart 60",
+          "extract": "08337039 · Grafenhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Grafenhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8235, Satzart 60",
+            "extract": "08337039 · Grafenhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-uehlingen-birkendorf",
+      "short": "Gemeinde Ühlingen-Birkendorf",
+      "name": "Gemeinde Ühlingen-Birkendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8259, Satzart 60",
+          "extract": "08337128 · Ühlingen-Birkendorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ühlingen-Birkendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8259, Satzart 60",
+            "extract": "08337128 · Ühlingen-Birkendorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wutach",
+      "short": "Gemeinde Wutach",
+      "name": "Gemeinde Wutach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8258, Satzart 60",
+          "extract": "08337127 · Wutach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wutach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8258, Satzart 60",
+            "extract": "08337127 · Wutach"
           }
         ]
       }
@@ -3764,6 +4769,1359 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "kreissparkasse-rottweil-mitglied-svbw",
+      "source": "kreissparkasse-rottweil",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 151 · PDF-S. 4",
+            "extract": "Kreissparkasse Rottweil · Rottweil/N. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 150,
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 52",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "landkreis-rottweil-kreissparkasse-rottweil",
+      "source": "landkreis-rottweil",
+      "target": "kreissparkasse-rottweil",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 7",
+            "extract": "Träger der Sparkasse ist der Landkreis Rottweil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-rottweil-mitglied-svbw",
+      "source": "landkreis-rottweil",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-rw-2025",
+            "location": "PDF-S. 7",
+            "extract": "Träger der Sparkasse ist der Landkreis Rottweil.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-tuttlingen-mitglied-svbw",
+      "source": "kreissparkasse-tuttlingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 113 · PDF-S. 3",
+            "extract": "Kreissparkasse Tuttlingen · Tuttlingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-tuttlingen-kreissparkasse-tuttlingen",
+      "source": "landkreis-tuttlingen",
+      "target": "kreissparkasse-tuttlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-tut-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Tuttlingen."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-tuttlingen-mitglied-svbw",
+      "source": "landkreis-tuttlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-tut-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Tuttlingen."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-tuebingen-mitglied-svbw",
+      "source": "kreissparkasse-tuebingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 59 · PDF-S. 2",
+            "extract": "Kreissparkasse Tübingen · Tübingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 290,
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "Anlage 1 S. 17 (PDF-S. 17)",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 2,9 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "landkreis-tuebingen-kreissparkasse-tuebingen",
+      "source": "landkreis-tuebingen",
+      "target": "kreissparkasse-tuebingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-tue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Kreissparkasse Tübingen ist der Landkreis Tübingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-tuebingen-mitglied-svbw",
+      "source": "landkreis-tuebingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-tue-2025",
+            "location": "PDF-S. 23",
+            "extract": "Träger der Kreissparkasse Tübingen ist der Landkreis Tübingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-waiblingen-mitglied-svbw",
+      "source": "kreissparkasse-waiblingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 30 · PDF-S. 1",
+            "extract": "Kreissparkasse Waiblingen · Waiblingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "rems-murr-kreis-kreissparkasse-waiblingen",
+      "source": "rems-murr-kreis",
+      "target": "kreissparkasse-waiblingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-wn-offenlegung-2021",
+            "location": "PDF-S. 25",
+            "extract": "Träger der Kreissparkasse Waiblingen ist der Rems-Murr-Kreis."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true,
+      "open": "Offizielle 2021er PDF-Fundstelle im Suchindex, direkter Abruf 404; 2024er Registertext-Wiedergabe bestätigt. Aktueller Originalabschluss offen."
+    },
+    {
+      "id": "rems-murr-kreis-mitglied-svbw",
+      "source": "rems-murr-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-wn-offenlegung-2021",
+            "location": "PDF-S. 25",
+            "extract": "Träger der Kreissparkasse Waiblingen ist der Rems-Murr-Kreis."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau-mitglied-svbw",
+      "source": "sparkasse-baden-baden-gaggenau",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 219 · PDF-S. 5",
+            "extract": "Sparkasse Baden-Baden Gaggenau · Baden-Baden · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 93,
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 17",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,93 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-baden-baden-sparkasse-baden-baden-gaggenau",
+      "source": "stadt-baden-baden",
+      "target": "sparkasse-baden-baden-gaggenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-baden-baden-mitglied-svbw",
+      "source": "stadt-baden-baden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-gaggenau-sparkasse-baden-baden-gaggenau",
+      "source": "stadt-gaggenau",
+      "target": "sparkasse-baden-baden-gaggenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-gaggenau-mitglied-svbw",
+      "source": "stadt-gaggenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-kuppenheim-sparkasse-baden-baden-gaggenau",
+      "source": "stadt-kuppenheim",
+      "target": "sparkasse-baden-baden-gaggenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-kuppenheim-mitglied-svbw",
+      "source": "stadt-kuppenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bischweier-sparkasse-baden-baden-gaggenau",
+      "source": "gemeinde-bischweier",
+      "target": "sparkasse-baden-baden-gaggenau",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bischweier-mitglied-svbw",
+      "source": "gemeinde-bischweier",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bbg-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Sparkasse sind die Städte Baden-Baden, Gaggenau und Kuppenheim sowie die Gemeinde Bischweier.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-bodensee-mitglied-svbw",
+      "source": "sparkasse-bodensee",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 91 · PDF-S. 3",
+            "extract": "Sparkasse Bodensee · Friedrichshafen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 321,
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 60",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 3,21 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "bodenseekreis-sparkasse-bodensee",
+      "source": "bodenseekreis",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "bodenseekreis-mitglied-svbw",
+      "source": "bodenseekreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-konstanz-sparkasse-bodensee",
+      "source": "stadt-konstanz",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-konstanz-mitglied-svbw",
+      "source": "stadt-konstanz",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ueberlingen-sparkasse-bodensee",
+      "source": "stadt-ueberlingen",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-ueberlingen-mitglied-svbw",
+      "source": "stadt-ueberlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-markdorf-sparkasse-bodensee",
+      "source": "stadt-markdorf",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-markdorf-mitglied-svbw",
+      "source": "stadt-markdorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-meersburg-sparkasse-bodensee",
+      "source": "stadt-meersburg",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-meersburg-mitglied-svbw",
+      "source": "stadt-meersburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hagnau-am-bodensee-sparkasse-bodensee",
+      "source": "gemeinde-hagnau-am-bodensee",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hagnau-am-bodensee-mitglied-svbw",
+      "source": "gemeinde-hagnau-am-bodensee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-owingen-sparkasse-bodensee",
+      "source": "gemeinde-owingen",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-owingen-mitglied-svbw",
+      "source": "gemeinde-owingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sipplingen-sparkasse-bodensee",
+      "source": "gemeinde-sipplingen",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-sipplingen-mitglied-svbw",
+      "source": "gemeinde-sipplingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-daisendorf-sparkasse-bodensee",
+      "source": "gemeinde-daisendorf",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-daisendorf-mitglied-svbw",
+      "source": "gemeinde-daisendorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-stetten-bodenseekreis-sparkasse-bodensee",
+      "source": "gemeinde-stetten-bodenseekreis",
+      "target": "sparkasse-bodensee",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-bod-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-stetten-bodenseekreis-mitglied-svbw",
+      "source": "gemeinde-stetten-bodenseekreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bod-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind der Bodenseekreis, die Städte Konstanz, Überlingen, Markdorf und Meersburg sowie die Gemeinden Hagnau, Owingen, Sipplingen, Daisendorf und Stetten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-bonndorf-stuehlingen-mitglied-svbw",
+      "source": "sparkasse-bonndorf-stuehlingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 329 · PDF-S. 8",
+            "extract": "Sparkasse Bonndorf-Stühlingen · Bonndorf · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 17,
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 41",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,17 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-bonndorf-im-schwarzwald-sparkasse-bonndorf-stuehlingen",
+      "source": "stadt-bonndorf-im-schwarzwald",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bonndorf-im-schwarzwald-mitglied-svbw",
+      "source": "stadt-bonndorf-im-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-stuehlingen-sparkasse-bonndorf-stuehlingen",
+      "source": "stadt-stuehlingen",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-stuehlingen-mitglied-svbw",
+      "source": "stadt-stuehlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eggingen-sparkasse-bonndorf-stuehlingen",
+      "source": "gemeinde-eggingen",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-eggingen-mitglied-svbw",
+      "source": "gemeinde-eggingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-grafenhausen-sparkasse-bonndorf-stuehlingen",
+      "source": "gemeinde-grafenhausen",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-grafenhausen-mitglied-svbw",
+      "source": "gemeinde-grafenhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+      "source": "gemeinde-uehlingen-birkendorf",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-uehlingen-birkendorf-mitglied-svbw",
+      "source": "gemeinde-uehlingen-birkendorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+      "source": "gemeinde-wutach",
+      "target": "sparkasse-bonndorf-stuehlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-wutach-mitglied-svbw",
+      "source": "gemeinde-wutach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-bon-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Bonndorf und Stühlingen sowie die Gemeinden Eggingen, Grafenhausen, Ühlingen-Birkendorf und Wutach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -3774,7 +6132,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "14 von 50 Instituten unabhängig geprüft und eingearbeitet, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "21 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -3822,7 +6180,38 @@
         "kreissparkasse-ravensburg",
         "landkreis-ravensburg",
         "kreissparkasse-reutlingen",
-        "landkreis-reutlingen"
+        "landkreis-reutlingen",
+        "kreissparkasse-rottweil",
+        "landkreis-rottweil",
+        "kreissparkasse-tuttlingen",
+        "landkreis-tuttlingen",
+        "kreissparkasse-tuebingen",
+        "landkreis-tuebingen",
+        "kreissparkasse-waiblingen",
+        "rems-murr-kreis",
+        "sparkasse-baden-baden-gaggenau",
+        "stadt-baden-baden",
+        "stadt-gaggenau",
+        "stadt-kuppenheim",
+        "gemeinde-bischweier",
+        "sparkasse-bodensee",
+        "bodenseekreis",
+        "stadt-konstanz",
+        "stadt-ueberlingen",
+        "stadt-markdorf",
+        "stadt-meersburg",
+        "gemeinde-hagnau-am-bodensee",
+        "gemeinde-owingen",
+        "gemeinde-sipplingen",
+        "gemeinde-daisendorf",
+        "gemeinde-stetten-bodenseekreis",
+        "sparkasse-bonndorf-stuehlingen",
+        "stadt-bonndorf-im-schwarzwald",
+        "stadt-stuehlingen",
+        "gemeinde-eggingen",
+        "gemeinde-grafenhausen",
+        "gemeinde-uehlingen-birkendorf",
+        "gemeinde-wutach"
       ],
       "evidence": [
         {

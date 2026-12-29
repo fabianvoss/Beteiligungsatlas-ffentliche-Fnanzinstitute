@@ -714,6 +714,17 @@
       ]
     },
     {
+      "id": "Baden-Baden",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7510, Satzart 60",
+          "extract": "08211000 · Baden-Baden, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Balve",
       "land": "nw",
       "evidence": [
@@ -1038,6 +1049,17 @@
       ]
     },
     {
+      "id": "Bischweier",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7583, Satzart 60",
+          "extract": "08216006 · Bischweier"
+        }
+      ]
+    },
+    {
       "id": "Bitburg",
       "land": "rp",
       "evidence": [
@@ -1144,6 +1166,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2905",
           "extract": "05 · 3 · 14 · 0000 · 000 · Bonn, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bonndorf im Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8230, Satzart 60",
+          "extract": "08337022 · Bonndorf im Schwarzwald, Stadt"
         }
       ]
     },
@@ -1637,6 +1670,17 @@
       ]
     },
     {
+      "id": "Daisendorf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8506, Satzart 60",
+          "extract": "08435010 · Daisendorf"
+        }
+      ]
+    },
+    {
       "id": "Darmstadt",
       "land": "he",
       "evidence": [
@@ -2062,6 +2106,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9935, Satzart 60",
           "extract": "09277116 · Eggenfelden, St"
+        }
+      ]
+    },
+    {
+      "id": "Eggingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8255, Satzart 60",
+          "extract": "08337124 · Eggingen"
         }
       ]
     },
@@ -2725,6 +2780,22 @@
       ]
     },
     {
+      "id": "Friedrichshafen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8509, Satzart 60",
+          "extract": "08435016 · Friedrichshafen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8496, Satzart 40",
+          "extract": "08435 · Bodenseekreis · Friedrichshafen"
+        }
+      ]
+    },
+    {
       "id": "Friedrichstadt",
       "land": "sh",
       "evidence": [
@@ -2809,6 +2880,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
           "extract": "09777129 · Füssen, St"
+        }
+      ]
+    },
+    {
+      "id": "Gaggenau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7589, Satzart 60",
+          "extract": "08216015 · Gaggenau, Stadt"
         }
       ]
     },
@@ -3040,6 +3122,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9648, Satzart 60",
           "extract": "09272120 · Grafenau, St"
+        }
+      ]
+    },
+    {
+      "id": "Grafenhausen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8235, Satzart 60",
+          "extract": "08337039 · Grafenhausen"
         }
       ]
     },
@@ -3375,6 +3468,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3434",
           "extract": "05 · 9 · 14 · 0000 · 000 · Hagen, Stadt der FernUniversität"
+        }
+      ]
+    },
+    {
+      "id": "Hagnau am Bodensee",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8510, Satzart 60",
+          "extract": "08435018 · Hagnau am Bodensee"
         }
       ]
     },
@@ -4599,6 +4703,17 @@
       ]
     },
     {
+      "id": "Konstanz",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8147, Satzart 60",
+          "extract": "08335043 · Konstanz, Universitätsstadt"
+        }
+      ]
+    },
+    {
       "id": "Korbach",
       "land": "he",
       "evidence": [
@@ -4672,6 +4787,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10836, Satzart 60",
           "extract": "09477128 · Kulmbach, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Kuppenheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7593, Satzart 60",
+          "extract": "08216024 · Kuppenheim, Stadt"
         }
       ]
     },
@@ -5495,6 +5621,17 @@
       ]
     },
     {
+      "id": "Markdorf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8515, Satzart 60",
+          "extract": "08435034 · Markdorf, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Markt Indersdorf",
       "land": "by",
       "evidence": [
@@ -5590,6 +5727,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3474",
           "extract": "05 · 9 · 58 · 0028 · 028 · Medebach, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Meersburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8517, Satzart 60",
+          "extract": "08435036 · Meersburg, Stadt"
         }
       ]
     },
@@ -6793,6 +6941,17 @@
       ]
     },
     {
+      "id": "Owingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8520, Satzart 60",
+          "extract": "08435047 · Owingen"
+        }
+      ]
+    },
+    {
       "id": "Paderborn",
       "land": "nw",
       "evidence": [
@@ -7606,6 +7765,22 @@
       ]
     },
     {
+      "id": "Rottweil",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8043, Satzart 60",
+          "extract": "08325049 · Rottweil, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8025, Satzart 40",
+          "extract": "08325 · Rottweil · Rottweil"
+        }
+      ]
+    },
+    {
       "id": "Roßdorf",
       "land": "he",
       "evidence": [
@@ -8194,6 +8369,17 @@
       ]
     },
     {
+      "id": "Sipplingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8522, Satzart 60",
+          "extract": "08435053 · Sipplingen"
+        }
+      ]
+    },
+    {
       "id": "Soest",
       "land": "nw",
       "evidence": [
@@ -8447,6 +8633,17 @@
       ]
     },
     {
+      "id": "Stetten (Bodenseekreis)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8523, Satzart 60",
+          "extract": "08435054 · Stetten"
+        }
+      ]
+    },
+    {
       "id": "Steyerberg",
       "land": "ni",
       "evidence": [
@@ -8531,6 +8728,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 7001",
           "extract": "08 · 1 · 11 · 0000 · 000 · Stuttgart, Landeshauptstadt"
+        }
+      ]
+    },
+    {
+      "id": "Stühlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8250, Satzart 60",
+          "extract": "08337106 · Stühlingen, Stadt"
         }
       ]
     },
@@ -8733,6 +8941,22 @@
       ]
     },
     {
+      "id": "Tuttlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8121, Satzart 60",
+          "extract": "08327050 · Tuttlingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8085, Satzart 40",
+          "extract": "08327 · Tuttlingen · Tuttlingen"
+        }
+      ]
+    },
+    {
       "id": "Tönning",
       "land": "sh",
       "evidence": [
@@ -8740,6 +8964,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 302",
           "extract": "01 · 0 · 54 · 0138 · 138 · Tönning, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Tübingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8326, Satzart 60",
+          "extract": "08416041 · Tübingen, Universitätsstadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8306, Satzart 40",
+          "extract": "08416 · Tübingen · Tübingen"
         }
       ]
     },
@@ -8982,6 +9222,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3274",
           "extract": "05 · 5 · 70 · 0048 · 048 · Wadersloh"
+        }
+      ]
+    },
+    {
+      "id": "Waiblingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7251, Satzart 60",
+          "extract": "08119079 · Waiblingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7213, Satzart 40",
+          "extract": "08119 · Rems-Murr-Kreis · Waiblingen"
         }
       ]
     },
@@ -9679,6 +9935,17 @@
       ]
     },
     {
+      "id": "Wutach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8258, Satzart 60",
+          "extract": "08337127 · Wutach"
+        }
+      ]
+    },
+    {
       "id": "Würzburg",
       "land": "by",
       "evidence": [
@@ -9796,6 +10063,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8150, Satzart 60",
           "extract": "08335061 · Öhningen"
+        }
+      ]
+    },
+    {
+      "id": "Überlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8525, Satzart 60",
+          "extract": "08435059 · Überlingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ühlingen-Birkendorf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8259, Satzart 60",
+          "extract": "08337128 · Ühlingen-Birkendorf"
         }
       ]
     }

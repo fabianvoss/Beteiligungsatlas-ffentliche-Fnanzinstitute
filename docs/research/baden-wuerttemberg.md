@@ -1,6 +1,6 @@
 # Baden-Württemberg (#134)
 
-**Stand 29.12.2026: Grundgesamtheit vollständig abgeglichen; Paket 1 unabhängig geprüft und eingearbeitet (7/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
+**Stand 29.12.2026: Paket 3 erfasst (21/50), unabhängige Prüfung ausstehend; Grundgesamtheit vollständig abgeglichen; Paket 1 unabhängig geprüft und eingearbeitet (7/50); Aktivierung ausstehend.** Gestapelt auf den geprüften Bayern-Entwurf #160 (`81b14a1d`); keine Veröffentlichung vor Vorgänger und grüner gesamter CI.
 
 ## Grundgesamtheit
 
@@ -22,13 +22,13 @@
 | 2     |   60 | Kreissparkasse Ostalb                             | Aalen                  |      2 | geprüft, eingearbeitet |
 | 2     |   77 | Kreissparkasse Ravensburg                         | Ravensburg             |      2 | geprüft, eingearbeitet |
 | 2     |   67 | Kreissparkasse Reutlingen                         | Reutlingen             |      2 | geprüft, eingearbeitet |
-| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | offen                  |
-| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | offen                  |
-| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | offen                  |
-| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | offen                  |
-| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | offen                  |
-| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | offen                  |
-| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | offen                  |
+| 3     |  151 | Kreissparkasse Rottweil                           | Rottweil/N.            |      4 | erfasst, Prüfung offen |
+| 3     |  113 | Kreissparkasse Tuttlingen                         | Tuttlingen             |      3 | erfasst, Prüfung offen |
+| 3     |   59 | Kreissparkasse Tübingen                           | Tübingen               |      2 | erfasst, Prüfung offen |
+| 3     |   30 | Kreissparkasse Waiblingen                         | Waiblingen             |      1 | erfasst, Prüfung offen |
+| 3     |  219 | Sparkasse Baden-Baden Gaggenau                    | Baden-Baden            |      5 | erfasst, Prüfung offen |
+| 3     |   91 | Sparkasse Bodensee                                | Friedrichshafen        |      3 | erfasst, Prüfung offen |
+| 3     |  329 | Sparkasse Bonndorf-Stühlingen                     | Bonndorf               |      8 | erfasst, Prüfung offen |
 | 4     |  301 | Sparkasse Bühl                                    | Bühl                   |      7 | offen                  |
 | 4     |  290 | Sparkasse Engen-Gottmadingen                      | Engen                  |      7 | offen                  |
 | 4     |   39 | Sparkasse Freiburg-Nördlicher Breisgau            | Freiburg i. Br.        |      1 | offen                  |
@@ -110,3 +110,17 @@ Drei SVBW-Quoten und sechs dynamische Gewinnanteile Heilbronn offen. Suchindex z
 - Heilbronn: dynamische Gewinnverteilung nach § 2 Nr. 3 und 7 (PDF-S. 2–3), je zur Hälfte nach Einwohnerzahl und Steuerkraft, Landkreis ohne selbständige Trägergemeinden. Die Stimmverteilung ist nicht der Gewinnschlüssel. Sechs rechnerische Gewinnanteile und drei weitere SVBW-Quoten (Ludwigsburg, Ostalb, Ravensburg) offen. Gezielte Bank-, Kreis-, Registerindex- und Satzungssuche; keine vollständige Register-, RIS- oder Amtsblattauswertung behauptet.
 
 **Nächste Übergabe: Paket 3** Rottweil, Tuttlingen, Tübingen, Waiblingen, Baden-Baden Gaggenau, Bodensee, Bonndorf-Stühlingen. Keine Teilaktivierung.
+
+## Paket 3 – sieben Institute, Prüfung ausstehend
+
+- Rottweil: [Geschäftsbericht 2025](https://www.sparkasse-rottweil.de/content/dam/myif/ksk-rottweil/work/dokumente/pdf/ksk_rw/Gesch%C3%A4ftsbericht/Gesch%C3%A4ftsbericht_2025.pdf?stref=iconbox) PDF-S. 7 Landkreis als Träger, PDF-S. 52 SVBW 1,5 %, LBBW 0,1 %, SVB Nr. 5 12,1 %. [Satzung](https://www.sparkasse-rottweil.de/content/dam/myif/ksk-rottweil/work/dokumente/pdf/ksk_rw/Satzung_KSK%20Rottweil.pdf?stref=iconbox) PDF-S. 3 bestätigt Alleinträgerschaft.
+- Tuttlingen: [Bank-Satzung ab 01.01.2021](https://www.ksk-tut.de/content/dam/myif/ksk-tuttlingen/work/dokumente/pdf/preise-leistungen/satzung-ksk-tut-zum-01-01-2021-if.pdf), PDF-S. 2, Landkreis allein. [2025er Jahresbericht](https://www.jahresbericht-ksk-tut.de/) verweist auf vollständigen Abschluss im Unternehmensregister; Registerindex meldet Veröffentlichung 20.08.2026, frei abrufbarer Anhang bei Bank-/Kreis-/Register-Suchindex nicht gefunden. Quote offen.
+- Tübingen: [Originalabschluss 2025](https://www.ksk-tuebingen.de/content/dam/myif/ksk-tuebingen/work/dokumente/pdf/x-pdf-ksk-tuebingen/ihre_sparkasse_vor_ort/bekanntmachung-jahresabschluss-ksktue.pdf?stref=iconbox), PDF-S. 23 Landkreis allein, PDF-S. 17 Anlage 1 S. 17 SVBW 2,9 %, LBBW 0,2 %, SVB Nr. 4 18,5 %.
+- Waiblingen: [Offenlegungsbericht 2021](https://www.kskwn.de/content/dam/myif/ksk-waiblingen/work/dokumente/pdf/sparkasse/zahlenfakten/Offenlegungsbericht_Kreissparkasse_Waiblingen_2021.pdf?n=true#page=25), PDF-S. 25, im amtlichen Bank-Suchindex genauer Trägersatz, direkter Abruf 404; auch [Bankbericht 2016](https://www.kskwn.de/content/dam/myif/ksk-waiblingen/work/dokumente/pdf/sparkasse/jahresbericht/Jahres_und_Nachhaltigkeitsbericht_2016.pdf?n=true) 404, Suchindex S. 12 bestätigt Rems-Murr-Kreis allein. [2024er DNK-Erklärung](https://datenbank2.deutscher-nachhaltigkeitskodex.de/Profile/MainMenuHandler/1_1?AspxAutoDetectCookieSupport=1&company=8930&culture=de&lang=de&year=2024) bestätigt Sitz und Rechtsform. [Registertext-Wiedergabe](https://fusionbase.com/de/data/organization/3c16ed0269b516bf950aa350cec42173/kreissparkasse-waiblingen) nennt Rems-Murr-Kreis. Aktuelle Satzung bzw. vollständiger Originalabschluss 2025 unabhängig zu suchen; Registerindex meldet 02.10.2026. SVBW-Quote offen.
+- Baden-Baden Gaggenau: [Originalbericht 2025](https://www.spk-bbg.de/content/dam/myif/spk-bb-gaggenau/work/dokumente/pdf/allgemein/geschaeftsbericht2025.pdf?n=true), PDF-S. 22 Städte Baden-Baden, Gaggenau, Kuppenheim, Gemeinde Bischweier unmittelbar; PDF-S. 17 SVBW 0,93 %, LBBW 0,02 %, SVB Nr. 8 11,05 %, Nr. 9 16,27 %. Suchindex Satzungsänderung 2020 und kommunale Satzungs-/Gewinnschlüsselsuche ohne frei erreichbaren Schlüssel. Vier mögliche Gewinnanteile offen.
+- Bodensee: [Originalbericht 2025](https://www.sparkasse-bodensee.de/content/dam/myif/spk-bodensee/work/dokumente/pdf/allgemein/geschaeftsbericht.pdf?n=true) PDF-S. 5 zehn unmittelbare Träger, Friedrichshafen und Konstanz Banksitze; PDF-S. 60 SVBW 3,21 %, SVB Nr. 4 20,10 %. [Satzung 17.09.2021](https://www.sparkasse-bodensee.de/content/dam/myif/spk-bodensee/work/dokumente/pdf/preise-leistungen/Satzung_der_Sparkasse_Bodensee.pdf?n=true), § 2 Abs. 3/7 PDF-S. 2/3: dynamischer Schlüssel zur Hälfte Einwohnerzahl und Steuerkraft im Verlustjahr, Überschuss nach Haftungsquote; keine feste belegte Quote. Stetten (Bodenseekreis), nicht Stetten anderer Landkreise, GV 08435054. Keine Schätzung aus Stimmen oder Einwohnerzahl allein.
+- Bonndorf-Stühlingen: [Originalbericht 2025](https://www.sparkasse-bonndorf-stuehlingen.de/content/dam/myif/sk-bonndorf-stuehlingen/work/dokumente/geschaeftsbericht/Geschaeftsbericht_2025.pdf?n=true) PDF-S. 4 sechs unmittelbare Träger, PDF-S. 41 SVBW 0,17 %, LBBW 0,01 %, SVB Nr. 10 15,97 %. [Bank-Bekanntmachungen](https://www.sparkasse-bonndorf-stuehlingen.de/de/home/ihre-sparkasse/bekanntmachungen.html?n=true) Änderungssatzung 19.03.2025; [Wutach Haushaltsplan 2025](https://www.wutach.de/fileadmin/Website/Satzungen_neu/Haushaltsplan2025-_Beschluss.pdf#page=122) nennt Ausschüttung, kein Gewinnschlüssel. Sechs mögliche Gewinnanteile offen.
+
+Sechs 2025er Original-/Satzungs-PDFs und weitere Bankunterlagen direkt geprüft; 5 neue publizierte SVBW-Gesamtquoten, zwei offen. Kommunale Träger auch SVBW-Mitglieder ohne Kapitalquote. Die weiteren LBBW-/SVB-Quoten sind Ansatzpunkte für späteren LBBW-/Versicherungsblock, noch nicht aktiviert. Die Gemeinde-/Kreis-/RIS-, Amtsblatt- und Registerrecherchen waren gezielt, nicht vollständige Auswertung sämtlicher Veröffentlichungen; insbesondere aktuelle Waiblingen-Primärfassung und Gewinnschlüssel Baden-Baden/Bonndorf unabhängig nachprüfen. Keine CAPTCHA umgangen.
+
+Nächster Block nach unabhängiger Prüfung und Einarbeitung: Bühl, Engen-Gottmadingen, Freiburg-Nördlicher Breisgau, Hanauerland, Heidelberg, Hochrhein, Hochschwarzwald.
