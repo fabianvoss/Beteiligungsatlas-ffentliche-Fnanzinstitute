@@ -46,7 +46,13 @@ import { outwardSides } from "./selection-names.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
-import { placeTexts, type Ground, type Memory, type Want } from "./texts.ts";
+import {
+  keepsSides,
+  placeTexts,
+  type Ground,
+  type Memory,
+  type Want,
+} from "./texts.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -649,7 +655,6 @@ export class Picture {
               ),
               camera,
               grown,
-              false,
             ),
             part: morph,
           }
@@ -718,12 +723,14 @@ export class Picture {
     items: Item[],
     camera: Camera,
     grown: ReadonlyMap<string, Grown>,
-    leftName = true,
   ): Want[] {
     const { sky, selection } = this;
     const zoom = camera.k / sky.fit;
-    // Left on the way, the last selection still stands there by name.
-    const left = leftName && zoom > sky.zooms.sky ? selection?.id : undefined;
+    // The last selection keeps its name while the sky still remembers sides.
+    const left =
+      zoom > (sky.sparse ? sky.zooms.sky : keepsSides)
+        ? selection?.id
+        : undefined;
     return items.map(({ id, x, y, alpha }) => {
       const { size, side } = grown.get(id)!;
       return {

@@ -19,7 +19,7 @@ const surface = () => ({ getContext: canvas }) as unknown as HTMLCanvasElement;
 
 // The same public Picture interface as the browser, with nominal font widths
 // and a synchronous frame clock. No browser/animation timing claim.
-function pictureOf(t: TestContext) {
+function pictureOf(t: TestContext, focus = "nordlb") {
   let queue: (() => void)[] = [];
   let now = performance.now();
   t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
@@ -65,14 +65,14 @@ function pictureOf(t: TestContext) {
   t.after(() => picture.destroy());
   const recorded = recordedLines(atlas.graph);
   const own = recorded.filter(
-    ({ source, target }) => source === "nordlb" || target === "nordlb",
+    ({ source, target }) => source === focus || target === focus,
   );
-  picture.show({ recorded, own, focus: "nordlb" }, "opening");
+  picture.show({ recorded, own, focus }, "opening");
   picture.resize(393, 566, 1);
   flush();
   const opening = picture.place();
   const at = (zoom: number) => {
-    picture.show({ recorded, own, focus: "nordlb" }, { ...opening, zoom });
+    picture.show({ recorded, own, focus }, { ...opening, zoom });
     flush();
     return scene;
   };
@@ -179,6 +179,28 @@ test("Auch zwischen Himmel und Netz bleibt Platz für Zeichen und Namen", (t) =>
     const hit = picture.hit(selected);
     assert.ok(
       hit && "institution" in hit && hit.institution === selected.id,
+      "selected hit at " + zoom,
+    );
+  }
+});
+
+// The full stock exposed a focus that vanished at the start of unfolding
+// and reappeared only when the net was already far open.
+test("Die SV Holding Stuttgart bleibt beim stufenweisen Heranzoomen auffindbar", (t) => {
+  const focus = "sv-holding-stuttgart";
+  const { picture, at, flush, scene } = pictureOf(t, focus);
+  at(1.599999);
+  for (const zoom of [
+    1.599999, 1.65, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8,
+    2.9, 2.95, 3.000001,
+  ]) {
+    picture.move(zoom / picture.place().zoom, { x: 393 / 2, y: 566 / 2 });
+    flush();
+    const selected = scene().institutions.find((i) => i.id === focus)!;
+    assert.ok(selected?.name, "SV Holding Stuttgart at " + zoom);
+    const hit = picture.hit(selected);
+    assert.ok(
+      hit && "institution" in hit && hit.institution === focus,
       "selected hit at " + zoom,
     );
   }

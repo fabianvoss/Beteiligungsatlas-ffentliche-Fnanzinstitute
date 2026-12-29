@@ -148,7 +148,7 @@ const wideName = 150;
 /** Last-resort widths for the full selected name (not a way station). */
 const focusWidths = [nameWidth, 72, 56, 40];
 /** Further out than this many times the whole sky, names don't keep sides. */
-const keepsSides = 1.1;
+export const keepsSides = 1.1;
 
 /**
  * Gives out names, symbols and figures. Those who come first in the list choose
@@ -453,35 +453,45 @@ function inSky(all: readonly Want[], board: Board): Given {
   // The whole sky looks the same wherever one comes from.
   const keeps = ground.zoom > keepsSides;
   const place = (want: Want, order = board.order(want, keeps)) => {
-    const block = measure.block(want.id, want.rows);
-    const labelOf = sizes
-      .get(want)!
-      .map((size, i) => labelAt(at(want, i), Math.max(star, size / 2), block));
     // It was just the selection, so others make room for its name.
     const over = ground.growing || want.role === "left";
     let best: { side: number; room: Label[]; hidden: Want[] } | undefined;
-    for (const side of order) {
-      const room = labelOf.map((of) => of(side));
-      if (!board.inside(room[0]) || !board.free(...room)) continue;
-      // Slanting beside it, a name reaches into the corner of its own symbol.
-      const isOther = (other: Want) => other !== want;
-      const hidden = stars.cover(room, isOther)
-        ? [...stars.near(room)].filter(
-            (other) => isOther(other) && meet(room, roomOf(other)),
-          )
-        : [];
-      const firm = (other: Want) =>
-        !over ||
-        settled.has(other) ||
-        (least(other) &&
-          meet(
-            room,
-            room.map((_, i) => square(at(other, i), hubStar)),
-          ));
-      if (hidden.some(firm)) continue;
-      if (best && hidden.length) continue;
-      best = { side, room, hidden };
-      if (!hidden.length) break;
+    const keepChosen = !ground.sparse && want.role === "left";
+    const widths = keepChosen ? focusWidths : [nameWidth];
+    if (keepChosen)
+      for (let side = 8; side < 16; side++)
+        if (!order.includes(side)) order.push(side);
+    for (const width of widths) {
+      const block = measure.block(want.id, want.rows, width);
+      const labelOf = sizes
+        .get(want)!
+        .map((size, i) =>
+          labelAt(at(want, i), Math.max(star, size / 2), block),
+        );
+      for (const side of order) {
+        const room = labelOf.map((of) => of(side));
+        if (!board.inside(room[0]) || !board.free(...room)) continue;
+        // Slanting beside it, a name reaches into the corner of its own symbol.
+        const isOther = (other: Want) => other !== want;
+        const hidden = stars.cover(room, isOther)
+          ? [...stars.near(room)].filter(
+              (other) => isOther(other) && meet(room, roomOf(other)),
+            )
+          : [];
+        const firm = (other: Want) =>
+          !over ||
+          settled.has(other) ||
+          (least(other) &&
+            meet(
+              room,
+              room.map((_, i) => square(at(other, i), hubStar)),
+            ));
+        if (hidden.some(firm)) continue;
+        if (best && hidden.length) continue;
+        best = { side, room, hidden };
+        if (!hidden.length) break;
+      }
+      if (best) break;
     }
     if (!best) return false;
     const { side, room, hidden } = best;
@@ -601,8 +611,10 @@ function unfolding(wants: readonly Want[], board: Board): Given {
   const signs = new Places<string>();
   for (const want of wants) {
     const size = sizes.get(want.id)!;
+    // From the middle of the unfolding, pale points no longer shine through
+    // names (Painter); they no longer reserve a sky-only hub radius.
     const radius = Math.max(
-      want.degree >= hubDegree ? hubStar * (1 - part) : 0,
+      want.degree >= hubDegree ? hubStar * Math.max(0, 1 - 2 * part) : 0,
       size > symbolFrom ? size / 2 : 0,
     );
     if (radius) signs.add([square(want, radius)], want.id);
@@ -619,8 +631,12 @@ function unfolding(wants: readonly Want[], board: Board): Given {
   );
   const order = [...wants].sort(
     (a, b) =>
-      mix(fromOrder.get(a.id)!, toOrder.get(a.id)!, part) -
-      mix(fromOrder.get(b.id)!, toOrder.get(b.id)!, part),
+      (a.role === "chosen"
+        ? -1
+        : mix(fromOrder.get(a.id)!, toOrder.get(a.id)!, part)) -
+      (b.role === "chosen"
+        ? -1
+        : mix(fromOrder.get(b.id)!, toOrder.get(b.id)!, part)),
   );
   // Introduce changes from the important institutions outward, distributing
   // only the names whose endpoint plans differ over this movement.
@@ -645,7 +661,7 @@ function unfolding(wants: readonly Want[], board: Board): Given {
   for (const want of order) {
     const first = part >= (switchAt.get(want.id) ?? 0.5) ? to : from;
     const other = first === to ? from : to;
-    if (!first.labels.has(want.id)) continue;
+    if (!first.labels.has(want.id) && want.role !== "chosen") continue;
     const size = sizes.get(want.id)!;
     const radius =
       Math.max(star, size / 2) + (want.role === "chosen" ? 4 * part : 0);
@@ -674,13 +690,38 @@ function unfolding(wants: readonly Want[], board: Board): Given {
         Math.max(label.left - want.x, 0, want.x - label.right),
         Math.max(label.top - want.y, 0, want.y - label.bottom),
       );
-      const room = fits(box)
+      let room = fits(box)
         ? box
         : apart >= radius && fits(label)
           ? label
           : undefined;
+      let atSide = side;
+      if (!room && want.role === "chosen" && !ground.net!.way) {
+        for (const width of focusWidths) {
+          const at = labelAt(
+            want,
+            radius,
+            measure.block(want.id, label.rows, width),
+          );
+          for (const trySide of [
+            ...new Set([
+              side,
+              ...board.order(want, true),
+              ...Array.from({ length: 16 }, (_, i) => i),
+            ]),
+          ]) {
+            const tryRoom = at(trySide);
+            if (fits(tryRoom)) {
+              room = tryRoom;
+              atSide = trySide;
+              break;
+            }
+          }
+          if (room) break;
+        }
+      }
       if (!room) continue;
-      board.write(want, side, [room]);
+      board.write(want, atSide, [room]);
       if (!symbols.has(want.id)) board.take([square(want, star)]);
       break;
     }
