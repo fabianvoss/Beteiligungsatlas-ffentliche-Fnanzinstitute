@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen, P4d zentrale Zahlungs-/Exportfinanzierungs- und gemeinsame Landesbankgesellschaften",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten, 17er Konsortenliste als Kontext; weitere Quoten, Kapitalbasis und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt. EURO Kartensysteme: nur drei unmittelbare Quoten und Nominalbasis belegt; übrige Halter nicht aus Konzernlisten oder Sekundärregister abgeleitet. AKA: fünf unmittelbare Quoten und vollständig eingezahltes gezeichnetes Kapital belegt, 17er Konsortenliste als Kontext; weitere Quoten und rechtliche Halter offen. GLB: weitere OHG-Halteranteile und aktuelle Verwaltungs-GmbH-Struktur offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -3376,7 +3376,41 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "capital": {
+        "value": "2050000000",
+        "evidence": [
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "S. 32 (PDF-S. 32) · Equity",
+            "extract": "AKA’s equity comprises subscribed, fully paid-up capital of EUR 20.5 million and retained earnings.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "S. 63 (PDF-S. 63) · Balance sheet · Liabilities and equity",
+            "extract": "a) Paid up capital · 20,500,000.00 · 20,500",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Vollständig eingezahltes gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "S. 32 (PDF-S. 32) · Equity",
+            "extract": "AKA’s equity comprises subscribed, fully paid-up capital of EUR 20.5 million and retained earnings.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "S. 63 (PDF-S. 63) · Balance sheet · Liabilities and equity",
+            "extract": "a) Paid up capital · 20,500,000.00 · 20,500",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "glb-verwaltung",
@@ -7236,7 +7270,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "BSK, SVB, OLB, AKA, HCOB, Helaba, BayernLB und LBBW Berichte 2025",
-      "reason": "EURO Kartensysteme ist zentrales Gemeinschaftsunternehmen, AKA gemeinsames Exportfinanzierungsinstitut. Direkte 2025er Einzelquoten belegt; übrige Halter/Quoten nicht aus Konzern- oder historischen Angaben abgeleitet.",
+      "reason": "EURO Kartensysteme ist zentrales Gemeinschaftsunternehmen, AKA gemeinsames Exportfinanzierungsinstitut. Direkte 2025er Einzelquoten und Nominalkapitalbasis beider Gesellschaften belegt; übrige Halter/Quoten nicht aus Konzern- oder historischen Angaben abgeleitet.",
       "institutions": [
         "euro-kartensysteme",
         "aka",
@@ -7301,6 +7335,18 @@
           "source": "verbund-aka-annual-report-2025",
           "location": "S. 90 (PDF-S. 90) · Consortium members",
           "extract": "Bayerische Landesbank, Munich […] DekaBank Deutsche Girozentrale, Frankfurt am Main […] Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg vor der Höhe […] Hamburg Commercial Bank AG, Hamburg […] Landesbank Baden-Württemberg, Stuttgart […] Landesbank Hessen-Thüringen Girozentrale, Frankfurt am Main / Erfurt […] Norddeutsche Landesbank Girozentrale, Magdeburg / Braunschweig / Hanover […] Oldenburgische Landesbank AG, Oldenburg"
+        },
+        {
+          "source": "verbund-aka-annual-report-2025",
+          "location": "S. 32 (PDF-S. 32) · Equity",
+          "extract": "AKA’s equity comprises subscribed, fully paid-up capital of EUR 20.5 million and retained earnings.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-aka-annual-report-2025",
+          "location": "S. 63 (PDF-S. 63) · Balance sheet · Liabilities and equity",
+          "extract": "a) Paid up capital · 20,500,000.00 · 20,500",
+          "asOf": "2025-12-31"
         }
       ]
     }
