@@ -120,9 +120,13 @@ function onWay(frame: Tappable, p: Point): Hit | undefined {
   const way = chosen(frame)?.way;
   if (!way || morph < 0.5) return;
   const own = items.filter(({ id }) => way.sides.has(id));
-  for (const item of own)
-    if (Math.hypot(item.x - p.x, item.y - p.y) < 20)
-      return { institution: item.id };
+  let station: string | undefined;
+  let nearest = 20 ** 2;
+  for (const item of own) {
+    const d = (item.x - p.x) ** 2 + (item.y - p.y) ** 2;
+    if (d < nearest) [nearest, station] = [d, item.id];
+  }
+  if (station !== undefined) return { institution: station };
   for (const item of own) {
     const label = labels.get(item);
     if (label && holds(label, p)) return { institution: item.id };
