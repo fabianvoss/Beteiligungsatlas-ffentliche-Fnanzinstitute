@@ -38,6 +38,22 @@
       ]
     },
     {
+      "id": "Aalen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7504, Satzart 60",
+          "extract": "08136088 · Aalen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7449, Satzart 40",
+          "extract": "08136 · Ostalbkreis · Aalen"
+        }
+      ]
+    },
+    {
       "id": "Abtsteinach",
       "land": "he",
       "evidence": [
@@ -2248,6 +2264,17 @@
       ]
     },
     {
+      "id": "Eppingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7294, Satzart 60",
+          "extract": "08125026 · Eppingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Erbach",
       "land": "he",
       "evidence": [
@@ -2852,6 +2879,17 @@
       ]
     },
     {
+      "id": "Gemmingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7297, Satzart 60",
+          "extract": "08125034 · Gemmingen"
+        }
+      ]
+    },
+    {
       "id": "Gera",
       "land": "th",
       "evidence": [
@@ -3248,6 +3286,22 @@
       ]
     },
     {
+      "id": "Göppingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7134, Satzart 60",
+          "extract": "08117026 · Göppingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7102, Satzart 40",
+          "extract": "08117 · Göppingen · Göppingen"
+        }
+      ]
+    },
+    {
       "id": "Görlitz",
       "land": "sn",
       "evidence": [
@@ -3567,6 +3621,22 @@
       ]
     },
     {
+      "id": "Heidenheim an der Brenz",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7441, Satzart 60",
+          "extract": "08135019 · Heidenheim an der Brenz, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7429, Satzart 40",
+          "extract": "08135 · Heidenheim · Heidenheim an der Brenz"
+        }
+      ]
+    },
+    {
       "id": "Heilbad Heiligenstadt",
       "land": "th",
       "evidence": [
@@ -3574,6 +3644,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15208",
           "extract": "16 · 0 · 61 · 0045 · 045 · Heilbad Heiligenstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heilbronn",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7264, Satzart 60",
+          "extract": "08121000 · Heilbronn, Universitätsstadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7265, Satzart 40",
+          "extract": "08125 · Heilbronn · Heilbronn"
         }
       ]
     },
@@ -4205,6 +4291,17 @@
       ]
     },
     {
+      "id": "Ittlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7301, Satzart 60",
+          "extract": "08125047 · Ittlingen"
+        }
+      ]
+    },
+    {
       "id": "Itzehoe",
       "land": "sh",
       "evidence": [
@@ -4410,6 +4507,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3499",
           "extract": "05 · 9 · 62 · 0028 · 028 · Kierspe, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kirchardt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7303, Satzart 60",
+          "extract": "08125049 · Kirchardt"
         }
       ]
     },
@@ -5191,6 +5299,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13178",
           "extract": "12 · 0 · 72 · 0232 · 232 · Luckenwalde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ludwigsburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7192, Satzart 60",
+          "extract": "08118048 · Ludwigsburg, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7153, Satzart 40",
+          "extract": "08118 · Ludwigsburg · Ludwigsburg"
         }
       ]
     },
@@ -7120,6 +7244,22 @@
       ]
     },
     {
+      "id": "Ravensburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8567, Satzart 60",
+          "extract": "08436064 · Ravensburg, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8528, Satzart 40",
+          "extract": "08436 · Ravensburg · Ravensburg"
+        }
+      ]
+    },
+    {
       "id": "Recke",
       "land": "nw",
       "evidence": [
@@ -7248,6 +7388,22 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 676",
           "extract": "01 · 0 · 58 · 0135 · 135 · Rendsburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Reutlingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8292, Satzart 60",
+          "extract": "08415061 · Reutlingen, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8262, Satzart 40",
+          "extract": "08415 · Reutlingen · Reutlingen"
         }
       ]
     },

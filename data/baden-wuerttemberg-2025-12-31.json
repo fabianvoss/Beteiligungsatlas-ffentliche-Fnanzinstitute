@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 1, 7 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
-  "gaps": "Trägerschaften Reichenau/Sigmaringen durch historische amtliche Belege und Registertext-Wiedergaben gestützt; aktuelle Originalfassungen offen. Drei aktuelle SVBW-Quoten sowie individuelle Mehrträger-Gewinnschlüssel offen. Restliche Institute und Förderer/Versicherer offen.",
+  "scope": "Baden-Württemberg – Paket 2, 14 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
       "id": "bw-dsgv-2025",
@@ -157,6 +157,94 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-gp-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Göppingen",
+      "url": "https://www.ksk-gp.de/content/dam/myif/ksk-goeppingen/work/dokumente/pdf/ihre-sparkasse/Ihre_Sparkasse_vor_Ort/Jahresabschluss_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hei-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Heidenheim",
+      "url": "https://www.ksk-heidenheim.de/content/dam/myif/ksk-heidenheim/work/dokumente/pdf/preise-leistungen/2025_Jahresabschluss%20KSK%20HDH.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hn-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Heilbronn",
+      "url": "https://www.sparkasse-heilbronn.de/content/dam/myif/ksk-heilbronn/work/dokumente/pdf/allgemein/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-hn-satzung",
+      "title": "Satzung der Kreissparkasse Heilbronn",
+      "publisher": "Kreissparkasse Heilbronn",
+      "url": "https://www.sparkasse-heilbronn.de/content/dam/myif/ksk-heilbronn/work/dokumente/pdf/allgemein/Satzung_der_Kreissparkasse_Heilbronn.pdf?stref=iconbox",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-lb-satzung",
+      "title": "Satzung, Änderung 17.12.2020",
+      "publisher": "Kreissparkasse Ludwigsburg",
+      "url": "https://www.ksklb.de/content/dam/myif/ksk-ludwigsburg/work/dokumente/pdf/allgemein/ihresparkasse/satzung.pdf?stref=iconbox",
+      "version": "2020-12-17",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-ost-dnk-2024",
+      "title": "DNK-Erklärung 2024",
+      "publisher": "Kreissparkasse Ostalb",
+      "url": "https://www.ksk-ostalb.de/content/dam/myif/sk-ostalb/work/dokumente/ihre-sparkasse/nachhaltigkeit/DNK_2024_Kreissparkasse%20Ostalb.pdf?stref=primarybutton",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-rv-basisprospekt-2012",
+      "title": "Basisprospekt 2012",
+      "publisher": "Kreissparkasse Ravensburg",
+      "url": "https://www.kreissparkasse-ravensburg.de/content/dam/myif/ksk-ravensburg/work/dokumente/pdf/kskrv/ihs/basisprospekt2012.pdf?n=true",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-rt-2025",
+      "title": "Jahresabschluss und Lagebericht 2025",
+      "publisher": "Kreissparkasse Reutlingen",
+      "url": "https://www.ksk-reutlingen.de/content/dam/myif/ksk-reutlingen/work/dokumente/pdf/allgemein/bekanntmachung-jahresabschluss.pdf?stref=textbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -979,6 +1067,604 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 7818, Satzart 40",
             "extract": "08237 · Freudenstadt · Freudenstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-goeppingen",
+      "short": "Kreissparkasse Göppingen",
+      "name": "Kreissparkasse Göppingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 64 · PDF-S. 2",
+          "extract": "Kreissparkasse Göppingen · Göppingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Göppingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 64 · PDF-S. 2",
+            "extract": "Kreissparkasse Göppingen · Göppingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7134, Satzart 60",
+            "extract": "08117026 · Göppingen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "PDF-S. 52",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-goeppingen",
+      "short": "Landkreis Göppingen",
+      "name": "Landkreis Göppingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7102, Satzart 40",
+          "extract": "08117 · Göppingen · Göppingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Göppingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7102, Satzart 40",
+            "extract": "08117 · Göppingen · Göppingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-heidenheim",
+      "short": "Kreissparkasse Heidenheim",
+      "name": "Kreissparkasse Heidenheim",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 205 · PDF-S. 5",
+          "extract": "Kreissparkasse Heidenheim · Heidenheim · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Heidenheim an der Brenz",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 205 · PDF-S. 5",
+            "extract": "Kreissparkasse Heidenheim · Heidenheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7441, Satzart 60",
+            "extract": "08135019 · Heidenheim an der Brenz, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "PDF-S. 22",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-heidenheim",
+      "short": "Landkreis Heidenheim",
+      "name": "Landkreis Heidenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7429, Satzart 40",
+          "extract": "08135 · Heidenheim · Heidenheim an der Brenz"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heidenheim an der Brenz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7429, Satzart 40",
+            "extract": "08135 · Heidenheim · Heidenheim an der Brenz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-heilbronn",
+      "short": "Kreissparkasse Heilbronn",
+      "name": "Kreissparkasse Heilbronn",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 17 · PDF-S. 1",
+          "extract": "Kreissparkasse Heilbronn · Heilbronn/N. · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Heilbronn",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 17 · PDF-S. 1",
+            "extract": "Kreissparkasse Heilbronn · Heilbronn/N. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7264, Satzart 60",
+            "extract": "08121000 · Heilbronn, Universitätsstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-heilbronn",
+      "short": "Landkreis Heilbronn",
+      "name": "Landkreis Heilbronn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7265, Satzart 40",
+          "extract": "08125 · Heilbronn · Heilbronn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heilbronn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7265, Satzart 40",
+            "extract": "08125 · Heilbronn · Heilbronn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-heilbronn",
+      "short": "Stadt Heilbronn",
+      "name": "Stadt Heilbronn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7264, Satzart 60",
+          "extract": "08121000 · Heilbronn, Universitätsstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heilbronn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7264, Satzart 60",
+            "extract": "08121000 · Heilbronn, Universitätsstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eppingen",
+      "short": "Stadt Eppingen",
+      "name": "Stadt Eppingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7294, Satzart 60",
+          "extract": "08125026 · Eppingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eppingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7294, Satzart 60",
+            "extract": "08125026 · Eppingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gemmingen",
+      "short": "Gemeinde Gemmingen",
+      "name": "Gemeinde Gemmingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7297, Satzart 60",
+          "extract": "08125034 · Gemmingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gemmingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7297, Satzart 60",
+            "extract": "08125034 · Gemmingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ittlingen",
+      "short": "Gemeinde Ittlingen",
+      "name": "Gemeinde Ittlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7301, Satzart 60",
+          "extract": "08125047 · Ittlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ittlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7301, Satzart 60",
+            "extract": "08125047 · Ittlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-kirchardt",
+      "short": "Gemeinde Kirchardt",
+      "name": "Gemeinde Kirchardt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7303, Satzart 60",
+          "extract": "08125049 · Kirchardt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kirchardt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7303, Satzart 60",
+            "extract": "08125049 · Kirchardt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ludwigsburg",
+      "short": "Kreissparkasse Ludwigsburg",
+      "name": "Kreissparkasse Ludwigsburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 18 · PDF-S. 1",
+          "extract": "Kreissparkasse Ludwigsburg · Ludwigsburg · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ludwigsburg",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 18 · PDF-S. 1",
+            "extract": "Kreissparkasse Ludwigsburg · Ludwigsburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7192, Satzart 60",
+            "extract": "08118048 · Ludwigsburg, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-lb-satzung",
+            "location": "PDF-S. 2",
+            "extract": "eine gemeinnützige und mündelsichere rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ludwigsburg",
+      "short": "Landkreis Ludwigsburg",
+      "name": "Landkreis Ludwigsburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7153, Satzart 40",
+          "extract": "08118 · Ludwigsburg · Ludwigsburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ludwigsburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7153, Satzart 40",
+            "extract": "08118 · Ludwigsburg · Ludwigsburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ostalb",
+      "short": "Kreissparkasse Ostalb",
+      "name": "Kreissparkasse Ostalb",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 60 · PDF-S. 2",
+          "extract": "Kreissparkasse Ostalb · Aalen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Aalen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 60 · PDF-S. 2",
+            "extract": "Kreissparkasse Ostalb · Aalen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7504, Satzart 60",
+            "extract": "08136088 · Aalen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-ost-dnk-2024",
+            "location": "PDF-S. 4",
+            "extract": "eine Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ostalbkreis",
+      "short": "Ostalbkreis",
+      "name": "Ostalbkreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7449, Satzart 40",
+          "extract": "08136 · Ostalbkreis · Aalen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aalen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7449, Satzart 40",
+            "extract": "08136 · Ostalbkreis · Aalen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ravensburg",
+      "short": "Kreissparkasse Ravensburg",
+      "name": "Kreissparkasse Ravensburg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 77 · PDF-S. 2",
+          "extract": "Kreissparkasse Ravensburg · Ravensburg · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ravensburg",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 77 · PDF-S. 2",
+            "extract": "Kreissparkasse Ravensburg · Ravensburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8567, Satzart 60",
+            "extract": "08436064 · Ravensburg, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-rv-basisprospekt-2012",
+            "location": "PDF-S. 5",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-ravensburg",
+      "short": "Landkreis Ravensburg",
+      "name": "Landkreis Ravensburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8528, Satzart 40",
+          "extract": "08436 · Ravensburg · Ravensburg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ravensburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8528, Satzart 40",
+            "extract": "08436 · Ravensburg · Ravensburg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-reutlingen",
+      "short": "Kreissparkasse Reutlingen",
+      "name": "Kreissparkasse Reutlingen",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 67 · PDF-S. 2",
+          "extract": "Kreissparkasse Reutlingen · Reutlingen · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Reutlingen",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 67 · PDF-S. 2",
+            "extract": "Kreissparkasse Reutlingen · Reutlingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8292, Satzart 60",
+            "extract": "08415061 · Reutlingen, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "PDF-S. 30",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-reutlingen",
+      "short": "Landkreis Reutlingen",
+      "name": "Landkreis Reutlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8262, Satzart 40",
+          "extract": "08415 · Reutlingen · Reutlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Reutlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8262, Satzart 40",
+            "extract": "08415 · Reutlingen · Reutlingen"
           }
         ]
       }
@@ -2220,6 +2906,789 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "kreissparkasse-goeppingen-mitglied-svbw",
+      "source": "kreissparkasse-goeppingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 64 · PDF-S. 2",
+            "extract": "Kreissparkasse Göppingen · Göppingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-goeppingen-kreissparkasse-goeppingen",
+      "source": "landkreis-goeppingen",
+      "target": "kreissparkasse-goeppingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-gp-2025",
+            "location": "PDF-S. 52",
+            "extract": "Träger der Sparkasse ist der Landkreis Göppingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-goeppingen-mitglied-svbw",
+      "source": "landkreis-goeppingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-gp-2025",
+            "location": "PDF-S. 52",
+            "extract": "Träger der Sparkasse ist der Landkreis Göppingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-heidenheim-mitglied-svbw",
+      "source": "kreissparkasse-heidenheim",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 205 · PDF-S. 5",
+            "extract": "Kreissparkasse Heidenheim · Heidenheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-heidenheim-kreissparkasse-heidenheim",
+      "source": "landkreis-heidenheim",
+      "target": "kreissparkasse-heidenheim",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hei-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Kreissparkasse Heidenheim ist der Landkreis Heidenheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-heidenheim-mitglied-svbw",
+      "source": "landkreis-heidenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hei-2025",
+            "location": "PDF-S. 22",
+            "extract": "Träger der Kreissparkasse Heidenheim ist der Landkreis Heidenheim.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-heilbronn-mitglied-svbw",
+      "source": "kreissparkasse-heilbronn",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 17 · PDF-S. 1",
+            "extract": "Kreissparkasse Heilbronn · Heilbronn/N. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 440,
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "Anhang · PDF-S. 23",
+            "extract": "Höhe des Kapitalanteils […] Sparkassenverband Baden-Württemberg, Stuttgart · 4,40 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "landkreis-heilbronn-kreissparkasse-heilbronn",
+      "source": "landkreis-heilbronn",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "landkreis-heilbronn-mitglied-svbw",
+      "source": "landkreis-heilbronn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-heilbronn-kreissparkasse-heilbronn",
+      "source": "stadt-heilbronn",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "stadt-heilbronn-mitglied-svbw",
+      "source": "stadt-heilbronn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-eppingen-kreissparkasse-heilbronn",
+      "source": "stadt-eppingen",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "stadt-eppingen-mitglied-svbw",
+      "source": "stadt-eppingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gemmingen-kreissparkasse-heilbronn",
+      "source": "gemeinde-gemmingen",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "gemeinde-gemmingen-mitglied-svbw",
+      "source": "gemeinde-gemmingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ittlingen-kreissparkasse-heilbronn",
+      "source": "gemeinde-ittlingen",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "gemeinde-ittlingen-mitglied-svbw",
+      "source": "gemeinde-ittlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-kirchardt-kreissparkasse-heilbronn",
+      "source": "gemeinde-kirchardt",
+      "target": "kreissparkasse-heilbronn",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 7 · S. 2 (PDF-S. 3)",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        },
+        {
+          "source": "bw-hn-satzung",
+          "location": "§ 2 Nr. 3 · S. 1–2 (PDF-S. 2–3)",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und der Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        }
+      ],
+      "open": "Dynamischer Schlüssel nach Einwohnerzahl und Steuerkraft im Verlustjahr; keine feste belegte Quote. Stimmen nicht gleich Gewinnanteil."
+    },
+    {
+      "id": "gemeinde-kirchardt-mitglied-svbw",
+      "source": "gemeinde-kirchardt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-hn-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Kreissparkasse Heilbronn sind der Landkreis Heilbronn sowie die Städte und Gemeinden Eppingen, Gemmingen, Heilbronn, Ittlingen und Kirchardt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-ludwigsburg-mitglied-svbw",
+      "source": "kreissparkasse-ludwigsburg",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 18 · PDF-S. 1",
+            "extract": "Kreissparkasse Ludwigsburg · Ludwigsburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-ludwigsburg-kreissparkasse-ludwigsburg",
+      "source": "landkreis-ludwigsburg",
+      "target": "kreissparkasse-ludwigsburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-lb-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Ludwigsburg."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-ludwigsburg-mitglied-svbw",
+      "source": "landkreis-ludwigsburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-lb-satzung",
+            "location": "PDF-S. 2",
+            "extract": "Träger der Sparkasse ist der Landkreis Ludwigsburg."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-ostalb-mitglied-svbw",
+      "source": "kreissparkasse-ostalb",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 60 · PDF-S. 2",
+            "extract": "Kreissparkasse Ostalb · Aalen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "ostalbkreis-kreissparkasse-ostalb",
+      "source": "ostalbkreis",
+      "target": "kreissparkasse-ostalb",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-ost-dnk-2024",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "ostalbkreis-mitglied-svbw",
+      "source": "ostalbkreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-ost-dnk-2024",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Kreissparkasse Ostalb ist der Ostalbkreis."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-ravensburg-mitglied-svbw",
+      "source": "kreissparkasse-ravensburg",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 77 · PDF-S. 2",
+            "extract": "Kreissparkasse Ravensburg · Ravensburg · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-ravensburg-kreissparkasse-ravensburg",
+      "source": "landkreis-ravensburg",
+      "target": "kreissparkasse-ravensburg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-rv-basisprospekt-2012",
+            "location": "PDF-S. 20",
+            "extract": "Träger der Kreissparkasse Ravensburg im Sinne von § 2 Sparkassengesetz für Baden Württemberg ist der Landkreis Ravensburg."
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true,
+      "open": "Älterer Originalprospekt; aktueller 2025er Vollabschluss nicht gefunden."
+    },
+    {
+      "id": "landkreis-ravensburg-mitglied-svbw",
+      "source": "landkreis-ravensburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-rv-basisprospekt-2012",
+            "location": "PDF-S. 20",
+            "extract": "Träger der Kreissparkasse Ravensburg im Sinne von § 2 Sparkassengesetz für Baden Württemberg ist der Landkreis Ravensburg."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "kreissparkasse-reutlingen-mitglied-svbw",
+      "source": "kreissparkasse-reutlingen",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 67 · PDF-S. 2",
+            "extract": "Kreissparkasse Reutlingen · Reutlingen · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Gesamt-/Einzelkapitalanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-reutlingen-kreissparkasse-reutlingen",
+      "source": "landkreis-reutlingen",
+      "target": "kreissparkasse-reutlingen",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-rt-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Landkreis Reutlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "landkreis-reutlingen-mitglied-svbw",
+      "source": "landkreis-reutlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-rt-2025",
+            "location": "PDF-S. 30",
+            "extract": "Träger der Sparkasse ist der Landkreis Reutlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -2230,7 +3699,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "7 von 50 Instituten unabhängig belegt und geprüft; verbleibende Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "14 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -2259,7 +3728,26 @@
         "landkreis-biberach",
         "landkreis-boeblingen",
         "landkreis-esslingen",
-        "landkreis-freudenstadt"
+        "landkreis-freudenstadt",
+        "kreissparkasse-goeppingen",
+        "landkreis-goeppingen",
+        "kreissparkasse-heidenheim",
+        "landkreis-heidenheim",
+        "kreissparkasse-heilbronn",
+        "landkreis-heilbronn",
+        "stadt-heilbronn",
+        "stadt-eppingen",
+        "gemeinde-gemmingen",
+        "gemeinde-ittlingen",
+        "gemeinde-kirchardt",
+        "kreissparkasse-ludwigsburg",
+        "landkreis-ludwigsburg",
+        "kreissparkasse-ostalb",
+        "ostalbkreis",
+        "kreissparkasse-ravensburg",
+        "landkreis-ravensburg",
+        "kreissparkasse-reutlingen",
+        "landkreis-reutlingen"
       ],
       "evidence": [
         {
