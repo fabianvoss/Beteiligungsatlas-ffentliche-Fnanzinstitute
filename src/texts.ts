@@ -166,8 +166,10 @@ export function placeTexts(
     : (ground.net ? aroundSelection : inSky)(wants, board);
   const { labels, sides, slots } = board;
   const { steps, ...stars } = given;
-  const names = [...labels.values(), ...steps];
-  const figures = [...steps, ...looseFigures(board)];
+  const loose = looseFigures(board);
+  const fallback = ownFigures(wants, board, [...steps, ...loose]);
+  const names = [...labels.values(), ...steps, ...fallback];
+  const figures = [...steps, ...loose, ...fallback];
   return { ...stars, labels, figures, names, memory: { sides, slots } };
 }
 
@@ -1052,6 +1054,50 @@ function looseFigures(board: Board) {
       break;
     }
     if (!sparse && found.length >= 10) break;
+  }
+  return found;
+}
+
+/**
+ * A neighbor's number usually stands under its name. If that whole body could
+ * not find room, try the line itself without taking any previously given room.
+ * The still unnamed neighbor keeps its point and the hint below the picture.
+ */
+function ownFigures(
+  wants: readonly Want[],
+  board: Board,
+  given: readonly Figure[],
+) {
+  const { ground, labels, measure } = board;
+  if (!ground.net || ground.net.way) return [];
+  const { open } = ground;
+  const written = new Set([
+    ...given.map(({ line }) => line),
+    ...[...labels.values()].flatMap(({ rows }) => rows.map(({ line }) => line)),
+  ]);
+  const points = wants
+    .filter(({ role }) => role === "chosen" || role === "neighbor")
+    .map((want) => square(want, 9));
+  const found: Figure[] = [];
+  for (const step of open) {
+    const { line, own, from, to } = step;
+    if (!own || !line.value || written.has(line)) continue;
+    const place = figurePlace(
+      from,
+      to,
+      figureWidth(line, measure),
+      (box) =>
+        board.inside(box) &&
+        board.free(box) &&
+        !points.some((point) => overlaps(point, box)) &&
+        !open.some(
+          (other) => other !== step && within(other.from, other.to, box),
+        ),
+    );
+    if (!place) continue;
+    board.take([place.box], true);
+    written.add(line);
+    found.push({ ...place.box, text: figureText(line), line });
   }
   return found;
 }
