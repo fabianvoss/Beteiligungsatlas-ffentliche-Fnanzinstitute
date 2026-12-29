@@ -477,6 +477,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-he-hrb-47085-ad",
+      "title": "AG Frankfurt am Main HRB 47085, aktueller Registerabdruck (AD), Abruf 29.12.2026 15:22",
+      "publisher": "Amtsgericht Frankfurt am Main, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1978,6 +1989,21 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 16",
             "extract": "Hessisch-Thüringische Sparkassen-Be- Frankfurt am 1,38",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Satzungszweck: Erwerb und Verwaltung von Beteiligungen; auch persönliche Haftung und Geschäftsführung sowie Treuhandtätigkeit",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-47085-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb und die Verwaltung von Beteiligungen sowie die Übernahme der persönlichen Haftung und der Geschäftsführung bei Gesellschaften jeweils im eigenen Namen für eigene Rechnung oder auch als Treuhänder für Andere."
+          },
+          {
+            "source": "funktion-he-hrb-47085-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom 04.03.1999 Zuletzt geändert durch Beschluss vom 06.02.2001"
           }
         ]
       }
