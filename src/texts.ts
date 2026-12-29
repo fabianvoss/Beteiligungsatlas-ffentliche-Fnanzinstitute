@@ -586,6 +586,13 @@ class Places<T> {
       for (const { of } of this.cells.get(cell) ?? []) found.add(of);
     return found;
   }
+  /** Whether a candidate from the neighboring cells meets a pure test. */
+  someNear(room: Room, test: (of: T) => boolean) {
+    for (const cell of cellsOf(room))
+      for (const { of } of this.cells.get(cell) ?? [])
+        if (test(of)) return true;
+    return false;
+  }
   /** Whether one is in the way of this, among those that count. */
   cover(room: Room, counts: (of: T) => boolean = () => true) {
     return cellsOf(room).some((cell) =>
@@ -1052,27 +1059,35 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const symbol = (want: Want) => {
     if (!want.size) return false;
     // No test reaches further than this; both ask the same static index.
-    const nearby = all.near([square(want, 48)]);
+    const nearby = [square(want, 48)];
     // The selection is larger than the others.
-    for (const other of nearby)
-      if (
-        other !== want &&
-        symbols.has(other) &&
-        gap(want, other) < Math.max(want.size + 2, (other.size + want.size) / 2)
+    if (
+      all.someNear(
+        nearby,
+        (other) =>
+          other !== want &&
+          symbols.has(other) &&
+          gap(want, other) <
+            Math.max(want.size + 2, (other.size + want.size) / 2),
       )
-        return false;
+    )
+      return false;
     const box = square(want, want.size / 2);
     if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
-    if (!isOwn(want) && want.role !== "middle")
-      for (const other of nearby)
-        if (
+    if (
+      !isOwn(want) &&
+      want.role !== "middle" &&
+      all.someNear(
+        nearby,
+        (other) =>
           other !== want &&
           other.alpha >= want.alpha &&
-          gap(want, other) < want.size * 0.72
-        )
-          return false;
+          gap(want, other) < want.size * 0.72,
+      )
+    )
+      return false;
     symbols.add(want);
     board.take([box]);
     return true;

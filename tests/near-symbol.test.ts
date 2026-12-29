@@ -55,3 +55,17 @@ test("Ein naher Nachbar ohne Zeichen blockiert die gewählte Institution nicht; 
   ];
   assert.deepEqual([...symbolsOf(wants)], ["focus"]);
 });
+
+test("Auch ein Zeichen unmittelbar jenseits der Zellgrenze zählt beim Nachbarabstand", () => {
+  const wants = [
+    want("focus", 101, { role: "chosen", size: 48 }),
+    want("neighbor", 99, { role: "neighbor" }),
+  ];
+  assert.deepEqual([...symbolsOf(wants)], ["focus"]);
+  const stars = [
+    want("focus", 200, { role: "chosen", size: 48 }),
+    want("bright", 99),
+    want("other", 101, { size: 0 }),
+  ];
+  assert.deepEqual([...symbolsOf(stars)], ["focus"]);
+});
