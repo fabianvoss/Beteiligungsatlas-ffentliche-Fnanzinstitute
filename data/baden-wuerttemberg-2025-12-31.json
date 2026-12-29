@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 5, 32 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 5, 35 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -520,6 +520,72 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-hoh-impressum",
+      "title": "Impressum",
+      "publisher": "Sparkasse Hohenlohekreis",
+      "url": "https://www.spk-hohenlohekreis.de/de/home/toolbar/impressum.html?n=true&stref=footer",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p5-loe-satzung",
+      "title": "Satzung gültig ab 24.12.2020",
+      "publisher": "Sparkasse Lörrach-Rheinfelden",
+      "url": "https://www.sparkasse-loerrach.de/content/dam/myif/spk-loerrach-rheinfelden/work/dokumente/pdf/vertragsbedingungen/Satzung_Sparkasse_24.12.2020.pdf?n=true",
+      "version": "2020-12-24",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2020-12-24",
+      "to": null
+    },
+    {
+      "id": "bw-p5-loe-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Lörrach-Rheinfelden",
+      "url": "https://www.sparkasse-loerrach.de/content/dam/myif/spk-loerrach-rheinfelden/work/dokumente/pdf/preise-leistungen/Geschaeftsbericht2025_digital.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-mg-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Markgräflerland",
+      "url": "https://www.sparkasse-markgraeflerland.de/content/dam/myif/spk-markgraeflerland/work/dokumente/pdf/ihre-sparkasse/ihre_sparkasse/is-mgl-geschaeftsbericht.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-no-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Neckartal-Odenwald",
+      "url": "https://www.sparkasse-neckartal-odenwald.de/content/dam/myif/sk-neckartal-odenwald/work/dokumente/pdf/allgemein/geschaeftsbericht-no.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p5-no-satzung",
+      "title": "Satzung Stand 1. Januar 2021",
+      "publisher": "Sparkasse Neckartal-Odenwald",
+      "url": "https://www.sparkasse-neckartal-odenwald.de/content/dam/myif/sk-neckartal-odenwald/work/dokumente/pdf/allgemein/satzung-no.pdf?n=true",
+      "version": "2021-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -6252,6 +6318,16 @@
             "extract": "08126046 · Künzelsau, Stadt"
           }
         ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-hoh-impressum",
+            "location": "Herausgeber",
+            "extract": "Anstalt des öffentlichen Rechts"
+          }
+        ]
       }
     },
     {
@@ -7904,6 +7980,1457 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 7727, Satzart 60",
             "extract": "08226101 · Zuzenhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-loerrach-rheinfelden",
+      "short": "Sparkasse Lörrach-Rheinfelden",
+      "name": "Sparkasse Lörrach-Rheinfelden",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 149 · PDF-S. 4",
+          "extract": "Sparkasse Lörrach-Rheinfelden · Lörrach · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Lörrach",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 149 · PDF-S. 4",
+            "extract": "Sparkasse Lörrach-Rheinfelden · Lörrach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8190, Satzart 60",
+            "extract": "08336050 · Lörrach, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Lörrach",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-loerrach",
+      "short": "Stadt Lörrach",
+      "name": "Stadt Lörrach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8190, Satzart 60",
+          "extract": "08336050 · Lörrach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Lörrach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8190, Satzart 60",
+            "extract": "08336050 · Lörrach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rheinfelden-baden",
+      "short": "Stadt Rheinfelden (Baden)",
+      "name": "Stadt Rheinfelden (Baden)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8192, Satzart 60",
+          "extract": "08336069 · Rheinfelden (Baden), Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rheinfelden (Baden)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8192, Satzart 60",
+            "extract": "08336069 · Rheinfelden (Baden), Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-kandern",
+      "short": "Stadt Kandern",
+      "name": "Stadt Kandern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8189, Satzart 60",
+          "extract": "08336045 · Kandern, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Kandern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8189, Satzart 60",
+            "extract": "08336045 · Kandern, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-fischingen",
+      "short": "Gemeinde Fischingen",
+      "name": "Gemeinde Fischingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8184, Satzart 60",
+          "extract": "08336024 · Fischingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fischingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8184, Satzart 60",
+            "extract": "08336024 · Fischingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-inzlingen",
+      "short": "Gemeinde Inzlingen",
+      "name": "Gemeinde Inzlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8188, Satzart 60",
+          "extract": "08336043 · Inzlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Inzlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8188, Satzart 60",
+            "extract": "08336043 · Inzlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schallbach",
+      "short": "Gemeinde Schallbach",
+      "name": "Gemeinde Schallbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8194, Satzart 60",
+          "extract": "08336075 · Schallbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schallbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8194, Satzart 60",
+            "extract": "08336075 · Schallbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schwoerstadt",
+      "short": "Gemeinde Schwörstadt",
+      "name": "Gemeinde Schwörstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8199, Satzart 60",
+          "extract": "08336082 · Schwörstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwörstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8199, Satzart 60",
+            "extract": "08336082 · Schwörstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-steinen",
+      "short": "Gemeinde Steinen",
+      "name": "Gemeinde Steinen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8200, Satzart 60",
+          "extract": "08336084 · Steinen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Steinen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8200, Satzart 60",
+            "extract": "08336084 · Steinen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-wittlingen",
+      "short": "Gemeinde Wittlingen",
+      "name": "Gemeinde Wittlingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8207, Satzart 60",
+          "extract": "08336100 · Wittlingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Wittlingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8207, Satzart 60",
+            "extract": "08336100 · Wittlingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-markgraeflerland",
+      "short": "Sparkasse Markgräflerland",
+      "name": "Sparkasse Markgräflerland",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 157 · PDF-S. 4",
+          "extract": "Sparkasse Markgräflerland · Müllheim · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Müllheim im Markgräflerland",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 157 · PDF-S. 4",
+            "extract": "Sparkasse Markgräflerland · Müllheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7899, Satzart 60",
+            "extract": "08315074 · Müllheim im Markgräflerland, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "gemäß § 1 SpG eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-auggen",
+      "short": "Gemeinde Auggen",
+      "name": "Gemeinde Auggen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7869, Satzart 60",
+          "extract": "08315004 · Auggen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Auggen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7869, Satzart 60",
+            "extract": "08315004 · Auggen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bad-bellingen",
+      "short": "Gemeinde Bad Bellingen",
+      "name": "Gemeinde Bad Bellingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8179, Satzart 60",
+          "extract": "08336006 · Bad Bellingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Bellingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8179, Satzart 60",
+            "extract": "08336006 · Bad Bellingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-badenweiler",
+      "short": "Gemeinde Badenweiler",
+      "name": "Gemeinde Badenweiler",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7871, Satzart 60",
+          "extract": "08315007 · Badenweiler"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Badenweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7871, Satzart 60",
+            "extract": "08315007 · Badenweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-binzen",
+      "short": "Gemeinde Binzen",
+      "name": "Gemeinde Binzen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8180, Satzart 60",
+          "extract": "08336008 · Binzen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Binzen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8180, Satzart 60",
+            "extract": "08336008 · Binzen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-buggingen",
+      "short": "Gemeinde Buggingen",
+      "name": "Gemeinde Buggingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7878, Satzart 60",
+          "extract": "08315022 · Buggingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Buggingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7878, Satzart 60",
+            "extract": "08315022 · Buggingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-efringen-kirchen",
+      "short": "Gemeinde Efringen-Kirchen",
+      "name": "Gemeinde Efringen-Kirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8182, Satzart 60",
+          "extract": "08336014 · Efringen-Kirchen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Efringen-Kirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8182, Satzart 60",
+            "extract": "08336014 · Efringen-Kirchen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eimeldingen",
+      "short": "Gemeinde Eimeldingen",
+      "name": "Gemeinde Eimeldingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8183, Satzart 60",
+          "extract": "08336019 · Eimeldingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eimeldingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8183, Satzart 60",
+            "extract": "08336019 · Eimeldingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-grenzach-wyhlen",
+      "short": "Gemeinde Grenzach-Wyhlen",
+      "name": "Gemeinde Grenzach-Wyhlen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8210, Satzart 60",
+          "extract": "08336105 · Grenzach-Wyhlen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Grenzach-Wyhlen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8210, Satzart 60",
+            "extract": "08336105 · Grenzach-Wyhlen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-malsburg-marzell",
+      "short": "Gemeinde Malsburg-Marzell",
+      "name": "Gemeinde Malsburg-Marzell",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8209, Satzart 60",
+          "extract": "08336104 · Malsburg-Marzell"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Malsburg-Marzell",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8209, Satzart 60",
+            "extract": "08336104 · Malsburg-Marzell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-muellheim-im-markgraeflerland",
+      "short": "Stadt Müllheim im Markgräflerland",
+      "name": "Stadt Müllheim im Markgräflerland",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7899, Satzart 60",
+          "extract": "08315074 · Müllheim im Markgräflerland, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Müllheim im Markgräflerland",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7899, Satzart 60",
+            "extract": "08315074 · Müllheim im Markgräflerland, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-neuenburg-am-rhein",
+      "short": "Stadt Neuenburg am Rhein",
+      "name": "Stadt Neuenburg am Rhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7900, Satzart 60",
+          "extract": "08315076 · Neuenburg am Rhein, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neuenburg am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7900, Satzart 60",
+            "extract": "08315076 · Neuenburg am Rhein, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ruemmingen",
+      "short": "Gemeinde Rümmingen",
+      "name": "Gemeinde Rümmingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8193, Satzart 60",
+          "extract": "08336073 · Rümmingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rümmingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8193, Satzart 60",
+            "extract": "08336073 · Rümmingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schliengen",
+      "short": "Gemeinde Schliengen",
+      "name": "Gemeinde Schliengen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8195, Satzart 60",
+          "extract": "08336078 · Schliengen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schliengen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8195, Satzart 60",
+            "extract": "08336078 · Schliengen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-weil-am-rhein",
+      "short": "Stadt Weil am Rhein",
+      "name": "Stadt Weil am Rhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8204, Satzart 60",
+          "extract": "08336091 · Weil am Rhein, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weil am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8204, Satzart 60",
+            "extract": "08336091 · Weil am Rhein, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-neckartal-odenwald",
+      "short": "Sparkasse Neckartal-Odenwald",
+      "name": "Sparkasse Neckartal-Odenwald",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 165 · PDF-S. 4",
+          "extract": "Sparkasse Neckartal-Odenwald · Mosbach · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p5-no-2025",
+          "location": "PDF-S. 31",
+          "extract": "mit Sitzen in Mosbach, Buchen, Eberbach und Osterburken.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7627, Satzart 60",
+          "extract": "08225014 · Buchen (Odenwald), Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7685, Satzart 60",
+          "extract": "08226013 · Eberbach, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7640, Satzart 60",
+          "extract": "08225075 · Osterburken, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Mosbach",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 165 · PDF-S. 4",
+            "extract": "Sparkasse Neckartal-Odenwald · Mosbach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7634, Satzart 60",
+            "extract": "08225058 · Mosbach, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitzen in Mosbach, Buchen, Eberbach und Osterburken",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-adelsheim",
+      "short": "Stadt Adelsheim",
+      "name": "Stadt Adelsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7623, Satzart 60",
+          "extract": "08225001 · Adelsheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Adelsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7623, Satzart 60",
+            "extract": "08225001 · Adelsheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-buchen-odenwald",
+      "short": "Stadt Buchen (Odenwald)",
+      "name": "Stadt Buchen (Odenwald)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7627, Satzart 60",
+          "extract": "08225014 · Buchen (Odenwald), Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Buchen (Odenwald)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7627, Satzart 60",
+            "extract": "08225014 · Buchen (Odenwald), Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-eberbach",
+      "short": "Stadt Eberbach",
+      "name": "Stadt Eberbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7685, Satzart 60",
+          "extract": "08226013 · Eberbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eberbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7685, Satzart 60",
+            "extract": "08226013 · Eberbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-krautheim",
+      "short": "Stadt Krautheim",
+      "name": "Stadt Krautheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7343, Satzart 60",
+          "extract": "08126045 · Krautheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Krautheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7343, Satzart 60",
+            "extract": "08126045 · Krautheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-mosbach",
+      "short": "Stadt Mosbach",
+      "name": "Stadt Mosbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7634, Satzart 60",
+          "extract": "08225058 · Mosbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mosbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7634, Satzart 60",
+            "extract": "08225058 · Mosbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-osterburken",
+      "short": "Stadt Osterburken",
+      "name": "Stadt Osterburken",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7640, Satzart 60",
+          "extract": "08225075 · Osterburken, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Osterburken",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7640, Satzart 60",
+            "extract": "08225075 · Osterburken, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ravenstein",
+      "short": "Stadt Ravenstein",
+      "name": "Stadt Ravenstein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7645, Satzart 60",
+          "extract": "08225114 · Ravenstein, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ravenstein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7645, Satzart 60",
+            "extract": "08225114 · Ravenstein, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-wallduern",
+      "short": "Stadt Walldürn",
+      "name": "Stadt Walldürn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7643, Satzart 60",
+          "extract": "08225109 · Walldürn, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Walldürn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7643, Satzart 60",
+            "extract": "08225109 · Walldürn, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-aglasterhausen",
+      "short": "Gemeinde Aglasterhausen",
+      "name": "Gemeinde Aglasterhausen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7624, Satzart 60",
+          "extract": "08225002 · Aglasterhausen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Aglasterhausen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7624, Satzart 60",
+            "extract": "08225002 · Aglasterhausen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ahorn-main-tauber-kreis",
+      "short": "Gemeinde Ahorn (Main-Tauber-Kreis)",
+      "name": "Gemeinde Ahorn (Main-Tauber-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7426, Satzart 60",
+          "extract": "08128138 · Ahorn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ahorn (Main-Tauber-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7426, Satzart 60",
+            "extract": "08128138 · Ahorn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-billigheim",
+      "short": "Gemeinde Billigheim",
+      "name": "Gemeinde Billigheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7625, Satzart 60",
+          "extract": "08225009 · Billigheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Billigheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7625, Satzart 60",
+            "extract": "08225009 · Billigheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-binau",
+      "short": "Gemeinde Binau",
+      "name": "Gemeinde Binau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7626, Satzart 60",
+          "extract": "08225010 · Binau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Binau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7626, Satzart 60",
+            "extract": "08225010 · Binau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-elztal",
+      "short": "Gemeinde Elztal",
+      "name": "Gemeinde Elztal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7648, Satzart 60",
+          "extract": "08225117 · Elztal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Elztal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7648, Satzart 60",
+            "extract": "08225117 · Elztal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-fahrenbach",
+      "short": "Gemeinde Fahrenbach",
+      "name": "Gemeinde Fahrenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7628, Satzart 60",
+          "extract": "08225024 · Fahrenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Fahrenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7628, Satzart 60",
+            "extract": "08225024 · Fahrenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hassmersheim",
+      "short": "Gemeinde Haßmersheim",
+      "name": "Gemeinde Haßmersheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7630, Satzart 60",
+          "extract": "08225033 · Haßmersheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Haßmersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7630, Satzart 60",
+            "extract": "08225033 · Haßmersheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hueffenhardt",
+      "short": "Gemeinde Hüffenhardt",
+      "name": "Gemeinde Hüffenhardt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7632, Satzart 60",
+          "extract": "08225042 · Hüffenhardt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hüffenhardt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7632, Satzart 60",
+            "extract": "08225042 · Hüffenhardt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-limbach",
+      "short": "Gemeinde Limbach",
+      "name": "Gemeinde Limbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7633, Satzart 60",
+          "extract": "08225052 · Limbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Limbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7633, Satzart 60",
+            "extract": "08225052 · Limbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-mudau",
+      "short": "Gemeinde Mudau",
+      "name": "Gemeinde Mudau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7635, Satzart 60",
+          "extract": "08225060 · Mudau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Mudau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7635, Satzart 60",
+            "extract": "08225060 · Mudau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neckargerach",
+      "short": "Gemeinde Neckargerach",
+      "name": "Gemeinde Neckargerach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7636, Satzart 60",
+          "extract": "08225064 · Neckargerach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neckargerach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7636, Satzart 60",
+            "extract": "08225064 · Neckargerach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neckarzimmern",
+      "short": "Gemeinde Neckarzimmern",
+      "name": "Gemeinde Neckarzimmern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7637, Satzart 60",
+          "extract": "08225067 · Neckarzimmern"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neckarzimmern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7637, Satzart 60",
+            "extract": "08225067 · Neckarzimmern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-neunkirchen-neckar-odenwald-kreis",
+      "short": "Gemeinde Neunkirchen (Neckar-Odenwald-Kreis)",
+      "name": "Gemeinde Neunkirchen (Neckar-Odenwald-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7638, Satzart 60",
+          "extract": "08225068 · Neunkirchen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Neunkirchen (Neckar-Odenwald-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7638, Satzart 60",
+            "extract": "08225068 · Neunkirchen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-obrigheim",
+      "short": "Gemeinde Obrigheim",
+      "name": "Gemeinde Obrigheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7639, Satzart 60",
+          "extract": "08225074 · Obrigheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Obrigheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7639, Satzart 60",
+            "extract": "08225074 · Obrigheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-rosenberg-neckar-odenwald-kreis",
+      "short": "Gemeinde Rosenberg (Neckar-Odenwald-Kreis)",
+      "name": "Gemeinde Rosenberg (Neckar-Odenwald-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7641, Satzart 60",
+          "extract": "08225082 · Rosenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rosenberg (Neckar-Odenwald-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7641, Satzart 60",
+            "extract": "08225082 · Rosenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schefflenz",
+      "short": "Gemeinde Schefflenz",
+      "name": "Gemeinde Schefflenz",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7646, Satzart 60",
+          "extract": "08225115 · Schefflenz"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schefflenz",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7646, Satzart 60",
+            "extract": "08225115 · Schefflenz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schoenbrunn",
+      "short": "Gemeinde Schönbrunn",
+      "name": "Gemeinde Schönbrunn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7716, Satzart 60",
+          "extract": "08226081 · Schönbrunn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schönbrunn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7716, Satzart 60",
+            "extract": "08226081 · Schönbrunn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schwarzach",
+      "short": "Gemeinde Schwarzach",
+      "name": "Gemeinde Schwarzach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7647, Satzart 60",
+          "extract": "08225116 · Schwarzach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwarzach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7647, Satzart 60",
+            "extract": "08225116 · Schwarzach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-seckach",
+      "short": "Gemeinde Seckach",
+      "name": "Gemeinde Seckach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7642, Satzart 60",
+          "extract": "08225091 · Seckach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Seckach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7642, Satzart 60",
+            "extract": "08225091 · Seckach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-waldbrunn",
+      "short": "Gemeinde Waldbrunn",
+      "name": "Gemeinde Waldbrunn",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7649, Satzart 60",
+          "extract": "08225118 · Waldbrunn"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Waldbrunn",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7649, Satzart 60",
+            "extract": "08225118 · Waldbrunn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-zwingenberg-neckar-odenwald-kreis",
+      "short": "Gemeinde Zwingenberg (Neckar-Odenwald-Kreis)",
+      "name": "Gemeinde Zwingenberg (Neckar-Odenwald-Kreis)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7644, Satzart 60",
+          "extract": "08225113 · Zwingenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Zwingenberg (Neckar-Odenwald-Kreis)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7644, Satzart 60",
+            "extract": "08225113 · Zwingenberg"
           }
         ]
       }
@@ -19470,6 +20997,2636 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-loerrach-rheinfelden-mitglied-svbw",
+      "source": "sparkasse-loerrach-rheinfelden",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 149 · PDF-S. 4",
+            "extract": "Sparkasse Lörrach-Rheinfelden · Lörrach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 72,
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 26",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,72 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-loerrach-sparkasse-loerrach-rheinfelden",
+      "source": "stadt-loerrach",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-loerrach-mitglied-svbw",
+      "source": "stadt-loerrach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-rheinfelden-baden-sparkasse-loerrach-rheinfelden",
+      "source": "stadt-rheinfelden-baden",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-rheinfelden-baden-mitglied-svbw",
+      "source": "stadt-rheinfelden-baden",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-kandern-sparkasse-loerrach-rheinfelden",
+      "source": "stadt-kandern",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-kandern-mitglied-svbw",
+      "source": "stadt-kandern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-fischingen-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-fischingen",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-fischingen-mitglied-svbw",
+      "source": "gemeinde-fischingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-inzlingen-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-inzlingen",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-inzlingen-mitglied-svbw",
+      "source": "gemeinde-inzlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schallbach-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-schallbach",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schallbach-mitglied-svbw",
+      "source": "gemeinde-schallbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schwoerstadt-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-schwoerstadt",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schwoerstadt-mitglied-svbw",
+      "source": "gemeinde-schwoerstadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-steinen-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-steinen",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-steinen-mitglied-svbw",
+      "source": "gemeinde-steinen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-wittlingen-sparkasse-loerrach-rheinfelden",
+      "source": "gemeinde-wittlingen",
+      "target": "sparkasse-loerrach-rheinfelden",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 2–3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-loe-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-wittlingen-mitglied-svbw",
+      "source": "gemeinde-wittlingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-loe-2025",
+            "location": "PDF-S. 3",
+            "extract": "Träger der Sparkasse sind die Städte Lörrach, Rheinfelden und Kandern sowie die Gemeinden Fischingen, Inzlingen, Schallbach, Schwörstadt, Steinen und Wittlingen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-markgraeflerland-mitglied-svbw",
+      "source": "sparkasse-markgraeflerland",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 157 · PDF-S. 4",
+            "extract": "Sparkasse Markgräflerland · Müllheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 63,
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 19",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,63 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "gemeinde-auggen-sparkasse-markgraeflerland",
+      "source": "gemeinde-auggen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-auggen-mitglied-svbw",
+      "source": "gemeinde-auggen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bad-bellingen-sparkasse-markgraeflerland",
+      "source": "gemeinde-bad-bellingen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bad-bellingen-mitglied-svbw",
+      "source": "gemeinde-bad-bellingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-badenweiler-sparkasse-markgraeflerland",
+      "source": "gemeinde-badenweiler",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-badenweiler-mitglied-svbw",
+      "source": "gemeinde-badenweiler",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-binzen-sparkasse-markgraeflerland",
+      "source": "gemeinde-binzen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-binzen-mitglied-svbw",
+      "source": "gemeinde-binzen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-buggingen-sparkasse-markgraeflerland",
+      "source": "gemeinde-buggingen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-buggingen-mitglied-svbw",
+      "source": "gemeinde-buggingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-efringen-kirchen-sparkasse-markgraeflerland",
+      "source": "gemeinde-efringen-kirchen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-efringen-kirchen-mitglied-svbw",
+      "source": "gemeinde-efringen-kirchen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eimeldingen-sparkasse-markgraeflerland",
+      "source": "gemeinde-eimeldingen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-eimeldingen-mitglied-svbw",
+      "source": "gemeinde-eimeldingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-grenzach-wyhlen-sparkasse-markgraeflerland",
+      "source": "gemeinde-grenzach-wyhlen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-grenzach-wyhlen-mitglied-svbw",
+      "source": "gemeinde-grenzach-wyhlen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-malsburg-marzell-sparkasse-markgraeflerland",
+      "source": "gemeinde-malsburg-marzell",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-malsburg-marzell-mitglied-svbw",
+      "source": "gemeinde-malsburg-marzell",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-muellheim-im-markgraeflerland-sparkasse-markgraeflerland",
+      "source": "stadt-muellheim-im-markgraeflerland",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-muellheim-im-markgraeflerland-mitglied-svbw",
+      "source": "stadt-muellheim-im-markgraeflerland",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-neuenburg-am-rhein-sparkasse-markgraeflerland",
+      "source": "stadt-neuenburg-am-rhein",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-neuenburg-am-rhein-mitglied-svbw",
+      "source": "stadt-neuenburg-am-rhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ruemmingen-sparkasse-markgraeflerland",
+      "source": "gemeinde-ruemmingen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-ruemmingen-mitglied-svbw",
+      "source": "gemeinde-ruemmingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schliengen-sparkasse-markgraeflerland",
+      "source": "gemeinde-schliengen",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-schliengen-mitglied-svbw",
+      "source": "gemeinde-schliengen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-weil-am-rhein-sparkasse-markgraeflerland",
+      "source": "stadt-weil-am-rhein",
+      "target": "sparkasse-markgraeflerland",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-weil-am-rhein-mitglied-svbw",
+      "source": "stadt-weil-am-rhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-mg-2025",
+            "location": "PDF-S. 24",
+            "extract": "Träger der Sparkasse sind die Gemeinden Auggen, Bad Bellingen, Badenweiler, Binzen, Buggingen, Efringen-Kirchen, Eimeldingen, Grenzach-Wyhlen, Malsburg-Marzell, Müllheim im Markgräflerland, Neuenburg am Rhein, Rümmingen, Schliengen und Weil am Rhein.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-neckartal-odenwald-mitglied-svbw",
+      "source": "sparkasse-neckartal-odenwald",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 165 · PDF-S. 4",
+            "extract": "Sparkasse Neckartal-Odenwald · Mosbach · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 147,
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 23",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 1,47 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-adelsheim-sparkasse-neckartal-odenwald",
+      "source": "stadt-adelsheim",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-adelsheim-mitglied-svbw",
+      "source": "stadt-adelsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-buchen-odenwald-sparkasse-neckartal-odenwald",
+      "source": "stadt-buchen-odenwald",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-buchen-odenwald-mitglied-svbw",
+      "source": "stadt-buchen-odenwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-eberbach-sparkasse-neckartal-odenwald",
+      "source": "stadt-eberbach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-eberbach-mitglied-svbw",
+      "source": "stadt-eberbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-krautheim-sparkasse-neckartal-odenwald",
+      "source": "stadt-krautheim",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-krautheim-mitglied-svbw",
+      "source": "stadt-krautheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-mosbach-sparkasse-neckartal-odenwald",
+      "source": "stadt-mosbach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-mosbach-mitglied-svbw",
+      "source": "stadt-mosbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-osterburken-sparkasse-neckartal-odenwald",
+      "source": "stadt-osterburken",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-osterburken-mitglied-svbw",
+      "source": "stadt-osterburken",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ravenstein-sparkasse-neckartal-odenwald",
+      "source": "stadt-ravenstein",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-ravenstein-mitglied-svbw",
+      "source": "stadt-ravenstein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-wallduern-sparkasse-neckartal-odenwald",
+      "source": "stadt-wallduern",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-wallduern-mitglied-svbw",
+      "source": "stadt-wallduern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-aglasterhausen-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-aglasterhausen",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-aglasterhausen-mitglied-svbw",
+      "source": "gemeinde-aglasterhausen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ahorn-main-tauber-kreis-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-ahorn-main-tauber-kreis",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-ahorn-main-tauber-kreis-mitglied-svbw",
+      "source": "gemeinde-ahorn-main-tauber-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-billigheim-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-billigheim",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-billigheim-mitglied-svbw",
+      "source": "gemeinde-billigheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-binau-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-binau",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-binau-mitglied-svbw",
+      "source": "gemeinde-binau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-elztal-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-elztal",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-elztal-mitglied-svbw",
+      "source": "gemeinde-elztal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-fahrenbach-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-fahrenbach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-fahrenbach-mitglied-svbw",
+      "source": "gemeinde-fahrenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hassmersheim-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-hassmersheim",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hassmersheim-mitglied-svbw",
+      "source": "gemeinde-hassmersheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hueffenhardt-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-hueffenhardt",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-hueffenhardt-mitglied-svbw",
+      "source": "gemeinde-hueffenhardt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-limbach-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-limbach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-limbach-mitglied-svbw",
+      "source": "gemeinde-limbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-mudau-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-mudau",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-mudau-mitglied-svbw",
+      "source": "gemeinde-mudau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neckargerach-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-neckargerach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-neckargerach-mitglied-svbw",
+      "source": "gemeinde-neckargerach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neckarzimmern-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-neckarzimmern",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-neckarzimmern-mitglied-svbw",
+      "source": "gemeinde-neckarzimmern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-neunkirchen-neckar-odenwald-kreis-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-neunkirchen-neckar-odenwald-kreis",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-neunkirchen-neckar-odenwald-kreis-mitglied-svbw",
+      "source": "gemeinde-neunkirchen-neckar-odenwald-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-obrigheim-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-obrigheim",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-obrigheim-mitglied-svbw",
+      "source": "gemeinde-obrigheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-rosenberg-neckar-odenwald-kreis-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-rosenberg-neckar-odenwald-kreis",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-rosenberg-neckar-odenwald-kreis-mitglied-svbw",
+      "source": "gemeinde-rosenberg-neckar-odenwald-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schefflenz-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-schefflenz",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schefflenz-mitglied-svbw",
+      "source": "gemeinde-schefflenz",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schoenbrunn-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-schoenbrunn",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schoenbrunn-mitglied-svbw",
+      "source": "gemeinde-schoenbrunn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schwarzach-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-schwarzach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schwarzach-mitglied-svbw",
+      "source": "gemeinde-schwarzach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-seckach-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-seckach",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-seckach-mitglied-svbw",
+      "source": "gemeinde-seckach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-waldbrunn-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-waldbrunn",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-waldbrunn-mitglied-svbw",
+      "source": "gemeinde-waldbrunn",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-zwingenberg-neckar-odenwald-kreis-sparkasse-neckartal-odenwald",
+      "source": "gemeinde-zwingenberg-neckar-odenwald-kreis",
+      "target": "sparkasse-neckartal-odenwald",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 3 · PDF-S. 3",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p5-no-satzung",
+          "location": "§ 2 Abs. 7 · PDF-S. 3",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-zwingenberg-neckar-odenwald-kreis-mitglied-svbw",
+      "source": "gemeinde-zwingenberg-neckar-odenwald-kreis",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p5-no-2025",
+            "location": "PDF-S. 31",
+            "extract": "Träger der Sparkasse sind die Städte Adelsheim, Buchen, Eberbach, Krautheim, Mosbach, Osterburken, Ravenstein und Walldürn sowie die Gemeinden Aglasterhausen, Ahorn, Billigheim, Binau, Elztal, Fahrenbach, Haßmersheim, Hüffenhardt, Limbach, Mudau, Neckargerach, Neckarzimmern, Neunkirchen, Obrigheim, Rosenberg, Schefflenz, Schönbrunn, Schwarzach, Seckach, Waldbrunn und Zwingenberg.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -19480,7 +23637,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "32 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "35 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -19752,7 +23909,62 @@
         "stadt-waibstadt",
         "gemeinde-walzbachtal",
         "gemeinde-zaisenhausen",
-        "gemeinde-zuzenhausen"
+        "gemeinde-zuzenhausen",
+        "sparkasse-loerrach-rheinfelden",
+        "stadt-loerrach",
+        "stadt-rheinfelden-baden",
+        "stadt-kandern",
+        "gemeinde-fischingen",
+        "gemeinde-inzlingen",
+        "gemeinde-schallbach",
+        "gemeinde-schwoerstadt",
+        "gemeinde-steinen",
+        "gemeinde-wittlingen",
+        "sparkasse-markgraeflerland",
+        "gemeinde-auggen",
+        "gemeinde-bad-bellingen",
+        "gemeinde-badenweiler",
+        "gemeinde-binzen",
+        "gemeinde-buggingen",
+        "gemeinde-efringen-kirchen",
+        "gemeinde-eimeldingen",
+        "gemeinde-grenzach-wyhlen",
+        "gemeinde-malsburg-marzell",
+        "stadt-muellheim-im-markgraeflerland",
+        "stadt-neuenburg-am-rhein",
+        "gemeinde-ruemmingen",
+        "gemeinde-schliengen",
+        "stadt-weil-am-rhein",
+        "sparkasse-neckartal-odenwald",
+        "stadt-adelsheim",
+        "stadt-buchen-odenwald",
+        "stadt-eberbach",
+        "stadt-krautheim",
+        "stadt-mosbach",
+        "stadt-osterburken",
+        "stadt-ravenstein",
+        "stadt-wallduern",
+        "gemeinde-aglasterhausen",
+        "gemeinde-ahorn-main-tauber-kreis",
+        "gemeinde-billigheim",
+        "gemeinde-binau",
+        "gemeinde-elztal",
+        "gemeinde-fahrenbach",
+        "gemeinde-hassmersheim",
+        "gemeinde-hueffenhardt",
+        "gemeinde-limbach",
+        "gemeinde-mudau",
+        "gemeinde-neckargerach",
+        "gemeinde-neckarzimmern",
+        "gemeinde-neunkirchen-neckar-odenwald-kreis",
+        "gemeinde-obrigheim",
+        "gemeinde-rosenberg-neckar-odenwald-kreis",
+        "gemeinde-schefflenz",
+        "gemeinde-schoenbrunn",
+        "gemeinde-schwarzach",
+        "gemeinde-seckach",
+        "gemeinde-waldbrunn",
+        "gemeinde-zwingenberg-neckar-odenwald-kreis"
       ],
       "evidence": [
         {
