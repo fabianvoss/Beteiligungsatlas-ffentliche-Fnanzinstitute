@@ -609,6 +609,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "hs-hanau-stadt-kreisfreiheit-konzept",
+      "title": "Konzept Kreisfreiheit der Großstadt Hanau zum 01. April 2021",
+      "publisher": "Stadt Hanau",
+      "url": "https://www.hanau.de/mam/rathaus/kreisfreiheit/konzept_kreisfreiheit_inkl._anlagen.pdf",
+      "version": "2019-03-18",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hs-viernheim-beteiligungsbericht-2016",
+      "title": "Beteiligungsbericht 2016, Sitzungspaket Stadtverordnetenversammlung 25.08.2017",
+      "publisher": "Stadt Viernheim",
+      "url": "https://rim.ekom21.de/viernheim/sdnetrim/UGhVM0hpd2NXNFdFcExjZZu5ArohVWjoCLMnmWYFkwx3GGLcq5N8in_FAdLU66bZTVeWRD1KhFuyIqlYKy6DMQ/Gesamtes_Sitzungspaket.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2318,7 +2340,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Hanau",
+        "evidence": [
+          {
+            "source": "hs-hanau-stadt-kreisfreiheit-konzept",
+            "location": "S. 62 (PDF-S. 63) · PDF-Dokumentstand 18.03.2019",
+            "extract": "Der Sparkassenzweckverband Hanau hat seinen Sitz in Hanau."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-hanau",
@@ -4291,7 +4323,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Heppenheim",
+        "evidence": [
+          {
+            "source": "hs-viernheim-beteiligungsbericht-2016",
+            "location": "2.2.4.1. Sparkassenzweckverband · Rechtliche und wirtschaftliche Daten · S. 42 (PDF-S. 83) · Berichtsjahr 2016",
+            "extract": "Sitz: Heppenheim"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-viernheim",
