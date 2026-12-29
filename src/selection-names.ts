@@ -23,7 +23,7 @@ export function namedCircle(
   id: string,
   members: Member[],
   own: readonly Line[],
-  sky: OpenSky,
+  sky: Pick<OpenSky, "degree">,
   space: Room,
   screen: Screen,
   measure: Measure,
@@ -169,7 +169,47 @@ export function namedCircle(
       },
     );
   }
-  if (before.labels.has(id)) return circle;
+  if (before.labels.has(id)) {
+    // The highest known holdings must not disappear merely because the center
+    // already has its name. Try only a tightly local move of a missing leading
+    // neighbor. The rest of a dense net still has its honest unnamed hint.
+    let current = circle;
+    for (const { id: other } of ordered
+      .filter(({ share, id }) => share !== null && rows.has(id))
+      .slice(0, 2)) {
+      const earlier = placed(current);
+      if (earlier.labels.has(other)) continue;
+      for (const q of localPoints(
+        current,
+        other,
+        space,
+        middle,
+        large,
+        small,
+      )) {
+        if ([...current].some(([name, p]) => name !== other && gap(q, p) < 18))
+          continue;
+        const candidate = new Map(current);
+        candidate.set(other, q);
+        const after = placed(candidate);
+        if (!after.labels.has(other)) continue;
+        if (!keepsNames(earlier, after)) continue;
+        const lines = [
+          ...own,
+          ...recorded.filter(
+            ({ source, target }) => current.has(source) && current.has(target),
+          ),
+        ];
+        if (
+          !keepsLines(current, candidate, earlier, after, lines, middle, small)
+        )
+          continue;
+        current = candidate;
+        break;
+      }
+    }
+    return current;
+  }
   const preserves = (candidate: Places) => {
     const labels = placed(candidate).labels;
     return (
@@ -257,6 +297,116 @@ export function namedCircle(
       }
     }
   return circle;
+}
+
+/** The small neighborhood of one point, without passing another on its ring. */
+function localPoints(
+  circle: Places,
+  id: string,
+  space: Room,
+  middle: Point,
+  large: number,
+  small: number,
+) {
+  const p = circle.get(id)!;
+  const radial = Math.hypot(p.x / space.a, p.y / space.b);
+  const original = Math.atan2(p.y / space.b, p.x / space.a);
+  const separation = [...circle.values()].reduce((min, v) => {
+    if (
+      v === p ||
+      Math.abs(Math.hypot(v.x / space.a, v.y / space.b) - radial) > 0.001
+    )
+      return min;
+    const angle = Math.atan2(v.y / space.b, v.x / space.a) - original;
+    return Math.min(
+      min,
+      Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle))),
+    );
+  }, Math.PI);
+  const points: Point[] = [];
+  for (const turn of [0, 0.15, -0.15, 0.3, -0.3, 0.4, -0.4]) {
+    const angle = original + turn * separation;
+    const ray = {
+      x: Math.cos(angle) * space.a * radial,
+      y: Math.sin(angle) * space.b * radial,
+    };
+    const distance = Math.hypot(ray.x, ray.y);
+    for (let shift = -small; shift <= small; shift += 4) {
+      if (distance + shift < large / 2 + small / 2 + 2) continue;
+      const q = {
+        x: (ray.x * (distance + shift)) / distance,
+        y: (ray.y * (distance + shift)) / distance,
+      };
+      if (
+        gap(p, q) > small ||
+        Math.abs(q.x) > middle.x - small / 2 ||
+        Math.abs(q.y) > middle.y - small / 2
+      )
+        continue;
+      points.push(q);
+    }
+  }
+  return points.sort((a, b) => gap(a, p) - gap(b, p));
+}
+
+type Given = ReturnType<typeof placeTexts>;
+const keepsNames = (before: Given, after: Given) =>
+  [...before.labels.keys()].every((id) => after.labels.has(id)) &&
+  [...before.symbols].every((id) => after.symbols.has(id));
+
+/** A name may gain room, but no other line or symbol loses its room. */
+function keepsLines(
+  original: Places,
+  candidate: Places,
+  before: Given,
+  after: Given,
+  lines: readonly Line[],
+  middle: Point,
+  small: number,
+) {
+  const point = (places: Places, id: string) =>
+    places.get(id) ?? { x: 0, y: 0 };
+  const onScreen = (p: Point) => ({ x: p.x + middle.x, y: p.y + middle.y });
+  const through = (
+    places: Places,
+    labels: Given["labels"],
+    line: Line,
+    name: string,
+  ) => {
+    const label = labels.get(name);
+    return (
+      !!label &&
+      crosses(
+        onScreen(point(places, line.source)),
+        onScreen(point(places, line.target)),
+        label,
+      )
+    );
+  };
+  return lines.every((line) => {
+    const own = (id: string) => id === line.source || id === line.target;
+    if (
+      ![...after.labels.keys()].every(
+        (name) =>
+          own(name) ||
+          !through(candidate, after.labels, line, name) ||
+          through(original, before.labels, line, name),
+      )
+    )
+      return false;
+    const clearance = (places: Places, other: string) =>
+      off(
+        point(places, other),
+        point(places, line.source),
+        point(places, line.target),
+      );
+    return [...original.keys()].every(
+      (other) =>
+        own(other) ||
+        clearance(candidate, other) >=
+          Math.min(clearance(original, other), small / 2 + 1) - 1e-6,
+    );
+  });
 }
 
 export function focusSides(
