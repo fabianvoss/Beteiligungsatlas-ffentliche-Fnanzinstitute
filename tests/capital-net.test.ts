@@ -460,7 +460,10 @@ test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
       kind === "Versicherer",
       /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
         name ?? "",
-      ) && !/gesellschaft|holding|vertriebs- und service/i.test(name ?? ""),
+      ) &&
+        !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
+          name ?? "",
+        ),
       id,
     );
   }

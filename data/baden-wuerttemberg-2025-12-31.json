@@ -1070,6 +1070,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-svbw-mitglieder",
+      "title": "Sparkassen in Baden-Württemberg",
+      "publisher": "Sparkassenverband Baden-Württemberg",
+      "url": "https://www.sv-bw.de/sparkassen-finanzgruppe/sparkassen-in-baden-wuerttemberg",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
     }
   ],
   "institutions": [
@@ -1156,7 +1167,8 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "aliases": ["Hegau-Bodensee"]
     },
     {
       "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
@@ -1198,7 +1210,8 @@
             "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen Anstalt des Öffentlichen Rechts"
           }
         ]
-      }
+      },
+      "aliases": ["Hohenzollerische Landesbk. Keisspark. Sigmaringen"]
     },
     {
       "id": "kreissparkasse-biberach",
@@ -10131,7 +10144,8 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "aliases": ["Sparkasse Pfullendorf-Messkirch"]
     },
     {
       "id": "stadt-pfullendorf",
@@ -14500,7 +14514,14 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "bw-p7-ul-2023",
+          "location": "PDF-S. 4",
+          "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+          "asOf": "2023-12-31"
+        }
+      ],
       "structure": "nicht erfasst",
       "seats": {
         "value": "Ulm",
@@ -14524,8 +14545,7 @@
           {
             "source": "bw-p7-ul-2023",
             "location": "PDF-S. 4",
-            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
-            "asOf": "2023-12-31"
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts"
           }
         ]
       }
@@ -36977,12 +36997,18 @@
           {
             "source": "bw-p7-sha-2020",
             "location": "PDF-S. 7",
-            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
-            "asOf": "2020-12-31"
+            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall."
           }
         ]
       },
-      "context": [],
+      "context": [
+        {
+          "source": "bw-p7-sha-2020",
+          "location": "PDF-S. 7",
+          "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
+          "asOf": "2020-12-31"
+        }
+      ],
       "soleHolder": true,
       "open": "Aktueller 2025er Original-Trägerbeleg nicht gefunden; historischer Originalbeleg 2020, siehe Notiz."
     },
@@ -37001,12 +37027,18 @@
           {
             "source": "bw-p7-sha-2020",
             "location": "PDF-S. 7",
-            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
-            "asOf": "2020-12-31"
+            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall."
           }
         ]
       },
-      "context": []
+      "context": [
+        {
+          "source": "bw-p7-sha-2020",
+          "location": "PDF-S. 7",
+          "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
+          "asOf": "2020-12-31"
+        }
+      ]
     },
     {
       "id": "sparkasse-staufen-breisach-mitglied-svbw",

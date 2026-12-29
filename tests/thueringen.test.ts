@@ -139,7 +139,7 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
   assert.equal(unnamed.bp, null);
   assert.match(unnamed.open ?? "", /in keiner gelesenen Unterlage/);
   assert.equal(link("sgvht", "sv-holding-stuttgart").bp, 3303);
-  assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, 9999);
+  assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, null);
   // One company, one record: it lives in the Sachsen file.
   const holding = sachsen.institutions.find(
     (i) => i.id === "sv-holding-stuttgart",
