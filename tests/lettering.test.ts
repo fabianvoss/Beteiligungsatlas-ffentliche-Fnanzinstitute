@@ -7,6 +7,8 @@ import { figureFont, Lettering, nameFont } from "../src/lettering.ts";
 import { Skies } from "../src/open-sky.ts";
 import { Picture } from "../src/picture.ts";
 import { graph } from "./graphs.ts";
+import { hyphenated } from "../src/model.ts";
+import { plexWidth } from "./plex-widths.ts";
 
 /** How wide a letter is by now in each font. */
 const letter: Record<string, number> = {};
@@ -129,4 +131,30 @@ test("Kommt die Schrift vor dem ersten Bild, gelten gleich ihre Breiten", (t) =>
   picture.resize(1264, 640, 1);
   assert.equal(drawn(), 8 * 8 + 4);
   assert.equal(skies(), 1);
+});
+
+// The longest actual institution names from the full-stock data draft. The
+// name body must not discard words to fit a narrow screen.
+test("Zweckverbandsnamen brechen nur an zulässigen Wortfugen", () => {
+  const text = new Lettering(hyphenated, plexWidth);
+  const name = "Sparkassenzweckverband";
+  assert.ok(text.block(name).width <= 96);
+  assert.equal(text.block(name).lines.join("").replace(/-/g, ""), name);
+  assert.deepEqual(text.block("Zweckverband", [], 50).lines, [
+    "Zweck-",
+    "verband",
+  ]);
+});
+
+test("Ein langer belegter Name erhält weitere Zeilen statt Überbreite", () => {
+  const text = new Lettering(hyphenated, plexWidth);
+  const name =
+    "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast";
+  const body = text.block(name);
+  assert.ok(body.lines.length > 3);
+  assert.ok(body.width <= 96, `${body.width}`);
+  assert.equal(
+    body.lines.join(" ").replace(/[- ]/g, ""),
+    name.replace(/[- ]/g, ""),
+  );
 });
