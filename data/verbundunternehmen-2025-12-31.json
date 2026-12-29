@@ -1059,6 +1059,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-he-hra-3330-cd",
+      "title": "Amtsgericht Bad Homburg v.d. Höhe, HRA 3330 – chronologischer Abdruck, Abruf 29.12.2026 16:18",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Bad Homburg v.d. Höhe",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2466,6 +2477,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co KG, Hannover (Amtsgericht Hannover, HRA 25916), Haftsumme: 16.428.490,00 EUR."
+          }
+        ]
       }
     },
     {
@@ -2502,6 +2523,16 @@
             "location": "S. 67 (PDF-S. 67) · Anteilsbesitzliste gemäß § 285 Nr. 11 HGB",
             "extract": "RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Düsseldorf · 12,43 · 30.09.2024 · 114,5 · k. A.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co.KG, Düsseldorf (Amtsgericht Düsseldorf, HRA 13842), Haftsumme: 52.832.822,00 EUR."
           }
         ]
       }
@@ -2541,7 +2572,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: WSL Württembergische Sparkassen-Leasing Beteiligungsgesellschaft mbH & Co. KG, Stuttgart (Amtsgericht Stuttgart, HRA 12779), Haftsumme: 20.057.040,00 EUR."
+          }
+        ]
+      }
     },
     {
       "id": "s-kreditpartner",
