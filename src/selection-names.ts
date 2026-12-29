@@ -174,11 +174,17 @@ export function namedCircle(
     // already has its name. Try only a tightly local move of a missing leading
     // neighbor. The rest of a dense net still has its honest unnamed hint.
     let current = circle;
+    let earlier = before;
     for (const { id: other } of ordered
       .filter(({ share, id }) => share !== null && rows.has(id))
       .slice(0, 2)) {
-      const earlier = placed(current);
       if (earlier.labels.has(other)) continue;
+      const lines = [
+        ...own,
+        ...recorded.filter(
+          ({ source, target }) => current.has(source) && current.has(target),
+        ),
+      ];
       for (const q of localPoints(
         current,
         other,
@@ -194,17 +200,12 @@ export function namedCircle(
         const after = placed(candidate);
         if (!after.labels.has(other)) continue;
         if (!keepsNames(earlier, after)) continue;
-        const lines = [
-          ...own,
-          ...recorded.filter(
-            ({ source, target }) => current.has(source) && current.has(target),
-          ),
-        ];
         if (
           !keepsLines(current, candidate, earlier, after, lines, middle, small)
         )
           continue;
         current = candidate;
+        earlier = after;
         break;
       }
     }
