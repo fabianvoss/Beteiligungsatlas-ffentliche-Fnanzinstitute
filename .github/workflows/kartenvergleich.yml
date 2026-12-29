@@ -39,4 +39,9 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm vergleich --all
+      # Against a main from before the split, names may differ (#172): it gets
+      # all of the split at once. Afterwards the picture has to stay the same.
+      - run: |
+          base=$(git merge-base HEAD origin/main)
+          if git cat-file -e "$base:src/camera.ts"; then names=; else names=--namen; fi
+          pnpm vergleich --all $names

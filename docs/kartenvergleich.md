@@ -9,11 +9,21 @@ pnpm vergleich                    # Ausschnitt, lokal unter einer Minute
 pnpm vergleich --all              # alles, wie in der CI
 pnpm vergleich --all Wege assets  # nur Abläufe, in deren Namen beides steht
 pnpm vergleich --base main~3      # gegen einen anderen Stand
+pnpm vergleich --namen            # Namen dürfen sich ändern und werden gezählt
+pnpm vergleich --daten ../andere  # Bestand aus einem anderen Arbeitsverzeichnis
 ```
 
 Ohne `--base` gilt der Stand, an dem der Branch von `origin/main` abzweigt; vorher also `git fetch origin main`. Verglichen wird der Arbeitsstand, auch ohne Commit. Nur `src/` kommt aus der Basis, Daten und Abläufe kommen aus dem Arbeitsstand. Ohne `CHROMIUM_PATH` nimmt das Werkzeug in Cloud-Sitzungen den Browser unter `/opt/pw-browsers/chromium`.
 
 In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein PR den Code der Karte berührt, auch am Entwurfs-PR. Lokal genügt `pnpm vergleich`. PRs, die nur Daten bringen, starten ihn nicht, und die Veröffentlichung wartet nicht auf ihn. Soll ein PR das Bild ändern, ist der Workflow zu Recht rot. Der PR nennt dann, welche Abweichungen gewollt sind.
+
+### Wenn sich Namen ändern sollen
+
+Mit `--namen` vergleicht das Werkzeug weiter streng, was von Namen nicht abhängt: jede Linie in jedem Bild, die Kamera, die Auswahl und die Lage aller Institutionen, die beide Stände melden. Namen zählt es am Ende jedes Schritts, sobald die Karte ruht: neu, versetzt (andere Seite) und weggefallen. Die weggefallenen führt es einzeln auf, mit dem Schritt, in dem sie zuerst fehlen. Rot wird der Lauf nur, wenn sich etwas anderes ändert. Pfeilspitzen, Zeichen und Zahlen hängen von den Namen ab und werden in diesem Modus nicht verglichen.
+
+Der Workflow nimmt den Modus von selbst, solange die Basis noch aus der Zeit vor dem Umbau stammt (ohne `src/camera.ts`). Danach gilt wieder „Bild gleich“.
+
+`--daten` nimmt `data/` und `src/model.ts` für beide Stände aus einem anderen Verzeichnis, etwa für einen Bestand, der noch nicht auf `main` ist.
 
 ## Meldung lesen
 

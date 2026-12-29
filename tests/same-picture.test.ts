@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { difference, type Entry } from "./same-picture/difference.ts";
+import { apartFromNames, changesOf } from "./same-picture/names.ts";
 
 const picture = (...items: Entry["items"]): Entry => ({ kind: "Bild", items });
 const name = (text: string, x: number, y: number) => ({
@@ -78,4 +79,58 @@ test("nennt die Art, wenn andere Meldungen kommen", () => {
     entry: "Auswahl 1",
     first: ["stattdessen: Bild"],
   });
+});
+
+/* Dürfen sich nur Namen ändern (#172) */
+
+const line = (y: number, arrow: number[] = []) => ({
+  op: "stroke",
+  layer: "unten",
+  path: {
+    ops: "ML" + (arrow.length ? "MLL" : ""),
+    at: [0, 0, 80, y, ...arrow],
+  },
+});
+
+test("ohne Namen bleiben Linien, aber nicht ihre Pfeilspitzen", () => {
+  const kept = (...items: Entry["items"]) =>
+    apartFromNames([picture(...items)]);
+  const base = kept(line(5, [1, 1, 2, 2, 3, 3]), name("LBBW", 10, 20));
+  const same = kept(line(5, [4, 4, 5, 5, 6, 6]), name("LBBW", 10, 50));
+  assert.equal(difference(base, same, who), undefined);
+  assert.ok(difference(base, kept(line(6)), who));
+});
+
+test("ein Name, der länger einblendet, ist keine andere Bewegung", () => {
+  const still = picture(line(5));
+  const once = apartFromNames([still]);
+  assert.equal(
+    difference(once, apartFromNames([still, still]), who),
+    undefined,
+  );
+  const moved = apartFromNames([still, picture(line(6)), still]);
+  assert.ok(difference(once, moved, who));
+});
+
+test("nennt neue, versetzte und weggefallene Namen", () => {
+  const as = "Knotenpunkt mit Zeichen";
+  const was = new Map([
+    ["bleibt", { side: 1, as }],
+    ["wechselt", { side: 1, as }],
+    ["geht", { side: 2, as }],
+  ]);
+  const is = new Map([
+    ["bleibt", { side: 1, as }],
+    ["wechselt", { side: 0, as }],
+    ["kommt", { side: 2, as }],
+  ]);
+  const found = changesOf(was, is, (id) => id, "Zoom");
+  assert.deepEqual(
+    found.map(({ what, id }) => [what, id]),
+    [
+      ["versetzt", "wechselt"],
+      ["neu", "kommt"],
+      ["weg", "geht"],
+    ],
+  );
 });

@@ -2,6 +2,13 @@
 // step beside each other, until they differ.
 import type { Sprites } from "../../src/sprites.tsx";
 import { difference, type Difference } from "./difference.ts";
+import {
+  apartFromNames,
+  changesOf,
+  namesOf,
+  standing,
+  type Change,
+} from "./names.ts";
 import { readablePaths } from "./recording.ts";
 import { play, type Unit } from "./scenarios.ts";
 import { Stage, type State } from "./stage.ts";
@@ -12,7 +19,7 @@ declare global {
     branch: State;
     sprites: Sprites[];
     prepare: () => Promise<void>;
-    compare: (unit: Unit) => Outcome;
+    compare: (unit: Unit, names: boolean) => Outcome;
   }
 }
 export type Outcome = {
@@ -20,6 +27,9 @@ export type Outcome = {
   pictures: number;
   /** The first step after which they differ, and in what. */
   found?: Difference & { step: string };
+  /** Where only names may differ: how many there were, and what is different. */
+  names: number;
+  changes: Change[];
 };
 
 window.prepare = async () => {
@@ -30,7 +40,7 @@ window.prepare = async () => {
   readablePaths();
 };
 
-window.compare = (unit) => {
+window.compare = (unit, names) => {
   const stages = [window.base, window.branch].map(
     (side, i) => new Stage(side, window.sprites[i], unit.setting),
   );
@@ -40,18 +50,30 @@ window.compare = (unit) => {
     return () => {
       stage.enter();
       const { value } = steps.next();
-      return value && { step: value[0], entries: stage.play(value) };
+      if (!value) return;
+      const entries = stage.play(value);
+      // Stopped on the way, names are still fading.
+      const rested = entries.some(({ kind }) => kind === "Szene");
+      return {
+        step: value[0],
+        pictures: entries.filter(({ kind }) => kind === "Bild").length,
+        entries: names ? apartFromNames(entries) : entries,
+        names: names && rested ? namesOf(stage) : undefined,
+      };
     };
   });
-  const outcome: Outcome = { steps: 0, pictures: 0 };
+  const outcome: Outcome = {
+    steps: 0,
+    pictures: 0,
+    names: 0,
+    changes: [],
+  };
   for (;;) {
     const [was, is] = [base(), branch()];
     if (!was && !is) break;
     const step = (was ?? is)!.step;
     outcome.steps++;
-    outcome.pictures += (was?.entries ?? []).filter(
-      (entry) => entry.kind === "Bild",
-    ).length;
+    outcome.pictures += was?.pictures ?? 0;
     const found =
       was?.step === is?.step
         ? difference(was!.entries, is!.entries, stages[0].who)
@@ -63,6 +85,17 @@ window.compare = (unit) => {
       outcome.found = { ...found, step };
       break;
     }
+    if (!was?.names || !is?.names) continue;
+    const [before, after] = standing(stages);
+    const moved = difference(before, after, stages[0].who);
+    if (moved) {
+      outcome.found = { ...moved, step };
+      break;
+    }
+    outcome.names += was.names.size;
+    outcome.changes.push(
+      ...changesOf(was.names, is.names, (id) => stages[0].who({ id })!, step),
+    );
   }
   for (const { picture } of stages) picture.destroy();
   return outcome;

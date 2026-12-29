@@ -64,6 +64,7 @@ export class Stage {
   private clock: Clock;
   private played = 0;
   private short: Record<string, string>;
+  private neighbors = new Map<string, Set<string>>();
   private recorded;
   private side: State;
   readonly setting: Setting;
@@ -95,6 +96,11 @@ export class Stage {
       full.institutions.map((n) => [n.id, n.short]),
     );
     this.recorded = side.recordedLines(full);
+    for (const id of this.ids) this.neighbors.set(id, new Set());
+    for (const { source, target } of full.relationships) {
+      this.neighbors.get(source)?.add(target);
+      this.neighbors.get(target)?.add(source);
+    }
     this.last = this.sky();
     this.middle = { x: setting.width / 2, y: setting.height / 2 };
     const names = new Map<unknown, string>([
@@ -220,6 +226,9 @@ export class Stage {
     );
     return near && this.short[near.id];
   };
+
+  /** With how many others an institution is connected. */
+  degree = (id: string) => this.neighbors.get(id)!.size;
 
   /* What the page shows */
 
