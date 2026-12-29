@@ -365,8 +365,15 @@ function labelAt(
  * The open sky: first the names that are promised, then whoever has room, the
  * important first. No name covers another, a symbol or one of the largest stars.
  */
-function inSky(wants: readonly Want[], board: Board): Given {
+function inSky(all: readonly Want[], board: Board): Given {
   const { ground, measure } = board;
+  // Most are mere stars, without a name and in nobody's way.
+  const wants = all.filter(
+    ({ size, also, degree, role }) =>
+      Math.max(size, also?.size ?? 0) > symbolFrom ||
+      degree >= starNamed ||
+      role === "left",
+  );
   /** How large the symbols are by now, here and a step closer. */
   const sizes = new Map(
     wants.map((want) => [
@@ -416,9 +423,12 @@ function inSky(wants: readonly Want[], board: Board): Given {
       const room = labelOf.map((of) => of(side));
       if (!board.inside(room[0]) || !board.free(...room)) continue;
       // Slanting beside it, a name reaches into the corner of its own symbol.
-      const hidden = [...stars.near(room)].filter(
-        (other) => other !== want && meet(room, roomOf(other)),
-      );
+      const isOther = (other: Want) => other !== want;
+      const hidden = stars.cover(room, isOther)
+        ? [...stars.near(room)].filter(
+            (other) => isOther(other) && meet(room, roomOf(other)),
+          )
+        : [];
       const firm = (other: Want) =>
         !over ||
         settled.has(other) ||
@@ -453,13 +463,14 @@ function inSky(wants: readonly Want[], board: Board): Given {
     const { promised } = want;
     const order = promised === undefined ? [] : [promised];
     if (want.role === "left") order.push(...board.order(want, keeps));
-    if (place(want, order)) settled.add(want);
+    if (order.length && place(want, order)) settled.add(want);
     else free.push(want);
   }
   // Of the rest, those come first that lost what was promised, to the edge or to
   // the last selection.
-  const hubs = free.filter((w) => w.degree >= hubDegree && isSymbol(w));
-  const missing: Want[] = [];
+  const hubs = new Set(
+    free.filter((want) => want.degree >= hubDegree && isSymbol(want)),
+  );
   for (const want of new Set([...hubs, ...free])) {
     settled.add(want);
     if (!want.name) continue;
@@ -470,13 +481,10 @@ function inSky(wants: readonly Want[], board: Board): Given {
     }
     if (place(want)) {
       if (!symbol) board.spare--;
-    } else if (!ground.growing) missing.push(want);
-    // Without room for its name it stays a star.
-    else if (!board.trade(want, free, place))
-      shrink(want, [symbolFrom, Infinity]);
+    } else if (hubs.has(want) && !board.trade(want, free, place))
+      // The plan leaves a star where there is no room for its name.
+      if (ground.growing) shrink(want, [symbolFrom, Infinity]);
   }
-  for (const want of missing)
-    if (isSymbol(want)) board.trade(want, free, place);
   const shrunk = new Map<string, number[]>();
   for (const [want, [size, closer]] of sizes) {
     if (size < want.size || (want.also && closer < want.also.size))

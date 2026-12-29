@@ -338,13 +338,13 @@ test("Um eine Auswahl bekommt nur ein Zeichen, wer Platz hat, die Nachbarn zuers
 
 for (const [where, ground, role] of [
   ["um eine Auswahl", { net }, "neighbor"],
-  ["im Himmel", {}, undefined],
+  ["im Himmel, für einen Knotenpunkt", {}, undefined],
 ] as const)
   test(`Fehlt ein Name, macht ein anderer ihm Platz: ${where}`, () => {
     // Both only fit if the first one gives up the side it likes best.
     const wants = [
-      want("Nord", 600, 200, { role, sides: [0, 1] }),
-      want("Ost", 675, 200, { role, sides: [1] }),
+      want("Nord", 600, 200, { role, sides: [0, 1], degree: 9 }),
+      want("Ost", 675, 200, { role, sides: [1], degree: 8 }),
     ];
     const alone = place(wants.slice(0, 1), ground);
     assert.equal(alone.memory.sides.get("Nord"), 0);
