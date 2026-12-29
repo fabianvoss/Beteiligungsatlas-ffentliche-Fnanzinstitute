@@ -64,5 +64,19 @@ export function stressCount(length: number, floor: 1500 | 2000) {
   return Math.max(floor, Math.ceil(length * (floor === 1500 ? 1.25 : 1.5)));
 }
 
-/** The permitted greatest zoom grows with the square root of the stock. */
-export const closeUpZoomLimit = (count: number) => 1.65 * Math.sqrt(count);
+/**
+ * The greatest permitted zoom preserves the square-root limit for small stocks.
+ * Actual Canvas measurements (#157) rise across the arrival of Baden-Württemberg
+ * and peak at 95.612 at 2,129 institutions; later measured growth stays below it.
+ * Interpolate to the peak rounded up to the next fivefold zoom (100), then keep
+ * that measured envelope until the original square-root limit overtakes it.
+ * The measurement series and unchanged completeness checks are documented in
+ * docs/wiki/dichte-netze.md.
+ */
+export function closeUpZoomLimit(count: number) {
+  const baseline = 1.65 * Math.sqrt(count);
+  if (count <= 2000) return baseline;
+  const start = 1.65 * Math.sqrt(2000);
+  const dense = start + (100 - start) * Math.min(1, (count - 2000) / 129);
+  return Math.max(baseline, dense);
+}
