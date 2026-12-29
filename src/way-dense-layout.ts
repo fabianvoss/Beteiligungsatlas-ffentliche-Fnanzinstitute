@@ -38,7 +38,8 @@ export function denseWay(
   const workPerScore =
     nodes.length ** 2 + edges.length * nodes.length + 9 * edges.length ** 2;
   const initialPasses = 6000;
-  // A fixed work budget (approximately twelve million pair checks).
+  // A fixed estimate of work (~11.8m pair units), not a precise count of
+  // operations: each figure slot can check several occupied boxes.
   const operationBudget = initialPasses * 1971;
   const max = Math.floor(operationBudget / workPerScore);
   let seed = 12345678;

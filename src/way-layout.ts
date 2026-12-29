@@ -6,6 +6,7 @@
 // way takes as much of the map as it needs, and is seen from further away.
 import type { Point, Rect } from "./point.ts";
 import { denseWay } from "./way-dense-layout.ts";
+import { figureFaults } from "./way-figures.ts";
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {
@@ -452,19 +453,28 @@ export function layoutWay(
     if (candidate.zoom < 0.44 || flawsOf(candidate.places, nodes, edges).length)
       return false;
     const displayed = displayedPlaces(candidate);
-    if (flawsOf(displayed, nodes, edges).length) return false;
     const middle = {
       x: candidate.middle.x * candidate.zoom,
       y: candidate.middle.y * candidate.zoom,
     };
+    // The area already excludes the foot and hint. The text board keeps
+    // two pixels free at the viewport edge; use the same inset here.
+    const inset = 2;
+    const frame = {
+      left: middle.x - area.width / 2 + inset,
+      right: middle.x + area.width / 2 - inset,
+      top: middle.y - area.height / 2 + inset,
+      bottom: middle.y + area.height / 2 - inset,
+    };
+    if (flawsOf(displayed, nodes, edges, frame).length) return false;
     for (const { id, radius, width, height } of nodes) {
       const p = displayed.get(id)!;
       const name = nameBox(p, p.side, radius, width, height);
       if (
-        Math.min(name.left, p.x - radius) < middle.x - area.width / 2 ||
-        Math.max(name.right, p.x + radius) > middle.x + area.width / 2 ||
-        Math.min(name.top, p.y - radius) < middle.y - area.height / 2 ||
-        Math.max(name.bottom, p.y + radius) > middle.y + area.height / 2
+        Math.min(name.left, p.x - radius) < frame.left ||
+        Math.max(name.right, p.x + radius) > frame.right ||
+        Math.min(name.top, p.y - radius) < frame.top ||
+        Math.max(name.bottom, p.y + radius) > frame.bottom
       )
         return false;
     }
@@ -670,6 +680,7 @@ function flawsOf(
   places: WayLayout["places"],
   nodes: WayNode[],
   edges: WayEdge[],
+  frame?: Rect,
 ) {
   const flaws: string[] = [];
   const boxes = nodes.flatMap(({ id, radius, width, height }) => {
@@ -705,29 +716,13 @@ function flawsOf(
         within(places.get(from)!, places.get(to)!, box)
       )
         flaws.push(`Linie ${from} → ${to} durch ${what}`);
-  const taken = boxes.map(({ box }) => box);
-  for (const e of [...edges].sort(
-    (a, b) => lengthOf(a, places) - lengthOf(b, places),
-  )) {
-    if (!e.figure) continue;
-    const place = figurePlace(
-      places.get(e.from)!,
-      places.get(e.to)!,
-      e.figure,
-      (box) =>
-        taken.every((t) => depth(t, box, 0) <= 0) &&
-        edges.every(
-          (o) =>
-            o === e || !within(places.get(o.from)!, places.get(o.to)!, box),
-        ),
-    );
-    if (place) taken.push(place.box);
-    else flaws.push(`Zahl ${e.from} → ${e.to} ohne Platz`);
-  }
+  flaws.push(
+    ...figureFaults(
+      places,
+      edges,
+      boxes.map(({ box }) => box),
+      frame,
+    ),
+  );
   return flaws;
 }
-const lengthOf = (e: WayEdge, places: Map<string, Point>) => {
-  const a = places.get(e.from)!,
-    b = places.get(e.to)!;
-  return Math.hypot(a.x - b.x, a.y - b.y);
-};

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { atlas, hyphenated, stepFigure } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { layoutWay } from "../src/way-layout.ts";
+import { figureFaults } from "../src/way-figures.ts";
 import type { WayStep } from "../src/views.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
@@ -533,4 +534,52 @@ test("Ein ungelöster dichter Weg behält die bisherige Anordnung unverändert",
     for (const { from, to } of edges)
       assert.ok(way.places.get(from)!.y < way.places.get(to)!.y);
   } else assert.deepEqual({ ...way, places: [...way.places] }, expected);
+});
+
+// The production nine-slot placement chooses a clear box on each line, even if
+// a wide figure then projects beyond the visible centered frame.
+test("Eine Zahl außerhalb des Bildrands gilt nicht als sichtbarer Weganteil", () => {
+  const places = new Map([
+    ["a", { x: 60, y: -40 }],
+    ["b", { x: 60, y: 40 }],
+    ["c", { x: -50, y: -40 }],
+    ["d", { x: -50, y: 40 }],
+  ]);
+  const edges = [
+    { from: "a", to: "b", figure: 100 },
+    { from: "c", to: "d", figure: 40 },
+  ];
+  const occupied = [...places.values()].map((p) => boxAround(p, 28, 28));
+  assert.deepEqual(figureFaults(places, edges, occupied), []);
+  assert.deepEqual(
+    figureFaults(places, edges, occupied, {
+      left: -98,
+      right: 98,
+      top: -98,
+      bottom: 98,
+    }),
+    ["Zahl a → b außerhalb des Bilds"],
+  );
+});
+
+// Two figures can each stand on their own line, yet cannot both occupy their
+// available slots. The oracle must reserve the first selected box.
+test("Weganteile belegen ihre neun möglichen Plätze gemeinsam", () => {
+  const places = new Map([
+    ["a", { x: -20, y: -30 }],
+    ["b", { x: -20, y: 30 }],
+    ["c", { x: 20, y: -30 }],
+    ["d", { x: 20, y: 30 }],
+  ]);
+  const edges = [
+    { from: "a", to: "b", figure: 50 },
+    { from: "c", to: "d", figure: 50 },
+  ];
+  const occupied = [...places.values()].map((p) => boxAround(p, 28, 28));
+  const frame = { left: -98, right: 98, top: -98, bottom: 98 };
+  for (const edge of edges)
+    assert.deepEqual(figureFaults(places, [edge], occupied, frame), []);
+  assert.deepEqual(figureFaults(places, edges, occupied, frame), [
+    "Zahl c → d ohne Platz",
+  ]);
 });
