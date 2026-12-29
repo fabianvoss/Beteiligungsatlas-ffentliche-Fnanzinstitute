@@ -6,6 +6,7 @@
 // way takes as much of the map as it needs, and is seen from further away.
 import type { Point, Rect } from "./point.ts";
 import { denseWay, sharedThreeHubFan } from "./way-dense-layout.ts";
+import { twoScaleWay } from "./way-two-scale.ts";
 import { figureFaults } from "./way-figures.ts";
 
 /** An institution with half its symbol and what its name takes up. */
@@ -443,6 +444,32 @@ export function layoutWay(
   // A candidate is a replacement only after its complete geometry has been
   // checked in the actual frame. A failed search leaves the stable way intact.
   if (sharedThreeHubFan(edges)) return layout;
+  // The actual focus carries a larger ring than its peers. For a wide fan
+  // with an insufficient opening zoom, optimize two scales rather than
+  // requiring every text at opening, then repeating an expensive search.
+  const focusRing = nodes.some(
+    (n) => n.radius > Math.min(...nodes.map((n) => n.radius)),
+  );
+  // At least eight successive levels make a genuinely long path. If its
+  // stations and steps already fit on opening, and all names and figures
+  // have room nearer, retain this known layout instead of trying to pack
+  // every figure into the opening viewport. The renderer already shows the
+  // hint for labels that need a closer look.
+  if (
+    Math.max(...levelsOf(ids, edges, false).values()) >= 8 &&
+    twoScaleSound(layout)
+  )
+    return layout;
+  if (layout.zoom < 0.44 && focusRing) {
+    const alternate = twoScaleWay(nodes, edges, area, layout, (places) =>
+      measured(places, nodes, area),
+    );
+    if (alternate) {
+      const candidate = measured(alternate, nodes, area);
+      if (twoScaleSound(candidate)) return candidate;
+    }
+    if (alternate !== null) return layout;
+  }
   const alternative = denseWay(nodes, edges, area, layout);
   if (alternative) {
     const candidate = measured(alternative, nodes, area);
@@ -450,6 +477,45 @@ export function layoutWay(
   }
   return layout;
 
+  function twoScaleSound(candidate: WayLayout) {
+    const at = displayedPlaces(candidate),
+      mid = {
+        x: candidate.middle.x * candidate.zoom,
+        y: candidate.middle.y * candidate.zoom,
+      };
+    const signs = nodes.map((n) => {
+      const p = at.get(n.id)!;
+      return {
+        id: n.id,
+        box: {
+          left: p.x - n.radius,
+          right: p.x + n.radius,
+          top: p.y - n.radius,
+          bottom: p.y + n.radius,
+        },
+      };
+    });
+    const clear = signs.every(
+      (s, i) =>
+        s.box.left >= mid.x - area.width / 2 + 2 &&
+        s.box.right <= mid.x + area.width / 2 - 2 &&
+        s.box.top >= mid.y - area.height / 2 + 2 &&
+        s.box.bottom <= mid.y + area.height / 2 - 2 &&
+        signs.slice(i + 1).every((t) => depth(s.box, t.box, 0) <= 0) &&
+        edges.every(
+          (e) =>
+            e.from === s.id ||
+            e.to === s.id ||
+            !within(at.get(e.from)!, at.get(e.to)!, s.box),
+        ),
+    );
+    return (
+      candidate.zoom >= 0.44 &&
+      clear &&
+      !flawsOf(candidate.places, nodes, edges).length &&
+      noWorse(candidate, layout)
+    );
+  }
   function sound(candidate: WayLayout) {
     if (candidate.zoom < 0.44 || flawsOf(candidate.places, nodes, edges).length)
       return false;
