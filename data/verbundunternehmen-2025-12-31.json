@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank und P2 Finanz Informatik",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -109,6 +109,28 @@
       "publisher": "Sparkassenverband Rheinland-Pfalz",
       "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/relaunch/Dateien/Newsroom/Publikationen/SK_Kompass_WEB.pdf",
       "version": "2025-06-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dl-gb-2024-25",
+      "title": "Geschäftsbericht 2024/25",
+      "publisher": "Deutsche Leasing",
+      "url": "https://www.deutsche-leasing.com/site/DL.com/get/documents_E-1610540116/cms/downloads/Unternehmen/Finanzberichte/DL_GB2025_Gesamt_de.pdf",
+      "version": "2025-09-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dfb-lagebericht-2025",
+      "title": "Deutsche Factoring Bank GmbH & Co. KG – Management report 2025 (English translation)",
+      "publisher": "Deutsche Factoring Bank GmbH & Co. KG (Veröffentlichung über FCI)",
+      "url": "https://fci.nl/en/media/36549/download",
+      "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -907,7 +929,9 @@
           }
         ]
       },
-      "aliases": ["IZB Soft Verwaltungs-GmbH"]
+      "aliases": [
+        "IZB Soft Verwaltungs-GmbH"
+      ]
     },
     {
       "id": "si-bw-kg",
@@ -983,6 +1007,370 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "deutsche-leasing-kg",
+      "short": "Deutsche Leasing",
+      "name": "Deutsche Sparkassen Leasing AG & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v.d. Höhe 5) · 3,86",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 19 (PDF-S. 19) · Positionierung in der Sparkassen-Finanzgruppe",
+          "extract": "Insgesamt 341 Sparkassen (Vorjahr: 334) sind zum 30. September 2025 als unmittelbare und mittelbare Kommanditisten Gesellschafter der Deutsche Leasing Gruppe.",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassen im Verbandsbereich"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Rheinischer Sparkassen- und Giroverband · 20,16 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Baden-Württemberg · 18,80 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Bayern · 12,56 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 10,75 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Westfalen-Lippe · 9,65 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Niedersachsen · 6,27 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Ostdeutscher Sparkassenverband · 5,70 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Hanseatischer Sparkassen- und Giroverband · 4,22 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Landesbank Berlin AG · 3,86 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassen- und Giroverband für Schleswig-Holstein · 3,37 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Rheinland-Pfalz · 3,59 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassenverband Saar · 1,08 Prozent"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 57 (PDF-S. 57) · Konzernbilanz · Passiva",
+          "extract": "Kapitalanteile der Kommanditisten · 251.054.849,00",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 35 (PDF-S. 35) · Lagebericht",
+          "extract": "Im aktuellen Geschäftsjahr 2024/25 wurde die erste Tranche über 100 Millionen Euro abgerufen, die verbleibenden Tranchen folgen in den kommenden Geschäftsjahren.",
+          "asOf": "2025-09-30"
+        }
+      ],
+      "form": {
+        "value": "AG & Co. KG",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v.d. Höhe 5) · 3,86",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v.d. Höhe 5) · 3,86",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "26210969800",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominal- bzw. Festkapital der Gesellschaft",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deutsche-leasing-verwaltung",
+      "short": "DL Verwaltungs-AG",
+      "name": "Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+          "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+          "asOf": "2025-09-30"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 54 (PDF-S. 54) · Zusammengefasster Lagebericht",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG vertreten durch ihre Komplementärin Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft",
+          "asOf": "2025-12-09"
+        }
+      ],
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "deutsche-leasing-ag",
+      "short": "Deutsche Leasing AG",
+      "name": "Deutsche Leasing AG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 96 (PDF-S. 96) · Konzernstruktur · Stand: Februar 2026",
+          "extract": "Deutsche Leasing AG 16 · 100 Prozent"
+        }
+      ],
+      "form": {
+        "value": "AG",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "deutsche-leasing-finance",
+      "short": "DL Finance",
+      "name": "Deutsche Leasing Finance GmbH",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+            "asOf": "2025-09-30"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "deutsche-factoring-gmbh",
+      "short": "Deutsche Factoring GmbH",
+      "name": "Deutsche Factoring GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, which has its registered office in Bremen and holds 35.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bremen",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
     }
   ],
   "relationships": [
@@ -1747,6 +2135,232 @@
         ]
       },
       "quotePrecision": 10
+    },
+    {
+      "id": "svb-deutsche-leasing-kg",
+      "source": "svb",
+      "target": "deutsche-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 1256,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5",
+            "extract": "Treuhänderisch gehaltene Beteiligungen:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhänderischer Anteil; keine zusätzliche Quote aus den Beteiligungsangaben einzelner bayerischer Sparkassen und keine Weiterrechnung an die Träger des SVB.",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5",
+            "extract": "Treuhänderisch gehaltene Beteiligungen:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-deutsche-leasing-kg",
+      "source": "bsk1818",
+      "target": "deutsche-leasing-kg",
+      "context": [],
+      "quote": {
+        "value": 386,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v.d. Höhe 5) · 3,86",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
+    },
+    {
+      "id": "hsgv-deutsche-leasing-kg",
+      "source": "hsgv",
+      "target": "deutsche-leasing-kg",
+      "context": [
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 56 · Beteiligungsbesitz",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg · 0,7",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "sb-gb-2025",
+          "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Darüber hinaus hält der HSGV für zwei Sparkassen treuhänderisch Anteile an der Deka Erwerbsgesellschaft sowie an der Deutsche Sparkassen Leasing AG & Co. KG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Treuhänderisch gehaltene Anteile für zwei Sparkassen; Gesamtquote des HSGV nicht aus der regionalen Gesamtquote oder dem Bremer Anteil ableiten.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Darüber hinaus hält der HSGV für zwei Sparkassen treuhänderisch Anteile an der Deka Erwerbsgesellschaft sowie an der Deutsche Sparkassen Leasing AG & Co. KG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Beteiligungsbesitz",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg · 0,7",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Beteiligungen, die treuhänderisch über den HSGV gehalten werden",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbare Gesamtquote des HSGV am Stichtag nicht beziffert."
+    },
+    {
+      "id": "deutsche-leasing-kg-deutsche-factoring-bank",
+      "source": "deutsche-leasing-kg",
+      "target": "deutsche-factoring-bank",
+      "context": [],
+      "quote": {
+        "value": 5300,
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "deutsche-leasing-kg-deutsche-factoring-gmbh",
+      "source": "deutsche-leasing-kg",
+      "target": "deutsche-factoring-gmbh",
+      "context": [],
+      "quote": {
+        "value": 5300,
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "freie-sparkassen-beteiligungsgesellschaft-deutsche-factoring-gmbh",
+      "source": "freie-sparkassen-beteiligungsgesellschaft",
+      "target": "deutsche-factoring-gmbh",
+      "context": [],
+      "quote": {
+        "value": 3500,
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, which has its registered office in Bremen and holds 35.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "bsk1818-deutsche-factoring-gmbh",
+      "source": "bsk1818",
+      "target": "deutsche-factoring-gmbh",
+      "context": [],
+      "quote": {
+        "value": 1200,
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
@@ -1926,6 +2540,96 @@
           "source": "versicherer-lbs-sued-gb-2025",
           "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
           "extract": "Die LBS Süd hält zum 31. Dezember 2025 folgende Beteiligungen und Anteile an verbundenen Unternehmen:",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Deutsche Leasing und Factoring-Verbund",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Deutsche Leasing Geschäftsbericht 2024/25 · Dezember 2025 regionale Gesellschaftergliederung · SVB/BSK/HSGV Jahresabschluss 2025 · Deutsche Factoring Bank Lagebericht 2025",
+      "reason": "Alle zwölf veröffentlichten regionalen Gruppen erfasst als Kontext, keine unmittelbaren Verbandseigentümer daraus abgeleitet. Unmittelbar beziffert BSK und SVB; HSGV Treuhand offen. KG, Verwaltungs-AG, operative AG und Finance identifiziert. Factoring KG und Komplementär-GmbH drei identische direkte Halter jeweils vollständig (Bestandskorrekturen bei Aktivierung).",
+      "institutions": [
+        "deutsche-leasing-kg",
+        "deutsche-leasing-verwaltung",
+        "deutsche-leasing-ag",
+        "deutsche-leasing-finance",
+        "deutsche-factoring-bank",
+        "deutsche-factoring-gmbh"
+      ],
+      "evidence": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v. d. Höhe · 262.109.698,00 · 12,56",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG, Bad Homburg v.d. Höhe 5) · 3,86",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+          "extract": "Darüber hinaus hält der HSGV für zwei Sparkassen treuhänderisch Anteile an der Deka Erwerbsgesellschaft sowie an der Deutsche Sparkassen Leasing AG & Co. KG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 19 (PDF-S. 19) · Positionierung in der Sparkassen-Finanzgruppe",
+          "extract": "Insgesamt 341 Sparkassen (Vorjahr: 334) sind zum 30. September 2025 als unmittelbare und mittelbare Kommanditisten Gesellschafter der Deutsche Leasing Gruppe.",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 90 (PDF-S. 90) · Gesellschafter; Stand: Dezember 2025 (kein genauer Tag)",
+          "extract": "Sparkassen im Verbandsbereich"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+          "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem gezeichneten Kapital von 50.000,00 Euro.",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dl-gb-2024-25",
+          "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+          "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0",
+          "asOf": "2025-09-30"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, which has its registered office in Bremen and holds 35.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
           "asOf": "2025-12-31"
         }
       ]
