@@ -15,15 +15,13 @@ pnpm vergleich --daten ../andere  # Bestand aus einem anderen Arbeitsverzeichnis
 
 Ohne `--base` gilt der Stand, an dem der Branch von `origin/main` abzweigt; vorher also `git fetch origin main`. Verglichen wird der Arbeitsstand, auch ohne Commit. Nur `src/` kommt aus der Basis, Daten und Abläufe kommen aus dem Arbeitsstand. Ohne `CHROMIUM_PATH` nimmt das Werkzeug in Cloud-Sitzungen den Browser unter `/opt/pw-browsers/chromium`.
 
-In der CI läuft `--all` als eigener Workflow „Kartenvergleich“, sobald ein PR den Code der Karte berührt, auch am Entwurfs-PR. Lokal genügt `pnpm vergleich`. PRs, die nur Daten bringen, starten ihn nicht, und die Veröffentlichung wartet nicht auf ihn. Soll ein PR das Bild ändern, ist der Workflow zu Recht rot. Der PR nennt dann, welche Abweichungen gewollt sind.
+In der CI läuft `--all` als eigener Workflow „Kartenvergleich“. Er wird von Hand gestartet, wenn ein PR am Code der Karte das Bild nicht ändern soll: `gh api -X POST repos/{owner}/{repo}/actions/workflows/kartenvergleich.yml/dispatches -f ref=<Branch>`. Ändert der PR mit Absicht nur Namen, kommt `-f 'inputs[namen]=true'` dazu. Lokal genügt `pnpm vergleich`. Die Veröffentlichung wartet nicht auf ihn. Bis zum Ende des Umbaus (#153) startete er bei jedem PR von selbst.
 
 ### Wenn sich Namen ändern sollen
 
 Mit `--namen` vergleicht das Werkzeug weiter streng, was von Namen nicht abhängt: jede Linie in jedem Bild, die Kamera, die Auswahl und die Lage aller Institutionen, die beide Stände melden. Namen zählt es am Ende jedes Schritts, sobald die Karte ruht: neu, versetzt (andere Seite) und weggefallen. Die weggefallenen führt es einzeln auf, mit dem Schritt, in dem sie zuerst fehlen, und mit allem, was jetzt an ihrer Stelle steht. Rot wird der Lauf nur, wenn sich etwas anderes ändert. Pfeilspitzen, Zeichen und Zahlen hängen von den Namen ab und werden in diesem Modus nicht verglichen.
 
 Ein Zoom hält sich an der Institution fest, auf deren Zeichen oder Namen der Finger liegt. Trägt nur ein Stand dort einen Namen, blicken beide danach auf verschiedene Stellen. Der Ablauf endet dann mit dem Vermerk „nicht vergleichbar“, ohne rot zu werden.
-
-Der Workflow nimmt den Modus von selbst, solange die Basis noch aus der Zeit vor dem Umbau stammt (ohne `src/camera.ts`). Danach gilt wieder „Bild gleich“.
 
 `--daten` nimmt `data/` und `src/model.ts` für beide Stände aus einem anderen Verzeichnis, etwa für einen Bestand, der noch nicht auf `main` ist.
 
@@ -40,7 +38,7 @@ Ablauf, letzter Schritt, Bild nach diesem Schritt, dann höchstens drei Untersch
 ## In jedem Ticket des Umbaus
 
 1. Zwei bis drei kleine Fehler in den verschobenen Code einbauen, jeden einzeln, und nachsehen, dass das Werkzeug ihn meldet. Meldet es ihn nicht, fehlt ein Ablauf in `scenarios.ts`. Die Fehler nicht einchecken.
-2. Vor dem Push `pnpm vergleich`; `--all` läuft in der CI des Entwurfs-PR.
+2. Vor dem Push `pnpm vergleich`; `--all` läuft in der CI, von Hand gestartet.
 
 Die Abläufe benutzen nur öffentliche Methoden der Karte. Bekommt eine davon eine neue Form, muss `stage.ts` beide Stände bedienen können. Zeichnet die Karte mit einem Befehl, den das Werkzeug nicht kennt, bricht es mit dessen Namen ab; er gehört dann nach `recording.ts`, Teile eines Pfads nach `segments` in `difference.ts`.
 

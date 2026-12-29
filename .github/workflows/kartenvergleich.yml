@@ -1,19 +1,14 @@
 name: Kartenvergleich
-# Whether the map draws the same as where the branch left main, for the split of
-# its code into modules (#153). It can go once that is done. Nothing waits for
-# it, and what only brings data doesn't start it.
+# Whether the map draws the same as where the branch left main. Started by hand
+# for changes that must not change the picture, or only its names. It can go with
+# `tests/same-picture` once the tickets of #159 are done.
 on:
-  pull_request:
-    paths:
-      - "src/*.ts"
-      - "!src/atlas.ts"
-      - "!src/model.ts"
-      - "!src/sparkassen.ts"
-      - "!src/views.ts"
-      - "tests/same-picture/**"
-      - "tests/graphs.ts"
-      - ".github/workflows/kartenvergleich.yml"
   workflow_dispatch:
+    inputs:
+      namen:
+        description: "Namen dürfen sich ändern, sie werden nur gezählt"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,9 +34,4 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      # Against a main from before the split, names may differ (#172): it gets
-      # all of the split at once. Afterwards the picture has to stay the same.
-      - run: |
-          base=$(git merge-base HEAD origin/main)
-          if git cat-file -e "$base:src/camera.ts"; then names=; else names=--namen; fi
-          pnpm vergleich --all $names
+      - run: pnpm vergleich --all ${{ inputs.namen && '--namen' || '' }}
