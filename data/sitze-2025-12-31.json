@@ -417,6 +417,17 @@
       ]
     },
     {
+      "id": "Au am Rhein",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7581, Satzart 60",
+          "extract": "08216002 · Au am Rhein"
+        }
+      ]
+    },
+    {
       "id": "Auerbach i.d.OPf.",
       "land": "by",
       "evidence": [
@@ -1099,6 +1110,17 @@
       ]
     },
     {
+      "id": "Bermatingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8505, Satzart 60",
+          "extract": "08435005 · Bermatingen"
+        }
+      ]
+    },
+    {
       "id": "Bernburg (Saale)",
       "land": "st",
       "evidence": [
@@ -1210,6 +1232,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3280",
           "extract": "05 · 7 · 11 · 0000 · 000 · Bielefeld, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bietigheim (Landkreis Rastatt)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7582, Satzart 60",
+          "extract": "08216005 · Bietigheim"
         }
       ]
     },
@@ -1901,6 +1934,17 @@
       ]
     },
     {
+      "id": "Calw",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7738, Satzart 40",
+          "extract": "08235 · Calw · Calw"
+        }
+      ]
+    },
+    {
       "id": "Castrop-Rauxel",
       "land": "nw",
       "evidence": [
@@ -2084,6 +2128,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9593, Satzart 60",
           "extract": "09271119 · Deggendorf, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Deggenhausertal",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8527, Satzart 60",
+          "extract": "08435067 · Deggenhausertal"
         }
       ]
     },
@@ -2429,6 +2484,17 @@
       ]
     },
     {
+      "id": "Durmersheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7586, Satzart 60",
+          "extract": "08216009 · Durmersheim"
+        }
+      ]
+    },
+    {
       "id": "Döbeln",
       "land": "sn",
       "evidence": [
@@ -2678,6 +2744,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15818",
           "extract": "16 · 0 · 74 · 5052 · 018 · Eisenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Elchesheim-Illingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7587, Satzart 60",
+          "extract": "08216012 · Elchesheim-Illingen"
         }
       ]
     },
@@ -3259,6 +3336,17 @@
       ]
     },
     {
+      "id": "Forbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7588, Satzart 60",
+          "extract": "08216013 · Forbach"
+        }
+      ]
+    },
+    {
       "id": "Forchheim",
       "land": "by",
       "evidence": [
@@ -3414,6 +3502,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 9646, Satzart 60",
           "extract": "09272118 · Freyung, St"
+        }
+      ]
+    },
+    {
+      "id": "Frickingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8508, Satzart 60",
+          "extract": "08435015 · Frickingen"
         }
       ]
     },
@@ -3705,6 +3804,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6506, Satzart 40",
           "extract": "07334 · Germersheim · Germersheim"
+        }
+      ]
+    },
+    {
+      "id": "Gernsbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7590, Satzart 60",
+          "extract": "08216017 · Gernsbach, Stadt"
         }
       ]
     },
@@ -4648,6 +4758,17 @@
       ]
     },
     {
+      "id": "Heiligenberg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8511, Satzart 60",
+          "extract": "08435020 · Heiligenberg"
+        }
+      ]
+    },
+    {
       "id": "Heiligenhaus",
       "land": "nw",
       "evidence": [
@@ -4809,6 +4930,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3451",
           "extract": "05 · 9 · 54 · 0020 · 020 · Herdecke, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Herdwangen-Schönach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8615, Satzart 60",
+          "extract": "08437124 · Herdwangen-Schönach"
         }
       ]
     },
@@ -5286,6 +5418,17 @@
       ]
     },
     {
+      "id": "Hügelsheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7591, Satzart 60",
+          "extract": "08216022 · Hügelsheim"
+        }
+      ]
+    },
+    {
       "id": "Hünxe",
       "land": "nw",
       "evidence": [
@@ -5330,6 +5473,17 @@
       ]
     },
     {
+      "id": "Iffezheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7592, Satzart 60",
+          "extract": "08216023 · Iffezheim"
+        }
+      ]
+    },
+    {
       "id": "Illertissen",
       "land": "by",
       "evidence": [
@@ -5337,6 +5491,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12180, Satzart 60",
           "extract": "09775129 · Illertissen, St"
+        }
+      ]
+    },
+    {
+      "id": "Illmensee",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8597, Satzart 60",
+          "extract": "08437056 · Illmensee"
         }
       ]
     },
@@ -5359,6 +5524,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8109, Satzart 60",
           "extract": "08327025 · Immendingen"
+        }
+      ]
+    },
+    {
+      "id": "Immenstaad am Bodensee",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8512, Satzart 60",
+          "extract": "08435024 · Immenstaad am Bodensee"
         }
       ]
     },
@@ -6407,6 +6583,17 @@
       ]
     },
     {
+      "id": "Leibertingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8600, Satzart 60",
+          "extract": "08437072 · Leibertingen"
+        }
+      ]
+    },
+    {
       "id": "Leimen",
       "land": "bw",
       "evidence": [
@@ -6689,6 +6876,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7730, Satzart 60",
           "extract": "08226104 · Lobbach"
+        }
+      ]
+    },
+    {
+      "id": "Loffenau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7595, Satzart 60",
+          "extract": "08216029 · Loffenau"
         }
       ]
     },
@@ -7369,6 +7567,17 @@
       ]
     },
     {
+      "id": "Meßkirch",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8602, Satzart 60",
+          "extract": "08437078 · Meßkirch, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Miesbach",
       "land": "by",
       "evidence": [
@@ -7519,6 +7728,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7635, Satzart 60",
           "extract": "08225060 · Mudau"
+        }
+      ]
+    },
+    {
+      "id": "Muggensturm",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7596, Satzart 60",
+          "extract": "08216033 · Muggensturm"
         }
       ]
     },
@@ -8876,6 +9096,22 @@
       ]
     },
     {
+      "id": "Pforzheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7737, Satzart 60",
+          "extract": "08231000 · Pforzheim, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7774, Satzart 40",
+          "extract": "08236 · Enzkreis · Pforzheim"
+        }
+      ]
+    },
+    {
       "id": "Pfreimd",
       "land": "by",
       "evidence": [
@@ -8883,6 +9119,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10399, Satzart 60",
           "extract": "09376153 · Pfreimd, St"
+        }
+      ]
+    },
+    {
+      "id": "Pfullendorf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8605, Satzart 60",
+          "extract": "08437088 · Pfullendorf, Stadt"
         }
       ]
     },
@@ -9125,6 +9372,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 12426, Satzart 60",
           "extract": "09779201 · Rain, St"
+        }
+      ]
+    },
+    {
+      "id": "Rastatt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7599, Satzart 60",
+          "extract": "08216043 · Rastatt, Stadt"
         }
       ]
     },
@@ -9804,6 +10062,17 @@
       ]
     },
     {
+      "id": "Salem",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8521, Satzart 60",
+          "extract": "08435052 · Salem"
+        }
+      ]
+    },
+    {
       "id": "Salzwedel",
       "land": "st",
       "evidence": [
@@ -9844,6 +10113,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3268",
           "extract": "05 · 5 · 70 · 0036 · 036 · Sassenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sauldorf",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8614, Satzart 60",
+          "extract": "08437123 · Sauldorf"
         }
       ]
     },
@@ -10108,6 +10388,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3453",
           "extract": "05 · 9 · 54 · 0024 · 024 · Schwelm, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schwenningen (Landkreis Sigmaringen)",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8608, Satzart 60",
+          "extract": "08437102 · Schwenningen"
         }
       ]
     },
@@ -10755,6 +11046,17 @@
       ]
     },
     {
+      "id": "Steinmauern",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7601, Satzart 60",
+          "extract": "08216052 · Steinmauern"
+        }
+      ]
+    },
+    {
       "id": "Steißlingen",
       "land": "bw",
       "evidence": [
@@ -10795,6 +11097,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8523, Satzart 60",
           "extract": "08435054 · Stetten"
+        }
+      ]
+    },
+    {
+      "id": "Stetten am kalten Markt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8611, Satzart 60",
+          "extract": "08437107 · Stetten am kalten Markt"
         }
       ]
     },
@@ -11267,6 +11580,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 11248, Satzart 60",
           "extract": "09575168 · Uffenheim, St"
+        }
+      ]
+    },
+    {
+      "id": "Uhldingen-Mühlhofen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8526, Satzart 60",
+          "extract": "08435066 · Uhldingen-Mühlhofen"
         }
       ]
     },
@@ -11877,6 +12201,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7554, Satzart 60",
           "extract": "08215090 · Weingarten (Baden)"
+        }
+      ]
+    },
+    {
+      "id": "Weisenbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7602, Satzart 60",
+          "extract": "08216059 · Weisenbach"
         }
       ]
     },
@@ -12647,6 +12982,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7549, Satzart 60",
           "extract": "08215064 · Östringen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ötigheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7597, Satzart 60",
+          "extract": "08216039 · Ötigheim"
         }
       ]
     },

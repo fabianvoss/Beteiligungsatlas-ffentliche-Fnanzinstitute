@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 5, 35 von 50 SVBW-Sparkassen unabhängig geprüft; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 6, 39 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -586,6 +586,72 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "bw-p6-pf-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Pforzheim Calw",
+      "url": "https://www.sparkasse-pforzheim-calw.de/content/dam/myif/sk-pforzheim-calw/work/dokumente/pdf/ihre-sparkasse/geschaeftsbericht/2025/geschaeftsbericht-2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p6-pfz",
+      "title": "Basisprospekt 08.07.2019",
+      "publisher": "Sparkasse Pforzheim Calw",
+      "url": "https://www.sparkasse-pforzheim-calw.de/content/dam/myif/sk-pforzheim-calw/work/dokumente/pdf/ihre-sparkasse/wertpapierprospekte/basisprospekt-20190708.pdf?n=true",
+      "version": "2019-07-08",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-pm-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Pfullendorf-Meßkirch",
+      "url": "https://www.sparkasse-pm.de/content/dam/myif/spk-pfullendorf-messkirch/work/dokumente/pdf/preise-leistungen/Geschaeftsbericht_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p6-pms",
+      "title": "Satzung gültig ab 01.11.2020",
+      "publisher": "Sparkasse Pfullendorf-Meßkirch",
+      "url": "https://www.sparkasse-pm.de/content/dam/myif/spk-pfullendorf-messkirch/work/dokumente/pdf/preise-leistungen/Satzung_der_Sparkasse_Pfullendorf_Me%C3%9Fkirch.pdf?n=true",
+      "version": "2020-11-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p6-ra-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Rastatt-Gernsbach",
+      "url": "https://www.spk-rastatt-gernsbach.de/content/dam/myif/sk-rastatt-gernsbach/work/dokumente/pdf/spkrage/Jahresabschluss_2025.pdf?n=true",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p6-sa-2025",
+      "title": "Geschäftsbericht / Jahresabschluss 2025",
+      "publisher": "Sparkasse Salem-Heiligenberg",
+      "url": "https://www.spk-salem.de/content/dam/myif/spk-salem-heiligenberg/work/dokumente/pdf/Gesch%C3%A4ftsbericht%202025.pdf?stref=textbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
     }
   ],
   "institutions": [
@@ -9431,6 +9497,1031 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 7644, Satzart 60",
             "extract": "08225113 · Zwingenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-pforzheim-calw",
+      "short": "Sparkasse Pforzheim Calw",
+      "name": "Sparkasse Pforzheim Calw",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 8 · PDF-S. 1",
+          "extract": "Sparkasse Pforzheim Calw · Pforzheim · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Pforzheim",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 8 · PDF-S. 1",
+            "extract": "Sparkasse Pforzheim Calw · Pforzheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7737, Satzart 60",
+            "extract": "08231000 · Pforzheim, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 4",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Pforzheim",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-pforzheim-calw",
+      "name": "Zweckverband STADT+KREISSPARKASSE PFORZHEIM ENZKREIS CALW",
+      "short": "Zweckverband STADT+KREISSPARKASSE PFORZHEIM ENZKREIS CALW",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "bw-p6-pf-2025",
+          "location": "PDF-S. 4",
+          "extract": "Träger der Sparkasse ist der Zweckverband STADT+KREISSPARKASSE PFORZHEIM ENZKREIS CALW.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-pfz",
+            "location": "PDF-S. 29",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Pforzheim."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Pforzheim",
+        "evidence": [
+          {
+            "source": "bw-p6-pfz",
+            "location": "PDF-S. 29",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Pforzheim."
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7737, Satzart 60",
+            "extract": "08231000 · Pforzheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pforzheim",
+      "short": "Stadt Pforzheim",
+      "name": "Stadt Pforzheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7737, Satzart 60",
+          "extract": "08231000 · Pforzheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pforzheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7737, Satzart 60",
+            "extract": "08231000 · Pforzheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "enzkreis",
+      "short": "Enzkreis",
+      "name": "Enzkreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7774, Satzart 40",
+          "extract": "08236 · Enzkreis · Pforzheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pforzheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7774, Satzart 40",
+            "extract": "08236 · Enzkreis · Pforzheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-calw",
+      "short": "Landkreis Calw",
+      "name": "Landkreis Calw",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7738, Satzart 40",
+          "extract": "08235 · Calw · Calw"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Calw",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7738, Satzart 40",
+            "extract": "08235 · Calw · Calw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-pfullendorf-messkirch",
+      "short": "Sparkasse Pfullendorf-Meßkirch",
+      "name": "Sparkasse Pfullendorf-Meßkirch",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 311 · PDF-S. 8",
+          "extract": "Sparkasse Pfullendorf-Messkirch · Pfullendorf · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "mit Sitz in Pfullendorf und Meßkirch"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8602, Satzart 60",
+          "extract": "08437078 · Meßkirch, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Pfullendorf",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 311 · PDF-S. 8",
+            "extract": "Sparkasse Pfullendorf-Messkirch · Pfullendorf · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8605, Satzart 60",
+            "extract": "08437088 · Pfullendorf, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "eine Anstalt des öffentlichen Rechts",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-pfullendorf",
+      "short": "Stadt Pfullendorf",
+      "name": "Stadt Pfullendorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8605, Satzart 60",
+          "extract": "08437088 · Pfullendorf, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfullendorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8605, Satzart 60",
+            "extract": "08437088 · Pfullendorf, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-messkirch",
+      "short": "Stadt Meßkirch",
+      "name": "Stadt Meßkirch",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8602, Satzart 60",
+          "extract": "08437078 · Meßkirch, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Meßkirch",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8602, Satzart 60",
+            "extract": "08437078 · Meßkirch, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-herdwangen-schoenach",
+      "short": "Gemeinde Herdwangen-Schönach",
+      "name": "Gemeinde Herdwangen-Schönach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8615, Satzart 60",
+          "extract": "08437124 · Herdwangen-Schönach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Herdwangen-Schönach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8615, Satzart 60",
+            "extract": "08437124 · Herdwangen-Schönach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-illmensee",
+      "short": "Gemeinde Illmensee",
+      "name": "Gemeinde Illmensee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8597, Satzart 60",
+          "extract": "08437056 · Illmensee"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Illmensee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8597, Satzart 60",
+            "extract": "08437056 · Illmensee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-leibertingen",
+      "short": "Gemeinde Leibertingen",
+      "name": "Gemeinde Leibertingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8600, Satzart 60",
+          "extract": "08437072 · Leibertingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Leibertingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8600, Satzart 60",
+            "extract": "08437072 · Leibertingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sauldorf",
+      "short": "Gemeinde Sauldorf",
+      "name": "Gemeinde Sauldorf",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8614, Satzart 60",
+          "extract": "08437123 · Sauldorf"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sauldorf",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8614, Satzart 60",
+            "extract": "08437123 · Sauldorf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schwenningen-landkreis-sigmaringen",
+      "short": "Gemeinde Schwenningen (Landkreis Sigmaringen)",
+      "name": "Gemeinde Schwenningen (Landkreis Sigmaringen)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8608, Satzart 60",
+          "extract": "08437102 · Schwenningen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwenningen (Landkreis Sigmaringen)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8608, Satzart 60",
+            "extract": "08437102 · Schwenningen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-stetten-am-kalten-markt",
+      "short": "Gemeinde Stetten am kalten Markt",
+      "name": "Gemeinde Stetten am kalten Markt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8611, Satzart 60",
+          "extract": "08437107 · Stetten am kalten Markt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Stetten am kalten Markt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8611, Satzart 60",
+            "extract": "08437107 · Stetten am kalten Markt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rastatt-gernsbach",
+      "short": "Sparkasse Rastatt-Gernsbach",
+      "name": "Sparkasse Rastatt-Gernsbach",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 232 · PDF-S. 6",
+          "extract": "Sparkasse Rastatt-Gernsbach · Rastatt · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Rastatt",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 232 · PDF-S. 6",
+            "extract": "Sparkasse Rastatt-Gernsbach · Rastatt · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7599, Satzart 60",
+            "extract": "08216043 · Rastatt, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "eine Anstalt des öffentlichen Rechts mit Sitz in Rastatt",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-rastatt",
+      "short": "Stadt Rastatt",
+      "name": "Stadt Rastatt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7599, Satzart 60",
+          "extract": "08216043 · Rastatt, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Rastatt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7599, Satzart 60",
+            "extract": "08216043 · Rastatt, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-gernsbach",
+      "short": "Stadt Gernsbach",
+      "name": "Stadt Gernsbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7590, Satzart 60",
+          "extract": "08216017 · Gernsbach, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gernsbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7590, Satzart 60",
+            "extract": "08216017 · Gernsbach, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-au-am-rhein",
+      "short": "Gemeinde Au am Rhein",
+      "name": "Gemeinde Au am Rhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7581, Satzart 60",
+          "extract": "08216002 · Au am Rhein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Au am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7581, Satzart 60",
+            "extract": "08216002 · Au am Rhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bietigheim-landkreis-rastatt",
+      "short": "Gemeinde Bietigheim (Landkreis Rastatt)",
+      "name": "Gemeinde Bietigheim (Landkreis Rastatt)",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7582, Satzart 60",
+          "extract": "08216005 · Bietigheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bietigheim (Landkreis Rastatt)",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7582, Satzart 60",
+            "extract": "08216005 · Bietigheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-durmersheim",
+      "short": "Gemeinde Durmersheim",
+      "name": "Gemeinde Durmersheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7586, Satzart 60",
+          "extract": "08216009 · Durmersheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Durmersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7586, Satzart 60",
+            "extract": "08216009 · Durmersheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-elchesheim-illingen",
+      "short": "Gemeinde Elchesheim-Illingen",
+      "name": "Gemeinde Elchesheim-Illingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7587, Satzart 60",
+          "extract": "08216012 · Elchesheim-Illingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Elchesheim-Illingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7587, Satzart 60",
+            "extract": "08216012 · Elchesheim-Illingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-forbach",
+      "short": "Gemeinde Forbach",
+      "name": "Gemeinde Forbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7588, Satzart 60",
+          "extract": "08216013 · Forbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Forbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7588, Satzart 60",
+            "extract": "08216013 · Forbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-huegelsheim",
+      "short": "Gemeinde Hügelsheim",
+      "name": "Gemeinde Hügelsheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7591, Satzart 60",
+          "extract": "08216022 · Hügelsheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hügelsheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7591, Satzart 60",
+            "extract": "08216022 · Hügelsheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-iffezheim",
+      "short": "Gemeinde Iffezheim",
+      "name": "Gemeinde Iffezheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7592, Satzart 60",
+          "extract": "08216023 · Iffezheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Iffezheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7592, Satzart 60",
+            "extract": "08216023 · Iffezheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-loffenau",
+      "short": "Gemeinde Loffenau",
+      "name": "Gemeinde Loffenau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7595, Satzart 60",
+          "extract": "08216029 · Loffenau"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Loffenau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7595, Satzart 60",
+            "extract": "08216029 · Loffenau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muggensturm",
+      "short": "Gemeinde Muggensturm",
+      "name": "Gemeinde Muggensturm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7596, Satzart 60",
+          "extract": "08216033 · Muggensturm"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Muggensturm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7596, Satzart 60",
+            "extract": "08216033 · Muggensturm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-oetigheim",
+      "short": "Gemeinde Ötigheim",
+      "name": "Gemeinde Ötigheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7597, Satzart 60",
+          "extract": "08216039 · Ötigheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ötigheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7597, Satzart 60",
+            "extract": "08216039 · Ötigheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-steinmauern",
+      "short": "Gemeinde Steinmauern",
+      "name": "Gemeinde Steinmauern",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7601, Satzart 60",
+          "extract": "08216052 · Steinmauern"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Steinmauern",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7601, Satzart 60",
+            "extract": "08216052 · Steinmauern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-weisenbach",
+      "short": "Gemeinde Weisenbach",
+      "name": "Gemeinde Weisenbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7602, Satzart 60",
+          "extract": "08216059 · Weisenbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Weisenbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7602, Satzart 60",
+            "extract": "08216059 · Weisenbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-salem-heiligenberg",
+      "short": "Sparkasse Salem-Heiligenberg",
+      "name": "Sparkasse Salem-Heiligenberg",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 299 · PDF-S. 7",
+          "extract": "Sparkasse Salem-Heiligenberg · Salem · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Salem",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 299 · PDF-S. 7",
+            "extract": "Sparkasse Salem-Heiligenberg · Salem · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8521, Satzart 60",
+            "extract": "08435052 · Salem"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Salem",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-salem",
+      "short": "Gemeinde Salem",
+      "name": "Gemeinde Salem",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8521, Satzart 60",
+          "extract": "08435052 · Salem"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Salem",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8521, Satzart 60",
+            "extract": "08435052 · Salem"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bermatingen",
+      "short": "Gemeinde Bermatingen",
+      "name": "Gemeinde Bermatingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8505, Satzart 60",
+          "extract": "08435005 · Bermatingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bermatingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8505, Satzart 60",
+            "extract": "08435005 · Bermatingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-deggenhausertal",
+      "short": "Gemeinde Deggenhausertal",
+      "name": "Gemeinde Deggenhausertal",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8527, Satzart 60",
+          "extract": "08435067 · Deggenhausertal"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Deggenhausertal",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8527, Satzart 60",
+            "extract": "08435067 · Deggenhausertal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-frickingen",
+      "short": "Gemeinde Frickingen",
+      "name": "Gemeinde Frickingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8508, Satzart 60",
+          "extract": "08435015 · Frickingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Frickingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8508, Satzart 60",
+            "extract": "08435015 · Frickingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-heiligenberg",
+      "short": "Gemeinde Heiligenberg",
+      "name": "Gemeinde Heiligenberg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8511, Satzart 60",
+          "extract": "08435020 · Heiligenberg"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heiligenberg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8511, Satzart 60",
+            "extract": "08435020 · Heiligenberg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-immenstaad-am-bodensee",
+      "short": "Gemeinde Immenstaad am Bodensee",
+      "name": "Gemeinde Immenstaad am Bodensee",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8512, Satzart 60",
+          "extract": "08435024 · Immenstaad am Bodensee"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Immenstaad am Bodensee",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8512, Satzart 60",
+            "extract": "08435024 · Immenstaad am Bodensee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-uhldingen-muehlhofen",
+      "short": "Gemeinde Uhldingen-Mühlhofen",
+      "name": "Gemeinde Uhldingen-Mühlhofen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8526, Satzart 60",
+          "extract": "08435066 · Uhldingen-Mühlhofen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Uhldingen-Mühlhofen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8526, Satzart 60",
+            "extract": "08435066 · Uhldingen-Mühlhofen"
           }
         ]
       }
@@ -23627,6 +24718,1542 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-pforzheim-calw-mitglied-svbw",
+      "source": "sparkasse-pforzheim-calw",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 8 · PDF-S. 1",
+            "extract": "Sparkasse Pforzheim Calw · Pforzheim · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 655,
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 48",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 6,55 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "zv-sparkasse-pforzheim-calw-sparkasse-pforzheim-calw",
+      "source": "zv-sparkasse-pforzheim-calw",
+      "target": "sparkasse-pforzheim-calw",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Zweckverband STADT+KREISSPARKASSE PFORZHEIM ENZKREIS CALW.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-pforzheim-calw-mitglied-svbw",
+      "source": "zv-sparkasse-pforzheim-calw",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pf-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse ist der Zweckverband STADT+KREISSPARKASSE PFORZHEIM ENZKREIS CALW.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-pforzheim-mitglied-zv-sparkasse-pforzheim-calw",
+      "source": "stadt-pforzheim",
+      "target": "zv-sparkasse-pforzheim-calw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pfz",
+            "location": "PDF-S. 29",
+            "extract": "Er setzt sich aus der Stadt Pforzheim, dem Enzkreis und dem Landkreis Calw zusammen."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pf-2025",
+          "location": "PDF-S. 58",
+          "extract": "Zweckverbandssparkasse der Stadt Pforzheim, des Enzkreises und des Landkreises Calw.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "open": "Individuelle Verbands- und Gewinnanteile noch nicht primär belegt."
+    },
+    {
+      "id": "enzkreis-mitglied-zv-sparkasse-pforzheim-calw",
+      "source": "enzkreis",
+      "target": "zv-sparkasse-pforzheim-calw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pfz",
+            "location": "PDF-S. 29",
+            "extract": "Er setzt sich aus der Stadt Pforzheim, dem Enzkreis und dem Landkreis Calw zusammen."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pf-2025",
+          "location": "PDF-S. 58",
+          "extract": "Zweckverbandssparkasse der Stadt Pforzheim, des Enzkreises und des Landkreises Calw.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "open": "Individuelle Verbands- und Gewinnanteile noch nicht primär belegt."
+    },
+    {
+      "id": "landkreis-calw-mitglied-zv-sparkasse-pforzheim-calw",
+      "source": "landkreis-calw",
+      "target": "zv-sparkasse-pforzheim-calw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pfz",
+            "location": "PDF-S. 29",
+            "extract": "Er setzt sich aus der Stadt Pforzheim, dem Enzkreis und dem Landkreis Calw zusammen."
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pf-2025",
+          "location": "PDF-S. 58",
+          "extract": "Zweckverbandssparkasse der Stadt Pforzheim, des Enzkreises und des Landkreises Calw.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "open": "Individuelle Verbands- und Gewinnanteile noch nicht primär belegt."
+    },
+    {
+      "id": "sparkasse-pfullendorf-messkirch-mitglied-svbw",
+      "source": "sparkasse-pfullendorf-messkirch",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 311 · PDF-S. 8",
+            "extract": "Sparkasse Pfullendorf-Messkirch · Pfullendorf · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 36,
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 47",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,36 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-pfullendorf-sparkasse-pfullendorf-messkirch",
+      "source": "stadt-pfullendorf",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-pfullendorf-mitglied-svbw",
+      "source": "stadt-pfullendorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-messkirch-sparkasse-pfullendorf-messkirch",
+      "source": "stadt-messkirch",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "stadt-messkirch-mitglied-svbw",
+      "source": "stadt-messkirch",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-herdwangen-schoenach-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-herdwangen-schoenach",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-herdwangen-schoenach-mitglied-svbw",
+      "source": "gemeinde-herdwangen-schoenach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-illmensee-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-illmensee",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-illmensee-mitglied-svbw",
+      "source": "gemeinde-illmensee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-leibertingen-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-leibertingen",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-leibertingen-mitglied-svbw",
+      "source": "gemeinde-leibertingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sauldorf-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-sauldorf",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-sauldorf-mitglied-svbw",
+      "source": "gemeinde-sauldorf",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schwenningen-landkreis-sigmaringen-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-schwenningen-landkreis-sigmaringen",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-schwenningen-landkreis-sigmaringen-mitglied-svbw",
+      "source": "gemeinde-schwenningen-landkreis-sigmaringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-stetten-am-kalten-markt-sparkasse-pfullendorf-messkirch",
+      "source": "gemeinde-stetten-am-kalten-markt",
+      "target": "sparkasse-pfullendorf-messkirch",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 3 · PDF-S. 1",
+          "extract": "Im Innenverhältnis haften die Träger zur Hälfte nach dem Verhältnis der Einwohnerzahlen und zur Hälfte nach dem Verhältnis ihrer Steuerkraft."
+        },
+        {
+          "source": "bw-p6-pms",
+          "location": "§ 2 Abs. 7 · PDF-S. 2",
+          "extract": "Der Teil des Überschusses, den die Sparkasse gemäß § 31 Abs. 6 des Sparkassengesetzes (SpG) abführt, wird auf die Träger nach ihrer Haftungsquote (Abs. 3) verteilt."
+        }
+      ],
+      "open": "Dynamischer Einwohner-/Steuerkraftschlüssel; keine feste belegte Quote."
+    },
+    {
+      "id": "gemeinde-stetten-am-kalten-markt-mitglied-svbw",
+      "source": "gemeinde-stetten-am-kalten-markt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-pm-2025",
+            "location": "PDF-S. 4",
+            "extract": "Träger der Sparkasse sind die Städte Pfullendorf und Meßkirch sowie die Gemeinden Herdwangen-Schönach, Illmensee, Leibertingen, Sauldorf, Schwenningen und Stetten am kalten Markt.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-rastatt-gernsbach-mitglied-svbw",
+      "source": "sparkasse-rastatt-gernsbach",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 232 · PDF-S. 6",
+            "extract": "Sparkasse Rastatt-Gernsbach · Rastatt · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 66,
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 23",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,66 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "stadt-rastatt-sparkasse-rastatt-gernsbach",
+      "source": "stadt-rastatt",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-rastatt-mitglied-svbw",
+      "source": "stadt-rastatt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-gernsbach-sparkasse-rastatt-gernsbach",
+      "source": "stadt-gernsbach",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-gernsbach-mitglied-svbw",
+      "source": "stadt-gernsbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-au-am-rhein-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-au-am-rhein",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-au-am-rhein-mitglied-svbw",
+      "source": "gemeinde-au-am-rhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bietigheim-landkreis-rastatt-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-bietigheim-landkreis-rastatt",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bietigheim-landkreis-rastatt-mitglied-svbw",
+      "source": "gemeinde-bietigheim-landkreis-rastatt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-durmersheim-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-durmersheim",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-durmersheim-mitglied-svbw",
+      "source": "gemeinde-durmersheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-elchesheim-illingen-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-elchesheim-illingen",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-elchesheim-illingen-mitglied-svbw",
+      "source": "gemeinde-elchesheim-illingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-forbach-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-forbach",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-forbach-mitglied-svbw",
+      "source": "gemeinde-forbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-huegelsheim-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-huegelsheim",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-huegelsheim-mitglied-svbw",
+      "source": "gemeinde-huegelsheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-iffezheim-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-iffezheim",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-iffezheim-mitglied-svbw",
+      "source": "gemeinde-iffezheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-loffenau-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-loffenau",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-loffenau-mitglied-svbw",
+      "source": "gemeinde-loffenau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muggensturm-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-muggensturm",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-muggensturm-mitglied-svbw",
+      "source": "gemeinde-muggensturm",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-oetigheim-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-oetigheim",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-oetigheim-mitglied-svbw",
+      "source": "gemeinde-oetigheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-steinmauern-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-steinmauern",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-steinmauern-mitglied-svbw",
+      "source": "gemeinde-steinmauern",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-weisenbach-sparkasse-rastatt-gernsbach",
+      "source": "gemeinde-weisenbach",
+      "target": "sparkasse-rastatt-gernsbach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-weisenbach-mitglied-svbw",
+      "source": "gemeinde-weisenbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-ra-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Träger der Sparkasse sind die Städte Rastatt und Gernsbach sowie die Gemeinden Au am Rhein, Bietigheim, Durmersheim, Elchesheim-Illingen, Forbach, Hügelsheim, Iffezheim, Loffenau, Muggensturm, Ötigheim, Steinmauern und Weisenbach.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-salem-heiligenberg-mitglied-svbw",
+      "source": "sparkasse-salem-heiligenberg",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 299 · PDF-S. 7",
+            "extract": "Sparkasse Salem-Heiligenberg · Salem · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "quote": {
+        "value": 30,
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 51",
+            "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 0,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Publizierte Gesamtquote; keine Ableitung klassenspezifischer Rechte."
+    },
+    {
+      "id": "gemeinde-salem-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-salem",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-salem-mitglied-svbw",
+      "source": "gemeinde-salem",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bermatingen-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-bermatingen",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-bermatingen-mitglied-svbw",
+      "source": "gemeinde-bermatingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-deggenhausertal-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-deggenhausertal",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-deggenhausertal-mitglied-svbw",
+      "source": "gemeinde-deggenhausertal",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-frickingen-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-frickingen",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-frickingen-mitglied-svbw",
+      "source": "gemeinde-frickingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-heiligenberg-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-heiligenberg",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-heiligenberg-mitglied-svbw",
+      "source": "gemeinde-heiligenberg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-immenstaad-am-bodensee-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-immenstaad-am-bodensee",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-immenstaad-am-bodensee-mitglied-svbw",
+      "source": "gemeinde-immenstaad-am-bodensee",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-uhldingen-muehlhofen-sparkasse-salem-heiligenberg",
+      "source": "gemeinde-uhldingen-muehlhofen",
+      "target": "sparkasse-salem-heiligenberg",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; siehe Recherchenotiz."
+    },
+    {
+      "id": "gemeinde-uhldingen-muehlhofen-mitglied-svbw",
+      "source": "gemeinde-uhldingen-muehlhofen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p6-sa-2025",
+            "location": "PDF-S. 5",
+            "extract": "Träger der Sparkasse sind die Gemeinden Salem, Bermatingen, Deggenhausertal, Frickingen, Heiligenberg, Immenstaad und Uhldingen-Mühlhofen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
     }
   ],
   "coverage": [
@@ -23637,7 +26264,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "35 von 50 Instituten unabhängig geprüft, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "39 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -23964,7 +26591,44 @@
         "gemeinde-schwarzach",
         "gemeinde-seckach",
         "gemeinde-waldbrunn",
-        "gemeinde-zwingenberg-neckar-odenwald-kreis"
+        "gemeinde-zwingenberg-neckar-odenwald-kreis",
+        "sparkasse-pforzheim-calw",
+        "zv-sparkasse-pforzheim-calw",
+        "stadt-pforzheim",
+        "enzkreis",
+        "landkreis-calw",
+        "sparkasse-pfullendorf-messkirch",
+        "stadt-pfullendorf",
+        "stadt-messkirch",
+        "gemeinde-herdwangen-schoenach",
+        "gemeinde-illmensee",
+        "gemeinde-leibertingen",
+        "gemeinde-sauldorf",
+        "gemeinde-schwenningen-landkreis-sigmaringen",
+        "gemeinde-stetten-am-kalten-markt",
+        "sparkasse-rastatt-gernsbach",
+        "stadt-rastatt",
+        "stadt-gernsbach",
+        "gemeinde-au-am-rhein",
+        "gemeinde-bietigheim-landkreis-rastatt",
+        "gemeinde-durmersheim",
+        "gemeinde-elchesheim-illingen",
+        "gemeinde-forbach",
+        "gemeinde-huegelsheim",
+        "gemeinde-iffezheim",
+        "gemeinde-loffenau",
+        "gemeinde-muggensturm",
+        "gemeinde-oetigheim",
+        "gemeinde-steinmauern",
+        "gemeinde-weisenbach",
+        "sparkasse-salem-heiligenberg",
+        "gemeinde-salem",
+        "gemeinde-bermatingen",
+        "gemeinde-deggenhausertal",
+        "gemeinde-frickingen",
+        "gemeinde-heiligenberg",
+        "gemeinde-immenstaad-am-bodensee",
+        "gemeinde-uhldingen-muehlhofen"
       ],
       "evidence": [
         {
