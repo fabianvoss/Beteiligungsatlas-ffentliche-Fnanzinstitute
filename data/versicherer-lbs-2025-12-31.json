@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV-Gruppe, keine Teilaktivierung",
-  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen. BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend.",
+  "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV und Provinzial, keine Teilaktivierung",
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen. BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend. Provinzial: Gemeinschaftsunternehmen und einzelne ältere Bestandsfragmente folgen in Paket 3 bzw. unabhängiger Einarbeitung.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -80,6 +80,116 @@
       "retrieved": "2026-12-29",
       "to": null,
       "from": "2023-09-30"
+    },
+    {
+      "id": "versicherer-provinzial-ph-gb-2025",
+      "title": "Geschäftsbericht 2025 Provinzial Holding AG",
+      "publisher": "Provinzial Holding AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:e09a45e7-2e54-4cdb-a24d-3f1a9fa4ce45/GB%20PH%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-llb-gb-2025",
+      "title": "Geschäftsbericht 2025 Lippische Landesbrandversicherung AG",
+      "publisher": "Lippische Landesbrandversicherung AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:15f44875-2f26-423c-8d91-7cdd02dc3138/GB%20LLB%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-pn-gb-2025",
+      "title": "Geschäftsbericht 2025 Provinzial Next AG",
+      "publisher": "Provinzial Next AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:37d236af-8df3-4344-80ec-623d28d53e7d/GB%20PN%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-sdv-gb-2025",
+      "title": "Geschäftsbericht 2025 Sparkassen DirektVersicherung AG",
+      "publisher": "Sparkassen DirektVersicherung AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:40faf38c-c5f4-444a-a90c-00a7c20b7305/GB%20SDV%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-ptv-gb-2025",
+      "title": "Geschäftsbericht 2025 ProTect Versicherung AG",
+      "publisher": "ProTect Versicherung AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:2d707665-94d2-4718-9634-31c7d27f151c/GB%20PTV%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-andsafe-gb-2025",
+      "title": "Geschäftsbericht 2025 andsafe AG",
+      "publisher": "andsafe AG",
+      "url": "https://www.provinzial-konzern.de/dam/jcr:a6688c25-983d-4c34-bc6d-26ce5a30fc89/GB%20andsafe%202025%20finale%20Fassung_s.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-provinzial-prh-satzung-2020",
+      "title": "Satzung der Provinzial Rheinland Holding Ein Unternehmen der Sparkassen, 25.08.2020 (GV. NRW. 2020 S. 893)",
+      "publisher": "Land Nordrhein-Westfalen / Provinzial Rheinland Holding",
+      "url": "https://recht.nrw.de/system/files/VB_PDF/11150-vgv_2020_42.pdf",
+      "version": "2020-08-25",
+      "published": "2020-09-22",
+      "retrieved": "2026-12-29",
+      "from": "2020-09-22",
+      "to": null
+    },
+    {
+      "id": "versicherer-lvr-beteiligungsbericht-2025",
+      "title": "Beteiligungsbericht 2025",
+      "publisher": "Landschaftsverband Rheinland",
+      "url": "https://www.lvr.de/media/lvr/finanzen/lvr-beteiligungsbericht-zum-31-12.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-lwl-beteiligungen-2025",
+      "title": "Beteiligungen am 31.12.2025",
+      "publisher": "Landschaftsverband Westfalen-Lippe",
+      "url": "https://www.unternehmensbeteiligungen.lwl.org/de/beteiligungen-des-lwl/",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-nrw-lverbo-2025",
+      "title": "Landschaftsverbandsordnung für das Land Nordrhein-Westfalen, Bekanntmachung der Neufassung",
+      "publisher": "Land Nordrhein-Westfalen",
+      "url": "https://recht.nrw.de/lrgv/gesetz/01112025-landschaftsverbandsordnung-fuer-das-land-nordrhein-westfalen-bekanntmachung/",
+      "version": "2025-11-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-11-01",
+      "to": null
     }
   ],
   "institutions": [
@@ -366,6 +476,582 @@
             "source": "versicherer-brv-gb-2025",
             "location": "PDF-S. 18",
             "extract": "Gezeichnetes Kapital · 3.500.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landschaftsverband-rheinland",
+      "name": "Landschaftsverband Rheinland",
+      "short": "LVR",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "versicherer-lvr-beteiligungsbericht-2025",
+          "location": "PDF-S. 7",
+          "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-nrw-lverbo-2025",
+          "location": "§ 2",
+          "extract": "Die Landschaftsverbände Rheinland und Westfalen-Lippe sind öffentlich-rechtliche Körperschaften mit dem Recht der Selbstverwaltung durch ihre gewählten Organe.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-nrw-lverbo-2025",
+            "location": "§ 2",
+            "extract": "Die Landschaftsverbände Rheinland und Westfalen-Lippe sind öffentlich-rechtliche Körperschaften mit dem Recht der Selbstverwaltung durch ihre gewählten Organe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 7",
+            "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Kommunalverband, keine Kapitalquote der Mitgliedskörperschaften. Einzelmitgliedschaften gesondert prüfen."
+    },
+    {
+      "id": "landschaftsverband-westfalen-lippe",
+      "name": "Landschaftsverband Westfalen-Lippe",
+      "short": "LWL",
+      "kind": "Verband",
+      "identity": [
+        {
+          "source": "versicherer-lvr-beteiligungsbericht-2025",
+          "location": "PDF-S. 7",
+          "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-nrw-lverbo-2025",
+          "location": "§ 2",
+          "extract": "Die Landschaftsverbände Rheinland und Westfalen-Lippe sind öffentlich-rechtliche Körperschaften mit dem Recht der Selbstverwaltung durch ihre gewählten Organe.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "teilweise",
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-nrw-lverbo-2025",
+            "location": "§ 2",
+            "extract": "Die Landschaftsverbände Rheinland und Westfalen-Lippe sind öffentlich-rechtliche Körperschaften mit dem Recht der Selbstverwaltung durch ihre gewählten Organe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 7",
+            "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Kommunalverband, keine Kapitalquote der Mitgliedskörperschaften. Einzelmitgliedschaften gesondert prüfen."
+    },
+    {
+      "id": "provinzial-rheinland-holding",
+      "name": "Provinzial Rheinland Holding",
+      "short": "Provinzial Rheinland Holding",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-lvr-beteiligungsbericht-2025",
+          "location": "PDF-S. 31",
+          "extract": "Die Provinzial Rheinland Holding AöR (PRH AöR) ist eine rechtsfähige Anstalt des öffentlichen Rechts, die an Wettbewerbsunternehmen beteiligt ist",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "versicherer-lvr-beteiligungsbericht-2025",
+          "location": "PDF-S. 32",
+          "extract": "Im Zuge der Fusion hat die PRH AöR ihre Versicherungslizenz zurückgegeben.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Die Provinzial Rheinland Holding AöR (PRH AöR) ist eine rechtsfähige Anstalt des öffentlichen Rechts, die an Wettbewerbsunternehmen beteiligt ist",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 5",
+            "extract": "Sitz der PRH ist Düsseldorf.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "aliases": ["PRH AöR", "Provinzial Rheinland Holding AöR"],
+      "capital": {
+        "value": "20000000000",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Stammkapital: 200,0 Mio. €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Stammkapital: 200,0 Mio. €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "westfaelisch-lippische-vermoegensverwaltung",
+      "name": "Westfälisch-Lippische Vermögensverwaltungsgesellschaft mbH",
+      "short": "WLV",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-lwl-beteiligungen-2025",
+          "location": "Beteiligungen am 31.12.2025, Nr. 3",
+          "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "200000000",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "aliases": ["Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH"]
+    },
+    {
+      "id": "lippische-landesbrandversicherung",
+      "name": "Lippische Landesbrandversicherung AG",
+      "short": "Lippische Landesbrandversicherung",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-llb-gb-2025",
+          "location": "PDF-S. 4",
+          "extract": "Die Lippische Landesbrandversicherung AG mit Sitz in Detmold ist als Schaden- und Unfallversicherer Teil des Provinzial Konzerns.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Lippische Landesbrandversicherung AG mit Sitz in Detmold ist als Schaden- und Unfallversicherer Teil des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Detmold",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Lippische Landesbrandversicherung AG mit Sitz in Detmold ist als Schaden- und Unfallversicherer Teil des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2500000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 25.000 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 25.000 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Schaden- und Unfallversicherer",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Lippische Landesbrandversicherung AG mit Sitz in Detmold ist als Schaden- und Unfallversicherer Teil des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkassen-direktversicherung",
+      "name": "Sparkassen DirektVersicherung AG",
+      "short": "Sparkassen DirektVersicherung",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-sdv-gb-2025",
+          "location": "PDF-S. 4",
+          "extract": "Die Sparkassen DirektVersicherung AG mit Sitz in Düsseldorf ist ein im Jahr 1996 gegründeter Direktversicherer des Provinzial Konzerns und bundesweit tätig.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Sparkassen DirektVersicherung AG mit Sitz in Düsseldorf ist ein im Jahr 1996 gegründeter Direktversicherer des Provinzial Konzerns und bundesweit tätig.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Sparkassen DirektVersicherung AG mit Sitz in Düsseldorf ist ein im Jahr 1996 gegründeter Direktversicherer des Provinzial Konzerns und bundesweit tätig.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "650000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 6.500 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 6.500 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Direktversicherer",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-sdv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Sparkassen DirektVersicherung AG mit Sitz in Düsseldorf ist ein im Jahr 1996 gegründeter Direktversicherer des Provinzial Konzerns und bundesweit tätig.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "protect-versicherung",
+      "name": "ProTect Versicherung AG",
+      "short": "ProTect Versicherung",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-ptv-gb-2025",
+          "location": "PDF-S. 4",
+          "extract": "Die ProTect Versicherung AG mit Sitz in Düsseldorf ist ein Spezialversicherer für passgenauen Versicherungsschutz für Waren und Dienstleistungen im Provinzial Konzern.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die ProTect Versicherung AG mit Sitz in Düsseldorf ist ein Spezialversicherer für passgenauen Versicherungsschutz für Waren und Dienstleistungen im Provinzial Konzern.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die ProTect Versicherung AG mit Sitz in Düsseldorf ist ein Spezialversicherer für passgenauen Versicherungsschutz für Waren und Dienstleistungen im Provinzial Konzern.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1010000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 10.100 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 10.100 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Spezialversicherer",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ptv-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die ProTect Versicherung AG mit Sitz in Düsseldorf ist ein Spezialversicherer für passgenauen Versicherungsschutz für Waren und Dienstleistungen im Provinzial Konzern.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "andsafe",
+      "name": "andsafe AG",
+      "short": "andsafe",
+      "kind": "Versicherer",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-andsafe-gb-2025",
+          "location": "PDF-S. 4",
+          "extract": "Die andsafe AG mit Sitz in Münster ist ein Digitalversicherer des Provinzial Konzerns.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die andsafe AG mit Sitz in Münster ist ein Digitalversicherer des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die andsafe AG mit Sitz in Münster ist ein Digitalversicherer des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "370000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 3.700 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 46",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 3.700 Tsd. Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Digitalversicherer",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-andsafe-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die andsafe AG mit Sitz in Münster ist ein Digitalversicherer des Provinzial Konzerns.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-next",
+      "name": "Provinzial Next AG",
+      "short": "Provinzial Next",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "versicherer-provinzial-pn-gb-2025",
+          "location": "PDF-S. 10",
+          "extract": "Die Provinzial Next AG mit Sitz in Münster ist eine Beteiligungsholding im Provinzial Konzern.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "vollständig",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 10",
+            "extract": "Die Provinzial Next AG mit Sitz in Münster ist eine Beteiligungsholding im Provinzial Konzern.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 10",
+            "extract": "Die Provinzial Next AG mit Sitz in Münster ist eine Beteiligungsholding im Provinzial Konzern.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1025000100",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "Das gezeichnete Kapital in Höhe von 10.250.001 (10.250.000) Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "Das gezeichnete Kapital in Höhe von 10.250.001 (10.250.000) Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungsholding",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 10",
+            "extract": "Die Provinzial Next AG mit Sitz in Münster ist eine Beteiligungsholding im Provinzial Konzern.",
             "asOf": "2025-12-31"
           }
         ]
@@ -666,6 +1352,368 @@
         ]
       },
       "open": "Nur gerundete Angabe 0,2 Mio. EUR im Einzelabschluss; exakter Nennbetrag und Quote offen."
+    },
+    {
+      "id": "rsgv-provinzial-rheinland-holding",
+      "source": "rsgv",
+      "target": "provinzial-rheinland-holding",
+      "context": [],
+      "quote": {
+        "value": 3400,
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Rheinischer Sparkassen- und Giroverband · 68,0 Mio. € (34,00 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Rheinische Sparkassen- und Giroverband mit 34 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Rheinischer Sparkassen- und Giroverband · 68,0 Mio. € (34,00 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Rheinische Sparkassen- und Giroverband mit 34 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "note": {
+        "value": "Satzung nennt exakten Anteil: der Rheinische Sparkassen- und Giroverband mit 34 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Rheinische Sparkassen- und Giroverband mit 34 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svrp-provinzial-rheinland-holding",
+      "source": "svrp",
+      "target": "provinzial-rheinland-holding",
+      "context": [],
+      "quote": {
+        "value": 3333,
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Sparkassenverband Rheinland-Pfalz · 66,7 Mio. € (33,33 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Sparkassenverband Rheinland-Pfalz · 66,7 Mio. € (33,33 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "note": {
+        "value": "Satzung nennt exakten Anteil: der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Sparkassenverband Rheinland-Pfalz mit 33 1/3 %,",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landschaftsverband-rheinland-provinzial-rheinland-holding",
+      "source": "landschaftsverband-rheinland",
+      "target": "provinzial-rheinland-holding",
+      "context": [],
+      "quote": {
+        "value": 3267,
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Landschaftsverband Rheinland · 65,3 Mio. € (32,67 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Landschaftsverband Rheinland mit 32 2/3 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Landschaftsverband Rheinland · 65,3 Mio. € (32,67 %)",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Landschaftsverband Rheinland mit 32 2/3 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1,
+      "note": {
+        "value": "Satzung nennt exakten Anteil: der Landschaftsverband Rheinland mit 32 2/3 %. Bei Drittelprozenten ist die Quote als veröffentlichter, gerundeter Prozentwert erfasst.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-prh-satzung-2020",
+            "location": "PDF-S. 6",
+            "extract": "der Landschaftsverband Rheinland mit 32 2/3 %.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landschaftsverband-westfalen-lippe-westfaelisch-lippische-vermoegensverwaltung",
+      "source": "landschaftsverband-westfalen-lippe",
+      "target": "westfaelisch-lippische-vermoegensverwaltung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "200000000",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 3",
+            "extract": "Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH, Münster · 2.000.000 · 2.000.000 · 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-rheinland-holding-provinzial-holding",
+      "source": "provinzial-rheinland-holding",
+      "target": "provinzial-holding",
+      "context": [],
+      "quote": {
+        "value": 4450,
+        "evidence": [
+          {
+            "source": "versicherer-lvr-beteiligungsbericht-2025",
+            "location": "PDF-S. 31",
+            "extract": "Es besteht eine Beteiligung in Höhe von 44,50 % an der PH AG.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "Provinzial Rheinland Holding AöR (44,50 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "westfaelisch-lippische-vermoegensverwaltung-provinzial-holding",
+      "source": "westfaelisch-lippische-vermoegensverwaltung",
+      "target": "provinzial-holding",
+      "context": [],
+      "quote": {
+        "value": 2302,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "Westfälisch-Lippischen Vermögensverwaltungsgesellschaft mbH (ca. 23,02 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "6636521700",
+        "evidence": [
+          {
+            "source": "versicherer-lwl-beteiligungen-2025",
+            "location": "Beteiligungen am 31.12.2025, Nr. 2",
+            "extract": "Provinzial Holding AG, Münster · 288.288.288 · 66.365.217 · 23,02",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svwl-provinzial-holding",
+      "source": "svwl",
+      "target": "provinzial-holding",
+      "context": [],
+      "quote": {
+        "value": 2220,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "Sparkassenverband Westfalen-Lippe (22,20 %)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-holding-provinzial-next",
+      "source": "provinzial-holding",
+      "target": "provinzial-next",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Provinzial Next AG, Münster 100,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "Die Aktien werden von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-next-andsafe",
+      "source": "provinzial-next",
+      "target": "andsafe",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "andsafe AG, Münster 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-next-protect-versicherung",
+      "source": "provinzial-next",
+      "target": "protect-versicherung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "ProTect Versicherung AG, Düsseldorf 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-next-sparkassen-direktversicherung",
+      "source": "provinzial-next",
+      "target": "sparkassen-direktversicherung",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pn-gb-2025",
+            "location": "PDF-S. 23",
+            "extract": "Sparkassen DirektVersicherung AG, Düsseldorf 100,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "provinzial-holding-lippische-landesbrandversicherung",
+      "source": "provinzial-holding",
+      "target": "lippische-landesbrandversicherung",
+      "context": [],
+      "quote": {
+        "value": 1010,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Aktien werden zu 89,9 % von der Provinzial Versicherung AG und zu 10,1 % von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "provinzial-versicherung-lippische-landesbrandversicherung",
+      "source": "provinzial-versicherung",
+      "target": "lippische-landesbrandversicherung",
+      "context": [],
+      "quote": {
+        "value": 8990,
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-llb-gb-2025",
+            "location": "PDF-S. 56",
+            "extract": "Aktien werden zu 89,9 % von der Provinzial Versicherung AG und zu 10,1 % von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
     }
   ],
   "coverage": [
