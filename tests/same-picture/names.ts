@@ -1,6 +1,7 @@
 // Where a change of the picture is wanted, only names may differ: what has to
 // stay as it was, and which names are new, on another side or gone.
 import { hubDegree } from "../../src/stars.ts";
+import { overlaps, type Rect } from "../../src/point.ts";
 import type { Entry, Item, Path } from "./difference.ts";
 import type { Stage } from "./stage.ts";
 
@@ -69,7 +70,7 @@ export const standing = (stages: Stage[]): Entry[][] =>
     },
   ]);
 
-type Told = Map<string, { side?: number; as: string }>;
+type Told = Map<string, { side?: number; as: string; box?: Rect }>;
 /** The names of the picture at rest, each with its side. */
 export function namesOf({ scene, picture, degree }: Stage): Told {
   const { sides } = picture.place().texts!;
@@ -81,18 +82,32 @@ export function namesOf({ scene, picture, degree }: Stage): Told {
         (scene.focus ? (pale ? "blass, " : "am Netz, ") : "") +
         (hub ? "Knotenpunkt" : "Institution") +
         (symbol ? " mit Zeichen" : " als Stern");
-      return [[id, { side: sides.get(id), as }]];
+      return [[id, { side: sides.get(id), as, box: name }]];
     }),
   );
+}
+
+/** What stands in this state where a name has gone. */
+export function instead({ scene }: Stage, id: string, box: Rect) {
+  const all = scene.institutions;
+  const symbol = all.find((n) => n.id === id)?.symbol;
+  const there = all.filter(({ id: other, name, symbol, size, x, y }) => {
+    const r = symbol ? size / 2 : 5;
+    const mark = { left: x - r, right: x + r, top: y - r, bottom: y + r };
+    return (
+      other !== id && (overlaps(mark, box) || (name && overlaps(name, box)))
+    );
+  });
+  return { symbol, there: there.map((n) => n.id) };
 }
 
 export function changesOf(
   was: Told,
   is: Told,
-  /** Who still has a symbol. */
-  symbols: ReadonlySet<string>,
   name: (id: string) => string,
   step: string,
+  /** What became of one whose name is gone, and who has its room. */
+  now: (id: string, box?: Rect) => string = () => "",
 ): Change[] {
   const found: Change[] = [];
   const add = (what: Change["what"], id: string, as: string) =>
@@ -100,8 +115,7 @@ export function changesOf(
   for (const [id, { side, as }] of is)
     if (!was.has(id)) add("neu", id, as);
     else if (was.get(id)!.side !== side) add("versetzt", id, as);
-  for (const [id, { as }] of was)
-    if (!is.has(id))
-      add("weg", id, `${as}, jetzt ${symbols.has(id) ? "Zeichen" : "Stern"}`);
+  for (const [id, { as, box }] of was)
+    if (!is.has(id)) add("weg", id, as + now(id, box));
   return found;
 }

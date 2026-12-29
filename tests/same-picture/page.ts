@@ -5,6 +5,7 @@ import { difference, type Difference } from "./difference.ts";
 import {
   apartFromNames,
   changesOf,
+  instead,
   namesOf,
   standing,
   type Change,
@@ -104,16 +105,13 @@ window.compare = (unit, names) => {
       break;
     }
     outcome.names += was.names.size;
+    const who = (id: string) => stages[0].who({ id })!;
     outcome.changes.push(
-      ...changesOf(
-        was.names,
-        is.names,
-        new Set(
-          stages[1].scene.institutions.flatMap((n) => (n.symbol ? [n.id] : [])),
-        ),
-        (id) => stages[0].who({ id })!,
-        step,
-      ),
+      ...changesOf(was.names, is.names, who, step, (id, box) => {
+        const { symbol, there } = instead(stages[1], id, box!);
+        const others = there.map(who).join(", ") || "niemand";
+        return `, jetzt ${symbol ? "Zeichen" : "Stern"}, dort jetzt: ${others}`;
+      }),
     );
   }
   for (const { picture } of stages) picture.destroy();

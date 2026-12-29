@@ -454,21 +454,25 @@ function inSky(wants: readonly Want[], board: Board): Given {
   // was promised to the edge.
   const last = free.filter(({ role }) => role === "left");
   const hubs = free.filter((w) => w.degree >= hubDegree && isSymbol(w));
+  const missing: Want[] = [];
   for (const want of new Set([...last, ...hubs, ...free])) {
     settled.add(want);
     if (!want.name) continue;
-    if (isSymbol(want)) {
-      const named = place(want) || board.trade(want, free, place);
-      // Without room for its name it stays a star.
-      if (!named && ground.growing) shrink(want, [symbolFrom, Infinity]);
-      continue;
-    }
-    if (want.role !== "left" && (board.spare <= 0 || want.degree < starNamed))
-      continue;
-    if (board.hides(want) || !place(want)) continue;
-    board.spare--;
-    board.take([square(want, star)]);
+    const symbol = isSymbol(want);
+    if (!symbol && want.role !== "left")
+      if (board.spare <= 0 || want.degree < starNamed) continue;
+    if (!symbol && board.hides(want)) continue;
+    if (place(want)) {
+      if (symbol) continue;
+      board.spare--;
+      board.take([square(want, star)]);
+    } else if (!ground.growing) missing.push(want);
+    // Without room for its name it stays a star.
+    else if (!board.trade(want, free, place))
+      shrink(want, [symbolFrom, Infinity]);
   }
+  for (const want of missing)
+    if (isSymbol(want)) board.trade(want, free, place);
   const shrunk = new Map<string, number[]>();
   for (const [want, [size, closer]] of sizes) {
     if (size < want.size || (want.also && closer < want.also.size))
