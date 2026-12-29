@@ -234,6 +234,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "verbund-skp-geschaeftsjahr-2025",
+      "title": "Unser Geschäftsjahr 2025",
+      "publisher": "S-Kreditpartner GmbH",
+      "url": "https://journal.skplab.de/wp-content/uploads/2026/06/Geschaeftsjahr-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1795,6 +1806,18 @@
           "location": "S. 27 (PDF-S. 27) · Risiko- und Chancenbericht",
           "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "PDF-S. 1 · Kennzahlen auf einen Blick · Hinweise",
+          "extract": "Die Angaben beziehen sich auf den SKP-Konzern (SKP inkl. SKP Re S.A.).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+          "extract": "Die Tochterunternehmung SKP Re mit Sitz in Luxemburg beschäftigt zum 31.12.2025 eine Mitarbeiterin und einen Mitarbeiter.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [
@@ -1813,6 +1836,12 @@
           "location": "Reinsurance · Name und Address",
           "extract": "SKP Re S.A. (254900DQ94PS14TA1108) · 534, rue de Neudorf 2220 Luxembourg",
           "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+          "extract": "Das Mutterunternehmen SKP wird von zwei Geschäftsführern geführt.",
+          "asOf": "2025-12-31"
         }
       ],
       "form": {
@@ -1839,6 +1868,12 @@
             "source": "verbund-skp-datenschutz-2025",
             "location": "PDF-S. 3 · Übermittlung im Zusammenhang mit einer Versicherung (August 2025)",
             "extract": "ein Rückversicherungsunternehmen, die SKP Re S.A., 534, Rue de Neudorf, L-2220 Luxembourg."
+          },
+          {
+            "source": "verbund-skp-geschaeftsjahr-2025",
+            "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+            "extract": "Die Tochterunternehmung SKP Re mit Sitz in Luxemburg beschäftigt zum 31.12.2025 eine Mitarbeiterin und einen Mitarbeiter.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3221,13 +3256,31 @@
           "location": "S. 27 (PDF-S. 27) · Risiko- und Chancenbericht",
           "extract": "SKP Re S.A., welche in 2022 neu gegründet wurde und Teil der Sparkassen-Finanzgruppe ist.",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "PDF-S. 1 · Kennzahlen auf einen Blick · Hinweise",
+          "extract": "Die Angaben beziehen sich auf den SKP-Konzern (SKP inkl. SKP Re S.A.).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+          "extract": "Das Mutterunternehmen SKP wird von zwei Geschäftsführern geführt.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+          "extract": "Die Tochterunternehmung SKP Re mit Sitz in Luxemburg beschäftigt zum 31.12.2025 eine Mitarbeiterin und einen Mitarbeiter.",
+          "asOf": "2025-12-31"
         }
       ],
       "capitalParticipation": {
         "value": true,
         "evidence": []
       },
-      "open": "SKP-Eigendarstellung nennt Rückversicherungstochter seit 2022; aktueller unmittelbarer Halter und genaue Kapitalquote zum 31.12.2025 nicht im Original nachgewiesen."
+      "open": "SKP bestätigt im Bericht 2025 die Konzernzugehörigkeit und bezeichnet SKP Re am 31.12.2025 als Tochterunternehmung. Der unmittelbare Rechtsinhaber und die genaue Kapitalquote sind damit nicht nachgewiesen."
     }
   ],
   "coverage": [
@@ -3540,8 +3593,8 @@
       "relationship": "Rechtsträger und Kapitalbeteiligungen",
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
-      "universe": "S-Kreditpartner Offenlegungsbericht zum 31.12.2025, BSK Jahresabschluss 2025, Deutsche Leasing Geschäftsbericht 2024/25 und Presseinformation 26.03.2026, FFM und SVB Jahresberichte 2025",
-      "reason": "Drei Gesellschafter der S-Kreditpartner; BSK und Deutsche Leasing aktuelle 40 % belegt. Dritter Halter und Beteiligungskette im Sondervermögen Berlin identifiziert; genaue Quote am Stichtag nicht publiziert, 20 % aus 2024/Anfang 2025 gelten nicht als Stichtagswert. Verwaltungsgesellschaft als getrennte Rechtsidentität mit SVB15 % erfasst. SKP Re 2025 als Rückversicherer und nach Eigenhistorie Tochter, unmittelbarer Kapitalweg/Quote offen.",
+      "universe": "S-Kreditpartner Offenlegungsbericht zum 31.12.2025, BSK Jahresabschluss 2025, Deutsche Leasing Geschäftsbericht 2024/25 und Presseinformation 26.03.2026, FFM und SVB Jahresberichte 2025, SKP Unser Geschäftsjahr 2025",
+      "reason": "Drei Gesellschafter der S-Kreditpartner; BSK und Deutsche Leasing aktuelle 40 % belegt. Dritter Halter und Beteiligungskette im Sondervermögen Berlin identifiziert; genaue Quote am Stichtag nicht publiziert, 20 % aus 2024/Anfang 2025 gelten nicht als Stichtagswert. Verwaltungsgesellschaft als getrennte Rechtsidentität mit SVB15 % erfasst. SKP Re 2025 als Rückversicherer, durch SKP-Bericht 2025 Konzernzugehörigkeit und Tochterstellung am Stichtag bestätigt; unmittelbarer Rechtsinhaber/Quote offen.",
       "institutions": [
         "s-kreditpartner",
         "skp-verbund-kg",
@@ -3621,6 +3674,18 @@
           "location": "Reinsurance · Name und Address",
           "extract": "SKP Re S.A. (254900DQ94PS14TA1108) · 534, rue de Neudorf 2220 Luxembourg",
           "asOf": "2026-12-29"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "PDF-S. 1 · Kennzahlen auf einen Blick · Hinweise",
+          "extract": "Die Angaben beziehen sich auf den SKP-Konzern (SKP inkl. SKP Re S.A.).",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-skp-geschaeftsjahr-2025",
+          "location": "S. 7 (PDF-S. 7) · Personal- und Sozialbereich",
+          "extract": "Die Tochterunternehmung SKP Re mit Sitz in Luxemburg beschäftigt zum 31.12.2025 eine Mitarbeiterin und einen Mitarbeiter.",
+          "asOf": "2025-12-31"
         }
       ]
     },
