@@ -74,3 +74,5 @@ Alle vom 2026-12-23.
 - **2026-12-28**: Kosten nach Listenpreis: Karte für den wachsenden Bestand (#155, große Stufe) 19,55 $, 3,5 Stunden. Regel: Umfang und Dauer vor dem Start nennen. Der Auftrag klang nach einem kleinen Fehler, hatte aber sechs Ursachen.
 
 Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
+
+- **2026-12-29**: Entscheidung des Projektinhabers: Eine Spec mit mehreren Tickets wird nach dem Skill `implement-spec` umgesetzt, zuerst der Umbau der Karte ([#153](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/153)). Je Ticket arbeitet ein frischer Unteragent mit `tdd` in einem eigenen Worktree, zusammengeführt wird auf einem gemeinsamen Branch, und das `code-review` läuft einmal am Ende über alles. Abhängige Tickets warten damit auf den gemeinsamen Branch statt auf `main`. Einzelne Tickets ohne Spec laufen weiter über `implement`. Das Ticket #165 war schon als eigene Sitzung mit `implement` begonnen und bleibt so. Annahme, die sich als falsch erwies: Eigene Sitzungen schützen nicht vor dem Nutzungslimit, denn alle teilen sich dasselbe.
