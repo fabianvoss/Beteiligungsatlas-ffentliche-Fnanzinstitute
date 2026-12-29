@@ -1,10 +1,12 @@
 // One picture of the map before it is drawn: where everything stands, and all
 // that drawing and tapping need to know about it.
 import type { Institution } from "./atlas.ts";
+import { touches, type Line } from "./lines.ts";
 import type { OpenSky, Screen } from "./open-sky.ts";
 import { crosses, off, type Point, type Rect } from "./point.ts";
-import { touches, type Line } from "./surroundings.ts";
-import type { Side } from "./way-layout.ts";
+import type { Selection, Way } from "./selection.ts";
+
+export type { Selection, Way };
 
 export type Camera = Point & { k: number };
 
@@ -28,41 +30,6 @@ export type Shown = {
   way?: { lines: Line[]; foot: number };
 };
 
-/** A way as it stands around the focus, in pixels at zoom 1. */
-export type Way = {
-  lines: Line[];
-  /** The recorded lines between the same two: drawn once, as part of it. */
-  told: Set<Line>;
-  sides: Map<string, Side>;
-  box: Rect;
-  middle: Point;
-};
-export type Selection = {
-  id: string;
-  /**
-   * Its neighbors, or whoever stands on its way. The higher the number, the
-   * sooner one gets its name.
-   */
-  members: Map<string, number>;
-  /** The lines to its neighbors. */
-  own: Line[];
-  /** The lines that shine: those of the way, or else its own. */
-  lines: Line[];
-  way?: Way;
-  /** The lines to each neighbor that carry a figure. */
-  figures: Map<string, Line[]>;
-  /** Where each institution stands around it, in pixels at zoom 1. */
-  net: Map<string, Point>;
-  extent: Rect;
-  /** The camera's zoom at which every place in the net has its room. */
-  k0: number;
-  /** The camera's zoom at which it opens: a long way from further away. */
-  opens: number;
-  /** From this many times that zoom on, every neighbor has room for its name. */
-  roomy: number;
-  /** The sides of the focus from the one that the fewest lines pass. */
-  sides: number[];
-};
 /** A line of small text under a name, a figure if it belongs to a line. */
 export type Row = { text: string; line?: Line };
 export type Label = Rect & {
@@ -87,7 +54,7 @@ export type Item = Point & {
 /**
  * All of it is as of this picture, and has to stay so whatever the map is told
  * afterwards. Whoever fills it in copies what the map still changes in place,
- * such as its camera and lanes.
+ * such as its camera.
  */
 export type Frame = Readonly<{
   screen: Screen;
@@ -133,6 +100,8 @@ export type Frame = Readonly<{
 export const tellsLines = 4;
 /** What stands under the name of an institution without any line. */
 export const loneNote = ["noch ohne erfasste", "Beziehungen"];
+/** The height of the line below the picture that tells how to see more. */
+export const hintHeight = 20;
 
 type Chosen = "active" | "selection";
 /** What is still chosen, unlike one of which only the light remains. */

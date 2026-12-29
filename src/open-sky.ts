@@ -41,9 +41,6 @@ export type Measure = Readonly<{
   row(row: Row): number;
 }>;
 
-/** So few institutions tell all from the start, and need room at the edge. */
-export const isFew = (institutions: number) => institutions <= 30;
-
 export type Grown = Readonly<{
   /** The diameter of its symbol, below `symbolFrom` a mere star. */
   size: number;
@@ -76,6 +73,8 @@ export type OpenSky = Readonly<{
   sides: ReadonlyMap<string, number>;
   /** Few enough that all have that room from the start. */
   sparse: boolean;
+  /** So few that they need room at the edge, and their lines stand out. */
+  few: boolean;
   /**
    * Up to where nothing is selected any more and where a selection is a mere
    * light in it, from where on the net stands around it, and where that opens.
@@ -141,7 +140,7 @@ export class Skies {
   }
 
   private get few() {
-    return isFew(this.graph.institutions.length);
+    return this.graph.institutions.length <= 30;
   }
   private fit({ box }: Sky, { width, height, narrow }: Screen) {
     const { left, right, top, bottom } = box;
@@ -176,6 +175,7 @@ export class Skies {
       clouds,
       fit,
       sparse,
+      few: this.few,
       degree,
     };
     if (sparse) {

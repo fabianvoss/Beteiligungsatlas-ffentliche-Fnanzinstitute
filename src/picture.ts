@@ -2,17 +2,9 @@
 // stands in the same place, and zooming enlarges it like a photo. Around a
 // selection its place depends on the selection and the lines shown. Neither
 // zooming nor moving the picture rearranges anything.
-import { stepAside, surroundingNet } from "./around.ts";
 import type { Graph, Institution } from "./atlas.ts";
-import { room, split, type Member } from "./circle.ts";
 import { sides, spots } from "./closeup.ts";
-import {
-  extentOf,
-  Skies,
-  type Grown,
-  type OpenSky,
-  type Screen,
-} from "./open-sky.ts";
+import { Skies, type Grown, type OpenSky, type Screen } from "./open-sky.ts";
 import { Painter } from "./paint.ts";
 import {
   byLength,
@@ -30,6 +22,7 @@ import {
 } from "./point.ts";
 import {
   ends,
+  hintHeight,
   isOwn,
   lone,
   loneNote,
@@ -42,30 +35,31 @@ import {
   type Label,
   type Open,
   type Row,
-  type Selection,
   type Shown,
 } from "./frame.ts";
 import { figureFont, Lettering, nameFont, nameWidth } from "./lettering.ts";
+import {
+  figureText,
+  figureWidth,
+  lanesOf,
+  rowsOf,
+  touches,
+  wording,
+  type Line,
+} from "./lines.ts";
 import { hyphenated } from "./model.ts";
-import { neighborsOf } from "./sky.ts";
-import type { Extent } from "./spread.ts";
+import { Nets, roomUnder, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
 import {
+  halfSymbol,
   hubDegree,
   hubStar,
   symbolFrom,
   symbolFull,
   symbolSizes,
 } from "./stars.ts";
-import { membersOf, touches, type Line } from "./surroundings.ts";
 import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
-import {
-  figurePlace,
-  layoutWay,
-  nameBox,
-  within,
-  type WayLayout,
-} from "./way-layout.ts";
+import { figurePlace, nameBox, within } from "./way-layout.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -103,23 +97,7 @@ type Standing = {
   stand: (id: string) => Point;
 };
 
-/** What lines say, to notice whether anything changed. */
-const wording = (lines: Line[] = []) => lines.map((l) => l.id + l.name).join();
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** The figure of a line, in as many rows as it takes. */
-const rowsOf = (line: Line): Row[] => [
-  { text: [line.before, line.value].filter(Boolean).join(" "), line },
-  ...(line.after ? [{ text: line.after, line }] : []),
-];
-
-/** The figure of a line in one row. */
-const textFor = (line: Line) =>
-  rowsOf(line)
-    .map((row) => row.text)
-    .join(" ");
-
-/** The height of the line that tells how to see more. */
-const hintHeight = 20;
 /** So much closer or further away it counts as zooming, not as a tremble. */
 const tremble = 1.05;
 /** Up to so many pixels away one still zooms at the same place. */
@@ -136,12 +114,15 @@ export class Picture {
   private byId: Map<string, Institution>;
   private ids: string[];
   private skies: Skies;
+  private nets: Nets;
   /** Where everything stands while nothing is selected. */
   private sky!: OpenSky;
   /** How far down the page the picture begins. */
   private top = 0;
   private camera: Camera = { x: 0, y: 0, k: 0 };
   private shown: Shown = { recorded: [], own: [] };
+  /** Lines between the same two run side by side. */
+  private lanes: Frame["lanes"] = new Map();
   private aim: Aim = "home";
   private selection?: Selection;
   /** The selection was left: only a faint light of it remains. */
@@ -169,15 +150,6 @@ export class Picture {
   private lastSides = new Map<string, number>();
   /** How far along the lines of the way the figures stand, by line id. */
   private slots = new Map<string, number>();
-  /** Every way that was arranged, by all that its arrangement depends on. */
-  private ways = new Map<string, WayLayout>();
-  /** The net around the last selection, also while a way stands in it. */
-  private net?: {
-    key: string;
-    recorded: Line[];
-    places: Map<string, Point>;
-    net: Map<string, Point>;
-  };
   private last?: Frame;
   private tween?: {
     from: ReadonlyMap<string, Point>;
@@ -223,6 +195,7 @@ export class Picture {
     this.ids = [...this.byId.keys()].sort();
     this.text = new Lettering((id) => hyphenated(this.byId.get(id)!.short));
     this.skies = new Skies(graph, this.text);
+    this.nets = new Nets(graph, this.text);
     // WebKit neither loads a font for a canvas nor reports one that is there.
     for (const font of [nameFont, figureFont])
       if (!document.fonts.check(font))
@@ -240,7 +213,7 @@ export class Picture {
     if (this.gone) return;
     this.text.forget();
     this.skies.forget();
-    this.net = undefined;
+    this.nets.forget();
     if (!this.width) return;
     this.sky = this.skies.for(this.screen);
     this.rebuild();
@@ -452,179 +425,33 @@ export class Picture {
   private rebuild() {
     this.select();
     this.slots.clear();
-    // The last frame keeps its own.
-    this.lanes = new Map();
-    this.layLanes(this.shown.recorded);
-    this.layLanes(this.selection?.lines ?? []);
+    const { shown, selection } = this;
+    this.lanes = lanesOf(shown.recorded, selection?.lines);
   }
   private select() {
-    const id = this.shown.focus ?? this.selection?.id;
+    const { shown, selection } = this;
+    const id = shown.focus ?? selection?.id;
     if (!id || !this.byId.has(id)) {
       this.selection = undefined;
       this.released = false;
       return;
     }
+    const { recorded, foot = 0 } = shown;
     // The light of the last selection keeps the lines it had.
-    const { own, way: steps } =
-      id === this.shown.focus
-        ? { own: this.shown.own, way: this.shown.way?.lines }
-        : { own: this.selection!.own, way: this.selection!.way?.lines };
-    const members = membersOf(this.graph, id, own);
-    const { places, net: around } = this.netAround(id, own, members);
-    const opens = this.sky.fit * this.sky.zooms.opens;
-    const way = steps && this.wayFrom(id, steps, around);
-    const net = way?.net ?? around;
-    const k0 = opens / (way?.zoom ?? 1);
-    const at = this.sky.places.get(id)!;
-    const extent = { ...this.sky.spread };
-    for (const p of net.values()) {
-      extent.left = Math.min(extent.left, at.x + p.x / k0);
-      extent.right = Math.max(extent.right, at.x + p.x / k0);
-      extent.top = Math.min(extent.top, at.y + p.y / k0);
-      extent.bottom = Math.max(extent.bottom, at.y + p.y / k0);
-    }
-    const figures = new Map<string, Line[]>();
-    for (const line of way ? [] : own) {
-      if (!line.value) continue;
-      const other = line.source === id ? line.target : line.source;
-      figures.set(other, [...(figures.get(other) ?? []), line]);
-    }
-    this.selection = {
-      id,
-      own,
-      lines: steps ?? own,
-      way,
-      members:
-        way?.members ?? new Map(members.map((m) => [m.id, m.share ?? -1])),
-      figures,
-      net,
-      extent,
-      k0,
-      opens,
-      roomy: way ? 1 : this.roomFor(id, places, figures),
-      sides: this.freeSides(id, places),
-    };
-  }
-
-  /** The neighbors on their circle and all others around them. */
-  private netAround(id: string, own: Line[], members: Member[]) {
-    const { recorded, foot = 0 } = this.shown;
-    const key = [this.width, this.height, id, wording(own)].join(" ");
-    // A way stands in the same net that it was opened from.
-    if (this.shown.way && this.net?.key === key)
-      if (this.net.recorded === recorded) return this.net;
-    const space = room(this.width, this.height - foot, members.length);
-    const places = split(members, space);
-    const net = surroundingNet(
-      this.graph.institutions.map((n) => n.id),
-      this.around(),
-      id,
-      places,
-      space,
-      this.sky.origins,
-      (id) => extentOf(id, this.sky, this.text),
+    const { own, way } = shown.focus ? shown : selection!;
+    const left = !shown.focus;
+    this.selection = this.nets.around(
+      { id, own, foot, way: way?.lines, left },
+      recorded,
+      this.sky,
+      this.screen,
     );
-    return (this.net = { key, recorded, places, net });
-  }
-
-  /** The way in its order. Who stands where it leads makes room for it. */
-  private wayFrom(focus: string, lines: Line[], net: Map<string, Point>) {
-    const ids = [...new Set(lines.flatMap((l) => [l.source, l.target]))];
-    const nodes = ids.map((id) => {
-      const { width, height } = this.text.block(id);
-      return { id, radius: this.radius(id === focus), width, height };
-    });
-    const edges = lines.map((line) => ({
-      from: line.source,
-      to: line.target,
-      figure: line.value ? this.figureWidth(line) : undefined,
-    }));
-    const area = {
-      width: this.width,
-      // Below it stands how to see more, where something is missing.
-      height: this.height - this.foot - hintHeight,
-      down: this.width <= this.height,
-    };
-    // A deep way takes a while. Coming back to it, it is known.
-    const key = JSON.stringify([nodes, edges, area]);
-    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
-    this.ways.set(key, known);
-    const { places, box, zoom, middle } = known;
-    const { x, y } = places.get(focus)!;
-    const relative = (p: Point) => ({ x: p.x - x, y: p.y - y });
-    const order = new Map([...places].map(([id, p]) => [id, relative(p)]));
-    const standing = [...order.keys()];
-    const boxes = nodes.flatMap(({ id, radius, width, height }) => {
-      const p = order.get(id)!;
-      const name = nameBox(
-        { x: 0, y: 0 },
-        places.get(id)!.side,
-        radius,
-        width,
-        height,
-      );
-      // From further away all this takes up more of the net.
-      return [square({ x: 0, y: 0 }, radius), name].map((b) => ({
-        left: p.x + b.left / zoom,
-        right: p.x + b.right / zoom,
-        top: p.y + b.top / zoom,
-        bottom: p.y + b.bottom / zoom,
-      }));
-    });
-    const around = stepAside(
-      new Map([...order, ...[...net].filter(([id]) => !order.has(id))]),
-      new Set(ids),
-      boxes,
-      lines.map((l) => [order.get(l.source)!, order.get(l.target)!]),
-      (this.sizes.small / 2 + 6) / zoom,
-    );
-    return {
-      lines,
-      told: new Set(
-        this.shown.recorded.filter(({ source, target }) =>
-          lines.some((l) => l.source === source && l.target === target),
-        ),
-      ),
-      sides: new Map([...places].map(([id, p]) => [id, p.side])),
-      box: {
-        left: box.left - x,
-        right: box.right - x,
-        top: box.top - y,
-        bottom: box.bottom - y,
-      },
-      middle: relative(middle),
-      net: around,
-      zoom,
-      // The first ones come first.
-      members: new Map(
-        ids
-          .filter((id) => id !== focus)
-          .map((id) => [id, 100 - standing.indexOf(id)]),
-      ),
-    };
-  }
-  private figureWidth(line: Line) {
-    return this.text.row({ text: textFor(line) }) + 6;
-  }
-
-  /** The lines that lead from one to the next now, filters considered. */
-  private around() {
-    return neighborsOf({
-      institutions: this.graph.institutions,
-      relationships: this.shown.recorded,
-    });
   }
 
   private get sizes() {
     return symbolSizes(this.narrow);
   }
-  /** Half a symbol with the ring that the selection has around it. */
-  private radius(chosen: boolean) {
-    const { small, large } = this.sizes;
-    return chosen ? large / 2 + 4 : small / 2;
-  }
-
-  private rowsAt(id: string, lines: Line[] = []): Row[] {
+  private rowsAt(id: string, lines: readonly Line[] = []): Row[] {
     return !lines.length && this.lone(id)
       ? loneNote.map((text) => ({ text }))
       : lines.flatMap(rowsOf);
@@ -633,55 +460,9 @@ export class Picture {
   private lone(id: string) {
     return lone(id, { shown: this.shown, sky: this.sky });
   }
-  /** What a neighbor takes up with its name and figures under its symbol. */
-  private under(id: string, rows: Row[]): Extent {
-    const { width, height } = this.text.block(id, rows);
-    const { small } = this.sizes;
-    return {
-      half: Math.max(small / 2 + 1, width / 2),
-      top: small / 2 + 1,
-      bottom: small / 2 + 3 + height,
-    };
-  }
-  /** How far one has to come closer for every neighbor to have its name. */
-  private roomFor(
-    id: string,
-    places: Map<string, Point>,
-    figures: Map<string, Line[]>,
-  ) {
-    const own = this.under(id, []);
-    const tall = own.bottom + 8;
-    const all = [
-      { x: 0, y: 0, half: own.half + 2, top: tall, bottom: tall },
-      ...[...places].map(([other, p]) => ({
-        ...p,
-        ...this.under(other, this.rowsAt(other, figures.get(other))),
-      })),
-    ];
-    let z = 1;
-    all.forEach((a, i) => {
-      for (const b of all.slice(i + 1)) {
-        const [up, low] = a.y < b.y ? [a, b] : [b, a];
-        z = Math.max(
-          z,
-          Math.min(
-            (a.half + b.half + 3) / Math.abs(a.x - b.x),
-            (up.bottom + low.top + 3) / (low.y - up.y),
-          ),
-        );
-      }
-    });
-    return Math.min(z, 12);
-  }
-
-  private freeSides(id: string, places: Map<string, Point>) {
-    const middle = { x: 0, y: 0 };
-    const { width: w, height: h } = this.text.block(id);
-    const passed = spots(middle, this.radius(true), w, h).map(([left, top]) => {
-      const box = { left, top, right: left + w, bottom: top + h };
-      return [...places.values()].filter((p) => crosses(middle, p, box)).length;
-    });
-    return [2, 3, 0, 1, 4, 5, 6, 7].sort((a, b) => passed[a] - passed[b]);
+  /** What it takes up with its name and figures under its symbol. */
+  private under(id: string, rows: Row[]) {
+    return roomUnder(id, rows, this.text, this.narrow);
   }
 
   /* Camera */
@@ -1504,7 +1285,7 @@ export class Picture {
       if (!certain(item)) continue;
       const side = home(item);
       if (side !== undefined) {
-        const radius = this.radius(item.id === active.id);
+        const radius = halfSymbol(item.id === active.id, narrow);
         const { half, top, bottom } = this.under(item.id, []);
         kept.set(item, nameBox(item, side, radius, 2 * half, bottom - top - 2));
         continue;
@@ -1575,7 +1356,7 @@ export class Picture {
         return;
       // A neighbor shows its name even as a point, if the name finds room.
       const chosen = item.id === active.id;
-      const radius = symbols.has(item) ? this.radius(chosen) : 5;
+      const radius = symbols.has(item) ? halfSymbol(chosen, narrow) : 5;
       const rows = rowsFor(item);
       const stood = this.lastSides.get(item.id);
       const avoid = leave();
@@ -1734,7 +1515,7 @@ export class Picture {
         box.right <= this.width - 2 &&
         box.bottom <= floor
       )
-        found.push({ ...box, text: textFor(line), line });
+        found.push({ ...box, text: figureText(line), line });
     }
     return found;
   }
@@ -1751,7 +1532,7 @@ export class Picture {
       const place = figurePlace(
         from,
         to,
-        this.figureWidth(line),
+        figureWidth(line, this.text),
         (box) =>
           !taken.some((t) => overlaps(box, t)) &&
           ![...places.values()].some((p) => overlaps(box, p.box)) &&
@@ -1774,7 +1555,7 @@ export class Picture {
     const { narrow } = this;
     if (focus && morph > 0.5) {
       if (active.way?.sides.has(item.id)) return [0, 1, 2, 3, 4, 5, 6, 7];
-      if (item.id === active.id) return active.sides;
+      if (item.id === active.id) return [...active.sides];
       if (active.members.has(item.id)) {
         // Outward from the selection.
         const dx = item.x - focus.x,
@@ -1841,8 +1622,8 @@ export class Picture {
     const reach = sparse ? Infinity : Math.min(width, height) * 0.4;
     for (const { line, own, from, to } of open) {
       if ((active && own) || !line.value || written.has(line)) continue;
-      const text = textFor(line);
-      const w = this.figureWidth(line);
+      const text = figureText(line);
+      const w = figureWidth(line, this.text);
       if (Math.hypot(from.x - to.x, from.y - to.y) < (sparse ? 60 : 90))
         continue;
       // Without one of its ends a share tells nothing.
@@ -1873,23 +1654,6 @@ export class Picture {
     return found;
   }
 
-  /** Lines between the same two run side by side. */
-  private lanes = new Map<Line, number>();
-  private layLanes(lines: Line[]) {
-    const pairs = new Map<string, Line[]>();
-    for (const line of lines) {
-      const pair = [line.source, line.target].sort().join(" ");
-      const list = pairs.get(pair);
-      if (list) list.push(line);
-      else pairs.set(pair, [line]);
-    }
-    for (const list of pairs.values())
-      if (list.length > 1)
-        list.forEach((line, i) => {
-          const lane = (i - (list.length - 1) / 2) * 7;
-          this.lanes.set(line, line.source < line.target ? lane : -lane);
-        });
-  }
   private holds({ x, y }: Point) {
     return x >= 0 && y >= 0 && x <= this.width && y <= this.height;
   }

@@ -54,8 +54,8 @@ export function direction(lands: string[]): Point | undefined {
 
 /** Who is connected with whom, in both directions and in a fixed order. */
 export function neighborsOf(graph: {
-  institutions: { id: string }[];
-  relationships: { source: string; target: string }[];
+  institutions: readonly { id: string }[];
+  relationships: readonly { source: string; target: string }[];
 }) {
   const linked = new Map(
     graph.institutions.map(({ id }) => [id, new Set<string>()]),

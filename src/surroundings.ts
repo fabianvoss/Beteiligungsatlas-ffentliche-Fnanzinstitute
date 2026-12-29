@@ -1,31 +1,15 @@
 // Who stands around a selection in each of the three views, and the steps of a
 // way in it, taken from the recorded relationships or the finished calculations.
-import type { Graph, Institution, RelationshipKind } from "./atlas.ts";
+import type { Graph, Institution } from "./atlas.ts";
 import type { Member, Sort } from "./circle.ts";
-import type { TotalLine, TotalNet } from "./holdings.tsx";
+import type { TotalNet } from "./holdings.tsx";
+import type { Line } from "./lines.ts";
 import { associationLabel, atlas, percent, stepFigure } from "./model.ts";
 import { basisKinds } from "./shares.ts";
 import { lineKind } from "./symbols.ts";
 import type { WayStep } from "./views.ts";
 
-/** A line between two institutions, with all it says and opens. */
-export type Line = {
-  id: string;
-  source: string;
-  target: string;
-  kind: RelationshipKind;
-  style: TotalLine["style"];
-  /** The figure, and what stands before and after it. */
-  value?: string;
-  before?: string;
-  after?: string;
-  /** Who, whom, how and how much. */
-  name: string;
-  /** The recorded relationship to open, otherwise the way. */
-  recorded?: string;
-  /** How high the share is, to put the highest first. */
-  share: number | null;
-};
+export { touches, type Line } from "./lines.ts";
 
 function sortOf({ short, kind, type }: Institution): Sort {
   if (kind === "Kommune")
@@ -92,9 +76,6 @@ export function calculatedLines({ lines }: TotalNet): Line[] {
 }
 
 /** The steps of a way, each with the share it rests on. */
-export const touches = ({ source, target }: Line, id: string) =>
-  source === id || target === id;
-
 export function stepLines(steps: WayStep[]): Line[] {
   return steps.map((step) => {
     const { from, to, id } = step;
@@ -129,7 +110,7 @@ export function stepLines(steps: WayStep[]): Line[] {
 export function membersOf(
   graph: Graph,
   focus: string,
-  lines: Line[],
+  lines: readonly Line[],
 ): Member[] {
   const found = new Map<string, { owner: boolean; share: number | null }>();
   for (const { source, target, share } of lines) {

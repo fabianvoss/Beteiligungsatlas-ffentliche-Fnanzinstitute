@@ -24,7 +24,7 @@ import {
   type Point,
   type Rect,
 } from "./point.ts";
-import type { Line } from "./surroundings.ts";
+import type { Line } from "./lines.ts";
 
 /** All that touching needs to know of a frame. */
 export type Tappable = Pick<

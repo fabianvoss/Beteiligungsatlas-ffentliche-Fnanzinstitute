@@ -50,6 +50,12 @@ const most = 16;
 export const symbolSizes = (narrow: boolean) =>
   narrow ? { small: 28, large: 40 } : { small: 34, large: 48 };
 
+/** Half a symbol with the ring that the selection has around it. */
+export function halfSymbol(chosen: boolean, narrow: boolean) {
+  const { small, large } = symbolSizes(narrow);
+  return chosen ? large / 2 + 4 : small / 2;
+}
+
 /** The diameter of a symbol where there is room for it. */
 export const fullSize = (degree: number, small: number) =>
   degree >= hubDegree ? small + extra : small;

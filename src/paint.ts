@@ -10,7 +10,6 @@ import {
   type Item,
 } from "./frame.ts";
 import { figureFont, lineHeight, nameFont, rowBox } from "./lettering.ts";
-import { isFew } from "./open-sky.ts";
 import {
   center,
   clamp,
@@ -24,7 +23,7 @@ import {
 } from "./point.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolFrom, symbolFull, symbolSizes } from "./stars.ts";
-import type { Line } from "./surroundings.ts";
+import type { Line } from "./lines.ts";
 import { glow, relationshipColors } from "./symbols.ts";
 
 /** A figure takes the color of its line, a little lighter. */
@@ -315,14 +314,13 @@ export class Painter {
       frame;
     const { focusing, light, selection } = frame;
     const active = chosen(frame);
-    const few = isFew(frame.institutions.size);
     const near = sky.sparse
       ? 1
       : smooth(Math.log(camera.k / sky.fit) / Math.log(7));
     // From afar the lines are so faint that the shape speaks.
     const alphas = {
-      base: mix(0.045, few ? 0.7 : 0.3, near),
-      orbit: mix(0.13, few ? 0.7 : 0.36, near),
+      base: mix(0.045, sky.few ? 0.7 : 0.3, near),
+      orbit: mix(0.13, sky.few ? 0.7 : 0.36, near),
       pale: 0.13,
       faint: 0.035,
       told: 0.34,
