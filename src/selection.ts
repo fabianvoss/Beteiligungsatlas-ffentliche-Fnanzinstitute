@@ -17,6 +17,7 @@ import { halfSymbol, roomUnder, symbolSizes } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
 import { focusSides, namedCircle } from "./selection-names.ts";
 import { layoutWay, nameBox, type Side, type WayLayout } from "./way-layout.ts";
+import { repairWay } from "./way-repair.ts";
 
 /** What is to stand in the middle, and with which lines. */
 export type Chosen = Readonly<{
@@ -212,7 +213,16 @@ export class Nets {
     };
     // A deep way takes a while. Coming back to it, it is known.
     const key = JSON.stringify([nodes, edges, area]);
-    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
+    const known =
+      this.ways.get(key) ??
+      repairWay(
+        layoutWay(nodes, edges, area),
+        nodes,
+        lines,
+        focus,
+        { width, height, foot, narrow },
+        this.measure,
+      );
     this.ways.set(key, known);
     const { places, box, zoom, middle } = known;
     const { x, y } = places.get(focus)!;
