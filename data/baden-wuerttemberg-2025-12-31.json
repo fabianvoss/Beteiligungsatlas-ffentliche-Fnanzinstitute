@@ -1,7 +1,7 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – Paket 7, 46 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
+  "scope": "Baden-Württemberg – Paket 7, 49 von 50 SVBW-Sparkassen erfasst; noch nicht aktiviert.",
   "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz.",
   "sources": [
     {
@@ -784,6 +784,105 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p7-sha-2020",
+      "title": "Offenlegungsbericht 2020",
+      "publisher": "Sparkasse Schwäbisch Hall - Crailsheim",
+      "url": "https://www.sparkasse-sha.de/content/dam/myif/sk-sha/work/dokumente/pdf/allgemein/Berichte_Ihre_Sparkasse/Offenlegungsbericht_2020.pdf?n=true",
+      "version": "2020-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-shai",
+      "title": "Impressum",
+      "publisher": "Sparkasse Schwäbisch Hall - Crailsheim",
+      "url": "https://www.sparkasse-sha.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-st",
+      "title": "Unternehmensporträt – Trägergemeinden",
+      "publisher": "Sparkasse Staufen-Breisach",
+      "url": "https://www.sparkasse-staufen-breisach.de/de/home/ihre-sparkasse/ihre-sparkasse-vor-ort/unternehmensportraet.html?n=true&stref=hnav",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-sti",
+      "title": "Impressum",
+      "publisher": "Sparkasse Staufen-Breisach",
+      "url": "https://www.sparkasse-staufen-breisach.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-ul-2025",
+      "title": "Jahresbericht 2025",
+      "publisher": "Sparkasse Ulm",
+      "url": "https://www.sparkasse-ulm.de/content/dam/myif/spk-ulm/work/dokumente/pdf/allgemein/IhreSparkasse/wir_ueber_uns/Jahresbericht_2025.pdf?stref=iconbox",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "bw-p7-ul-2023",
+      "title": "Jahresabschluss 2023",
+      "publisher": "Sparkasse Ulm",
+      "url": "https://www.sparkasse-ulm.de/content/dam/myif/spk-ulm/work/dokumente/pdf/allgemein/IhreSparkasse/wir_ueber_uns/Jahresabschluss_2023.pdf",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-ul-2024",
+      "title": "Jahresabschluss 2024",
+      "publisher": "Sparkasse Ulm",
+      "url": "https://www.sparkasse-ulm.de/content/dam/myif/spk-ulm/work/dokumente/pdf/allgemein/IhreSparkasse/wir_ueber_uns/Bilanz%202024%20f%C3%BCr%20Internetfiliale.pdf?stref=textbox",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-ulz",
+      "title": "Öffentliche Bekanntmachung der Änderung der Zweckverbandssatzung 17.12.2020",
+      "publisher": "Alb-Donau-Kreis",
+      "url": "https://www.alb-donau-kreis.de/site/LRA-ADK-KFall/get/documents_E899703856/lra-adk/LRA_ADK_Internet_Datenquellen/Bekanntmachungen/amtliche%20Bekanntmachungen/Ver%C3%B6ffentlichung_%20%C3%84nderung%20Satzung%20des%20Zweckverbandes%20Sparkasse%20Ulm%20qualifziert%20signiertpdf.pdf",
+      "version": "2020-12-17",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-p7-bb",
+      "title": "Verzeichnis der Kreditinstitute 01.01.2025",
+      "publisher": "Deutsche Bundesbank",
+      "url": "https://www.bundesbank.de/resource/blob/955792/0eb627df62838910555d41f6f1bc14ce/472B63F073F071307366337C94F8C870/verzeichnis-der-kreditinstitute-und-ihrer-verbaende-2025-data.pdf",
+      "version": "2025-01-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -12960,7 +13059,19 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "bw-p7-wi-2025",
+          "location": "PDF-S. 5",
+          "extract": "Die Sparkasse Wiesental ist eine rechtsfähige Anstalt des öffentlichen Rechts mit Sitz in Schopfheim und Zell im Wiesental.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8208, Satzart 60",
+          "extract": "08336103 · Zell im Wiesental, Stadt"
+        }
+      ],
       "structure": "nicht erfasst",
       "seats": {
         "value": "Schopfheim",
@@ -13579,6 +13690,747 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 8044, Satzart 60",
             "extract": "08325050 · Schenkenzell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schwaebisch-hall-crailsheim",
+      "short": "Sparkasse Schwäbisch Hall-Crailsheim",
+      "name": "Sparkasse Schwäbisch Hall-Crailsheim",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 114 · PDF-S. 3",
+          "extract": "Sparkasse Schwäbisch Hall - Crailsheim · Schwäbisch Hall · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p7-bb",
+          "location": "PDF-S. 92",
+          "extract": "Sparkasse Schwäbisch Hall-Crailsheim · Schwäbisch Hall · Weiterer juristischer Sitz: Crailsheim"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7372, Satzart 60",
+          "extract": "08127014 · Crailsheim, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Schwäbisch Hall",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 114 · PDF-S. 3",
+            "extract": "Sparkasse Schwäbisch Hall - Crailsheim · Schwäbisch Hall · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7387, Satzart 60",
+            "extract": "08127076 · Schwäbisch Hall, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-shai",
+            "location": "Impressum – Herausgeber",
+            "extract": "Sparkasse Schwäbisch Hall - Crailsheim · Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landkreis-schwaebisch-hall",
+      "short": "Landkreis Schwäbisch Hall",
+      "name": "Landkreis Schwäbisch Hall",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7355, Satzart 40",
+          "extract": "08127 · Schwäbisch Hall · Schwäbisch Hall"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schwäbisch Hall",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7355, Satzart 40",
+            "extract": "08127 · Schwäbisch Hall · Schwäbisch Hall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-staufen-breisach",
+      "short": "Sparkasse Staufen-Breisach",
+      "name": "Sparkasse Staufen-Breisach",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 267 · PDF-S. 7",
+          "extract": "Sparkasse Staufen-Breisach · Staufen i. Br. · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-p7-bb",
+          "location": "PDF-S. 93",
+          "extract": "Sparkasse Staufen - Breisach · Staufen im Breisgau · Weiterer juristischer Sitz: Breisach am Rhein"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7875, Satzart 60",
+          "extract": "08315015 · Breisach am Rhein, Stadt"
+        }
+      ],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Staufen im Breisgau",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 267 · PDF-S. 7",
+            "extract": "Sparkasse Staufen-Breisach · Staufen i. Br. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7908, Satzart 60",
+            "extract": "08315108 · Staufen im Breisgau, Stadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-sti",
+            "location": "Impressum – Herausgeber",
+            "extract": "Sparkasse Staufen-Breisach · Anstalt des öffentlichen Rechts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-bad-krozingen",
+      "short": "Stadt Bad Krozingen",
+      "name": "Stadt Bad Krozingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7870, Satzart 60",
+          "extract": "08315006 · Bad Krozingen, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bad Krozingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7870, Satzart 60",
+            "extract": "08315006 · Bad Krozingen, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ballrechten-dottingen",
+      "short": "Gemeinde Ballrechten-Dottingen",
+      "name": "Gemeinde Ballrechten-Dottingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7872, Satzart 60",
+          "extract": "08315008 · Ballrechten-Dottingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ballrechten-Dottingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7872, Satzart 60",
+            "extract": "08315008 · Ballrechten-Dottingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-bollschweil",
+      "short": "Gemeinde Bollschweil",
+      "name": "Gemeinde Bollschweil",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7874, Satzart 60",
+          "extract": "08315014 · Bollschweil"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Bollschweil",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7874, Satzart 60",
+            "extract": "08315014 · Bollschweil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-breisach-am-rhein",
+      "short": "Stadt Breisach am Rhein",
+      "name": "Stadt Breisach am Rhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7875, Satzart 60",
+          "extract": "08315015 · Breisach am Rhein, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Breisach am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7875, Satzart 60",
+            "extract": "08315015 · Breisach am Rhein, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ebringen",
+      "short": "Gemeinde Ebringen",
+      "name": "Gemeinde Ebringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7879, Satzart 60",
+          "extract": "08315028 · Ebringen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ebringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7879, Satzart 60",
+            "extract": "08315028 · Ebringen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ehrenkirchen",
+      "short": "Gemeinde Ehrenkirchen",
+      "name": "Gemeinde Ehrenkirchen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7915, Satzart 60",
+          "extract": "08315131 · Ehrenkirchen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ehrenkirchen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7915, Satzart 60",
+            "extract": "08315131 · Ehrenkirchen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-eschbach",
+      "short": "Gemeinde Eschbach",
+      "name": "Gemeinde Eschbach",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7882, Satzart 60",
+          "extract": "08315033 · Eschbach"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Eschbach",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7882, Satzart 60",
+            "extract": "08315033 · Eschbach"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-gottenheim",
+      "short": "Gemeinde Gottenheim",
+      "name": "Gemeinde Gottenheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7886, Satzart 60",
+          "extract": "08315043 · Gottenheim"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Gottenheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7886, Satzart 60",
+            "extract": "08315043 · Gottenheim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-hartheim-am-rhein",
+      "short": "Gemeinde Hartheim am Rhein",
+      "name": "Gemeinde Hartheim am Rhein",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7888, Satzart 60",
+          "extract": "08315048 · Hartheim am Rhein"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Hartheim am Rhein",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7888, Satzart 60",
+            "extract": "08315048 · Hartheim am Rhein"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-heitersheim",
+      "short": "Stadt Heitersheim",
+      "name": "Stadt Heitersheim",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7889, Satzart 60",
+          "extract": "08315050 · Heitersheim, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Heitersheim",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7889, Satzart 60",
+            "extract": "08315050 · Heitersheim, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-ihringen",
+      "short": "Gemeinde Ihringen",
+      "name": "Gemeinde Ihringen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7893, Satzart 60",
+          "extract": "08315059 · Ihringen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ihringen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7893, Satzart 60",
+            "extract": "08315059 · Ihringen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-merdingen",
+      "short": "Gemeinde Merdingen",
+      "name": "Gemeinde Merdingen",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7897, Satzart 60",
+          "extract": "08315072 · Merdingen"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Merdingen",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7897, Satzart 60",
+            "extract": "08315072 · Merdingen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-muenstertal-schwarzwald",
+      "short": "Gemeinde Münstertal/Schwarzwald",
+      "name": "Gemeinde Münstertal/Schwarzwald",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7914, Satzart 60",
+          "extract": "08315130 · Münstertal/Schwarzwald"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Münstertal/Schwarzwald",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7914, Satzart 60",
+            "extract": "08315130 · Münstertal/Schwarzwald"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-pfaffenweiler",
+      "short": "Gemeinde Pfaffenweiler",
+      "name": "Gemeinde Pfaffenweiler",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7902, Satzart 60",
+          "extract": "08315089 · Pfaffenweiler"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Pfaffenweiler",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7902, Satzart 60",
+            "extract": "08315089 · Pfaffenweiler"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-sasbach-am-kaiserstuhl",
+      "short": "Gemeinde Sasbach am Kaiserstuhl",
+      "name": "Gemeinde Sasbach am Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7938, Satzart 60",
+          "extract": "08316038 · Sasbach am Kaiserstuhl"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sasbach am Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7938, Satzart 60",
+            "extract": "08316038 · Sasbach am Kaiserstuhl"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemeinde-schallstadt",
+      "short": "Gemeinde Schallstadt",
+      "name": "Gemeinde Schallstadt",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7905, Satzart 60",
+          "extract": "08315098 · Schallstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Schallstadt",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7905, Satzart 60",
+            "extract": "08315098 · Schallstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-staufen-im-breisgau",
+      "short": "Stadt Staufen im Breisgau",
+      "name": "Stadt Staufen im Breisgau",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7908, Satzart 60",
+          "extract": "08315108 · Staufen im Breisgau, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Staufen im Breisgau",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7908, Satzart 60",
+            "extract": "08315108 · Staufen im Breisgau, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-sulzburg",
+      "short": "Stadt Sulzburg",
+      "name": "Stadt Sulzburg",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7910, Satzart 60",
+          "extract": "08315111 · Sulzburg, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Sulzburg",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7910, Satzart 60",
+            "extract": "08315111 · Sulzburg, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-vogtsburg-im-kaiserstuhl",
+      "short": "Stadt Vogtsburg im Kaiserstuhl",
+      "name": "Stadt Vogtsburg im Kaiserstuhl",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7917, Satzart 60",
+          "extract": "08315133 · Vogtsburg im Kaiserstuhl, Stadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Vogtsburg im Kaiserstuhl",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 7917, Satzart 60",
+            "extract": "08315133 · Vogtsburg im Kaiserstuhl, Stadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ulm",
+      "short": "Sparkasse Ulm",
+      "name": "Sparkasse Ulm",
+      "kind": "Bank",
+      "identity": [
+        {
+          "source": "bw-dsgv-2025",
+          "location": "Rang 54 · PDF-S. 2",
+          "extract": "Sparkasse Ulm · Ulm · SVBW",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "structure": "nicht erfasst",
+      "seats": {
+        "value": "Ulm",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 54 · PDF-S. 2",
+            "extract": "Sparkasse Ulm · Ulm · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8369, Satzart 60",
+            "extract": "08421000 · Ulm, Universitätsstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-ul-2023",
+            "location": "PDF-S. 4",
+            "extract": "eine rechtsfähige Anstalt des öffentlichen Rechts",
+            "asOf": "2023-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zv-sparkasse-ulm",
+      "name": "Zweckverband Sparkasse Ulm",
+      "short": "Zweckverband Sparkasse Ulm",
+      "kind": "Verband",
+      "type": "Sparkassenzweckverband",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "bw-p7-ul-2025",
+          "location": "PDF-S. 46",
+          "extract": "Träger der Sparkasse Ulm ist der Zweckverband Sparkasse Ulm.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "Körperschaft des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "bw-p7-ulz",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Ulm."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Ulm",
+        "evidence": [
+          {
+            "source": "bw-p7-ulz",
+            "location": "§ 1 Abs. 2",
+            "extract": "Der Zweckverband ist eine Körperschaft des öffentlichen Rechts und hat seinen Sitz in Ulm."
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8369, Satzart 60",
+            "extract": "08421000 · Ulm, Universitätsstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stadt-ulm",
+      "short": "Stadt Ulm",
+      "name": "Stadt Ulm",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8369, Satzart 60",
+          "extract": "08421000 · Ulm, Universitätsstadt"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ulm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8369, Satzart 60",
+            "extract": "08421000 · Ulm, Universitätsstadt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-donau-kreis",
+      "short": "Alb-Donau-Kreis",
+      "name": "Alb-Donau-Kreis",
+      "kind": "Kommune",
+      "structure": "nicht erfasst",
+      "identity": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8370, Satzart 40",
+          "extract": "08425 · Alb-Donau-Kreis · Ulm"
+        }
+      ],
+      "context": [],
+      "seats": {
+        "value": "Ulm",
+        "evidence": [
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 8370, Satzart 40",
+            "extract": "08425 · Alb-Donau-Kreis · Ulm"
           }
         ]
       }
@@ -34284,6 +35136,989 @@
         ]
       },
       "context": []
+    },
+    {
+      "id": "sparkasse-schwaebisch-hall-crailsheim-mitglied-svbw",
+      "source": "sparkasse-schwaebisch-hall-crailsheim",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 114 · PDF-S. 3",
+            "extract": "Sparkasse Schwäbisch Hall - Crailsheim · Schwäbisch Hall · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "landkreis-schwaebisch-hall-sparkasse-schwaebisch-hall-crailsheim",
+      "source": "landkreis-schwaebisch-hall",
+      "target": "sparkasse-schwaebisch-hall-crailsheim",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-sha-2020",
+            "location": "PDF-S. 7",
+            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
+            "asOf": "2020-12-31"
+          }
+        ]
+      },
+      "context": [],
+      "soleHolder": true,
+      "open": "Aktueller 2025er Original-Trägerbeleg nicht gefunden; historischer Originalbeleg 2020, siehe Notiz."
+    },
+    {
+      "id": "landkreis-schwaebisch-hall-mitglied-svbw",
+      "source": "landkreis-schwaebisch-hall",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-sha-2020",
+            "location": "PDF-S. 7",
+            "extract": "Träger der Sparkasse ist der Landkreis Schwäbisch Hall.",
+            "asOf": "2020-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-staufen-breisach-mitglied-svbw",
+      "source": "sparkasse-staufen-breisach",
+      "target": "svbw",
+      "context": [],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 267 · PDF-S. 7",
+            "extract": "Sparkasse Staufen-Breisach · Staufen i. Br. · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Aktueller Gesamtanteil 2025 nicht im Original gefunden; siehe Recherchenotiz."
+    },
+    {
+      "id": "stadt-bad-krozingen-sparkasse-staufen-breisach",
+      "source": "stadt-bad-krozingen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Bad Krozingen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-bad-krozingen-mitglied-svbw",
+      "source": "stadt-bad-krozingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Bad Krozingen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ballrechten-dottingen-sparkasse-staufen-breisach",
+      "source": "gemeinde-ballrechten-dottingen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ballrechten-Dottingen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-ballrechten-dottingen-mitglied-svbw",
+      "source": "gemeinde-ballrechten-dottingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ballrechten-Dottingen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-bollschweil-sparkasse-staufen-breisach",
+      "source": "gemeinde-bollschweil",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Bollschweil"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-bollschweil-mitglied-svbw",
+      "source": "gemeinde-bollschweil",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Bollschweil"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-breisach-am-rhein-sparkasse-staufen-breisach",
+      "source": "stadt-breisach-am-rhein",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Breisach am Rhein"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-breisach-am-rhein-mitglied-svbw",
+      "source": "stadt-breisach-am-rhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Breisach am Rhein"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ebringen-sparkasse-staufen-breisach",
+      "source": "gemeinde-ebringen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ebringen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-ebringen-mitglied-svbw",
+      "source": "gemeinde-ebringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ebringen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ehrenkirchen-sparkasse-staufen-breisach",
+      "source": "gemeinde-ehrenkirchen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ehrenkirchen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-ehrenkirchen-mitglied-svbw",
+      "source": "gemeinde-ehrenkirchen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ehrenkirchen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-eschbach-sparkasse-staufen-breisach",
+      "source": "gemeinde-eschbach",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Eschbach"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-eschbach-mitglied-svbw",
+      "source": "gemeinde-eschbach",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Eschbach"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-gottenheim-sparkasse-staufen-breisach",
+      "source": "gemeinde-gottenheim",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Gottenheim"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-gottenheim-mitglied-svbw",
+      "source": "gemeinde-gottenheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Gottenheim"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-hartheim-am-rhein-sparkasse-staufen-breisach",
+      "source": "gemeinde-hartheim-am-rhein",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Hartheim"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-hartheim-am-rhein-mitglied-svbw",
+      "source": "gemeinde-hartheim-am-rhein",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Hartheim"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-heitersheim-sparkasse-staufen-breisach",
+      "source": "stadt-heitersheim",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Heitersheim"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-heitersheim-mitglied-svbw",
+      "source": "stadt-heitersheim",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Heitersheim"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-ihringen-sparkasse-staufen-breisach",
+      "source": "gemeinde-ihringen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ihringen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-ihringen-mitglied-svbw",
+      "source": "gemeinde-ihringen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Ihringen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-merdingen-sparkasse-staufen-breisach",
+      "source": "gemeinde-merdingen",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Merdingen"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-merdingen-mitglied-svbw",
+      "source": "gemeinde-merdingen",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Merdingen"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-muenstertal-schwarzwald-sparkasse-staufen-breisach",
+      "source": "gemeinde-muenstertal-schwarzwald",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Münstertal"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-muenstertal-schwarzwald-mitglied-svbw",
+      "source": "gemeinde-muenstertal-schwarzwald",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Münstertal"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-pfaffenweiler-sparkasse-staufen-breisach",
+      "source": "gemeinde-pfaffenweiler",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Pfaffenweiler"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-pfaffenweiler-mitglied-svbw",
+      "source": "gemeinde-pfaffenweiler",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Pfaffenweiler"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-sasbach-am-kaiserstuhl-sparkasse-staufen-breisach",
+      "source": "gemeinde-sasbach-am-kaiserstuhl",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Sasbach a.K."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-sasbach-am-kaiserstuhl-mitglied-svbw",
+      "source": "gemeinde-sasbach-am-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Sasbach a.K."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "gemeinde-schallstadt-sparkasse-staufen-breisach",
+      "source": "gemeinde-schallstadt",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Schallstadt"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "gemeinde-schallstadt-mitglied-svbw",
+      "source": "gemeinde-schallstadt",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Gemeinde Schallstadt"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-staufen-im-breisgau-sparkasse-staufen-breisach",
+      "source": "stadt-staufen-im-breisgau",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Staufen im Breisgau"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-staufen-im-breisgau-mitglied-svbw",
+      "source": "stadt-staufen-im-breisgau",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Staufen im Breisgau"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-sulzburg-sparkasse-staufen-breisach",
+      "source": "stadt-sulzburg",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Sulzburg"
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-sulzburg-mitglied-svbw",
+      "source": "stadt-sulzburg",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Sulzburg"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-vogtsburg-im-kaiserstuhl-sparkasse-staufen-breisach",
+      "source": "stadt-vogtsburg-im-kaiserstuhl",
+      "target": "sparkasse-staufen-breisach",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Vogtsburg i.K."
+          }
+        ]
+      },
+      "context": [],
+      "open": "Kein fester belegter Gewinn-/Kapitalanteil; undatierte Primärliste, Satzungsänderung 11.12.2025, genauer Stichtag nicht bestätigt."
+    },
+    {
+      "id": "stadt-vogtsburg-im-kaiserstuhl-mitglied-svbw",
+      "source": "stadt-vogtsburg-im-kaiserstuhl",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-st",
+            "location": "Unternehmensporträt – Trägergemeinden",
+            "extract": "Stadt Vogtsburg i.K."
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "sparkasse-ulm-mitglied-svbw",
+      "source": "sparkasse-ulm",
+      "target": "svbw",
+      "context": [
+        {
+          "source": "bw-p7-ul-2024",
+          "location": "PDF-S. 47",
+          "extract": "Sparkassenverband Baden-Württemberg, Stuttgart · 4,77 %",
+          "asOf": "2024-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-dsgv-2025",
+            "location": "Rang 54 · PDF-S. 2",
+            "extract": "Sparkasse Ulm · Ulm · SVBW",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 3 Abs. 2 · PDF-S. 5",
+            "extract": "Die Mitgliedssparkassen sind verpflichtet, den Verband, die Landesbank und die Landesbausparkasse mit Stammkapital auszustatten"
+          }
+        ]
+      },
+      "open": "Historische Gesamtquote 2024; aktueller Gesamtanteil 2025 nicht im Original gefunden; keine Fortschreibung."
+    },
+    {
+      "id": "zv-sparkasse-ulm-sparkasse-ulm",
+      "source": "zv-sparkasse-ulm",
+      "target": "sparkasse-ulm",
+      "role": {
+        "value": "Trägerschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ul-2025",
+            "location": "PDF-S. 46",
+            "extract": "Träger der Sparkasse Ulm ist der Zweckverband Sparkasse Ulm.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-ulz",
+          "location": "§ 2 Abs. 1",
+          "extract": "Der Zweckverband übernimmt an Stelle des Alb-Donau-Kreises und der Stadt Ulm diejenigen Aufgaben und Verpflichtungen, die sich nach dem geltenden Sparkassenrecht und der Satzung der Sparkasse aus dem Betrieb der Sparkasse Ulm und der Zweiganstalt in Ehingen - früher Kreissparkasse Ehingen (Donau) - für den Träger ergeben."
+        }
+      ],
+      "soleHolder": true
+    },
+    {
+      "id": "zv-sparkasse-ulm-mitglied-svbw",
+      "source": "zv-sparkasse-ulm",
+      "target": "svbw",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-svbw-satzung",
+            "location": "§ 2 · PDF-S. 5",
+            "extract": "Mitglieder des Verbands sind 1. die Sparkassen in Baden-Württemberg […] 2. die Träger der Mitgliedssparkassen"
+          },
+          {
+            "source": "bw-p7-ul-2025",
+            "location": "PDF-S. 46",
+            "extract": "Träger der Sparkasse Ulm ist der Zweckverband Sparkasse Ulm.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": []
+    },
+    {
+      "id": "stadt-ulm-mitglied-zv-sparkasse-ulm",
+      "source": "stadt-ulm",
+      "target": "zv-sparkasse-ulm",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ulz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Der Alb-Donau-Kreis und die Stadt Ulm bilden in ihrer Eigenschaft als Träger im Sinne des geltenden Rechts für die öffentlichen Sparkassen einen Zweckverband mit der Bezeichnung „Zweckverband Sparkasse Ulm“."
+          },
+          {
+            "source": "bw-p7-ul-2025",
+            "location": "PDF-S. 46",
+            "extract": "Mitglieder des Zweckverbandes sind die Stadt Ulm und der Alb-Donau-Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-ulz",
+          "location": "§ 8",
+          "extract": "Für die Verbindlichkeiten des Zweckverbandes haften die beiden Mitglieder als Gesamtschuldner, im Innenverhältnis je zur Hälfte."
+        },
+        {
+          "source": "bw-p7-ulz",
+          "location": "§ 10 Abs. 2",
+          "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
+        }
+      ],
+      "open": "Hälftige interne Haftung und hälftiges restliches Auflösungsvermögen belegt; kein laufender individueller Gewinn-/Kapitalanteil belegt."
+    },
+    {
+      "id": "alb-donau-kreis-mitglied-zv-sparkasse-ulm",
+      "source": "alb-donau-kreis",
+      "target": "zv-sparkasse-ulm",
+      "role": {
+        "value": "Mitgliedschaft",
+        "evidence": [
+          {
+            "source": "bw-p7-ulz",
+            "location": "§ 1 Abs. 1",
+            "extract": "Der Alb-Donau-Kreis und die Stadt Ulm bilden in ihrer Eigenschaft als Träger im Sinne des geltenden Rechts für die öffentlichen Sparkassen einen Zweckverband mit der Bezeichnung „Zweckverband Sparkasse Ulm“."
+          },
+          {
+            "source": "bw-p7-ul-2025",
+            "location": "PDF-S. 46",
+            "extract": "Mitglieder des Zweckverbandes sind die Stadt Ulm und der Alb-Donau-Kreis.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "context": [
+        {
+          "source": "bw-p7-ulz",
+          "location": "§ 8",
+          "extract": "Für die Verbindlichkeiten des Zweckverbandes haften die beiden Mitglieder als Gesamtschuldner, im Innenverhältnis je zur Hälfte."
+        },
+        {
+          "source": "bw-p7-ulz",
+          "location": "§ 10 Abs. 2",
+          "extract": "Bei Auflösung des Zweckverbandes fällt das nach Befriedigung aller Verbindlichkeiten verbleibende Vermögen zu gleichen Teilen dem Alb-Donau-Kreis und der Stadt Ulm zu."
+        }
+      ],
+      "open": "Hälftige interne Haftung und hälftiges restliches Auflösungsvermögen belegt; kein laufender individueller Gewinn-/Kapitalanteil belegt."
     }
   ],
   "coverage": [
@@ -34294,7 +36129,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "50 SVBW-Sparkassen am 31.12.2025",
-      "reason": "46 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
+      "reason": "49 von 50 Institute erfasst, Primärquellenlücken siehe Recherchenotiz.",
       "institutions": [
         "bezirkssparkasse-reichenau",
         "sparkasse-hegau-bodensee",
@@ -34769,7 +36604,33 @@
         "stadt-schiltach",
         "gemeinde-bad-rippoldsau-schapbach",
         "gemeinde-oberwolfach",
-        "gemeinde-schenkenzell"
+        "gemeinde-schenkenzell",
+        "sparkasse-schwaebisch-hall-crailsheim",
+        "landkreis-schwaebisch-hall",
+        "sparkasse-staufen-breisach",
+        "stadt-bad-krozingen",
+        "gemeinde-ballrechten-dottingen",
+        "gemeinde-bollschweil",
+        "stadt-breisach-am-rhein",
+        "gemeinde-ebringen",
+        "gemeinde-ehrenkirchen",
+        "gemeinde-eschbach",
+        "gemeinde-gottenheim",
+        "gemeinde-hartheim-am-rhein",
+        "stadt-heitersheim",
+        "gemeinde-ihringen",
+        "gemeinde-merdingen",
+        "gemeinde-muenstertal-schwarzwald",
+        "gemeinde-pfaffenweiler",
+        "gemeinde-sasbach-am-kaiserstuhl",
+        "gemeinde-schallstadt",
+        "stadt-staufen-im-breisgau",
+        "stadt-sulzburg",
+        "stadt-vogtsburg-im-kaiserstuhl",
+        "sparkasse-ulm",
+        "zv-sparkasse-ulm",
+        "stadt-ulm",
+        "alb-donau-kreis"
       ],
       "evidence": [
         {

@@ -670,6 +670,17 @@
       ]
     },
     {
+      "id": "Bad Krozingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7870, Satzart 60",
+          "extract": "08315006 · Bad Krozingen, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Laasphe",
       "land": "nw",
       "evidence": [
@@ -974,6 +985,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7925, Satzart 60",
           "extract": "08316002 · Bahlingen am Kaiserstuhl"
+        }
+      ]
+    },
+    {
+      "id": "Ballrechten-Dottingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7872, Satzart 60",
+          "extract": "08315008 · Ballrechten-Dottingen"
         }
       ]
     },
@@ -1533,6 +1555,17 @@
       ]
     },
     {
+      "id": "Bollschweil",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7874, Satzart 60",
+          "extract": "08315014 · Bollschweil"
+        }
+      ]
+    },
+    {
       "id": "Bonn",
       "land": "nw",
       "evidence": [
@@ -1694,6 +1727,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3443",
           "extract": "05 · 9 · 54 · 0004 · 004 · Breckerfeld, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Breisach am Rhein",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7875, Satzart 60",
+          "extract": "08315015 · Breisach am Rhein, Stadt"
         }
       ]
     },
@@ -2194,6 +2238,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12620",
           "extract": "12 · 0 · 52 · 0000 · 000 · Cottbus/Chóśebuz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Crailsheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7372, Satzart 60",
+          "extract": "08127014 · Crailsheim, Stadt"
         }
       ]
     },
@@ -2759,6 +2814,17 @@
       ]
     },
     {
+      "id": "Ebringen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7879, Satzart 60",
+          "extract": "08315028 · Ebringen"
+        }
+      ]
+    },
+    {
       "id": "Edenkoben",
       "land": "rp",
       "evidence": [
@@ -2832,6 +2898,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8255, Satzart 60",
           "extract": "08337124 · Eggingen"
+        }
+      ]
+    },
+    {
+      "id": "Ehrenkirchen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7915, Satzart 60",
+          "extract": "08315131 · Ehrenkirchen"
         }
       ]
     },
@@ -3261,6 +3338,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3562",
           "extract": "05 · 9 · 74 · 0016 · 016 · Erwitte, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Eschbach",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7882, Satzart 60",
+          "extract": "08315033 · Eschbach"
         }
       ]
     },
@@ -4226,6 +4314,17 @@
       ]
     },
     {
+      "id": "Gottenheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7886, Satzart 60",
+          "extract": "08315043 · Gottenheim"
+        }
+      ]
+    },
+    {
       "id": "Gottmadingen",
       "land": "bw",
       "evidence": [
@@ -4902,6 +5001,17 @@
       ]
     },
     {
+      "id": "Hartheim am Rhein",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7888, Satzart 60",
+          "extract": "08315048 · Hartheim am Rhein"
+        }
+      ]
+    },
+    {
       "id": "Hasel",
       "land": "bw",
       "evidence": [
@@ -5150,6 +5260,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3016",
           "extract": "05 · 3 · 70 · 0016 · 016 · Heinsberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heitersheim",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7889, Satzart 60",
+          "extract": "08315050 · Heitersheim, Stadt"
         }
       ]
     },
@@ -5920,6 +6041,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7592, Satzart 60",
           "extract": "08216023 · Iffezheim"
+        }
+      ]
+    },
+    {
+      "id": "Ihringen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7893, Satzart 60",
+          "extract": "08315059 · Ihringen"
         }
       ]
     },
@@ -8089,6 +8221,17 @@
       ]
     },
     {
+      "id": "Merdingen",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7897, Satzart 60",
+          "extract": "08315072 · Merdingen"
+        }
+      ]
+    },
+    {
       "id": "Merkendorf",
       "land": "by",
       "evidence": [
@@ -8602,6 +8745,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3695",
           "extract": "06 · 4 · 32 · 0015 · 015 · Münster (Hessen)"
+        }
+      ]
+    },
+    {
+      "id": "Münstertal/Schwarzwald",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7914, Satzart 60",
+          "extract": "08315130 · Münstertal/Schwarzwald"
         }
       ]
     },
@@ -9783,6 +9937,17 @@
       ]
     },
     {
+      "id": "Pfaffenweiler",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7902, Satzart 60",
+          "extract": "08315089 · Pfaffenweiler"
+        }
+      ]
+    },
+    {
       "id": "Pfarrkirchen",
       "land": "by",
       "evidence": [
@@ -10870,6 +11035,17 @@
       ]
     },
     {
+      "id": "Sasbach am Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7938, Satzart 60",
+          "extract": "08316038 · Sasbach am Kaiserstuhl"
+        }
+      ]
+    },
+    {
       "id": "Sasbachwalden",
       "land": "bw",
       "evidence": [
@@ -10932,6 +11108,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 8194, Satzart 60",
           "extract": "08336075 · Schallbach"
+        }
+      ]
+    },
+    {
+      "id": "Schallstadt",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7905, Satzart 60",
+          "extract": "08315098 · Schallstadt"
         }
       ]
     },
@@ -11306,6 +11493,22 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7718, Satzart 60",
           "extract": "08226084 · Schwetzingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schwäbisch Hall",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7387, Satzart 60",
+          "extract": "08127076 · Schwäbisch Hall, Stadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7355, Satzart 40",
+          "extract": "08127 · Schwäbisch Hall · Schwäbisch Hall"
         }
       ]
     },
@@ -11909,6 +12112,17 @@
       ]
     },
     {
+      "id": "Staufen im Breisgau",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7908, Satzart 60",
+          "extract": "08315108 · Staufen im Breisgau, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Staufenberg",
       "land": "he",
       "evidence": [
@@ -12191,6 +12405,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 10109, Satzart 60",
           "extract": "09371151 · Sulzbach-Rosenberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Sulzburg",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7910, Satzart 60",
+          "extract": "08315111 · Sulzburg, Stadt"
         }
       ]
     },
@@ -12595,6 +12820,22 @@
       ]
     },
     {
+      "id": "Ulm",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8369, Satzart 60",
+          "extract": "08421000 · Ulm, Universitätsstadt"
+        },
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8370, Satzart 40",
+          "extract": "08425 · Alb-Donau-Kreis · Ulm"
+        }
+      ]
+    },
+    {
       "id": "Umkirch",
       "land": "bw",
       "evidence": [
@@ -12767,6 +13008,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2897",
           "extract": "05 · 1 · 70 · 0044 · 044 · Voerde (Niederrhein), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vogtsburg im Kaiserstuhl",
+      "land": "bw",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 7917, Satzart 60",
+          "extract": "08315133 · Vogtsburg im Kaiserstuhl, Stadt"
         }
       ]
     },
