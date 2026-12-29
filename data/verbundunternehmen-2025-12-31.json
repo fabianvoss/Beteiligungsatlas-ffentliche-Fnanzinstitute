@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing und P4a SaarLB/S-Kreditpartner",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet.",
+  "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -328,6 +328,50 @@
       "title": "Wer wir sind – Gesellschafter des Deutschen Sparkassenverlags",
       "publisher": "Deutscher Sparkassen Verlag GmbH",
       "url": "https://www.dsv-gruppe.de/dsv-gruppe/profil.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-rsu-ueber-uns",
+      "title": "Über uns – die RSU",
+      "publisher": "RSU GmbH & Co. KG",
+      "url": "https://rsu.one/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-rsu-impressum",
+      "title": "Impressum",
+      "publisher": "RSU GmbH & Co. KG",
+      "url": "https://rsu.one/impressum/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-countrydesk-gesellschafter",
+      "title": "Gesellschafter – S-CountryDesk",
+      "publisher": "S CountryDesk GmbH",
+      "url": "https://www.countrydesk.de/ueber-uns/der-s-countrydesk/gesellschafter",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-lbs-gruppe",
+      "title": "Die LBS-Gruppe stellt sich vor",
+      "publisher": "LBS-Gruppe",
+      "url": "https://www.lbs.de/unternehmen/wir-als-gruppe",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -2514,6 +2558,288 @@
           }
         ]
       }
+    },
+    {
+      "id": "rsu",
+      "short": "RSU",
+      "name": "RSU GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "RSU GmbH & Co. KG, München 4) · 14,20",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 343 · Anteilsbesitz · Nr. 250 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "250 RSU GmbH & Co. KG, München · 9,60 · 9,60 · 12,2 · 1.376 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "PDF-S. 437 · Anhang · Beteiligungsverhältnis/Kapitalanteil in %",
+          "extract": "RSU GmbH & Co. KG, München · direkt · 20,0 · 12.237 · 1.376",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "PDF-S. 49 · Anteilsbesitz · Nr. 211",
+          "extract": "211 RSU GmbH & Co. KG29 · München · 18,80 · EUR · 12.236,92 · 1.376,21",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-rsu-ueber-uns",
+          "location": "Die RSU – eine Erfolgsgeschichte",
+          "extract": "Seit 2003 agiert die RSU als eigenständiges Unternehmen. Die damaligen Kooperationspartner sind heute unsere Gesellschafter."
+        },
+        {
+          "source": "verbund-rsu-impressum",
+          "location": "Herausgegeben von",
+          "extract": "Handelsregister München HRA 84575, persönlich haftende Gesellschafterin: RSU Management GmbH, Handelsregister München HRB 153691."
+        },
+        {
+          "source": "verbund-rsu-ueber-uns",
+          "location": "Gesellschafter (Transkription der Logos)",
+          "extract": "BayernLB · DekaBank · Hamburg Commercial Bank · Helaba · Landesbank Berlin AG · LBBW · NORD/LB · SaarLB"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "RSU GmbH & Co. KG, München 4) · 14,20",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "RSU GmbH & Co. KG, München 4) · 14,20",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsame Ratingverfahren und Risikomanagementsysteme der Landesbanken",
+        "evidence": [
+          {
+            "source": "verbund-rsu-ueber-uns",
+            "location": "Die RSU – eine Erfolgsgeschichte",
+            "extract": "Acht Landesbanken und die DekaBank schlossen sich zu einer Kooperation zusammen."
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "forum-direktfinanz",
+      "short": "FORUM Direktfinanz",
+      "name": "FORUM Direktfinanz GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbs-gb-2025",
+          "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+          "extract": "FORUM Direktfinanz GmbH & Co. KG, Münster · 28,57 · 3.438* · 1.905*",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "Forum Direktfinanz GmbH & Co. KG · 32,4 · 0,63 · 3,4 · 1,9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+          "extract": "Forum Direktfinanz GmbH und Co. KG, Münster · 3,3 % · 2024 · 3.438 · 2024 · 1.905",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 338 · Anteilsbesitz · Nr. 147 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "147 Forum Direktfinanz GmbH & Co. KG, Münster · 14,29 · 14,29 · 20,00 · 3,4 · 1.905 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "FORUM Direktfinanz GmbH & Co. KG, Münster · 28,57 · 3.438* · 1.905*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Münster",
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "FORUM Direktfinanz GmbH & Co. KG, Münster · 28,57 · 3.438* · 1.905*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsame digitale Finanzierungsvermittlung für die LBS und Sparkassen",
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "PDF-S. 8 · Geschäftsmodell",
+            "extract": "Beteiligung an der FORUM Direktfinanz GmbH (FORUM) Aktivgeschäft an Sparkassen.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "lbs-it",
+      "short": "LBS IT",
+      "name": "LBS IT Informations-Technologie GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "lbs-gb-2025",
+          "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+          "extract": "LBS IT Informations-Technologie GmbH & Co. KG, Berlin · 34,70 · 26* · 45,7*",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "LBS IT GmbH & Co. KG · 47,4 · 0,04 · 0,1 · 0,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+          "extract": "LBS IT Informations-Technologie GmbH & Co KG (LBS IT), Berlin · 9,5 % · 2024 · 77 · 2024 · 46",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 339 · Anteilsbesitz · Nr. 152 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "152 LBS IT Informations-Technologie GmbH & Co KG, Berlin · 7,30 · 7,30 · 20,00 · 0,0 · 46 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "LBS IT Informations-Technologie GmbH & Co. KG, Berlin · 34,70 · 26* · 45,7*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "LBS IT Informations-Technologie GmbH & Co. KG, Berlin · 34,70 · 26* · 45,7*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsame IT-Lösungen der Landesbausparkassen",
+        "evidence": [
+          {
+            "source": "verbund-lbs-gruppe",
+            "location": "Die LBS IT Informations-Technologie GmbH & Co KG",
+            "extract": "Aufgabe der LBS IT ist die Unterstützung bei der gemeinsamen Erarbeitung von IT-Lösungen im Kreis der beteiligten Landesbausparkassen."
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "s-countrydesk",
+      "short": "S-CountryDesk",
+      "name": "S CountryDesk GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S CountryDesk GmbH, Köln 4) · 2,50 · 2,94 · 1.196 · 229",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ffm-gb-2025",
+          "location": "S. 105 (PDF-S. 105) · Beteiligungen · Anteilsbesitz",
+          "extract": "S CountryDesk GmbH¹ · Köln · 2,50 · 1.196 · 229",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 343 · Anteilsbesitz · Nr. 251 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "251 S CountryDesk GmbH, Köln · 6,06 · 3,03 · 1,2 · 229 · €",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-countrydesk-gesellschafter",
+          "location": "Gesellschafter · Stand der Liste: 01.01.2026 (Transkription)",
+          "extract": "Sparkasse Aachen · Deutsche Leasing AG · BSK 1818 AG (ehm. Landesbank Berlin) · Sparkasse Bielefeld · S-International Niedersachsen Bremen · Deutsche Factoring Bank · Sparkasse Dortmund · Stadtsparkasse Düsseldorf · Sparkasse Essen · S-International Rhein-Ruhr · Frankfurter Sparkasse · Helaba - Landesbank Hessen Thüringen · Hamburger Sparkasse AG · Sparkasse Hannover · Kreissparkasse Köln · Sparkasse KölnBonn · Stadt- und Kreissparkasse Leipzig · S-International Südwest · S-International Bayern Süd · Sparkasse Münsterland Ost · S-International Nordbayern · Sparkasse Osnabrück · Sparkasse Pforzheim Calw · Sparkasse Saarbrücken · S-International BWS · Nassauische Sparkasse",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S CountryDesk GmbH, Köln 4) · 2,50 · 2,94 · 1.196 · 229",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Köln",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S CountryDesk GmbH, Köln 4) · 2,50 · 2,94 · 1.196 · 229",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsames internationales Kooperationsnetz für das Auslandsgeschäft",
+        "evidence": [
+          {
+            "source": "verbund-countrydesk-gesellschafter",
+            "location": "Die Gesellschafter",
+            "extract": "S-CountryDesk ist ein Gemeinschaftsprojekt der deutschen Sparkassen-Finanzgruppe, gegründet von den Großsparkassen."
+          }
+        ]
+      },
+      "structure": "teilweise"
     }
   ],
   "relationships": [
@@ -4719,6 +5045,266 @@
           }
         ]
       }
+    },
+    {
+      "id": "bsk1818-rsu",
+      "source": "bsk1818",
+      "target": "rsu",
+      "context": [],
+      "quote": {
+        "value": 1420,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "RSU GmbH & Co. KG, München 4) · 14,20",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-rsu",
+      "source": "helaba",
+      "target": "rsu",
+      "context": [],
+      "quote": {
+        "value": 960,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 343 · Anteilsbesitz · Nr. 250 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "250 RSU GmbH & Co. KG, München · 9,60 · 9,60 · 12,2 · 1.376 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-rsu",
+      "source": "lbbw",
+      "target": "rsu",
+      "context": [],
+      "quote": {
+        "value": 1880,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 49 · Anteilsbesitz · Nr. 211",
+            "extract": "211 RSU GmbH & Co. KG29 · München · 18,80 · EUR · 12.236,92 · 1.376,21",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bayernlb-rsu",
+      "source": "bayernlb",
+      "target": "rsu",
+      "context": [],
+      "quote": {
+        "value": 2000,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "PDF-S. 437 · Anhang · Beteiligungsverhältnis/Kapitalanteil in %",
+            "extract": "RSU GmbH & Co. KG, München · direkt · 20,0 · 12.237 · 1.376",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "lbs-nordwest-forum-direktfinanz",
+      "source": "lbs-nordwest",
+      "target": "forum-direktfinanz",
+      "context": [],
+      "quote": {
+        "value": 2857,
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "FORUM Direktfinanz GmbH & Co. KG, Münster · 28,57 · 3.438* · 1.905*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-sued-forum-direktfinanz",
+      "source": "lbs-sued",
+      "target": "forum-direktfinanz",
+      "context": [],
+      "quote": {
+        "value": 3240,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+            "extract": "Forum Direktfinanz GmbH & Co. KG · 32,4 · 0,63 · 3,4 · 1,9",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "lbs-nordost-forum-direktfinanz",
+      "source": "lbs-nordost",
+      "target": "forum-direktfinanz",
+      "context": [],
+      "quote": {
+        "value": 330,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+            "extract": "Forum Direktfinanz GmbH und Co. KG, Münster · 3,3 % · 2024 · 3.438 · 2024 · 1.905",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "helaba-forum-direktfinanz",
+      "source": "helaba",
+      "target": "forum-direktfinanz",
+      "context": [],
+      "quote": {
+        "value": 1429,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 338 · Anteilsbesitz · Nr. 147 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "147 Forum Direktfinanz GmbH & Co. KG, Münster · 14,29 · 14,29 · 20,00 · 3,4 · 1.905 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-nordwest-lbs-it",
+      "source": "lbs-nordwest",
+      "target": "lbs-it",
+      "context": [],
+      "quote": {
+        "value": 3470,
+        "evidence": [
+          {
+            "source": "lbs-gb-2025",
+            "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+            "extract": "LBS IT Informations-Technologie GmbH & Co. KG, Berlin · 34,70 · 26* · 45,7*",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-sued-lbs-it",
+      "source": "lbs-sued",
+      "target": "lbs-it",
+      "context": [],
+      "quote": {
+        "value": 4740,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+            "extract": "LBS IT GmbH & Co. KG · 47,4 · 0,04 · 0,1 · 0,0",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "lbs-nordost-lbs-it",
+      "source": "lbs-nordost",
+      "target": "lbs-it",
+      "context": [],
+      "quote": {
+        "value": 950,
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordost-gb-2025",
+            "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+            "extract": "LBS IT Informations-Technologie GmbH & Co KG (LBS IT), Berlin · 9,5 % · 2024 · 77 · 2024 · 46",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "helaba-lbs-it",
+      "source": "helaba",
+      "target": "lbs-it",
+      "context": [],
+      "quote": {
+        "value": 730,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 339 · Anteilsbesitz · Nr. 152 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "152 LBS IT Informations-Technologie GmbH & Co KG, Berlin · 7,30 · 7,30 · 20,00 · 0,0 · 46 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-s-countrydesk",
+      "source": "bsk1818",
+      "target": "s-countrydesk",
+      "context": [],
+      "quote": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S CountryDesk GmbH, Köln 4) · 2,50 · 2,94 · 1.196 · 229",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frankfurter-sparkasse-s-countrydesk",
+      "source": "frankfurter-sparkasse",
+      "target": "s-countrydesk",
+      "context": [],
+      "quote": {
+        "value": 250,
+        "evidence": [
+          {
+            "source": "ffm-gb-2025",
+            "location": "S. 105 (PDF-S. 105) · Beteiligungen · Anteilsbesitz",
+            "extract": "S CountryDesk GmbH¹ · Köln · 2,50 · 1.196 · 229",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-s-countrydesk",
+      "source": "helaba",
+      "target": "s-countrydesk",
+      "context": [],
+      "quote": {
+        "value": 303,
+        "evidence": [
+          {
+            "source": "helaba-geschaeftsbericht-2025",
+            "location": "PDF-S. 343 · Anteilsbesitz · Nr. 251 · Kapitalanteil gesamt/davon unmittelbar in %",
+            "extract": "251 S CountryDesk GmbH, Köln · 6,06 · 3,03 · 1,2 · 229 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -5347,6 +5933,141 @@
           "source": "verbund-sam-ueber-uns",
           "location": "Gesellschafterversammlung · Liste der Gesellschafter",
           "extract": "Gesellschafter der S-AM GmbH sind alle Regionalverbände der Sparkassen-Finanzgruppe."
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "RSU und S-CountryDesk",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "Eigene Unternehmensprofile und Jahresabschlüsse 2025 der beteiligten Institute; S-CountryDesk-Liste Stand 01.01.2026",
+      "reason": "RSU vier exakte aktuelle Halterquoten, weitere Identitäten aus späteren Logos nur Kontext. S-CountryDesk drei unmittelbare Quoten, 26er-Liste vom Folgetag ohne Rückdatierung. Abweichende Stimmanteile und gruppenbezogene Werte nicht als Kapitalquoten verwendet.",
+      "institutions": [
+        "rsu",
+        "s-countrydesk",
+        "bsk1818",
+        "helaba",
+        "lbbw",
+        "bayernlb",
+        "frankfurter-sparkasse"
+      ],
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "RSU GmbH & Co. KG, München 4) · 14,20",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 343 · Anteilsbesitz · Nr. 250 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "250 RSU GmbH & Co. KG, München · 9,60 · 9,60 · 12,2 · 1.376 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "PDF-S. 49 · Anteilsbesitz · Nr. 211",
+          "extract": "211 RSU GmbH & Co. KG29 · München · 18,80 · EUR · 12.236,92 · 1.376,21",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-bayernlb-einzel-2025",
+          "location": "PDF-S. 437 · Anhang · Beteiligungsverhältnis/Kapitalanteil in %",
+          "extract": "RSU GmbH & Co. KG, München · direkt · 20,0 · 12.237 · 1.376",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S CountryDesk GmbH, Köln 4) · 2,50 · 2,94 · 1.196 · 229",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "ffm-gb-2025",
+          "location": "S. 105 (PDF-S. 105) · Beteiligungen · Anteilsbesitz",
+          "extract": "S CountryDesk GmbH¹ · Köln · 2,50 · 1.196 · 229",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 343 · Anteilsbesitz · Nr. 251 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "251 S CountryDesk GmbH, Köln · 6,06 · 3,03 · 1,2 · 229 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-countrydesk-gesellschafter",
+          "location": "Gesellschafter · Stand der Liste: 01.01.2026 (Transkription)",
+          "extract": "Sparkasse Aachen · Deutsche Leasing AG · BSK 1818 AG (ehm. Landesbank Berlin) · Sparkasse Bielefeld · S-International Niedersachsen Bremen · Deutsche Factoring Bank · Sparkasse Dortmund · Stadtsparkasse Düsseldorf · Sparkasse Essen · S-International Rhein-Ruhr · Frankfurter Sparkasse · Helaba - Landesbank Hessen Thüringen · Hamburger Sparkasse AG · Sparkasse Hannover · Kreissparkasse Köln · Sparkasse KölnBonn · Stadt- und Kreissparkasse Leipzig · S-International Südwest · S-International Bayern Süd · Sparkasse Münsterland Ost · S-International Nordbayern · Sparkasse Osnabrück · Sparkasse Pforzheim Calw · Sparkasse Saarbrücken · S-International BWS · Nassauische Sparkasse",
+          "asOf": "2026-01-01"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "Gemeinsame LBS-Verbundunternehmen",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "LBS NordWest, Süd, NordOst sowie Helaba Jahresabschlüsse 2025",
+      "reason": "FORUM Direktfinanz und LBS IT beidseitig belegt als gemeinsame Unternehmen, vier unmittelbare Quoten jeweils vorliegend. Helaba als tatsächlicher Rechtsträger statt seiner unselbstständigen LBS. Resthalter und Komplementärkapital nicht geschätzt.",
+      "institutions": [
+        "forum-direktfinanz",
+        "lbs-it",
+        "lbs-nordwest",
+        "lbs-sued",
+        "lbs-nordost",
+        "helaba"
+      ],
+      "evidence": [
+        {
+          "source": "lbs-gb-2025",
+          "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+          "extract": "FORUM Direktfinanz GmbH & Co. KG, Münster · 28,57 · 3.438* · 1.905*",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "Forum Direktfinanz GmbH & Co. KG · 32,4 · 0,63 · 3,4 · 1,9",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+          "extract": "Forum Direktfinanz GmbH und Co. KG, Münster · 3,3 % · 2024 · 3.438 · 2024 · 1.905",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 338 · Anteilsbesitz · Nr. 147 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "147 Forum Direktfinanz GmbH & Co. KG, Münster · 14,29 · 14,29 · 20,00 · 3,4 · 1.905 · €",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbs-gb-2025",
+          "location": "S. 58 (PDF-S. 60) · Beteiligungen · Kapitalanteil (v. H.)",
+          "extract": "LBS IT Informations-Technologie GmbH & Co. KG, Berlin · 34,70 · 26* · 45,7*",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-sued-gb-2025",
+          "location": "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen",
+          "extract": "LBS IT GmbH & Co. KG · 47,4 · 0,04 · 0,1 · 0,0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-lbs-nordost-gb-2025",
+          "location": "PDF-S. 52 · Aktiva Pos. 6/7 Beteiligungen",
+          "extract": "LBS IT Informations-Technologie GmbH & Co KG (LBS IT), Berlin · 9,5 % · 2024 · 77 · 2024 · 46",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-geschaeftsbericht-2025",
+          "location": "PDF-S. 339 · Anteilsbesitz · Nr. 152 · Kapitalanteil gesamt/davon unmittelbar in %",
+          "extract": "152 LBS IT Informations-Technologie GmbH & Co KG, Berlin · 7,30 · 7,30 · 20,00 · 0,0 · 46 · €",
+          "asOf": "2025-12-31"
         }
       ]
     }
