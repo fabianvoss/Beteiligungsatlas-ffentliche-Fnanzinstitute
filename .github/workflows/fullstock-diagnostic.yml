@@ -1,4 +1,4 @@
-name: Exact way candidate missing browser proof (never merge)
+name: Exact six-file way candidate browser proof (never merge)
 on:
   pull_request:
 permissions:
@@ -41,6 +41,8 @@ jobs:
           test "$(git hash-object tests/way-layout.test.ts)" = "fd6226713d4b26027d8c20c816dd548fdc739d21"
           test ! -e src/way-dense-layout.ts
           test ! -e src/way-figures.ts
+          test ! -e src/way-two-scale.ts
+          test ! -e tests/way-production.test.ts
           echo "ATLAS_WAY_BASELINE src/way-layout.ts 2e28841f58612624cc7bb3d4afea3ea804f9f783"
           echo "ATLAS_WAY_BASELINE tests/way-layout.test.ts fd6226713d4b26027d8c20c816dd548fdc739d21"
       - name: Apply exact candidate overlay only when requested
@@ -51,7 +53,7 @@ jobs:
           CANDIDATE=2893e79741efc6a3ca77bab6755844537b4b2e37
           git fetch --depth=1 origin "$CANDIDATE"
           test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
-          for path in src/way-layout.ts src/way-dense-layout.ts src/way-figures.ts tests/way-layout.test.ts; do
+          for path in src/way-layout.ts src/way-dense-layout.ts src/way-figures.ts src/way-two-scale.ts tests/way-layout.test.ts tests/way-production.test.ts; do
             git show "$CANDIDATE:$path" > "$path"
           done
           test "$(git hash-object 'src/way-layout.ts')" = "4a20eb35813c6f4a0c7747baffeff7c65118a76b"
@@ -62,6 +64,10 @@ jobs:
           echo "ATLAS_WAY_OVERLAY src/way-figures.ts cb9763e61f9d9711a1ff10fe614d68e3a9064a41"
           test "$(git hash-object 'tests/way-layout.test.ts')" = "ac11e9cdcf07c87fdd4c3a81321166564e871bfe"
           echo "ATLAS_WAY_OVERLAY tests/way-layout.test.ts ac11e9cdcf07c87fdd4c3a81321166564e871bfe"
+          test "$(git hash-object 'src/way-two-scale.ts')" = "b687208ce711279b1649ce70cb29d07fe045a35a"
+          echo "ATLAS_WAY_OVERLAY src/way-two-scale.ts b687208ce711279b1649ce70cb29d07fe045a35a"
+          test "$(git hash-object 'tests/way-production.test.ts')" = "4a78003d979ec070906fd9a6a733a34fb83723b9"
+          echo "ATLAS_WAY_OVERLAY tests/way-production.test.ts 4a78003d979ec070906fd9a6a733a34fb83723b9"
       - name: Insert strictly targeted Way observations into temporary runner copy
         run: |
           node --input-type=module <<'JS'
