@@ -664,6 +664,7 @@ export class Picture {
       {
         screen: this.screen,
         zoom: camera.k / this.sky.fit,
+        nearSky: !active && !glide && camera.k / sky.fit >= sky.near * 0.999,
         sparse: this.sky.sparse,
         open,
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },

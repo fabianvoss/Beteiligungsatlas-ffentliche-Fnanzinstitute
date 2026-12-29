@@ -90,6 +90,8 @@ export type Ground = Readonly<{
    * a name, and who finds none for its own stays a star.
    */
   growing?: boolean;
+  /** The open sky is close enough that its plan promises every name. */
+  nearSky?: boolean;
   /** So many times the whole sky. */
   zoom: number;
   /** So few institutions that all of their lines tell their figures. */
@@ -168,9 +170,76 @@ export function placeTexts(
   const { steps, ...stars } = given;
   const loose = looseFigures(board);
   const fallback = ownFigures(wants, board, [...steps, ...loose]);
+  lateSkyNames(wants, board, stars.symbols);
   const names = [...labels.values(), ...steps, ...fallback];
   const figures = [...steps, ...loose, ...fallback];
   return { ...stars, labels, figures, names, memory: { sides, slots } };
+}
+
+/** After every existing name, symbol and figure has its room, rescue a tall
+ * full name whose promised side falls past the edge. Never displace anything. */
+function lateSkyNames(
+  wants: readonly Want[],
+  board: Board,
+  symbols: ReadonlySet<string>,
+) {
+  const { ground, measure } = board;
+  if (
+    !ground.nearSky ||
+    !ground.screen ||
+    ground.growing ||
+    ground.net ||
+    ground.unfolding ||
+    ground.sparse
+  )
+    return;
+  for (const want of wants) {
+    if (
+      !want.name ||
+      want.role ||
+      want.promised === undefined ||
+      !symbols.has(want.id) ||
+      board.labels.has(want.id)
+    )
+      continue;
+    if (measure.block(want.id, want.rows).height < 84) continue;
+    const sides = [
+      ...new Set([...board.order(want, true), 8, 9, 10, 11, 12, 13, 14, 15]),
+    ];
+    const prior = board.sides.get(want.id);
+    let found = false;
+    for (const wrap of [nameWidth, 106, 120, 138, 150]) {
+      const at = labelAt(
+        want,
+        want.size / 2,
+        measure.block(want.id, want.rows, wrap),
+      );
+      for (const side of sides) {
+        const box = at(side);
+        if (!board.inside(box) || !board.free(box)) continue;
+        if (
+          wants.some(
+            (other) => other !== want && overlaps(box, square(other, 9)),
+          )
+        )
+          continue;
+        if (
+          ground.open.some(
+            ({ line, from, to }) =>
+              !touches(line, want.id) && crosses(from, to, box),
+          )
+        )
+          continue;
+        board.write(want, side, [box]);
+        // A temporary viewport rescue should not move the ordinary promised name on a later frame.
+        if (prior === undefined) board.sides.delete(want.id);
+        else board.sides.set(want.id, prior);
+        found = true;
+        break;
+      }
+      if (found) break;
+    }
+  }
 }
 
 type Given = {
