@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Weitere Beteiligungen rund um NORD/LB und HanBG",
   "gaps": "Beteiligungen rund um NORD/LB und HanBG sind nur erfasst, soweit ein Aufnahmekriterium belegt ist. Weitere Ebenen, Stimmrechte und Organrechte bleiben offen.",
   "sources": [
@@ -186,6 +186,50 @@
       "title": "Aufgaben",
       "publisher": "Bürgschaftsbank Sachsen-Anhalt GmbH",
       "url": "https://st.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-4071-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Wiesbaden HRB 4071, Abruf 29.12.2026 14:42",
+      "publisher": "Amtsgericht Wiesbaden",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ni-hrb-211055-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Hannover HRB 211055, Abruf 29.12.2026 14:43",
+      "publisher": "Amtsgericht Hannover",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-voeb-via-produkt",
+      "title": "VÖB-ImmobilienAnalyse – Qualitätsbeurteilungssoftware für Immobilien",
+      "publisher": "VÖB-Service GmbH",
+      "url": "https://www.voeb-service.de/bankensoftware/voeb-immobilienanalyse",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-voeb-via-referenzen",
+      "title": "VÖB-ImmobilienAnalyse – Kunden, Entwicklungspartner und Gesellschafter",
+      "publisher": "VÖB-Service GmbH",
+      "url": "https://www.voeb-service.de/fileadmin/user_upload/Referenzen_VIA_aktuell.pdf",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -600,7 +644,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Bündelt Beteiligungen am Deutschen Sparkassenverlag für SVN, NORD/LB und SaarLB; verwaltet Beteiligungen",
+        "evidence": [
+          {
+            "source": "verbund-dsv-profil-2025-07-15",
+            "location": "Gesellschafter des Deutschen Sparkassenverlags · Fußnote * (Stand 15. Juli 2025)",
+            "extract": "* NBV Beteiligungs-GmbH: Förderungsgesellschaft des Sparkassenverbandes Niedersachsen (SVN), Norddeutsche Landesbank (Nord/LB), Landesbank Saar (SaarLB)"
+          },
+          {
+            "source": "funktion-ni-hrb-211055-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Beteiligungen zu erwerben, zu verwalten oder zu verwerten und alle hiermit zusammenhängenden Geschäfte vorzunehmen."
+          }
+        ]
+      }
     },
     {
       "id": "fl-finanz-leasing",
@@ -625,7 +684,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: Leasing und Verwertung von Wirtschaftsgütern; Registerabruf Dezember 2026: aufgelöst; aktive Tätigkeit zum Stichtag nicht belegt",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Das Leasing-Geschäft, der Erwerb von Wirtschaftsgütern oder Rechten daran sowie deren Verwertung insbesondere durch Vermietung oder Verpachtung."
+          },
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Zuletzt geändert durch Beschluss vom 21.12.1990"
+          },
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 6b",
+            "extract": "Die Gesellschaft ist aufgelöst."
+          }
+        ]
+      }
     },
     {
       "id": "glb-ohg",
@@ -656,7 +735,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Keine aktive Geschäftstätigkeit seit Verkauf der DekaBank-Beteiligungen 2011",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "PDF-S. 39 · Anhang, Erläuterungen zur Bilanz und GuV",
+            "extract": "Nach Verkauf und Abtretung der vormals gehaltenen Direktbeteiligung und der atypisch stillen Beteiligung an der DekaBank im Jahr 2011 betreibt die Gesellschaft keine aktive Geschäftstätigkeit mehr."
+          }
+        ]
+      }
     },
     {
       "id": "voeb-immobilienanalyse",
@@ -681,7 +770,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Zusammenschluss von Entwicklungspartnern für eine Immobilienqualitätsanalyse-Software",
+        "evidence": [
+          {
+            "source": "funktion-voeb-via-referenzen",
+            "location": "PDF-S. 1 · Kunden VÖB-ImmobilienAnalyse",
+            "extract": "Entwicklungspartner und Gesellschafter der GbR VÖB-ImmobilienAnalyse"
+          },
+          {
+            "source": "funktion-voeb-via-produkt",
+            "location": "Qualitätsbeurteilungssoftware für Immobilien",
+            "extract": "Die VÖB-ImmobilienAnalyse ist eine Softwareanwendung nach dem Standard des Bundesverbandes Öffentlicher Banken Deutschlands, VÖB, für die Qualitätsbeurteilung von Immobilien und bietet Ihnen die Möglichkeit, eine Chancen- und Risikobewertung Ihrer Immobilie vorzunehmen."
+          }
+        ]
+      }
     },
     {
       "id": "galintis",

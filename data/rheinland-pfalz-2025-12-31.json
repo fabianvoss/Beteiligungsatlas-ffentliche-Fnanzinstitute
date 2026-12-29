@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Rheinland-Pfalz – alle fünf Recherchepakete unabhängig geprüft und eingearbeitet",
   "gaps": "Zwölf SVRP-Einzelquoten, vier Mittelzentrum-Ried-, fünf Neuwied-/Rhein-Nahe- und vier Vorderpfalz-Zweckverbandsanteile offen. Neuwied ZV-Sitz nicht direkt belegt. Förderinstitute erfasst; restliche Gesellschafterquoten und einzelne Sitz-/Beteiligungsketten offen.",
   "sources": [
@@ -582,6 +582,28 @@
       "publisher": "Stadt Lampertheim",
       "url": "https://rim.ekom21.de/lampertheim/sdnetrim/UGhVM0hpd2NXNFdFcExjZUvwzgAp9gn7U1osytsP7TM8jWz3LLz3YpcPJeHBibIp/Beschlussvorlage_2021-90.pdf",
       "version": "2021-04-09",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-nw-hrb-4940-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Bonn HRB 4940, Abruf 29.12.2026 14:43",
+      "publisher": "Amtsgericht Bonn",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-rp-hrb-3669-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Wittlich HRB 3669, Abruf 29.12.2026 14:43",
+      "publisher": "Amtsgericht Wittlich",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
       "published": null,
       "retrieved": "2026-12-29",
       "from": null,
@@ -2833,6 +2855,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Stilles Beteiligungskapital für kleine und mittlere Unternehmen in Rheinland-Pfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · MBG",
+            "extract": "Seit 1986 stellt die Mittelständische Beteiligungsgesellschaft Rheinland-Pfalz mbH (MBG) kleinen und mittleren Unternehmen Eigenkapital in Form von typisch stillen Beteiligungen zur Verfügung."
+          },
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · MBG",
+            "extract": "Sie beteiligt sich als nicht gewinnorientierte Kapitalbeteiligungsgesellschaft an mittelständischen Unternehmen in Rheinland-Pfalz."
+          }
+        ]
       }
     },
     {
@@ -2866,6 +2903,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative mittelständische Unternehmen in Rheinland-Pfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · S-IFG",
+            "extract": "Die S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG) unterstützt mittelständische rheinland-pfälzische Unternehmen bei innovativen Projekten in der Gründungs-, Wachstums- und Expansionsphase mit Eigenkapital."
+          }
+        ]
       }
     },
     {
@@ -2891,6 +2938,16 @@
             "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
             "extract": "VC RN Venture-Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH, Mainz · 50,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative und beschäftigungsintensive Vorhaben in Rhein-Neckar",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · VC RN",
+            "extract": "Die VC RN Venture Capital Rhein-Neckar Unternehmensbeteiligungsgesellschaft mbH unterstützt Unternehmen der Region Rhein-Neckar bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
           }
         ]
       }
@@ -2920,6 +2977,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative und beschäftigungsintensive Vorhaben in der Südpfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · VcS",
+            "extract": "Die VcS Venture Capital Südpfalz Unternehmensbeteiligungsgesellschaft mbH unterstützt südpfälzische Unternehmen bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
+          }
+        ]
       }
     },
     {
@@ -2947,6 +3014,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative und beschäftigungsintensive Vorhaben in der Vorderpfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · VcV",
+            "extract": "Die VcV Venture-Capital Vorderpfalz Unternehmensbeteiligungsgesellschaft mbH unterstützt Unternehmen der Region Vorderpfalz bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
+          }
+        ]
       }
     },
     {
@@ -2972,6 +3049,16 @@
             "location": "S. 51 (PDF-S. 51) · Anteilbesitz",
             "extract": "VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH, Koblenz · 50,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Eigenkapital für innovative und beschäftigungsintensive Vorhaben am Mittelrhein",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · VMU",
+            "extract": "Die VMU Venture-Capital Mittelrhein Unternehmensbeteiligungsgesellschaft mbH unterstützt Unternehmen der Region Mittelrhein bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
           }
         ]
       }
@@ -3035,6 +3122,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Eigenkapital für Technologie- und Beschäftigungsprojekte in Rheinland-Pfalz",
+        "evidence": [
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · FIB",
+            "extract": "Die gemeinsam von der Deutschen Ausgleichsbank und der Investitions- und Strukturbank Rheinland-Pfalz (ISB) gegründete Gesellschaft unterstützt daher rheinland-pfälzische Unternehmen bei technologieorientierten Projekten und beschäftigungsintensiven Vorhaben mit Eigenkapital."
+          }
+        ]
       }
     },
     {
@@ -3073,6 +3170,21 @@
             "extract": "Bonn"
           }
         ]
+      },
+      "function": {
+        "value": "Verwaltet Beteiligungen an Mittelständlern, besonders Technologieunternehmen; hält FIB-Anteile",
+        "evidence": [
+          {
+            "source": "funktion-nw-hrb-4940-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb, die Verwaltung und Veräußerung von Beteiligungen als Gesellschafter an mittelständischen Unternehmen, insbesondere an Technologieunternehmen sowie an Fonds, die sich ihrerseits insbesondere an Technologieunternehmen beteiligen."
+          },
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · Gesellschafterstruktur der FIB:",
+            "extract": "tbg Technologie-Beteiligungs-Gesellschaft mbH"
+          }
+        ]
       }
     },
     {
@@ -3103,6 +3215,21 @@
             "source": "rp-tr-2025",
             "location": "S. 59 (PDF-S. 59) · Prüfung des Jahresabschlusses zum 31.12.2024",
             "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält Unternehmensbeteiligungen der Sparkasse Trier; beteiligt an der VC Region Trier",
+        "evidence": [
+          {
+            "source": "funktion-rp-hrb-3669-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb, das Halten und Veräußern von Untemehmensbeteiligungen und die Gründung von anderen Unternehmen."
+          },
+          {
+            "source": "rp-isb-gesellschaften",
+            "location": "Beteiligungen · Gesellschafterstruktur der VRT:",
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH"
           }
         ]
       }

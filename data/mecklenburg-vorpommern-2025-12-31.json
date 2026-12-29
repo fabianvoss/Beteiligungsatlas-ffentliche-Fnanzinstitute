@@ -312,6 +312,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-sh-hrb-3580-ki-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Kiel HRB 3580 KI, Abruf 29.12.2026 14:42",
+      "publisher": "Amtsgericht Kiel",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1299,6 +1310,21 @@
             "source": "pnb-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 59",
             "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet Unternehmensbeteiligungen; hält einen Anteil an der MBG Mecklenburg-Vorpommern",
+        "evidence": [
+          {
+            "source": "funktion-sh-hrb-3580-ki-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "der Erwerb, die Verwaltung und die Veräußerung von Beteiligungen - auch als stiller Gesellschafter oder in ähnlicher Rechtsstellung - an inländischen und ausländischen Unternehmen."
+          },
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "PDF-S. 3 · Gesellschafter",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel · 5,0 %"
           }
         ]
       }
