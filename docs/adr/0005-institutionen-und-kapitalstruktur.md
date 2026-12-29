@@ -6,4 +6,4 @@ Die Karte dient der Erkundung des Beziehungsnetzes. Das einheitliche Institution
 
 ## Folgen
 
-Die Einzelanteile bleiben im Profil sichtbar. Eine Zusammenfassung wie „Niedersachsen gesamt“ ergänzt sie mit Rechenweg und Nachweisen, ohne nochmals in die Summe einzugehen. Damit entfällt der in [#1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1) für den ersten Durchlauf vorgesehene Wechsel zwischen Einzelwerten und Zusammenfassung. Die NORD/LB bleibt als fachlicher Referenzfall erhalten.
+Die Einzelanteile bleiben im Profil sichtbar. Eine Zusammenfassung wie „Niedersachsen gesamt“ ergänzt sie mit Rechenweg und Nachweisen, ohne nochmals in die Summe einzugehen. Damit entfällt der in der ursprünglichen Spec (Kommentar in [#1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)) für den ersten Durchlauf vorgesehene Wechsel zwischen Einzelwerten und Zusammenfassung. Die NORD/LB bleibt als fachlicher Referenzfall erhalten.

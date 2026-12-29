@@ -1,6 +1,6 @@
 # Karte und Institutionenprofile
 
-Diese Festlegungen beschreiben die Bereinigung des ersten NORD/LB-Durchlaufs. Die fachliche Grundlage steht in [ADR-0005](adr/0005-institutionen-und-kapitalstruktur.md).
+So sollen sich Karte und Profile auf `main` verhalten. Geplante Änderungen stehen in der [Roadmap](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1). Die fachliche Grundlage steht in [ADR-0005](adr/0005-institutionen-und-kapitalstruktur.md).
 
 ## Auf der Karte
 

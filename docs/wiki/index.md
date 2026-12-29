@@ -13,7 +13,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Planung
 
-- [Ausbaureihenfolge](ausbaureihenfolge.md): Reihenfolge der Tickets und ihre Begründung
+- [Ausbaureihenfolge](ausbaureihenfolge.md): Entscheidungen zur Reihenfolge und ihre Gründe; die geltende Reihenfolge steht in der [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)
 
 ## Darstellung
 

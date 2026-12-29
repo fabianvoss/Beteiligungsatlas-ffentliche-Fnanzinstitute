@@ -1,6 +1,6 @@
 # Beteiligungsatlas öffentlicher Finanzinstitute
 
-Der Beteiligungsatlas beschreibt die öffentlich nachweisbaren Verbindungen der Institutionen der Sparkassen-Finanzgruppe, der öffentlichen Förderinstitute des Bundes und der Länder sowie ihrer Träger und relevanten Verbund- und Beteiligungsgesellschaften. Er macht Umfang, Rechtsgrundlage und Beleglage der Verbindungen nachvollziehbar.
+Der Beteiligungsatlas beschreibt die öffentlich nachweisbaren Verbindungen der Institutionen der Sparkassen-Finanzgruppe, der öffentlichen Versicherer und Landesbausparkassen, der öffentlichen Förderinstitute des Bundes und der Länder sowie ihrer Träger und relevanten Verbund- und Beteiligungsgesellschaften. Er macht Umfang, Rechtsgrundlage und Beleglage der Verbindungen nachvollziehbar.
 
 ## Sprache
 
@@ -138,7 +138,7 @@ Ein Eintrag im Netz, der für mehrere gleichartige Einheiten steht, deren Anteil
 Eine **Institution**, über die eine andere am Ziel beteiligt ist. Bei **Vermögen** tritt zu den Eigentümern hin jede mit vollständig erfassten Haltern zurück, zu den Beteiligungen hin nur Gesellschaften, die weder Bank noch **Versicherer** sind, und **Sparkassenzweckverbände**. Bei **Einfluss** tritt zurück, an wem ein anderer mehr als 50 % hat. In der Oberfläche steht dafür der Name der Institution.
 
 **Endpunkt**:
-Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit einem Anteil an ihr erfasst ist, weil ihre Halter nur teilweise erfasst oder wechselseitig beteiligt sind oder weil sie ein Verband ist, aber kein **Sparkassenzweckverband**.
+Eine **Institution**, bei der die Kette der Eigentümer endet: weil niemand mit einem Anteil an ihr erfasst ist, weil ihre Halter nur teilweise erfasst (außer die festgelegten **Verbandsanteile** ergeben das Ganze) oder wechselseitig beteiligt sind oder weil sie ein Verband ist, aber kein **Sparkassenzweckverband**.
 
 **Verbindungspfad**:
 Eine Folge verbundener **Beziehungen** mit erhaltener Richtung und Beziehungsart. Die enthaltenen Beziehungen bestimmen, welche fachlichen Schlüsse aus dem Pfad gezogen werden können.
