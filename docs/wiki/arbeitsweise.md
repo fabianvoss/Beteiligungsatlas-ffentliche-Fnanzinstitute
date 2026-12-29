@@ -27,12 +27,13 @@ Zusammengefasst am 2026-12-29 aus den Einträgen darunter. Weicht ein älterer E
 
 **Veröffentlichen**
 
+- Recherchepakete, die der Projektinhaber direkt vergibt, prüfen, mergen und veröffentlichen die beauftragten Sitzungen selbst (Entscheidung vom 2026-12-28). Wann ein Paket an der Reihe ist, steht in der Roadmap.
 - Pull Requests werden ohne Rückfrage gemergt, sobald die CI grün ist, einer nach dem anderen und mit dem Stand von `main`. Jeder Merge geht online. Dokumentation darf direkt auf `main`.
 - Vorgaben im Repository dürfen angepasst werden.
 
 **Festhalten**
 
-- Regeln und Entscheidungen kommen datiert ins Wiki. Es ist öffentlich: keine Angaben zu Personen.
+- Regeln und Entscheidungen kommen datiert ins Wiki. Es ist öffentlich: keine Angaben zu Personen. Was ein neuer Eintrag überholt, wird im selben Zug markiert.
 - Retro nach etwa jeder fünften Sitzung, Lint des Wikis nach jedem Länderpaket, beides auch in Pausen.
 
 ## Entscheidungen und Erfahrungen
