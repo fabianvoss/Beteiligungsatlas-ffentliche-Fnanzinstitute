@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "scope": "Bayern – Sparkassen, Förderinstitute, BayernLB-Töchter unabhängig geprüft; Versicherungskammer Bayern Paket 11 erfasst",
   "gaps": "Unabhängige Belegprüfung VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, VBG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
@@ -1090,6 +1090,17 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "by-kukc-kurz-2020",
+      "title": "Neusiche Dorfblättla – Corona-Sonderausgabe 2020, Presseberichte der Stadt Kronach: Michael Zwingmann ist zweiter Bürgermeister",
+      "publisher": "Verein für Kulturpflege Neuses e. V. (Pressebericht der Stadt Kronach)",
+      "url": "https://storage.e.jimdo.com/file/2f0f2564-a318-4a1b-ab95-08f9d47f2af2/dorfblaettla-2020_corona-sonderausgabe.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-30",
       "from": null,
       "to": null
     }
@@ -6508,6 +6519,17 @@
     },
     {
       "id": "zv-sparkasse-kulmbach-kronach",
+      "compactDisplay": {
+        "text": "Zweckverband Sparkasse Kulmbach-Kronach",
+        "evidence": [
+          {
+            "source": "by-kukc-kurz-2020",
+            "location": "PDF-S. 1 · Presseberichte der Stadt Kronach, Angela Hofmann (Erste Bürgermeisterin)",
+            "extract": "im Zweckverband Sparkasse Kulmbach-Kronach",
+            "asOf": null
+          }
+        ]
+      },
       "short": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
       "name": "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast",
       "kind": "Verband",
