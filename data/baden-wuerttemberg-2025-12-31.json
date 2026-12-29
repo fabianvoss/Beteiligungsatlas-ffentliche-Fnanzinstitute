@@ -1,8 +1,8 @@
 {
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
-  "scope": "Baden-Württemberg – alle 50 Sparkassen, Förder-/Garantiegesellschaften und qualifizierende LBBW-Mehrheitstöchter unabhängig geprüft; Versicherungsbeteiligungen Paket 10 in Recherche; nicht aktiviert.",
-  "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen, siehe Recherchenotiz. SVB-Zwischenstufen und exakte Aktienbruchteile in Recherche.",
+  "scope": "Baden-Württemberg – alle 50 Sparkassen, Förder-/Garantiegesellschaften, qualifizierende LBBW-Mehrheitstöchter und SV-Versicherungsbeteiligungen recherchiert; Paket 10 zur unabhängigen Belegprüfung, nicht aktiviert.",
+  "gaps": "Aktuelle SVBW-Quoten und Mehrträger-Gewinnschlüssel teilweise offen; SVB Nr. 9 Gesellschafterliste und wirtschaftliche Bezugsrechte, exakte Minderheitsaktienbrüche offen; siehe Recherchenotiz.",
   "sources": [
     {
       "id": "bw-dsgv-2025",
@@ -949,6 +949,127 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bw-sv-register-1",
+      "title": "AG Stuttgart HRB 23451, Gesellschafterliste 2019-02-27, Registerordner 2019-03-15 (70049_HRB23451_GEL_S_2019-02-27_24506400_44171.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2019-02-27",
+      "published": "2019-03-15",
+      "retrieved": "2026-12-29",
+      "from": "2019-03-15",
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-5",
+      "title": "AG Stuttgart HRB 23455, Gesellschafterliste 2019-02-27, Registerordner 2019-03-19 (70049_HRB23455_GEL_S_2019-02-27_24506282_71782.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2019-02-27",
+      "published": "2019-03-19",
+      "retrieved": "2026-12-29",
+      "from": "2019-03-19",
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-8",
+      "title": "AG Stuttgart HRB 23446, Gesellschafterliste 2023-02-02, Registerordner 2023-02-15 (70049_HRB23446_GEL_S_2023-02-02_34327846_61642.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2023-02-02",
+      "published": "2023-02-15",
+      "retrieved": "2026-12-29",
+      "from": "2023-02-15",
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-10",
+      "title": "AG Stuttgart HRB 23450, Gesellschafterliste 2023-02-02, Registerordner 2023-02-13 (70049_HRB23450_GEL_S_2023-02-02_34327868_75131.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2023-02-02",
+      "published": "2023-02-13",
+      "retrieved": "2026-12-29",
+      "from": "2023-02-13",
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-2",
+      "title": "AG Stuttgart HRB 23452, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23452_GEL_S_2002-12-03_12451781_42529.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-3",
+      "title": "AG Stuttgart HRB 23453, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23453_GEL_S_2002-12-03_12451791_53958.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-4",
+      "title": "AG Stuttgart HRB 23454, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23454_GEL_S_2002-12-03_12451897_00654.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-6",
+      "title": "AG Stuttgart HRB 23456, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23456_GEL_S_2002-12-03_12451952_44029.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-7",
+      "title": "AG Stuttgart HRB 23445, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23445_GEL_S_2002-12-03_12451746_33271.pdf)",
+      "publisher": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-register-sbbw",
+      "title": "AG Stuttgart HRB 23320, Gesellschafterliste 2002-12-03, Aufnahmedatum unbekannt (70049_HRB23320_GEL_S_2002-12-03_9569828_80082.pdf)",
+      "publisher": "Sparkassen-Beteiligungen Baden-Württemberg GmbH / Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2002-12-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "bw-sv-sbbw-register-ad",
+      "title": "AG Stuttgart HRB 23320, aktueller Registerabdruck (AD), Abruf 29.12.2026 03:09",
+      "publisher": "Amtsgericht Stuttgart, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -15062,10 +15183,16 @@
           "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-1",
+          "location": "PDF-S. 1 · Briefkopf",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15079,6 +15206,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15089,6 +15222,34 @@
             "source": "bw-boe-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "766480000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 7.664.800,- € folgende Institute beteiligt:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 7.664.800,- € folgende Institute beteiligt:",
             "asOf": "2025-12-31"
           }
         ]
@@ -15105,10 +15266,23 @@
           "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-2",
+          "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 mit dem Sitz in Stuttgart",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "bw-sv-register-2",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste",
+          "extract": "Betrag der Stammeinlage",
+          "asOf": "2002-12-03"
+        }
+      ],
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15122,6 +15296,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15132,6 +15312,94 @@
             "source": "bw-gp-2025",
             "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "767750000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Esslingen-Nürtingen · 1.800.100,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Kreissparkasse Waiblingen · 1.523.200,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Göppingen · 1.166.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Kreissparkasse Ostalb · 1.121.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Ulm · 1.101.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Kreissparkasse Ravensburg · 964.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Summe der Stammeinlagen der zuletzt im Registerordner verfügbaren Gesellschafterliste",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Esslingen-Nürtingen · 1.800.100,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Kreissparkasse Waiblingen · 1.523.200,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Göppingen · 1.166.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Kreissparkasse Ostalb · 1.121.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Ulm · 1.101.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Kreissparkasse Ravensburg · 964.900,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -15148,10 +15416,23 @@
           "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-3",
+          "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 mit dem Sitz in Stuttgart",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "bw-sv-register-3",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste",
+          "extract": "Betrag der Stammeinlage",
+          "asOf": "2002-12-03"
+        }
+      ],
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15165,6 +15446,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15175,6 +15462,94 @@
             "source": "bw-hd-2025",
             "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "569850000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rhein Neckar Nord · 1.330.900,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Heidelberg · 1.137.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Freiburg – Nördlicher Breisgau · 1.117.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Offenburg/Ortenau · 852.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Kraichgau-Bruchsal-Bretten-Sinsheim · 689.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Sparkasse Tauberfranken · 570.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Summe der Stammeinlagen der zuletzt im Registerordner verfügbaren Gesellschafterliste",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rhein Neckar Nord · 1.330.900,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Heidelberg · 1.137.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Freiburg – Nördlicher Breisgau · 1.117.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Offenburg/Ortenau · 852.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Kraichgau-Bruchsal-Bretten-Sinsheim · 689.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Sparkasse Tauberfranken · 570.800,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -15191,10 +15566,23 @@
           "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-4",
+          "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 mit dem Sitz in Stuttgart",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "bw-sv-register-4",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste",
+          "extract": "Betrag der Stammeinlage",
+          "asOf": "2002-12-03"
+        }
+      ],
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15208,6 +15596,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15218,6 +15612,94 @@
             "source": "bw-bib-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "453490000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Reutlingen · 916.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Bodensee · 911.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Tübingen · 838.900,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Zollernalb · 732.800,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Kreissparkasse Biberach · 590.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 · 544.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Summe der Stammeinlagen der zuletzt im Registerordner verfügbaren Gesellschafterliste",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Reutlingen · 916.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Bodensee · 911.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Tübingen · 838.900,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Zollernalb · 732.800,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Kreissparkasse Biberach · 590.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 · 544.900,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -15234,10 +15716,16 @@
           "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-5",
+          "location": "PDF-S. 1 · Briefkopf",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15251,6 +15739,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15261,6 +15755,34 @@
             "source": "bw-heg-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "425120000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 4.251.200,- € folgende Institute beteiligt:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 4.251.200,- € folgende Institute beteiligt:",
             "asOf": "2025-12-31"
           }
         ]
@@ -15277,10 +15799,23 @@
           "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-7",
+          "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 mit dem Sitz in Stuttgart",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "bw-sv-register-7",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste",
+          "extract": "Betrag der Stammeinlage",
+          "asOf": "2002-12-03"
+        }
+      ],
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15294,6 +15829,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15304,6 +15845,70 @@
             "source": "bw-p6-ra-2025",
             "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "117240000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rastatt-Gernsbach · 412.000,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen · 386.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Pfullendorf-Meßkirch · 118.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Hohenlohekreis · 255.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Summe der Stammeinlagen der zuletzt im Registerordner verfügbaren Gesellschafterliste",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rastatt-Gernsbach · 412.000,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen · 386.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Pfullendorf-Meßkirch · 118.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Hohenlohekreis · 255.500,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -15320,10 +15925,16 @@
           "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-8",
+          "location": "PDF-S. 1 · Briefkopf",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15337,6 +15948,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15347,6 +15964,34 @@
             "source": "bw-bbg-2025",
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "195660000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 1.956.600,- € folgende Institute beteiligt:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 1.956.600,- € folgende Institute beteiligt:",
             "asOf": "2025-12-31"
           }
         ]
@@ -15365,7 +16010,14 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "bw-sv-register-6",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · Stuttgart · 1.109.800,00 Euro",
+          "asOf": "2002-12-03"
+        }
+      ],
       "structure": "teilweise",
       "seats": {
         "value": "Stuttgart",
@@ -15406,10 +16058,16 @@
           "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
           "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-10",
+          "location": "PDF-S. 1 · Briefkopf",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -15423,6 +16081,12 @@
             "source": "gemeindeverzeichnis-gv100ad-2025",
             "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
             "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -15433,6 +16097,136 @@
             "source": "bw-heg-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Briefkopf",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "54540000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 545.400,- € folgende Institute beteiligt:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Stammkapital",
+            "extract": "Es sind bei einem Stammkapital von 545.400,- € folgende Institute beteiligt:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-6",
+      "short": "SVB Nr. 6",
+      "name": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bw-sv-register-6",
+          "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 mit dem Sitz in Stuttgart",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-sbbw",
+          "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "bw-sv-register-6",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste",
+          "extract": "Betrag der Stammeinlage",
+          "asOf": "2002-12-03"
+        }
+      ],
+      "structure": "vollständig",
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "gemeindeverzeichnis-gv100ad-2025",
+            "location": "GV100AD_31122025.txt, Zeile 6995, Satzart 60",
+            "extract": "08111000 · Stuttgart, Landeshauptstadt"
+          }
+        ]
+      },
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 1 (PDF-S. 2) · Handelsregister-Anmeldung",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 mit dem Sitz in Stuttgart",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "423820000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 · 1.172.000,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 · 1.956.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Summe der Stammeinlagen der zuletzt im Registerordner verfügbaren Gesellschafterliste",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 · 1.172.000,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 · 1.956.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -37800,6 +38594,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Kreissparkasse Böblingen · 1.247.800 · 16,280",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -37815,12 +38615,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.247.800 EUR / 7.664.800 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Kreissparkasse Böblingen · 1.247.800 · 16,280",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-boe-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 28 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "124780000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Kreissparkasse Böblingen · 1.247.800 · 16,280",
             "asOf": "2025-12-31"
           }
         ]
@@ -37839,6 +38656,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Hegau-Bodensee · 447.300 · 10,522",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -37854,12 +38677,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 447.300 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Hegau-Bodensee · 447.300 · 10,522",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-heg-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,52 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "44730000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Hegau-Bodensee · 447.300 · 10,522",
             "asOf": "2025-12-31"
           }
         ]
@@ -37878,6 +38718,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Hegau-Bodensee · 87.200 · 15,988",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -37893,12 +38739,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 87.200 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Hegau-Bodensee · 87.200 · 15,988",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-heg-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,99 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "8720000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Hegau-Bodensee · 87.200 · 15,988",
             "asOf": "2025-12-31"
           }
         ]
@@ -37917,6 +38780,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 42 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,39 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 10",
+            "extract": "10 · Kreissparkasse Freudenstadt · 441.900 · 10,395",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -37932,12 +38801,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 441.900 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 10",
+            "extract": "10 · Kreissparkasse Freudenstadt · 441.900 · 10,395",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-fre-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 42 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,39 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "44190000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 10",
+            "extract": "10 · Kreissparkasse Freudenstadt · 441.900 · 10,395",
             "asOf": "2025-12-31"
           }
         ]
@@ -37956,6 +38842,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Kreissparkasse Biberach · 590.600,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -37971,12 +38863,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 590.600 EUR / 4.534.900 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Kreissparkasse Biberach · 590.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-bib-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 14 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 13,02 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "59060000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Kreissparkasse Biberach · 590.600,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -37995,6 +38904,12 @@
             "location": "Anlage 1 S. 17 (PDF-S. 25) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,21",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Reutlingen · 916.300,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38010,12 +38925,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 916.300 EUR / 4.534.900 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Reutlingen · 916.300,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-rt-2025",
             "location": "Anlage 1 S. 17 (PDF-S. 25) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,21",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "91630000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Reutlingen · 916.300,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38034,6 +38966,12 @@
             "location": "Anhang · PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 18,25 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Heilbronn · 1.398.900 · 18,251",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38049,12 +38987,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.398.900 EUR / 7.664.800 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Heilbronn · 1.398.900 · 18,251",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-hn-2025",
             "location": "Anhang · PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 18,25 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "139890000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Heilbronn · 1.398.900 · 18,251",
             "asOf": "2025-12-31"
           }
         ]
@@ -38073,6 +39028,12 @@
             "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Göppingen · 1.166.500,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38088,12 +39049,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.166.500 EUR / 7.677.500 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Göppingen · 1.166.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-gp-2025",
             "location": "Anlage 1 S. 34 (PDF-S. 43) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2, Stuttgart · 15,19 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "116650000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Göppingen · 1.166.500,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38112,6 +39090,12 @@
             "location": "Anlage 1 S. 16 (PDF-S. 16) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,6 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Kreissparkasse Heidenheim · 449.600 · 10,576",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38128,12 +39112,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 449.600 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Kreissparkasse Heidenheim · 449.600 · 10,576",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-hei-2025",
             "location": "Anlage 1 S. 16 (PDF-S. 16) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,6 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "44960000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Kreissparkasse Heidenheim · 449.600 · 10,576",
             "asOf": "2025-12-31"
           }
         ]
@@ -38152,6 +39153,12 @@
             "location": "PDF-S. 41 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,97",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Bonndorf-Stühlingen · 87.100 · 15,970",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38167,12 +39174,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 87.100 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Bonndorf-Stühlingen · 87.100 · 15,970",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-bon-2025",
             "location": "PDF-S. 41 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "8710000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Bonndorf-Stühlingen · 87.100 · 15,970",
             "asOf": "2025-12-31"
           }
         ]
@@ -38191,6 +39215,12 @@
             "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung-Beteiligungs-GmbH Nr. 5, Stuttgart · 12,1",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Rottweil · 516.200 · 12,142",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38207,12 +39237,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 516.200 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Rottweil · 516.200 · 12,142",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-rw-2025",
             "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung-Beteiligungs-GmbH Nr. 5, Stuttgart · 12,1",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "51620000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Rottweil · 516.200 · 12,142",
             "asOf": "2025-12-31"
           }
         ]
@@ -38231,6 +39278,12 @@
             "location": "PDF-S. 60 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,10 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Bodensee · 911.400,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38246,12 +39299,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 911.400 EUR / 4.534.900 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Bodensee · 911.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-bod-2025",
             "location": "PDF-S. 60 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 20,10 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "91140000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Bodensee · 911.400,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38270,6 +39340,12 @@
             "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 18,5 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Tübingen · 838.900,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38286,12 +39362,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 838.900 EUR / 4.534.900 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Tübingen · 838.900,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-tue-2025",
             "location": "Anlage 1 S. 17 (PDF-S. 17) · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4, Stuttgart · 18,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "83890000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Kreissparkasse Tübingen · 838.900,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38310,6 +39403,12 @@
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Baden-Baden Gaggenau · 216.200 · 11,050",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38325,12 +39424,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 216.200 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Baden-Baden Gaggenau · 216.200 · 11,050",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-bbg-2025",
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 11,05 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "21620000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Baden-Baden Gaggenau · 216.200 · 11,050",
             "asOf": "2025-12-31"
           }
         ]
@@ -38388,6 +39504,12 @@
             "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Heidelberg · 1.137.600,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38403,12 +39525,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.137.600 EUR / 5.698.500 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Heidelberg · 1.137.600,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-hd-2025",
             "location": "PDF-S. 52 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,96",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "113760000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Sparkasse Heidelberg · 1.137.600,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38466,6 +39605,12 @@
             "location": "PDF-S. 44 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,61 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Freiburg – Nördlicher Breisgau · 1.117.500,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38481,12 +39626,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.117.500 EUR / 5.698.500 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Freiburg – Nördlicher Breisgau · 1.117.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-freiburg-2025",
             "location": "PDF-S. 44 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 19,61 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "111750000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Freiburg – Nördlicher Breisgau · 1.117.500,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38544,6 +39706,12 @@
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 12,5 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Hanauerland · 244.000 · 12,471",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38560,12 +39728,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 244.000 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Hanauerland · 244.000 · 12,471",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-han-2025",
             "location": "PDF-S. 17 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 12,5 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "24400000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Hanauerland · 244.000 · 12,471",
             "asOf": "2025-12-31"
           }
         ]
@@ -38584,6 +39769,12 @@
             "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,28 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 9",
+            "extract": "9 · Sparkasse Hochrhein · 436.900 · 10,277",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38599,12 +39790,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 436.900 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 9",
+            "extract": "9 · Sparkasse Hochrhein · 436.900 · 10,277",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-hoc-2025",
             "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 10,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "43690000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 9",
+            "extract": "9 · Sparkasse Hochrhein · 436.900 · 10,277",
             "asOf": "2025-12-31"
           }
         ]
@@ -38662,6 +39870,12 @@
             "location": "S. 13 (PDF-S. 18) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,32 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Hochschwarzwald · 201.900 · 10,319",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38677,12 +39891,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 201.900 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Hochschwarzwald · 201.900 · 10,319",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-hsw-2025",
             "location": "S. 13 (PDF-S. 18) · Anhang, Beteiligungen, Höhe des Kapitalanteils (Bildtabelle)",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,32 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "20190000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Hochschwarzwald · 201.900 · 10,319",
             "asOf": "2025-12-31"
           }
         ]
@@ -38701,6 +39932,12 @@
             "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 11,30 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Neckartal-Odenwald · 480.200 · 11,296",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38716,12 +39953,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 480.200 EUR / 4.251.200 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Neckartal-Odenwald · 480.200 · 11,296",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-no-2025",
             "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5, Stuttgart · 11,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "48020000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Neckartal-Odenwald · 480.200 · 11,296",
             "asOf": "2025-12-31"
           }
         ]
@@ -38740,6 +39994,12 @@
             "location": "PDF-S. 19 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 15,44 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Markgräflerland · 302.100 · 15,440",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38755,12 +40015,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 302.100 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Markgräflerland · 302.100 · 15,440",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-mg-2025",
             "location": "PDF-S. 19 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 15,44 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "30210000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Sparkasse Markgräflerland · 302.100 · 15,440",
             "asOf": "2025-12-31"
           }
         ]
@@ -38779,6 +40056,12 @@
             "location": "PDF-S. 26 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 18,12 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Sparkasse Lörrach-Rheinfelden · 354.500 · 18,118",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38794,12 +40077,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 354.500 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Sparkasse Lörrach-Rheinfelden · 354.500 · 18,118",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-loe-2025",
             "location": "PDF-S. 26 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 18,12 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "35450000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Sparkasse Lörrach-Rheinfelden · 354.500 · 18,118",
             "asOf": "2025-12-31"
           }
         ]
@@ -38818,6 +40118,12 @@
             "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 12,1 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Kraichgau-Bruchsal-Bretten-Sinsheim · 689.400,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38834,12 +40140,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 689.400 EUR / 5.698.500 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Kraichgau-Bruchsal-Bretten-Sinsheim · 689.400,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-kr-2025",
             "location": "PDF-S. 16 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 12,1 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "68940000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Kraichgau-Bruchsal-Bretten-Sinsheim · 689.400,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -38858,6 +40181,12 @@
             "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,23%",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Kinzigtal · 200.200 · 10,232",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38873,12 +40202,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 200.200 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Kinzigtal · 200.200 · 10,232",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-kin-2025",
             "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,23%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "20020000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 8",
+            "extract": "8 · Sparkasse Kinzigtal · 200.200 · 10,232",
             "asOf": "2025-12-31"
           }
         ]
@@ -38897,6 +40243,12 @@
             "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,77%",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Kinzigtal · 86.000 · 15,768",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38912,12 +40264,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 86.000 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Kinzigtal · 86.000 · 15,768",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-kin-2025",
             "location": "PDF-S. 24 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 15,77%",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "8600000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Kinzigtal · 86.000 · 15,768",
             "asOf": "2025-12-31"
           }
         ]
@@ -38936,6 +40305,18 @@
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,38 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 1.071.100 · 13,974",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Karlsruhe · 184.700 · 2,410",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38951,12 +40332,41 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.255.800 EUR / 7.664.800 EUR. Mehrere Geschäftsanteile desselben Inhabers sind einmalig zusammengefasst. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 1.071.100 · 13,974",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Karlsruhe · 184.700 · 2,410",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-ka-2025",
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 16,38 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "125580000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 1.071.100 · 13,974",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Karlsruhe · 184.700 · 2,410",
             "asOf": "2025-12-31"
           }
         ]
@@ -38975,6 +40385,12 @@
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,64 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 208.200 · 10,641",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -38990,12 +40406,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 208.200 EUR / 1.956.600 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 208.200 · 10,641",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p5-ka-2025",
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8, Stuttgart · 10,64 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "20820000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Karlsruhe · 208.200 · 10,641",
             "asOf": "2025-12-31"
           }
         ]
@@ -39053,6 +40486,12 @@
             "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rastatt-Gernsbach · 412.000,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39068,12 +40507,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 412.000 EUR / 1.172.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rastatt-Gernsbach · 412.000,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p6-ra-2025",
             "location": "PDF-S. 23 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 35,14 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "41200000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rastatt-Gernsbach · 412.000,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -39092,6 +40548,12 @@
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 10,11 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Pfullendorf-Meßkirch · 118.500,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39107,12 +40569,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 118.500 EUR / 1.172.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Pfullendorf-Meßkirch · 118.500,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p6-pm-2025",
             "location": "PDF-S. 47 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7, Stuttgart · 10,11 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "11850000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "Sparkasse Pfullendorf-Meßkirch · 118.500,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -39131,6 +40610,18 @@
             "location": "PDF-S. 48 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 24,97",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Pforzheim Calw · 1.272.900 · 16,607",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Pforzheim Calw · 640.800 · 8,360",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39146,12 +40637,41 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.913.700 EUR / 7.664.800 EUR. Mehrere Geschäftsanteile desselben Inhabers sind einmalig zusammengefasst. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Pforzheim Calw · 1.272.900 · 16,607",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Pforzheim Calw · 640.800 · 8,360",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p6-pf-2025",
             "location": "PDF-S. 48 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1, Stuttgart · 24,97",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "191370000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 3",
+            "extract": "3 · Sparkasse Pforzheim Calw · 1.272.900 · 16,607",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Pforzheim Calw · 640.800 · 8,360",
             "asOf": "2025-12-31"
           }
         ]
@@ -39170,6 +40690,12 @@
             "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 14,04 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Wolfach · 76.600 · 14,045",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39185,12 +40711,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 76.600 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Wolfach · 76.600 · 14,045",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p7-wo-2025",
             "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 14,04 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "7660000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Wolfach · 76.600 · 14,045",
             "asOf": "2025-12-31"
           }
         ]
@@ -39248,6 +40791,12 @@
             "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 10,30 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Wiesental · 56.200 · 10,304",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39263,12 +40812,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 56.200 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Wiesental · 56.200 · 10,304",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p7-wi-2025",
             "location": "PDF-S. 45 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 10,30 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "5620000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 7",
+            "extract": "7 · Sparkasse Wiesental · 56.200 · 10,304",
             "asOf": "2025-12-31"
           }
         ]
@@ -39287,6 +40853,12 @@
             "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 10,0 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Sparkasse Tauberfranken · 570.800,00 Euro",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39303,12 +40875,29 @@
       },
       "quotePrecision": 10,
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 570.800 EUR / 5.698.500 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Sparkasse Tauberfranken · 570.800,00 Euro",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p7-ta-2025",
             "location": "PDF-S. 43 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3, Stuttgart · 10,0 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "57080000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Sparkasse Tauberfranken · 570.800,00 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -39327,6 +40916,12 @@
             "location": "PDF-S. 36 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 11,06 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse St. Blasien · 60.300 · 11,056",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -39342,12 +40937,29 @@
         ]
       },
       "note": {
-        "value": "Kapitalanteil laut Anteilsbesitz am Bilanzstichtag 31.12.2025; separat datierte Eigenkapital- und Ergebniswerte der Beteiligungsgesellschaft gelten nicht für die Kapitalquote.",
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 60.300 EUR / 545.400 EUR. Bankeigener Originalabschluss zum 31.12.2025 bestätigt die publizierte Kapitalquote innerhalb der Rundungsgenauigkeit.",
         "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse St. Blasien · 60.300 · 11,056",
+            "asOf": "2025-12-31"
+          },
           {
             "source": "bw-p7-sb-2025",
             "location": "PDF-S. 36 · Anhang, Beteiligungen, Höhe des Kapitalanteils",
             "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10, Stuttgart · 11,06 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "6030000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "S. 2 (PDF-S. 2) · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse St. Blasien · 60.300 · 11,056",
             "asOf": "2025-12-31"
           }
         ]
@@ -39371,12 +40983,24 @@
       },
       "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
       "note": {
-        "value": "2/26.771 vinkulierte Stückaktien; gedruckt 0,007 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "value": "2/26.771 vinkulierte Stückaktien; gedruckt 0,007 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen. Der Nenner 26.771 stammt aus der Summe der Aktionärstabelle; abweichend nennt der Fließtext 26.711.",
         "evidence": [
           {
             "source": "bw-sv-leben-2025",
             "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
             "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,007",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Aktionärstabelle, Summe",
+            "extract": "26.771 · 100,000",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Gezeichnetes Kapital",
+            "extract": "Das Gezeichnete Kapital setzte sich unverändert zum Vorjahr aus 26.711 auf den Namen lautende vinkulierte Stückaktien ohne Nennwert zusammen.",
             "asOf": "2025-12-31"
           }
         ]
@@ -39400,12 +41024,24 @@
       },
       "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
       "note": {
-        "value": "1/26.771 vinkulierte Stückaktien; gedruckt 0,004 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "value": "1/26.771 vinkulierte Stückaktien; gedruckt 0,004 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen. Der Nenner 26.771 stammt aus der Summe der Aktionärstabelle; abweichend nennt der Fließtext 26.711.",
         "evidence": [
           {
             "source": "bw-sv-leben-2025",
             "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
             "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,004",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Aktionärstabelle, Summe",
+            "extract": "26.771 · 100,000",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Gezeichnetes Kapital",
+            "extract": "Das Gezeichnete Kapital setzte sich unverändert zum Vorjahr aus 26.711 auf den Namen lautende vinkulierte Stückaktien ohne Nennwert zusammen.",
             "asOf": "2025-12-31"
           }
         ]
@@ -39429,12 +41065,24 @@
       },
       "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
       "note": {
-        "value": "2/9.502.641 vinkulierte Stückaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "value": "2/9.502.641 vinkulierte Namensaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
         "evidence": [
           {
             "source": "bw-sv-gebaeude-2025",
             "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
             "extract": "Sparkassenverband Baden-Württemberg · 2 · 0,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Aktionärstabelle, Summe",
+            "extract": "9.502.641 · 100,0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Eingefordertes Kapital",
+            "extract": "Das eingeforderte Kapital ist in 9.502.641 vinkulierte Namensaktien eingeteilt und wird zum Bilanzstichtag wie folgt gehalten:",
             "asOf": "2025-12-31"
           }
         ]
@@ -39458,12 +41106,1186 @@
       },
       "open": "Exakter Aktienbruch belegt; das Datenformat unterstützt Kapitalquoten nur in ganzen Basispunkten, nicht diesen Bruch.",
       "note": {
-        "value": "1/9.502.641 vinkulierte Stückaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
+        "value": "1/9.502.641 vinkulierte Namensaktien; gedruckt 0,00 %. Keine Rundung eines positiven Anteils auf Null, kein Zusammenrechnen mit mittelbaren Anteilen.",
         "evidence": [
           {
             "source": "bw-sv-gebaeude-2025",
             "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
             "extract": "Sparkassen- und Giroverband Hessen-Thüringen · 1 · 0,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Aktionärstabelle, Summe",
+            "extract": "9.502.641 · 100,0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Eingefordertes Kapital",
+            "extract": "Das eingeforderte Kapital ist in 9.502.641 vinkulierte Namensaktien eingeteilt und wird zum Bilanzstichtag wie folgt gehalten:",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ludwigsburg-svb-versicherungsbeteiligung-nr-1",
+      "source": "kreissparkasse-ludwigsburg",
+      "target": "svb-versicherungsbeteiligung-nr-1",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Ludwigsburg · 1.848.600 · 24,118",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "184860000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Ludwigsburg · 1.848.600 · 24,118",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.848.600 EUR / 7.664.800 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-1",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Kreissparkasse Ludwigsburg · 1.848.600 · 24,118",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-tuttlingen-svb-versicherungsbeteiligung-nr-5",
+      "source": "kreissparkasse-tuttlingen",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Tuttlingen · 497.500 · 11,702",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "49750000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Tuttlingen · 497.500 · 11,702",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 497.500 EUR / 4.251.200 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 2",
+            "extract": "2 · Kreissparkasse Tuttlingen · 497.500 · 11,702",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schwarzwald-baar-svb-versicherungsbeteiligung-nr-5",
+      "source": "sparkasse-schwarzwald-baar",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Schwarzwald-Baar · 464.700 · 10,931",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Schwarzwald-Baar · 55.400 · 1,303",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "52010000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Schwarzwald-Baar · 464.700 · 10,931",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Schwarzwald-Baar · 55.400 · 1,303",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 520.100 EUR / 4.251.200 EUR. Mehrere Geschäftsanteile desselben Inhabers sind einmalig zusammengefasst.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Schwarzwald-Baar · 464.700 · 10,931",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 5",
+            "extract": "5 · Sparkasse Schwarzwald-Baar · 55.400 · 1,303",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-schwaebisch-hall-crailsheim-svb-versicherungsbeteiligung-nr-5",
+      "source": "sparkasse-schwaebisch-hall-crailsheim",
+      "target": "svb-versicherungsbeteiligung-nr-5",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Schwäbisch Hall-Crailsheim · 461.500 · 10,856",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "46150000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Schwäbisch Hall-Crailsheim · 461.500 · 10,856",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2019-02-27, aufgenommen 2019-03-19. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 461.500 EUR / 4.251.200 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-5",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 6",
+            "extract": "6 · Sparkasse Schwäbisch Hall-Crailsheim · 461.500 · 10,856",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-staufen-breisach-svb-versicherungsbeteiligung-nr-8",
+      "source": "sparkasse-staufen-breisach",
+      "target": "svb-versicherungsbeteiligung-nr-8",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Staufen - Breisach · 229.500 · 11,729",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "22950000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Staufen - Breisach · 229.500 · 11,729",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-15. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 229.500 EUR / 1.956.600 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-8",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 4",
+            "extract": "4 · Sparkasse Staufen - Breisach · 229.500 · 11,729",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bezirkssparkasse-reichenau-svb-versicherungsbeteiligung-nr-10",
+      "source": "bezirkssparkasse-reichenau",
+      "target": "svb-versicherungsbeteiligung-nr-10",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Bezirkssparkasse Reichenau · 92.000 · 16,869",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "9200000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Bezirkssparkasse Reichenau · 92.000 · 16,869",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2023-02-02, aufgenommen 2023-02-13. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 92.000 EUR / 545.400 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-10",
+            "location": "PDF-S. 1 · Gesellschafterliste, lfd. Nr. 1",
+            "extract": "1 · Bezirkssparkasse Reichenau · 92.000 · 16,869",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-esslingen-nuertingen-svb-versicherungsbeteiligung-nr-2",
+      "source": "kreissparkasse-esslingen-nuertingen",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Esslingen-Nürtingen · 1.800.100,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "180010000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Esslingen-Nürtingen · 1.800.100,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.800.100 EUR / 7.677.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Kreissparkasse Esslingen-Nürtingen · 1.800.100,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-waiblingen-svb-versicherungsbeteiligung-nr-2",
+      "source": "kreissparkasse-waiblingen",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Kreissparkasse Waiblingen · 1.523.200,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "152320000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Kreissparkasse Waiblingen · 1.523.200,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.523.200 EUR / 7.677.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Kreissparkasse Waiblingen · 1.523.200,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ostalb-svb-versicherungsbeteiligung-nr-2",
+      "source": "kreissparkasse-ostalb",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Kreissparkasse Ostalb · 1.121.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "112130000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Kreissparkasse Ostalb · 1.121.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.121.300 EUR / 7.677.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Kreissparkasse Ostalb · 1.121.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-ulm-svb-versicherungsbeteiligung-nr-2",
+      "source": "sparkasse-ulm",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Ulm · 1.101.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "110150000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Ulm · 1.101.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.101.500 EUR / 7.677.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "Sparkasse Ulm · 1.101.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kreissparkasse-ravensburg-svb-versicherungsbeteiligung-nr-2",
+      "source": "kreissparkasse-ravensburg",
+      "target": "svb-versicherungsbeteiligung-nr-2",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Kreissparkasse Ravensburg · 964.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "96490000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Kreissparkasse Ravensburg · 964.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 964.900 EUR / 7.677.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-2",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "Kreissparkasse Ravensburg · 964.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-rhein-neckar-nord-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-rhein-neckar-nord",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rhein Neckar Nord · 1.330.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "133090000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rhein Neckar Nord · 1.330.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.330.900 EUR / 5.698.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkasse Rhein Neckar Nord · 1.330.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-offenburg-ortenau-svb-versicherungsbeteiligung-nr-3",
+      "source": "sparkasse-offenburg-ortenau",
+      "target": "svb-versicherungsbeteiligung-nr-3",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Offenburg/Ortenau · 852.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "85230000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Offenburg/Ortenau · 852.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 852.300 EUR / 5.698.500 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-3",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Offenburg/Ortenau · 852.300,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-zollernalb-svb-versicherungsbeteiligung-nr-4",
+      "source": "sparkasse-zollernalb",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Zollernalb · 732.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "73280000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Zollernalb · 732.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 732.800 EUR / 4.534.900 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Zollernalb · 732.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-10-svb-versicherungsbeteiligung-nr-4",
+      "source": "svb-versicherungsbeteiligung-nr-10",
+      "target": "svb-versicherungsbeteiligung-nr-4",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 · 544.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "54490000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 · 544.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 544.900 EUR / 4.534.900 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-4",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 10 · 544.900,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-7-svb-versicherungsbeteiligung-nr-6",
+      "source": "svb-versicherungsbeteiligung-nr-7",
+      "target": "svb-versicherungsbeteiligung-nr-6",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 · 1.172.000,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "117200000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 · 1.172.000,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.172.000 EUR / 4.238.200 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 7 · 1.172.000,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-8-svb-versicherungsbeteiligung-nr-6",
+      "source": "svb-versicherungsbeteiligung-nr-8",
+      "target": "svb-versicherungsbeteiligung-nr-6",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 · 1.956.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "195640000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 · 1.956.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.956.400 EUR / 4.238.200 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 8 · 1.956.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-9-svb-versicherungsbeteiligung-nr-6",
+      "source": "svb-versicherungsbeteiligung-nr-9",
+      "target": "svb-versicherungsbeteiligung-nr-6",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "110980000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 1.109.800 EUR / 4.238.200 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-6",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hohenzollerische-landesbank-kreissparkasse-sigmaringen-svb-versicherungsbeteiligung-nr-7",
+      "source": "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+      "target": "svb-versicherungsbeteiligung-nr-7",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen · 386.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "38640000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen · 386.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 386.400 EUR / 1.172.400 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "Hohenzollerische Landesbank Kreissparkasse Sigmaringen · 386.400,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkasse-hohenlohekreis-svb-versicherungsbeteiligung-nr-7",
+      "source": "sparkasse-hohenlohekreis",
+      "target": "svb-versicherungsbeteiligung-nr-7",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Hohenlohekreis · 255.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "25550000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Hohenlohekreis · 255.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 14.10.2013. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 255.500 EUR / 1.172.400 EUR.",
+        "evidence": [
+          {
+            "source": "bw-sv-register-7",
+            "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "Sparkasse Hohenlohekreis · 255.500,00 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svbw-sv-bw-beteiligungen",
+      "source": "svbw",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "2560000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 25.600 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 0,075094 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-1-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-1",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 · 7.664.800 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "766480000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 · 7.664.800 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 7.664.800 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 22,483551 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 · 7.664.800 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-2-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-2",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 · 7.677.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "767750000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 · 7.677.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 7.677.500 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 22,520805 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 · 7.677.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-3-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-3",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 · 5.698.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "569850000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 · 5.698.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 5.698.500 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 16,715703 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 · 5.698.500 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-4-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-4",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 · 4.534.900 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "453490000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 · 4.534.900 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 4.534.900 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 13,302455 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 · 4.534.900 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-5-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-5",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 · 4.251.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "425120000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 · 4.251.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 4.251.200 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 12,470263 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 · 4.251.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-versicherungsbeteiligung-nr-6-sv-bw-beteiligungen",
+      "source": "svb-versicherungsbeteiligung-nr-6",
+      "target": "sv-bw-beteiligungen",
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "423820000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Nominaler Geschäftsanteil gemäß zuletzt im amtlichen Registerordner verfügbaren Gesellschafterliste. Liste vom 2002-12-03, Aufnahmedatum unbekannt; elektronisch eingegangen 02.05.2012. Abgleich am 29.12.2026: keine jüngere Gesellschafterliste verfügbar. Summe der nominalen Geschäftsanteile 4.238.200 EUR / 34.090.700 EUR. Formelle Kapitalquote, keine Aussage über Gewinnbezugs-/Stimmrechte; ältere Angaben der Beteiligungsgesellschaften sind mit dem Nominalnenner teilweise nicht deckungsgleich. Berechneter nominaler Anteil: 12,432130 % (keine veröffentlichte Quote).",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
             "asOf": "2025-12-31"
           }
         ]
@@ -40070,6 +42892,116 @@
           "source": "bw-mmv-2025",
           "location": "S. 35 (PDF-S. 35) · Anhang, Nr. 1 Allgemeines",
           "extract": "Die MMV Bank GmbH (MMV Bank), eingetragen im Handelsregister, Amtsgericht Koblenz, HRB 1200, ist ein Kreditinstitut gem. § 1 Abs. 1 KWG.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Baden-Württemberg",
+      "group": "SV SparkassenVersicherung – Träger und zwischengeschaltete SVB-GmbHs",
+      "relationship": "Unmittelbare formelle Kapitalbeteiligungen; stichtagsbezogene Einzelquoten",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "50 SVBW-Sparkassen, SVBW, zehn SVB-GmbHs, SBBW und bestehende SV-Rechtsträger",
+      "reason": "56 belegte unmittelbare Bankpositionen aus 50 Sparkassen; 50 mit nominalen Registerbeträgen; neun SVB- und SBBW-Gesellschafterlisten amtlich eingesehen. Nr. 9 Originalabruf gescheitert, sechs 2025er Bankquoten belegt; verbleibender Bankanteil und wirtschaftliche Bezugsrechte sowie exakte kleine Versichereraktienquoten offen. SBBW-Profil in Aktivierungsphase zu ergänzen.",
+      "institutions": [
+        "svbw",
+        "sgvht",
+        "svrp",
+        "sv-bw-beteiligungen",
+        "sv-holding-stuttgart",
+        "sv-gebaeude",
+        "sv-leben",
+        "svb-versicherungsbeteiligung-nr-1",
+        "svb-versicherungsbeteiligung-nr-2",
+        "svb-versicherungsbeteiligung-nr-3",
+        "svb-versicherungsbeteiligung-nr-4",
+        "svb-versicherungsbeteiligung-nr-5",
+        "svb-versicherungsbeteiligung-nr-6",
+        "svb-versicherungsbeteiligung-nr-7",
+        "svb-versicherungsbeteiligung-nr-8",
+        "svb-versicherungsbeteiligung-nr-9",
+        "svb-versicherungsbeteiligung-nr-10",
+        "bezirkssparkasse-reichenau",
+        "hohenzollerische-landesbank-kreissparkasse-sigmaringen",
+        "kreissparkasse-biberach",
+        "kreissparkasse-boeblingen",
+        "kreissparkasse-esslingen-nuertingen",
+        "kreissparkasse-freudenstadt",
+        "kreissparkasse-goeppingen",
+        "kreissparkasse-heidenheim",
+        "kreissparkasse-heilbronn",
+        "kreissparkasse-ludwigsburg",
+        "kreissparkasse-ostalb",
+        "kreissparkasse-ravensburg",
+        "kreissparkasse-reutlingen",
+        "kreissparkasse-rottweil",
+        "kreissparkasse-tuebingen",
+        "kreissparkasse-tuttlingen",
+        "kreissparkasse-waiblingen",
+        "sparkasse-baden-baden-gaggenau",
+        "sparkasse-bodensee",
+        "sparkasse-bonndorf-stuehlingen",
+        "sparkasse-buehl",
+        "sparkasse-engen-gottmadingen",
+        "sparkasse-freiburg-noerdlicher-breisgau",
+        "sparkasse-hanauerland",
+        "sparkasse-hegau-bodensee",
+        "sparkasse-heidelberg",
+        "sparkasse-hochrhein",
+        "sparkasse-hochschwarzwald",
+        "sparkasse-hohenlohekreis",
+        "sparkasse-karlsruhe",
+        "sparkasse-kinzigtal",
+        "sparkasse-kraichgau",
+        "sparkasse-loerrach-rheinfelden",
+        "sparkasse-markgraeflerland",
+        "sparkasse-neckartal-odenwald",
+        "sparkasse-offenburg-ortenau",
+        "sparkasse-pforzheim-calw",
+        "sparkasse-pfullendorf-messkirch",
+        "sparkasse-rastatt-gernsbach",
+        "sparkasse-rhein-neckar-nord",
+        "sparkasse-salem-heiligenberg",
+        "sparkasse-schwaebisch-hall-crailsheim",
+        "sparkasse-schwarzwald-baar",
+        "sparkasse-st-blasien",
+        "sparkasse-staufen-breisach",
+        "sparkasse-tauberfranken",
+        "sparkasse-ulm",
+        "sparkasse-wiesental",
+        "sparkasse-wolfach",
+        "sparkasse-zollernalb"
+      ],
+      "evidence": [
+        {
+          "source": "bw-sv-register-sbbw",
+          "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+          "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-register-6",
+          "location": "S. 4 (PDF-S. 5) · Gesellschafterliste, Tabellenzeile 3",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 9 · 1.109.800,00 Euro",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bw-sv-register-sbbw",
+          "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+          "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
           "asOf": "2025-12-31"
         }
       ]
