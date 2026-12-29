@@ -25,6 +25,8 @@ export async function witness(page: Page) {
     const draw = prototype.drawImage;
     const clear = prototype.clearRect;
     const frames = new WeakMap<HTMLCanvasElement, Painted[]>();
+    // A clear begins a frame. Only the real upper canvas is witnessed;
+    // a sprite or the lower layer never enters this map.
     const upper = (canvas: HTMLCanvasElement) =>
       canvas === document.querySelector(".viewport canvas:last-of-type");
     prototype.clearRect = function (...args) {
@@ -36,7 +38,11 @@ export async function witness(page: Page) {
       ...args: unknown[]
     ) {
       Reflect.apply(draw, this, args);
-      if (!upper(this.canvas) || args.length !== 5 || this.globalAlpha <= 0)
+      if (
+        !frames.has(this.canvas) ||
+        args.length !== 5 ||
+        this.globalAlpha <= 0
+      )
         return;
       const [, x, y, w, h] = args as number[];
       if (w <= 0 || h <= 0) return;
@@ -67,14 +73,16 @@ export async function witness(page: Page) {
   });
 }
 
+const modelAt = (page: Page) =>
+  new URL(page.url()).searchParams.get("datenstand") === "nordlb-2025-12-31"
+    ? reference
+    : atlas;
+
 /** Geometry only. A remote production page retains its real DOM oracle. */
 export async function stars(page: Page): Promise<Map<string, Point>> {
   if (process.env.ATLAS_URL) return places(page);
   await settled(page);
-  const model =
-    new URL(page.url()).searchParams.get("datenstand") === "nordlb-2025-12-31"
-      ? reference
-      : atlas;
+  const model = modelAt(page);
   const entries = model.graph.institutions.map(({ id, short }) => ({
     id,
     short,
@@ -120,7 +128,16 @@ export async function star(page: Page, name: string) {
         zoom: window.atlasPicture!.zoom(),
       };
     }, at);
-    console.log("Anchor", name, at, diagnostic);
+    const named = modelAt(page).graph.institutions.find(
+      (n) => n.short === name,
+    );
+    console.log("Anchor", {
+      name,
+      id: named?.id,
+      at,
+      ...diagnostic,
+      match: diagnostic.hit === named?.id ? "exact" : "nearby or no hit",
+    });
   }
   return at;
 }
