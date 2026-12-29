@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing und P4a SaarLB/S-Kreditpartner",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -240,6 +240,72 @@
       "title": "Unser Geschäftsjahr 2025",
       "publisher": "S-Kreditpartner GmbH",
       "url": "https://journal.skplab.de/wp-content/uploads/2026/06/Geschaeftsjahr-2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dsv-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "Deutscher Sparkassen Verlag GmbH",
+      "url": "https://www.dsv-gruppe.de/content/dam/www-dsv/konzernkommunikation/newsroom/geschaeftsberichte/DSV-Gruppe_Gesch%C3%A4ftsbericht_2025_web_final.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-siz-gb-2025",
+      "title": "Geschäftsbericht 2025",
+      "publisher": "SIZ GmbH",
+      "url": "https://www.siz.de/fileadmin/siz-redaktion/News-Images/SIZ_Geschaeftsbericht_2025.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2025-12-31",
+      "to": "2025-12-31"
+    },
+    {
+      "id": "verbund-sms-impressum",
+      "title": "Impressum",
+      "publisher": "S-Management Services GmbH",
+      "url": "https://www.s-management-services.de/impressum",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-sr-taetigkeitsbericht-2025",
+      "title": "Tätigkeitsbericht 2025",
+      "publisher": "S Rating und Risikosysteme GmbH",
+      "url": "https://www.s-rating-risikosysteme.de/export/sites/srating/.galleries/downloads/SR-Taetigkeitsbericht-25.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-sr-unternehmen",
+      "title": "Unser Unternehmen",
+      "publisher": "S Rating und Risikosysteme GmbH",
+      "url": "https://www.s-rating-risikosysteme.de/ueber-uns/unser-unternehmen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-sam-ueber-uns",
+      "title": "Über uns",
+      "publisher": "S Auslagerungsmanagement GmbH",
+      "url": "https://s-am.de/ueber-uns/",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -1039,7 +1105,9 @@
           }
         ]
       },
-      "aliases": ["IZB Soft Verwaltungs-GmbH"]
+      "aliases": [
+        "IZB Soft Verwaltungs-GmbH"
+      ]
     },
     {
       "id": "si-bw-kg",
@@ -1894,6 +1962,406 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "dsv",
+      "short": "DSV",
+      "name": "Deutscher Sparkassen Verlag GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+          "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deutscher Sparkassen Verlag Gesellschaft mit beschränkter Haftung, Stuttgart 4) · 2,70",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 40–41 (PDF-S. 21) · Grundlagen des Konzerns",
+          "extract": "Der Konzern Deutscher Sparkassen Verlag (DSV-Gruppe) besteht aus dem Mutterunternehmen Deutscher Sparkassen Verlag GmbH (DSV)",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 39 (PDF-S. 20) · DSV-Gesellschafterstruktur",
+          "extract": "* Indirekt beteiligt über NBV Beteiligungs-GmbH",
+          "asOf": "2026-09-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+            "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+            "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentraler Verbunddienstleister und Holding der DSV-Gruppe",
+        "evidence": [
+          {
+            "source": "verbund-dsv-gb-2025",
+            "location": "S. 40–41 (PDF-S. 21) · Grundlagen des Konzerns",
+            "extract": "Der Konzern Deutscher Sparkassen Verlag (DSV-Gruppe) besteht aus dem Mutterunternehmen Deutscher Sparkassen Verlag GmbH (DSV)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "3299993000",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+            "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominalkapital",
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+            "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siz",
+      "short": "SIZ",
+      "name": "SIZ GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 29 (PDF-S. 29) · Impressum",
+          "extract": "SIZ GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+          "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+          "extract": "Eigene Anteile · -34.375,00 · -34.375,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+          "extract": "Eingefordertes Kapital · 3.035.625,00 · 3.035.625,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+          "extract": "SIZ GmbH"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 29 (PDF-S. 29) · Impressum",
+            "extract": "SIZ GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Bonn",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 4 (PDF-S. 4) · Unternehmen",
+            "extract": "Mit unseren Geschäftsstellen in Bonn (Firmensitz)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentraler Dienstleister für IT-Sicherheit, Compliance, Revision, Zahlungsverkehr und Standards",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Schwerpunkte sind die Themen Compliance-Services, Informationssicherheit, Datenschutz, Revision sowie Standards und Services im Bereich Payment.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "capital": {
+        "value": "307000000",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+            "extract": "Gezeichnetes Kapital · 3.070.000,00 · 3.070.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Nominalkapital",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+            "extract": "Gezeichnetes Kapital · 3.070.000,00 · 3.070.000,00",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-management-services",
+      "short": "S-Management Services",
+      "name": "S-Management Services GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+          "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "S-Management Services GmbH · 100 %",
+          "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "SIZ GmbH · 6,38 %",
+          "asOf": "2026-09-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "verbund-sms-impressum",
+            "location": "Sitz der Gesellschaft",
+            "extract": "Stuttgart"
+          }
+        ]
+      },
+      "function": {
+        "value": "DSV-Tochtergesellschaft und Beteiligungsinhaberin an SIZ",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "s-rating",
+      "short": "S Rating",
+      "name": "S Rating und Risikosysteme GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-sr-taetigkeitsbericht-2025",
+          "location": "S. 91 (PDF-S. 91) · Impressum",
+          "extract": "S Rating und Risikosysteme GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S Rating und Risikosysteme GmbH, Berlin 4) · 2,56",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-sr-unternehmen",
+          "location": "Unser Unternehmen",
+          "extract": "Seit 2021 sind die regionalen Sparkassen- und Giroverbände die Gesellschafter der SR."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-sr-taetigkeitsbericht-2025",
+            "location": "S. 91 (PDF-S. 91) · Impressum",
+            "extract": "S Rating und Risikosysteme GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "verbund-sr-taetigkeitsbericht-2025",
+            "location": "S. 91 (PDF-S. 91) · Impressum",
+            "extract": "Leipziger Straße 51, 10117 Berlin",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Risikomanagement und Banksteuerung der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-sr-unternehmen",
+            "location": "Unser Unternehmen",
+            "extract": "Wir stellen für die genannten Themen Verfahren, Produkte und Leistungen für das Risikomanagement und die Vertriebssteuerung zur Verfügung"
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "s-auslagerungsmanagement",
+      "short": "S Auslagerungsmanagement",
+      "name": "S Auslagerungsmanagement GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S Auslagerungsmanagement GmbH, Potsdam 4) · 2,54",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Über uns",
+          "extract": "Die S-AM GmbH wurde im Oktober 2023 mit Geschäftssitz in Potsdam gegründet."
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Gesellschafter der S-AM GmbH sind alle Regionalverbände der Sparkassen-Finanzgruppe."
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S Auslagerungsmanagement GmbH, Potsdam 4) · 2,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S Auslagerungsmanagement GmbH, Potsdam 4) · 2,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Auslagerungsmanagement und Dienstleistersteuerung der Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-sam-ueber-uns",
+            "location": "Über uns",
+            "extract": "Die S Auslagerungsmanagement GmbH (S-AM GmbH) übernimmt für die Sparkassen die zentrale Steuerung und Überwachung der Auslagerungen an die Verbunddienstleister gemäß AT 9 MaRisk und DORA."
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "siz-service",
+      "short": "SIZ Service",
+      "name": "SIZ Service GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
+          "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
+            "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrale Schadensabwicklung im Kartenbereich und Telefonielösungen",
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
+            "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "structure": "vollständig"
     }
   ],
   "relationships": [
@@ -3281,6 +3749,788 @@
         "evidence": []
       },
       "open": "SKP bestätigt im Bericht 2025 die Konzernzugehörigkeit und bezeichnet SKP Re am 31.12.2025 als Tochterunternehmung. Der unmittelbare Rechtsinhaber und die genaue Kapitalquote sind damit nicht nachgewiesen."
+    },
+    {
+      "id": "bsk1818-dsv",
+      "source": "bsk1818",
+      "target": "dsv",
+      "context": [],
+      "quote": {
+        "value": 270,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "Deutscher Sparkassen Verlag Gesellschaft mit beschränkter Haftung, Stuttgart 4) · 2,70",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svb-dsv",
+      "source": "svb",
+      "target": "dsv",
+      "context": [],
+      "quote": {
+        "value": 541,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+            "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbbw-dsv",
+      "source": "lbbw",
+      "target": "dsv",
+      "context": [],
+      "quote": {
+        "value": 811,
+        "evidence": [
+          {
+            "source": "lbbw-hgb2025",
+            "location": "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 180",
+            "extract": "Deutscher Sparkassen Verlag GmbH7, 29 · Stuttgart · 8,11",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-dsv",
+      "source": "helaba",
+      "target": "dsv",
+      "context": [],
+      "quote": {
+        "value": 541,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anhang · Nr. 46 · PDF-S. 103",
+            "extract": "46 Deutscher Sparkassen Verlag Gesellschaft mit beschränkter Haftung, Stuttgart · 5,41 · 5,41",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-dsv",
+      "source": "hsgv",
+      "target": "dsv",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbare HSGV-Quote am Stichtag nicht beziffert.",
+      "note": {
+        "value": "HSGV hält für seine Mitgliedssparkassen.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dsv-s-management-services",
+      "source": "dsv",
+      "target": "s-management-services",
+      "context": [
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+          "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "S-Management Services GmbH · 100 %",
+          "asOf": "2026-09-01"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "DSV-Tochterstellung in SIZ-Geschäftsbericht 2025 belegt, genaue unmittelbare Rechtsbeziehung zum Stichtag nicht ausdrücklich; DSV-Struktur Stand 01.09.2026 nennt 100 %."
+    },
+    {
+      "id": "bayernlb-siz",
+      "source": "bayernlb",
+      "target": "siz",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "by-bayernlb-einzel-2025",
+            "location": "PDF-S. 437 · Anteilsbesitz",
+            "extract": "SIZ GmbH, Bonn · direkt · 5,0 · 7.065 · 451",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Bayerische Landesbank Girozentrale"
+          }
+        ]
+      },
+      "quotePrecision": 10
+    },
+    {
+      "id": "dekabank-siz",
+      "source": "dekabank",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "DekaBank Deutsche Girozentrale"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "deutsche-leasing-kg-siz",
+      "source": "deutsche-leasing-kg",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Deutsche Sparkassen Leasing AG & Co. KG"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "finanz-informatik-siz",
+      "source": "finanz-informatik",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Finanz Informatik GmbH & Co. KG"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "hsgv-siz",
+      "source": "hsgv",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "an der SIZ GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Hanseatischer Sparkassen- und Giroverband"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht.",
+      "note": {
+        "value": "HSGV hält für seine Mitgliedssparkassen.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "an der SIZ GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Hanseatischer Sparkassen- und Giroverband"
+          }
+        ]
+      }
+    },
+    {
+      "id": "helaba-siz",
+      "source": "helaba",
+      "target": "siz",
+      "context": [],
+      "quote": {
+        "value": 532,
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "Anhang · Nr. 214 · PDF-S. 110",
+            "extract": "214 SIZ GmbH, Bonn · 5,32 · 5,32 · 7,1 · 451 · €",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Landesbank Hessen-Thüringen Girozentrale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lbs-nordwest-siz",
+      "source": "lbs-nordwest",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "LBS Landesbausparkasse NordWest"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "nordlb-siz",
+      "source": "nordlb",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Norddeutsche Landesbank-Girozentrale"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "osv-siz",
+      "source": "osv",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Ostdeutscher Sparkassenverband (OSV)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "rsgv-siz",
+      "source": "rsgv",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Rheinischer Sparkassen- und Giroverband (RSGV)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "s-management-services-siz",
+      "source": "s-management-services",
+      "target": "siz",
+      "context": [
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "SIZ GmbH · 6,38 %",
+          "asOf": "2026-09-01"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "sgvht-siz",
+      "source": "sgvht",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassen- und Giroverband Hessen-Thüringen (SGVHT)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "sparkasse-hannover-siz",
+      "source": "sparkasse-hannover",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkasse Hannover"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "svbw-siz",
+      "source": "svbw",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Baden-Württemberg (SVBW)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "svb-siz",
+      "source": "svb",
+      "target": "siz",
+      "context": [],
+      "quote": {
+        "value": 500,
+        "evidence": [
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
+            "extract": "SIZ GmbH, Bonn · 3.070.000,00 · 5,00",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Bayern (SVB)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "svn-siz",
+      "source": "svn",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Niedersachsen (SVN)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "svrp-siz",
+      "source": "svrp",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Rheinland-Pfalz (SVRP)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "svsaar-siz",
+      "source": "svsaar",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Saar (SVSaar)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "svwl-siz",
+      "source": "svwl",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Sparkassenverband Westfalen-Lippe (SVWL)"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "stadtsparkasse-muenchen-siz",
+      "source": "stadtsparkasse-muenchen",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "Stadtsparkasse München"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "voev-rueck-siz",
+      "source": "voev-rueck",
+      "target": "siz",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+            "extract": "VöV Rückversicherung"
+          },
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+            "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Einzelquote zum 31.12.2025 nicht veröffentlicht."
+    },
+    {
+      "id": "bsk1818-s-rating",
+      "source": "bsk1818",
+      "target": "s-rating",
+      "context": [],
+      "quote": {
+        "value": 256,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S Rating und Risikosysteme GmbH, Berlin 4) · 2,56",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-s-rating",
+      "source": "hsgv",
+      "target": "s-rating",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der -Rating und Risikosysteme GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbare HSGV-Quote am Stichtag nicht beziffert.",
+      "note": {
+        "value": "HSGV hält für seine Mitgliedssparkassen.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "der -Rating und Risikosysteme GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bsk1818-s-auslagerungsmanagement",
+      "source": "bsk1818",
+      "target": "s-auslagerungsmanagement",
+      "context": [],
+      "quote": {
+        "value": 254,
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+            "extract": "S Auslagerungsmanagement GmbH, Potsdam 4) · 2,54",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsgv-s-auslagerungsmanagement",
+      "source": "hsgv",
+      "target": "s-auslagerungsmanagement",
+      "context": [],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "sowie der -Auslagerungsmanagement GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Unmittelbare HSGV-Quote am Stichtag nicht beziffert.",
+      "note": {
+        "value": "HSGV hält für seine Mitgliedssparkassen.",
+        "evidence": [
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "sowie der -Auslagerungsmanagement GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "hsgv-jahresbericht-2025",
+            "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+            "extract": "Er hält für seine Mitgliedssparkassen unterschiedliche Beteiligungen an Unternehmen der -Finanzgruppe.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "siz-siz-service",
+      "source": "siz",
+      "target": "siz-service",
+      "context": [],
+      "quote": {
+        "value": 10000,
+        "evidence": [
+          {
+            "source": "verbund-siz-gb-2025",
+            "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
+            "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
     }
   ],
   "coverage": [
@@ -3733,6 +4983,163 @@
           "source": "sl-sip-saarlb",
           "location": "Individuell. Kreativ. Lösungsorientiert.",
           "extract": "Die S-International Saar Pfalz ist ein Tochterunternehmen der SaarLB, den Sparkassen Saarbrücken, Kaiserslautern, Neunkirchen, Saarpfalz, Kusel, Donnersberg, Birkenfeld und St. Wendel sowie der Landesbank Hessen-Thüringen."
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "DSV und SIZ",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "DSV Geschäftsbericht 2025, SIZ Geschäftsbericht 2025, Beteiligungslisten BSK, SVB, LBBW, Helaba, BayernLB, HSGV 2025",
+      "reason": "DSV vier Einzelquoten und weitere unbezifferte HSGV-Beziehung; publizierte DSV-Struktur nach Stichtag ohne weitere aktuelle Quoten. SIZ-Liste 21 externe Namen plus SIZ selbst, in Übereinstimmung mit Lagebericht; drei 2025er Einzelquoten, weitere offen. Eigene Anteile im Kontext. S-Management Services als Zwischengesellschaft; direkte 100 % DSV nur für Nachstichtag belegt. SIZ Service als 100%ige Tochter mit zentraler Karten-Schadensabwicklung aus dem eigenen Geschäftsbericht aufgenommen.",
+      "institutions": [
+        "dsv",
+        "siz",
+        "s-management-services",
+        "nbv",
+        "bsk1818",
+        "svb",
+        "lbbw",
+        "helaba",
+        "hsgv",
+        "bayernlb",
+        "siz-service"
+      ],
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "Deutscher Sparkassen Verlag Gesellschaft mit beschränkter Haftung, Stuttgart 4) · 2,70",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Beteiligung im Tagungszentrum der Sparkassenakademie Bayern (HH011)",
+          "extract": "Deutscher Sparkassen Verlag GmbH, Stuttgart · 32.999.930,00 · 5,41",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "lbbw-hgb2025",
+          "location": "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 180",
+          "extract": "Deutscher Sparkassen Verlag GmbH7, 29 · Stuttgart · 8,11",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "helaba-bericht-2025",
+          "location": "Anhang · Nr. 46 · PDF-S. 103",
+          "extract": "46 Deutscher Sparkassen Verlag Gesellschaft mit beschränkter Haftung, Stuttgart · 5,41 · 5,41",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+          "extract": "Zum 31. Dezember 2025 sind dies Beteiligungen an der Deutsche Sparkassen Verlag GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 5 (PDF-S. 5) · Lagebericht · Grundlagen des Unternehmens",
+          "extract": "Den Gesellschafterkreis bilden 21 Unternehmen der Sparkassen-Finanzgruppe, darüber hinaus hält die Gesellschaft eigene Anteile.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+          "extract": "Gezeichnetes Kapital · 3.070.000,00 · 3.070.000,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+          "extract": "Eigene Anteile · -34.375,00 · -34.375,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 13 (PDF-S. 13) · Bilanz · Passiva (in Euro)",
+          "extract": "Eingefordertes Kapital · 3.035.625,00 · 3.035.625,00",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+          "extract": "SIZ GmbH"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 18 (PDF-S. 18) · Gesellschafter",
+          "extract": "S-Management Services GmbH (DSV-Tochtergesellschaft)"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "S-Management Services GmbH · 100 %",
+          "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-dsv-gb-2025",
+          "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
+          "extract": "SIZ GmbH · 6,38 %",
+          "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-siz-gb-2025",
+          "location": "S. 4 (PDF-S. 4) · Unternehmensprofil",
+          "extract": "Die SIZ Service GmbH als 100%ige Tochter vermarktet Telefonielösungen und erbringt weitere zentrale Dienstleistungen für die Sparkassen-Finanzgruppe, wie z. B. die Schadensabwicklung im Kartenbereich.",
+          "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "S Rating und S Auslagerungsmanagement",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "BSK und HSGV Jahresabschlüsse 2025, SR Tätigkeitsbericht 2025, S-AM und SR Selbstdarstellung",
+      "reason": "Zwei untersuchte Gesellschaften mit zentraler risikoregulatorischer bzw. Auslagerungsfunktion und je BSK und HSGV als direktem Halter; BSK beziffert. Weitere rechtliche Halter und Nominalbeträge am Stichtag offen; aktuelle S-AM-Liste benennt zwölf Regionalträger einschließlich Beteiligungsgesellschaften, nicht ohne Zeitbezug übernommen.",
+      "institutions": [
+        "s-rating",
+        "s-auslagerungsmanagement",
+        "bsk1818",
+        "hsgv"
+      ],
+      "evidence": [
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S Rating und Risikosysteme GmbH, Berlin 4) · 2,56",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+          "extract": "der -Rating und Risikosysteme GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-sr-unternehmen",
+          "location": "Unser Unternehmen",
+          "extract": "Seit 2021 sind die regionalen Sparkassen- und Giroverbände die Gesellschafter der SR."
+        },
+        {
+          "source": "bsk-jahresabschluss-2025",
+          "location": "PDF-S. 101 · Liste des Anteilsbesitzes · Kapitalanteil in %",
+          "extract": "S Auslagerungsmanagement GmbH, Potsdam 4) · 2,54",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "hsgv-jahresbericht-2025",
+          "location": "S. 8 (PDF-S. 8) · Mitgliedschaften und Beteiligungen",
+          "extract": "sowie der -Auslagerungsmanagement GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-sam-ueber-uns",
+          "location": "Gesellschafterversammlung · Liste der Gesellschafter",
+          "extract": "Gesellschafter der S-AM GmbH sind alle Regionalverbände der Sparkassen-Finanzgruppe."
         }
       ]
     }
