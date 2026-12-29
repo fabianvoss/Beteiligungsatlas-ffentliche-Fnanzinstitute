@@ -1397,7 +1397,7 @@
         ]
       },
       "function": {
-        "value": "Hält nominellen DekaBank-Eigenanteil derzeit ohne Gewinn- oder Liquidationsrechte; Ausschluss gilt, solange die DekaBank beherrschenden Einfluss ausübt",
+        "value": "Hält nominellen DekaBank-Eigenanteil derzeit ohne Gewinn- oder Liquidationsrechte; Ausschluss gilt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann",
         "evidence": [
           {
             "source": "verbund-deka-beteiligungsvertrag-2021",
