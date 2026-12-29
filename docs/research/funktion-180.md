@@ -98,18 +98,18 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 | P5    | `sv-rueckversicherung`                                | SV Rück                                    | `data/versicherer-lbs-2025-12-31.json`          | belegt               |
 | P5    | `alte-oldenburger-kranken`                            | ALTE OLDENBURGER Kranken                   | `data/vgh-2025-12-31.json`                      | belegt               |
 | P5    | `alte-oldenburger-vvag`                               | ALTE OLDENBURGER VVaG                      | `data/vgh-2025-12-31.json`                      | belegt               |
-| P6    | `landschaftliche-brandkasse-hannover`                 | Brandkasse Hannover                        | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `deutsche-rueck`                                      | Deutsche Rück                              | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `oldenburgische-landesbrandkasse`                     | Landesbrandkasse Oldenburg                 | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `oeffentliche-leben-oldenburg`                        | Öffentliche Leben Oldenburg                | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `oerag`                                               | ÖRAG                                       | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `oesa-feuer`                                          | ÖSA Feuer                                  | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `oesa-leben`                                          | ÖSA Leben                                  | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `ostfriesische-brandkasse`                            | Ostfriesische Brandkasse                   | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `provinzial-kranken-hannover`                         | Provinzial Kranken Hannover                | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `provinzial-leben-hannover`                           | Provinzial Leben Hannover                  | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `provinzial-pensionskasse-hannover`                   | Provinzial Pensionskasse                   | `data/vgh-2025-12-31.json`                      | offen                |
-| P6    | `voev-rueck`                                          | VöV Rück                                   | `data/vgh-2025-12-31.json`                      | offen                |
+| P6    | `landschaftliche-brandkasse-hannover`                 | Brandkasse Hannover                        | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `deutsche-rueck`                                      | Deutsche Rück                              | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `oldenburgische-landesbrandkasse`                     | Landesbrandkasse Oldenburg                 | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `oeffentliche-leben-oldenburg`                        | Öffentliche Leben Oldenburg                | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `oerag`                                               | ÖRAG                                       | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `oesa-feuer`                                          | ÖSA Feuer                                  | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `oesa-leben`                                          | ÖSA Leben                                  | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `ostfriesische-brandkasse`                            | Ostfriesische Brandkasse                   | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `provinzial-kranken-hannover`                         | Provinzial Kranken Hannover                | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `provinzial-leben-hannover`                           | Provinzial Leben Hannover                  | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `provinzial-pensionskasse-hannover`                   | Provinzial Pensionskasse                   | `data/vgh-2025-12-31.json`                      | belegt               |
+| P6    | `voev-rueck`                                          | VöV Rück                                   | `data/vgh-2025-12-31.json`                      | belegt               |
 | P7    | `kgg-allgemein-baden-wuerttemberg`                    | KGG allgemein BW                           | `data/baden-wuerttemberg-2025-12-31.json`       | offen                |
 | P7    | `kgg-freie-berufe-baden-wuerttemberg`                 | KGG Freie Berufe BW                        | `data/baden-wuerttemberg-2025-12-31.json`       | offen                |
 | P7    | `kgg-gartenbau-baden-wuerttemberg`                    | KGG Gartenbau BW                           | `data/baden-wuerttemberg-2025-12-31.json`       | offen                |
@@ -353,3 +353,10 @@ P4 ist damit geprüft; P5 (zwölf weitere Versicherer) folgt gemäß Manifest. K
 - Prettier 3.10.3, Typecheck, In-Memory-Build und alle 32 gezielten Domain-Tests bestanden. Der vollständige Domainlauf war zum Zeitpunkt dieser unabhängigen Prüfung noch nicht abgeschlossen.
 
 P5 ist damit geprüft; 65 von 245 Fällen erfasst, 180 in den Folgepaketen. P6 (zwölf weitere Versicherer) folgt gemäß Manifest. Keine Aktivierung, Schema-, Karten- oder UI-Änderung.
+
+## P6 – Erfassung (29.12.2026)
+
+- Zwölf Kurzfunktionen aus direkt abgerufenen Originalgeschäfts- und Solvenzberichten 2025 sowie den ÖSA-Satzungen im bestehenden Quellenbestand erfasst. Die Brandkasse Hannover ist Schaden-/Unfallversicherer und VGH-Mutterunternehmen. Die Deutsche Rück ist Multiline-Rückversicherer; die VöV Rück ist der gruppeneigene Rückversicherer der öffentlichen Versicherer ohne Gewinnstreben. Die Oldenburger Brandkasse betreibt im Unterschied zur Ostfriesischen Brandkasse auch Kraftfahrtversicherung; die eigenständige Lebensversicherungsanstalt Oldenburg betreibt ausschließlich Lebens- und Rentenversicherung. Die ÖSA-Statuten belegen ausdrücklich die jeweiligen eigenen Aufgaben und die Region, Druck-S. 6 (PDF-S. 8) und Druck-S. 18 (PDF-S. 20). Die drei Provinzial-Rechtsträger Hannover wurden anhand der jeweiligen Einzelgeschäftsberichte beschrieben.
+- Alle verwendeten Original-PDFs waren direkt abrufbar; die vorhandenen Quellen-IDs wurden wiederverwendet. Keine neue Quelle nötig. Keine unstimmige Stichtagsbehauptung.
+- Ausschließlich zwölf Funktionsfelder in einem Fragment sowie dieses Manifest ergänzt. P6 ohne offene Fundstellen; 77 der 245 Fälle erfasst, 168 in den Folgepaketen. Keine Aktivierung, Schema-, Karten- oder UI-Änderung; unabhängige Belegprüfung folgt.
+- Technische Erfassungsprüfung: alle 18 neuen wörtlichen Auszüge in zehn vorhandenen Original-PDFs einschließlich Seitenangabe bestätigt. Funktionslängen 29–80 Zeichen. Strikter Modellimport 2.197 Institutionen/3.350 Beziehungen; alle zwölf P6-Funktionen sichtbar. Rohbestand 2.216 eindeutige Institutionen, 1.299 Orte, 1.153 Quellen, 16.663 Belegverweise und 3.438 rohe Beziehungen, ohne fehlende Referenzen oder Quellenkonflikte. Prettier 3.10.3, Typecheck, Build und alle 15 gezielten Domain-Tests bestanden. Vollständigen Domainlauf zusätzlich gestartet.

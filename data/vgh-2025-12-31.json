@@ -518,6 +518,21 @@
             "extract": "Die Rechtsverhältnisse der öffentlich-rechtlichen Versicherungsunternehmen bestimmen sich nach diesem Gesetz und ihren Satzungen."
           }
         ]
+      },
+      "function": {
+        "value": "Öffentlich-rechtlicher Schaden- und Unfallversicherer und VGH-Mutterunternehmen",
+        "evidence": [
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "PDF-S. 16",
+            "extract": "Die Landschaftliche Brandkasse Hannover als Mutterunternehmen der VGH Versicherungen ist eine rechtsfähige Anstalt öffentlichen Rechts mit Sitz in Hannover."
+          },
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "PDF-S. 16",
+            "extract": "Die Brandkasse ist in ihrem Geschäftsgebiet Marktführer im Bereich der Schaden-/Unfallversicherung und betreibt das Geschäft im Interesse ihrer Versicherungsnehmer und des gemeinen Nutzens."
+          }
+        ]
       }
     },
     {
@@ -594,6 +609,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebens- und Rentenversicherer mit Absicherung biometrischer Risiken",
+        "evidence": [
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Neben dem Angebot von Rentenversicherungsprodukten wird die Absicherung biometrischer Risiken weiter forciert."
+          },
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Seit dem 10.5.2025 ist auch die neue Risikolebensversicherung auf den Weg gebracht worden, die einen volldigitalen Abschluss ermöglicht."
+          }
+        ]
       }
     },
     {
@@ -633,6 +663,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Privater Kranken- und Pflegeversicherer vor allem in Niedersachsen und Bremen",
+        "evidence": [
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Produkte der privaten Kranken- und Pflegeversicherung werden hauptsächlich regional im Geschäftsgebiet Niedersachsen/Bremen mit dem Ziel einer hohen Servicequalität über die hauptberuflichen Vertretungen der VGH und die Sparkassen vertrieben."
+          }
+        ]
       }
     },
     {
@@ -670,6 +710,16 @@
             "location": "S. 69 · Anhang · Anteile an verbundenen Unternehmen",
             "extract": "Provinzial Pensionskasse Hannover AG, Hannover",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Pensionskasse für betriebliche Altersversorgung in Niedersachsen und Bremen",
+        "evidence": [
+          {
+            "source": "vgh-ppk-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Provinzial Pensionskasse Hannover AG bietet Pensionskassenverträge im Rahmen der betrieblichen Altersversorgung über die Vertriebswege der VGH, die selbstständige Ausschließlichkeitsorganisation und die Sparkassen in Niedersachsen und Bremen an."
           }
         ]
       }
@@ -1000,6 +1050,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Rechtsschutzversicherer der öffentlichen Versicherer und Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft (ÖRAG) mit Sitz in Düsseldorf ist der gemeinsame Partner für Rechtsschutzversicherungen der Gruppe öffentlicher Versicherer und der Sparkassen-Finanzgruppe."
+          }
+        ]
       }
     },
     {
@@ -1062,6 +1122,21 @@
             "location": "S. 47",
             "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gruppeneigener Rückversicherer der öffentlichen Versicherer ohne Gewinnstreben",
+        "evidence": [
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die VöV Rückversicherung KöR (VöV Rück) ist der gruppeneigene Rückversicherer der öffentlichen Versicherungsunternehmen Deutschlands."
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die VöV Rück führt ihre Geschäfte ohne Gewinnstreben nach genossenschaftlichem Prinzip."
           }
         ]
       }
@@ -1152,6 +1227,16 @@
             "extract": "Das Trägerkapital beträgt 7 669 500 EUR."
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer einschließlich Kraftfahrtversicherung",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Neben ihrem historischen Zweig, der Gebäudefeuerversicherung, betreibt die Oldenburgische Landesbrandkasse seit 1995 auch die Schaden- und Unfallversicherung einschließlich der Kraftfahrtversicherung."
+          }
+        ]
       }
     },
     {
@@ -1236,6 +1321,16 @@
             "extract": "Das Trägerkapital beträgt 1 533 900 EUR."
           }
         ]
+      },
+      "function": {
+        "value": "Lebens- und Rentenversicherer",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Nach der zum 01.01.1995 erfolgten Umstrukturierung betreibt die Öffentliche Lebensversicherungsanstalt Oldenburg – wie zum Zeitpunkt der Gründung – wieder ausschließlich die Lebens- und Rentenversicherung."
+          }
+        ]
       }
     },
     {
@@ -1310,6 +1405,21 @@
             "location": "S. 31 · Bilanz · Passiva",
             "extract": "Trägerkapital 511.291,88",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Schadenversicherer in Ostfriesland ohne Kraftfahrtversicherung",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Das Geschäftsgebiet der Ostfriesischen Landschaftlichen Brandkasse ist der ehemalige Regierungsbezirk Aurich in Niedersachsen."
+          },
+          {
+            "source": "olbk-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "In ihrem Geschäftsgebiet betreibt die Ostfriesische Landschaftliche Brandkasse die Schadenversicherung mit Ausnahme der Kraftfahrtversicherung."
           }
         ]
       }
@@ -1395,6 +1505,21 @@
             "extract": "Das Trägerkapital beträgt 50.000.000,00 Euro."
           }
         ]
+      },
+      "function": {
+        "value": "Öffentlich-rechtlicher Schaden- und Unfallversicherer in Sachsen-Anhalt",
+        "evidence": [
+          {
+            "source": "oesa-satzung",
+            "location": "S. 6 (PDF-S. 8), § 1 Abs. 3",
+            "extract": "Die Anstalt betreibt die Schaden- und Unfallversicherung."
+          },
+          {
+            "source": "oesa-satzung",
+            "location": "S. 6 (PDF-S. 8), § 2",
+            "extract": "Das Geschäftsgebiet der Anstalt ist das Land Sachsen-Anhalt."
+          }
+        ]
       }
     },
     {
@@ -1449,6 +1574,21 @@
             "source": "oesa-satzung",
             "location": "Satzung ÖSA Leben § 4 Abs. 2 · PDF-S. 21",
             "extract": "Das Trägerkapital beträgt 9.000.000,00 Euro."
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer und Verwalter von Versorgungseinrichtungen in Sachsen-Anhalt",
+        "evidence": [
+          {
+            "source": "oesa-satzung",
+            "location": "S. 18 (PDF-S. 20), § 1 Abs. 3",
+            "extract": "Die Anstalt betreibt alle Arten der Lebensversicherung, Kapitalisierungsgeschäfte und Geschäfte der Verwaltung von Versorgungseinrichtungen."
+          },
+          {
+            "source": "oesa-satzung",
+            "location": "S. 18 (PDF-S. 20), § 2",
+            "extract": "Das Geschäftsgebiet der Anstalt ist das Land Sachsen-Anhalt."
           }
         ]
       }
@@ -1698,6 +1838,16 @@
             "location": "PDF-S. 68",
             "extract": "Das Gezeichnete Kapital beträgt zum 31. Dezember 2025 insgesamt 25.000 Tsd. € und ist in 488.958 Stückaktien eingeteilt.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Rückversicherer für Sach- und Unfallrisiken sowie Lebens- und Gesundheitsrisiken",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Deutsche Rückversicherung AG (Deutsche Rück) ist ein Multiline-Rückversicherer mit dem Schwerpunkt Property & Casualty, ergänzt um die Rückversicherung in Life & Health."
           }
         ]
       }
