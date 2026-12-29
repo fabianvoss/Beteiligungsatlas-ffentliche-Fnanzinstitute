@@ -2,7 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Gemeinsame Verbundunternehmen bundesweit (#28); P1 DekaBank, P2 Finanz Informatik, P3 Deutsche Leasing, P4a SaarLB/S-Kreditpartner, P4b DSV/SIZ/S Rating/S-AM, P4c weitere gemeinsame Unternehmen",
-  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten.",
+  "gaps": "Einzelne direkte Kapitalquoten am DSGV ö. K., der Deka Erwerbsgesellschaft und der Deka Anteilseigner GmbH sind offen; veröffentlichte 12er-Regionalgliederung und Unterbeteiligungen nur als Kontext bzw. tatsächlich belegt. Keine Ableitung aus der Stimmrechtsdarstellung. Finanz Informatik: vollständige unmittelbare Kapitalquoten und Festkapital am Stichtag offen; historisch und aktuell benannte 12 Regionalhalter je Rechtsträger nur soweit stichtagsbelegt aktiv. SBG-/SI-BW-Zwischenstrukturen und Gesellschafterquoten unvollständig; persönlich haftende Gesellschafterstellung ist kein Kapitalanteil. Deutsche Leasing: regionale Dezember-2025-Summen, keine vollständige unmittelbar rechtliche Liste; konkrete Quoten der Kommanditisten, insbesondere Zwischenbeteiligungsgesellschaften, und Aktionäre der Verwaltungs-AG teilweise offen. S-Kreditpartner: BSK und Deutsche Leasing direkt 40 % beziffert, dritter Gesellschafter SKP Verbund KG und Unterbeteiligungsstruktur belegt, genaue taggenaue Quote sowie weitere KG-/GmbH-Halter offen; 20 % historischer Kontext, abweichende Bezeichnung im Offenlegungsbericht dokumentiert. SKP Re: unmittelbare Eigentümer und aktuelle Kapitalquoten offen. SaarLB: S-International Saar Pfalz alle zehn genannte Halteridentitäten bereits im Bestand, sieben Einzelquoten und nominale Kommanditbasis offen. DSV, SIZ, S Rating und S Auslagerungsmanagement: zentrale Verbundgesellschaften erfasst, unmittelbare Einzelquoten teilweise offen. SIZ-Gesellschafterliste enthält 21 externe Gesellschafter und SIZ selbst; eigene Anteile als nominaler Kontext ohne Selbstkante. DSV-Struktur und S-AM-Liste nach dem Stichtag nur Kontext; rechtliche Zwischenstufen nicht aus Gruppenangaben rückgerechnet. RSU, S-CountryDesk, FORUM Direktfinanz und LBS IT: weitere unmittelbare Halter und Nennkapital offen; spätere Eigentümerlisten nur Kontext. Keine Doppelzählung unselbstständiger LBS-Einheiten. S-Markt & Mehrwert und Geschäftsführungsgesellschaft je beide gerundeten unmittelbaren Quoten aus ÖRAG 2025; DSV→S-Communication und Komplementärstellung ohne exakten Stichtagsnachweis nicht aktiviert; Nominalkapital unbekannt.",
   "sources": [
     {
       "id": "verbund-deka-beteiligungsvertrag-2021",
@@ -372,6 +372,50 @@
       "title": "Die LBS-Gruppe stellt sich vor",
       "publisher": "LBS-Gruppe",
       "url": "https://www.lbs.de/unternehmen/wir-als-gruppe",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dsv-organigramm-2026-01",
+      "title": "Unternehmensstruktur – Stand 01.01.2026",
+      "publisher": "Deutscher Sparkassen Verlag GmbH",
+      "url": "https://www.dsv-gruppe.de/content/dam/www-dsv/konzernkommunikation/dsv-gruppe/profil/dsv_Gruppe_20260101.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-scs-impressum",
+      "title": "Impressum",
+      "publisher": "S-Communication Services GmbH",
+      "url": "https://www.s-communication.de/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-dsv-scs-profil",
+      "title": "S-Communication Services",
+      "publisher": "Deutscher Sparkassen Verlag GmbH",
+      "url": "https://www.dsv-gruppe.de/karriere-welt/unternehmen/S-Communication-Services.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "verbund-smm-impressum",
+      "title": "Impressum",
+      "publisher": "S-Markt & Mehrwert GmbH & Co. KG",
+      "url": "https://www.s-mm.de/impressum.html",
       "version": null,
       "published": null,
       "retrieved": "2026-12-29",
@@ -2264,6 +2308,18 @@
           "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
           "extract": "SIZ GmbH · 6,38 %",
           "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Management Services GmbH · 100 %",
+          "asOf": "2026-01-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "SIZ GmbH · 6,38 %",
+          "asOf": "2026-01-01"
         }
       ],
       "form": {
@@ -2805,6 +2861,12 @@
           "location": "Gesellschafter · Stand der Liste: 01.01.2026 (Transkription)",
           "extract": "Sparkasse Aachen · Deutsche Leasing AG · BSK 1818 AG (ehm. Landesbank Berlin) · Sparkasse Bielefeld · S-International Niedersachsen Bremen · Deutsche Factoring Bank · Sparkasse Dortmund · Stadtsparkasse Düsseldorf · Sparkasse Essen · S-International Rhein-Ruhr · Frankfurter Sparkasse · Helaba - Landesbank Hessen Thüringen · Hamburger Sparkasse AG · Sparkasse Hannover · Kreissparkasse Köln · Sparkasse KölnBonn · Stadt- und Kreissparkasse Leipzig · S-International Südwest · S-International Bayern Süd · Sparkasse Münsterland Ost · S-International Nordbayern · Sparkasse Osnabrück · Sparkasse Pforzheim Calw · Sparkasse Saarbrücken · S-International BWS · Nassauische Sparkasse",
           "asOf": "2026-01-01"
+        },
+        {
+          "source": "by-sskm-fdb-2026",
+          "location": "PDF-S. 423 · Beteiligungsliste",
+          "extract": "S CountryDesk GmbH (bis 31.12.2025) · 1 Tsd. € · 2,50 %",
+          "asOf": "2026-06-30"
         }
       ],
       "form": {
@@ -2840,6 +2902,209 @@
         ]
       },
       "structure": "teilweise"
+    },
+    {
+      "id": "s-communication-services",
+      "short": "S-Communication Services",
+      "name": "S-Communication Services GmbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "51 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "52 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-scs-impressum",
+          "location": "Impressum",
+          "extract": "S-Communication Services GmbH"
+        },
+        {
+          "source": "verbund-scs-impressum",
+          "location": "Handelsregister",
+          "extract": "Handelsregister: HRB 244713 B"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Communication Services GmbH · 100 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "51 % S-Communication Services GmbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Berlin",
+        "evidence": [
+          {
+            "source": "verbund-scs-impressum",
+            "location": "Sitz der Gesellschaft",
+            "extract": "Sitz der Gesellschaft: Berlin"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentraler Partner für Kommunikation, digitalen Vertrieb und Endkundenservices",
+        "evidence": [
+          {
+            "source": "verbund-dsv-scs-profil",
+            "location": "S-Communication Services",
+            "extract": "Die S-Communication Services GmbH (S-Com) ist der zentrale Partner für Kommunikation, digitalen Vertrieb und Endkundenservices innerhalb der Sparkassen-Finanzgruppe."
+          }
+        ]
+      },
+      "structure": "teilweise"
+    },
+    {
+      "id": "s-markt-mehrwert",
+      "short": "S-Markt & Mehrwert",
+      "name": "S-Markt & Mehrwert GmbH & Co. KG",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "49 % S-Markt & Mehrwert GmbH & Co. KG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+          "extract": "S-Markt & Mehrwert GmbH & Co. KG, Halle (Saale)² · 49 · 9.090 · 2.466",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "51 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Markt & Mehrwert GmbH & Co. KG · 51 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "form": {
+        "value": "GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert GmbH & Co. KG, Halle (Saale)² · 49 · 9.090 · 2.466",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Halle (Saale)",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert GmbH & Co. KG, Halle (Saale)² · 49 · 9.090 · 2.466",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsame Markt-, Mehrwert- und Kundenservices für Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-smm-impressum",
+            "location": "Zweckbestimmung der Datenerhebung, -verarbeitung oder -nutzung",
+            "extract": "Gegenstand der Geschäftstätigkeit ist die Erbringung von Dienstleistungen in den vier Leistungsbereichen: Medialer Kundenservice / Mehrwertdienste / Beratung, Marketing, Vertrieb / Partner u. Ökosystem."
+          }
+        ]
+      },
+      "structure": "vollständig"
+    },
+    {
+      "id": "s-markt-mehrwert-geschaeftsfuehrung",
+      "short": "S-MM Geschäftsführung",
+      "name": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH",
+      "kind": "Gesellschaft",
+      "identity": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "48 % S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+          "extract": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH, Düsseldorf1 · 48 · 77 · 2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "52 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "context": [
+        {
+          "source": "verbund-smm-impressum",
+          "location": "Geschäftsführung",
+          "extract": "Persönlich haftende Gesellschafterin: S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH"
+        }
+      ],
+      "form": {
+        "value": "GmbH",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH, Düsseldorf1 · 48 · 77 · 2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "seats": {
+        "value": "Düsseldorf",
+        "evidence": [
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH, Düsseldorf1 · 48 · 77 · 2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin von S-Markt & Mehrwert",
+        "evidence": [
+          {
+            "source": "verbund-smm-impressum",
+            "location": "Geschäftsführung",
+            "extract": "Persönlich haftende Gesellschafterin: S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH"
+          }
+        ]
+      },
+      "structure": "vollständig"
     }
   ],
   "relationships": [
@@ -4352,13 +4617,19 @@
           "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
           "extract": "S-Management Services GmbH · 100 %",
           "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Management Services GmbH · 100 %",
+          "asOf": "2026-01-01"
         }
       ],
       "capitalParticipation": {
         "value": true,
         "evidence": []
       },
-      "open": "DSV-Tochterstellung in SIZ-Geschäftsbericht 2025 belegt, genaue unmittelbare Rechtsbeziehung zum Stichtag nicht ausdrücklich; DSV-Struktur Stand 01.09.2026 nennt 100 %."
+      "open": "DSV-Tochterstellung in SIZ-Geschäftsbericht 2025 belegt, genaue unmittelbare Rechtsbeziehung zum Stichtag nicht ausdrücklich; DSV-Struktur Stand 01.09.2026 nennt 100 %. Die eigene DSV-Grafik Stand 01.01.2026 bestätigt 100 % am Folgetag."
     },
     {
       "id": "bayernlb-siz",
@@ -4645,6 +4916,12 @@
           "location": "S. 46 (PDF-S. 24) · DSV-Holding (Transkription)",
           "extract": "SIZ GmbH · 6,38 %",
           "asOf": "2026-09-01"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "SIZ GmbH · 6,38 %",
+          "asOf": "2026-01-01"
         }
       ],
       "capitalParticipation": {
@@ -5172,7 +5449,14 @@
       "id": "helaba-forum-direktfinanz",
       "source": "helaba",
       "target": "forum-direktfinanz",
-      "context": [],
+      "context": [
+        {
+          "source": "helaba-bericht-2025",
+          "location": "S. 170 (PDF-S. 170) · Anhang der Landesbausparkasse Hessen-Thüringen · Sonstige Angaben",
+          "extract": "Die LBS hält 14,3 % der Anteile an FORUM Direktfinanz GmbH & Co. KG , Münster (Eigenkapital 7 Tsd. €, Ergebnis des Geschäftsjahres 2024: 1,9 Mio. €).",
+          "asOf": "2025-12-31"
+        }
+      ],
       "quote": {
         "value": 1429,
         "evidence": [
@@ -5180,6 +5464,17 @@
             "source": "helaba-geschaeftsbericht-2025",
             "location": "PDF-S. 338 · Anteilsbesitz · Nr. 147 · Kapitalanteil gesamt/davon unmittelbar in %",
             "extract": "147 Forum Direktfinanz GmbH & Co. KG, Münster · 14,29 · 14,29 · 20,00 · 3,4 · 1.905 · €",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "note": {
+        "value": "Helaba ist der Rechtsträger der LBS Hessen-Thüringen. Ihre auf 14,3 % gerundete Zuordnung im LBS-Abschluss begründet keine zweite Kapitalbeteiligung.",
+        "evidence": [
+          {
+            "source": "helaba-bericht-2025",
+            "location": "S. 170 (PDF-S. 170) · Anhang der Landesbausparkasse Hessen-Thüringen · Sonstige Angaben",
+            "extract": "Die LBS hält 14,3 % der Anteile an FORUM Direktfinanz GmbH & Co. KG , Münster (Eigenkapital 7 Tsd. €, Ergebnis des Geschäftsjahres 2024: 1,9 Mio. €).",
             "asOf": "2025-12-31"
           }
         ]
@@ -5305,6 +5600,159 @@
           }
         ]
       }
+    },
+    {
+      "id": "deutsche-assistance-versicherung-s-markt-mehrwert",
+      "source": "deutsche-assistance-versicherung",
+      "target": "s-markt-mehrwert",
+      "context": [],
+      "quote": {
+        "value": 4900,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % Deutsche Assistance Versicherung AG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "49 % S-Markt & Mehrwert GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert GmbH & Co. KG, Halle (Saale)² · 49 · 9.090 · 2.466",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "s-communication-services-s-markt-mehrwert",
+      "source": "s-communication-services",
+      "target": "s-markt-mehrwert",
+      "context": [],
+      "quote": {
+        "value": 5100,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "51 % S-Communication Services GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "49 % S-Markt & Mehrwert GmbH & Co. KG",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "deutsche-assistance-versicherung-s-markt-mehrwert-geschaeftsfuehrung",
+      "source": "deutsche-assistance-versicherung",
+      "target": "s-markt-mehrwert-geschaeftsfuehrung",
+      "context": [],
+      "quote": {
+        "value": 4800,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "100 % Deutsche Assistance Versicherung AG",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "48 % S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-oerag-gb-2025",
+            "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+            "extract": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH, Düsseldorf1 · 48 · 77 · 2",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "s-communication-services-s-markt-mehrwert-geschaeftsfuehrung",
+      "source": "s-communication-services",
+      "target": "s-markt-mehrwert-geschaeftsfuehrung",
+      "context": [],
+      "quote": {
+        "value": 5200,
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "52 % S-Communication Services GmbH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+            "extract": "48 % S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 100
+    },
+    {
+      "id": "dsv-s-communication-services",
+      "source": "dsv",
+      "target": "s-communication-services",
+      "context": [
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Communication Services GmbH · 100 %",
+          "asOf": "2026-01-01"
+        }
+      ],
+      "capitalParticipation": {
+        "value": true,
+        "evidence": []
+      },
+      "open": "DSV-Grafik vom 01.01.2026 belegt 100 %; kein ausdrücklich taggenauer Kapitalbeleg für 31.12.2025."
+    },
+    {
+      "id": "s-markt-mehrwert-geschaeftsfuehrung-s-markt-mehrwert",
+      "source": "s-markt-mehrwert-geschaeftsfuehrung",
+      "target": "s-markt-mehrwert",
+      "context": [
+        {
+          "source": "verbund-smm-impressum",
+          "location": "Geschäftsführung",
+          "extract": "Persönlich haftende Gesellschafterin: S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH"
+        }
+      ],
+      "role": {
+        "value": "Komplementärstellung",
+        "evidence": []
+      },
+      "note": {
+        "value": "Rechtliche Komplementärstellung, kein eigener Kapitalnachweis.",
+        "evidence": [
+          {
+            "source": "verbund-smm-impressum",
+            "location": "Geschäftsführung",
+            "extract": "Persönlich haftende Gesellschafterin: S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH"
+          }
+        ]
+      },
+      "open": "Die aktuelle Eigendarstellung nennt die persönlich haftende Gesellschafterin; taggenaue Stichtagsquelle nicht ausdrücklich."
     }
   ],
   "coverage": [
@@ -6068,6 +6516,72 @@
           "location": "PDF-S. 339 · Anteilsbesitz · Nr. 152 · Kapitalanteil gesamt/davon unmittelbar in %",
           "extract": "152 LBS IT Informations-Technologie GmbH & Co KG, Berlin · 7,30 · 7,30 · 20,00 · 0,0 · 46 · €",
           "asOf": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "region": "Bundesweit",
+      "group": "S-Markt & Mehrwert",
+      "relationship": "Rechtsträger und Kapitalbeteiligungen",
+      "status": "teilweise erfasst",
+      "checked": "2026-12-29",
+      "universe": "ÖRAG SFCR 2025, Anteilsbesitz ÖRAG 2025 und DSV-Gruppenstruktur 01.01.2026",
+      "reason": "Zwei zentrale Rechtsträger KG und Geschäftsführungsgesellschaft, je beide direkte Anteilseigner aus 2025er Originalgrafik vollständig und gerundet belegt; DSV→S-Communication sowie Komplementärstellung nur Kontext unmittelbar vor/nach Stichtag, Nennkapital offen.",
+      "institutions": [
+        "s-communication-services",
+        "s-markt-mehrwert",
+        "s-markt-mehrwert-geschaeftsfuehrung",
+        "deutsche-assistance-versicherung",
+        "dsv"
+      ],
+      "evidence": [
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "100 % Deutsche Assistance Versicherung AG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "49 % S-Markt & Mehrwert GmbH & Co. KG",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "51 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "48 % S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "oerag-sfcr-2025",
+          "location": "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)",
+          "extract": "52 % S-Communication Services GmbH",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+          "extract": "S-Markt & Mehrwert GmbH & Co. KG, Halle (Saale)² · 49 · 9.090 · 2.466",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-oerag-gb-2025",
+          "location": "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB",
+          "extract": "S-Markt & Mehrwert Geschäftsführungsgesellschaft mbH, Düsseldorf1 · 48 · 77 · 2",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dsv-organigramm-2026-01",
+          "location": "PDF-S. 1 · Unternehmensstruktur (Transkription)",
+          "extract": "S-Communication Services GmbH · 100 %",
+          "asOf": "2026-01-01"
         }
       ]
     }
