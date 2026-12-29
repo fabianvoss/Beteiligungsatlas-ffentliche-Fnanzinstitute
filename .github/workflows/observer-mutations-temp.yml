@@ -1,0 +1,49 @@
+name: Observer mutation diagnosis (temporary)
+on:
+  push:
+    branches: [dot/diag-194-observer]
+permissions:
+  contents: read
+jobs:
+  mobil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TEST_PROJECT: Mobil
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: node scripts/observer-mutations-temp.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6fb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: observer-mutation-mobil
+          path: observer-*.json
+  iphone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    env:
+      WEBKIT: "1"
+      TEST_PROJECT: iPhone
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: node scripts/observer-mutations-temp.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6fb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: observer-mutation-iphone
+          path: observer-*.json
