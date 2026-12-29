@@ -1,0 +1,40 @@
+name: "Temporary #193 browser mutation proof (no merge)"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.event.pull_request.head.ref == 'dot/verify-193-browser-mutations'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [map-count-a, map-count-b, map-shape, atlas, hold-a, hold-b, hold-c, hold-d, release-a, release-b]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          git merge-base --is-ancestor b291584f40f69d61b24ea6443fb77a7772efc664 HEAD
+          git diff --name-only b291584f40f69d61b24ea6443fb77a7772efc664 HEAD
+          test "$(git diff --name-only b291584f40f69d61b24ea6443fb77a7772efc664 HEAD | wc -l)" = 2
+          git diff --exit-code b291584f40f69d61b24ea6443fb77a7772efc664 HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: python3 scripts/verify-193-mutations.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: mutation-193-${{ matrix.group }}
+          path: mutation-193-results/
+          if-no-files-found: warn
