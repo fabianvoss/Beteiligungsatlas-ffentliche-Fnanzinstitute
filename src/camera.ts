@@ -288,7 +288,8 @@ export class Journey {
     const by = after.sky.fit / before.sky.fit;
     // Before the first frame, the flight may still start at this camera.
     // Keep that start intact until it is scaled separately below.
-    const camera = (this.camera = { ...this.camera, k: this.camera.k * by });
+    const previous = this.camera;
+    const camera = (this.camera = { ...previous, k: previous.k * by });
     const home = wholeSky(after.sky);
     if (this.flight) {
       const { from } = this.flight;
@@ -304,8 +305,13 @@ export class Journey {
         (after.screen.height / 2) * (1 / home.k - 1 / camera.k),
         Math.abs(camera.y - home.y),
       );
-      const lower = middleOf(after.screen).y - middleOf(before.screen).y;
-      const y = camera.y + (lower - raised) / camera.k;
+      // A higher viewport can also change the fit. Compensate for the
+      // resulting movement of the held institution, not just the middle.
+      const { id } = this.grip;
+      const was = this.standing(before, previous).stand(id);
+      const now = this.standing(after, camera).stand(id);
+      camera.x += (now.x - was.x) / camera.k;
+      const y = camera.y + (now.y - was.y - raised) / camera.k;
       camera.y = clamp(y, home.y - free, home.y + free);
     }
     return true;

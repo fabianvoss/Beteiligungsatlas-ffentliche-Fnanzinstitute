@@ -407,6 +407,48 @@ test("Wird mit dem Verlassen der Kopf niedriger, bleibt alles unter dem Finger",
   near({ x, y: y - 44 }, before, 1);
 });
 
+test("Wird der höhere Himmel dabei größer, bleibt der Stern unter dem Finger", () => {
+  const screen = { ...phone, height: 400 };
+  const t = today(screen);
+  const drive = new Drive(t);
+  const on = drive.where("helaba");
+  drive.zoom(2, on);
+  const before = drive.where("helaba");
+  near(before, on);
+  const taller = today({ ...screen, height: screen.height + 44 });
+  assert.ok(taller.sky.fit > t.sky.fit);
+  drive.journey.resized(t, taller, 44);
+  const { x, y } = at(drive.journey, taller, "helaba");
+  near({ x, y: y - 44 }, before);
+  assert.ok(Math.abs(drive.journey.view.k / taller.sky.fit - 2) < 1e-9);
+});
+
+test("Bleibt der Himmel gleich groß, bleibt beim niedrigeren Kopf der Stern stehen", () => {
+  const screen = { ...phone, height: 566 };
+  const t = today(screen);
+  const drive = new Drive(t);
+  drive.zoom(2, drive.where("helaba"));
+  const before = drive.where("helaba");
+  const taller = today({ ...screen, height: screen.height + 44 });
+  assert.equal(taller.sky.fit, t.sky.fit);
+  drive.journey.resized(t, taller, 44);
+  const { x, y } = at(drive.journey, taller, "helaba");
+  near({ x, y: y - 44 }, before);
+});
+
+test("Ein größerer Bildschirm ohne niedrigeren Kopf behält die Kameramitte", () => {
+  const screen = { ...phone, height: 400 };
+  const t = today(screen);
+  const drive = new Drive(t);
+  drive.zoom(2, drive.where("helaba"));
+  const { x, y } = drive.journey.view;
+  const taller = today({ ...screen, height: screen.height + 44 });
+  assert.ok(taller.sky.fit > t.sky.fit);
+  drive.journey.resized(t, taller);
+  near(drive.journey.view, { x, y });
+  assert.ok(Math.abs(drive.journey.view.k / taller.sky.fit - 2) < 1e-9);
+});
+
 test("Zwei Institutionen gleich nah am Finger: immer dieselbe zählt", () => {
   const drive = new Drive(today(laptop));
   const { sky, screen } = drive.t;
