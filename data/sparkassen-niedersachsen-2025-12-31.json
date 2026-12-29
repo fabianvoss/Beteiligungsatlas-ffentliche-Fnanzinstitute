@@ -1150,6 +1150,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-oldenburg-kreisrecht-cloppenburg",
+      "title": "Kreisrecht · Mitgliedschaften des Landkreises Cloppenburg · Sparkassenzweckverband Oldenburg (Stand der letzten vorliegenden Verbandsordnung: 05.12.2013)",
+      "publisher": "Landkreis Cloppenburg",
+      "url": "https://www.lkclp.de/uploads/client/pms/files/9_6_mitgliedschaften_landkreis_clp.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -3882,6 +3893,16 @@
             "source": "lzo-geschaeftsjahr-2025",
             "location": "Lagebericht (Auszug) · Grundlagen der Geschäftstätigkeit · PDF-S. 2",
             "extract": "Träger der LzO ist der Sparkassenzweckverband Oldenburg, dem die kreisfreien Städte Delmenhorst und Oldenburg sowie die Landkreise Ammerland, Cloppenburg, Friesland, Oldenburg, Vechta und Wesermarsch angehören."
+          }
+        ]
+      },
+      "seats": {
+        "value": "Oldenburg",
+        "evidence": [
+          {
+            "source": "zv-oldenburg-kreisrecht-cloppenburg",
+            "location": "S. 54 (PDF-S. 54) · Sparkassenzweckverband Oldenburg · Allgemeines",
+            "extract": "Sein Sitz ist Oldenburg."
           }
         ]
       }
