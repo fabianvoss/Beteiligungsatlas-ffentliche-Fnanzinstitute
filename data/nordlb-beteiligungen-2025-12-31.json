@@ -169,6 +169,28 @@
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "funktion-180-ni-express",
+      "title": "NBB-Express",
+      "publisher": "Bürgschaftsbank Niedersachsen GmbH",
+      "url": "https://ni.ermoeglicher.de/de/ueber-uns/service-downloads/produktliste/nbb-express/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-st-aufgaben",
+      "title": "Aufgaben",
+      "publisher": "Bürgschaftsbank Sachsen-Anhalt GmbH",
+      "url": "https://st.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -460,7 +482,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften für Finanzierungen kleiner und mittlerer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-ni-express",
+            "location": "NBB-Express",
+            "extract": "Mit der Express-Bürgschaft unterstützen wir gewerbliche Finanzierungsvorhaben von kleinen und mittelständischen Unternehmen (KMU) durch Übernahme von Ausfallbürgschaften"
+          }
+        ]
+      }
     },
     {
       "id": "buergschaftsbank-mv",
@@ -491,7 +523,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften und Garantien zur Absicherung von Krediten",
+        "evidence": [
+          {
+            "source": "bbmv-gb-2025",
+            "location": "S. 9 (PDF-S. 5) · Aufgaben und Ziele",
+            "extract": "übernimmt seit Gründung Ausfallbürgschaften und Garantien für kurz-, mittel- und langfristige Kredite aller Art für wirtschaftlich zukunftsträchtige Vorhaben in Mecklenburg-Vorpommern."
+          }
+        ]
+      }
     },
     {
       "id": "buergschaftsbank-sachsen-anhalt",
@@ -523,7 +565,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften als Kreditsicherheiten für Banken und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-180-st-aufgaben",
+            "location": "Aufgaben",
+            "extract": "Die Ausfallbürgschaften der BB sind für Banken und Sparkassen vollwertige Kreditsicherheiten und begrenzen das eigene Risiko."
+          }
+        ]
+      }
     },
     {
       "id": "nbv",

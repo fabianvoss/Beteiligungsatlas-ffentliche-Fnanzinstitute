@@ -1103,6 +1103,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-bayern-aufgaben",
+      "title": "Aufgaben",
+      "publisher": "Bürgschaftsbank Bayern GmbH",
+      "url": "https://by.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -11389,6 +11400,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Kredite zur Finanzierung gewerblicher Vorhaben",
+        "evidence": [
+          {
+            "source": "funktion-180-bayern-aufgaben",
+            "location": "Aufgaben",
+            "extract": "Grundsätzlich können wir alle Kreditarten verbürgen, die von Kreditinstituten zur Finanzierung gewerblicher Vorhaben angeboten werden."
+          }
+        ]
       }
     },
     {
@@ -11442,6 +11463,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "BGG Bayerische Garantiegesellschaft mbH für mittelständische Beteiligungen, München · 388.950,00 · 4,63",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Garantien für Beteiligungsfinanzierungen des bayerischen Mittelstands",
+        "evidence": [
+          {
+            "source": "by-bgg-2024",
+            "location": "S. 6 · Gesellschaftszweck",
+            "extract": "Übernahme von Garantien für beschränkt haftende Beteiligungen von privaten Kapitalbeteiligungsgesellschaften an mittelständischen Unternehmen der gewerblichen Wirtschaft und des Gartenbaus in Bayern."
           }
         ]
       }

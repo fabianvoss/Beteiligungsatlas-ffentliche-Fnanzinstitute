@@ -631,6 +631,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-hessen-faq",
+      "title": "FAQ",
+      "publisher": "Bürgschaftsbank Hessen GmbH",
+      "url": "https://bb-h.de/buergschaftsbank/faq/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -5187,6 +5198,16 @@
             "location": "Anteilsbesitz Nr. 23 · PDF-S. 102",
             "extract": "23 Bürgschaftsbank Hessen GmbH, Wiesbaden 21,03 21,03",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bürgschaften für Kredite kleiner und mittlerer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-hessen-faq",
+            "location": "FAQ",
+            "extract": "Die Bürgschaftsbank Hessen gibt kleinen und mittleren Unternehmen in Hessen Bürgschaften, mit denen sie leichter und oftmals auch zinsgünstiger Kredite"
           }
         ]
       }

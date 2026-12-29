@@ -444,6 +444,17 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-bbt-gb-2023",
+      "title": "Geschäftsbericht 2023",
+      "publisher": "Bürgschaftsbank Thüringen GmbH",
+      "url": "https://bb-thueringen.de/storage/2024/11/Geschaeftsbericht-BBT-2023.pdf",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1636,6 +1647,16 @@
             "source": "th-mbg-gesellschafter",
             "location": "Gesellschafter",
             "extract": "Bürgschaftsbank Thüringen GmbH, Erfurt"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bürgschaften und Garantien für Mittelstand, freie Berufe und Agrarunternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-bbt-gb-2023",
+            "location": "S. 4 (PDF-S. 5)",
+            "extract": "Dazu übernimmt sie Bürgschaften gegenüber Banken, Sparkassen und Leasinggesellschaften sowie Garantien gegenüber privaten Kapitalbeteiligungsgesellschaften für den gewerblichen Mittelstand, Freiberufler und für Agrarunternehmen."
           }
         ]
       }

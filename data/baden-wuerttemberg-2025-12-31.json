@@ -14772,6 +14772,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Unternehmenskredite bei fehlenden Sicherheiten",
+        "evidence": [
+          {
+            "source": "bw-bb-mbg-2025",
+            "location": "S. 12 · Wer wir sind",
+            "extract": "Beantragt ein Unternehmen bei seiner Hausbank einen Kredit und es fehlen Sicherheiten, kommt die Bürgschaftsbank ins Spiel."
+          }
+        ]
       }
     },
     {

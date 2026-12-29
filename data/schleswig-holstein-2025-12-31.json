@@ -2376,6 +2376,16 @@
             "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Finanzierungen und Garantien für Beteiligungen",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "S. 17 (PDF-S. 20) · Produktbereiche",
+            "extract": "Im Rahmen ihrer Aufgabe stellt die Bürgschaftsbank den Hausbanken, Leasinggesellschaften und Versicherungen Bürgschaften sowie privaten Beteiligungsgesellschaften Garantien zur Verfügung."
+          }
+        ]
       }
     },
     {

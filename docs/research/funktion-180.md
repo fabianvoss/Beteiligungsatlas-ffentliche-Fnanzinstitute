@@ -33,18 +33,18 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 
 | Paket | ID                                                    | Kurzname                                   | Fragment                                        | Stand               |
 | ----- | ----------------------------------------------------- | ------------------------------------------ | ----------------------------------------------- | ------------------- |
-| P1    | `bgg-bayern`                                          | BGG Bayern                                 | `data/bayern-2025-12-31.json`                   | offen               |
-| P1    | `buergschaftsbank-baden-wuerttemberg`                 | Bürgschaftsbank Baden-Württemberg          | `data/baden-wuerttemberg-2025-12-31.json`       | offen               |
-| P1    | `buergschaftsbank-bayern`                             | Bürgschaftsbank Bayern                     | `data/bayern-2025-12-31.json`                   | offen               |
-| P1    | `buergschaftsbank-berlin`                             | Bürgschaftsbank Berlin                     | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
-| P1    | `buergschaftsbank-brandenburg`                        | Bürgschaftsbank Brandenburg                | `data/brandenburg-berlin-2025-12-31.json`       | offen               |
-| P1    | `buergschaftsbank-hessen`                             | Bürgschaftsbank Hessen                     | `data/hessen-2025-12-31.json`                   | offen               |
-| P1    | `buergschaftsbank-mv`                                 | Bürgschaftsbank MV                         | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
-| P1    | `buergschaftsbank-niedersachsen`                      | Bürgschaftsbank Niedersachsen              | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
-| P1    | `buergschaftsbank-rheinland-pfalz`                    | Bürgschaftsbank Rheinland-Pfalz            | `data/rheinland-pfalz-2025-12-31.json`          | offen               |
-| P1    | `buergschaftsbank-sachsen-anhalt`                     | Bürgschaftsbank Sachsen-Anhalt             | `data/nordlb-beteiligungen-2025-12-31.json`     | offen               |
-| P1    | `buergschaftsbank-schleswig-holstein`                 | Bürgschaftsbank Schleswig-Holstein         | `data/schleswig-holstein-2025-12-31.json`       | offen               |
-| P1    | `buergschaftsbank-thueringen`                         | Bürgschaftsbank Thüringen                  | `data/thueringen-2025-12-31.json`               | offen               |
+| P1    | `bgg-bayern`                                          | BGG Bayern                                 | `data/bayern-2025-12-31.json`                   | belegt              |
+| P1    | `buergschaftsbank-baden-wuerttemberg`                 | Bürgschaftsbank Baden-Württemberg          | `data/baden-wuerttemberg-2025-12-31.json`       | belegt              |
+| P1    | `buergschaftsbank-bayern`                             | Bürgschaftsbank Bayern                     | `data/bayern-2025-12-31.json`                   | belegt              |
+| P1    | `buergschaftsbank-berlin`                             | Bürgschaftsbank Berlin                     | `data/brandenburg-berlin-2025-12-31.json`       | belegt              |
+| P1    | `buergschaftsbank-brandenburg`                        | Bürgschaftsbank Brandenburg                | `data/brandenburg-berlin-2025-12-31.json`       | belegt              |
+| P1    | `buergschaftsbank-hessen`                             | Bürgschaftsbank Hessen                     | `data/hessen-2025-12-31.json`                   | belegt              |
+| P1    | `buergschaftsbank-mv`                                 | Bürgschaftsbank MV                         | `data/nordlb-beteiligungen-2025-12-31.json`     | belegt              |
+| P1    | `buergschaftsbank-niedersachsen`                      | Bürgschaftsbank Niedersachsen              | `data/nordlb-beteiligungen-2025-12-31.json`     | belegt              |
+| P1    | `buergschaftsbank-rheinland-pfalz`                    | Bürgschaftsbank Rheinland-Pfalz            | `data/rheinland-pfalz-2025-12-31.json`          | belegt              |
+| P1    | `buergschaftsbank-sachsen-anhalt`                     | Bürgschaftsbank Sachsen-Anhalt             | `data/nordlb-beteiligungen-2025-12-31.json`     | belegt              |
+| P1    | `buergschaftsbank-schleswig-holstein`                 | Bürgschaftsbank Schleswig-Holstein         | `data/schleswig-holstein-2025-12-31.json`       | belegt              |
+| P1    | `buergschaftsbank-thueringen`                         | Bürgschaftsbank Thüringen                  | `data/thueringen-2025-12-31.json`               | belegt              |
 | P2    | `aka`                                                 | AKA                                        | `data/verbundunternehmen-2025-12-31.json`       | offen               |
 | P2    | `dekabank`                                            | DekaBank                                   | `data/versicherer-lbs-2025-12-31.json`          | offen               |
 | P2    | `deutsche-factoring-bank`                             | Deutsche Factoring Bank                    | `data/bremen-hamburg-2025-12-31.json`           | offen               |
@@ -282,3 +282,7 @@ Damit beträgt der Arbeitsumfang **245 IDs**: 226 aus dem Ticket (einschließlic
 ## Erfassung
 
 P1: Bestand und Paketmanifest erstellt. Die Recherche der zwölf Bürgschaftsbanken und BGG folgt in demselben Paket.
+
+## P1 – Erfassung (29.12.2026)
+
+Zwölf Kurzfunktionen aus Geschäftsberichten und offiziellen Eigenseiten; Belegprüfung noch ausstehend. Die sechs neuen Quellen beschreiben eigene Aufgaben bzw. Produkte; frühere Berichtsstände werden nicht als Stichtagsbelege ausgegeben. Thüringen: Geschäftsbericht 2023; Fortführung der Bürgschafts- und Garantieprogramme in der [Programmübersicht Oktober 2025](https://bb-thueringen.de/storage/2025/10/BBT-MBG-Programmuebersicht-10-2025.pdf). Keine Änderung an sonstigen Profilfeldern.

@@ -344,6 +344,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-berlin-unternehmen",
+      "title": "Unser Unternehmen",
+      "publisher": "BürgschaftsBank Berlin",
+      "url": "https://be.ermoeglicher.de/de/ueber-uns/profil/unser-unternehmen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1791,6 +1802,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Gewerbekredite und Garantien für die Beteiligungsgesellschaft",
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "PDF-S. 7 · Lagebericht",
+            "extract": "Aufgabe der Bürgschaftsbank Brandenburg ist die Verbürgung von gewerblichen Krediten bzw. die Gewährung von Garantien für die Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH"
+          }
+        ]
       }
     },
     {
@@ -1826,6 +1847,16 @@
             "location": "PDF-S. 1",
             "extract": "Bürgschaftsbank zu Berlin-Brandenburg GmbH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Ausfallbürgschaften für Unternehmensfinanzierungen",
+        "evidence": [
+          {
+            "source": "funktion-180-berlin-unternehmen",
+            "location": "Unser Unternehmen",
+            "extract": "gegenüber Banken und Leasinggesellschaften Ausfallbürgschaften für Kredite übernimmt und damit anderen Mittelständischen Unternehmen ihre Finanzierung ermöglicht."
           }
         ]
       }

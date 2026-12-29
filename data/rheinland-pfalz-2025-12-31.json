@@ -2785,6 +2785,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften und Garantien für Unternehmen und freie Berufe",
+        "evidence": [
+          {
+            "source": "rp-bb-2025",
+            "location": "PDF-S. 3 · Lagebericht 2025 · 1.1. Grundlagen der Bank",
+            "extract": "Gegenstand der Gesellschaft ist die Übernahme von Bürgschaften und Garantien zu Gunsten von mittelständischen gewerblichen Unternehmen, Angehörigen freier Berufe sowie des Primärsektors in Rheinland-Pfalz."
+          }
+        ]
       }
     },
     {
