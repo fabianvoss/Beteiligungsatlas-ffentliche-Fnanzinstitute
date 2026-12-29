@@ -280,12 +280,15 @@ export class Journey {
     const anew =
       !!this.chosen(before)?.way && !this.flying && !this.away(before);
     if (anew || isUpright(before.screen) !== isUpright(after.screen)) {
+      // Rotation ends the flight. Its selection was already closed by the page.
+      if (this.leaving) this.leave(after);
       this.open(after);
       return false;
     }
-    const { camera } = this;
     const by = after.sky.fit / before.sky.fit;
-    camera.k *= by;
+    // Before the first frame, the flight may still start at this camera.
+    // Keep that start intact until it is scaled separately below.
+    const camera = (this.camera = { ...this.camera, k: this.camera.k * by });
     const home = wholeSky(after.sky);
     if (this.flight) {
       const { from } = this.flight;
