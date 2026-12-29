@@ -80,3 +80,4 @@ Siehe auch [Skills](skills.md) und [Ausbaureihenfolge](ausbaureihenfolge.md).
 - **2026-12-29**: `autoCompactWindow` in `.claude/settings.json` auf Wunsch des Projektinhabers auf 400.000 Token angehoben, für alle Sitzungen und Unteragenten.
 - **2026-12-29**: Kosten des Kartenvergleichs (#165) nach Listenpreis: 15,90 $, große Stufe mit hohem Denkaufwand.
 - **2026-12-29**: Regel des Projektinhabers: Unteragenten und Umsetzungssitzungen arbeiten nacheinander, nicht nebeneinander. Knapp ist das Nutzungslimit, nicht die Zeit. Das weicht bewusst von `implement-spec` ab. Beleg vom selben Tag: #166 und #167 liefen gleichzeitig, brauchten dieselben Helfer und mussten danach aufwendig zusammengeführt und erneut verglichen werden.
+- **2026-12-29**: Kosten des Entwurfs der Datenblätter auf der mittleren Stufe mit beiden Runden: 7,31 $.
