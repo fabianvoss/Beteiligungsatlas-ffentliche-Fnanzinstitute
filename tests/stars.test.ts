@@ -112,12 +112,15 @@ test("Auch ein größeres Zeichen hinter mehr als sechzehn nahen Sternen hält A
     name: () => ({ width: 80, height: 30 }),
     home: () => 2,
   });
+  let bothGrown = 0;
   for (const zoom of [7, 7.878, 8, 9, 10]) {
     grow(zoom);
     const a = stars.find((s) => s.id === "a")!;
     const b = stars.find((s) => s.id === "z")!;
     if (a.size <= symbolFrom || b.size <= symbolFrom) continue;
+    bothGrown++;
     const apart = Math.hypot(a.x - b.x, a.y - b.y) * zoom * fit;
     assert.ok(apart >= (a.size + b.size) / 2, `${zoom}: ${apart}`);
   }
+  assert.ok(bothGrown > 0, "Beide müssen auch gleichzeitig Zeichen sein");
 });
