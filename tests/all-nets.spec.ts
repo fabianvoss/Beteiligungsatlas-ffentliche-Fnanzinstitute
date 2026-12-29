@@ -4,7 +4,7 @@ import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
 import { stressCount } from "./graphs.ts";
-import { sampleWayIds } from "./stock.ts";
+import { sampleWayIds, waySurvey } from "./stock.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -47,14 +47,9 @@ const idsOf = ({ every, parts, part }: Part) =>
   atlas.graph.institutions
     .filter((_, i) => i % (every * parts) === every * part)
     .map((n) => n.id);
-const canSwitch = (id: string) =>
-  atlas.assetsNet(id).differs || atlas.influenceNet(id).differs;
-const waysOf = (id: string, view: "assets" | "influence") => {
-  if (!canSwitch(id)) return 0;
-  const result =
-    view === "assets" ? atlas.assetsNet(id) : atlas.influenceNet(id);
-  return result.stakes.length + result.supported.filter((s) => s.open).length;
-};
+const surveyed = waySurvey(atlas);
+const canSwitch = (id: string) => surveyed(id).canSwitch;
+const waysOf = (id: string, view: "assets" | "influence") => surveyed(id)[view];
 const views = [
   ["Unmittelbar", "direct", 40],
   ["Einfluss", "influence", 80],
@@ -173,15 +168,14 @@ for (const part of split(60, 5))
 // as municipalities and other nodes without calculated paths are researched.
 // This expands coverage instead of lowering the per-test minimum of executed
 // interactions. The geometric hitability problem remains #194.
-function waySamples(every: number, extraEvery: number, each: number) {
-  const eligible = atlas.graph.institutions
-    .map(({ id }, index) => ({ id, index }))
-    .filter(({ id }) => waysOf(id, "assets") > 0);
-  return sampleWayIds(eligible, every, extraEvery, each);
-}
+const eligibleWays = atlas.graph.institutions
+  .map(({ id }, index) => ({ id, index }))
+  .filter(({ id }) => waysOf(id, "assets") > 0);
+const regainedParts = sampleWayIds(eligibleWays, 6, 3, 24);
+const draggedParts = sampleWayIds(eligibleWays, 12, 6, 16);
 
 for (const [step, part] of [1.05, 1.5].flatMap((step) =>
-  waySamples(6, 3, 24).map((part) => [step, part] as const),
+  regainedParts.map((part) => [step, part] as const),
 ))
   test(`Wo immer die ausgewählte Institution zu treffen ist, holt Heranzoomen den Weg zurück, in Schritten von ${step}, Teil ${part.part + 1}`, async ({
     page,
@@ -197,7 +191,7 @@ for (const [step, part] of [1.05, 1.5].flatMap((step) =>
     expect(lost).toEqual([]);
   });
 
-for (const part of waySamples(12, 6, 16))
+for (const part of draggedParts)
   test(`Nach dem Verschieben zählt beim Heranzoomen, was dann in der Mitte liegt, Teil ${part.part + 1}`, async ({
     page,
   }) => {

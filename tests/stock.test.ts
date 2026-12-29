@@ -2,7 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
 import { example, snapshotOf } from "./example.ts";
-import { assetExpectation, assetWay, omitted, sampleWayIds } from "./stock.ts";
+import {
+  assetExpectation,
+  assetWay,
+  omitted,
+  sampleWayIds,
+  waySurvey,
+} from "./stock.ts";
 import { graph, grown, stressCount } from "./graphs.ts";
 
 test("Der Prüfdatenbestand wächst auch jenseits der alten Obergrenzen", () => {
@@ -71,4 +77,42 @@ test("Die zusätzlichen Weg-Stichproben lassen keinen ursprünglichen Fall weg",
   assert.deepEqual(all.sort(), ["1", "6", "8", "12", "18", "24"].sort());
   assert.equal(new Set(all).size, all.length);
   assert.ok(parts.every((part) => part.ids.length <= 3));
+});
+
+test("Die Weg-Stichprobe rechnet jede Ansicht je Institution nur einmal und behält skalare Sollwerte", () => {
+  const model = loadAtlas(example);
+  let assets = 0,
+    influence = 0;
+  const survey = waySurvey({
+    assetsNet: (id) => {
+      assets++;
+      return model.assetsNet(id);
+    },
+    influenceNet: (id) => {
+      influence++;
+      return model.influenceNet(id);
+    },
+  });
+  assert.deepEqual(survey("Bank A"), {
+    canSwitch: true,
+    assets: 1,
+    influence: 1,
+  });
+  assert.deepEqual(survey("Bank A"), {
+    canSwitch: true,
+    assets: 1,
+    influence: 1,
+  });
+  assert.equal(assets, 1);
+  assert.equal(influence, 1);
+  survey("Verband");
+  assert.equal(assets, 2);
+  assert.equal(influence, 2);
+  assert.deepEqual(survey("Bank A"), {
+    canSwitch: true,
+    assets: 1,
+    influence: 1,
+  });
+  assert.equal(assets, 2);
+  assert.equal(influence, 2);
 });
