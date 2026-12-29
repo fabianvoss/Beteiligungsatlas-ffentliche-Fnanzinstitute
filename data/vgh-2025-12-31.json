@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "VGH Versicherungen mit Trägern und verbundenen öffentlichen Versicherern",
   "gaps": "Bei der Brandkasse Hannover sind die Anteile ihrer Träger offen; Stimm- und Organrechte der Versicherer sind nur soweit erfasst, wie § 10 NöVersG sie an das Trägerkapital bindet.",
   "sources": [
@@ -442,6 +442,17 @@
       "version": "2026-12-28",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-vgh-gruppe-sfcr-2025",
+      "title": "SFCR – Gruppenbericht über Solvabilität und Finanzlage 31.12.2025",
+      "publisher": "Landschaftliche Brandkasse Hannover",
+      "url": "https://www.vgh.de/vgh/export/sites/vgh/_resources/downloads/pdf/unternehmen/scfr/2026-05-20-VGH-LH-Gruppe-SFCR-2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-05-20",
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -1630,6 +1641,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Holding der ALTE OLDENBURGER und Provinzial Krankenversicherung Hannover",
+        "evidence": [
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8 · Lagebericht · Geschäftsmodell",
+            "extract": "Die Krankenversicherungsgruppe besteht aus den drei Aktiengesellschaften ALTE OLDENBURGER Krankenversicherung AG (ALTE OLDENBURGER), Provinzial Krankenversicherung sowie deren Holdinggesellschaft ALTE OLDENBURGER Beteiligungsgesellschaft AG (Beteiligungsgesellschaft)."
+          },
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8 · Lagebericht · Geschäftsmodell",
+            "extract": "Sowohl die ALTE OLDENBURGER als auch die Provinzial Krankenversicherung sind hundertprozentige Töchter der Beteiligungsgesellschaft und betreiben das operative Krankenversicherungsgeschäft."
+          }
+        ]
       }
     },
     {
@@ -1770,6 +1796,21 @@
             "location": "S. 69 · Anhang · Anteile an verbundenen Unternehmen",
             "extract": "Norddeutsche Gesellschaft für Vermögensanlagen der Landschaftlichen Brandkasse Hannover mbH, Hannover",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält und verwaltet Beteiligungen und börsennotierte Aktien für die Brandkasse",
+        "evidence": [
+          {
+            "source": "funktion-vgh-gruppe-sfcr-2025",
+            "location": "S. 56/57 (PDF-S. 56) · Übersicht Gruppenunternehmen",
+            "extract": "Norddeutsche Ges. für Vermögensanlagen der LH mbH, Hannover […] Halten/Management von Beteiligungen und börsennotierten Aktien"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "S. 13 · Qualifizierte Beteiligungen",
+            "extract": "Norddeutsche Gesellschaft für Vermögensanlagen der Landschaftlichen Brandkasse Hannover mbH · 20,00"
           }
         ]
       }

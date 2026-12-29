@@ -1026,6 +1026,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-be-hrb-258504-ad",
+      "title": "Amtsgericht Charlottenburg, HRB 258504 B – aktueller Abdruck, Abruf 29.12.2026 16:07",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Charlottenburg",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-src-ueber-uns",
+      "title": "Über uns – SRC Security Research & Consulting GmbH",
+      "publisher": "SRC Security Research & Consulting GmbH",
+      "url": "https://src-gmbh.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sv-informatik-faq",
+      "title": "Häufige Fragen & Antworten – Über SV Informatik",
+      "publisher": "SV Informatik GmbH",
+      "url": "https://www.sv-informatik.de/karriere/faq.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -2738,7 +2771,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: Geschäftsführung und persönliche Haftung für die SKP Verbund-KG",
+        "evidence": [
+          {
+            "source": "funktion-be-hrb-258504-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Die Übernahme der persönlichen Haftung und der Geschäftsführung bei der SKP Verbundgesellschaft mbH & Co. KG mit Sitz in Berlin (die \"Hauptgesellschaft\")."
+          },
+          {
+            "source": "funktion-be-hrb-258504-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom: 15.11.2023 Zuletzt geändert am: 31.01.2025"
+          }
+        ]
+      }
     },
     {
       "id": "skp-re",
@@ -4461,7 +4509,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Berät und unterstützt die Kreditwirtschaft und andere Kunden bei IT-Sicherheit",
+        "evidence": [
+          {
+            "source": "funktion-src-ueber-uns",
+            "location": "Über uns",
+            "extract": "Getragen von der Kreditwirtschaft stellt die SRC Security Research & Consulting GmbH ein zentrales Bindeglied zwischen Forschung und Produkten bzw. Dienstleistungen dar."
+          },
+          {
+            "source": "funktion-src-ueber-uns",
+            "location": "Über uns",
+            "extract": "Wir setzen unser Know-how ein, um unsere Kunden bei der Entwicklung und Implementierung sicherer Systeme zu unterstützen."
+          }
+        ]
+      }
     },
     {
       "id": "worldline-payone-holding",
@@ -4516,7 +4579,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält die PAYONE GmbH für den Zahlungsverkehrsverbund (Stand 01.01.2026)",
+        "evidence": [
+          {
+            "source": "verbund-dsv-organigramm-2026-01",
+            "location": "PDF-S. 1 · Unternehmensstruktur – Payment (Transkription)",
+            "extract": "Worldline PAYONE Holding GmbH · 40 % […] PAYONE GmbH · 100 %"
+          }
+        ]
+      }
     },
     {
       "id": "payone",
@@ -4629,6 +4702,21 @@
             "source": "verbund-spm-impressum",
             "location": "Anbieterkennung / Impressum · Sparkassen Pensionsfonds AG",
             "extract": "Handelsregister Köln HRB 62141"
+          }
+        ]
+      },
+      "function": {
+        "value": "Übernimmt Pensionsverpflichtungen als Versorgungseinrichtung der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-spm-profil",
+            "location": "Sparkassen Pensionsfonds AG",
+            "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+          },
+          {
+            "source": "verbund-spm-profil",
+            "location": "Sparkassen Pensionsfonds AG",
+            "extract": "Die Kernaufgabe des Unternehmens ist die Übernahme von Pensionsverpflichtungen."
           }
         ]
       }
@@ -5435,7 +5523,17 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Entwickelt und betreibt IT-Lösungen für Versicherungen",
+        "evidence": [
+          {
+            "source": "funktion-sv-informatik-faq",
+            "location": "Über SV Informatik · Was macht SV Informatik?",
+            "extract": "SV Informatik entwickelt und betreibt moderne IT-Lösungen für Versicherungen."
+          }
+        ]
+      }
     },
     {
       "id": "s-vm",

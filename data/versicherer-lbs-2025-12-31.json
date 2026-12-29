@@ -597,6 +597,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-bw-hrb-728974-ad",
+      "title": "Amtsgericht Stuttgart, HRB 728974 – aktueller Abdruck, Abruf 29.12.2026 16:07",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Stuttgart",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hdi-lifestyle-protection-gb-2025",
+      "title": "Geschäftsbericht 2025 – Lifestyle Protection AG",
+      "publisher": "Lifestyle Protection AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-lifestyle-protection-de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-wlv-aufgaben",
+      "title": "Aufgaben – Westfälisch-Lippische Vermögensverwaltungsgesellschaft",
+      "publisher": "Westfälisch-Lippische Vermögensverwaltungsgesellschaft mbH",
+      "url": "https://wlv-gmbh.de/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1170,7 +1203,32 @@
           }
         ]
       },
-      "aliases": ["Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH"]
+      "aliases": ["Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH"],
+      "function": {
+        "value": "Verwaltet Beteiligungen, Immobilien und Stiftungen des LWL",
+        "evidence": [
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Unsere Aufgaben für den Landschaftsverband Westfalen-Lippe",
+            "extract": "Unsere Aufgabe ist es, das Vermögen des LWL so zu verwalten, dass es langfristig erhalten bleibt und an Wert gewinnt."
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Beteiligungsmanagement",
+            "extract": "Die WLV GmbH übernimmt als 100%ige Tochter des LWL das operative Beteiligungsmanagement für die wirtschaftlichen Beteiligungen des Verbandes"
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Professionelles Stiftungsmanagement",
+            "extract": "Wir nehmen eine zentrale und verantwortungsvolle Rolle im Stiftungsmanagement für den Landschaftsverband Westfalen-Lippe (LWL) und ihm nahestehende oder von ihm verwaltete Stiftungen ein."
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Entwicklung und Verwaltung von Immobilien",
+            "extract": "Wir planen und realisieren Büro- und Gewerbeflächen für den LWL sowie andere öffentlich-rechtliche und privatwirtschaftliche Mieter."
+          }
+        ]
+      }
     },
     {
       "id": "lippische-landesbrandversicherung",
@@ -1765,6 +1823,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Steuert die strategische Ausrichtung des VHV-Konzerns und überwacht operative Einheiten",
+        "evidence": [
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 22 · Konzernlagebericht",
+            "extract": "Die VHV Holding steuert die strategische Entwicklung und Ausrichtung des Konzerns und überwacht die Fortschritte der operativen Einheiten."
+          }
+        ]
       }
     },
     {
@@ -2138,6 +2206,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der LBS Süd",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-stv",
+            "location": "§ 4 Abs. 2",
+            "extract": "die LBS-Beteiligungsgesellschaft mbH & Co. KG, ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind, ist zu 41,5 %"
+          },
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "PDF-S. 18 · Lagebericht",
+            "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %)."
+          }
+        ]
       }
     },
     {
@@ -2222,6 +2305,21 @@
             "location": "PDF-S. 154 · Anteilsbesitz",
             "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Satzungszweck: eigenes Vermögen und Beteiligungen verwalten, nicht für Dritte",
+        "evidence": [
+          {
+            "source": "funktion-bw-hrb-728974-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "die Verwaltung eigenen Vermögens, insbesondere der Erwerb, das Halten und das Verwalten von Beteiligungen, und zwar im eigenen Namen für eigene Rechnung zur Anlage des Gesellschaftsvermögens und nicht als Dienstleistung für Dritte."
+          },
+          {
+            "source": "funktion-bw-hrb-728974-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom 07.08.2000 Zuletzt geändert durch Beschluss vom 19.12.2017 mit Nachtrag vom 14.02.2018"
           }
         ]
       }
@@ -2424,6 +2522,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält Versicherungsbeteiligungen, darunter neue leben und Lifestyle Protection",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "S. 5 (PDF-S. 6) · A.1.1 Gesellschaftsinformationen",
+            "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden."
+          },
+          {
+            "source": "funktion-hdi-lifestyle-protection-gb-2025",
+            "location": "S. 2 (PDF-S. 4) · Unternehmenspolitischer Hintergrund",
+            "extract": "Die Lifestyle Protection AG ist eine Tochtergesellschaft der HDI Deutschland Bancassurance GmbH"
+          }
+        ]
       }
     },
     {
@@ -2544,6 +2657,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Holding und Vertriebsdienstleister für betriebliche Altersversorgung der Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-spm-profil",
+            "location": "S-PensionsManagement GmbH",
+            "extract": "Die überregional tätige Holding bildet mit ihren Tochtergesellschaften, der Sparkassen Pensionskasse AG und der Sparkassen Pensionsfonds AG die zentrale Dienstleistungsplattform für die betriebliche Altersversorgung in der Sparkassen Finanzgruppe."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Die Landesdirektionen der regional tätigen öffentlichen Lebensversicherer und die S-PensionsManagement GmbH vermitteln über die Sparkassen bzw. die eigenen Vertriebe bundesweit die Produkte der Sparkassen Pensionskasse AG."
+          }
+        ]
       }
     },
     {
@@ -2599,6 +2727,21 @@
             "location": "PDF-S. 57",
             "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung öffentlicher Versicherer an S-PensionsManagement",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale."
           }
         ]
       }
