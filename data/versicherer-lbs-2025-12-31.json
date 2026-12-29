@@ -2,11 +2,7 @@
   "asOf": "2025-12-31",
   "updated": "2026-12-29",
   "scope": "Öffentliche Versicherer und Landesbausparkassen bundesweit (#26); Erfassung BGV-Gruppe, keine Teilaktivierung",
-  "gaps": [
-    "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen.",
-    "BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen.",
-    "Weitere bundesweite Versicherer- und LBS-Pakete ausstehend."
-  ],
+  "gaps": "BGV: 697 kommunale Mitglieder, individuelle Mitgliedschafts- und Stammkapitalanteile weitgehend offen. BGV-Versicherung AG: ehemalige Mitglieder halten Restkapital, Einzelanteile und Halter offen. Weitere bundesweite Versicherer- und LBS-Pakete ausstehend.",
   "sources": [
     {
       "id": "versicherer-bgv-gb-2025",
@@ -73,6 +69,17 @@
       "retrieved": "2026-12-29",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "versicherer-bgv-satzung-2023",
+      "title": "Satzung des Badischen Gemeinde-Versicherungs-Verbandes, Stand 09/2023, AG Mannheim HRA 104483, Beschluss 2023-07-18, Eingang 2023-11-20, Aufnahme 2023-12-06 (68149_HRA104483_GEV_R_2023-07-18_36477605_93682.pdf)",
+      "publisher": "Badischer Gemeinde-Versicherungs-Verband / Amtsgericht Mannheim, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2023-07-18",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": "2023-09-30"
     }
   ],
   "institutions": [
@@ -111,6 +118,36 @@
           "location": "PDF-S. 37",
           "extract": "der Neuberechnung auf Grundlage der jährlichen Beiträge pro Mitglied",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "§ 4 Abs. 1 · PDF-S. 7",
+          "extract": "Die Mitgliedschaft beim BGV wird durch schriftliche Beitrittserklärung erworben.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "§ 5 Abs. 1 · PDF-S. 7",
+          "extract": "Das Stammkapital des BGV wird durch Anteile der Mitglieder gebildet.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "§ 5 Abs. 1 · PDF-S. 7",
+          "extract": "Der Anteil am Stammkapital beträgt für jedes Mitglied 50 EUR je angefangene 5 000 EUR seiner jährlichen Beiträge.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "§ 25 · PDF-S. 19",
+          "extract": "im Verhältnis ihrer Beiträge zu den Gesamtbeiträgen aller Mitglieder im letzten Geschäftsjahr",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "Inkrafttreten der Satzungsänderungen, zu Nummer 11 · PDF-S. 31",
+          "extract": "am 30.09.2023, dem Tag nach der öffentlichen Bekanntmachung im Staatsanzeiger für Baden-Württemberg vom 29.09.2023.",
+          "asOf": "2025-12-31"
         }
       ],
       "structure": "teilweise",
@@ -137,12 +174,24 @@
         ]
       },
       "basis": {
-        "value": "Gesetz über kommunale Zusammenarbeit",
+        "value": "§ 31 GKZ und BGV-Satzung",
         "evidence": [
           {
             "source": "versicherer-bgv-gb-2025",
             "location": "PDF-S. 3",
             "extract": "Seit 1924 ist der Sitz des Verbandes in Karlsruhe. Der BGV ist eine Körperschaft des öffentlichen Rechts nach dem Gesetz über kommunale Zusammenarbeit vom 16. September 1974.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "§ 1 Abs. 1 · PDF-S. 6",
+            "extract": "Der Badische Gemeinde-Versicherungs-Verband (BGV) ist eine Körperschaft des öffentlichen Rechts nach dem Gesetz über kommunale Zusammenarbeit (GKZ) vom 16. September 1974 (GBl. S. 408).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "Anhang zur Satzung, § 31 Abs. 1 GKZ · PDF-S. 31",
+            "extract": "Der Badische Gemeinde-Versicherungs-Verband ist Körperschaft des öffentlichen Rechts.",
             "asOf": "2025-12-31"
           }
         ]
@@ -177,6 +226,12 @@
             "location": "PDF-S. 24",
             "extract": "Stammkapital · 1.006.250,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "§ 5 Abs. 1 · PDF-S. 7",
+            "extract": "Das Stammkapital des BGV wird durch Anteile der Mitglieder gebildet.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -186,10 +241,7 @@
       "short": "BGV-Versicherung",
       "name": "BGV-Versicherung Aktiengesellschaft",
       "kind": "Versicherer",
-      "aliases": [
-        "BGV AG",
-        "BGV-Versicherung AG"
-      ],
+      "aliases": ["BGV AG", "BGV-Versicherung AG"],
       "identity": [
         {
           "source": "versicherer-bgv-ag-gb-2025",
@@ -263,10 +315,7 @@
       "short": "Badische Rechtsschutz",
       "name": "Badische Rechtsschutzversicherung Aktiengesellschaft",
       "kind": "Versicherer",
-      "aliases": [
-        "BRV",
-        "Badische Rechtsschutzversicherung AG"
-      ],
+      "aliases": ["BRV", "Badische Rechtsschutzversicherung AG"],
       "identity": [
         {
           "source": "versicherer-brv-gb-2025",
@@ -343,6 +392,12 @@
             "location": "PDF-S. 13",
             "extract": "Badischer Gemeinde-Versicherungs-Verband (BGV) · 32.350,00 · 32.350,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "§ 4 Abs. 1 · PDF-S. 7",
+            "extract": "Die Mitgliedschaft beim BGV wird durch schriftliche Beitrittserklärung erworben.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -365,9 +420,27 @@
             "location": "PDF-S. 13",
             "extract": "Badischer Gemeinde-Versicherungs-Verband (BGV) · 32.350,00 · 32.350,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "§ 5 Abs. 1 · PDF-S. 7",
+            "extract": "Der Anteil am Stammkapital beträgt für jedes Mitglied 50 EUR je angefangene 5 000 EUR seiner jährlichen Beiträge.",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "note": {
+        "value": "Nominales Stammkapital; keine Aussage über den Anteil am bei Auflösung verbleibenden übrigen Reinvermögen (§ 25, Beitragsverhältnis des letzten Geschäftsjahres).",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-satzung-2023",
+            "location": "§ 25 · PDF-S. 19",
+            "extract": "im Verhältnis ihrer Beiträge zu den Gesamtbeiträgen aller Mitglieder im letzten Geschäftsjahr",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Die übrigen Mitglieder und ihre individuellen Stammkapitalanteile sind noch nicht vollständig erfasst."
     },
     {
       "id": "bgv-bgv-versicherung",
@@ -606,6 +679,12 @@
           "source": "versicherer-bgv-jahresbericht-2025",
           "location": "PDF-S. 6",
           "extract": "697 · kommunale Mitglieder",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-bgv-satzung-2023",
+          "location": "§ 5 Abs. 1 · PDF-S. 7",
+          "extract": "Das Stammkapital des BGV wird durch Anteile der Mitglieder gebildet.",
           "asOf": "2025-12-31"
         }
       ]
