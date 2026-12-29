@@ -5,13 +5,15 @@ import {pathToFileURL} from "node:url";
 test("Diagnose actual own line stroke and pixels", async ({page})=>{
   await page.addInitScript(()=>{
     const P=CanvasRenderingContext2D.prototype as any;
-    const native={begin:P.beginPath,move:P.moveTo,line:P.lineTo,stroke:P.stroke,clear:P.clearRect};
+    const native={begin:P.beginPath,move:P.moveTo,line:P.lineTo,stroke:P.stroke,clear:P.clearRect,round:P.roundRect,fill:P.fill};
     const states=new WeakMap<CanvasRenderingContext2D,any>();
-    function state(c:CanvasRenderingContext2D){let s=states.get(c);if(!s){s={points:[],strokes:[]};states.set(c,s)}return s;}
-    P.beginPath=function(){state(this).points=[];return native.begin.apply(this,arguments)};
+    function state(c:CanvasRenderingContext2D){let s=states.get(c);if(!s){s={points:[],strokes:[],erases:[]};states.set(c,s)}return s;}
+    P.beginPath=function(){state(this).points=[];state(this).rect=undefined;return native.begin.apply(this,arguments)};
     P.moveTo=function(x:number,y:number){state(this).points.push([x,y]);return native.move.apply(this,arguments)};
     P.lineTo=function(x:number,y:number){state(this).points.push([x,y]);return native.line.apply(this,arguments)};
-    P.clearRect=function(){state(this).strokes=[];return native.clear.apply(this,arguments)};
+    P.clearRect=function(){state(this).strokes=[];state(this).erases=[];return native.clear.apply(this,arguments)};
+    P.roundRect=function(x:number,y:number,w:number,h:number){state(this).rect={x,y,w,h};return native.round.apply(this,arguments)};
+    P.fill=function(){const s=state(this);if(this.globalCompositeOperation==="destination-out"&&s.rect)s.erases.push({...s.rect,alpha:this.globalAlpha});return native.fill.apply(this,arguments)};
     P.stroke=function(){if(!arguments.length){const s=state(this),m=this.getTransform();
       s.strokes.push({points:s.points.slice(),dash:this.getLineDash(),offset:this.lineDashOffset,color:this.strokeStyle,alpha:this.globalAlpha,width:this.lineWidth,cap:this.lineCap,transform:[m.a,m.b,m.c,m.d,m.e,m.f]})}
       return native.stroke.apply(this,arguments)};
@@ -38,7 +40,20 @@ test("Diagnose actual own line stroke and pixels", async ({page})=>{
         if(dash!==null){k.setTransform(...s.transform);k.strokeStyle=s.color;k.lineWidth=s.width;k.globalAlpha=s.alpha;k.lineCap=s.cap;k.lineDashOffset=s.offset;k.setLineDash(dash);k.beginPath();k.moveTo(...s.points[0]);k.lineTo(...s.points[1]);k.stroke();}
         return {dom:sample(c,a,b),painted:sample(c,u,v)};
       }
-      return {a,b,box:[box.x,box.y,box.width,box.height],ratio,candidates,actualDOM:sample(canvas,a,b),actualPainted:sample(canvas,u,v),isolated:isolated(s.dash),mutants:{dashed:isolated([6,4]),missing:isolated(null)}};
+      const eraseHits=state(ctx).erases.flatMap((r:any)=>{
+        const length=Math.hypot(v.x-u.x,v.y-u.y);const inside=[];
+        for(let at=0;at<=length;at+=.25){const x=u.x+(v.x-u.x)*at/length-box.x,y=u.y+(v.y-u.y)*at/length-box.y;if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)inside.push(at)}
+        if(!inside.length)return [];
+        const labels=[...document.querySelectorAll<HTMLElement>(".viewport .quote, .viewport .planet > span")].map(e=>{
+          const b=e.getBoundingClientRect();const left=b.left-box.x,top=b.top-box.y;const area=Math.max(0,Math.min(r.x+r.w,left+b.width)-Math.max(r.x,left))*Math.max(0,Math.min(r.y+r.h,top+b.height)-Math.max(r.y,top));
+          return {name:e.getAttribute("aria-label")??e.parentElement?.getAttribute("aria-label")??e.textContent,text:e.textContent,area,rect:[left,top,b.width,b.height],class:e.className};}).filter(e=>e.area>0).sort((a,b)=>b.area-a.area).slice(0,5);
+        // Every own stroke that geometrically crosses this erase rectangle, with IDs by endpoint matching if visible.
+        const planets=[...document.querySelectorAll<HTMLElement>(".viewport .planet")].map(e=>{const b=e.getBoundingClientRect();return {name:e.getAttribute("aria-label"),x:b.x+b.width/2-box.x,y:b.y+b.height/2-box.y}});
+        const nearest=(p:number[])=>planets.map(q=>({name:q.name,d:Math.hypot(p[0]-q.x,p[1]-q.y)})).sort((a,b)=>a.d-b.d)[0];
+        const ownCross=actual.flatMap((s:any)=>{const [a,b]=s.points,len=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let at=0;at<=len;at+=.5){const x=a[0]+(b[0]-a[0])*at/len,y=a[1]+(b[1]-a[1])*at/len;if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return [{from:nearest(a),to:nearest(b),dash:s.dash}];}return [];});
+        return [{rect:r,along:[inside[0],inside.at(-1)],labels,ownCross}];
+      });
+      return {a,b,box:[box.x,box.y,box.width,box.height],ratio,candidates,eraseHits,actualDOM:sample(canvas,a,b),actualPainted:sample(canvas,u,v),isolated:isolated(s.dash),mutants:{dashed:isolated([6,4]),missing:isolated(null)}};
     };
   });
   await page.emulateMedia({reducedMotion:"reduce"});

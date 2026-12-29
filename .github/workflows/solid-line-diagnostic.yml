@@ -14,17 +14,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [common, baseline]
+        version: [candidate, common, baseline]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
       - run: |
           cp tests/solid-line-diagnostic.spec.ts /tmp/solid-line-diagnostic.spec.ts
-          if [ "${{ matrix.version }}" = baseline ]; then
-            git checkout --detach 00fe882e8c688f28a8470ca29ddec8871d4e7746
-            cp /tmp/solid-line-diagnostic.spec.ts tests/solid-line-diagnostic.spec.ts
-          fi
+          case "${{ matrix.version }}" in
+            baseline) git checkout --detach 00fe882e8c688f28a8470ca29ddec8871d4e7746 ;;
+            common) git checkout --detach 86f62b1e00745ace26b841e2d9a2318bfbe01068 ;;
+            candidate) git checkout --detach f3a72e09a60a2f6a1722bc987283d3f781156dd0 ;;
+          esac
+          cp /tmp/solid-line-diagnostic.spec.ts tests/solid-line-diagnostic.spec.ts
           git rev-parse HEAD
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
@@ -36,6 +38,7 @@ jobs:
       - run: pnpm exec playwright test solid-line-diagnostic.spec --project=iPhone --workers=1 --reporter=list
         env:
           WEBKIT: "1"
-      - run: pnpm exec playwright test holdings.spec --grep "Um einen Versicherer" --project=iPhone --workers=1 --reporter=list
+      - if: matrix.version == 'candidate'
+        run: pnpm exec playwright test holdings.spec --grep "Um einen Versicherer" --project=iPhone --workers=1 --reporter=list
         env:
           WEBKIT: "1"
