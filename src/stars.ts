@@ -46,6 +46,10 @@ const extra = 6;
 /** So many important neighbors can stand in the way of a growing star. */
 const most = 16;
 
+/** The diameters of a symbol, and of that of the selection. */
+export const symbolSizes = (narrow: boolean) =>
+  narrow ? { small: 28, large: 40 } : { small: 34, large: 48 };
+
 /** The diameter of a symbol where there is room for it. */
 export const fullSize = (degree: number, small: number) =>
   degree >= hubDegree ? small + extra : small;

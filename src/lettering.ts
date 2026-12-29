@@ -1,6 +1,11 @@
 // How wide names are and where they break.
-const context = document.createElement("canvas").getContext("2d")!;
+import type { Label } from "./frame.ts";
+import type { Rect } from "./point.ts";
+
+/** Only made to measure, so that the rest works without a browser. */
+let context: CanvasRenderingContext2D | undefined;
 export function textWidth(text: string, font: string) {
+  context ??= document.createElement("canvas").getContext("2d")!;
   context.font = font;
   return context.measureText(text).width;
 }
@@ -9,6 +14,12 @@ export const nameFont = "500 12px Plex, Arial, sans-serif";
 export const figureFont = "400 11px Plex, Arial, sans-serif";
 /** The height of a line of a name and of a figure. */
 export const lineHeight = { name: 14, figure: 13 };
+/** Where the small text under a name stands. */
+export const rowBox = (label: Label, i: number): Rect => {
+  const top =
+    label.top + label.lines.length * lineHeight.name + i * lineHeight.figure;
+  return { ...label, top, bottom: top + lineHeight.figure };
+};
 
 export class Lettering {
   private widths = new Map<string, number>();
