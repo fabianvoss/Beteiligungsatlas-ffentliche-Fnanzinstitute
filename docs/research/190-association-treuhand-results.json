@@ -1,0 +1,1966 @@
+{
+  "ref": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "digest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+  "trust": [
+    {
+      "id": "sparkassenstuetzungsfonds-alpha-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "alpha",
+      "principalRows": [],
+      "trusteeRows": [],
+      "immediate": ["helaba"]
+    },
+    {
+      "id": "sparkassenstuetzungsfonds-gamma-treuhand",
+      "source": "sparkassenstuetzungsfonds",
+      "target": "gamma",
+      "principalRows": [],
+      "trusteeRows": [],
+      "immediate": ["nordlb"]
+    },
+    {
+      "id": "sicherungsreserve-beta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "beta",
+      "principalRows": [],
+      "trusteeRows": [],
+      "immediate": ["helaba"]
+    },
+    {
+      "id": "sicherungsreserve-delta-treuhand",
+      "source": "sicherungsreserve",
+      "target": "delta",
+      "principalRows": [],
+      "trusteeRows": [],
+      "immediate": ["nordlb"]
+    },
+    {
+      "id": "mv-lfi-mv",
+      "source": "mv",
+      "target": "lfi-mv",
+      "principalRows": [],
+      "trusteeRows": [],
+      "immediate": []
+    }
+  ],
+  "results": [
+    {
+      "id": "sparkassenstuetzungsfonds",
+      "unsupported": "#190: Kreis nicht freigegeben",
+      "oldTrust": [
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "helaba",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["alpha"],
+          "steps": ["sparkassenstuetzungsfonds-alpha-treuhand", "alpha-helaba"]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "s-international-saar-pfalz",
+          "known": [
+            "2602675586511/713821131076864",
+            "5202173302953/1427680960035712",
+            "1736176347697/475867854757248"
+          ],
+          "total": [
+            "2602675586511/713821131076864",
+            "5202173302953/1427680960035712",
+            "1736176347697/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-s-international-saar-pfalz"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "glb-ohg",
+          "known": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "total": "offen",
+          "via": ["alpha", "gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "alpha-helaba",
+            "helaba-glb-ohg",
+            "gamma-nordlb",
+            "nordlb-glb-ohg"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-thueringen",
+          "known": [
+            "5005145358675/356910565538432",
+            "20017403564631/1427680960035712",
+            "6674586434923/475867854757248"
+          ],
+          "total": [
+            "5005145358675/356910565538432",
+            "20017403564631/1427680960035712",
+            "6674586434923/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-buergschaftsbank-thueringen"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "mbg-thueringen",
+          "known": [
+            "6160450414309380396203271/356910565538432000000000000",
+            "39421425036153461550530391/2284289536057139200000000000",
+            "65720567618474408700655573/3806942838057984000000000000"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-mbg-thueringen",
+            "helaba-buergschaftsbank-thueringen",
+            "buergschaftsbank-thueringen-mbg-thueringen",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-mbg-thueringen",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "private-equity-thueringen",
+          "known": [
+            "1149780706282366252700133/178455282769216000000000000",
+            "14711654891555496038731281/2284289536057139200000000000",
+            "8179295286463580191991221/1268980946019328000000000000"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-private-equity-thueringen",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-private-equity-thueringen",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "frankfurter-sparkasse",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-hessen",
+          "known": [
+            "6683060755107/713821131076864",
+            "13362943640145/1427680960035712",
+            "4456433126761/475867854757248"
+          ],
+          "total": [
+            "6683060755107/713821131076864",
+            "13362943640145/1427680960035712",
+            "4456433126761/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-buergschaftsbank-hessen"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "mbg-hessen",
+          "known": [
+            "2583608366097/178455282769216",
+            "20665689058707/1427680960035712",
+            "6890681599615/475867854757248"
+          ],
+          "total": [
+            "2583608366097/178455282769216",
+            "20665689058707/1427680960035712",
+            "6890681599615/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-mbg-hessen"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "sparkassen-marktservice",
+          "known": [
+            "1986168793125/89227641384608",
+            "15886172474931/713840480017856",
+            "1765836468341/79311309126208"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-sparkassen-marktservice",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sparkassen-marktservice",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-htsd",
+            "htsd-sparkassen-marktservice"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "rsu",
+          "known": [
+            "47668051035/11153455173076",
+            "6098332662411/1427680960035712",
+            "2034896134183/475867854757248"
+          ],
+          "total": [
+            "47668051035/11153455173076",
+            "6098332662411/1427680960035712",
+            "2034896134183/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-rsu"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "forum-direktfinanz",
+          "known": [
+            "8328789880515165061121868179293359/739419464887348275808228163106476800",
+            "16653215671392347785552348561303299/1478879015401113517260813272334774400",
+            "370265417375278461569028131500237/32862196536628435243824430668691840"
+          ],
+          "total": [
+            "8328789880515165061121868179293359/739419464887348275808228163106476800",
+            "16653215671392347785552348561303299/1478879015401113517260813272334774400",
+            "370265417375278461569028131500237/32862196536628435243824430668691840"
+          ],
+          "via": ["alpha", "gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "alpha-helaba",
+            "helaba-forum-direktfinanz",
+            "gamma-nordlb",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-forum-direktfinanz"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "lbs-it",
+          "known": [
+            "680553123616156978094783388228939/73941946488734827580822816310647680",
+            "13606740545304332170794380081651697/1478879015401113517260813272334774400",
+            "1512820481173462807185344134349599/164310982683142176219122153343459200"
+          ],
+          "total": [
+            "680553123616156978094783388228939/73941946488734827580822816310647680",
+            "13606740545304332170794380081651697/1478879015401113517260813272334774400",
+            "1512820481173462807185344134349599/164310982683142176219122153343459200"
+          ],
+          "via": ["alpha", "gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "alpha-helaba",
+            "helaba-lbs-it",
+            "gamma-nordlb",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-lbs-it"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "s-countrydesk",
+          "known": [
+            "1757362148157/713821131076864",
+            "9533610207/3879567826184",
+            "293423336371/118966963689312"
+          ],
+          "total": [
+            "1757362148157/713821131076864",
+            "9533610207/3879567826184",
+            "293423336371/118966963689312"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-s-countrydesk",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-s-countrydesk"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "aka",
+          "known": [
+            "181138593933/356910565538432",
+            "721376505663/1427680960035712",
+            "242577415267/475867854757248"
+          ],
+          "total": [
+            "181138593933/356910565538432",
+            "721376505663/1427680960035712",
+            "242577415267/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-aka"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "glb-verwaltung",
+          "known": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "total": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-glb-verwaltung"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "sgvht",
+          "known": [
+            "2469205043613/356910565538432",
+            "9873642304383/1427680960035712",
+            "3293332681507/475867854757248"
+          ],
+          "total": [
+            "2469205043613/356910565538432",
+            "9873642304383/1427680960035712",
+            "3293332681507/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "sv-holding-stuttgart",
+          "known": [
+            "8155784259053739/3569105655384320000",
+            "13043081484089943/5710723840142848000",
+            "21759049026716749/9517357095144960000"
+          ],
+          "total": [
+            "8155784259053739/3569105655384320000",
+            "13043081484089943/5710723840142848000",
+            "21759049026716749/9517357095144960000"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-holding-stuttgart"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "sv-leben",
+          "known": [
+            "81549686806278336261/35691056553843200000000",
+            "260822500437346590171/114214476802856960000000",
+            "435159221485308263251/190347141902899200000000"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "sv-gebaeude",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-gebaeude",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-gebaeude"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "siz-service",
+          "known": [
+            "478095795360311339412465402743031/184854866221837068952057040776619200",
+            "3820214501710499240825344703302269/1478879015401113517260813272334774400",
+            "85095959006082233365449855605039/32862196536628435243824430668691840"
+          ],
+          "total": "offen",
+          "via": ["alpha", "gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "alpha-helaba",
+            "helaba-siz",
+            "siz-siz-service",
+            "helaba-dsv",
+            "dsv-s-management-services",
+            "s-management-services-siz",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-siz",
+            "gamma-nordlb",
+            "nordlb-siz",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-siz"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "htsb",
+          "known": [
+            "4922520736881/713821131076864",
+            "9841863603693/1427680960035712",
+            "1094246593759/158622618252416"
+          ],
+          "total": [
+            "4922520736881/713821131076864",
+            "9841863603693/1427680960035712",
+            "1094246593759/158622618252416"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-htsb"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "neue-leben-pensionskasse",
+          "known": [
+            "15889350345/11153455173076",
+            "2030658974091/1427680960035712",
+            "679004904743/475867854757248"
+          ],
+          "total": [
+            "15889350345/11153455173076",
+            "2030658974091/1427680960035712",
+            "679004904743/475867854757248"
+          ],
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-neue-leben-pensionskasse"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "fbg-deutschland",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-fbg-holding",
+            "fbg-holding-fbg-deutschland"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "fbg-schweiz",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-fbg-holding",
+            "fbg-holding-fbg-schweiz"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "s-markt-mehrwert",
+          "known": [
+            "136938790309589049714471/713821131076864000000000000",
+            "1733378854401550295087075499429/9137158144228556800000000000000000",
+            "984603976390043260823217058017/5075923784077312000000000000000000"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-dsv",
+            "dsv-s-communication-services",
+            "s-communication-services-s-markt-mehrwert",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-oerag",
+            "oerag-deutsche-assistance-versicherung",
+            "deutsche-assistance-versicherung-s-markt-mehrwert",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-oerag"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "s-markt-mehrwert-geschaeftsfuehrung",
+          "known": [
+            "8384007569974839778437/44613820692304000000000000",
+            "339527816841540779450045716383/1827431628845711360000000000000000",
+            "2894138960904066554540971352353/15227771352231936000000000000000000"
+          ],
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-dsv",
+            "dsv-s-communication-services",
+            "s-communication-services-s-markt-mehrwert-geschaeftsfuehrung",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-oerag",
+            "oerag-deutsche-assistance-versicherung",
+            "deutsche-assistance-versicherung-s-markt-mehrwert-geschaeftsfuehrung",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-oerag"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "qards",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-qards"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "src-security-research",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-src"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "payone",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["alpha"],
+          "steps": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-worldline-holding",
+            "worldline-holding-payone"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "nordlb",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["gamma"],
+          "steps": ["sparkassenstuetzungsfonds-gamma-treuhand", "gamma-nordlb"]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "lbs-nordwest",
+          "known": [
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823"
+          ],
+          "total": [
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-lbs-nordwest"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "oevb-sach",
+          "known": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "total": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-oevb-sach"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "oevb-leben",
+          "known": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "total": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-oevb-leben"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "nordlb-luxembourg",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-nordlb-luxembourg"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-niedersachsen",
+          "known": [
+            "21186666648/1591082487655",
+            "847088332587/63643299506200",
+            "847844999253/63643299506200"
+          ],
+          "total": [
+            "21186666648/1591082487655",
+            "847088332587/63643299506200",
+            "847844999253/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-buergschaftsbank-niedersachsen"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-mv",
+          "known": [
+            "797904999297/31821649753100",
+            "1595431665261/63643299506200",
+            "1596188331927/63643299506200"
+          ],
+          "total": [
+            "797904999297/31821649753100",
+            "1595431665261/63643299506200",
+            "1596188331927/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-buergschaftsbank-mv"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-sachsen-anhalt",
+          "known": [
+            "192571666497/7955412438275",
+            "1540194998643/63643299506200",
+            "1540951665309/63643299506200"
+          ],
+          "total": [
+            "192571666497/7955412438275",
+            "1540194998643/63643299506200",
+            "1540951665309/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-buergschaftsbank-sachsen-anhalt"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "nbv",
+          "known": [
+            "806984999289/15910824876550",
+            "3227561663823/63643299506200",
+            "3228318330489/63643299506200"
+          ],
+          "total": [
+            "806984999289/15910824876550",
+            "3227561663823/63643299506200",
+            "3228318330489/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-nbv"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "fl-finanz-leasing",
+          "known": [
+            "21943333314/318216497531",
+            "4388288329467/63643299506200",
+            "4389044996133/63643299506200"
+          ],
+          "total": [
+            "21943333314/318216497531",
+            "4388288329467/63643299506200",
+            "4389044996133/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-fl-finanz-leasing"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "voeb-immobilienanalyse",
+          "known": [
+            "7566666660/318216497531",
+            "1512954998667/63643299506200",
+            "1513711665333/63643299506200"
+          ],
+          "total": [
+            "7566666660/318216497531",
+            "1512954998667/63643299506200",
+            "1513711665333/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-voeb-immobilienanalyse"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "buergschaftsbank-bremen",
+          "known": [
+            "55614999951/6364329950620",
+            "555771666177/63643299506200",
+            "556528332843/63643299506200"
+          ],
+          "total": [
+            "55614999951/6364329950620",
+            "555771666177/63643299506200",
+            "556528332843/63643299506200"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-buergschaftsbank-bremen"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "mbg-mv",
+          "known": [
+            "9836666658/318216497531",
+            "196354999827/6364329950620",
+            "197111666493/6364329950620"
+          ],
+          "total": [
+            "9836666658/318216497531",
+            "196354999827/6364329950620",
+            "197111666493/6364329950620"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-mbg-mv"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "mbg-sachsen-anhalt",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-mbg-sachsen-anhalt"
+          ]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "oev-online-dienste",
+          "known": [
+            "475564999581/127286599012400",
+            "4749658330815279/1272865990124000000",
+            "4761642417471387/1272865990124000000"
+          ],
+          "total": [
+            "475564999581/127286599012400",
+            "4749658330815279/1272865990124000000",
+            "4761642417471387/1272865990124000000"
+          ],
+          "via": ["gamma"],
+          "steps": [
+            "sparkassenstuetzungsfonds-gamma-treuhand",
+            "gamma-nordlb",
+            "nordlb-oevb-sach",
+            "oevb-sach-oev-online"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alpha",
+      "unsupported": "#190: Kreis nicht freigegeben",
+      "oldTrust": []
+    },
+    {
+      "id": "helaba",
+      "unsupported": "#190: Kreis nicht freigegeben",
+      "oldTrust": [
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "helaba",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["alpha"],
+          "steps": ["sparkassenstuetzungsfonds-alpha-treuhand", "alpha-helaba"]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "helaba",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["beta"],
+          "steps": ["sicherungsreserve-beta-treuhand", "beta-helaba"]
+        }
+      ]
+    },
+    {
+      "id": "gamma",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben",
+      "oldTrust": []
+    },
+    {
+      "id": "nordlb",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben",
+      "oldTrust": [
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "nordlb",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["gamma"],
+          "steps": ["sparkassenstuetzungsfonds-gamma-treuhand", "gamma-nordlb"]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "nordlb",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["delta"],
+          "steps": ["sicherungsreserve-delta-treuhand", "delta-nordlb"]
+        }
+      ]
+    },
+    {
+      "id": "sicherungsreserve",
+      "unsupported": "#190: Kreis nicht freigegeben",
+      "oldTrust": [
+        {
+          "source": "sicherungsreserve",
+          "target": "helaba",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["beta"],
+          "steps": ["sicherungsreserve-beta-treuhand", "beta-helaba"]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "s-international-saar-pfalz",
+          "known": [
+            "2602675586511/713821131076864",
+            "5202173302953/1427680960035712",
+            "1736176347697/475867854757248"
+          ],
+          "total": [
+            "2602675586511/713821131076864",
+            "5202173302953/1427680960035712",
+            "1736176347697/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-s-international-saar-pfalz"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "glb-ohg",
+          "known": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "total": "offen",
+          "via": ["beta", "delta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "sicherungsreserve-delta-treuhand",
+            "beta-helaba",
+            "helaba-glb-ohg",
+            "delta-nordlb",
+            "nordlb-glb-ohg"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-thueringen",
+          "known": [
+            "5005145358675/356910565538432",
+            "20017403564631/1427680960035712",
+            "6674586434923/475867854757248"
+          ],
+          "total": [
+            "5005145358675/356910565538432",
+            "20017403564631/1427680960035712",
+            "6674586434923/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-buergschaftsbank-thueringen"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "mbg-thueringen",
+          "known": [
+            "6160450414309380396203271/356910565538432000000000000",
+            "39421425036153461550530391/2284289536057139200000000000",
+            "65720567618474408700655573/3806942838057984000000000000"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-mbg-thueringen",
+            "helaba-buergschaftsbank-thueringen",
+            "buergschaftsbank-thueringen-mbg-thueringen",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-mbg-thueringen",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "private-equity-thueringen",
+          "known": [
+            "1149780706282366252700133/178455282769216000000000000",
+            "14711654891555496038731281/2284289536057139200000000000",
+            "8179295286463580191991221/1268980946019328000000000000"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-private-equity-thueringen",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-private-equity-thueringen",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "frankfurter-sparkasse",
+          "known": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "total": [
+            "1986168793125/44613820692304",
+            "1986168793125/44615030001116",
+            "662056264375/14870870461164"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-hessen",
+          "known": [
+            "6683060755107/713821131076864",
+            "13362943640145/1427680960035712",
+            "4456433126761/475867854757248"
+          ],
+          "total": [
+            "6683060755107/713821131076864",
+            "13362943640145/1427680960035712",
+            "4456433126761/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-buergschaftsbank-hessen"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "mbg-hessen",
+          "known": [
+            "2583608366097/178455282769216",
+            "20665689058707/1427680960035712",
+            "6890681599615/475867854757248"
+          ],
+          "total": [
+            "2583608366097/178455282769216",
+            "20665689058707/1427680960035712",
+            "6890681599615/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-mbg-hessen"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "sparkassen-marktservice",
+          "known": [
+            "1986168793125/89227641384608",
+            "15886172474931/713840480017856",
+            "1765836468341/79311309126208"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-sparkassen-marktservice",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sparkassen-marktservice",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-htsd",
+            "htsd-sparkassen-marktservice"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "rsu",
+          "known": [
+            "47668051035/11153455173076",
+            "6098332662411/1427680960035712",
+            "2034896134183/475867854757248"
+          ],
+          "total": [
+            "47668051035/11153455173076",
+            "6098332662411/1427680960035712",
+            "2034896134183/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-rsu"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "forum-direktfinanz",
+          "known": [
+            "8328789880515165061121868179293359/739419464887348275808228163106476800",
+            "16653215671392347785552348561303299/1478879015401113517260813272334774400",
+            "370265417375278461569028131500237/32862196536628435243824430668691840"
+          ],
+          "total": [
+            "8328789880515165061121868179293359/739419464887348275808228163106476800",
+            "16653215671392347785552348561303299/1478879015401113517260813272334774400",
+            "370265417375278461569028131500237/32862196536628435243824430668691840"
+          ],
+          "via": ["beta", "delta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "sicherungsreserve-delta-treuhand",
+            "beta-helaba",
+            "helaba-forum-direktfinanz",
+            "delta-nordlb",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-forum-direktfinanz"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "lbs-it",
+          "known": [
+            "680553123616156978094783388228939/73941946488734827580822816310647680",
+            "13606740545304332170794380081651697/1478879015401113517260813272334774400",
+            "1512820481173462807185344134349599/164310982683142176219122153343459200"
+          ],
+          "total": [
+            "680553123616156978094783388228939/73941946488734827580822816310647680",
+            "13606740545304332170794380081651697/1478879015401113517260813272334774400",
+            "1512820481173462807185344134349599/164310982683142176219122153343459200"
+          ],
+          "via": ["beta", "delta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "sicherungsreserve-delta-treuhand",
+            "beta-helaba",
+            "helaba-lbs-it",
+            "delta-nordlb",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-lbs-it"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "s-countrydesk",
+          "known": [
+            "1757362148157/713821131076864",
+            "9533610207/3879567826184",
+            "293423336371/118966963689312"
+          ],
+          "total": [
+            "1757362148157/713821131076864",
+            "9533610207/3879567826184",
+            "293423336371/118966963689312"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-s-countrydesk",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-s-countrydesk"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "aka",
+          "known": [
+            "181138593933/356910565538432",
+            "721376505663/1427680960035712",
+            "242577415267/475867854757248"
+          ],
+          "total": [
+            "181138593933/356910565538432",
+            "721376505663/1427680960035712",
+            "242577415267/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-aka"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "glb-verwaltung",
+          "known": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "total": [
+            "111225452415/22306910346152",
+            "7115251084491/1427680960035712",
+            "791289647181/158622618252416"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-glb-verwaltung"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "sgvht",
+          "known": [
+            "2469205043613/356910565538432",
+            "9873642304383/1427680960035712",
+            "3293332681507/475867854757248"
+          ],
+          "total": [
+            "2469205043613/356910565538432",
+            "9873642304383/1427680960035712",
+            "3293332681507/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "sv-holding-stuttgart",
+          "known": [
+            "8155784259053739/3569105655384320000",
+            "13043081484089943/5710723840142848000",
+            "21759049026716749/9517357095144960000"
+          ],
+          "total": [
+            "8155784259053739/3569105655384320000",
+            "13043081484089943/5710723840142848000",
+            "21759049026716749/9517357095144960000"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-holding-stuttgart"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "sv-leben",
+          "known": [
+            "81549686806278336261/35691056553843200000000",
+            "260822500437346590171/114214476802856960000000",
+            "435159221485308263251/190347141902899200000000"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "sv-gebaeude",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-gebaeude",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-gebaeude"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "siz-service",
+          "known": [
+            "478095795360311339412465402743031/184854866221837068952057040776619200",
+            "3820214501710499240825344703302269/1478879015401113517260813272334774400",
+            "85095959006082233365449855605039/32862196536628435243824430668691840"
+          ],
+          "total": "offen",
+          "via": ["beta", "delta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "sicherungsreserve-delta-treuhand",
+            "beta-helaba",
+            "helaba-siz",
+            "siz-siz-service",
+            "helaba-dsv",
+            "dsv-s-management-services",
+            "s-management-services-siz",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-siz",
+            "delta-nordlb",
+            "nordlb-siz",
+            "nordlb-lbs-nordwest",
+            "lbs-nordwest-siz"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "htsb",
+          "known": [
+            "4922520736881/713821131076864",
+            "9841863603693/1427680960035712",
+            "1094246593759/158622618252416"
+          ],
+          "total": [
+            "4922520736881/713821131076864",
+            "9841863603693/1427680960035712",
+            "1094246593759/158622618252416"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-htsb"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "neue-leben-pensionskasse",
+          "known": [
+            "15889350345/11153455173076",
+            "2030658974091/1427680960035712",
+            "679004904743/475867854757248"
+          ],
+          "total": [
+            "15889350345/11153455173076",
+            "2030658974091/1427680960035712",
+            "679004904743/475867854757248"
+          ],
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-neue-leben-pensionskasse"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "fbg-deutschland",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-fbg-holding",
+            "fbg-holding-fbg-deutschland"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "fbg-schweiz",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-fbg-holding",
+            "fbg-holding-fbg-schweiz"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "s-markt-mehrwert",
+          "known": [
+            "136938790309589049714471/713821131076864000000000000",
+            "1733378854401550295087075499429/9137158144228556800000000000000000",
+            "984603976390043260823217058017/5075923784077312000000000000000000"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-dsv",
+            "dsv-s-communication-services",
+            "s-communication-services-s-markt-mehrwert",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-oerag",
+            "oerag-deutsche-assistance-versicherung",
+            "deutsche-assistance-versicherung-s-markt-mehrwert",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-oerag"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "s-markt-mehrwert-geschaeftsfuehrung",
+          "known": [
+            "8384007569974839778437/44613820692304000000000000",
+            "339527816841540779450045716383/1827431628845711360000000000000000",
+            "2894138960904066554540971352353/15227771352231936000000000000000000"
+          ],
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-dsv",
+            "dsv-s-communication-services",
+            "s-communication-services-s-markt-mehrwert-geschaeftsfuehrung",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-oerag",
+            "oerag-deutsche-assistance-versicherung",
+            "deutsche-assistance-versicherung-s-markt-mehrwert-geschaeftsfuehrung",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-oerag"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "qards",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-qards"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "src-security-research",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-src"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "payone",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["beta"],
+          "steps": [
+            "sicherungsreserve-beta-treuhand",
+            "beta-helaba",
+            "helaba-dsv",
+            "dsv-s-payment",
+            "s-payment-worldline-holding",
+            "worldline-holding-payone"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "nordlb",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["delta"],
+          "steps": ["sicherungsreserve-delta-treuhand", "delta-nordlb"]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "lbs-nordwest",
+          "known": [
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823"
+          ],
+          "total": [
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823",
+            "710951381956944450/41434439676610125823"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-lbs-nordwest"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "oevb-sach",
+          "known": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "total": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-oevb-sach"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "oevb-leben",
+          "known": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "total": [
+            "28374999975/318216497531",
+            "5674621661667/63643299506200",
+            "5675378328333/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-oevb-leben"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "nordlb-luxembourg",
+          "known": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "total": [
+            "37833333300/318216497531",
+            "37833333300/318216497531",
+            "37833333300/318216497531"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-nordlb-luxembourg"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-niedersachsen",
+          "known": [
+            "21186666648/1591082487655",
+            "847088332587/63643299506200",
+            "847844999253/63643299506200"
+          ],
+          "total": [
+            "21186666648/1591082487655",
+            "847088332587/63643299506200",
+            "847844999253/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-buergschaftsbank-niedersachsen"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-mv",
+          "known": [
+            "797904999297/31821649753100",
+            "1595431665261/63643299506200",
+            "1596188331927/63643299506200"
+          ],
+          "total": [
+            "797904999297/31821649753100",
+            "1595431665261/63643299506200",
+            "1596188331927/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-buergschaftsbank-mv"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-sachsen-anhalt",
+          "known": [
+            "192571666497/7955412438275",
+            "1540194998643/63643299506200",
+            "1540951665309/63643299506200"
+          ],
+          "total": [
+            "192571666497/7955412438275",
+            "1540194998643/63643299506200",
+            "1540951665309/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-buergschaftsbank-sachsen-anhalt"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "nbv",
+          "known": [
+            "806984999289/15910824876550",
+            "3227561663823/63643299506200",
+            "3228318330489/63643299506200"
+          ],
+          "total": [
+            "806984999289/15910824876550",
+            "3227561663823/63643299506200",
+            "3228318330489/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-nbv"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "fl-finanz-leasing",
+          "known": [
+            "21943333314/318216497531",
+            "4388288329467/63643299506200",
+            "4389044996133/63643299506200"
+          ],
+          "total": [
+            "21943333314/318216497531",
+            "4388288329467/63643299506200",
+            "4389044996133/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-fl-finanz-leasing"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "voeb-immobilienanalyse",
+          "known": [
+            "7566666660/318216497531",
+            "1512954998667/63643299506200",
+            "1513711665333/63643299506200"
+          ],
+          "total": [
+            "7566666660/318216497531",
+            "1512954998667/63643299506200",
+            "1513711665333/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-voeb-immobilienanalyse"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "buergschaftsbank-bremen",
+          "known": [
+            "55614999951/6364329950620",
+            "555771666177/63643299506200",
+            "556528332843/63643299506200"
+          ],
+          "total": [
+            "55614999951/6364329950620",
+            "555771666177/63643299506200",
+            "556528332843/63643299506200"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-buergschaftsbank-bremen"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "mbg-mv",
+          "known": [
+            "9836666658/318216497531",
+            "196354999827/6364329950620",
+            "197111666493/6364329950620"
+          ],
+          "total": [
+            "9836666658/318216497531",
+            "196354999827/6364329950620",
+            "197111666493/6364329950620"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-mbg-mv"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "mbg-sachsen-anhalt",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-mbg-sachsen-anhalt"
+          ]
+        },
+        {
+          "source": "sicherungsreserve",
+          "target": "oev-online-dienste",
+          "known": [
+            "475564999581/127286599012400",
+            "4749658330815279/1272865990124000000",
+            "4761642417471387/1272865990124000000"
+          ],
+          "total": [
+            "475564999581/127286599012400",
+            "4749658330815279/1272865990124000000",
+            "4761642417471387/1272865990124000000"
+          ],
+          "via": ["delta"],
+          "steps": [
+            "sicherungsreserve-delta-treuhand",
+            "delta-nordlb",
+            "nordlb-oevb-sach",
+            "oevb-sach-oev-online"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beta",
+      "unsupported": "#190: Kreis nicht freigegeben",
+      "oldTrust": []
+    },
+    {
+      "id": "delta",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben",
+      "oldTrust": []
+    },
+    {
+      "id": "mv",
+      "old": [],
+      "current": [],
+      "supported": []
+    },
+    {
+      "id": "lfi-mv",
+      "old": [],
+      "current": [],
+      "supported": []
+    }
+  ]
+}

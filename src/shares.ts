@@ -885,8 +885,41 @@ export function capitalShares(
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
     if ([...scope].some(isCircular))
       throw Error("#190: Kreis nicht freigegeben");
-    if (trustees.some((r) => scope.has(r.source) || scope.has(r.target)))
+    // ADR-0009: attribution stays at the upper end of a trust. The trust
+    // itself is never part of the ownership graph or the association partition.
+    const trustEnds = new Set(
+      trustees
+        .filter((r) => scope.has(r.source) || scope.has(r.target))
+        .flatMap((r) => [r.source, r.target]),
+    );
+    const trustRows = trustees.filter(
+      (r) => trustEnds.has(r.source) || trustEnds.has(r.target),
+    );
+    if (
+      trustRows.some(
+        (r) =>
+          profile(r.target).kind === "Verband" ||
+          profile(r.source).stakes.rows.length > 0 ||
+          profile(r.target).stakes.rows.length > 0 ||
+          trustees.some(
+            (other) => other.target === r.source || other.source === r.target,
+          ),
+      )
+    )
       throw Error("#190: Treuhand nicht freigegeben");
+    // A Verband's own remainder and its entrusted interest might meet at
+    // the same target. Reject both directions until the Part-level residual
+    // attribution is unambiguous (the view's merge guard also rejects it).
+    if (
+      trustRows.some((r) => {
+        if (profile(r.source).kind !== "Verband") return false;
+        const entrustedTargets = reach(r.target, below);
+        return [...reach(r.source, below)].some(
+          (at) => at !== r.source && entrustedTargets.has(at),
+        );
+      })
+    )
+      throw Error("#190: nicht eindeutige Restzuordnung");
     if (
       [...scope].some(
         (at) =>
