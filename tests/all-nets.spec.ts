@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
+import { stressCount } from "./graphs.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -28,12 +29,6 @@ test.beforeEach(async ({ page }) => {
 /** The room the map has in the browser on the owner's phone and laptop. */
 const screen = (page: Page) =>
   phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 };
-
-const institutions = (page: Page) =>
-  page.evaluate(
-    async (size) => (await window.openMap(size)).ids.length,
-    screen(page),
-  );
 
 /**
  * Deals out every so many-th institution to tests of about so many each. With
@@ -210,8 +205,9 @@ test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger lieg
   expect(count).toBeGreaterThan(1);
 });
 
-for (const count of [undefined, 1500]) {
-  const many = count ? ", auch wenn es 1.500 sind" : "";
+const recordedCount = atlas.graph.institutions.length;
+for (const count of [undefined, stressCount(recordedCount, 1500)]) {
+  const many = count ? `, auch wenn es ${count} sind` : "";
   test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
   }) => {
@@ -223,9 +219,7 @@ for (const count of [undefined, 1500]) {
       );
     const stock = count ? "grown" : "recorded";
     expect(found).toEqual([]);
-    expect(graphCount).toBe(
-      Math.max(count ?? 0, atlas.graph.institutions.length),
-    );
+    expect(graphCount).toBe(count ?? recordedCount);
     expect(zoom).toBeCloseTo(modelClosest, 6);
     expect
       .soft(
@@ -236,16 +230,16 @@ for (const count of [undefined, 1500]) {
     expect(zoom).toBeLessThan(closestLimit(stock));
   });
 
-  test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
-    page,
-  }) => {
-    for (const at of [
-      { x: 0.5, y: 0.5 },
-      { x: 0.3, y: 0.7 },
-      { x: 0.62, y: 0.35 },
-      // Nothing stands here.
-      { x: 0.02, y: 0.03 },
-    ]) {
+  for (const [index, at] of [
+    { x: 0.5, y: 0.5 },
+    { x: 0.3, y: 0.7 },
+    { x: 0.62, y: 0.35 },
+    // Nothing stands here.
+    { x: 0.02, y: 0.03 },
+  ].entries())
+    test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}, Punkt ${index + 1}`, async ({
+      page,
+    }) => {
       const { wrong, count: stars } = await page.evaluate(
         async ([size, at]) =>
           (await window.openMap(size)).shape(
@@ -255,9 +249,8 @@ for (const count of [undefined, 1500]) {
         [{ ...screen(page), count }, at] as const,
       );
       expect(wrong).toEqual([]);
-      expect(stars).toBe(count ?? (await institutions(page)));
-    }
-  });
+      expect(stars).toBe(count ?? recordedCount);
+    });
 }
 
 for (const part of split(40, 12))
@@ -274,23 +267,34 @@ for (const part of split(40, 12))
     expect(found).toEqual([]);
   });
 
-for (const [stock, count, part, parts] of [
-  ["", undefined, 0, 1],
-  [", auch wenn es 2.000 Institutionen sind, Teil 1", 2000, 0, 3],
-  [", auch wenn es 2.000 Institutionen sind, Teil 2", 2000, 1, 3],
-  [", auch wenn es 2.000 Institutionen sind, Teil 3", 2000, 2, 3],
-] as const)
-  test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
-    page,
-  }) => {
-    const { count: symbols, nameless } = await page.evaluate(
-      async ([size, part, parts]) =>
-        (await window.openMap(size)).hubs(part, parts),
-      [{ ...screen(page), count }, part, parts] as const,
-    );
-    expect(symbols).toBeGreaterThan(150);
-    expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
-  });
+// Keep the original one/three partitions: the per-part observation floor
+// (>150) and namelessness ratio would need native evidence to repartition.
+for (const count of [undefined, stressCount(recordedCount, 2000)]) {
+  const parts = count ? 3 : 1;
+  for (let part = 0; part < parts; part++) {
+    const stock = count
+      ? `, auch wenn es ${count} Institutionen sind, Teil ${part + 1}`
+      : "";
+    test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
+      page,
+    }) => {
+      const {
+        count: symbols,
+        nameless,
+        graphCount,
+      } = await page.evaluate(
+        async ([size, part, parts]) => {
+          const map = await window.openMap(size);
+          return { ...map.hubs(part, parts), graphCount: map.ids.length };
+        },
+        [{ ...screen(page), count }, part, parts] as const,
+      );
+      expect(graphCount).toBe(count ?? recordedCount);
+      expect(symbols).toBeGreaterThan(150);
+      expect(nameless.length / symbols, nameless.join(", ")).toBeLessThan(0.05);
+    });
+  }
+}
 
 for (const part of split(9, 24))
   test(`Nach dem Aufheben der Auswahl steht die Institution weiter mit Namen da, Teil ${part.part + 1}`, async ({
