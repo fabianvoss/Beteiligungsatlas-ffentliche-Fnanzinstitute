@@ -369,6 +369,17 @@ async function open({ width, height, count, graphDigest }: Survey) {
      * Every way that opens from the nets of these institutions. Between the
      * same two another way can lead in another net, so each net counts.
      */
+    wayManifest(ids: string[], view: Exclude<View, "direct">) {
+      const routes: { focus: string; source: string; target: string; steps: unknown }[] = [];
+      for (const id of ids) {
+        const sight = sightNets(id, [])?.[view];
+        if (!sight) continue;
+        for (const { source, target, steps } of sight.net.lines) {
+          if (steps) routes.push({ focus: id, source, target, steps: steps.map(s=>({from:s.from,to:s.to,id:s.id})) });
+        }
+      }
+      return routes;
+    },
     ways(
       ids: string[],
       view: Exclude<View, "direct">,
@@ -377,6 +388,8 @@ async function open({ width, height, count, graphDigest }: Survey) {
     ) {
       const found: string[] = [];
       let count = 0;
+      const timings: { focus: string; source: string; target: string; elapsedMs: number }[] = [];
+      const routes: { focus: string; source: string; target: string; steps: unknown }[] = [];
       const down = width <= height;
       for (const id of ids) {
         const sight = sightNets(id, [])?.[view];
@@ -385,6 +398,9 @@ async function open({ width, height, count, graphDigest }: Survey) {
         for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps) continue;
           count++;
+          const began = Date.now();
+          const finished = () => timings.push({focus:id,source,target,elapsedMs:Date.now()-began});
+          routes.push({ focus: id, source, target, steps: steps.map(s=>({from:s.from,to:s.to,id:s.id})) });
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
@@ -453,7 +469,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
           found.push(...flaws(foot).map((flaw) => at + flaw));
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
-          if (!scene.unnamed) continue;
+          if (!scene.unnamed) { finished(); continue; }
           const middle = { x: width / 2, y: (height - foot) / 2 };
           for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
@@ -469,9 +485,10 @@ async function open({ width, height, count, graphDigest }: Survey) {
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          finished();
         }
       }
-      return { count, found };
+      return { count, found, routes, timings };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
