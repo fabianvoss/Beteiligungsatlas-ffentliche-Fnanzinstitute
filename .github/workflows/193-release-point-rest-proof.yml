@@ -1,0 +1,86 @@
+name: "#193: Release point remaining callers (isolated exact proof)"
+on:
+  push:
+    branches: [dot/193-release-point-rest-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [insurer, combined]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = 309e82540441447bbb595f563c8bc21eef1c4091
+          test "$(git rev-parse HEAD^^)" = 09bf199d6527e219deb59755626bfa4c318e9635
+          test "$(git rev-parse HEAD^^^{tree})" = 7260fcddbeade8c6a7735f7a8a2b99bdb552ace1
+          test "$(git rev-parse HEAD^^{tree})" = 349490b0aaca7bc49cbbef08d4854d90d61219a6
+          test "$(git diff --name-only HEAD^^ HEAD^)" = tests/release.spec.ts
+          git diff --exit-code HEAD^ HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Focused native release point measurement
+        env:
+          STOCK: ${{ matrix.stock }}
+        run: |
+          set -e
+          out="$RUNNER_TEMP/release-point-evidence"
+          mkdir -p "$out"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          case "$STOCK" in
+            insurer)
+              ref=3d70ad6fc6a36c0d6090c9e156b0cf6d42e78f93
+              expected=b42351ce2d4d43a90fd82898eac77abefb5518cc1e592e09f83e6e83fe5ccaec ;;
+            combined)
+              ref=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+              expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe ;;
+            *) exit 1 ;;
+          esac
+          git fetch --depth=1 origin "$ref"
+          git checkout "$ref" -- data src/model.ts
+          actual="$(digest)"
+          echo "STOCK=$STOCK REF=$ref GRAPH=$actual" | tee "$out/stock.log"
+          test "$actual" = "$expected"
+          git diff --exit-code "$ref" -- data src/model.ts
+          pnpm typecheck
+          pnpm exec prettier --check tests/release.spec.ts
+          pnpm build
+          cases='Weg Ganz herausgezoomt und (anderswo|an der ausgewählten Institution) heran'
+          total=2
+          if test "$STOCK" = combined; then
+            cases='(Fokus|Weg) Ganz herausgezoomt und (anderswo|an der ausgewählten Institution) heran'
+            total=4
+          fi
+          pnpm exec playwright test tests/release.spec.ts --project=Mobil --grep "$cases" --list | tee "$out/titles.log"
+          grep -Fq "Total: $total tests in 1 file" "$out/titles.log"
+          set +e
+          pnpm exec playwright test tests/release.spec.ts --project=Mobil --grep "$cases" --workers=1 --retries=0 --reporter=list > "$out/native.log" 2>&1
+          native=$?
+          set -e
+          cat "$out/native.log"
+          if test -d test-results; then cp -r test-results "$out/native-results"; fi
+          echo "NATIVE_STATUS=$native"
+          git diff --exit-code HEAD^ -- tests
+          git diff --exit-code HEAD^ -- src ':!src/model.ts'
+          test "$(digest)" = "$expected"
+          git diff --exit-code "$ref" -- data src/model.ts
+          test "$native" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: release-point-rest-193-${{ matrix.stock }}
+          path: ${{ runner.temp }}/release-point-evidence
+          if-no-files-found: warn
