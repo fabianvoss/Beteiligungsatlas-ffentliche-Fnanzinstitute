@@ -1,138 +1,67 @@
-name: Beteiligungsatlas
+name: Guarded heavy way native same-run A/B verification
 on:
   push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-
+    branches: [dot/verify-way-heavy-cache]
 permissions:
   contents: read
-
-concurrency:
-  group: pages-${{ github.ref }}
-  # A newer push makes a pull request's run obsolete. A run on main publishes
-  # and is never cancelled.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  # Together the jobs run what `pnpm test` runs, and the iPhone on top. A step
-  # added to that script needs its place here.
-  check:
+  native:
     runs-on: ubuntu-24.04
-    # Usually 1 to 2 minutes.
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: 24
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm format:check
-      - run: pnpm test:domain
-      - run: pnpm build
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: dist
-
-  # The browser tests of this job and of `iphone` are split the same way, into
-  # twelve parts: all-nets.spec.ts, by far the slowest file, in eight, and all
-  # other files in four. A new file lands in the latter without being named here.
-  # all-nets.spec.ts gets more tests, each as short, as the atlas grows. When
-  # its parts take too long, give it more of them.
-  # Playwright deals out whole files by their number of tests, except where a
-  # file runs its tests in parallel, as all-nets.spec.ts does.
-  browser:
-    name: browser (${{ matrix.files }}, ${{ matrix.shard }})
-    # The same Ubuntu release as the cloud sessions, for the same browser
-    # builds, FreeType and system fonts. Move both together.
-    runs-on: ubuntu-24.04
-    # Usually 3 to 6 minutes. A slow package mirror has stretched a run by 19.
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        files: [all-nets, rest]
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-        exclude:
-          - { files: rest, shard: 5 }
-          - { files: rest, shard: 6 }
-          - { files: rest, shard: 7 }
-          - { files: rest, shard: 8 }
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: 24
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 8 || 4 }} --reporter=list
-        env:
-          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: failure()
-        with:
-          name: test-results-browser-${{ matrix.files }}-${{ matrix.shard }}
-          path: test-results/
-          if-no-files-found: ignore
-
-  iphone:
-    name: iphone (${{ matrix.files }}, ${{ matrix.shard }})
-    runs-on: ubuntu-24.04
-    # The image brings WebKit and its system packages, so no run waits for an
-    # Ubuntu mirror. Its version is the project's Playwright version, which the
-    # check below enforces. Change tag and digest together.
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
-      # The runner's user, who owns the checkout and the home directory.
       options: --user 1001
-    # Usually 3 to 8 minutes.
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        files: [all-nets, rest]
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-        exclude:
-          - { files: rest, shard: 5 }
-          - { files: rest, shard: 6 }
-          - { files: rest, shard: 7 }
-          - { files: rest, shard: 8 }
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/check-playwright-image.ts
-      - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 8 || 4 }} --workers=1 --reporter=list
+      - name: Exact immutable stock and exact production source, test-only harness
+        shell: bash
         env:
-          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
-          WEBKIT: "1"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: failure()
-        with:
-          name: test-results-iphone-${{ matrix.files }}-${{ matrix.shard }}
-          path: test-results/
-          if-no-files-found: ignore
-
-  publish:
-    needs: [check, browser, iphone]
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    # Usually 10 seconds. deploy-pages gives up by itself after 10 minutes.
-    timeout-minutes: 15
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
-        id: deployment
+          FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          REFERENCE: 0eb561d49b6ab5a8479c2d21b43934da252b4834
+          REFERENCE_TREE: 6f893227de18fc0093f1fcf735dba9bc26158037
+          PRODUCTION: db90efb5562eab028196e4a85b3ae98a609ada38
+          PRODUCTION_TREE: 36fa1dc47ee0a9f43fbc06da0308b3d4e6201276
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/dot/verify-way-heavy-cache
+          test "$(git rev-parse HEAD)" = "$FIXTURE"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA" "$REFERENCE" "$PRODUCTION"
+          test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
+          test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
+          test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/way-heavy-canonical.tsx\ntests/way-heavy-native.full.ts'
+          echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
+          echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
+          echo "ATLAS_EXACT_FIXTURE $FIXTURE"
+          while IFS= read -r path; do
+            test "$path" = src/model.ts && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$PRODUCTION:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$PRODUCTION:$path")"
+          done < <(git ls-tree -r --name-only "$PRODUCTION" src tests scripts)
+          git show "$REFERENCE:tests/straubing-near-exception.ts" > tests/straubing-near-exception.ts
+          test "$(git hash-object tests/straubing-near-exception.ts)" = "$(git rev-parse "$REFERENCE:tests/straubing-near-exception.ts")"
+          test "$(git hash-object src/way-layout.ts)" = 2e28841f58612624cc7bb3d4afea3ea804f9f783
+          cp src/way-layout.ts tests/way-layout-before-heavy.ts
+          git show "$REFERENCE:src/way-layout.ts" > src/way-layout.ts
+          test "$(git hash-object src/way-layout.ts)" = bbfbcb3da92ac91eadf5d89dee9be06ee36336e0
+          for path in tests/way-heavy-canonical.tsx tests/way-heavy-native.full.ts; do
+            git show "$GITHUB_SHA:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$GITHUB_SHA:$path")"
+          done
+          git diff --exit-code "$FIXTURE" -- data src/model.ts
+          node scripts/check-playwright-image.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+          for path in build.ts playwright.config.ts package.json pnpm-lock.yaml; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "$PRODUCTION:$path")"
+          done
+          cp tests/way-heavy-native.full.ts tests/way-heavy-native.spec.ts
+      - name: Native same-run app opening and near ABBA plus exact canonical frame
+        run: pnpm exec playwright test way-heavy-native.spec --project=Desktop --workers=1 --reporter=list
