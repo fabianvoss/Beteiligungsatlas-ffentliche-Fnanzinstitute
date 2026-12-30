@@ -80,6 +80,7 @@ export class Nets {
   private last?: {
     key: string;
     recorded: readonly Line[];
+    left: boolean;
     /** The neighbors alone. */
     circle: Places;
     net: Places;
@@ -155,7 +156,8 @@ export class Nets {
     const key = [width, height, id, wording(own)].join(" ");
     // An open way stands in the same net that it was opened from, even if that
     // had more or less room above its note. So the key doesn't tell the note.
-    if (way && !left && this.last?.key === key)
+    // A net laid out after leaving did not have that note, however.
+    if (way && !left && this.last?.key === key && !this.last.left)
       if (this.last.recorded === recorded) return this.last;
     const { institutions } = this.graph;
     const members = membersOf(this.graph, id, own);
@@ -171,7 +173,7 @@ export class Nets {
       sky.origins,
       (id) => extentOf(id, sky, this.measure),
     );
-    return (this.last = { key, recorded, circle, net });
+    return (this.last = { key, recorded, left: !!left, circle, net });
   }
 
   /** The way in its order. Who stands where it leads makes room for it. */

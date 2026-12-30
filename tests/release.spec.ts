@@ -339,3 +339,18 @@ test("Auch im kleinen Netz: anderswo gelÃ¶st, nach der Gesamtansicht wieder zu Ã
   await steps(page, "in", 4, (await places(page)).get("SVN")!);
   await expect(title(page)).toHaveText("SVN");
 });
+
+test("Zur Startansicht aus einem Weg mit normaler Bewegung", async ({
+  page,
+}) => {
+  await page.setViewportSize(
+    phone(page) ? { width: 375, height: 812 } : { width: 1264, height: 585 },
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  await way.open(page);
+  await way.isOpen(page);
+  await page.getByRole("button", { name: /zur Startansicht$/ }).click();
+  await settled(page);
+  await isLeft(page);
+});
