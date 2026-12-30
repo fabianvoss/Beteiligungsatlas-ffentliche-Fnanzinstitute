@@ -1,0 +1,267 @@
+{
+  "source": "c36c148758c116fed871d4cca66dfa7bda751e72",
+  "sourceTree": "8e43a2f8bc6ad94ac8eb80eca9e9f5ab9ad51f76",
+  "all": {
+    "run": 52711368056,
+    "runner": "069f837a3a6b2fd5a56ffb129c6221cd6ee1f5f0",
+    "candidate": "a8e2452a459401aaa1769ed776751b3c3e62b7cc",
+    "result": {
+      "Desktop": {
+        "ids": 513,
+        "unique": 513,
+        "missing": [],
+        "extra": [],
+        "pass": 513,
+        "markers": 46,
+        "restored": 513,
+        "resets": 0,
+        "weak": [],
+        "phases": [],
+        "auditbad": 0,
+        "openings": [
+          {
+            "width": 1264,
+            "height": 418,
+            "foot": 0,
+            "narrow": false
+          },
+          {
+            "width": 1264,
+            "height": 418,
+            "foot": 0,
+            "narrow": false
+          },
+          {
+            "width": 1264,
+            "height": 418,
+            "foot": 0,
+            "narrow": false
+          },
+          {
+            "width": 1264,
+            "height": 418,
+            "foot": 0,
+            "narrow": false
+          }
+        ]
+      },
+      "Mobil": {
+        "ids": 513,
+        "unique": 513,
+        "missing": [],
+        "extra": [],
+        "pass": 513,
+        "markers": 61,
+        "restored": 516,
+        "resets": 0,
+        "weak": [
+          "gemeinde-emmingen-liptingen-sparkasse-engen-gottmadingen",
+          "gemeinde-gailingen-am-hochrhein-sparkasse-engen-gottmadingen",
+          "gemeinde-guetenbach-sparkasse-schwarzwald-baar",
+          "gemeinde-heddesheim-sparkasse-rhein-neckar-nord",
+          "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+          "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+          "gemeinde-kirchzarten-sparkasse-hochschwarzwald",
+          "gemeinde-limbach-sparkasse-neckartal-odenwald",
+          "gemeinde-lottstetten-sparkasse-hochrhein",
+          "gemeinde-marxzell-sparkasse-karlsruhe",
+          "gemeinde-reichenau-bezirkssparkasse-reichenau",
+          "gemeinde-rheinmuenster-sparkasse-buehl",
+          "gemeinde-rust-sparkasse-offenburg-ortenau",
+          "gemeinde-schwanau-sparkasse-offenburg-ortenau",
+          "gemeinde-sinzheim-sparkasse-buehl",
+          "gemeinde-st-leon-rot-sparkasse-heidelberg",
+          "gemeinde-st-maergen-sparkasse-hochschwarzwald",
+          "gemeinde-st-peter-sparkasse-hochschwarzwald",
+          "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "gemeinde-umkirch-sparkasse-freiburg-noerdlicher-breisgau",
+          "gemeinde-utzenfeld-sparkasse-wiesental",
+          "gemeinde-volkertshausen-sparkasse-hegau-bodensee",
+          "gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau",
+          "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+          "gemeinde-zaisenhausen-sparkasse-kraichgau",
+          "kreissparkasse-stendal-osv",
+          "sparkasse-altbayern-vbg",
+          "stadt-huefingen-sparkasse-schwarzwald-baar",
+          "stadt-schiltach-sparkasse-wolfach"
+        ],
+        "phases": [
+          {
+            "id": "gemeinde-reichartshausen-mitglied-svbw",
+            "phases": [
+              {
+                "phase": "max-center",
+                "robust": false,
+                "along": false
+              },
+              {
+                "phase": "threshold-center",
+                "robust": true,
+                "along": true,
+                "marker": "Mitgliedschaft"
+              }
+            ]
+          },
+          {
+            "id": "gemeinde-elztal-mitglied-svbw",
+            "phases": [
+              {
+                "phase": "max-center",
+                "robust": false,
+                "along": false
+              },
+              {
+                "phase": "threshold-center",
+                "robust": true,
+                "along": true,
+                "marker": "Mitgliedschaft"
+              }
+            ]
+          },
+          {
+            "id": "gemeinde-utzenfeld-mitglied-svbw",
+            "phases": [
+              {
+                "phase": "max-center",
+                "robust": false,
+                "along": true
+              },
+              {
+                "phase": "threshold-center",
+                "robust": true,
+                "along": true,
+                "marker": "Mitgliedschaft"
+              }
+            ]
+          }
+        ],
+        "auditbad": 0,
+        "openings": [
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          }
+        ]
+      },
+      "iPhone": {
+        "ids": 513,
+        "unique": 513,
+        "missing": [],
+        "extra": [],
+        "pass": 513,
+        "markers": 61,
+        "restored": 514,
+        "resets": 0,
+        "weak": [
+          "gemeinde-buchenbach-sparkasse-hochschwarzwald",
+          "gemeinde-haeusern-sparkasse-st-blasien",
+          "gemeinde-immenstaad-am-bodensee-sparkasse-salem-heiligenberg",
+          "gemeinde-inzlingen-sparkasse-loerrach-rheinfelden",
+          "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+          "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+          "gemeinde-kirchzarten-sparkasse-hochschwarzwald",
+          "gemeinde-kuernbach-sparkasse-kraichgau",
+          "gemeinde-lauf-sparkasse-buehl",
+          "gemeinde-lobbach-sparkasse-heidelberg",
+          "gemeinde-lottstetten-sparkasse-hochrhein",
+          "gemeinde-mauer-sparkasse-heidelberg",
+          "gemeinde-muggensturm-sparkasse-rastatt-gernsbach",
+          "gemeinde-rheinmuenster-sparkasse-buehl",
+          "gemeinde-volkertshausen-sparkasse-hegau-bodensee",
+          "gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau",
+          "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+          "stadt-schwetzingen-sparkasse-heidelberg",
+          "stadt-stockach-sparkasse-hegau-bodensee"
+        ],
+        "phases": [
+          {
+            "id": "gemeinde-utzenfeld-mitglied-svbw",
+            "phases": [
+              {
+                "phase": "max-center",
+                "robust": false,
+                "along": true
+              },
+              {
+                "phase": "threshold-center",
+                "robust": true,
+                "along": true,
+                "marker": "Mitgliedschaft"
+              }
+            ]
+          }
+        ],
+        "auditbad": 0,
+        "openings": [
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          },
+          {
+            "width": 393,
+            "height": 545,
+            "foot": 0,
+            "narrow": true
+          }
+        ]
+      }
+    }
+  },
+  "weak": {
+    "run": 52712631322,
+    "runner": "cb8eb15462c9fe583f06b0865d349277ea882807",
+    "candidate": "0babac5d919fca1d03dc434c18df1fb1575de033",
+    "result": {
+      "Mobil": {
+        "count": 29,
+        "unique": 29,
+        "missing": [],
+        "extra": [],
+        "pass": 29,
+        "opening": 29
+      },
+      "iPhone": {
+        "count": 19,
+        "unique": 19,
+        "missing": [],
+        "extra": [],
+        "pass": 19,
+        "opening": 19
+      }
+    }
+  }
+}
