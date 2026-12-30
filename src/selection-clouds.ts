@@ -22,12 +22,14 @@ export function denseArrangement(
   const points = [...old.values()];
   // The old layout cannot show every symbol if two centers are closer than
   // the existing place giver's own-symbol separation requirement.
-  const crowded = points.some((p, i) =>
-    points
-      .slice(i + 1)
-      .some((q) => Math.hypot(p.x - q.x, p.y - q.y) < diameter + 2),
-  );
-  if (!crowded) return;
+  let gap = Infinity;
+  for (let i = 0; i < points.length; i++)
+    for (let j = 0; j < i; j++)
+      gap = Math.min(
+        gap,
+        Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y),
+      );
+  if (gap >= diameter + 2) return;
   const rows = new Map<string, Row[]>();
   for (const line of own) {
     if (!line.value) continue;
@@ -48,11 +50,20 @@ export function denseArrangement(
   }, diameter * diameter);
   if (
     minimumArea <= screen.width * (screen.height - screen.foot) ||
-    !oldNearExhausted()
+    // A center inside another own symbol's radius is a harder opening
+    // capacity failure than an overlap of their outer margins. In that case
+    // a name repair at the old near zoom cannot make both opening symbols
+    // simultaneously usable. Otherwise retain the established near-cap gate.
+    (gap >= diameter / 2 && !oldNearExhausted())
   )
     return;
   try {
-    const plan = arrange(measured, screen, measure);
+    const plan = arrange(
+      measured,
+      screen,
+      measure,
+      screen.narrow ? id : undefined,
+    );
     if (plan.clouds.length) return plan;
   } catch (reason) {
     // At an exceptional tiny size the old opening remains available. Do not

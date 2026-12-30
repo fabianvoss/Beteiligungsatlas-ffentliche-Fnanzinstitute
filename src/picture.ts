@@ -870,7 +870,11 @@ export class Picture {
                   ? active.figures.get(id)
                   : share && [share],
               ),
-        first: beside ?? (opening ? 2 : undefined),
+        first:
+          beside ??
+          (opening || (active.clouds && narrow && role === "chosen")
+            ? 2
+            : undefined),
         promised: certain ? (beside ?? 2) : undefined,
         sides: this.sidesFor(active, item, focus!, morph),
       };

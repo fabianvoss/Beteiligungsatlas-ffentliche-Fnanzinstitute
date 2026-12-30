@@ -73,3 +73,58 @@ test("Kleines Netz bleibt ein gewöhnlicher Kreis", () => {
   const { net } = mapOf(3, screen);
   assert.equal(net.clouds, undefined);
 });
+
+import { denseArrangement } from "../src/selection-clouds.ts";
+import type { Member } from "../src/circle.ts";
+import type { Measure } from "../src/open-sky.ts";
+
+test("Tatsächlicher Mittelpunkt im Nachbarsymbol und zu wenig Textfläche erlauben Wolken auch vor der alten Nahgrenze", () => {
+  const members: Member[] = Array.from({ length: 40 }, (_, i) => ({
+    id: String(i),
+    name: "Ein sehr langer Name " + i,
+    owner: true,
+    sort: "Weitere Kommunen",
+    share: null,
+  }));
+  const measure: Measure = {
+    block: () => ({
+      lines: ["Ein sehr langer", "Name", "mit Zusatz", "und Ende"],
+      rows: [],
+      width: 92,
+      height: 56,
+    }),
+    row: ({ text }) => text.length * 6,
+  };
+  const old = new Map(members.map((m, i) => [m.id, { x: i * 20, y: -100 }]));
+  // The actual text and symbol area overflows but no center lies in another
+  // symbol. Keep the old repair at this non-exhausted near limit.
+  assert.equal(
+    denseArrangement("focus", members, [], old, screen, measure, () => false),
+    undefined,
+  );
+  old.set("1", { x: 13, y: -100 });
+  const cloud = denseArrangement(
+    "focus",
+    members,
+    [],
+    old,
+    screen,
+    measure,
+    () => false,
+  );
+  assert.ok(cloud?.clouds.length);
+  assert.equal(cloud.at.size, members.length);
+  // A center overlap alone, without overflowing room, is not a cloud.
+  assert.equal(
+    denseArrangement(
+      "focus",
+      members.slice(0, 2),
+      [],
+      new Map([...old].slice(0, 2)),
+      screen,
+      measure,
+      () => false,
+    ),
+    undefined,
+  );
+});

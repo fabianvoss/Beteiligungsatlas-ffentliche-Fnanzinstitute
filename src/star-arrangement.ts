@@ -1,7 +1,7 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
 import type { Member, Sort } from "./circle.ts";
-import type { Row } from "./frame.ts";
+import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
 import type { Point } from "./point.ts";
 import { halfSymbol } from "./sizes.ts";
@@ -24,6 +24,7 @@ type Group = Readonly<{ above: boolean; sort: Sort; items: readonly Item[] }>;
 type GroupPlan = {
   width: number;
   height: number;
+  textBottom: number;
   points: Map<string, Point>;
   heading?: { text: string; at: Point };
   stars: string[];
@@ -53,7 +54,8 @@ function pack(
     .map((i) => i.member.id);
   let x = padding,
     y = padding,
-    rowHeight = 0;
+    rowHeight = 0,
+    textBottom = 0;
   for (const item of group.items) {
     if (!shown.has(item.member.id)) continue;
     if (item.width + 2 * padding > width) return;
@@ -65,6 +67,7 @@ function pack(
     points.set(item.member.id, { x: x + item.width / 2, y: y + radius + 2 });
     x += item.width;
     rowHeight = Math.max(rowHeight, item.height);
+    textBottom = Math.max(textBottom, y + item.height - 2 * padding + 2);
   }
   y += rowHeight;
   let heading: GroupPlan["heading"];
@@ -72,6 +75,7 @@ function pack(
     const text = `${stars.length} ${group.sort}`;
     if (measure.row({ text }) + 2 * padding > width) return;
     heading = { text, at: { x: width / 2, y: y + 9 } };
+    textBottom = y + 16;
     y += 18;
     const columns = Math.max(1, Math.floor((width - 2 * padding - 2) / pitch));
     const rows = Math.ceil(stars.length / columns);
@@ -87,7 +91,7 @@ function pack(
     }
     y += rows * pitch;
   }
-  return { width, height: y + padding, points, heading, stars };
+  return { width, height: y + padding, textBottom, points, heading, stars };
 }
 
 /** Choose the row breaks and proportions of the available width jointly.
@@ -100,6 +104,7 @@ function side(
   radius: number,
   measure: Measure,
   pitch: number,
+  bottomMargin = 0,
 ): Plan | undefined {
   const units = 12;
   const variants = groups.map((g) =>
@@ -121,7 +126,14 @@ function side(
       if (!left) {
         const rest = best[next];
         if (!rest) return;
-        const total = height + rest.height;
+        // The Board reserves a hint below the last label/caption, but can
+        // still show the little stars there. Include the real text boundary,
+        // not an arbitrary subtraction from every group.
+        const rowHeight =
+          next === groups.length
+            ? Math.max(height, ...row.map((g) => g.textBottom + bottomMargin))
+            : height;
+        const total = rowHeight + rest.height;
         if (!best[first] || total < best[first]!.height - 1e-8)
           best[first] = { height: total, rows: [row, ...rest.rows] };
         return;
@@ -147,11 +159,19 @@ export function arrange(
   members: readonly CloudMember[],
   screen: Screen,
   measure: Measure,
+  focusId?: string,
 ): Arrangement {
   const width = screen.width - 2 * padding,
     height = screen.height - screen.foot;
   const radius = halfSymbol(false, screen.narrow),
-    focus = halfSymbol(true, screen.narrow) + 28;
+    // Reserve the actual selected name on either side of the selection's
+    // ring. A short name need not pay for an unneeded second line.
+    focus = halfSymbol(true, screen.narrow),
+    // The chosen name is reserved below its ring in the integrated mobile
+    // opening. Above it only the ring and the identical text gap need room.
+    topFocus = focus + (focusId === undefined ? 28 : 7),
+    bottomFocus =
+      focus + (focusId === undefined ? 28 : measure.block(focusId).height + 7);
   if (new Set(members.map((m) => m.id)).size !== members.length)
     throw new Error("Doppelte Institution in Sternwolken");
   const all = members.map((member) => {
@@ -188,8 +208,18 @@ export function arrange(
   const shown = new Set(members.map((m) => m.id));
   const attempt = (pitch = minimumPitch) => {
     const up = side(upper, width, shown, radius, measure, pitch),
-      down = side(lower, width, shown, radius, measure, pitch);
-    return up && down && up.height + down.height + focus * 2 <= height
+      down = side(
+        lower,
+        width,
+        shown,
+        radius,
+        measure,
+        pitch,
+        focusId !== undefined && shown.size < members.length ? hintHeight : 0,
+      );
+    return up &&
+      down &&
+      up.height + down.height + topFocus + bottomFocus <= height
       ? { up, down }
       : undefined;
   };
@@ -228,12 +258,12 @@ export function arrange(
       planned = larger;
     }
   const { up, down } = planned;
-  const spare = height - focus * 2 - up.height - down.height;
+  const spare = height - topFocus - bottomFocus - up.height - down.height;
   const extra =
     up.height + down.height
       ? (spare * up.height) / (up.height + down.height)
       : spare / 2;
-  const top = focus + up.height + extra;
+  const top = topFocus + up.height + extra;
   const at = new Map<string, Point>();
   const clouds: Arrangement["clouds"][number][] = [];
   const put = (plan: Plan, y0: number, above: boolean) => {
@@ -262,8 +292,8 @@ export function arrange(
       y += Math.max(...row.map((g) => g.height));
     }
   };
-  put(up, -focus - up.height, true);
-  put(down, focus, false);
+  put(up, -topFocus - up.height, true);
+  put(down, bottomFocus, false);
   const opens = new Map<string, { sign: number; name: number }>();
   for (const a of all) {
     const id = a.member.id;
