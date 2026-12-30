@@ -247,12 +247,20 @@ async function open({ width, height, count, graphDigest }: Survey) {
         .map((n) => n.id)
         .filter((_, i) => i % (every * parts) === every * part),
     /** Every net of these institutions in a view. */
-    nets(ids: string[], view: View) {
+    nets(
+      ids: string[],
+      view: View,
+      expected?: { lineIds: string[]; memberIds: string[] },
+    ) {
       const found: string[] = [];
       for (const id of ids) {
         const openingStart = found.length;
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
-        if (view !== "direct" && !sight) continue;
+        if (view !== "direct" && !sight) {
+          if (expected)
+            found.push(id + ", " + view + ": Manifest: Ansicht fehlt");
+          continue;
+        }
         const own = (sight ? calculatedLines(sight.net) : recorded).filter(
           (l) => l.source === id || l.target === id,
         );
@@ -265,6 +273,14 @@ async function open({ width, height, count, graphDigest }: Survey) {
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
         const members = new Set(own.flatMap((l) => [l.source, l.target]));
         members.add(id);
+        if (expected) {
+          const lineIds = own.map((l) => l.id).sort();
+          const memberIds = [...members].sort();
+          if (!same(lineIds, expected.lineIds))
+            found.push(at + "Manifest: Beziehungs-IDs abweichend");
+          if (!same(memberIds, expected.memberIds))
+            found.push(at + "Manifest: Institutions-IDs abweichend");
+        }
         let without = 0;
         for (const member of members) {
           const place = places.get(member);
@@ -385,7 +401,12 @@ async function open({ width, height, count, graphDigest }: Survey) {
       result: { foot: number; sentence: number },
       // Only focused native proof tests use this selector. All canonical counts
       // and original opening checks keep their exact previous behavior.
-      only?: { source: string; target: string; prove?: boolean },
+      only?: {
+        source: string;
+        target: string;
+        prove?: boolean;
+        expectedSteps?: { id: string; from: string; to: string }[];
+      },
     ) {
       const found: string[] = [];
       const nearProofs: unknown[] = [];
@@ -403,6 +424,16 @@ async function open({ width, height, count, graphDigest }: Survey) {
             continue;
           const routeStart = found.length;
           routeCount++;
+          if (
+            only?.expectedSteps &&
+            !same(
+              steps.map(({ id, from, to }) => ({ id, from, to })),
+              only.expectedSteps,
+            )
+          )
+            found.push(
+              `${id}, ${view}, ${source} → ${target}: Manifest: Wegschritte abweichend`,
+            );
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;

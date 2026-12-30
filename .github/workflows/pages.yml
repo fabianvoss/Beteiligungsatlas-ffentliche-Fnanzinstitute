@@ -36,13 +36,8 @@ jobs:
         with:
           path: dist
 
-  # The browser tests of this job and of `iphone` are split the same way, into
-  # twelve parts: all-nets.spec.ts, by far the slowest file, in eight, and all
-  # other files in four. A new file lands in the latter without being named here.
-  # all-nets.spec.ts gets more tests, each as short, as the atlas grows. When
-  # its parts take too long, give it more of them.
-  # Playwright deals out whole files by their number of tests, except where a
-  # file runs its tests in parallel, as all-nets.spec.ts does.
+  # The standard release gate uses the #216 representative suite and all other browser specs.
+  # The original all-nets corpus remains an explicit opt-in diagnostic.
   browser:
     name: browser (${{ matrix.files }}, ${{ matrix.shard }})
     # The same Ubuntu release as the cloud sessions, for the same browser
@@ -53,13 +48,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [all-nets, rest]
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-        exclude:
-          - { files: rest, shard: 5 }
-          - { files: rest, shard: 6 }
-          - { files: rest, shard: 7 }
-          - { files: rest, shard: 8 }
+        files: [representative, rest]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -69,9 +59,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 8 || 4 }} --reporter=list
+      - run: pnpm exec playwright test $FILES --project=Desktop --project=Mobil --shard=${{ matrix.shard }}/4 --reporter=list
         env:
-          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
+          FILES: ${{ matrix.files == 'representative' && 'representative.spec' || '--grep-invert=representative.spec' }}
+          ATLAS_REST_ONLY: ${{ matrix.files == 'rest' && '1' || '0' }}
+          ATLAS_REPRESENTATIVE_MANIFEST_OUT: ${{ runner.temp }}/representative-manifest.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && matrix.files == 'representative'
+        with:
+          name: representative-manifest-browser-${{ matrix.shard }}
+          path: ${{ runner.temp }}/representative-manifest.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
@@ -94,13 +92,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        files: [all-nets, rest]
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-        exclude:
-          - { files: rest, shard: 5 }
-          - { files: rest, shard: 6 }
-          - { files: rest, shard: 7 }
-          - { files: rest, shard: 8 }
+        files: [representative, rest]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -110,10 +103,18 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: pnpm build
-      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/${{ matrix.files == 'all-nets' && 8 || 4 }} --workers=1 --reporter=list
+      - run: pnpm exec playwright test $FILES --project=iPhone --shard=${{ matrix.shard }}/4 --workers=1 --reporter=list
         env:
-          FILES: ${{ matrix.files == 'all-nets' && 'all-nets.spec' || '--grep-invert=all-nets.spec' }}
+          FILES: ${{ matrix.files == 'representative' && 'representative.spec' || '--grep-invert=representative.spec' }}
+          ATLAS_REST_ONLY: ${{ matrix.files == 'rest' && '1' || '0' }}
+          ATLAS_REPRESENTATIVE_MANIFEST_OUT: ${{ runner.temp }}/representative-manifest.json
           WEBKIT: "1"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && matrix.files == 'representative'
+        with:
+          name: representative-manifest-iphone-${{ matrix.shard }}
+          path: ${{ runner.temp }}/representative-manifest.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
