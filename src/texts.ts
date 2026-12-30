@@ -146,7 +146,7 @@ export type Placed = Readonly<{
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
   /** An earlier optional own name alone prevented this own full symbol. */
-  textBlockedOwn?: ReadonlySet<string>;
+  textBlockedOwn?: ReadonlyMap<string, ReadonlySet<string>>;
   /** Prior name has no legal position even ignoring all optional labels. */
   deferrableOwn?: ReadonlySet<string>;
   /** How large the symbols still are that make room for a name, here and `also`. */
@@ -462,7 +462,7 @@ function lateCompactNames(
 
 type Given = {
   symbols: Set<string>;
-  textBlockedOwn?: Set<string>;
+  textBlockedOwn?: Map<string, Set<string>>;
   deferrableOwn?: Set<string>;
   shrunk: Map<string, number[]>;
   unfoldingSizes?: Map<string, number>;
@@ -1101,7 +1101,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
   const opening = (ground.net!.way && ground.wayOpening) || undefined;
   const textBlockedOwn =
-    opening?.kind === "inspect" ? new Set<string>() : undefined;
+    opening?.kind === "inspect" ? new Map<string, Set<string>>() : undefined;
   const deferrableOwn =
     opening?.kind === "symbols-first" ? new Set<string>() : undefined;
   const optional = (want: Want) =>
@@ -1145,7 +1145,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
             return earlier && optional(earlier);
           })
         )
-          textBlockedOwn.add(want.id);
+          textBlockedOwn.set(want.id, new Set(blockers.map(([id]) => id)));
       }
       return false;
     }
