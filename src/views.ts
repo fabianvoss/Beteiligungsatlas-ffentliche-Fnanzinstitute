@@ -27,6 +27,8 @@ export type WayStep = {
   id: string;
   /** Original reported group proxy or statutory voting attribution, not an ordinary direct vote. */
   influenceAttribution?: InfluenceAttribution;
+  /** A reported unallocated relation is merely a possible route, not a counted vote. */
+  unallocatedReport?: string;
   /** The direct dependent row is context, not added to the group aggregate. */
   containedInGroup?: string;
 };
@@ -166,6 +168,7 @@ export function netViews(core: ShareCore) {
     /** Any published quote of uncertain/attributed extent, not only attribution. */
     complex?: boolean;
     influenceAttribution?: InfluenceAttribution;
+    unallocatedReport?: string;
     kind: RelationshipKind;
     trustee?: string;
     noVotingMajority?: boolean;
@@ -186,13 +189,15 @@ export function netViews(core: ShareCore) {
       ];
     return core.holdings(id).map((r) => {
       const { share, reason, basis, combined } = core.step(r);
+      const unallocated = core.unallocatedReport?.(r.id);
       return {
         id: r.id,
         source: r.source,
-        share: reason ? unsettled : share,
+        share: reason || unallocated ? unsettled : share,
         proven: reason !== "Beteiligung nicht belegt",
-        combined: combined === "zugerechnete Anteile",
-        complex: !!combined,
+        combined: !unallocated && combined === "zugerechnete Anteile",
+        complex: !unallocated && !!combined,
+        ...(unallocated && { unallocatedReport: r.id }),
         ...(core.influenceAttribution?.(r.id) && {
           influenceAttribution: core.influenceAttribution(r.id),
         }),
@@ -415,6 +420,9 @@ export function netViews(core: ShareCore) {
           ...(h.influenceAttribution && {
             influenceAttribution: h.influenceAttribution,
           }),
+          ...(h.unallocatedReport && {
+            unallocatedReport: h.unallocatedReport,
+          }),
         };
         if (h.source === from) return unknown ? [step] : [];
         // Only where `from` stands above, so that no chain is followed in vain.
@@ -503,7 +511,12 @@ export function netViews(core: ShareCore) {
             "#190: gesetzliche Einflusszurechnung mit weiterem Weg nicht freigegeben",
           );
         const combinedPaths = paths.paths.filter((p) =>
-          p.steps.some((s) => s.combined && !core.influenceAttribution?.(s.id)),
+          p.steps.some(
+            (s) =>
+              s.combined &&
+              !core.influenceAttribution?.(s.id) &&
+              !core.unallocatedReport?.(s.id),
+          ),
         );
         if (
           links.some((h) => h.complex && !h.influenceAttribution) ||
@@ -595,6 +608,7 @@ export function netViews(core: ShareCore) {
         ...(h.influenceAttribution && {
           influenceAttribution: h.influenceAttribution,
         }),
+        ...(h.unallocatedReport && { unallocatedReport: h.unallocatedReport }),
         ...(effective.contained.has(h.id) && {
           containedInGroup: effective.contained.get(h.id),
         }),
@@ -673,9 +687,10 @@ export function netViews(core: ShareCore) {
     // Keep unknown members in Control/openWays as evidence, not as separate
     // displayed holdings of a Verband. The residual is not a voting share.
     const shown = (row: Holder, target: string) =>
-      !core.associationEndpoints ||
-      profile(target).kind !== "Verband" ||
-      row.share.state === "berechnet";
+      !row.unallocatedReport &&
+      (!core.associationEndpoints ||
+        profile(target).kind !== "Verband" ||
+        row.share.state === "berechnet");
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<
       string,
@@ -744,15 +759,26 @@ export function netViews(core: ShareCore) {
       above: [...between].filter((at) => !trustLines.has(at)),
       below: skippedBelow.filter((at) => passed.has(at)),
     };
+    const reportedAggregates = core.unallocatedReportContext?.(
+      id,
+      reached,
+      new Set(
+        [...stakes, ...skippedInfluenceAttributions].flatMap((s) =>
+          s.steps.map((p) => p.id),
+        ),
+      ),
+    );
     const known = new Set([
       ...stakes.flatMap((s) => [s.source, s.target, ...s.via]),
       ...between,
       ...skippedBelow,
+      ...(reportedAggregates ?? []).flatMap((r) => [r.source, r.target]),
     ]);
     const unknownOwners = core.associationResidual?.(id);
     return {
       stakes,
       skipped,
+      ...(reportedAggregates?.length && { reportedAggregates }),
       ...(unknownOwners && { unknownOwners }),
       ...(skippedInfluenceAttributions.length && {
         skippedInfluenceAttributions,
@@ -761,6 +787,7 @@ export function netViews(core: ShareCore) {
       differs:
         skipped.above.length > 0 ||
         skipped.below.length > 0 ||
+        !!reportedAggregates?.length ||
         stakes.some((s) => s.indirect || s.via.length > 0),
     };
   }

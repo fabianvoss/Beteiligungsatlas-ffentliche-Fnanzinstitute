@@ -11,6 +11,7 @@ import {
   whole,
   type Basis,
   type InfluenceAttributionApproval,
+  type UnallocatedReportApproval,
 } from "./shares.ts";
 
 const text = z.string().trim().min(1);
@@ -739,8 +740,12 @@ export function loadAtlas(
     influenceAttributions?: readonly InfluenceAttributionApproval[];
     /** Reported group aggregates excluded from economic ownership, on the same named source proof. */
     reportedAggregates?: readonly string[];
+    /** Source-backed indirect or held-in-trust reports without proved allocation or voting. */
+    unallocatedReports?: readonly UnallocatedReportApproval[];
   } = {},
 ) {
+  if (options.unallocatedReports?.length && !options.associationEndpoints)
+    throw Error("#190: ungeklärte Zurechnung nur im Verbands-Opt-in");
   if (options.reportedAggregates?.length && !options.associationEndpoints)
     throw Error("#190: Konzernangabe nur im Verbands-Opt-in");
   if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
@@ -877,6 +882,7 @@ export function loadAtlas(
         nonDivisibleAttributed: options.nonDivisibleAttributed,
         influenceAttributions: options.influenceAttributions,
         reportedAggregates: options.reportedAggregates,
+        unallocatedReports: options.unallocatedReports,
       }
     : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =

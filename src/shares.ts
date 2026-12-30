@@ -90,9 +90,13 @@ export type InfluenceAttribution = InfluenceAttributionApproval & {
 };
 /** Reported group quote, not an immediate legal or economic owner share.
  * Kept at its original source/target; never projected or added to known economic holdings. */
+export type UnallocatedReportApproval = {
+  id: string;
+  kind: "reported-indirect" | "reported-trust";
+  evidence: InfluenceAttributionApproval["evidence"];
+};
 export type ReportedAggregate = {
   id: string;
-  kind: "reported-group";
   source: string;
   target: string;
   reported: Share;
@@ -100,7 +104,11 @@ export type ReportedAggregate = {
   directEconomic: "offen";
   economicOwn: Share;
   possibleOverlap: true;
-};
+} & (
+  | { kind: "reported-group"; voting?: never; beneficiary?: never }
+  | { kind: "reported-indirect"; voting: "offen"; beneficiary?: never }
+  | { kind: "reported-trust"; voting: "offen"; beneficiary: "offen" }
+);
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -297,6 +305,7 @@ export function capitalShares(
     nonDivisibleAttributed?: readonly string[];
     influenceAttributions?: readonly InfluenceAttributionApproval[];
     reportedAggregates?: readonly string[];
+    unallocatedReports?: readonly UnallocatedReportApproval[];
   },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
@@ -794,9 +803,92 @@ export function capitalShares(
       possibleOverlap: true,
     };
   });
+  // A reported indirect or held-in-trust quota establishes the report, not
+  // a direct legal owner, own economic capital, voting power or beneficiary.
+  // An explicit approval identifies the exact primary evidence and its
+  // classification. Neither unknown allocation is a group-control proxy.
+  const unallocatedApprovals = endpointMode?.unallocatedReports ?? [];
+  if (
+    new Set(unallocatedApprovals.map((p) => p.id)).size !==
+    unallocatedApprovals.length
+  )
+    throw Error("#190: doppelte ungeklärte Zurechnung");
+  const unallocatedRows: ReportedAggregate[] = unallocatedApprovals.map((p) => {
+    const r = connections.find((r) => r.id === p.id);
+    const label =
+      p.kind === "reported-indirect"
+        ? /\bindirekt\b/i
+        : p.kind === "reported-trust"
+          ? /treuhänderisch gehalten/i
+          : null;
+    if (
+      !r ||
+      !label ||
+      influenceProofs.has(p.id) ||
+      selectedAttributions.includes(p.id) ||
+      combined(r) !== "zugerechnete Anteile" ||
+      !r.quote?.evidence.length ||
+      !r.combined?.evidence.length ||
+      !p.evidence.length ||
+      p.evidence.some(
+        (e) =>
+          !e.location.trim() ||
+          !r.quote!.evidence.some(
+            (f) => f.source === e.source && f.location === e.location,
+          ) ||
+          !r.combined!.evidence.some(
+            (f) =>
+              f.source === e.source &&
+              (f.location === e.location || label.test(f.extract ?? "")),
+          ),
+      ) ||
+      !r.combined.evidence.some(
+        (f) =>
+          p.evidence.some((e) => e.source === f.source) &&
+          label.test(f.extract ?? ""),
+      ) ||
+      basisOf(r) !== "Kapitalquote" ||
+      profile(r.target).kind === "Verband" ||
+      openReason(r, false) ||
+      !holdings(r.target).includes(r) ||
+      circleOf(r.target).size > 1 ||
+      profile(r.target).structure.groups.some((g) =>
+        g.members.some((m) => m.id === p.id),
+      ) ||
+      trustees.some(
+        (t) =>
+          [r.source, r.target].includes(t.source) ||
+          [r.source, r.target].includes(t.target),
+      )
+    )
+      throw Error("#190: unbelegte oder komplexe ungeklärte Zurechnung");
+    const reported = measure(r).share;
+    if (
+      reported.state !== "berechnet" ||
+      !greater(reported.value, none) ||
+      greater(reported.value, whole)
+    )
+      throw Error("#190: unbelegte ungeklärte Quote");
+    return {
+      id: p.id,
+      source: r.source,
+      target: r.target,
+      reported,
+      evidence: p.evidence,
+      directEconomic: "offen",
+      economicOwn: unsettled,
+      possibleOverlap: true,
+      voting: "offen",
+      ...(p.kind === "reported-trust"
+        ? { kind: p.kind, beneficiary: "offen" as const }
+        : { kind: p.kind }),
+    };
+  });
+  const unallocatedById = new Map(unallocatedRows.map((r) => [r.id, r]));
+  const allReportedRows = [...reportedRows, ...unallocatedRows];
   const excludedAttributions = new Set([
     ...attributionRows.map((r) => r.id),
-    ...reportedRows.map((r) => r.id),
+    ...allReportedRows.map((r) => r.id),
   ]);
   const economicRow = (r: Connection) => !excludedAttributions.has(r.id);
   const economicAbove: Neighbors = (id) =>
@@ -812,7 +904,7 @@ export function capitalShares(
   // but no group amount is added and the aggregate allocation remains open.
   const reportedDescendants = remember((id) => reach(id, below));
   const possibleReportedOverlap = (result: ReturnType<typeof calculate>) =>
-    reportedRows
+    allReportedRows
       .filter((r) =>
         result.paths.some((p) =>
           p.steps.some(
@@ -1698,7 +1790,7 @@ export function capitalShares(
     const nonDivisibleAttributed = attributionRows.filter(
       (r) => scope?.has(r.source) && scope.has(r.target),
     );
-    const reportedAggregates = reportedRows.filter(
+    const reportedAggregates = allReportedRows.filter(
       (r) =>
         (scope?.has(r.source) && scope.has(r.target)) ||
         stakes.some((s) => s.possibleReportedOverlap?.includes(r.id)),
@@ -1735,6 +1827,20 @@ export function capitalShares(
       ...(endpointMode.influenceCycles && { influenceCycles: true as const }),
       ...(influenceProofs.size && {
         influenceAttribution: (id: string) => influenceProofs.get(id),
+      }),
+      ...(unallocatedRows.length && {
+        unallocatedReport: (id: string) => unallocatedById.get(id),
+        unallocatedReportContext(
+          id: string,
+          reached: ReadonlySet<string>,
+          steps: ReadonlySet<string>,
+        ) {
+          const scope = new Set([...reach(id, above), ...reached]);
+          return unallocatedRows.filter(
+            (r) =>
+              (scope.has(r.source) && scope.has(r.target)) || steps.has(r.id),
+          );
+        },
       }),
       requireAcyclicNet(id: string) {
         // The earlier Vermögen cycle option remains independent. Only the
