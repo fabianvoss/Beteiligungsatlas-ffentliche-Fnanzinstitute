@@ -230,6 +230,47 @@ async function open({ width, height, count, graphDigest }: Survey) {
   }
 
   return {
+    vorderpfalzProbe(target: string) {
+      const id="zv-sparkasse-vorderpfalz", foot=79;
+      const sight=sightNets(id,[])!.assets;
+      const {steps,stake}=sight.net.lines.find(l=>l.source===id&&l.target===target)!;
+      if(!steps||stake?.elsewhere.length)throw Error("not canonical way");
+      const lines=stepLines(steps), all=new Set(steps.flatMap(s=>[s.from,s.to]));
+      const shown={recorded,focus:id,own:calculatedLines(sight.net),calculated:true,way:{lines,foot}};
+      const missing="sv-sachsen-allgemeine";
+      const identity=(h:ReturnType<Picture["hit"]>)=>!h?null:"institution" in h?"institution:"+h.institution:"line:"+h.line.id;
+      const state=()=>{
+        const f=(picture as unknown as {last:Frame}).last;
+        const places=scene.institutions.filter(n=>all.has(n.id));
+        const items=f.items.filter(n=>all.has(n.id));
+        const p=f.positions.get(missing)!;
+        const rank=items.find(n=>n.id===missing)!.rank;
+        const dimensions={usual:34,chosen:48};
+        const box={left:p.x-17,right:p.x+17,top:p.y-17,bottom:p.y+17};
+        return {screen:f.screen,camera:f.camera,morph:f.morph,z:f.camera.k/f.selection!.k0,unnamed:scene.unnamed,
+          layout:{k0:f.selection!.k0,middle:f.selection!.way!.middle,box:f.selection!.way!.box,
+            positions:[...all].map(id=>({id,net:f.selection!.net.get(id),side:f.selection!.way!.sides.get(id)}))},
+          members:places.map(n=>({...n,rank:items.find(a=>a.id===n.id)?.rank,hit:identity(picture.hit({x:n.x,y:n.y}))})),
+          missingPoint:p,
+          blockers:{neighborSymbols:places.filter(n=>n.id!==missing&&n.symbol).map(n=>({id:n.id,distance:gap(n,p),threshold:Math.max(36,((n.id===id?48:34)+34)/2),rank:items.find(a=>a.id===n.id)?.rank})).sort((a,b)=>a.distance-b.distance),
+            intersectingNames:[...f.labels].filter(([item,label])=>item.id!==missing&&overlap(box,label)).map(([item,label])=>({id:item.id,rank:item.rank,earlier:item.rank>rank,box:label})),dimensions},
+          lineAudit:scene.lines.filter(l=>lines.includes(l.line)).map(l=>({id:l.line.id,from:l.from,to:l.to,figure:l.figure,box:l.box,hit:identity(picture.hit({x:(l.box.left+l.box.right)/2,y:(l.box.top+l.box.bottom)/2}))})),
+          flaws:flaws(foot), missingName:places.find(n=>n.id===missing)?.name??null};
+      };
+      rest(()=>picture.show(shown,"home"));
+      const opening=state();
+      const mid={x:width/2,y:(height-foot)/2};
+      const near=[];
+      for(let i=0;i<20&&scene.unnamed;i++){rest(()=>picture.move(1.1,mid));near.push(state());}
+      const firstNear=state();
+      // Same actual Picture interaction: bring the exact institution into the
+      // center, then zoom by a bounded natural sequence. No camera assignment.
+      const current=firstNear.missingPoint;
+      rest(()=>picture.move(1,current,mid));
+      const extra=[state()];
+      for(const mul of [1.1,1.25,1.25,1.25]){rest(()=>picture.move(mul,mid));extra.push(state());}
+      return {id,target,ordered:lines.map(l=>l.id),memberCount:all.size,opening,near:firstNear,nearSteps:near.map(x=>({z:x.z,unnamed:x.unnamed,missingName:x.missingName})),extra};
+    },
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>
