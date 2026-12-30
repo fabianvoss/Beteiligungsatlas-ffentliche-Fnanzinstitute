@@ -1,0 +1,38 @@
+{
+  "job": 163232439077,
+  "listed": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 14",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 15",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 16",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 17",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 18",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 19"
+  ],
+  "pass": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 16",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 17",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 18",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 19"
+  ],
+  "red": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 14",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 15"
+  ],
+  "missing": [],
+  "errors": [
+    "2026-12-30T11:29:24.9300001Z + read -r blob path",
+    "2026-12-30T11:32:56.3535266Z     Error: expect(received).toEqual(expected) // deep equality",
+    "2026-12-30T11:32:56.3536613Z     +   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: SV Gebäudeversicherung ist nicht hervorgehoben\",",
+    "2026-12-30T11:32:56.3537537Z     +   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → Sparkassen Pensionskasse: nah: Sparkassen-Versicherung Sachsen Leben ohne Namen\",",
+    "2026-12-30T11:32:56.3538142Z     +   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → Sparkassen Pensionsfonds: nah: Sparkassen-Versicherung Sachsen Leben ohne Namen\",",
+    "2026-12-30T11:32:56.3547664Z     Error: expect(received).toEqual(expected) // deep equality",
+    "2026-12-30T11:32:56.3549180Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben\",",
+    "2026-12-30T11:32:56.3550161Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Bayern-Versicherung Leben ist nicht hervorgehoben\",",
+    "2026-12-30T11:32:56.3551389Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → Deutsche Rück: Sparkassen-Versicherung Sachsen Allgemeine ist nicht hervorgehoben\",",
+    "2026-12-30T11:32:56.3552586Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → S-Markt & Mehrwert: nah: Sparkassen-Versicherung Sachsen Allgemeine ohne Namen\",",
+    "2026-12-30T11:32:56.3553304Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → S-MM Geschäftsführung: nah: Sparkassen-Versicherung Sachsen Allgemeine ohne Namen\",",
+    "2026-12-30T11:32:56.3553974Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → DA Shared Service: nah: Sparkassen-Versicherung Sachsen Allgemeine ohne Namen\",",
+    "2026-12-30T11:32:56.3554613Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → CYCO: nah: Sparkassen-Versicherung Sachsen Allgemeine ohne Namen\",",
+    "2026-12-30T11:32:56.3555252Z     +   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → Reha Assist: nah: Sparkassen-Versicherung Sachsen Allgemeine ohne Namen\","
+  ]
+}

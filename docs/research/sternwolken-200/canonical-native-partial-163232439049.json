@@ -1,0 +1,32 @@
+{
+  "job": 163232439049,
+  "listed": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 20",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 21",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 22",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 23",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 24",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 25"
+  ],
+  "pass": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 24"
+  ],
+  "red": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 20",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 21",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 22",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 23",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 25"
+  ],
+  "missing": [],
+  "errors": [
+    "2026-12-30T11:35:01.1662977Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1663474Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1669935Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1670204Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1674319Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1674578Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1680000Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:35:01.1682108Z     Test timeout of 30000ms exceeded."
+  ]
+}

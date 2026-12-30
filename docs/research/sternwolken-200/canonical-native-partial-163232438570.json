@@ -1,0 +1,27 @@
+{
+  "job": 163232438570,
+  "listed": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 26",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 27",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 28",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 29"
+  ],
+  "pass": [],
+  "red": [
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 26",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 27",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 28",
+    "[Desktop] › tests/all-nets.spec.ts:94:5 › Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 29"
+  ],
+  "missing": [],
+  "errors": [
+    "2026-12-30T11:37:02.2528088Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2528730Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2549523Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2550152Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2560675Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2561297Z     Error: page.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2571117Z     Test timeout of 30000ms exceeded.",
+    "2026-12-30T11:37:02.2571906Z     Error: page.evaluate: Test timeout of 30000ms exceeded."
+  ]
+}
