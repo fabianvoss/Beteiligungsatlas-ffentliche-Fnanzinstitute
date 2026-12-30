@@ -1,0 +1,93 @@
+name: Runtime attribution exact full-stock (never merge)
+on:
+  push:
+    branches: [dot/verify-194-runtime-attribution]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=c7114763fb549ee0e580a36047674131edfc96b8
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 7426dba78fe9728b1b180f4150e1f915e882fa82
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Insert only timing observations in temporary runner sources
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          import assert from "node:assert/strict";
+          function patch(path,replacements){let body=readFileSync(path,"utf8");for (const [a,b] of replacements){assert.equal(body.split(a).length,2,a);body=body.replace(a,b);}writeFileSync(path,body);}
+          patch("src/picture.ts",[
+            ["    if (this.last) this.report.rest(sceneOf(this.last));","    if (this.last) { const t=(globalThis as any).__runtime194, start=t?.now(); this.report.rest(sceneOf(this.last)); if(t){t.scene+=t.now()-start;t.rests++;} }"],
+            ["    this.frame = 0;\n    const calm = still();","    const t=(globalThis as any).__runtime194, frameStarted=t?.now();\n    this.frame = 0;\n    const calm = still();"],
+            ["    const next = this.compose({","    const composeStarted=t?.now();\n    const next = this.compose({"],
+            ["    const { frame } = next;\n    this.last = frame;","    if(t) t.compose+=t.now()-composeStarted;\n    const { frame } = next;\n    this.last = frame;\n    const paintStarted=t?.now();"],
+            ["    if (this.painter.paint(frame, step)) moving = true;","    if (this.painter.paint(frame, step)) moving = true;\n    if(t) t.paint+=t.now()-paintStarted;"],
+            ["    else this.resting = window.setTimeout(this.rest, 90);","    else this.resting = window.setTimeout(this.rest, 90);\n    if(t){t.render+=t.now()-frameStarted;t.frames++;}"]
+          ]);
+          const path="tests/all-nets.tsx";
+          let source=readFileSync(path,"utf8");
+          assert.equal(source.split("window.performance.now = () => now;").length,2);
+          source=source.replace("window.performance.now = () => now;","const time194={now:performance.now.bind(performance),compose:0,paint:0,render:0,scene:0,frames:0,rests:0}; (globalThis as any).__runtime194=time194;\nwindow.performance.now = () => now;");
+          const start=source.indexOf("    regained(\n"),end=source.indexOf("    dragged(",start);
+          assert.ok(start>=0&&end>start);
+          let body=source.slice(start,end);
+          const subs=[
+            ["      for (const id of ids) {","      for (const id of ids) {\n        Object.assign(time194,{compose:0,paint:0,render:0,scene:0,frames:0,rests:0}); const idStarted=time194.now(), before=count;"],
+            ["        for (const on of probes) {","        console.log('ATLAS194_ID_START '+JSON.stringify({id,probes:probes.length,wall:time194.now()-idStarted,frames:time194.frames,compose:time194.compose,paint:time194.paint,render:time194.render,scene:time194.scene,rests:time194.rests}));\n        for (const on of probes) {"],
+            ["          if (!focus) lost.push(short.get(id)!);","          if (!focus) lost.push(short.get(id)!);\n          console.log('ATLAS194_PROBE '+JSON.stringify({id,seen:count-before,expected:probes.length,wall:time194.now()-idStarted,frames:time194.frames,compose:time194.compose,paint:time194.paint,render:time194.render,scene:time194.scene,rests:time194.rests}));"],
+            ["        }\n      }\n      zoomed = () => {};","        }\n        console.log('ATLAS194_ID_END '+JSON.stringify({id,seen:count-before,expected:probes.length,wall:time194.now()-idStarted,frames:time194.frames,compose:time194.compose,paint:time194.paint,render:time194.render,scene:time194.scene,rests:time194.rests}));\n      }\n      zoomed = () => {};"]
+          ];
+          for(const [a,b] of subs){assert.equal(body.split(a).length,2,a);body=body.replace(a,b);}
+          writeFileSync(path,source.slice(0,start)+body+source.slice(end));
+          patch("tests/all-nets.spec.ts",[["    const { count, lost } = await page.evaluate(","    page.on('console',message=>{if(message.text().startsWith('ATLAS194_'))console.log(message.text());});\n    const { count, lost } = await page.evaluate("],["    expect(count).toBeGreaterThan(8);\n    expect(lost).toEqual([]);","    console.log('ATLAS194_RESULT '+JSON.stringify({count,lost}));\n    expect(count).toBeGreaterThan(8);\n    expect(lost).toEqual([]);"]]);
+          JS
+      - name: Original strict regain part 5, Desktop and Mobil control, single worker
+        shell: bash
+        run: |
+          pnpm exec playwright test all-nets.spec --project="${{ matrix.project }}" --workers=1 --grep 'Wo immer die ausgewählte Institution.*1\.05, Teil 5$' --reporter=list
+      - name: Reconfirm immutable data and model after test
+        if: always()
+        shell: bash
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
