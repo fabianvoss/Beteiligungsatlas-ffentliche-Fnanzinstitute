@@ -26,3 +26,11 @@ test("Wachstumsgrößen bleiben verschieden und halten die alten Mindestgrößen
   assert.equal(stressCount(500, 1500), 1500);
   assert.equal(stressCount(500, 2000), 2000);
 });
+
+test("Wachstumsprüfung verwirft doppelte Institutionsidentitäten", () => {
+  const invalid = graph(["same", "same"], []);
+  assert.throws(
+    () => stressGraph(invalid, 1500),
+    /Duplicate stress institution identities/,
+  );
+});

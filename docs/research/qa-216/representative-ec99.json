@@ -357,7 +357,7 @@
       ],
       "branching": 8,
       "depth": 4,
-      "reasons": ["maximum-branch"]
+      "reasons": ["native baseline 52789848362 (Mobil)", "maximum-branch"]
     },
     {
       "focus": "cyco-cyber-competence",
@@ -1206,7 +1206,10 @@
       ],
       "branching": 4,
       "depth": 9,
-      "reasons": ["maximum-members"]
+      "reasons": [
+        "native baseline 52789848362 (Mobil, iPhone)",
+        "maximum-members"
+      ]
     },
     {
       "focus": "landkreis-mayen-koblenz",
@@ -1395,7 +1398,10 @@
       ],
       "branching": 7,
       "depth": 4,
-      "reasons": ["maximum-edges"]
+      "reasons": [
+        "native baseline 52789848362 (Desktop, Mobil, iPhone)",
+        "maximum-edges"
+      ]
     },
     {
       "focus": "ni",

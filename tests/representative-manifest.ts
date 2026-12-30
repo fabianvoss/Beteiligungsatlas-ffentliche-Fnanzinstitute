@@ -260,6 +260,25 @@ export function representativeManifest() {
     "historical dissolve",
   );
   m("assets", "ni", "nordlb", "historical dissolve");
+  // Actual native failures, not replaceable by changing metric winners.
+  m(
+    "assets",
+    "alb-donau-kreis",
+    "mbg-baden-wuerttemberg",
+    "native baseline 52789848362 (Mobil)",
+  );
+  m(
+    "assets",
+    "landkreis-mayen-koblenz",
+    "assistance-partner-verwaltung",
+    "native baseline 52789848362 (Mobil, iPhone)",
+  );
+  m(
+    "assets",
+    "landkreis-mayen-koblenz",
+    "oev-online-dienste",
+    "native baseline 52789848362 (Desktop, Mobil, iPhone)",
+  );
   for (const view of ["influence", "assets"] as const) {
     const pool = routes.filter((r) => r.view === view);
     for (const [name, metric] of [

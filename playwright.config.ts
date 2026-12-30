@@ -2,7 +2,11 @@ import { defineConfig, devices } from "@playwright/test";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { verifyManifest, manifestSeal } from "./tests/representative-seal.ts";
+import {
+  verifyManifest,
+  manifestSeal,
+  sealVerifiedManifest,
+} from "./tests/representative-seal.ts";
 import { representativeManifest } from "./tests/representative-manifest.ts";
 
 // The full old corpus remains available without changing its assertions or list.
@@ -23,7 +27,7 @@ if (representative) {
     if (
       !supplied ||
       !inheritedSeal ||
-      manifestSeal(readFileSync(supplied, "utf8")) !== inheritedSeal
+      manifestSeal(readFileSync(supplied)) !== inheritedSeal
     )
       throw Error(
         "Representative worker manifest differs from verified parent input",
@@ -50,12 +54,13 @@ if (representative) {
       supplied ||
       process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT ||
       join(dir, "manifest.json");
-    if (supplied) verifyManifest(readFileSync(supplied, "utf8"), manifest);
-    else writeFileSync(file, JSON.stringify(manifest, null, 2));
+    const bytes = supplied
+      ? readFileSync(supplied)
+      : Buffer.from(JSON.stringify(manifest, null, 2));
+    const seal = sealVerifiedManifest(bytes, manifest);
+    if (!supplied) writeFileSync(file, bytes);
     process.env.ATLAS_REPRESENTATIVE_MANIFEST = file;
-    process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256 = manifestSeal(
-      readFileSync(file, "utf8"),
-    );
+    process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256 = seal;
     console.log(
       "ATLAS_MANIFEST",
       JSON.stringify({

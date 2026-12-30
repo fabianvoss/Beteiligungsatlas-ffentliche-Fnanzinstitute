@@ -416,7 +416,13 @@ async function open({ width, height, count }: Survey) {
      * closer and goes to another net. Tells where coming back shows anything
      * other than before.
      */
-    returned(ids: string[], view: View, foot: number) {
+    returned(
+      ids: string[],
+      view: View,
+      foot: number,
+      intervening?: Record<string, string>,
+    ) {
+      const visits: { focus: string; other?: string }[] = [];
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
@@ -440,7 +446,10 @@ async function open({ width, height, count }: Survey) {
           );
         const before = [scene.institutions, scene.lines];
         const place = picture.place();
-        const other = ids[(ids.indexOf(id) + 1) % ids.length];
+        const other =
+          intervening?.[id] ?? ids[(ids.indexOf(id) + 1) % ids.length];
+        if (intervening && (other === id || scene.focus !== id))
+          found.push(`Wrong opening focus ${id} → ${other}: ${scene.focus}`);
         const own = recorded.filter((line) => touches(line, other));
         // The other net can have more or less above it, so the map changes its
         // height, and changes it back right after coming back.
@@ -448,6 +457,11 @@ async function open({ width, height, count }: Survey) {
           picture.show({ recorded, focus: other, own }, "home");
           picture.resize(width, height + 6, 1);
         });
+        visits.push({ focus: id, other: scene.focus });
+        if (intervening && scene.focus !== other)
+          found.push(
+            `Wrong intervening focus ${id} → ${other}: ${scene.focus}`,
+          );
         rest(() => {
           picture.show(chosen(), place);
           picture.resize(width, height, 1);
@@ -455,8 +469,10 @@ async function open({ width, height, count }: Survey) {
         count++;
         if (!same(before, [scene.institutions, scene.lines]))
           found.push(short.get(id)!);
+        if (intervening && scene.focus !== id)
+          found.push(`Wrong restored focus ${id}: ${scene.focus}`);
       }
-      return { count, found };
+      return { count, found, visits };
     },
     /**
      * Opens each of these nets and returns to the whole sky, with so many

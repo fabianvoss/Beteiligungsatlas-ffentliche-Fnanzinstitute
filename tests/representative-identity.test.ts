@@ -1,7 +1,15 @@
 import { test } from "node:test";
 import { deepStrictEqual, equal, throws } from "node:assert/strict";
-import { matchesNet, matchesSteps } from "./representative-identity.ts";
-import { verifyManifest, manifestSeal } from "./representative-seal.ts";
+import {
+  matchesNet,
+  matchesSteps,
+  returnVisits,
+} from "./representative-identity.ts";
+import {
+  verifyManifest,
+  manifestSeal,
+  sealVerifiedManifest,
+} from "./representative-seal.ts";
 
 const steps = [
   { id: "r1", from: "a", to: "b" },
@@ -40,4 +48,41 @@ test("manifest validation is deep and the sealed bytes cannot change", () => {
   ])
     throws(() => verifyManifest(JSON.stringify(altered), expected));
   equal(manifestSeal(text) === manifestSeal(text + " "), false);
+});
+
+test("return visits always open a distinct intervening focus, including a singleton", () => {
+  deepStrictEqual(returnVisits(["d"], ["a", "b", "c", "d"], false), [
+    { focus: "d", other: "a" },
+  ]);
+  deepStrictEqual(
+    returnVisits(["a", "b", "c", "d"], ["a", "b", "c", "d"], false),
+    [
+      { focus: "a", other: "b" },
+      { focus: "b", other: "c" },
+      { focus: "c", other: "d" },
+      { focus: "d", other: "a" },
+    ],
+  );
+});
+test("SVB to SVBW to SVN history survives candidate insertions", () => {
+  for (const ids of [
+    ["svb", "svbw", "svn"],
+    ["a", "svb", "svb-extra", "svbw", "svbw-extra", "svn"],
+  ]) {
+    deepStrictEqual(returnVisits(ids, ids, true).slice(0, 3), [
+      { focus: "svb", other: "svbw" },
+      { focus: "svbw", other: "svn" },
+      { focus: "svn", other: "svb" },
+    ]);
+  }
+});
+
+test("only the exact verified bytes are sealed, not a later replaced file", () => {
+  const expected = { steps };
+  const before = Buffer.from(JSON.stringify(expected));
+  const after = Buffer.from(JSON.stringify({ steps: steps.toReversed() }));
+  const seal = sealVerifiedManifest(before, expected);
+  equal(seal, manifestSeal(before));
+  equal(seal === manifestSeal(after), false);
+  throws(() => sealVerifiedManifest(after, expected));
 });

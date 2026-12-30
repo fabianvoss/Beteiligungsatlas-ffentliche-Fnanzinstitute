@@ -9,6 +9,8 @@ import type { RepresentativeManifest } from "./representative-manifest.ts";
 import { phone, choose, show, settled, zoom } from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 import { stressCount } from "./graphs.ts";
+import { manifestSeal } from "./representative-seal.ts";
+import { returnVisits } from "./representative-identity.ts";
 import { waySurvey } from "./representative-survey.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -54,13 +56,14 @@ const result = (page: Page) =>
 const path = process.env.ATLAS_REPRESENTATIVE_MANIFEST;
 if (!path)
   throw Error("Representative manifest not prepared by playwright.config");
-const contents = readFileSync(path, "utf8");
-const manifestSeal = createHash("sha256").update(contents).digest("hex");
-if (manifestSeal !== process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256)
+const contents = readFileSync(path);
+if (manifestSeal(contents) !== process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256)
   throw Error(
     "Representative manifest changed after deterministic verification",
   );
-const manifest = JSON.parse(contents) as RepresentativeManifest;
+const manifest = JSON.parse(
+  contents.toString("utf8"),
+) as RepresentativeManifest;
 if (manifest.digest !== graphDigest)
   throw Error(
     "Representative graph digest differs: " +
@@ -119,14 +122,26 @@ for (const view of ["direct", "influence", "assets"] as const) {
     ),
   ];
   for (const motion of view === "assets" ? [false, true] : [false]) {
-    for (const [i, part] of chunk(ids, 3).entries()) {
-      test(`Zurück: ${view}, Bewegung ${motion}, ${i + 1}: ${part.join(",")}`, async ({
+    for (const [i, part] of chunk(
+      returnVisits(
+        ids,
+        atlas.graph.institutions.map((i) => i.id),
+        view === "direct",
+      ),
+      3,
+    ).entries()) {
+      test(`Zurück: ${view}, Bewegung ${motion}, ${i + 1}: ${part.map((v) => v.focus + "→" + v.other).join(",")}`, async ({
         page,
       }) => {
         if (motion) await page.emulateMedia({ reducedMotion: "no-preference" });
         const got = await page.evaluate(
           async ({ size, view, foot, part }) =>
-            (await window.openMap(size)).returned(part, view, foot),
+            (await window.openMap(size)).returned(
+              part.map((v) => v.focus),
+              view,
+              foot,
+              Object.fromEntries(part.map((v) => [v.focus, v.other])),
+            ),
           {
             size: { ...wayScreen(page), graphDigest },
             view,
@@ -135,6 +150,7 @@ for (const view of ["direct", "influence", "assets"] as const) {
           },
         );
         expect(got.count).toBe(part.length);
+        expect(got.visits).toEqual(part);
         expect(got.found).toEqual([]);
       });
     }

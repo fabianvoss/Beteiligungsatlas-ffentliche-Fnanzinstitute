@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import type { Graph, Institution } from "../src/atlas.ts";
 
 /** A made-up net of these institutions and links. */
@@ -69,8 +68,11 @@ export function stressCount(length: number, floor: 1500 | 2000) {
 export function stressGraph(base: Graph, floor: 1500 | 2000): Graph {
   const count = stressCount(base.institutions.length, floor);
   const net = grown(base, count);
-  assert.ok(count > base.institutions.length);
-  assert.equal(net.institutions.length, count);
-  assert.equal(new Set(net.institutions.map(({ id }) => id)).size, count);
+  if (count <= base.institutions.length)
+    throw Error("Stress stock did not grow");
+  if (net.institutions.length !== count)
+    throw Error("Wrong stress stock count");
+  if (new Set(net.institutions.map(({ id }) => id)).size !== count)
+    throw Error("Duplicate stress institution identities");
   return net;
 }
