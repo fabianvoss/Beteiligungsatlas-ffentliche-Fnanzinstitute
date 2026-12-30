@@ -63,6 +63,8 @@ import {
   type Want,
 } from "./texts.ts";
 
+import { tangentWayStars } from "./way-stars.ts";
+
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
 /**
@@ -784,6 +786,20 @@ export class Picture {
             part: morph,
           }
         : undefined;
+    const lineStars =
+      netNames?.way &&
+      this.shown.focus === netNames.id &&
+      this.shown.way?.destination &&
+      morph === 1 &&
+      !glide
+        ? tangentWayStars(netNames, {
+            destination: this.shown.way.destination,
+            positions,
+            lanes,
+            narrow: this.narrow,
+            z,
+          })
+        : undefined;
     const placed = placeTexts(
       wants,
       {
@@ -804,7 +820,11 @@ export class Picture {
             this.text,
             this.narrow,
           ),
-        net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
+        net: netNames && {
+          way: !!netNames.way,
+          figures: explore >= 0.5,
+          ...(lineStars?.size && { lineStars }),
+        },
         unfolding,
         goal,
       },
@@ -844,6 +864,9 @@ export class Picture {
       positions,
       items,
       symbols: new Set([...placed.symbols].map((id) => byItem.get(id)!)),
+      ...(placed.lineStarReservations && {
+        lineStarReservations: placed.lineStarReservations,
+      }),
       labels: new Map(
         [...placed.labels].map(([id, label]) => [byItem.get(id)!, label]),
       ),
