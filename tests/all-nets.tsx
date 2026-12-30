@@ -30,6 +30,11 @@ import { regainProbes } from "./regain-probes.ts";
 import { nearestOther } from "./other-probes.ts";
 import { straubingNearProof } from "./straubing-near-exception.ts";
 import { kulmbachNearProof } from "./kulmbach-near-exception.ts";
+import {
+  returnedTrace,
+  compareReturnedTrace,
+  previousReturnedHits,
+} from "./svbw-return-trace.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -2109,8 +2114,9 @@ async function open({ width, height, count, graphDigest }: Survey) {
      * closer and goes to another net. Tells where coming back shows anything
      * other than before.
      */
-    returned(ids: string[], view: View, foot: number) {
+    returned(ids: string[], view: View, foot: number, diagnose = false) {
       const found: string[] = [];
+      const trace: unknown[] = [];
       let count = 0;
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
@@ -2132,6 +2138,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
             picture.move(factor, { x: width * 0.4, y: height * 0.45 }),
           );
         const before = [scene.institutions, scene.lines];
+        const original = diagnose ? returnedTrace(picture, scene) : undefined;
         const place = picture.place();
         const other = ids[(ids.indexOf(id) + 1) % ids.length];
         const own = recorded.filter((line) => touches(line, other));
@@ -2141,15 +2148,52 @@ async function open({ width, height, count, graphDigest }: Survey) {
           picture.show({ recorded, focus: other, own }, "home");
           picture.resize(width, height + 6, 1);
         });
+        let transit: ReturnType<typeof returnedTrace> | undefined;
+        let resized: ReturnType<typeof returnedTrace> | undefined;
         rest(() => {
           picture.show(chosen(), place);
+          if (original) transit = returnedTrace(picture);
           picture.resize(width, height, 1);
+          if (original) resized = returnedTrace(picture);
         });
         count++;
-        if (!same(before, [scene.institutions, scene.lines]))
-          found.push(short.get(id)!);
+        const preserved = same(before, [scene.institutions, scene.lines]);
+        if (!preserved) found.push(short.get(id)!);
+        if (original && transit && resized) {
+          const final = returnedTrace(picture, scene);
+          const previousHits = previousReturnedHits(picture, original);
+          const report = {
+            id,
+            other,
+            preserved,
+            saved: {
+              ...place,
+              texts: place.texts && {
+                ...place.texts,
+                sides: [...place.texts.sides],
+                slots: [...place.texts.slots],
+              },
+            },
+            atSaved544: compareReturnedTrace(original, transit, true),
+            afterResize538: compareReturnedTrace(original, resized, true),
+            final: compareReturnedTrace(original, final),
+            previousHits,
+          };
+          if (id === "svbw") {
+            // Preserve the original comparison above. One actual extra idle
+            // draw is solely diagnostic, to distinguish a transient frame.
+            rest(() => picture.draw());
+            const idle = returnedTrace(picture, scene);
+            trace.push({
+              ...report,
+              idle: compareReturnedTrace(final, idle),
+              idleVsOriginal: compareReturnedTrace(original, idle),
+              idlePreviousHits: previousReturnedHits(picture, original),
+            });
+          } else trace.push(report);
+        }
       }
-      return { count, found };
+      return { count, found, trace };
     },
     /**
      * Opens each of these nets and returns to the whole sky, with so many

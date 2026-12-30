@@ -1,0 +1,97 @@
+name: QA 216 SVBW exact return diagnostic (never merge)
+on:
+  push:
+    branches: [dot/verify-216-svbw-return-native]
+permissions:
+  contents: read
+env:
+  ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+  ATLAS_REST_ONLY: "1"
+jobs:
+  mobil:
+    name: native Mobil exact SVBW return
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Confirm exact integrated source and original stock
+        shell: bash
+        run: |
+          set -euxo pipefail
+          SOURCE=1a56eaed5ecd8679e56e8c0a0492ac47002e50e9
+          STOCK=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git fetch --depth=1 origin "$SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 957b19416b9894e8d5cd5fd613e83f63cc23e2aa
+          git diff --name-only "$SOURCE" "$GITHUB_SHA" | sort | diff -u <(printf '%s\n' .github/workflows/svbw-return-native.yml tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts | sort) -
+          git fetch --depth=1 origin "$STOCK"
+          git checkout "$STOCK" -- data src/model.ts
+          git diff --exit-code "$SOURCE" -- src ':(exclude)src/model.ts'
+          git diff --exit-code "$STOCK" -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK||atlas.graph.institutions.length!==2197||atlas.graph.relationships.length!==3350)process.exit(1)'
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts
+      - run: pnpm build
+      - run: pnpm exec playwright test svbw-return-trace.spec --project=Mobil --workers=1 --retries=0 --reporter=list
+      - name: Reconfirm exact integrated source and immutable stock
+        if: always()
+        run: |
+          git diff --exit-code 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-svbw-return-Mobil
+          path: test-results/
+          if-no-files-found: warn
+  iphone:
+    name: native iPhone exact SVBW return
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm exact integrated source and original stock
+        shell: bash
+        run: |
+          set -euxo pipefail
+          SOURCE=1a56eaed5ecd8679e56e8c0a0492ac47002e50e9
+          STOCK=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git fetch --depth=1 origin "$SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 957b19416b9894e8d5cd5fd613e83f63cc23e2aa
+          git diff --name-only "$SOURCE" "$GITHUB_SHA" | sort | diff -u <(printf '%s\n' .github/workflows/svbw-return-native.yml tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts | sort) -
+          git fetch --depth=1 origin "$STOCK"
+          git checkout "$STOCK" -- data src/model.ts
+          git diff --exit-code "$SOURCE" -- src ':(exclude)src/model.ts'
+          git diff --exit-code "$STOCK" -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK||atlas.graph.institutions.length!==2197||atlas.graph.relationships.length!==3350)process.exit(1)'
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts
+      - run: pnpm build
+      - run: pnpm exec playwright test svbw-return-trace.spec --project=iPhone --workers=1 --retries=0 --reporter=list
+      - name: Reconfirm exact integrated source and immutable stock
+        if: always()
+        run: |
+          git diff --exit-code 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-svbw-return-iPhone
+          path: test-results/
+          if-no-files-found: warn
