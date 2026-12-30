@@ -267,6 +267,7 @@ export function capitalShares(
   endpointMode?: {
     partition: typeof partitionEndpoint;
     cycles?: boolean;
+    influenceCycles?: boolean;
     nonDivisibleAttributed?: readonly string[];
   },
   /** Internal upward solver prunes only the already validated rows. */
@@ -987,19 +988,29 @@ export function capitalShares(
     );
   }
   /** Staged opt-in: do not claim new answers for unsupported paths. */
-  function requireSupportedNet(id: string) {
+  function requireSupportedNet(id: string, influenceCycle = false) {
     if (!endpointMode) return;
     if (hidden.length) throw Error("#190: Filter nicht freigegeben");
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
-    if (!endpointMode.cycles && [...scope].some(isCircular))
+    // Ownership-only cycles outside the influence target's ancestor cone do
+    // not participate in its Control/openWays proof. The actual voting cone
+    // (including supported trustee links) is validated in the view solver.
+    const circleScope = influenceCycle ? reach(id, above) : scope;
+    if (
+      !endpointMode.cycles &&
+      !influenceCycle &&
+      [...circleScope].some(isCircular)
+    )
       throw Error("#190: Kreis nicht freigegeben");
     if (
-      endpointMode.cycles &&
-      [...scope].some(
+      (endpointMode.cycles || influenceCycle) &&
+      [...circleScope].some(
         (at) =>
           isCircular(at) &&
           holdings(at).some(
-            (r) => circleOf(at).has(r.source) && openReason(r, true),
+            (r) =>
+              circleOf(at).has(r.source) &&
+              (openReason(r, true) || (influenceCycle && combined(r))),
           ),
       )
     )
@@ -1563,12 +1574,13 @@ export function capitalShares(
     capitalNet,
     ...(endpointMode && {
       associationEndpoints: true as const,
+      ...(endpointMode.influenceCycles && { influenceCycles: true as const }),
       requireAcyclicNet(id: string) {
-        // The cycle packet covers Vermögen only; the influence packet proves
-        // only acyclic control. Do not equate their current opt-in scopes.
-        if (endpointMode.cycles)
+        // The earlier Vermögen cycle option remains independent. Only the
+        // separate influence proof flag can admit a voting ancestor cone.
+        if (endpointMode.cycles && !endpointMode.influenceCycles)
           throw Error("#190: Einfluss bei Kreis-Opt-in nicht freigegeben");
-        requireSupportedNet(id);
+        requireSupportedNet(id, endpointMode.influenceCycles);
       },
       associationResidual(id: string) {
         const residual = partitionOf(id)?.residual;

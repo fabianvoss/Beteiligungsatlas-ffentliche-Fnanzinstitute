@@ -730,12 +730,16 @@ export function loadAtlas(
   input: unknown,
   options: {
     associationEndpoints?: "acyclic" | "cycles";
+    /** Separately staged proof of ordinary non-mutual voting closure in circles. */
+    influenceCycles?: boolean;
     /** Explicitly approved relation IDs, never a blanket rule for combined quotes. */
     nonDivisibleAttributed?: readonly string[];
   } = {},
 ) {
   if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
     throw Error("#190: Zurechnung nur im Verbands-Opt-in");
+  if (options.influenceCycles && !options.associationEndpoints)
+    throw Error("#190: Einfluss bei Kreisen nur im Verbands-Opt-in");
   const data = schema.parse(input);
   validate(data);
   const institutions = data.institutions.map((i) => ({
@@ -860,6 +864,7 @@ export function loadAtlas(
     ? {
         partition: partitionEndpoint,
         cycles: options.associationEndpoints === "cycles",
+        influenceCycles: options.influenceCycles,
         nonDivisibleAttributed: options.nonDivisibleAttributed,
       }
     : undefined;

@@ -189,12 +189,18 @@ export function netViews(core: ShareCore) {
     controls(who: string): ReadonlySet<string>;
     /** Who else controls an institution. */
     masters(at: string): readonly string[];
+    /** Existing maximal-controller rule, with an optional selected self excluded. */
+    topCandidates(
+      at: string,
+      exclude?: string,
+    ): { rulers: string[]; mutual: boolean; tops: string[] };
   };
   /**
    * Worked out once and the same for every institution. Only a Regionalverband
    * at the end has a Control of its own: Its holders count there and nowhere
    * else, because behind a Regionalverband nothing is attributed further up.
-   * In opted-in #190 this exception is disabled and the key is always empty.
+   * In the earlier opted-in #190 the exception is disabled and the key is empty.
+   * For the staged influence-cycle proof use the actual target's ancestor cone.
    */
   const control = remember((regionalEnd: string): Control => {
     const above = (at: string) =>
@@ -206,6 +212,11 @@ export function netViews(core: ShareCore) {
       for (const one of ids) for (const h of above(one)) ids.add(h.source);
       return ids;
     });
+    // Every intermediate able to contribute control to this target has a
+    // real directed holder/trust path to it, hence belongs to its ancestor
+    // cone. An unrelated descendant cannot change this proof. Preserve the
+    // same incremental Control algorithm and all guards on relevant rows.
+    const cone = core.influenceCycles ? ancestors(regionalEnd) : undefined;
     const controls = remember((who) => {
       const held = new Set([who]);
       // Whatever is added may tip what it holds itself, so the walk goes on there.
@@ -213,7 +224,7 @@ export function netViews(core: ShareCore) {
       // that nobody else can control there, whatever order the walk takes.
       for (const one of held)
         for (const at of [...core.below(one), ...trusteesOf(one)]) {
-          if (held.has(at)) continue;
+          if (held.has(at) || (cone && !cone.has(at))) continue;
           const own = above(at).filter((h) => held.has(h.source));
           if (
             !own.some((h) => h.noVotingMajority) &&
@@ -228,7 +239,8 @@ export function netViews(core: ShareCore) {
                 !majority(own.filter((h) => !h.complex).map((h) => h.share))
               )
                 throw Error(
-                  "#190: Zurechnung als Einflussmehrheit nicht freigegeben",
+                  "#190: Zurechnung als Einflussmehrheit nicht freigegeben" +
+                    (core.influenceCycles ? ` (${who} → ${at})` : ""),
                 );
               const groups = profile(at).structure.groups;
               if (
@@ -256,24 +268,59 @@ export function netViews(core: ShareCore) {
     const masters = remember((at) =>
       [...ancestors(at)].filter((a) => a !== at && controls(a).has(at)),
     );
-    return { above, ancestors, controls, masters };
+    function topCandidates(holder: string, exclude?: string) {
+      const all = [...ancestors(holder)];
+      const rulers = masters(holder).filter((a) => a !== exclude);
+      const mutual = rulers.some((a) => controls(holder).has(a));
+      const tops = mutual
+        ? []
+        : rulers.filter((a) =>
+            all.every(
+              (other) => !controls(other).has(a) || controls(a).has(other),
+            ),
+          );
+      return { rulers, mutual, tops };
+    }
+    return { above, ancestors, controls, masters, topCandidates };
+  });
+  // Use exactly the existing Control closure and maximal-controller rule for
+  // every relevant owner, including upper-end trusts. Do not interpret an
+  // equity SCC as voting mutuality, or pick an ambiguous maximum by sorting.
+  const verifyInfluenceCone = remember((end: string) => {
+    if (!core.influenceCycles) return true;
+    const context = control(end);
+    for (const at of context.ancestors(end)) {
+      const { rulers, mutual, tops } = context.topCandidates(at);
+      if (mutual)
+        throw Error(
+          `#190: gegenseitige Kontrolle im Einfluss nicht freigegeben (${at})`,
+        );
+      if (rulers.length && tops.length !== 1)
+        throw Error(
+          `#190: mehrdeutige Kontrolle im Einfluss nicht freigegeben (${at})`,
+        );
+    }
+    return true;
   });
 
   /** How the shares in one institution are attributed to those above it. */
   function attribution(end: string, seenFromEnd: boolean) {
-    const { above, ancestors, controls, masters } = control(
-      !core.associationEndpoints && core.isRegional(end) ? end : "",
+    const { above, ancestors, controls, masters, topCandidates } = control(
+      core.influenceCycles ||
+        (!core.associationEndpoints && core.isRegional(end))
+        ? end
+        : "",
     );
     /** Who a direct holder's share counts for: whoever controls it and is not controlled. */
     function top(holder: string) {
-      const all = [...ancestors(holder)];
-      // Nobody holds shares in itself.
-      const rulers = masters(holder).filter((a) => a !== end);
-      // In a circle of control nobody stands above the others.
-      if (rulers.some((a) => controls(holder).has(a))) return holder;
-      const tops = rulers.filter((a) =>
-        all.every((other) => !controls(other).has(a) || controls(a).has(other)),
-      );
+      // Nobody holds shares in itself. In the previous modes the existing
+      // mutual-control and alphabetic tie rules remain exactly as before.
+      const { mutual, tops } = topCandidates(holder, end);
+      if (mutual) return holder;
+      if (core.influenceCycles && tops.length > 1)
+        throw Error(
+          "#190: mehrdeutige Kontrolle im Einfluss nicht freigegeben",
+        );
       return tops.toSorted()[0] ?? holder;
     }
     /**
@@ -444,6 +491,7 @@ export function netViews(core: ShareCore) {
 
   function influenceNet(id: string): NetView {
     core.requireAcyclicNet?.(id);
+    verifyInfluenceCone(id);
     // Keep unknown members in Control/openWays as evidence, not as separate
     // displayed holdings of a Verband. The residual is not a voting share.
     const shown = (row: Holder, target: string) =>
@@ -498,6 +546,7 @@ export function netViews(core: ShareCore) {
       // Other holders of a reached target can affect the explanation of control.
       // Keep the entire returned opt-in target unsupported if its net is complex.
       core.requireAcyclicNet?.(target);
+      verifyInfluenceCone(target);
       parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
       // What a controlled link holds stands for it.
       if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
