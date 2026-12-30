@@ -40,6 +40,13 @@ async function snapshot(page: Page) {
     const titleBox = rect(container.getBoundingClientRect());
     const preview = h.closest(".preview")!;
     const previewBox = rect(preview.getBoundingClientRect());
+    const controlArea = rect(h.closest(".controls")!.getBoundingClientRect());
+    const pageHeader = rect(
+      document.querySelector("header")!.getBoundingClientRect(),
+    );
+    const map = rect(
+      document.querySelector(".viewport")!.getBoundingClientRect(),
+    );
     const viewport = {
       left: 0,
       top: 0,
@@ -88,7 +95,14 @@ async function snapshot(page: Page) {
       lines.every(
         (l) =>
           inside(l, viewport) &&
-          inside(l, previewBox) &&
+          // Native RED run52730764100 measured the first font line extending
+          // 2px above the nonclipping flex child (preview). This is not a
+          // clip: check its horizontal limits and actual surrounding layout
+          // (controls region, preceding header, map and clipping ancestors).
+          inside(l, previewBox, true, false) &&
+          inside(l, controlArea) &&
+          !overlaps(l, pageHeader) &&
+          l.bottom <= map.top + epsilon &&
           inside(l, heading, true, false) &&
           clips.every((c) =>
             inside(l, c.box, c.x !== "visible", c.y !== "visible"),
@@ -98,15 +112,14 @@ async function snapshot(page: Page) {
     const controlsVisible = controls.every(
       (b) => inside(b, viewport) && inside(b, previewBox),
     );
-    const map = rect(
-      document.querySelector(".viewport")!.getBoundingClientRect(),
-    );
     const clearOfMap = previewBox.bottom <= map.top + epsilon;
     return {
       text: h.textContent,
       heading,
       titleBox,
       previewBox,
+      controlArea,
+      pageHeader,
       viewport,
       lines,
       clips,

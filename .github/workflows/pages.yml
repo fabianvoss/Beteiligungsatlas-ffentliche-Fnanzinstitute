@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: b395240849d9125fd6d9f51b4a7ee43e78bf9d57
-          REFERENCE_TREE: eafad7b1347f7c686118928a0cb6589e06bf75c7
+          REFERENCE: 79c72b4bb2676b4d6d086608f775617e4dd29073
+          REFERENCE_TREE: ed245181ba88c6ecdf8975ad524fc59ca43ae073
           PRODUCTION: ef2a77c143e13936c2ee639bfbfd9d4961f01e74
           PRODUCTION_TREE: e50d5bc7abda6a507bfa305cc6aac3032d922a68
         run: |
