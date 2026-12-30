@@ -323,6 +323,7 @@ export function sceneOf(frame: Tappable): Scene {
     });
   const lines: Drawn[] = [];
   const set: Point[] = [];
+  if (cloud) cloudTargetPoints.set(set, new ExactTapPoints());
   for (const { line, own, from, to } of open) {
     const box = figureOf.get(line);
     if (!box) continue;
@@ -336,7 +337,7 @@ export function sceneOf(frame: Tappable): Scene {
       figure: true,
       ...(marker && { marker }),
     });
-    set.push(center(box));
+    addTargetPoint(set, center(box));
   }
   // The other lines get a place to tap. Those of the selection choose first,
   // and among them the shorter ones, which have less choice.
@@ -361,7 +362,7 @@ export function sceneOf(frame: Tappable): Scene {
       const at = o.cloud ? cloudTapping(frame, o, set) : tapping(frame, o, set);
       // Where others lie this close, there is room once one comes closer.
       if (!at || (!(active && o.own) && distance(at, set) < 3)) return [];
-      set.push(at);
+      addTargetPoint(set, at);
       const { part: _, ...open } = o;
       return [{ ...open, at }];
     });
@@ -759,8 +760,120 @@ function tapping(
   return found;
 }
 
-/** How far the nearest other point is, by the longer of both directions. */
+/** Exact mutable set of accepted target centers, local to one dense scene.
+ * A new scene starts empty; points are only appended by sceneOf. The original
+ * distance is Chebyshev and excludes the queried object itself. */
+export class ExactTapPoints {
+  private points: Point[] = [];
+  private rows = new Map<number, Map<number, Point[]>>();
+  private safe = true;
+  private left = Infinity;
+  private right = -Infinity;
+  private top = Infinity;
+  private bottom = -Infinity;
+
+  add(p: Point) {
+    this.points.push(p);
+    if (
+      !Number.isFinite(p.x) ||
+      !Number.isFinite(p.y) ||
+      Math.abs(p.x) > 1e8 ||
+      Math.abs(p.y) > 1e8
+    ) {
+      this.safe = false;
+      return;
+    }
+    const x = Math.floor(p.x / hitCellSize),
+      y = Math.floor(p.y / hitCellSize);
+    this.left = Math.min(this.left, x);
+    this.right = Math.max(this.right, x);
+    this.top = Math.min(this.top, y);
+    this.bottom = Math.max(this.bottom, y);
+    let row = this.rows.get(y);
+    if (!row) {
+      row = new Map();
+      this.rows.set(y, row);
+    }
+    const cell = row.get(x) ?? [];
+    cell.push(p);
+    row.set(x, cell);
+  }
+
+  nearest(p: Point) {
+    const exact = () => distanceReference(p, this.points);
+    if (
+      !this.safe ||
+      this.points.length < 8 ||
+      !Number.isFinite(p.x) ||
+      !Number.isFinite(p.y) ||
+      Math.abs(p.x) > 1e8 ||
+      Math.abs(p.y) > 1e8
+    )
+      return exact();
+    const x = Math.floor(p.x / hitCellSize),
+      y = Math.floor(p.y / hitCellSize);
+    const last = Math.max(
+      Math.abs(x - this.left),
+      Math.abs(x - this.right),
+      Math.abs(y - this.top),
+      Math.abs(y - this.bottom),
+    );
+    // A very sparse set or far query is cheaper to scan exactly.
+    if (last > this.points.length) return exact();
+    let least = Infinity;
+    const visit = (col: number, row: number) => {
+      for (const q of this.rows.get(row)?.get(col) ?? [])
+        if (q !== p)
+          least = Math.min(
+            least,
+            Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)),
+          );
+    };
+    for (let r = 0; r <= last; r++) {
+      if (r === 0) visit(x, y);
+      else {
+        for (
+          let col = Math.max(this.left, x - r);
+          col <= Math.min(this.right, x + r);
+          col++
+        ) {
+          if (y - r >= this.top && y - r <= this.bottom) visit(col, y - r);
+          if (y + r >= this.top && y + r <= this.bottom) visit(col, y + r);
+        }
+        for (
+          let row = Math.max(this.top, y - r + 1);
+          row <= Math.min(this.bottom, y + r - 1);
+          row++
+        ) {
+          if (x - r >= this.left && x - r <= this.right) visit(x - r, row);
+          if (x + r >= this.left && x + r <= this.right) visit(x + r, row);
+        }
+      }
+      // Everything not yet visited is outside this complete cell square.
+      // Its Chebyshev distance is at least the nearest edge of that square.
+      // Keep a conservative rounding margin; ties have the same scalar value.
+      const outside = Math.min(
+        p.x - (x - r) * hitCellSize,
+        (x + r + 1) * hitCellSize - p.x,
+        p.y - (y - r) * hitCellSize,
+        (y + r + 1) * hitCellSize - p.y,
+      );
+      if (least + 0.000001 <= outside) return least;
+    }
+    return least;
+  }
+}
+const cloudTargetPoints = new WeakMap<Point[], ExactTapPoints>();
+function addTargetPoint(set: Point[], p: Point) {
+  set.push(p);
+  cloudTargetPoints.get(set)?.add(p);
+}
 function distance(p: Point, all: Point[]) {
+  return cloudTargetPoints.get(all)?.nearest(p) ?? distanceReference(p, all);
+}
+
+/** Original exact ordered scan, also the scalar independent test witness. */
+export function distanceReference(p: Point, all: readonly Point[]) {
   let least = Infinity;
   for (const o of all)
     if (o !== p)

@@ -1,0 +1,3 @@
+# Rejected exact nearest-target grid experiment
+
+Child of exact 008606a2. Exact scalar differential green, including 513 incremental points, duplicate identity, frame reconstruction after removal, boundary/nonfinite/extreme fallback. 23/23 touch tests and typecheck pass. Nevertheless the same actual immutable-stock nominal Picture sequence regresses: 5 zoom 1588→2259ms, inverse 1318→2061ms, held five drag 320→385/295→423ms, nearest ring+visit overhead dominates. No native run to disguise or retry a negative nominal causal experiment. Do not merge this source; retain eda28df3 production (exact prior cloud cell hit acceleration). Raw candidate profile accompanies this note. No data or ordinary semantics changed.

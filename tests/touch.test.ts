@@ -13,6 +13,8 @@ import {
   hintAt,
   hit,
   hitReference,
+  ExactTapPoints,
+  distanceReference,
   sceneOf,
   type Tappable,
 } from "../src/touch.ts";
@@ -697,4 +699,55 @@ test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt di
     { x: 1e10, y: 1e10 },
   ])
     assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
+});
+
+test("Sternwolken: exakter Chebyshev-Nachbarabstand bleibt bei jeder Einfügung, Identität und Zellgrenze unverändert", () => {
+  let state = 0x9e3779b9;
+  const random = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+  const points: Point[] = [];
+  let index = new ExactTapPoints();
+  const prove = (p: Point) =>
+    assert.equal(index.nearest(p), distanceReference(p, points));
+  prove({ x: 0, y: 0 });
+  for (let i = 0; i < 513; i++) {
+    const p = { x: random() * 400 - 20, y: random() * 600 - 20 };
+    index.add(p);
+    points.push(p);
+    for (const q of [
+      p,
+      { ...p },
+      { x: Math.floor(p.x / 32) * 32, y: Math.ceil(p.y / 32) * 32 },
+      { x: p.x + 0.5, y: p.y - 0.5 },
+      { x: random() * 450 - 25, y: random() * 650 - 25 },
+      { x: -1e9, y: 1e9 },
+    ])
+      prove(q);
+    if (i % 37 === 0) {
+      index.add(p);
+      points.push(p);
+      prove(p);
+      prove({ ...p });
+    }
+  }
+  for (let y = -32; y <= 640; y += 8)
+    for (let x = -32; x <= 448; x += 8) prove({ x, y });
+  // A new scene starts empty; reconstituting after removing points must not
+  // retain any prior cell or point identity. Actual sceneOf only appends.
+  points.splice(0, 250);
+  index = new ExactTapPoints();
+  for (const p of points) index.add(p);
+  for (const p of points) prove(p);
+  for (const p of [
+    { x: Infinity, y: 0 },
+    { x: NaN, y: 1 },
+    { x: 1e9, y: -1e9 },
+  ]) {
+    index.add(p);
+    points.push(p);
+    prove(p);
+    prove({ x: 0, y: 0 });
+  }
 });
