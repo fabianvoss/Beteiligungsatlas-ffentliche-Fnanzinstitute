@@ -263,16 +263,6 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
     atlas,
     institutionId(atlas, "Sparkasse Hannover"),
   );
-  const voev = institutionId(atlas, "VöV Rück");
-  const incoming = atlas.graph.relationships.filter((r) => r.target === voev);
-  expect(incoming.length).toBeGreaterThan(0);
-  // A nominal membership without a capital right is not a capital chain.
-  if (
-    incoming.every((r) => r.bp === null && r.kinds.includes("Mitgliedschaft"))
-  )
-    expect(expected).not.toContain("VöV Rück");
-  else if (incoming.some((r) => r.bp !== null))
-    expect(expected).toContain("VöV Rück");
   const indirect = panel.getByRole("region", {
     name: "Mittelbare Beteiligungen",
   });
@@ -280,19 +270,17 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
   if (expected.includes("VöV Rück"))
     await expect(voevRow.first()).toBeVisible();
   else await expect(voevRow).toHaveCount(0);
-  await expect
-    .poll(async () =>
-      (
-        await indirect
-          .locator(".share-row")
-          .evaluateAll((rows) =>
-            rows.map(
-              (row) => row.querySelector("span")?.firstChild?.textContent ?? "",
-            ),
-          )
-      ).sort(),
-    )
-    .toEqual(expected);
+  const rows = indirect.getByRole("button");
+  await expect(rows).toHaveCount(expected.length);
+  for (const label of new Set(expected)) {
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const name = new RegExp(
+      `^${escaped}(?: inkl\\. zugerechneter)? (?:mindestens )?(?:unter )?(?:[\\d,]+ %|offen|nicht erfasst)$`,
+    );
+    await expect(indirect.getByRole("button", { name })).toHaveCount(
+      expected.filter((other) => other === label).length,
+    );
+  }
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
@@ -316,7 +304,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     await expect(figure("Brandkasse Hannover", "Consal")).toHaveCount(0);
   else
     await expect(figure("Brandkasse Hannover", "Consal")).toHaveAccessibleName(
-      new RegExp(consal),
+      new RegExp(`(?:^|\\D)${consal}(?:$|\\D)`),
     );
   // A genuine intermediate remains an independent example of indirect capital.
   await expect(
@@ -414,7 +402,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
     await expect(figure("SVN", "VöV Rück")).toHaveCount(0);
   else
     await expect(figure("SVN", "VöV Rück")).toHaveAccessibleName(
-      new RegExp(voev),
+      new RegExp(`(?:^|\\D)${voev}(?:$|\\D)`),
     );
 });
 
@@ -437,14 +425,18 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   const differs =
     atlas.assetsNet(kusel).differs || atlas.influenceNet(kusel).differs;
   await expect(toggle).toHaveCount(Number(differs));
-  if (
-    atlas.graph.relationships.some(
-      (r) => r.source === kusel && r.target === "svrp" && r.bp === 286,
-    )
-  ) {
+  const membership = atlas.graph.relationships.find(
+    (r) => r.source === kusel && r.target === "svrp",
+  );
+  const membershipBp = membership?.bp ?? membership?.associationBp;
+  if (membershipBp != null) {
     await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
+    const quote = (membershipBp / 100).toLocaleString("de-DE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
     await expect(figure("Kreissparkasse Kusel", "SVRP")).toHaveAccessibleName(
-      /2,86 %/,
+      new RegExp(`(?:^|\\D)${quote} %(?:$|\\D)`),
     );
   }
   // At the Helaba only a Treuhand differs, which counts at the Treugeber.

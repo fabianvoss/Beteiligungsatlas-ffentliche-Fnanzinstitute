@@ -50,3 +50,20 @@ test("Die Zahl der Linien schließt die Trägerschaft ohne bekannte Quote ein", 
   assert.equal(calculatedLineCount(net, "Bank A", "Vermögen"), 2);
   assert.equal(calculatedLineCount(net, "Bank A", "Einfluss"), 2);
 });
+
+test("Eine bloße Mitgliedschaft ergibt keine mittelbare Kapitalbeteiligung", () => {
+  const net = loadAtlas(
+    snapshotOf([["Land", "Holding", "100"]], {
+      relationships: [
+        {
+          id: "Holding-Verband",
+          source: "Holding",
+          target: "Verband",
+          role: { value: "Mitgliedschaft", evidence },
+        },
+      ],
+    }),
+  );
+  assert.deepEqual(indirectShareLabels(net, "Land"), []);
+  assert.equal(assetStakeValue(net, "Land", "Verband"), undefined);
+});
