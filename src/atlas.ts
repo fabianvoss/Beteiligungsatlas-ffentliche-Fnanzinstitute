@@ -728,7 +728,7 @@ function indexByTarget<T extends { target: string }>(rows: T[]) {
 
 export function loadAtlas(
   input: unknown,
-  options: { associationEndpoints?: "acyclic" } = {},
+  options: { associationEndpoints?: "acyclic" | "cycles" } = {},
 ) {
   const data = schema.parse(input);
   validate(data);
@@ -850,10 +850,12 @@ export function loadAtlas(
   /** The Länder of its seat, none if there is no evidence for it. */
   const landsOf = (id: string) => profiles.get(id)?.lands ?? [];
   const { asOf, updated, scope, gaps, sources, coverage } = data;
-  const endpointMode =
-    options.associationEndpoints === "acyclic"
-      ? { partition: partitionEndpoint }
-      : undefined;
+  const endpointMode = options.associationEndpoints
+    ? {
+        partition: partitionEndpoint,
+        cycles: options.associationEndpoints === "cycles",
+      }
+    : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
     capitalShares(connections, profile, [], new Set(), endpointMode);
   const views = netViews(core);

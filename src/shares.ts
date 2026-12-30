@@ -254,9 +254,10 @@ export function capitalShares(
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
   /** Deliberately opt-in; production uses the existing net until #190 is accepted. */
-  endpointMode?: { partition: typeof partitionEndpoint },
+  endpointMode?: { partition: typeof partitionEndpoint; cycles?: boolean },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
+  guardedCycles = false,
 ) {
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
@@ -343,12 +344,12 @@ export function capitalShares(
    */
   function ownPart(
     at: string,
-    source: string,
+    source: string | undefined,
     passed: string[],
   ): OwnPart | null {
     const circle = new Set(circleOf(at));
     const except = passed.filter((id) => circle.delete(id));
-    circle.delete(source);
+    if (source !== undefined) circle.delete(source);
     if (circle.size < 2) return null;
     const within = (next: Neighbors) => (id: string) =>
       next(id).filter((other) => circle.has(other));
@@ -384,6 +385,7 @@ export function capitalShares(
     chain: Connection[],
     /** A quote may include some of the ways already, so what circles add is left out. */
     repeated = false,
+    residualSource = false,
   ) {
     const steps = chain.map((r, i) => {
       const reason = openReason(r, i > 0);
@@ -402,15 +404,39 @@ export function capitalShares(
      * Going up from the target, each circle is worked out where the path first
      * meets it. The ways back over those already passed are counted there.
      */
-    const own = chain.flatMap((r, i) => {
-      const part = ownPart(
-        r.target,
-        chain[0].source,
-        chain.slice(i + 1).map((later) => later.target),
-      );
-      if (!part) return [];
-      return repeated ? { ...part, share: nothing, open: true } : part;
-    });
+    // A residual is an external owner arriving at the Verband, not the Verband's
+    // own legal interest. Account for the entry into its circle without inventing
+    // a graph relationship or source ID; the residual factor is applied later.
+    const source = residualSource ? undefined : chain[0].source;
+    const entry = residualSource
+      ? ownPart(
+          chain[0].source,
+          undefined,
+          chain.map((r) => r.target),
+        )
+      : null;
+    const own = [
+      ...(entry ? [entry] : []),
+      ...chain.flatMap((r, i) => {
+        const part = ownPart(
+          r.target,
+          source,
+          chain.slice(i + 1).map((later) => later.target),
+        );
+        if (!part) return [];
+        return repeated ? { ...part, share: nothing, open: true } : part;
+      }),
+    ];
+    if (
+      (guardedCycles || endpointMode?.cycles) &&
+      own.some(
+        (o) =>
+          o.open ||
+          o.share.state !== "berechnet" ||
+          !greater(whole, o.share.max),
+      )
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
     /** The product of the steps alone. */
     const plain =
       steps.some((s) => s.reason) ||
@@ -694,10 +720,15 @@ export function capitalShares(
             : ("Vergleich" as const),
     }));
   }
-  function calculate(source: string, target: string, visited: string[] = []) {
+  function calculate(
+    source: string,
+    target: string,
+    visited: string[] = [],
+    residualSource = false,
+  ) {
     const ways = chains(source, target).sort((a, b) => a.length - b.length);
     const repeated = ways.some((chain) => chain.some((r) => mayRepeat(r)));
-    const recorded = ways.map((chain) => path(chain, repeated));
+    const recorded = ways.map((chain) => path(chain, repeated, residualSource));
     const mutual = circles(source, target);
     const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
     const circular = mutual.filter(
@@ -878,13 +909,24 @@ export function capitalShares(
       !isCircular(id)
     );
   }
-  /** First opt-in package only: do not claim new answers for unsupported paths. */
-  function requireAcyclicNet(id: string) {
+  /** Staged opt-in: do not claim new answers for unsupported paths. */
+  function requireSupportedNet(id: string) {
     if (!endpointMode) return;
     if (hidden.length) throw Error("#190: Filter nicht freigegeben");
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
-    if ([...scope].some(isCircular))
+    if (!endpointMode.cycles && [...scope].some(isCircular))
       throw Error("#190: Kreis nicht freigegeben");
+    if (
+      endpointMode.cycles &&
+      [...scope].some(
+        (at) =>
+          isCircular(at) &&
+          holdings(at).some(
+            (r) => circleOf(at).has(r.source) && openReason(r, true),
+          ),
+      )
+    )
+      throw Error("#190: unbelegter Kreis nicht freigegeben");
     if (trustees.some((r) => scope.has(r.source) || scope.has(r.target)))
       throw Error("#190: Treuhand nicht freigegeben");
     if (
@@ -989,11 +1031,15 @@ export function capitalShares(
    * holds in itself comes back over owners in the same circle. That part is
    * nobody's: It leaves their shares, and all grow in proportion.
    */
-  function ownersOf(id: string, shares: ReturnType<typeof calculate>[]) {
+  function ownersOf(
+    id: string,
+    shares: ReturnType<typeof calculate>[],
+    external = new Set<string>(),
+  ) {
     const circle = circleOf(id);
     const backs = new Map(
       shares
-        .filter((s) => circle.has(s.source))
+        .filter((s) => circle.has(s.source) && !external.has(s.source))
         .map((s) => {
           const back = calculate(id, s.source);
           if (!back.attributed) return [s.source, back];
@@ -1086,7 +1132,7 @@ export function capitalShares(
    * Links between them are skipped, their part remains in the shares.
    */
   function capitalNet(id: string) {
-    const scope = requireAcyclicNet(id);
+    const scope = requireSupportedNet(id);
     const allowed =
       scope &&
       ((row: Connection) => !scope.has(row.target) || throughAssociation(row));
@@ -1111,7 +1157,29 @@ export function capitalShares(
       partition?.hard ?? last,
       undefined,
       allowed,
+      !!endpointMode?.cycles,
     );
+    if (
+      endpointMode?.cycles &&
+      partition &&
+      [...reach(id, above)].some(
+        (at) =>
+          upwards.circleAt(at).size > 1 &&
+          [...circleOf(at)].some((other) => partition.hard.has(other)),
+      )
+    )
+      throw Error(
+        "#190: gemischter Kreis mit hartem Endpunkt nicht freigegeben",
+      );
+    const retainedReturn =
+      endpointMode?.cycles && partition ? upwards.ownerReturn(id) : null;
+    if (
+      retainedReturn &&
+      (retainedReturn.open ||
+        retainedReturn.share.state !== "berechnet" ||
+        !greater(whole, retainedReturn.share.max))
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
     const downwards = allowed
       ? capitalShares(
           connections,
@@ -1120,6 +1188,7 @@ export function capitalShares(
           new Set(),
           undefined,
           allowed,
+          !!endpointMode?.cycles,
         ).calculate
       : calculate;
     const reached = holdingsInNet(id);
@@ -1128,8 +1197,42 @@ export function capitalShares(
       paths.some((p) => p.steps.length > 1 || p.own.length > 0);
     const divided = ownersOf(
       id,
-      [...last].map((source) => upwards.calculate(source, id)),
+      [...last].map((source) => {
+        const factor = partition?.residual.get(source);
+        const measured = upwards.calculate(
+          source,
+          id,
+          [],
+          !!(factor && endpointMode?.cycles),
+        );
+        return factor ? scaleResult(measured, factor) : measured;
+      }),
+      endpointMode?.cycles && partition
+        ? new Set(partition.residual.keys())
+        : undefined,
     );
+    if (endpointMode?.cycles && divided.some((s) => s.isOpen))
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
+    const hardReturn = endpointMode?.cycles
+      ? divided.flatMap((s) => s.own).find((o) => o.at === id)
+      : undefined;
+    if (retainedReturn && hardReturn)
+      throw Error("#190: gemischter Kreis nicht freigegeben");
+    if (
+      hardReturn &&
+      (hardReturn.open ||
+        hardReturn.share.state !== "berechnet" ||
+        !greater(whole, hardReturn.share.max))
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
+    const returnPart = retainedReturn ?? hardReturn;
+    const ownResidual =
+      partition?.ownResidual &&
+      (returnPart
+        ? product([bandOf(partition.ownResidual), growth(returnPart.share)])
+        : bandOf(partition.ownResidual));
+    if (retainedReturn && !last.size && !ownResidual)
+      throw Error("#190: geschlossener Kreis nicht freigegeben");
     const stakes: {
       source: string;
       target: string;
@@ -1142,53 +1245,71 @@ export function capitalShares(
       unknownHolders?: Share;
       unknownHolderFactor?: Share;
     }[] = [
-      ...divided.map(({ share: original, own, deducted, isOpen }) => {
-        const { source } = original;
-        const factor = partition?.residual.get(source);
-        const share = factor ? scaleResult(original, factor) : original;
-        const all = calculate(source, id);
-        return {
-          source,
-          target: id,
-          share,
-          ...(factor && {
-            unknownHolders: share.known,
-            unknownHolderFactor: bandOf(factor),
-          }),
-          own,
-          deducted,
-          indirect: isIndirect(share) || own.length > 0,
-          /** The holder has more or unsettled shares behind other ends. */
-          partial:
-            isOpen ||
-            (share.total.state === "berechnet" &&
-              (all.paths.length > share.paths.length ||
-                all.total.state === "offen")),
-          /** The ends that stand for the rest. */
-          elsewhere: [
-            ...new Set(
-              all.paths
-                .filter(
-                  (p) =>
-                    !partition ||
-                    !share.paths.some(
-                      (kept) =>
-                        kept.steps.length === p.steps.length &&
-                        kept.steps.every(
-                          (step, i) => step.id === p.steps[i].id,
-                        ),
-                    ),
-                )
-                .flatMap((p) =>
-                  p.steps
-                    .slice(1)
-                    .map((s) => s.source)
-                    .filter((other) => last.has(other)),
-                ),
-            ),
-          ],
-        };
-      }),
+      ...divided
+        .filter(
+          ({ share }) =>
+            !endpointMode?.cycles ||
+            share.known.state !== "berechnet" ||
+            share.known.max.numerator !== 0n ||
+            share.total.state !== "berechnet" ||
+            share.total.max.numerator !== 0n,
+        )
+        .map(({ share, own: dividedOwn, deducted, isOpen }) => {
+          const { source } = share;
+          const factor = partition?.residual.get(source);
+          const own = endpointMode?.cycles
+            ? [
+                ...new Map(
+                  [...dividedOwn, ...firstOwn(share.paths)].map((o) => [
+                    o.at,
+                    o,
+                  ]),
+                ).values(),
+              ]
+            : dividedOwn;
+          const all = calculate(source, id);
+          return {
+            source,
+            target: id,
+            share,
+            ...(factor && {
+              unknownHolders: share.known,
+              unknownHolderFactor: bandOf(factor),
+            }),
+            own,
+            deducted,
+            indirect: isIndirect(share) || own.length > 0,
+            /** The holder has more or unsettled shares behind other ends. */
+            partial:
+              isOpen ||
+              (share.total.state === "berechnet" &&
+                (all.paths.length > share.paths.length ||
+                  all.total.state === "offen")),
+            /** The ends that stand for the rest. */
+            elsewhere: [
+              ...new Set(
+                all.paths
+                  .filter(
+                    (p) =>
+                      !partition ||
+                      !share.paths.some(
+                        (kept) =>
+                          kept.steps.length === p.steps.length &&
+                          kept.steps.every(
+                            (step, i) => step.id === p.steps[i].id,
+                          ),
+                      ),
+                  )
+                  .flatMap((p) =>
+                    p.steps
+                      .slice(1)
+                      .map((s) => s.source)
+                      .filter((other) => last.has(other)),
+                  ),
+              ),
+            ],
+          };
+        }),
       ...reached
         .filter((other) => !isLink(other))
         .map((target) => {
@@ -1215,9 +1336,7 @@ export function capitalShares(
     ];
     return {
       stakes,
-      ...(partition?.ownResidual && {
-        unknownOwners: bandOf(partition.ownResidual),
-      }),
+      ...(ownResidual && { unknownOwners: ownResidual }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
       differs:
         between.size > 0 ||
@@ -1262,6 +1381,8 @@ export function capitalShares(
     capitalShare,
     capitalChains,
     capitalNet,
+    circleAt: circleOf,
+    ownerReturn: (id: string) => ownPart(id, undefined, []),
     entrusted,
     calculate,
     core,

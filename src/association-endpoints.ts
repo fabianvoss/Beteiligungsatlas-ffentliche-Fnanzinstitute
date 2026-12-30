@@ -17,7 +17,8 @@ export function associationOwners(
   for (const at of walked) {
     const group = association(at);
     for (const holder of group?.holders ?? above(at)) {
-      if (holder === id) throw Error("#190: Kreis nicht freigegeben");
+      // The selected institution is never its own owner. The path solver accounts for a return.
+      if (holder === id) continue;
       const next = association(holder);
       if (next) {
         if (next.residual) {
