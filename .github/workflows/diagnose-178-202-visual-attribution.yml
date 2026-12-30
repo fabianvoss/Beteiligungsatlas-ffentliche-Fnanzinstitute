@@ -91,13 +91,14 @@ jobs:
           
           EOF
           # Actual six known deviations only. Original exact scenarios and application source untouched.
-          python - <<'PY'
-          p="tests/same-picture/run.ts"
-          text=open(p).read()
-          old="words.every((word) => nameOf(unit).includes(word)),"
-          new='unit.view !== "direct" && words.every((word) => nameOf(unit).includes(word)),'
-          assert text.count(old)==1
-          open(p,"w").write(text.replace(old,new))
-          PY
+          node - <<'JS'
+          const fs=require("node:fs");
+          const p="tests/same-picture/run.ts";
+          const text=fs.readFileSync(p,"utf8");
+          const old="words.every((word) => nameOf(unit).includes(word)),";
+          const fresh='unit.view !== "direct" && words.every((word) => nameOf(unit).includes(word)),';
+          if(text.split(old).length!==2) throw Error("unexpected original filter");
+          fs.writeFileSync(p,text.replace(old,fresh));
+          JS
           git diff --exit-code HEAD -- src data tests/same-picture/scenarios.ts
           pnpm vergleich --all --base 00fe882e8c688f28a8470ca29ddec8871d4e7746 Bewegung '393×566' '1093 Institutionen'
