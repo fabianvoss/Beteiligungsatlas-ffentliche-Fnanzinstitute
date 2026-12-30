@@ -1,0 +1,26 @@
+# #192 – deterministische DAG-Projektion, Forschungsversuch (nicht mergen)
+
+Ein einziges zweistufiges Geometrieexperiment am bestehenden, anhand Graph-SHA256 geprüften unveränderten Vollbestand ec99cf9f9a9f80bc35bf6a6f8681275d14517560 (2197/3350; SHA 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe). Codebasis für unveränderte Text- und Treffermodule ist der dokumentierte kompakte Teilnachweis 510b12ac5a42ecd7d3976953992ec8472b1eb2f6/Baum 85fd5ba8b60febf1c4d38cf5552c89934b0af0b8. Keine Produktions-, Daten-, Modell- oder Teständerung; keine CI.
+
+## Reproduktion
+
+Separater Arbeitsordner, bestehende exakte Checkouts unverändert lesen (Node 24.24, SciPy 1.17, Graphviz dot nur als Forschungsinitialisierung; keine Produktionsabhängigkeit). CODE_CHECKOUT und STOCK_CHECKOUT auf jeweilige absolute Ordnerpfade setzen. Skripte und results.json sind die einzige neue Dokumentation. Aus dem Arbeitsordner:
+
+```sh
+export CODE_CHECKOUT=/path/to/code-checkout STOCK_CHECKOUT=/path/to/stock-checkout
+node /path/to/fixtures.mjs > fixtures.json
+python /path/to/solve.py
+node /path/to/verify.mjs > verify.jsonl
+```
+
+Der erste Schritt ermittelt Wege und tatsächliche Quoten mit der unveränderten Stock-API und berechnet die alte Öffnung mithilfe des aktuell dokumentierten Codebaums. Der zweite Schritt lässt DOT einmal Topologie/Ränge/Kanäle initialisieren, dann projiziert least_squares (max.100 Funktionsauswertungen, deterministisch) auf die tatsächliche Öffnungsfläche: feste Radien, Mindestfortschritt 20px, freie Strecke 26px plus beide Radien, konservative Quadrat-Stützfunktion zur Fremdkanten-/Punktfreiheit. Ein exakter geometrischer Nachtest lehnt jeden Grenzverstoß, jede neue strenge affine Kreuzung gegenüber der alten Öffnung oder jeden degenerierten Kontakt ab. Alte geometrisch gültige Öffnungen bleiben unverändert. Kein zufälliger Suchlauf. Produktionsportabilität von DOT/SciPy ist nicht gegeben.
+
+Dritter Schritt: reale placeTexts/sceneOf/hit-Funktionen mit synthetischem isoliertem Tappable-Frame, echte Text- und Kantenidentitäten sowie unabhängige bare-line Intervalle >=15 einpx-Proben (mind.14px Abstand); beide Endnamen sofort, alle Namen/Wert-Identitäten in nominaler Nah-Union. Kein tatsächlicher Browser, keine echte Picture.move-Kamera-/Griff-Erreichbarkeit, keine Hintergrundeinflüsse in diesem Frame. Nominal grün ist nicht Abnahme. Für nicht dichte Wege darf vorher sichtbare Beschriftung nicht einfach entfallen; lostNames wird ausdrücklich ausgewiesen. Auch bei dichtem Weg bedarf es eines Kollisionsnachweises.
+
+## Ergebnis
+
+40 Zellen (10 Fokus-/Wegkombinationen bei 393×538, 393×545, 375×538, 414×545, Fuß103). 12 alte geometrische Pläne behalten, 22 Kandidaten geometrisch akzeptiert, sechs wegen zusätzlicher strenger Kreuzungen verworfen. Nur 10/22 Kandidaten bestehen den nominalen Text-/Treffer-Nachtest; 12 scheitern. Keine Gesamtfreigabe. Die detaillierte Matrix results.json enthält jeden Test, fehlende Namen, unabhängige Intervalle und vorherige Namenverluste. CPU nominell etwa 8–700ms nur Python/DOT, nicht JavaScript-/Browser-Laufzeit. Der Kontrollweg Land Niedersachsen→NORD/LB wird bei allen vier Größen behalten. Helaba→S-MM Geschäftsführung bleibt in zwei alten Geometrien und 2 Kandidaten scheitern am Bare-Line-Intervall (und einmal Zielname). SVB→BGG Originalrichtung 393×538/545 weiterhin 11 statt max9 Kreuzungen, daher rot; reverse 393×545 geometrisch und nominal grün, 393×538 rot. Die zwei LBBW-Ansichten bei 393×538 gewinnen chord1→0 und crossing7→2, nominal grün, aber sechs alte Namen fallen weg (nicht als Abnahme bewerten). PE-Zielname fehlt in allen vier Kandidaten. Maximalweg Mayen-Koblenz (22/34) fällt in zwei Größen bereits an Kreuzungen, in übrigen zwei an bare intervals und einem Nah-Namen; max. Tiefe Kelheim (18/19) hat geometrisch vier Kandidaten, alle verlieren 1–4 unabhängige Intervalle. 15 Stationen einer Kette benötigen bei fester Symbolgröße und 26px freier Linie erheblich mehr als 20px vertikal allein; die grobe Kettengrenze ist kein Nachweis.
+
+## Warum gebogene Linien ein eigenständiges Forschungsziel sind
+
+Der derzeitige Code nimmt eine Gerade als gemeinsames Modell an: Frame.Open enthält von/nach, frame.ends verschiebt nur parallel; paint.ts zeichnet lineTo und einen Pfeil aus der letzten geraden Richtung. touch.ts benutzt off/inside/tapping auf Segmenten; texts.ts crosses/within und figurePlace auf Geraden. Eine echte, eindeutig einer Beziehungs-ID zugeordnete mehrteilige Linie könnte einen geraden Fremdchord um Zeichen herum führen und bei kurzen direkten Abständen zusätzliche getrennt treffbare Strecke ermöglichen. Das ist keine Garantie: überkreuzte oder parallele Kanten, enge Gassen, unabhängige Klickkorridore und Namen/Quoten bleiben harte Grenzen. Mehrteilige Linien dürfen keine scheinbaren Zwischenstationen oder ununterscheidbare gemeinsame Korridore erzeugen. Ein gemeinsames Pfadgeometriemodul für Zeichnung, Hit-Test, Labels/Figuren, Sicht-Clipping und Kameraübergänge wäre nötig; Pfeile, Stil, Richtung, Herkunft und IDs unverändert. Es wäre ein wesentliches visuelles/architektonisches Design, kein kleiner #192-Fix. Erst separater begrenzter sichtbarer Prototyp mit tatsächlichen Fehlklassen, keine weiteren blinden Geradenvarianten. Keine Implementierung dieses Vorschlags in diesem Paket.

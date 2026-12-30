@@ -1,0 +1,2271 @@
+[
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "svb",
+      393,
+      538
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 4,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        9,
+        6
+      ],
+      "minFree": 35.68
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 32.32
+    },
+    "status": "rejected",
+    "ms": 229.6,
+    "nominal": null
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "svb",
+      393,
+      545
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 3,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        9,
+        6
+      ],
+      "minFree": 35.68
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 33.63
+    },
+    "status": "rejected",
+    "ms": 234.4,
+    "nominal": null
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "svb",
+      375,
+      538
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 3,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        9,
+        6
+      ],
+      "minFree": 40.13
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        9,
+        0
+      ],
+      "minFree": 28.53
+    },
+    "status": "geometry candidate",
+    "ms": 204.7,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "assetsNet",
+      "f": "svb",
+      "screen": {
+        "width": 375,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 23,
+      "requiredEdges": 23,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "kgg-hoga-bayern"
+      ],
+      "oldNames": 3,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "svb",
+      414,
+      545
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 1,
+      "short": 2,
+      "cross": [
+        13,
+        0
+      ],
+      "minFree": 25.74
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 32.12
+    },
+    "status": "geometry candidate",
+    "ms": 377.6,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "assetsNet",
+      "f": "svb",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 23,
+      "requiredEdges": 23,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "kgg-handwerk-bayern",
+        "kgg-gartenbau-bayern",
+        "vkb",
+        "bayernlb-holding",
+        "kgg-handel-bayern",
+        "kgg-hoga-bayern"
+      ],
+      "oldNames": 9,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "bgg-bayern",
+      393,
+      538
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 5,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        9,
+        6
+      ],
+      "minFree": 51.71
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 31.03
+    },
+    "status": "rejected",
+    "ms": 280.9,
+    "nominal": null
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "bgg-bayern",
+      393,
+      545
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 4,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 54.54
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 31.97
+    },
+    "status": "geometry candidate",
+    "ms": 264.2,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "assetsNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 23,
+      "requiredEdges": 23,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "baybg",
+        "kgg-hoga-bayern"
+      ],
+      "oldNames": 4,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "bgg-bayern",
+      375,
+      538
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 3,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        9,
+        6
+      ],
+      "minFree": 40.13
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 33.0
+    },
+    "status": "rejected",
+    "ms": 218.6,
+    "nominal": null
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "assetsNet",
+      "bgg-bayern",
+      414,
+      545
+    ],
+    "nodes": 12,
+    "edges": 23,
+    "before": {
+      "bounds": 4,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 54.54
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 32.56
+    },
+    "status": "geometry candidate",
+    "ms": 279.2,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "assetsNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 23,
+      "requiredEdges": 23,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "kgg-hoga-bayern"
+      ],
+      "oldNames": 3,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "influenceNet",
+      "bgg-bayern",
+      393,
+      538
+    ],
+    "nodes": 12,
+    "edges": 22,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 37.88
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        6,
+        0
+      ],
+      "minFree": 33.73
+    },
+    "status": "geometry candidate",
+    "ms": 220.7,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "influenceNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 22,
+      "requiredEdges": 22,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "bayernlb",
+        "kgg-handel-bayern",
+        "kgg-gartenbau-bayern",
+        "baybg"
+      ],
+      "oldNames": 8,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "influenceNet",
+      "bgg-bayern",
+      393,
+      545
+    ],
+    "nodes": 12,
+    "edges": 22,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 28.26
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        6,
+        0
+      ],
+      "minFree": 36.02
+    },
+    "status": "geometry candidate",
+    "ms": 264.2,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "influenceNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 22,
+      "requiredEdges": 22,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "kgg-hoga-bayern",
+        "baybg"
+      ],
+      "oldNames": 6,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "influenceNet",
+      "bgg-bayern",
+      375,
+      538
+    ],
+    "nodes": 12,
+    "edges": 22,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 2,
+      "short": 0,
+      "cross": [
+        11,
+        0
+      ],
+      "minFree": 34.29
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        6,
+        0
+      ],
+      "minFree": 37.61
+    },
+    "status": "geometry candidate",
+    "ms": 380.4,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "influenceNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 375,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 22,
+      "requiredEdges": 22,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "bayernlb",
+        "kgg-gartenbau-bayern",
+        "baybg"
+      ],
+      "oldNames": 7,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "svb",
+      "bgg-bayern",
+      "influenceNet",
+      "bgg-bayern",
+      414,
+      545
+    ],
+    "nodes": 12,
+    "edges": 22,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 29.77
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        6,
+        0
+      ],
+      "minFree": 32.99
+    },
+    "status": "geometry candidate",
+    "ms": 308.1,
+    "nominal": {
+      "a": "svb",
+      "b": "bgg-bayern",
+      "v": "influenceNet",
+      "f": "bgg-bayern",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 12,
+      "requiredSymbols": 12,
+      "edges": 22,
+      "requiredEdges": 22,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bayernlb-holding",
+        "kgg-hoga-bayern",
+        "kgg-handwerk-bayern",
+        "baybg"
+      ],
+      "oldNames": 7,
+      "newNames": 3
+    }
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "assetsNet",
+      "lbbw",
+      393,
+      538
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        7,
+        0
+      ],
+      "minFree": 43.1
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 79.67
+    },
+    "status": "geometry candidate",
+    "ms": 17.3,
+    "nominal": {
+      "a": "lbbw",
+      "b": "mbg-baden-wuerttemberg",
+      "v": "assetsNet",
+      "f": "lbbw",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 9,
+      "requiredSymbols": 9,
+      "edges": 14,
+      "requiredEdges": 14,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "kgg-allgemein-baden-wuerttemberg",
+        "buergschaftsbank-baden-wuerttemberg",
+        "kgg-handwerk-baden-wuerttemberg",
+        "kgg-industrie-baden-wuerttemberg",
+        "kgg-freie-berufe-baden-wuerttemberg",
+        "kgg-gartenbau-baden-wuerttemberg"
+      ],
+      "oldNames": 8,
+      "newNames": 2
+    }
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "assetsNet",
+      "lbbw",
+      393,
+      545
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 53.0
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 53.0
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "assetsNet",
+      "lbbw",
+      375,
+      538
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 43.19
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 43.19
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "assetsNet",
+      "lbbw",
+      414,
+      545
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 59.84
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 59.84
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "influenceNet",
+      "lbbw",
+      393,
+      538
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        7,
+        0
+      ],
+      "minFree": 43.1
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 79.67
+    },
+    "status": "geometry candidate",
+    "ms": 14.8,
+    "nominal": {
+      "a": "lbbw",
+      "b": "mbg-baden-wuerttemberg",
+      "v": "influenceNet",
+      "f": "lbbw",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": true,
+      "symbols": 9,
+      "requiredSymbols": 9,
+      "edges": 14,
+      "requiredEdges": 14,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "kgg-allgemein-baden-wuerttemberg",
+        "buergschaftsbank-baden-wuerttemberg",
+        "kgg-handwerk-baden-wuerttemberg",
+        "kgg-industrie-baden-wuerttemberg",
+        "kgg-freie-berufe-baden-wuerttemberg",
+        "kgg-gartenbau-baden-wuerttemberg"
+      ],
+      "oldNames": 8,
+      "newNames": 2
+    }
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "influenceNet",
+      "lbbw",
+      393,
+      545
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 53.0
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 53.0
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "influenceNet",
+      "lbbw",
+      375,
+      538
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 43.19
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 43.19
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "lbbw",
+      "mbg-baden-wuerttemberg",
+      "influenceNet",
+      "lbbw",
+      414,
+      545
+    ],
+    "nodes": 9,
+    "edges": 14,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 59.84
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        5,
+        0
+      ],
+      "minFree": 59.84
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "helaba",
+      "private-equity-thueringen",
+      "assetsNet",
+      "helaba",
+      393,
+      538
+    ],
+    "nodes": 6,
+    "edges": 7,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 41.72
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 42.66
+    },
+    "status": "geometry candidate",
+    "ms": 11.4,
+    "nominal": {
+      "a": "helaba",
+      "b": "private-equity-thueringen",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 6,
+      "requiredSymbols": 6,
+      "edges": 7,
+      "requiredEdges": 7,
+      "focus": true,
+      "target": false,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "private-equity-thueringen",
+        "sv-leben"
+      ],
+      "oldNames": 6,
+      "newNames": 4
+    }
+  },
+  {
+    "case": [
+      "helaba",
+      "private-equity-thueringen",
+      "assetsNet",
+      "helaba",
+      393,
+      545
+    ],
+    "nodes": 6,
+    "edges": 7,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 48.48
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 44.06
+    },
+    "status": "geometry candidate",
+    "ms": 11.1,
+    "nominal": {
+      "a": "helaba",
+      "b": "private-equity-thueringen",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 6,
+      "requiredSymbols": 6,
+      "edges": 7,
+      "requiredEdges": 7,
+      "focus": true,
+      "target": false,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "private-equity-thueringen",
+        "sv-leben"
+      ],
+      "oldNames": 6,
+      "newNames": 4
+    }
+  },
+  {
+    "case": [
+      "helaba",
+      "private-equity-thueringen",
+      "assetsNet",
+      "helaba",
+      375,
+      538
+    ],
+    "nodes": 6,
+    "edges": 7,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 47.0
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 42.65
+    },
+    "status": "geometry candidate",
+    "ms": 10.8,
+    "nominal": {
+      "a": "helaba",
+      "b": "private-equity-thueringen",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 375,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 6,
+      "requiredSymbols": 6,
+      "edges": 7,
+      "requiredEdges": 7,
+      "focus": true,
+      "target": false,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "private-equity-thueringen",
+        "sv-leben"
+      ],
+      "oldNames": 6,
+      "newNames": 4
+    }
+  },
+  {
+    "case": [
+      "helaba",
+      "private-equity-thueringen",
+      "assetsNet",
+      "helaba",
+      414,
+      545
+    ],
+    "nodes": 6,
+    "edges": 7,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 45.04
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 44.06
+    },
+    "status": "geometry candidate",
+    "ms": 18.4,
+    "nominal": {
+      "a": "helaba",
+      "b": "private-equity-thueringen",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 6,
+      "requiredSymbols": 6,
+      "edges": 7,
+      "requiredEdges": 7,
+      "focus": true,
+      "target": false,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "private-equity-thueringen",
+        "sv-leben"
+      ],
+      "oldNames": 6,
+      "newNames": 4
+    }
+  },
+  {
+    "case": [
+      "landkreis-mayen-koblenz",
+      "oev-online-dienste",
+      "assetsNet",
+      "landkreis-mayen-koblenz",
+      393,
+      538
+    ],
+    "nodes": 22,
+    "edges": 34,
+    "before": {
+      "bounds": 17,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 36.32
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 26.99
+    },
+    "status": "geometry candidate",
+    "ms": 691.2,
+    "nominal": {
+      "a": "landkreis-mayen-koblenz",
+      "b": "oev-online-dienste",
+      "v": "assetsNet",
+      "f": "landkreis-mayen-koblenz",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 22,
+      "requiredSymbols": 22,
+      "edges": 34,
+      "requiredEdges": 34,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step svrp vkb",
+          14
+        ],
+        [
+          "step zv-sparkasse-koblenz sparkasse-koblenz",
+          14
+        ],
+        [
+          "step sv-holding-stuttgart sv-leben",
+          14
+        ]
+      ],
+      "nearNames": [
+        "sv-leben"
+      ],
+      "nearFigures": [],
+      "lostNames": [
+        "svrp",
+        "bayern-versicherung-leben",
+        "bsoe",
+        "sv-holding-dresden",
+        "provinzial-next"
+      ],
+      "oldNames": 5,
+      "newNames": 8
+    }
+  },
+  {
+    "case": [
+      "landkreis-mayen-koblenz",
+      "oev-online-dienste",
+      "assetsNet",
+      "landkreis-mayen-koblenz",
+      393,
+      545
+    ],
+    "nodes": 22,
+    "edges": 34,
+    "before": {
+      "bounds": 3,
+      "overlap": 0,
+      "chord": 2,
+      "short": 7,
+      "cross": [
+        9,
+        0
+      ],
+      "minFree": 4.96
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 26.99
+    },
+    "status": "rejected",
+    "ms": 759.3,
+    "nominal": null
+  },
+  {
+    "case": [
+      "landkreis-mayen-koblenz",
+      "oev-online-dienste",
+      "assetsNet",
+      "landkreis-mayen-koblenz",
+      375,
+      538
+    ],
+    "nodes": 22,
+    "edges": 34,
+    "before": {
+      "bounds": 17,
+      "overlap": 0,
+      "chord": 1,
+      "short": 0,
+      "cross": [
+        11,
+        1
+      ],
+      "minFree": 49.82
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 26.97
+    },
+    "status": "geometry candidate",
+    "ms": 838.7,
+    "nominal": {
+      "a": "landkreis-mayen-koblenz",
+      "b": "oev-online-dienste",
+      "v": "assetsNet",
+      "f": "landkreis-mayen-koblenz",
+      "screen": {
+        "width": 375,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 22,
+      "requiredSymbols": 22,
+      "edges": 34,
+      "requiredEdges": 34,
+      "focus": false,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step kreissparkasse-mayen vbg",
+          14
+        ],
+        [
+          "step zv-sparkasse-koblenz sparkasse-koblenz",
+          14
+        ],
+        [
+          "step sv-gebaeude oev-online-dienste",
+          14
+        ],
+        [
+          "step sv-holding-stuttgart sv-leben",
+          14
+        ],
+        [
+          "step vkb bayern-versicherung-leben",
+          14
+        ],
+        [
+          "step sv-holding-dresden sv-sachsen-allgemeine",
+          14
+        ]
+      ],
+      "nearNames": [
+        "sv-leben"
+      ],
+      "nearFigures": [],
+      "lostNames": [
+        "bayern-versicherung-leben",
+        "bsoe",
+        "sv-holding-dresden",
+        "vkb-rechtsschutz-service"
+      ],
+      "oldNames": 4,
+      "newNames": 9
+    }
+  },
+  {
+    "case": [
+      "landkreis-mayen-koblenz",
+      "oev-online-dienste",
+      "assetsNet",
+      "landkreis-mayen-koblenz",
+      414,
+      545
+    ],
+    "nodes": 22,
+    "edges": 34,
+    "before": {
+      "bounds": 2,
+      "overlap": 0,
+      "chord": 2,
+      "short": 7,
+      "cross": [
+        9,
+        0
+      ],
+      "minFree": 4.96
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        10,
+        0
+      ],
+      "minFree": 26.99
+    },
+    "status": "rejected",
+    "ms": 710.2,
+    "nominal": null
+  },
+  {
+    "case": [
+      "landkreis-kelheim",
+      "assistance-partner-verwaltung",
+      "assetsNet",
+      "landkreis-kelheim",
+      393,
+      538
+    ],
+    "nodes": 18,
+    "edges": 19,
+    "before": {
+      "bounds": 1,
+      "overlap": 1,
+      "chord": 0,
+      "short": 5,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": -4.5
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.98
+    },
+    "status": "geometry candidate",
+    "ms": 414.0,
+    "nominal": {
+      "a": "landkreis-kelheim",
+      "b": "assistance-partner-verwaltung",
+      "v": "assetsNet",
+      "f": "landkreis-kelheim",
+      "screen": {
+        "width": 393,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 18,
+      "requiredSymbols": 18,
+      "edges": 19,
+      "requiredEdges": 19,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step assistance-partner assistance-partner-verwaltung",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "zv-kreissparkasse-kelheim",
+        "zv-sparkasse-rottenburg",
+        "kreissparkasse-kelheim",
+        "zv-sparkasse-landshut",
+        "vkb-rechtsschutz-service",
+        "bayern-versicherung-leben",
+        "bsoe"
+      ],
+      "oldNames": 15,
+      "newNames": 10
+    }
+  },
+  {
+    "case": [
+      "landkreis-kelheim",
+      "assistance-partner-verwaltung",
+      "assetsNet",
+      "landkreis-kelheim",
+      393,
+      545
+    ],
+    "nodes": 18,
+    "edges": 19,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 2,
+      "cross": [
+        1,
+        0
+      ],
+      "minFree": 20.9
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.92
+    },
+    "status": "geometry candidate",
+    "ms": 598.1,
+    "nominal": {
+      "a": "landkreis-kelheim",
+      "b": "assistance-partner-verwaltung",
+      "v": "assetsNet",
+      "f": "landkreis-kelheim",
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 18,
+      "requiredSymbols": 18,
+      "edges": 19,
+      "requiredEdges": 19,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step oerag deutsche-assistance-versicherung",
+          14
+        ],
+        [
+          "step deutsche-assistance-service assistance-partner",
+          14
+        ],
+        [
+          "step zv-sparkasse-landshut sparkasse-landshut",
+          14
+        ],
+        [
+          "step bsoe sv-holding-dresden",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "zv-sparkasse-rottenburg",
+        "zv-kreissparkasse-kelheim",
+        "zv-sparkasse-landshut",
+        "kreissparkasse-kelheim",
+        "bayern-versicherung-leben",
+        "bsoe",
+        "vkb-rechtsschutz-service",
+        "sv-sachsen-allgemeine"
+      ],
+      "oldNames": 16,
+      "newNames": 9
+    }
+  },
+  {
+    "case": [
+      "landkreis-kelheim",
+      "assistance-partner-verwaltung",
+      "assetsNet",
+      "landkreis-kelheim",
+      375,
+      538
+    ],
+    "nodes": 18,
+    "edges": 19,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 4,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 16.63
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.98
+    },
+    "status": "geometry candidate",
+    "ms": 434.6,
+    "nominal": {
+      "a": "landkreis-kelheim",
+      "b": "assistance-partner-verwaltung",
+      "v": "assetsNet",
+      "f": "landkreis-kelheim",
+      "screen": {
+        "width": 375,
+        "height": 538,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 18,
+      "requiredSymbols": 18,
+      "edges": 19,
+      "requiredEdges": 19,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step deutsche-assistance-versicherung deutsche-assistance-service",
+          14
+        ],
+        [
+          "step bayern-versicherung-leben bsoe",
+          14
+        ],
+        [
+          "step bsoe sv-holding-dresden",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "zv-sparkasse-landshut",
+        "bayern-versicherung-leben",
+        "zv-kreissparkasse-kelheim",
+        "zv-sparkasse-rottenburg",
+        "vkb-rechtsschutz-service",
+        "bsoe",
+        "sv-holding-dresden",
+        "sv-sachsen-allgemeine",
+        "deutsche-assistance-service"
+      ],
+      "oldNames": 16,
+      "newNames": 8
+    }
+  },
+  {
+    "case": [
+      "landkreis-kelheim",
+      "assistance-partner-verwaltung",
+      "assetsNet",
+      "landkreis-kelheim",
+      414,
+      545
+    ],
+    "nodes": 18,
+    "edges": 19,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 5,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 19.38
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.99
+    },
+    "status": "geometry candidate",
+    "ms": 412.0,
+    "nominal": {
+      "a": "landkreis-kelheim",
+      "b": "assistance-partner-verwaltung",
+      "v": "assetsNet",
+      "f": "landkreis-kelheim",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 18,
+      "requiredSymbols": 18,
+      "edges": 19,
+      "requiredEdges": 19,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step oerag deutsche-assistance-versicherung",
+          14
+        ],
+        [
+          "step deutsche-assistance-service assistance-partner",
+          14
+        ],
+        [
+          "step zv-sparkasse-rottenburg zv-sparkasse-landshut",
+          14
+        ],
+        [
+          "step sv-holding-dresden sv-sachsen-allgemeine",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "zv-kreissparkasse-kelheim",
+        "zv-sparkasse-rottenburg",
+        "kreissparkasse-kelheim",
+        "zv-sparkasse-landshut",
+        "vkb-rechtsschutz-service",
+        "bayern-versicherung-leben",
+        "bsoe"
+      ],
+      "oldNames": 17,
+      "newNames": 11
+    }
+  },
+  {
+    "case": [
+      "helaba",
+      "s-markt-mehrwert-geschaeftsfuehrung",
+      "assetsNet",
+      "helaba",
+      393,
+      538
+    ],
+    "nodes": 13,
+    "edges": 15,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 27.57
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 27.57
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "helaba",
+      "s-markt-mehrwert-geschaeftsfuehrung",
+      "assetsNet",
+      "helaba",
+      393,
+      545
+    ],
+    "nodes": 13,
+    "edges": 15,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 2,
+      "cross": [
+        2,
+        0
+      ],
+      "minFree": 23.1
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 27.0
+    },
+    "status": "geometry candidate",
+    "ms": 243.1,
+    "nominal": {
+      "a": "helaba",
+      "b": "s-markt-mehrwert-geschaeftsfuehrung",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 13,
+      "requiredSymbols": 13,
+      "edges": 15,
+      "requiredEdges": 15,
+      "focus": true,
+      "target": false,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step bsoe sv-holding-dresden",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bsoe"
+      ],
+      "oldNames": 12,
+      "newNames": 11
+    }
+  },
+  {
+    "case": [
+      "helaba",
+      "s-markt-mehrwert-geschaeftsfuehrung",
+      "assetsNet",
+      "helaba",
+      375,
+      538
+    ],
+    "nodes": 13,
+    "edges": 15,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.06
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.06
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "helaba",
+      "s-markt-mehrwert-geschaeftsfuehrung",
+      "assetsNet",
+      "helaba",
+      414,
+      545
+    ],
+    "nodes": 13,
+    "edges": 15,
+    "before": {
+      "bounds": 1,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 26.89
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 27.0
+    },
+    "status": "geometry candidate",
+    "ms": 94.9,
+    "nominal": {
+      "a": "helaba",
+      "b": "s-markt-mehrwert-geschaeftsfuehrung",
+      "v": "assetsNet",
+      "f": "helaba",
+      "screen": {
+        "width": 414,
+        "height": 545,
+        "foot": 103,
+        "narrow": true
+      },
+      "ok": false,
+      "symbols": 13,
+      "requiredSymbols": 13,
+      "edges": 15,
+      "requiredEdges": 15,
+      "focus": true,
+      "target": true,
+      "wrongNodes": [],
+      "wrongLines": [],
+      "shortLines": [
+        [
+          "step bsoe sv-holding-dresden",
+          14
+        ]
+      ],
+      "nearNames": [],
+      "nearFigures": [],
+      "lostNames": [
+        "bsoe"
+      ],
+      "oldNames": 12,
+      "newNames": 12
+    }
+  },
+  {
+    "case": [
+      "ni",
+      "nordlb",
+      "assetsNet",
+      "ni",
+      393,
+      538
+    ],
+    "nodes": 3,
+    "edges": 3,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "ni",
+      "nordlb",
+      "assetsNet",
+      "ni",
+      393,
+      545
+    ],
+    "nodes": 3,
+    "edges": 3,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "ni",
+      "nordlb",
+      "assetsNet",
+      "ni",
+      375,
+      538
+    ],
+    "nodes": 3,
+    "edges": 3,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  },
+  {
+    "case": [
+      "ni",
+      "nordlb",
+      "assetsNet",
+      "ni",
+      414,
+      545
+    ],
+    "nodes": 3,
+    "edges": 3,
+    "before": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "after": {
+      "bounds": 0,
+      "overlap": 0,
+      "chord": 0,
+      "short": 0,
+      "cross": [
+        0,
+        0
+      ],
+      "minFree": 79.32
+    },
+    "status": "old geometry retained",
+    "ms": 0,
+    "nominal": null
+  }
+]
