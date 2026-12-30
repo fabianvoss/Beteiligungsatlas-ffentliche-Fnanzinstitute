@@ -728,8 +728,14 @@ function indexByTarget<T extends { target: string }>(rows: T[]) {
 
 export function loadAtlas(
   input: unknown,
-  options: { associationEndpoints?: "acyclic" | "cycles" } = {},
+  options: {
+    associationEndpoints?: "acyclic" | "cycles";
+    /** Explicitly approved relation IDs, never a blanket rule for combined quotes. */
+    nonDivisibleAttributed?: readonly string[];
+  } = {},
 ) {
+  if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
+    throw Error("#190: Zurechnung nur im Verbands-Opt-in");
   const data = schema.parse(input);
   validate(data);
   const institutions = data.institutions.map((i) => ({
@@ -854,6 +860,7 @@ export function loadAtlas(
     ? {
         partition: partitionEndpoint,
         cycles: options.associationEndpoints === "cycles",
+        nonDivisibleAttributed: options.nonDivisibleAttributed,
       }
     : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =

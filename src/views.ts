@@ -9,6 +9,7 @@ import {
   sum,
   unsettled,
   type CapitalNet,
+  type NonDivisibleAttributed,
   type OwnPart,
   type Share,
   type ShareCore,
@@ -72,6 +73,8 @@ export type NetView = {
   stakes: ViewStake[];
   /** Unknown holders of the selected Verband itself, not a self-relation. */
   unknownOwners?: Share;
+  /** Legal aggregate disclosed separately; never included in economic owner stakes. */
+  nonDivisibleAttributed?: NonDivisibleAttributed[];
   /** Who stands between and is left out. */
   skipped: CapitalNet["skipped"];
   /** Trägerschaften without a share. A share is open there unless none can exist. */
@@ -681,10 +684,17 @@ export function netViews(core: ShareCore) {
       ...stakes.flatMap((s) => [s.source, s.target, ...s.via]),
       ...net.skipped.above,
       ...net.skipped.below,
+      ...(net.nonDivisibleAttributed ?? []).flatMap((r) => [
+        r.source,
+        r.target,
+      ]),
     ]);
     return {
       stakes,
       skipped: net.skipped,
+      ...(net.nonDivisibleAttributed && {
+        nonDivisibleAttributed: net.nonDivisibleAttributed,
+      }),
       ...(net.unknownOwners && { unknownOwners: net.unknownOwners }),
       supported: supportedBeside(id, known),
       differs: net.differs || stakes.some((s) => s.via.length > 0),

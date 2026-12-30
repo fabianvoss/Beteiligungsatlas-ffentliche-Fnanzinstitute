@@ -1,0 +1,2587 @@
+{
+  "defaultProof": {
+    "count": 3279,
+    "digest": "37d7bc16a99d9048b700de83c8862ceaba074f6b23a6608acddb7dde26badbea"
+  },
+  "stock": {
+    "ref": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+    "hash": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+    "institutions": 2197,
+    "relationships": 3350
+  },
+  "unchangedPriorCompleteProbeHash": "4b166b6056e31b98318b4372d18f18297b8e382a865b318b22da901c238178b4",
+  "verifiedPreviousPolicyEnabled": [
+    {
+      "name": "acyclic assets",
+      "nets": [
+        {
+          "id": "zv-sparkasse-aurich-norden",
+          "hash": "52978c8ebb44943b9fbaef0b82994b35923865a1dbcaff5f5a24e71ce1c37db4"
+        },
+        {
+          "id": "zv-sparkasse-duderstadt",
+          "hash": "b480f45c639d779cc3eeaa8f7e23e618fd355aef3adcd2472e57a5e03dc42866"
+        },
+        {
+          "id": "zv-sparkasse-lueneburg",
+          "hash": "40d72ae0e3e11973f205adf5eed88bbf2fbbf5a51509f150ca2da2bdf2f564d8"
+        },
+        {
+          "id": "zv-sparkasse-mecklenburg-nordwest",
+          "hash": "81c84c2377686287c4323987f8492c668581b329cbf3406c341ee5ab4d3f3a5f"
+        },
+        {
+          "id": "zv-sparkasse-oder-spree",
+          "hash": "c98b0ece630babb467bf3012be1c5a3a3534c0f0b784b13dff962967629710bf"
+        },
+        {
+          "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "hash": "427e42468ad633f6e187bdb041f0b2102cdb0e28fc55c35eba7b33b9c088ced1"
+        },
+        {
+          "id": "zv-sparkasse-leerwittmund",
+          "hash": "4e8ee0ab4ed8a8d10d951ad3130f95cd3d1bfa98f9df30e7c165ff50a4c1099e"
+        },
+        {
+          "id": "zv-sparkasse-hildesheim-goslar-peine",
+          "hash": "01743dffdb8de3b37a4199124a0b4eda0c669b78c63480fbae6460f42a0aef57"
+        },
+        {
+          "id": "zv-sparkasse-schaumburg",
+          "hash": "e4dbb5a54c7385faa6d2a1980d8e04efc29de2986bcfbcfb33ca073fd13d67c4"
+        },
+        {
+          "id": "zv-marburg-biedenkopf",
+          "hash": "1965677ca779b839e263c1059024986f0adac87255e3fb990d4f4faac816c1c3"
+        },
+        {
+          "id": "zv-mbs",
+          "hash": "8b4211d11868925a4abb5eb79606cdc8cba2d9d78750907b8f13d2f71b3be210"
+        },
+        {
+          "id": "zv-sparkasse-spree-neisse",
+          "hash": "574c698a86f85aa8420f54d687437fd51e23c206968b5e465039d8dfd9df136a"
+        },
+        {
+          "id": "sparkasse-aurich-norden",
+          "hash": "3f7f7a608a14349f9c63fccbc15081dcc095913babe83cc50ab0e99b2b447269"
+        },
+        {
+          "id": "sparkasse-duderstadt",
+          "hash": "13058a35f382e3250ff2e3d61501a91de74a0b0a8f7e71afaa56c294493e3cc5"
+        },
+        {
+          "id": "sparkasse-lueneburg",
+          "hash": "f4fef3ec55e5a4e73c980d71c443e34b9691e6ff5d62dd5794b4aa71b8d2ba6d"
+        },
+        {
+          "id": "sparkasse-mecklenburg-nordwest",
+          "hash": "2dfbb36f596991dc5e511bd8db240c1a15f7d6ba01c71576d1acf474df7b98cf"
+        },
+        {
+          "id": "sparkasse-oder-spree",
+          "hash": "d2390a0fcf54cb1677e99b2fcaf9eda6011cdb71453d6293a9c95ebfe98c0b3c"
+        },
+        {
+          "id": "sparkasse-uelzen-luechow-dannenberg",
+          "hash": "f58850a4715c5e76efa2125c7ba81c8941da59fd7a25d90f032a75b46f4fa532"
+        },
+        {
+          "id": "sparkasse-leerwittmund",
+          "hash": "2f4dde5e418072e810dfdb7de2ea9ac30a0d60247182e693048044511f5d860b"
+        },
+        {
+          "id": "sparkasse-hildesheim-goslar-peine",
+          "hash": "5b878119eb284150bbfeab942d72ada54eab5fab28e61e608913bc535458b46c"
+        },
+        {
+          "id": "sparkasse-schaumburg",
+          "hash": "b24a46f4d6979bc9c57e40166542f5cdcaa1df712e27ff9cde55cea99b7bc7dd"
+        },
+        {
+          "id": "sparkasse-marburg-biedenkopf",
+          "hash": "f5e049d5e979cca936e8ec6945939d3a4f343b850707396ddd7dcee8f0709c89"
+        },
+        {
+          "id": "mbs",
+          "hash": "59a601febf29af7022af73b7d5a5ec28101f872b2b21eb421314e6763573a48d"
+        },
+        {
+          "id": "sparkasse-spree-neisse",
+          "hash": "420e87c9bff9f99838d16a9cc26904cd753194e5041e12f25d9d4528be823974"
+        },
+        {
+          "id": "landessparkasse-oldenburg",
+          "hash": "2f824bf21b41b2400b47ed3f269355cb01ad657654b29d35f2172a4555b0faf2"
+        },
+        {
+          "id": "rheinhessen-sparkasse",
+          "hash": "6460ea2b4af0ddd7d5744db13b8768a3d8736e0cf84417d6b0a39f9e04b79b4b"
+        },
+        {
+          "id": "sparkasse-goettingen",
+          "hash": "d13e310c81beebef06cd99d1c5a667169cf040413552011ca827d50b87ae3fa2"
+        },
+        {
+          "id": "zv-sparkasse-goettingen",
+          "hash": "34af5de05c0ee61ede53289bcb5e054129e2f9a51f36f7ee53adfd81de787651"
+        },
+        {
+          "id": "nordlb",
+          "hash": "c24ad0949127b7b1b4b43fe90fc6f4758828d97301db66b30fca620f28f20501"
+        },
+        {
+          "id": "zv-sparkasse-oldenburg",
+          "hash": "49262eaeca67fc207013feb15ef0c2e48da3f9f87ead9d3cd7c9e3342a0a0ee4"
+        },
+        {
+          "id": "sbv",
+          "hash": "fa8aa884985ca23f371c70b09a240a093b0211723609881b4223f15637e2c764"
+        },
+        {
+          "id": "zv-ostseesparkasse-rostock",
+          "hash": "5d7f120e56c59e762ac424194da3aa55e1de777f28f4667b11a3dcf57145f97b"
+        },
+        {
+          "id": "zv-sparkasse-magdeburg",
+          "hash": "46f09996370ff7146686206b335ce614a7542841483343b0fa846f9fcaa437fe"
+        },
+        {
+          "id": "zv-sparkasse-mecklenburg-schwerin",
+          "hash": "40d95479409d40070260e709bebe392f997b6751ea2c07ee9977996958aa3837"
+        },
+        {
+          "id": "zv-sparkasse-neubrandenburg-demmin",
+          "hash": "d0e731254fca60fafed70c200e4ad44016427d7eddcd1b5705d0ed1359fe5915"
+        },
+        {
+          "id": "zv-sparkasse-vorpommern",
+          "hash": "354b319f96e2dca24919e96a0b222ab032300b61c4db554c2cfcd3905caafdc7"
+        },
+        {
+          "id": "hsgv",
+          "hash": "45ae0cdc4e1b189c050a09dc680934fc44bdb073d445737eeed27a7085ca622b"
+        },
+        {
+          "id": "szv",
+          "hash": "e833d5dbccefef24fb0e130f0a2dec8c64665ba39715f0f18883a2cee51575bb"
+        }
+      ]
+    },
+    {
+      "name": "acyclic influence",
+      "nets": [
+        {
+          "id": "zv-sparkasse-aurich-norden",
+          "hash": "27d6b10e3eaa71ee5c7b807ac42259b59ce55b7226917f89dc0e466ac0cc54a0"
+        },
+        {
+          "id": "zv-sparkasse-duderstadt",
+          "hash": "cf6e9b6877ffd4a29fde10368cfbbc352c65dac198968e7a1c12ac5480b90f5d"
+        },
+        {
+          "id": "zv-sparkasse-lueneburg",
+          "hash": "26c83d0c65c56a53ca40ca304cf44379a199d9fe2fe6da22df662e49b6283d78"
+        },
+        {
+          "id": "zv-sparkasse-mecklenburg-nordwest",
+          "hash": "193a313b1318baf39a72679a54629b352611a1eb16b8b5c3616ecdd0986f8db7"
+        },
+        {
+          "id": "zv-sparkasse-oder-spree",
+          "hash": "ab3061ee36f2fa88c5d9b939a1438a1076b4b30ccac4a6e98d7095c9b40197c5"
+        },
+        {
+          "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "hash": "883bbd56e4653d5ac8a7fd55bcd41ddb361f75bf5983d5f90b0e626105ee539c"
+        },
+        {
+          "id": "zv-sparkasse-leerwittmund",
+          "hash": "53e35f5fca371210878bb9f8ad1f70dd0103437551e7c3326c8242456e35dea3"
+        },
+        {
+          "id": "zv-sparkasse-hildesheim-goslar-peine",
+          "hash": "891bb7a958adc6e104ef3346e030945e6b51137333019141de3ca50301bb203b"
+        },
+        {
+          "id": "zv-sparkasse-schaumburg",
+          "hash": "8c86c55c9766b9df7d4563d29f5e188c54e6ed97e22d796fd1a663a887e81424"
+        },
+        {
+          "id": "zv-marburg-biedenkopf",
+          "hash": "eab1426b76c7f9c6f00bfee531f87477d19f0c92672f95a36f8a2b57c0a137d5"
+        },
+        {
+          "id": "zv-mbs",
+          "hash": "cb32b82e5469e8926613e18e10f6bdc52f2f9bfb749c0ffe4cfb15414965db06"
+        },
+        {
+          "id": "zv-sparkasse-spree-neisse",
+          "hash": "c458568bdd2390e75fa2d8df9c1873eb1030a8b82e7d1576d7728afcaca2d710"
+        },
+        {
+          "id": "sparkasse-aurich-norden",
+          "hash": "924695135ae62743be98fa9c49e2c631c2a078e238e95984cb764f1843f0e75c"
+        },
+        {
+          "id": "sparkasse-duderstadt",
+          "hash": "2d092f866c05001801abde15b1f33d75662f75d446fc9c2fc22a03bc5e0086bb"
+        },
+        {
+          "id": "sparkasse-lueneburg",
+          "hash": "3a45e539d563e5a650adaaa494ac1bfed4c0be6ee93f2df7ceae9882093429aa"
+        },
+        {
+          "id": "sparkasse-mecklenburg-nordwest",
+          "hash": "ad8e1ab027c3b5776d01014f043adaa28dde2e1cd1cd4780655e56f2e15dbc62"
+        },
+        {
+          "id": "sparkasse-oder-spree",
+          "hash": "d231620b49a983e0eaaeb9c02494208cfd9c79de16203deb6230834a23e6a76a"
+        },
+        {
+          "id": "sparkasse-uelzen-luechow-dannenberg",
+          "hash": "260f5749f29208b37f1cce0671a1a9e78b8a3d6de79d9cff4dd0ed179318eccb"
+        },
+        {
+          "id": "sparkasse-leerwittmund",
+          "hash": "f595a83d7ea00c0f7f8f0f60eb3e10aefbcf4e6bede231ef3984cafb9d6276c4"
+        },
+        {
+          "id": "sparkasse-hildesheim-goslar-peine",
+          "hash": "9c1898fcd61fa76311d4d527f54f0230ce54fbc72611154792a56c66e8d68ddc"
+        },
+        {
+          "id": "sparkasse-schaumburg",
+          "hash": "bff4f9ea673878b251042a71ab0bb5919ba559a1faaf2344283106374080b7d6"
+        },
+        {
+          "id": "sparkasse-marburg-biedenkopf",
+          "hash": "2296e16bcf951b58f7cb02f39f4adc7dd6c7149c55b1580169ee805af0f35ff4"
+        },
+        {
+          "id": "mbs",
+          "hash": "64617e0d847dc540f5da0869040877a87722f21530ae49ee7ff1d23df98a0b1b"
+        },
+        {
+          "id": "sparkasse-spree-neisse",
+          "hash": "85ce53891ea69ce3eb2c483ab1d52a60a1bb1d40cf443445c60d4e76e5c4cb75"
+        },
+        {
+          "id": "sbv",
+          "hash": "898c09d79db96976cf8de5cf9a58bdc908f2635afbfc1b0ccd36359eefc00d67"
+        },
+        {
+          "id": "zv-sparkasse-magdeburg",
+          "hash": "3ecc36b38f404a2fe3aa6af861db8d3577e38eae6ad9913e83166debcf8662b5"
+        },
+        {
+          "id": "zv-sparkasse-mecklenburg-schwerin",
+          "hash": "0bc41f129e0d52689c967c138b2abd27ad83a5d730a43a381d1984b1153ece33"
+        },
+        {
+          "id": "zv-sparkasse-neubrandenburg-demmin",
+          "hash": "9e6ad9ca02f98c67aee469fbc3b7bc691560c0edbbd5c6b50ff62c7701db35f2"
+        },
+        {
+          "id": "zv-sparkasse-vorpommern",
+          "hash": "ec0e275cc1106a2a83102f30fac80cbb5b47fd735caab0f06f89c3350bb52b20"
+        },
+        {
+          "id": "szv",
+          "hash": "322f3600bc3dd7552e9e70d8e3b3c57a6b20201cd281cfaf4717618867f04139"
+        }
+      ]
+    },
+    {
+      "name": "acyclic trust",
+      "nets": [
+        {
+          "id": "mv",
+          "hash": "e4c54fbe03145129f255e03202bd2caa3ee74488bc63b6dc64827f54438b3d63"
+        },
+        {
+          "id": "lfi-mv",
+          "hash": "e4c54fbe03145129f255e03202bd2caa3ee74488bc63b6dc64827f54438b3d63"
+        },
+        {
+          "id": "gamma",
+          "hash": "b7acfe2116071c3ea0303cc67416086e290c0a2c31cb855621a579508082a309"
+        },
+        {
+          "id": "nordlb",
+          "hash": "c24ad0949127b7b1b4b43fe90fc6f4758828d97301db66b30fca620f28f20501"
+        },
+        {
+          "id": "delta",
+          "hash": "baf1418f8b4da1e3af0bf1aff941a4c89e028fdc02103e01001b9814d402560c"
+        }
+      ]
+    },
+    {
+      "name": "cyclic assets",
+      "nets": [
+        {
+          "id": "zv-sparkasse-aurich-norden",
+          "hash": "52978c8ebb44943b9fbaef0b82994b35923865a1dbcaff5f5a24e71ce1c37db4"
+        },
+        {
+          "id": "zv-sparkasse-duderstadt",
+          "hash": "b480f45c639d779cc3eeaa8f7e23e618fd355aef3adcd2472e57a5e03dc42866"
+        },
+        {
+          "id": "zv-sparkasse-lueneburg",
+          "hash": "40d72ae0e3e11973f205adf5eed88bbf2fbbf5a51509f150ca2da2bdf2f564d8"
+        },
+        {
+          "id": "zv-sparkasse-mecklenburg-nordwest",
+          "hash": "81c84c2377686287c4323987f8492c668581b329cbf3406c341ee5ab4d3f3a5f"
+        },
+        {
+          "id": "zv-sparkasse-oder-spree",
+          "hash": "c98b0ece630babb467bf3012be1c5a3a3534c0f0b784b13dff962967629710bf"
+        },
+        {
+          "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "hash": "427e42468ad633f6e187bdb041f0b2102cdb0e28fc55c35eba7b33b9c088ced1"
+        },
+        {
+          "id": "zv-sparkasse-leerwittmund",
+          "hash": "4e8ee0ab4ed8a8d10d951ad3130f95cd3d1bfa98f9df30e7c165ff50a4c1099e"
+        },
+        {
+          "id": "zv-sparkasse-hildesheim-goslar-peine",
+          "hash": "01743dffdb8de3b37a4199124a0b4eda0c669b78c63480fbae6460f42a0aef57"
+        },
+        {
+          "id": "zv-sparkasse-schaumburg",
+          "hash": "e4dbb5a54c7385faa6d2a1980d8e04efc29de2986bcfbcfb33ca073fd13d67c4"
+        },
+        {
+          "id": "zv-marburg-biedenkopf",
+          "hash": "1965677ca779b839e263c1059024986f0adac87255e3fb990d4f4faac816c1c3"
+        },
+        {
+          "id": "zv-mbs",
+          "hash": "8b4211d11868925a4abb5eb79606cdc8cba2d9d78750907b8f13d2f71b3be210"
+        },
+        {
+          "id": "zv-sparkasse-spree-neisse",
+          "hash": "574c698a86f85aa8420f54d687437fd51e23c206968b5e465039d8dfd9df136a"
+        },
+        {
+          "id": "sparkasse-aurich-norden",
+          "hash": "3f7f7a608a14349f9c63fccbc15081dcc095913babe83cc50ab0e99b2b447269"
+        },
+        {
+          "id": "sparkasse-duderstadt",
+          "hash": "13058a35f382e3250ff2e3d61501a91de74a0b0a8f7e71afaa56c294493e3cc5"
+        },
+        {
+          "id": "sparkasse-lueneburg",
+          "hash": "f4fef3ec55e5a4e73c980d71c443e34b9691e6ff5d62dd5794b4aa71b8d2ba6d"
+        },
+        {
+          "id": "sparkasse-mecklenburg-nordwest",
+          "hash": "2dfbb36f596991dc5e511bd8db240c1a15f7d6ba01c71576d1acf474df7b98cf"
+        },
+        {
+          "id": "sparkasse-oder-spree",
+          "hash": "d2390a0fcf54cb1677e99b2fcaf9eda6011cdb71453d6293a9c95ebfe98c0b3c"
+        },
+        {
+          "id": "sparkasse-uelzen-luechow-dannenberg",
+          "hash": "f58850a4715c5e76efa2125c7ba81c8941da59fd7a25d90f032a75b46f4fa532"
+        },
+        {
+          "id": "sparkasse-leerwittmund",
+          "hash": "2f4dde5e418072e810dfdb7de2ea9ac30a0d60247182e693048044511f5d860b"
+        },
+        {
+          "id": "sparkasse-hildesheim-goslar-peine",
+          "hash": "5b878119eb284150bbfeab942d72ada54eab5fab28e61e608913bc535458b46c"
+        },
+        {
+          "id": "sparkasse-schaumburg",
+          "hash": "b24a46f4d6979bc9c57e40166542f5cdcaa1df712e27ff9cde55cea99b7bc7dd"
+        },
+        {
+          "id": "sparkasse-marburg-biedenkopf",
+          "hash": "f5e049d5e979cca936e8ec6945939d3a4f343b850707396ddd7dcee8f0709c89"
+        },
+        {
+          "id": "mbs",
+          "hash": "59a601febf29af7022af73b7d5a5ec28101f872b2b21eb421314e6763573a48d"
+        },
+        {
+          "id": "sparkasse-spree-neisse",
+          "hash": "420e87c9bff9f99838d16a9cc26904cd753194e5041e12f25d9d4528be823974"
+        },
+        {
+          "id": "frankfurter-sparkasse",
+          "hash": "d4e88e09f6187005a4b7e9fd45244e266fc9da6f711ca00850f70fd161297aed"
+        },
+        {
+          "id": "helaba",
+          "hash": "42aeb4277e4de7dd2cec85b23e2ea4be82c2ab0cbcc30280deb11ff17971f03e"
+        },
+        {
+          "id": "sgvht",
+          "hash": "16e10af417abe3d5e21bdc101b6eabfc1a453a57bb570b0b9f7cc1043ae378e0"
+        },
+        {
+          "id": "sgvsh",
+          "hash": "8a90dd679f396c8bee2d2221e1084d33037bbb55c50c62a345be8ce38564c906"
+        },
+        {
+          "id": "sparkasse-suedholstein",
+          "hash": "b90587265723b4ba223ce25f1a04e53a442225e3a93cb8986dc5d05ba51f3161"
+        },
+        {
+          "id": "nordlb",
+          "hash": "c24ad0949127b7b1b4b43fe90fc6f4758828d97301db66b30fca620f28f20501"
+        },
+        {
+          "id": "kreissparkasse-steinfurt",
+          "hash": "317bc7e304687b39579989b63aca61097fb59fa9e88ba2972a821be243eb2b53"
+        },
+        {
+          "id": "sparkasse-hellweg-lippe",
+          "hash": "6d59044f92c01e7a933e62ec95aa35b3b2803563ebb71351ec6e63c2a430bb98"
+        },
+        {
+          "id": "sparkasse-paderborn-detmold-hoexter",
+          "hash": "f6bb6248c8c80617a8cc869af794ecfbbff8904524003e5ecf1cc073bf40c059"
+        },
+        {
+          "id": "zv-sparkasse-paderborn-detmold-hoexter",
+          "hash": "811984e31a8d240216c770b3b1ef9e00460138a58079a74c42f5254d1f4e5941"
+        }
+      ]
+    },
+    {
+      "name": "complex actual assets",
+      "nets": [
+        {
+          "id": "mv",
+          "hash": "e4c54fbe03145129f255e03202bd2caa3ee74488bc63b6dc64827f54438b3d63"
+        },
+        {
+          "id": "lfi-mv",
+          "hash": "e4c54fbe03145129f255e03202bd2caa3ee74488bc63b6dc64827f54438b3d63"
+        },
+        {
+          "id": "frankfurter-sparkasse",
+          "hash": "d4e88e09f6187005a4b7e9fd45244e266fc9da6f711ca00850f70fd161297aed"
+        },
+        {
+          "id": "helaba",
+          "hash": "42aeb4277e4de7dd2cec85b23e2ea4be82c2ab0cbcc30280deb11ff17971f03e"
+        },
+        {
+          "id": "sgvht",
+          "hash": "16e10af417abe3d5e21bdc101b6eabfc1a453a57bb570b0b9f7cc1043ae378e0"
+        },
+        {
+          "id": "sgvsh",
+          "hash": "8a90dd679f396c8bee2d2221e1084d33037bbb55c50c62a345be8ce38564c906"
+        },
+        {
+          "id": "sparkasse-suedholstein",
+          "hash": "b90587265723b4ba223ce25f1a04e53a442225e3a93cb8986dc5d05ba51f3161"
+        },
+        {
+          "id": "nordlb",
+          "hash": "c24ad0949127b7b1b4b43fe90fc6f4758828d97301db66b30fca620f28f20501"
+        },
+        {
+          "id": "mbg-mv",
+          "hash": "90f6ad019ea707e0f162f21a2c84c12a561acdf1fda6b76e830dfa3b3fd2da0d"
+        },
+        {
+          "id": "sparkassenstuetzungsfonds",
+          "hash": "58e6d707925ef562305a1e2e2f827109479c3db0ba5dcfea85fc0919b07d4836"
+        },
+        {
+          "id": "alpha",
+          "hash": "6be40bdc59252247e8ab2f95d9a574340b7002c35a6ce0c6d515033107196620"
+        },
+        {
+          "id": "gamma",
+          "hash": "b7acfe2116071c3ea0303cc67416086e290c0a2c31cb855621a579508082a309"
+        },
+        {
+          "id": "sicherungsreserve",
+          "hash": "1ee536158a06def96eec0be448bfa509aa2af421f0d2d36f2524168595c04bc5"
+        },
+        {
+          "id": "beta",
+          "hash": "9b238c5fe0ae3e6be38d275679cfd9dcc14fdb020f69c505a159b5bf52d91e4b"
+        },
+        {
+          "id": "delta",
+          "hash": "baf1418f8b4da1e3af0bf1aff941a4c89e028fdc02103e01001b9814d402560c"
+        }
+      ]
+    }
+  ],
+  "legalBaseCents": "348391286765",
+  "legalRows": [
+    {
+      "id": "svbw-lbbw",
+      "source": "svbw",
+      "target": "lbbw",
+      "capital": {
+        "value": "141217335177",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. a · Seite 2",
+            "extract": "der SVBW mit 1.412.173.351,77 EUR (40,534118 vom Hundert)"
+          }
+        ]
+      },
+      "combined": {
+        "value": "zugerechnete Anteile",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 3 · Seite 2",
+            "extract": "Wenn und soweit die Satzung des SVBW bestimmt, dass seine Mitgliedssparkassen Anteile am Stammkapital unmittelbar aufbringen, werden diese Anteile ihm zugerechnet."
+          }
+        ]
+      },
+      "roles": [
+        {
+          "value": "Trägerschaft",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 2 Abs. 1 · Seite 1",
+              "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+            }
+          ]
+        }
+      ],
+      "note": {
+        "value": "Die Satzung rechnet gegebenenfalls direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu.",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 3 · Seite 2",
+            "extract": "Wenn und soweit die Satzung des SVBW bestimmt, dass seine Mitgliedssparkassen Anteile am Stammkapital unmittelbar aufbringen, werden diese Anteile ihm zugerechnet."
+          },
+          {
+            "source": "lbbw-svbw-satzung",
+            "location": "§ 23 Abs. 8 · PDF-S. 18",
+            "extract": "Stammkapital wird in dem von der Verbandsversammlung bestimmten Umfang von den Mitgliedssparkassen unmittelbar aufgebracht"
+          }
+        ]
+      },
+      "open": "Aufteilung tatsächlich unmittelbar von einzelnen Sparkassen aufgebrachter Beträge am Stichtag nicht überprüft; keine Doppelzählung der zugerechneten Anteile.",
+      "cents": "141217335177"
+    },
+    {
+      "id": "bw-lbbw",
+      "source": "bw",
+      "target": "lbbw",
+      "capital": {
+        "value": "87057335177",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. b · Seite 2",
+            "extract": "das Land mit 870.573.351,77 EUR (24,988379 vom Hundert)"
+          }
+        ]
+      },
+      "roles": [
+        {
+          "value": "Trägerschaft",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 2 Abs. 1 · Seite 1",
+              "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+            }
+          ]
+        }
+      ],
+      "cents": "87057335177"
+    },
+    {
+      "id": "stuttgart-lbbw",
+      "source": "stuttgart",
+      "target": "lbbw",
+      "capital": {
+        "value": "65956616411",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. c · Seite 2",
+            "extract": "die Stadt mit 659.566.164,11 EUR (18,931764 vom Hundert)"
+          }
+        ]
+      },
+      "roles": [
+        {
+          "value": "Trägerschaft",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 2 Abs. 1 · Seite 1",
+              "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+            }
+          ]
+        }
+      ],
+      "cents": "65956616411"
+    },
+    {
+      "id": "landesbeteiligungen-bw-lbbw",
+      "source": "landesbeteiligungen-bw",
+      "target": "lbbw",
+      "capital": {
+        "value": "54160000000",
+        "evidence": [
+          {
+            "source": "lbbw-satzung",
+            "location": "§ 3 Abs. 2 Buchst. d · Seite 2",
+            "extract": "die Landesbeteiligungen BW mit 541.600.000,00 EUR (15,545739 vom Hundert)"
+          }
+        ]
+      },
+      "roles": [
+        {
+          "value": "Trägerschaft",
+          "evidence": [
+            {
+              "source": "lbbw-satzung",
+              "location": "§ 2 Abs. 1 · Seite 1",
+              "extract": "Träger der Landesbank Baden-Württemberg sind der Sparkassenverband Baden-Württemberg (SVBW), das Land Baden-Württemberg (Land), die Landeshauptstadt Stuttgart (Stadt) und die Landesbeteiligungen Baden-Württemberg GmbH (Landesbeteiligungen BW)."
+            }
+          ]
+        }
+      ],
+      "cents": "54160000000"
+    }
+  ],
+  "actual": [
+    {
+      "cycles": false,
+      "direct": {
+        "total": [
+          "141217335177/348391286765",
+          "141217335177/348391286765",
+          "141217335177/348391286765"
+        ],
+        "direct": "offen",
+        "known": [
+          "141217335177/348391286765",
+          "141217335177/348391286765",
+          "141217335177/348391286765"
+        ],
+        "attributed": true,
+        "steps": ["svbw-lbbw"]
+      },
+      "knownEconomic": {
+        "value": "207173951588/348391286765",
+        "min": "207173951588/348391286765",
+        "max": "207173951588/348391286765"
+      },
+      "legalAddsToWhole": true,
+      "economicComplete": false,
+      "previousPublished": {
+        "hash": "1d6491d57a8fcb259a55a3d0e3eb615057b91a889136b847383ed343f344e624",
+        "ownerRows": [
+          {
+            "source": "svbw",
+            "known": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "total": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "attributed": true,
+            "steps": ["svbw-lbbw"]
+          },
+          {
+            "source": "bw",
+            "known": [
+              "87057335177/348391286765",
+              "87057335177/348391286765",
+              "87057335177/348391286765"
+            ],
+            "total": "offen",
+            "attributed": false,
+            "steps": ["bw-lbbw"]
+          },
+          {
+            "source": "stuttgart",
+            "known": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "total": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "attributed": false,
+            "steps": ["stuttgart-lbbw"]
+          },
+          {
+            "source": "landesbeteiligungen-bw",
+            "known": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "total": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "attributed": false,
+            "steps": ["landesbeteiligungen-bw-lbbw"]
+          }
+        ],
+        "holdings": 21
+      },
+      "lbbw": {
+        "hash": "ed1cb7d331dba2f6e8cd5cf808629caf3179b96e4141e2b764e9d5d990ca6cec",
+        "nonDivisibleAttributed": [
+          {
+            "id": "svbw-lbbw",
+            "source": "svbw",
+            "target": "lbbw",
+            "aggregate": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "capitalCents": "141217335177",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          }
+        ],
+        "ownerRows": [
+          {
+            "source": "bw",
+            "known": [
+              "87057335177/348391286765",
+              "87057335177/348391286765",
+              "87057335177/348391286765"
+            ],
+            "total": "offen",
+            "attributed": false,
+            "steps": ["bw-lbbw"]
+          },
+          {
+            "source": "stuttgart",
+            "known": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "total": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "attributed": false,
+            "steps": ["stuttgart-lbbw"]
+          },
+          {
+            "source": "landesbeteiligungen-bw",
+            "known": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "total": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "attributed": false,
+            "steps": ["landesbeteiligungen-bw-lbbw"]
+          }
+        ],
+        "holdings": 21
+      },
+      "svbw": {
+        "hash": "fd9ba79bfe998ccbbc4b355ddc99994da4fa3be8c9338133360c08bcc0792de3",
+        "unknownOwners": ["4147/10000", "413/1000", "1041/2500"],
+        "nonDivisibleAttributed": [
+          {
+            "id": "svbw-lbbw",
+            "source": "svbw",
+            "target": "lbbw",
+            "aggregate": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "capitalCents": "141217335177",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          }
+        ],
+        "ownerRows": [
+          {
+            "source": "sparkasse-hegau-bodensee",
+            "known": ["9/625", "287/20000", "289/20000"],
+            "total": ["9/625", "287/20000", "289/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hegau-bodensee-mitglied-svbw"]
+          },
+          {
+            "source": "kreissparkasse-heilbronn",
+            "known": ["11/250", "879/20000", "881/20000"],
+            "total": ["11/250", "879/20000", "881/20000"],
+            "attributed": false,
+            "steps": ["kreissparkasse-heilbronn-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-baden-baden-gaggenau",
+            "known": ["93/10000", "37/4000", "187/20000"],
+            "total": ["93/10000", "37/4000", "187/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-baden-baden-gaggenau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-bodensee",
+            "known": ["321/10000", "641/20000", "643/20000"],
+            "total": ["321/10000", "641/20000", "643/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-bodensee-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-bonndorf-stuehlingen",
+            "known": ["17/10000", "33/20000", "7/4000"],
+            "total": ["17/10000", "33/20000", "7/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-bonndorf-stuehlingen-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-buehl",
+            "known": ["2/625", "63/20000", "13/4000"],
+            "total": ["2/625", "63/20000", "13/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-buehl-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-engen-gottmadingen",
+            "known": ["1/200", "99/20000", "101/20000"],
+            "total": ["1/200", "99/20000", "101/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-engen-gottmadingen-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-freiburg-noerdlicher-breisgau",
+            "known": ["167/5000", "667/20000", "669/20000"],
+            "total": ["167/5000", "667/20000", "669/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-freiburg-noerdlicher-breisgau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hanauerland",
+            "known": ["7/1000", "139/20000", "141/20000"],
+            "total": ["7/1000", "139/20000", "141/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hanauerland-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-heidelberg",
+            "known": ["393/10000", "157/4000", "787/20000"],
+            "total": ["393/10000", "157/4000", "787/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-heidelberg-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hochrhein",
+            "known": ["69/5000", "11/800", "277/20000"],
+            "total": ["69/5000", "11/800", "277/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hochrhein-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hochschwarzwald",
+            "known": ["57/10000", "113/20000", "23/4000"],
+            "total": ["57/10000", "113/20000", "23/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-hochschwarzwald-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-karlsruhe",
+            "known": ["313/10000", "1/32", "627/20000"],
+            "total": ["313/10000", "1/32", "627/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-karlsruhe-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-kinzigtal",
+            "known": ["53/10000", "21/4000", "107/20000"],
+            "total": ["53/10000", "21/4000", "107/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-kinzigtal-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-kraichgau",
+            "known": ["21/1000", "419/20000", "421/20000"],
+            "total": ["21/1000", "419/20000", "421/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-kraichgau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-loerrach-rheinfelden",
+            "known": ["9/1250", "143/20000", "29/4000"],
+            "total": ["9/1250", "143/20000", "29/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-loerrach-rheinfelden-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-markgraeflerland",
+            "known": ["63/10000", "1/160", "127/20000"],
+            "total": ["63/10000", "1/160", "127/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-markgraeflerland-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-neckartal-odenwald",
+            "known": ["147/10000", "293/20000", "59/4000"],
+            "total": ["147/10000", "293/20000", "59/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-neckartal-odenwald-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-pfullendorf-messkirch",
+            "known": ["9/2500", "71/20000", "73/20000"],
+            "total": ["9/2500", "71/20000", "73/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-pfullendorf-messkirch-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-rastatt-gernsbach",
+            "known": ["33/5000", "131/20000", "133/20000"],
+            "total": ["33/5000", "131/20000", "133/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-rastatt-gernsbach-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-salem-heiligenberg",
+            "known": ["3/1000", "59/20000", "61/20000"],
+            "total": ["3/1000", "59/20000", "61/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-salem-heiligenberg-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-st-blasien",
+            "known": ["1/625", "31/20000", "33/20000"],
+            "total": ["1/625", "31/20000", "33/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-st-blasien-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-tauberfranken",
+            "known": ["7/500", "279/20000", "281/20000"],
+            "total": ["7/500", "279/20000", "281/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-tauberfranken-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-wiesental",
+            "known": ["29/5000", "23/4000", "117/20000"],
+            "total": ["29/5000", "23/4000", "117/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-wiesental-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-wolfach",
+            "known": ["1/625", "31/20000", "33/20000"],
+            "total": ["1/625", "31/20000", "33/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-wolfach-mitglied-svbw"]
+          },
+          {
+            "source": "landkreis-biberach",
+            "known": ["189/10000", "377/20000", "379/20000"],
+            "total": ["189/10000", "377/20000", "379/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-biberach-kreissparkasse-biberach",
+              "kreissparkasse-biberach-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-boeblingen",
+            "known": ["49/1250", "783/20000", "157/4000"],
+            "total": ["49/1250", "783/20000", "157/4000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-boeblingen-kreissparkasse-boeblingen",
+              "kreissparkasse-boeblingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-freudenstadt",
+            "known": ["23/2000", "229/20000", "231/20000"],
+            "total": ["23/2000", "229/20000", "231/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-freudenstadt-kreissparkasse-freudenstadt",
+              "kreissparkasse-freudenstadt-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-goeppingen",
+            "known": ["22/625", "703/20000", "141/4000"],
+            "total": ["22/625", "703/20000", "141/4000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-goeppingen-kreissparkasse-goeppingen",
+              "kreissparkasse-goeppingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-heidenheim",
+            "known": ["3/250", "239/20000", "241/20000"],
+            "total": ["3/250", "239/20000", "241/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-heidenheim-kreissparkasse-heidenheim",
+              "kreissparkasse-heidenheim-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-reutlingen",
+            "known": ["281/10000", "561/20000", "563/20000"],
+            "total": ["281/10000", "561/20000", "563/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-reutlingen-kreissparkasse-reutlingen",
+              "kreissparkasse-reutlingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-rottweil",
+            "known": ["3/200", "299/20000", "301/20000"],
+            "total": ["3/200", "299/20000", "301/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-rottweil-kreissparkasse-rottweil",
+              "kreissparkasse-rottweil-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-tuebingen",
+            "known": ["29/1000", "579/20000", "581/20000"],
+            "total": ["29/1000", "579/20000", "581/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-tuebingen-kreissparkasse-tuebingen",
+              "kreissparkasse-tuebingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "zv-sparkasse-pforzheim-calw",
+            "known": ["131/2000", "1309/20000", "1311/20000"],
+            "total": ["131/2000", "1309/20000", "1311/20000"],
+            "attributed": false,
+            "steps": [
+              "zv-sparkasse-pforzheim-calw-sparkasse-pforzheim-calw",
+              "sparkasse-pforzheim-calw-mitglied-svbw"
+            ]
+          }
+        ],
+        "holdings": 34
+      },
+      "influence": [
+        {
+          "id": "lbbw",
+          "unsupported": "#190: Zurechnung im Einflussweg nicht freigegeben"
+        },
+        {
+          "id": "svbw",
+          "unsupported": "#190: Zurechnung im Einflussweg nicht freigegeben"
+        }
+      ]
+    },
+    {
+      "cycles": true,
+      "direct": {
+        "total": [
+          "141217335177/348391286765",
+          "141217335177/348391286765",
+          "141217335177/348391286765"
+        ],
+        "direct": "offen",
+        "known": [
+          "141217335177/348391286765",
+          "141217335177/348391286765",
+          "141217335177/348391286765"
+        ],
+        "attributed": true,
+        "steps": ["svbw-lbbw"]
+      },
+      "knownEconomic": {
+        "value": "207173951588/348391286765",
+        "min": "207173951588/348391286765",
+        "max": "207173951588/348391286765"
+      },
+      "legalAddsToWhole": true,
+      "economicComplete": false,
+      "previousPublished": {
+        "hash": "1d6491d57a8fcb259a55a3d0e3eb615057b91a889136b847383ed343f344e624",
+        "ownerRows": [
+          {
+            "source": "svbw",
+            "known": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "total": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "attributed": true,
+            "steps": ["svbw-lbbw"]
+          },
+          {
+            "source": "bw",
+            "known": [
+              "87057335177/348391286765",
+              "87057335177/348391286765",
+              "87057335177/348391286765"
+            ],
+            "total": "offen",
+            "attributed": false,
+            "steps": ["bw-lbbw"]
+          },
+          {
+            "source": "stuttgart",
+            "known": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "total": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "attributed": false,
+            "steps": ["stuttgart-lbbw"]
+          },
+          {
+            "source": "landesbeteiligungen-bw",
+            "known": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "total": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "attributed": false,
+            "steps": ["landesbeteiligungen-bw-lbbw"]
+          }
+        ],
+        "holdings": 21
+      },
+      "lbbw": {
+        "hash": "ed1cb7d331dba2f6e8cd5cf808629caf3179b96e4141e2b764e9d5d990ca6cec",
+        "nonDivisibleAttributed": [
+          {
+            "id": "svbw-lbbw",
+            "source": "svbw",
+            "target": "lbbw",
+            "aggregate": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "capitalCents": "141217335177",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          }
+        ],
+        "ownerRows": [
+          {
+            "source": "bw",
+            "known": [
+              "87057335177/348391286765",
+              "87057335177/348391286765",
+              "87057335177/348391286765"
+            ],
+            "total": "offen",
+            "attributed": false,
+            "steps": ["bw-lbbw"]
+          },
+          {
+            "source": "stuttgart",
+            "known": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "total": [
+              "65956616411/348391286765",
+              "65956616411/348391286765",
+              "65956616411/348391286765"
+            ],
+            "attributed": false,
+            "steps": ["stuttgart-lbbw"]
+          },
+          {
+            "source": "landesbeteiligungen-bw",
+            "known": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "total": [
+              "10832000000/69678257353",
+              "10832000000/69678257353",
+              "10832000000/69678257353"
+            ],
+            "attributed": false,
+            "steps": ["landesbeteiligungen-bw-lbbw"]
+          }
+        ],
+        "holdings": 21
+      },
+      "svbw": {
+        "hash": "fd9ba79bfe998ccbbc4b355ddc99994da4fa3be8c9338133360c08bcc0792de3",
+        "unknownOwners": ["4147/10000", "413/1000", "1041/2500"],
+        "nonDivisibleAttributed": [
+          {
+            "id": "svbw-lbbw",
+            "source": "svbw",
+            "target": "lbbw",
+            "aggregate": [
+              "141217335177/348391286765",
+              "141217335177/348391286765",
+              "141217335177/348391286765"
+            ],
+            "capitalCents": "141217335177",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          }
+        ],
+        "ownerRows": [
+          {
+            "source": "sparkasse-hegau-bodensee",
+            "known": ["9/625", "287/20000", "289/20000"],
+            "total": ["9/625", "287/20000", "289/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hegau-bodensee-mitglied-svbw"]
+          },
+          {
+            "source": "kreissparkasse-heilbronn",
+            "known": ["11/250", "879/20000", "881/20000"],
+            "total": ["11/250", "879/20000", "881/20000"],
+            "attributed": false,
+            "steps": ["kreissparkasse-heilbronn-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-baden-baden-gaggenau",
+            "known": ["93/10000", "37/4000", "187/20000"],
+            "total": ["93/10000", "37/4000", "187/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-baden-baden-gaggenau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-bodensee",
+            "known": ["321/10000", "641/20000", "643/20000"],
+            "total": ["321/10000", "641/20000", "643/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-bodensee-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-bonndorf-stuehlingen",
+            "known": ["17/10000", "33/20000", "7/4000"],
+            "total": ["17/10000", "33/20000", "7/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-bonndorf-stuehlingen-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-buehl",
+            "known": ["2/625", "63/20000", "13/4000"],
+            "total": ["2/625", "63/20000", "13/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-buehl-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-engen-gottmadingen",
+            "known": ["1/200", "99/20000", "101/20000"],
+            "total": ["1/200", "99/20000", "101/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-engen-gottmadingen-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-freiburg-noerdlicher-breisgau",
+            "known": ["167/5000", "667/20000", "669/20000"],
+            "total": ["167/5000", "667/20000", "669/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-freiburg-noerdlicher-breisgau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hanauerland",
+            "known": ["7/1000", "139/20000", "141/20000"],
+            "total": ["7/1000", "139/20000", "141/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hanauerland-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-heidelberg",
+            "known": ["393/10000", "157/4000", "787/20000"],
+            "total": ["393/10000", "157/4000", "787/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-heidelberg-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hochrhein",
+            "known": ["69/5000", "11/800", "277/20000"],
+            "total": ["69/5000", "11/800", "277/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-hochrhein-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-hochschwarzwald",
+            "known": ["57/10000", "113/20000", "23/4000"],
+            "total": ["57/10000", "113/20000", "23/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-hochschwarzwald-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-karlsruhe",
+            "known": ["313/10000", "1/32", "627/20000"],
+            "total": ["313/10000", "1/32", "627/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-karlsruhe-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-kinzigtal",
+            "known": ["53/10000", "21/4000", "107/20000"],
+            "total": ["53/10000", "21/4000", "107/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-kinzigtal-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-kraichgau",
+            "known": ["21/1000", "419/20000", "421/20000"],
+            "total": ["21/1000", "419/20000", "421/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-kraichgau-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-loerrach-rheinfelden",
+            "known": ["9/1250", "143/20000", "29/4000"],
+            "total": ["9/1250", "143/20000", "29/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-loerrach-rheinfelden-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-markgraeflerland",
+            "known": ["63/10000", "1/160", "127/20000"],
+            "total": ["63/10000", "1/160", "127/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-markgraeflerland-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-neckartal-odenwald",
+            "known": ["147/10000", "293/20000", "59/4000"],
+            "total": ["147/10000", "293/20000", "59/4000"],
+            "attributed": false,
+            "steps": ["sparkasse-neckartal-odenwald-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-pfullendorf-messkirch",
+            "known": ["9/2500", "71/20000", "73/20000"],
+            "total": ["9/2500", "71/20000", "73/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-pfullendorf-messkirch-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-rastatt-gernsbach",
+            "known": ["33/5000", "131/20000", "133/20000"],
+            "total": ["33/5000", "131/20000", "133/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-rastatt-gernsbach-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-salem-heiligenberg",
+            "known": ["3/1000", "59/20000", "61/20000"],
+            "total": ["3/1000", "59/20000", "61/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-salem-heiligenberg-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-st-blasien",
+            "known": ["1/625", "31/20000", "33/20000"],
+            "total": ["1/625", "31/20000", "33/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-st-blasien-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-tauberfranken",
+            "known": ["7/500", "279/20000", "281/20000"],
+            "total": ["7/500", "279/20000", "281/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-tauberfranken-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-wiesental",
+            "known": ["29/5000", "23/4000", "117/20000"],
+            "total": ["29/5000", "23/4000", "117/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-wiesental-mitglied-svbw"]
+          },
+          {
+            "source": "sparkasse-wolfach",
+            "known": ["1/625", "31/20000", "33/20000"],
+            "total": ["1/625", "31/20000", "33/20000"],
+            "attributed": false,
+            "steps": ["sparkasse-wolfach-mitglied-svbw"]
+          },
+          {
+            "source": "landkreis-biberach",
+            "known": ["189/10000", "377/20000", "379/20000"],
+            "total": ["189/10000", "377/20000", "379/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-biberach-kreissparkasse-biberach",
+              "kreissparkasse-biberach-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-boeblingen",
+            "known": ["49/1250", "783/20000", "157/4000"],
+            "total": ["49/1250", "783/20000", "157/4000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-boeblingen-kreissparkasse-boeblingen",
+              "kreissparkasse-boeblingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-freudenstadt",
+            "known": ["23/2000", "229/20000", "231/20000"],
+            "total": ["23/2000", "229/20000", "231/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-freudenstadt-kreissparkasse-freudenstadt",
+              "kreissparkasse-freudenstadt-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-goeppingen",
+            "known": ["22/625", "703/20000", "141/4000"],
+            "total": ["22/625", "703/20000", "141/4000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-goeppingen-kreissparkasse-goeppingen",
+              "kreissparkasse-goeppingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-heidenheim",
+            "known": ["3/250", "239/20000", "241/20000"],
+            "total": ["3/250", "239/20000", "241/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-heidenheim-kreissparkasse-heidenheim",
+              "kreissparkasse-heidenheim-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-reutlingen",
+            "known": ["281/10000", "561/20000", "563/20000"],
+            "total": ["281/10000", "561/20000", "563/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-reutlingen-kreissparkasse-reutlingen",
+              "kreissparkasse-reutlingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-rottweil",
+            "known": ["3/200", "299/20000", "301/20000"],
+            "total": ["3/200", "299/20000", "301/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-rottweil-kreissparkasse-rottweil",
+              "kreissparkasse-rottweil-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "landkreis-tuebingen",
+            "known": ["29/1000", "579/20000", "581/20000"],
+            "total": ["29/1000", "579/20000", "581/20000"],
+            "attributed": false,
+            "steps": [
+              "landkreis-tuebingen-kreissparkasse-tuebingen",
+              "kreissparkasse-tuebingen-mitglied-svbw"
+            ]
+          },
+          {
+            "source": "zv-sparkasse-pforzheim-calw",
+            "known": ["131/2000", "1309/20000", "1311/20000"],
+            "total": ["131/2000", "1309/20000", "1311/20000"],
+            "attributed": false,
+            "steps": [
+              "zv-sparkasse-pforzheim-calw-sparkasse-pforzheim-calw",
+              "sparkasse-pforzheim-calw-mitglied-svbw"
+            ]
+          }
+        ],
+        "holdings": 34
+      },
+      "influence": [
+        {
+          "id": "lbbw",
+          "unsupported": "#190: Einfluss bei Kreis-Opt-in nicht freigegeben"
+        },
+        {
+          "id": "svbw",
+          "unsupported": "#190: Einfluss bei Kreis-Opt-in nicht freigegeben"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "cycles": false,
+      "source": "bw",
+      "up": [
+        "87057335177/348391286765",
+        "87057335177/348391286765",
+        "87057335177/348391286765"
+      ],
+      "upTotal": "offen",
+      "down": [
+        "93632359177/348391286765",
+        "93629651177/348391286765",
+        "93635067177/348391286765"
+      ],
+      "downTotal": "offen",
+      "upSteps": ["bw-lbbw"],
+      "downSteps": [
+        "bw-lbbw",
+        "bw-landesbeteiligungen-bw",
+        "landesbeteiligungen-bw-lbbw",
+        "bw-lbank",
+        "lbank-landesbeteiligungen-bw"
+      ]
+    },
+    {
+      "cycles": false,
+      "source": "stuttgart",
+      "up": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "upTotal": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "down": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "downTotal": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "upSteps": ["stuttgart-lbbw"],
+      "downSteps": ["stuttgart-lbbw"]
+    },
+    {
+      "cycles": false,
+      "source": "landesbeteiligungen-bw",
+      "up": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "upTotal": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "down": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "downTotal": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "upSteps": ["landesbeteiligungen-bw-lbbw"],
+      "downSteps": ["landesbeteiligungen-bw-lbbw"]
+    },
+    {
+      "cycles": true,
+      "source": "bw",
+      "up": [
+        "87057335177/348391286765",
+        "87057335177/348391286765",
+        "87057335177/348391286765"
+      ],
+      "upTotal": "offen",
+      "down": [
+        "93632359177/348391286765",
+        "93629651177/348391286765",
+        "93635067177/348391286765"
+      ],
+      "downTotal": "offen",
+      "upSteps": ["bw-lbbw"],
+      "downSteps": [
+        "bw-lbbw",
+        "bw-landesbeteiligungen-bw",
+        "landesbeteiligungen-bw-lbbw",
+        "bw-lbank",
+        "lbank-landesbeteiligungen-bw"
+      ]
+    },
+    {
+      "cycles": true,
+      "source": "stuttgart",
+      "up": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "upTotal": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "down": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "downTotal": [
+        "65956616411/348391286765",
+        "65956616411/348391286765",
+        "65956616411/348391286765"
+      ],
+      "upSteps": ["stuttgart-lbbw"],
+      "downSteps": ["stuttgart-lbbw"]
+    },
+    {
+      "cycles": true,
+      "source": "landesbeteiligungen-bw",
+      "up": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "upTotal": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "down": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "downTotal": [
+        "10832000000/69678257353",
+        "10832000000/69678257353",
+        "10832000000/69678257353"
+      ],
+      "upSteps": ["landesbeteiligungen-bw-lbbw"],
+      "downSteps": ["landesbeteiligungen-bw-lbbw"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "svbw-lbbw",
+      "proof": [
+        ["lbbw-satzung", "§ 3 Abs. 2 Buchst. a · Seite 2"],
+        ["lbbw-satzung", "§ 2 Abs. 1 · Seite 1"]
+      ]
+    },
+    {
+      "id": "bw-lbbw",
+      "proof": [
+        ["lbbw-satzung", "§ 3 Abs. 2 Buchst. b · Seite 2"],
+        ["lbbw-satzung", "§ 2 Abs. 1 · Seite 1"]
+      ]
+    },
+    {
+      "id": "stuttgart-lbbw",
+      "proof": [
+        ["lbbw-satzung", "§ 3 Abs. 2 Buchst. c · Seite 2"],
+        ["lbbw-satzung", "§ 2 Abs. 1 · Seite 1"]
+      ]
+    },
+    {
+      "id": "landesbeteiligungen-bw-lbbw",
+      "proof": [
+        ["lbbw-satzung", "§ 3 Abs. 2 Buchst. d · Seite 2"],
+        ["lbbw-satzung", "§ 2 Abs. 1 · Seite 1"]
+      ]
+    },
+    {
+      "id": "lbbw-capital-berlin-beteiligungs-ag",
+      "proof": [
+        [
+          "lbbw-hgb2025",
+          "S. 12 · Nr. 2 Allgemeine Bilanzierungs- und Bewertungsmethoden"
+        ],
+        ["lbbw-hgb2025", "S. 44 · Anteilsbesitz, Nr. 26 (Fn. 18)"]
+      ]
+    },
+    {
+      "id": "lbbw-austria-beteiligung",
+      "proof": [["lbbw-hgb2025", "S. 44 · Nr. 3"]]
+    },
+    {
+      "id": "lbbw-bwk",
+      "proof": [["lbbw-hgb2025", "S. 46 · Nr. 90"]]
+    },
+    {
+      "id": "lbbw-fl-finanz-leasing",
+      "proof": [["lbbw-hgb2025", "Anteilsbesitz, Nr. 183 · S. 48"]]
+    },
+    {
+      "id": "lbbw-glb-ohg",
+      "proof": [["lbbw-hgb2025", "Anteilsbesitz, Nr. 186 · S. 48"]]
+    },
+    {
+      "id": "lbbw-voeb-immobilienanalyse",
+      "proof": [["lbbw-hgb2025", "Anteilsbesitz, Nr. 185 · S. 48"]]
+    },
+    {
+      "id": "lbbw-mbg-sachsen",
+      "proof": [
+        ["lbbw-hgb2025", "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)"]
+      ]
+    },
+    {
+      "id": "lbbw-buergschaftsbank-sachsen",
+      "proof": [
+        ["lbbw-hgb2025", "Anhang · Anteilsbesitz Nr. 171 · S. 48 (PDF-S. 48)"]
+      ]
+    },
+    {
+      "id": "buergschaftsbank-sachsen-mbg-sachsen",
+      "proof": []
+    },
+    {
+      "id": "lbbw-mbg-baden-wuerttemberg",
+      "proof": [
+        [
+          "lbbw-hgb2025",
+          "S. 49 (PDF-S. 49) · Anteilsbesitz Nr. 204 (Kapitalanteil / Abw. Stimmrechte)"
+        ]
+      ]
+    },
+    {
+      "id": "lbbw-kgg-handwerk-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 199"]]
+    },
+    {
+      "id": "kgg-handwerk-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "buergschaftsbank-baden-wuerttemberg-mbg-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-kgg-handel-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 198"]]
+    },
+    {
+      "id": "kgg-handel-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-kgg-industrie-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 196"]]
+    },
+    {
+      "id": "kgg-industrie-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-kgg-freie-berufe-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 195"]]
+    },
+    {
+      "id": "kgg-freie-berufe-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-kgg-gartenbau-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz Nr. 197"]]
+    },
+    {
+      "id": "kgg-gartenbau-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-kgg-allgemein-baden-wuerttemberg",
+      "proof": [["lbbw-hgb2025", "S. 47 (PDF-S. 47) · Anteilsbesitz Nr. 152"]]
+    },
+    {
+      "id": "kgg-allgemein-baden-wuerttemberg-buergschaftsbank-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "lbbw-mmv-bank",
+      "proof": [
+        [
+          "lbbw-hgb2025",
+          "S. 45 (PDF-S. 45) · Anteilsbesitz Nr. 51, Kapitalanteil; S. 50 Fußnoten 1, 7, 29"
+        ],
+        ["lbbw-bericht2025", "S. 296 (PDF-S. 296) · Anteilsbesitz Nr. 51"]
+      ]
+    },
+    {
+      "id": "lbbw-si-bw-kg",
+      "proof": [
+        ["lbbw-hgb2025", "PDF-S. 49 · Anteilsbesitz · Nr. 217 · Kapitalanteil"]
+      ]
+    },
+    {
+      "id": "lbbw-rsu",
+      "proof": [["lbbw-hgb2025", "PDF-S. 49 · Anteilsbesitz · Nr. 211"]]
+    },
+    {
+      "id": "lbbw-aka",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 166"]]
+    },
+    {
+      "id": "lbbw-glb-verwaltung",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 187"]]
+    },
+    {
+      "id": "lbbw-swiat",
+      "proof": [["lbbw-hgb2025", "S. 47 (PDF-S. 47) · Anteilsbesitz · Nr. 143"]]
+    },
+    {
+      "id": "lbbw-dsv",
+      "proof": [["lbbw-hgb2025", "S. 48 (PDF-S. 48) · Anteilsbesitz · Nr. 180"]]
+    },
+    {
+      "id": "dsv-s-communication-services",
+      "proof": []
+    },
+    {
+      "id": "s-communication-services-s-markt-mehrwert",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "s-communication-services-s-markt-mehrwert-geschaeftsfuehrung",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "dsv-s-payment",
+      "proof": []
+    },
+    {
+      "id": "s-payment-qards",
+      "proof": []
+    },
+    {
+      "id": "s-payment-src",
+      "proof": []
+    },
+    {
+      "id": "dsv-s-management-services",
+      "proof": []
+    },
+    {
+      "id": "s-management-services-siz",
+      "proof": []
+    },
+    {
+      "id": "siz-siz-service",
+      "proof": [
+        ["verbund-siz-gb-2025", "S. 4 (PDF-S. 4) · Unternehmensprofil"],
+        [
+          "verbund-siz-gb-2025",
+          "S. 19 (PDF-S. 19) · Konzern-Lagebericht · Grundlagen des Konzerns"
+        ]
+      ]
+    },
+    {
+      "id": "s-payment-worldline-holding",
+      "proof": []
+    },
+    {
+      "id": "worldline-holding-payone",
+      "proof": []
+    },
+    {
+      "id": "sparkasse-hegau-bodensee-mitglied-svbw",
+      "proof": [["bw-heg-2025", "Anhang · Anteilsbesitz · PDF-S. 56"]]
+    },
+    {
+      "id": "kreissparkasse-heilbronn-mitglied-svbw",
+      "proof": [["bw-hn-2025", "Anhang · PDF-S. 23"]]
+    },
+    {
+      "id": "sparkasse-baden-baden-gaggenau-mitglied-svbw",
+      "proof": [["bw-bbg-2025", "PDF-S. 17"]]
+    },
+    {
+      "id": "sparkasse-bodensee-mitglied-svbw",
+      "proof": [["bw-bod-2025", "PDF-S. 60"]]
+    },
+    {
+      "id": "sparkasse-bonndorf-stuehlingen-mitglied-svbw",
+      "proof": [["bw-bon-2025", "PDF-S. 41 · Anteilsbesitz (%-Spalte)"]]
+    },
+    {
+      "id": "sparkasse-buehl-mitglied-svbw",
+      "proof": [["bw-bue-2025", "Anlage 1 S. 17 (PDF-S. 17)"]]
+    },
+    {
+      "id": "sparkasse-engen-gottmadingen-mitglied-svbw",
+      "proof": [["bw-eng-2025", "PDF-S. 47"]]
+    },
+    {
+      "id": "sparkasse-freiburg-noerdlicher-breisgau-mitglied-svbw",
+      "proof": [["bw-freiburg-2025", "PDF-S. 44"]]
+    },
+    {
+      "id": "sparkasse-hanauerland-mitglied-svbw",
+      "proof": [["bw-han-2025", "PDF-S. 17"]]
+    },
+    {
+      "id": "sparkasse-heidelberg-mitglied-svbw",
+      "proof": [["bw-hd-2025", "PDF-S. 52 · Anteilsbesitz (%-Spalte)"]]
+    },
+    {
+      "id": "sparkasse-hochrhein-mitglied-svbw",
+      "proof": [["bw-hoc-2025", "PDF-S. 16"]]
+    },
+    {
+      "id": "sparkasse-hochschwarzwald-mitglied-svbw",
+      "proof": [["bw-hsw-2025", "PDF-S. 18"]]
+    },
+    {
+      "id": "sparkasse-karlsruhe-mitglied-svbw",
+      "proof": [["bw-p5-ka-2025", "PDF-S. 47"]]
+    },
+    {
+      "id": "sparkasse-kinzigtal-mitglied-svbw",
+      "proof": [["bw-p5-kin-2025", "PDF-S. 24"]]
+    },
+    {
+      "id": "sparkasse-kraichgau-mitglied-svbw",
+      "proof": [["bw-p5-kr-2025", "PDF-S. 16"]]
+    },
+    {
+      "id": "sparkasse-loerrach-rheinfelden-mitglied-svbw",
+      "proof": [["bw-p5-loe-2025", "PDF-S. 26"]]
+    },
+    {
+      "id": "sparkasse-markgraeflerland-mitglied-svbw",
+      "proof": [["bw-p5-mg-2025", "PDF-S. 19"]]
+    },
+    {
+      "id": "sparkasse-neckartal-odenwald-mitglied-svbw",
+      "proof": [["bw-p5-no-2025", "PDF-S. 23"]]
+    },
+    {
+      "id": "sparkasse-pfullendorf-messkirch-mitglied-svbw",
+      "proof": [["bw-p6-pm-2025", "PDF-S. 47"]]
+    },
+    {
+      "id": "sparkasse-rastatt-gernsbach-mitglied-svbw",
+      "proof": [["bw-p6-ra-2025", "PDF-S. 23"]]
+    },
+    {
+      "id": "sparkasse-salem-heiligenberg-mitglied-svbw",
+      "proof": [["bw-p6-sa-2025", "PDF-S. 51 · Anteilsbesitz (%-Spalte)"]]
+    },
+    {
+      "id": "sparkasse-st-blasien-mitglied-svbw",
+      "proof": [["bw-p7-sb-2025", "PDF-S. 36"]]
+    },
+    {
+      "id": "sparkasse-tauberfranken-mitglied-svbw",
+      "proof": [["bw-p7-ta-2025", "PDF-S. 43"]]
+    },
+    {
+      "id": "sparkasse-wiesental-mitglied-svbw",
+      "proof": [["bw-p7-wi-2025", "PDF-S. 45"]]
+    },
+    {
+      "id": "sparkasse-wolfach-mitglied-svbw",
+      "proof": [["bw-p7-wo-2025", "PDF-S. 43"]]
+    },
+    {
+      "id": "landkreis-biberach-kreissparkasse-biberach",
+      "proof": [["bw-bib-2025", "Lagebericht · PDF-S. 22"]]
+    },
+    {
+      "id": "kreissparkasse-biberach-mitglied-svbw",
+      "proof": [["bw-bib-2025", "Anhang · Anteilsbesitz · PDF-S. 14"]]
+    },
+    {
+      "id": "landkreis-boeblingen-kreissparkasse-boeblingen",
+      "proof": [["bw-boe-2025", "Lagebericht · PDF-S. 33"]]
+    },
+    {
+      "id": "kreissparkasse-boeblingen-mitglied-svbw",
+      "proof": [["bw-boe-2025", "Anhang · Anteilsbesitz · PDF-S. 28"]]
+    },
+    {
+      "id": "landkreis-freudenstadt-kreissparkasse-freudenstadt",
+      "proof": [["bw-fre-2025", "Lagebericht · PDF-S. 4"]]
+    },
+    {
+      "id": "kreissparkasse-freudenstadt-mitglied-svbw",
+      "proof": [["bw-fre-2025", "Anhang · Anteilsbesitz · PDF-S. 42"]]
+    },
+    {
+      "id": "landkreis-goeppingen-kreissparkasse-goeppingen",
+      "proof": [["bw-gp-2025", "PDF-S. 52"]]
+    },
+    {
+      "id": "kreissparkasse-goeppingen-mitglied-svbw",
+      "proof": [["bw-gp-2025", "Anlage 1 S. 34 (PDF-S. 43)"]]
+    },
+    {
+      "id": "landkreis-heidenheim-kreissparkasse-heidenheim",
+      "proof": [["bw-hei-2025", "PDF-S. 22"]]
+    },
+    {
+      "id": "kreissparkasse-heidenheim-mitglied-svbw",
+      "proof": [["bw-hei-2025", "Anlage 1 S. 16 (PDF-S. 16)"]]
+    },
+    {
+      "id": "landkreis-reutlingen-kreissparkasse-reutlingen",
+      "proof": [["bw-rt-2025", "PDF-S. 30"]]
+    },
+    {
+      "id": "kreissparkasse-reutlingen-mitglied-svbw",
+      "proof": [["bw-rt-2025", "Anlage 1 S. 17 (PDF-S. 25)"]]
+    },
+    {
+      "id": "landkreis-rottweil-kreissparkasse-rottweil",
+      "proof": [["bw-rw-2025", "PDF-S. 7"]]
+    },
+    {
+      "id": "kreissparkasse-rottweil-mitglied-svbw",
+      "proof": [["bw-rw-2025", "PDF-S. 52 · Anteilsbesitz (%-Spalte)"]]
+    },
+    {
+      "id": "landkreis-tuebingen-kreissparkasse-tuebingen",
+      "proof": [["bw-tue-2025", "PDF-S. 23"]]
+    },
+    {
+      "id": "kreissparkasse-tuebingen-mitglied-svbw",
+      "proof": [["bw-tue-2025", "Anlage 1 S. 17 (PDF-S. 17)"]]
+    },
+    {
+      "id": "zv-sparkasse-pforzheim-calw-sparkasse-pforzheim-calw",
+      "proof": [["bw-p6-pf-2025", "PDF-S. 4"]]
+    },
+    {
+      "id": "sparkasse-pforzheim-calw-mitglied-svbw",
+      "proof": [["bw-p6-pf-2025", "PDF-S. 48 · Anteilsbesitz (%-Spalte)"]]
+    },
+    {
+      "id": "svbw-mbg-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-handwerk-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-handel-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-industrie-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-freie-berufe-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-gartenbau-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-kgg-allgemein-baden-wuerttemberg",
+      "proof": []
+    },
+    {
+      "id": "svbw-sv-leben",
+      "proof": []
+    },
+    {
+      "id": "svbw-sv-bw-beteiligungen",
+      "proof": [
+        [
+          "bw-sv-register-sbbw",
+          "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1"
+        ]
+      ]
+    },
+    {
+      "id": "sv-bw-beteiligungen-sv-holding-stuttgart",
+      "proof": [["sn-svh-stuttgart-gb-2025", "Anhang · Aktionäre · PDF-S. 52"]]
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-leben",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anhang · Anteilsbesitz · PDF-S. 57"],
+        [
+          "bw-sv-leben-2025",
+          "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle"
+        ]
+      ]
+    },
+    {
+      "id": "svbw-sv-gebaeude",
+      "proof": []
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-gebaeude",
+      "proof": []
+    },
+    {
+      "id": "svbw-lbs-sued",
+      "proof": [
+        ["versicherer-lbs-sued-satzung-2023", "§ 3 Abs. 1 · PDF-S. 2"],
+        ["versicherer-lbs-sued-satzung-2023", "§ 2 Abs. 1 · PDF-S. 1"]
+      ]
+    },
+    {
+      "id": "sv-leben-mbg-thueringen",
+      "proof": [
+        [
+          "helaba-he-beteiligungsbericht-2025",
+          "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218"
+        ],
+        [
+          "helaba-he-beteiligungsbericht-2025",
+          "S. 232 (PDF-S. 234), Stichtag laut Überschrift PDF-S. 218"
+        ]
+      ]
+    },
+    {
+      "id": "sv-leben-oerag",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anhang · Anteilsbesitz · PDF-S. 59"],
+        [
+          "oerag-sfcr-2025",
+          "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "sv-holding-stuttgart-bsoe",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anteilsbesitz · PDF-S. 57"],
+        ["sn-sfcr-sas-2025", "A.1 · Schaubild · PDF-S. 7"]
+      ]
+    },
+    {
+      "id": "bsoe-sv-holding-dresden",
+      "proof": [
+        ["sn-sfcr-sas-2025", "1 · Aktionäre · PDF-S. 6"],
+        ["sn-sfcr-sas-2025", "A.1 · Schaubild · PDF-S. 7"]
+      ]
+    },
+    {
+      "id": "sv-holding-dresden-sv-sachsen-allgemeine",
+      "proof": [
+        ["sn-sas-gb-2025", "Anhang · PDF-S. 43"],
+        ["sn-sfcr-sas-2025", "A.1 · Schaubild · PDF-S. 7"]
+      ]
+    },
+    {
+      "id": "sv-sachsen-allgemeine-oerag",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)"
+        ],
+        ["sn-sas-gb-2025", "S. 60 (PDF-S. 41)"]
+      ]
+    },
+    {
+      "id": "sv-leben-private-equity-thueringen",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anhang · Anteilsbesitz · PDF-S. 59"]
+      ]
+    },
+    {
+      "id": "sv-leben-si-bw-kg",
+      "proof": [
+        [
+          "bw-sv-leben-2025",
+          "PDF-S. 69 · Verbundene Unternehmen und Beteiligungen"
+        ]
+      ]
+    },
+    {
+      "id": "lbs-sued-si-bw-kg",
+      "proof": [
+        [
+          "versicherer-lbs-sued-gb-2025",
+          "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen"
+        ],
+        [
+          "versicherer-lbs-sued-gb-2025",
+          "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen"
+        ]
+      ]
+    },
+    {
+      "id": "sv-gebaeude-deutsche-rueck",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anhang · Anteilsbesitz · PDF-S. 58"]
+      ]
+    },
+    {
+      "id": "sv-sachsen-allgemeine-deutsche-rueck",
+      "proof": [["sn-sas-gb-2025", "S. 60 (PDF-S. 41)"]]
+    },
+    {
+      "id": "sv-gebaeude-oev-online",
+      "proof": [
+        [
+          "bw-sv-gebaeude-2025",
+          "PDF-S. 67 · Anhang · Angaben zum Anteilsbesitz (§ 285 Nr. 11 HGB)"
+        ],
+        ["sn-svh-stuttgart-gb-2025", "PDF-S. 59 · Anteilsbesitz"]
+      ]
+    },
+    {
+      "id": "oerag-oev-online",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "sv-holding-dresden-oev-online",
+      "proof": []
+    },
+    {
+      "id": "lbs-sued-forum-direktfinanz",
+      "proof": [
+        [
+          "versicherer-lbs-sued-gb-2025",
+          "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen"
+        ]
+      ]
+    },
+    {
+      "id": "lbs-sued-lbs-it",
+      "proof": [
+        [
+          "versicherer-lbs-sued-gb-2025",
+          "S. 77 (PDF-S. 77) · Aktiva 6 Beteiligungen"
+        ]
+      ]
+    },
+    {
+      "id": "svbw-siz",
+      "proof": []
+    },
+    {
+      "id": "oerag-deutsche-assistance-versicherung",
+      "proof": [["oerag-sfcr-2025", "PDF-S. 8"]]
+    },
+    {
+      "id": "sv-leben-consal",
+      "proof": [
+        ["sn-svh-stuttgart-gb-2025", "Anhang · Anteilsbesitz · PDF-S. 59"]
+      ]
+    },
+    {
+      "id": "consal-bayerische-beamtenkrankenkasse",
+      "proof": [
+        [
+          "by-vkb-konzern-2025",
+          "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "sv-sachsen-allgemeine-consal",
+      "proof": [["sn-sas-gb-2025", "Anhang · Beteiligungen · PDF-S. 41"]]
+    },
+    {
+      "id": "consal-union-krankenversicherung",
+      "proof": [
+        [
+          "by-vkb-konzern-2025",
+          "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+      "proof": [
+        [
+          "by-vkb-konzern-2025",
+          "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "consal-union-reiseversicherung",
+      "proof": [
+        [
+          "by-vkb-konzern-2025",
+          "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "deutsche-rueck-deutsche-rueck-schweiz",
+      "proof": [
+        ["versicherer-dr-swiss-gb-2025", "PDF-S. 6 · Aktionäre"],
+        ["dr-sfcr-2025", "PDF-S. 15"]
+      ]
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-rueckversicherung",
+      "proof": [
+        ["versicherer-sv-konzern-gb-2025", "PDF-S. 153 · Anteilsbesitz"]
+      ]
+    },
+    {
+      "id": "deutsche-assistance-versicherung-s-markt-mehrwert",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "deutsche-assistance-versicherung-s-markt-mehrwert-geschaeftsfuehrung",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "dav-da-shared-service",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "dav-cyco",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "dav-reha-assist",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "sv-holding-stuttgart-sv-informatik",
+      "proof": [["sn-svh-stuttgart-gb-2025", "PDF-S. 56 · Anteilsbesitz"]]
+    },
+    {
+      "id": "sv-informatik-s-vm",
+      "proof": [["sn-svh-stuttgart-gb-2025", "PDF-S. 58 · Anteilsbesitz"]]
+    },
+    {
+      "id": "sv-holding-dresden-sv-sachsen-leben",
+      "proof": [
+        ["sn-sls-gb-2025", "Anhang · PDF-S. 50"],
+        ["sn-sfcr-sas-2025", "A.1 · Schaubild · PDF-S. 7"]
+      ]
+    },
+    {
+      "id": "sv-sachsen-leben-s-vm",
+      "proof": [
+        [
+          "sn-sls-gb-2025",
+          "S. 45 (PDF-S. 45) · Angaben zur Bilanz · Beteiligungen"
+        ]
+      ]
+    },
+    {
+      "id": "sv-leben-sv-kapitalanlage-beteiligung",
+      "proof": [
+        ["versicherer-sv-konzern-gb-2025", "PDF-S. 154 · Anteilsbesitz"]
+      ]
+    },
+    {
+      "id": "sv-kapitalanlage-beteiligung-bav-beteiligung-oeffentliche-versicherer",
+      "proof": [["sn-svh-stuttgart-gb-2025", "PDF-S. 59 · Anteilsbesitz"]]
+    },
+    {
+      "id": "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+      "proof": [["versicherer-spk-gb-2025", "S. 10 (PDF-S. 11)"]]
+    },
+    {
+      "id": "s-pensionsmanagement-sparkassen-pensionskasse",
+      "proof": [["versicherer-spk-gb-2025", "S. 10 (PDF-S. 11)"]]
+    },
+    {
+      "id": "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer",
+      "proof": [["sn-sls-gb-2025", "PDF-S. 45"]]
+    },
+    {
+      "id": "spm-sparkassen-pensionsfonds",
+      "proof": []
+    },
+    {
+      "id": "sv-holding-dresden-sv-pojistovna",
+      "proof": [
+        ["sn-sfcr-sas-2025", "1 · Aktionäre · PDF-S. 6"],
+        ["sn-sfcr-sas-2025", "A.1 · Schaubild · PDF-S. 7"]
+      ]
+    },
+    {
+      "id": "dav-deutsche-assistance-service",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ],
+        [
+          "versicherer-oerag-gb-2025",
+          "S. 51 (PDF-S. 26) · Weiterer mittelbarer Anteilsbesitz gemäß § 285 Nr. 11 HGB"
+        ]
+      ]
+    },
+    {
+      "id": "deutsche-assistance-service-assistance-partner",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "assistance-partner-assistance-partner-verwaltung",
+      "proof": [
+        [
+          "oerag-sfcr-2025",
+          "S. 12 (PDF-S. 12) · Beteiligungen und weitere Eigentümer (Transkription)"
+        ]
+      ]
+    },
+    {
+      "id": "sv-sachsen-leben-mbg-sachsen",
+      "proof": [["sn-sls-gb-2025", "Beteiligungen · PDF-S. 45"]]
+    },
+    {
+      "id": "bw-landesbeteiligungen-bw",
+      "proof": []
+    },
+    {
+      "id": "bw-lbank",
+      "proof": [
+        ["lbbw-lbank-gesetz", "§ 2 Abs. 1 · Seite 2"],
+        [
+          "lbbw-lbank-bericht2025",
+          "S. 203 · Passivseite zum 31.12.2025, Nr. 10 a"
+        ],
+        ["lbbw-lbank-gesetz", "§ 5 Abs. 1 · Seite 6"]
+      ]
+    },
+    {
+      "id": "lbank-landesbeteiligungen-bw",
+      "proof": [
+        ["lbbw-lbank-bericht2025", "S. 219 · Anteilsbesitz nach HGB Nr. 11"],
+        ["lbbw-landesbericht2025", "S. 347 · Beteiligungsverhältnisse"]
+      ]
+    }
+  ]
+}

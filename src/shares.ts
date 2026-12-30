@@ -65,6 +65,16 @@ export type Share =
       exact: null;
       range: null;
     };
+/** Published legal aggregate, not a row of economically owned shares. */
+export type NonDivisibleAttributed = {
+  id: string;
+  source: string;
+  target: string;
+  aggregate: Share;
+  capitalCents: bigint;
+  economicOwn: Share;
+  possibleOverlap: true;
+};
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -254,7 +264,11 @@ export function capitalShares(
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
   /** Deliberately opt-in; production uses the existing net until #190 is accepted. */
-  endpointMode?: { partition: typeof partitionEndpoint; cycles?: boolean },
+  endpointMode?: {
+    partition: typeof partitionEndpoint;
+    cycles?: boolean;
+    nonDivisibleAttributed?: readonly string[];
+  },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
   guardedCycles = false,
@@ -607,6 +621,69 @@ export function capitalShares(
   const trustees = hidden.includes("Treuhand")
     ? []
     : proven.filter((r) => r.kinds.includes("Treuhand"));
+  // Explicit per-relation policy, only for a proved legal aggregate of the
+  // selected kind. No other combined quote changes behavior. In particular
+  // do not subtract a supposed own portion or assimilate it to a Verband rest.
+  const selectedAttributions = endpointMode?.nonDivisibleAttributed ?? [];
+  if (new Set(selectedAttributions).size !== selectedAttributions.length)
+    throw Error("#190: doppelte Zurechnung in Freigabe");
+  const attributionRows: NonDivisibleAttributed[] = selectedAttributions.map(
+    (id) => {
+      const r = connections.find((r) => r.id === id);
+      if (
+        !r ||
+        combined(r) !== "zugerechnete Anteile" ||
+        !r.combined?.evidence.length ||
+        profile(r.source).kind !== "Verband" ||
+        profile(r.target).kind === "Verband" ||
+        basisOf(r) !== "Kapitalquote" ||
+        !r.kinds.includes("Trägerschaft") ||
+        r.cents === null ||
+        !r.capital?.evidence.length ||
+        openReason(r, false) ||
+        !holdings(r.target).includes(r) ||
+        circleOf(r.target).has(r.source) ||
+        profile(r.target).structure.groups.some((g) =>
+          g.members.some((m) => m.id === id),
+        ) ||
+        trustees.some(
+          (t) =>
+            [r.source, r.target].includes(t.source) ||
+            [r.source, r.target].includes(t.target),
+        )
+      )
+        throw Error(
+          "#190: nicht belegte oder komplexe nicht aufteilbare Zurechnung",
+        );
+      const aggregate = measure(r).share;
+      if (
+        aggregate.state !== "berechnet" ||
+        !aggregate.exact ||
+        !greater(aggregate.value, none) ||
+        greater(aggregate.value, whole)
+      )
+        throw Error("#190: unbelegte nicht aufteilbare Zurechnung");
+      return {
+        id,
+        source: r.source,
+        target: r.target,
+        aggregate,
+        capitalCents: r.cents,
+        economicOwn: unsettled,
+        possibleOverlap: true,
+      };
+    },
+  );
+  const excludedAttributions = new Set(attributionRows.map((r) => r.id));
+  const economicRow = (r: Connection) => !excludedAttributions.has(r.id);
+  const economicAbove: Neighbors = (id) =>
+    holdings(id)
+      .filter(economicRow)
+      .map((r) => r.source);
+  const mayIncludeAttributed = (result: ReturnType<typeof calculate>) =>
+    result.paths.some((p) =>
+      p.steps.some((s) => excludedAttributions.has(s.id)),
+    );
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function trusteesBetween(source: string, target: string) {
     const leading = leadingTo(target);
@@ -1032,6 +1109,7 @@ export function capitalShares(
     for (const at of open)
       for (const held of endpointMode
         ? investments(at)
+            .filter(economicRow)
             .filter(throughAssociation)
             .map((r) => r.target)
         : below(at)) {
@@ -1169,9 +1247,11 @@ export function capitalShares(
     const scope = requireSupportedNet(id);
     const allowed =
       scope &&
-      ((row: Connection) => !scope.has(row.target) || throughAssociation(row));
+      ((row: Connection) =>
+        economicRow(row) &&
+        (!scope.has(row.target) || throughAssociation(row)));
     const partition = endpointMode
-      ? associationOwners(id, above, isEnd, (at) => {
+      ? associationOwners(id, economicAbove, isEnd, (at) => {
           const found = partitionOf(at);
           return (
             found && {
@@ -1235,7 +1315,7 @@ export function capitalShares(
         hidden,
         hard,
         undefined,
-        undefined,
+        attributionRows.length ? economicRow : undefined,
         !!endpointMode?.cycles,
       ).calculate;
     const beforeUp = partition ? comparison(partition.hard) : undefined;
@@ -1271,6 +1351,21 @@ export function capitalShares(
           "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben",
         );
     }
+    // Removing the authorized aggregate is not permission to change another
+    // combined quote or summary's overlap/weights. If it shares a legal path
+    // computation with any other complex amount, keep that scope unsupported.
+    function verifyPolicyInteractions(legal: ReturnType<typeof calculate>) {
+      if (
+        mayIncludeAttributed(legal) &&
+        (legal.summaries.length ||
+          legal.paths.some((p) =>
+            p.steps.some((s) => s.combined && !excludedAttributions.has(s.id)),
+          ))
+      )
+        throw Error(
+          "#190: weitere Zusammenfassung oder Zurechnung neben nicht aufteilbarer Zurechnung nicht freigegeben",
+        );
+    }
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
@@ -1303,6 +1398,8 @@ export function capitalShares(
             !!(factor && endpointMode?.cycles),
           );
           verifyComplex(baseline, uncut, !!factor);
+          if (attributionRows.length)
+            verifyPolicyInteractions(calculate(source, id));
         }
         return factor ? scaleResult(measured, factor) : measured;
       }),
@@ -1383,7 +1480,8 @@ export function capitalShares(
               isOpen ||
               (share.total.state === "berechnet" &&
                 (all.paths.length > share.paths.length ||
-                  all.total.state === "offen")),
+                  all.total.state === "offen" ||
+                  mayIncludeAttributed(all))),
             /** The ends that stand for the rest. */
             elsewhere: [
               ...new Set(
@@ -1417,9 +1515,10 @@ export function capitalShares(
           // An unproved association path does not get its own holding line,
           // but cannot make a second, known path a complete economic interest.
           const all = partition ? calculate(id, target) : reachedShare;
+          if (attributionRows.length) verifyPolicyInteractions(all);
           const share =
             reachedShare.total.state === "berechnet" &&
-            all.total.state === "offen"
+            (all.total.state === "offen" || mayIncludeAttributed(all))
               ? { ...reachedShare, total: unsettled, open: all.open }
               : reachedShare;
           return {
@@ -1434,8 +1533,12 @@ export function capitalShares(
           };
         }),
     ];
+    const nonDivisibleAttributed = attributionRows.filter(
+      (r) => scope?.has(r.source) && scope.has(r.target),
+    );
     return {
       stakes,
+      ...(nonDivisibleAttributed.length && { nonDivisibleAttributed }),
       ...(ownResidual && { unknownOwners: ownResidual }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
       differs:
@@ -1443,6 +1546,7 @@ export function capitalShares(
         skipped.below.length > 0 ||
         !!partition?.residual.size ||
         !!partition?.ownResidual ||
+        nonDivisibleAttributed.length > 0 ||
         stakes.some((s) => s.indirect),
       skipped,
     };
