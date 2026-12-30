@@ -253,8 +253,8 @@ test("Unsupported modes and relationships fail explicitly, without changing the 
     /Filter nicht freigegeben/,
   );
   assert.throws(
-    () => loadAtlas(partial, optIn).influenceNet("T"),
-    /Einfluss noch nicht freigegeben/,
+    () => loadAtlas(loop, optIn).influenceNet("G"),
+    /Kreis nicht freigegeben/,
   );
 });
 

@@ -1238,7 +1238,14 @@ export function capitalShares(
     trustees,
     calculate,
     capitalNet,
-    ...(endpointMode && { associationEndpoints: true as const }),
+    ...(endpointMode && {
+      associationEndpoints: true as const,
+      requireAcyclicNet,
+      associationResidual(id: string) {
+        const residual = partitionOf(id)?.residual;
+        return residual ? bandOf(residual) : undefined;
+      },
+    }),
     wholeShare: wholly,
     sponsorships: connections.filter((r) =>
       r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
