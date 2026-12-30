@@ -27,6 +27,13 @@ export type WayLayout = {
   /** What is in the middle of the picture then. */
   middle: Point;
 };
+/** One bounded whole-way opening, only for a measured clipped way. */
+export type DenseWayProfile = Readonly<{
+  focus: string;
+  destination: string;
+  protectedEdges: readonly number[];
+  hint: number;
+}>;
 type Area = {
   width: number;
   height: number;
@@ -215,7 +222,23 @@ export function layoutWay(
   nodes: WayNode[],
   edges: WayEdge[],
   area: Area,
+  profile?: DenseWayProfile,
 ): WayLayout {
+  const dense = !!profile;
+  const hasName = (i: number) =>
+    !profile ||
+    nodes[i].id === profile.focus ||
+    nodes[i].id === profile.destination;
+  if (profile) {
+    nodes = nodes.map((n) =>
+      n.id === profile.focus || n.id === profile.destination
+        ? n
+        : { ...n, radius: 7, width: 0, height: 0 },
+    );
+    edges = edges.map((e, i) =>
+      profile.protectedEdges.includes(i) ? e : { ...e, figure: undefined },
+    );
+  }
   const { down } = area;
   const n = nodes.length;
   const ids = nodes.map((node) => node.id);
@@ -233,7 +256,14 @@ export function layoutWay(
   const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
 
   function solve(level: Map<string, number>, apart: number) {
-    const along = ids.map((id) => level.get(id)! * step);
+    const levels = Math.max(1, ...level.values());
+    const endpointRadii = dense
+      ? nodes.filter((_, i) => hasName(i)).reduce((a, b) => a + b.radius, 0)
+      : 0;
+    const actualStep = dense
+      ? ((down ? area.height : area.width) - endpointRadii - 32) / levels
+      : step;
+    const along = ids.map((id) => level.get(id)! * actualStep);
     const first = start(ids, edges, level);
     const state: State = {
       across: ids.map(
@@ -246,11 +276,13 @@ export function layoutWay(
      * About so far away the whole way is seen. It is judged from there: symbols
      * and names keep their size, whatever the zoom.
      */
-    const zoom = Math.min(
-      1,
-      ((down ? area.height : area.width) - 80) /
-        (step * Math.max(1, ...level.values())),
-    );
+    const zoom = dense
+      ? 1
+      : Math.min(
+          1,
+          ((down ? area.height : area.width) - 80) /
+            (step * Math.max(1, ...level.values())),
+        );
     const points: Point[] = ids.map(() => ({ x: 0, y: 0 }));
     const symbols: Rect[] = [],
       names: Rect[] = [];
@@ -269,26 +301,49 @@ export function layoutWay(
           bottom: p.y + radius,
         };
         names[i] = nameBox(p, sides[i], radius, width, height);
-        sum += bias[sides[i]];
+        if (hasName(i)) sum += bias[sides[i]];
       }
       let low = Infinity,
         high = -Infinity;
       for (let i = 0; i < n; i++) {
         const a = names[i],
           s = symbols[i];
-        low = Math.min(low, down ? Math.min(a.left, s.left) : a.top);
-        high = Math.max(high, down ? Math.max(a.right, s.right) : a.bottom);
+        low = Math.min(
+          low,
+          dense
+            ? down
+              ? Math.min(hasName(i) ? a.left : s.left, s.left)
+              : hasName(i)
+                ? Math.min(a.top, s.top)
+                : s.top
+            : down
+              ? Math.min(a.left, s.left)
+              : a.top,
+        );
+        high = Math.max(
+          high,
+          dense
+            ? down
+              ? Math.max(hasName(i) ? a.right : s.right, s.right)
+              : hasName(i)
+                ? Math.max(a.bottom, s.bottom)
+                : s.bottom
+            : down
+              ? Math.max(a.right, s.right)
+              : a.bottom,
+        );
         for (let j = i + 1; j < n; j++) {
           let into = Math.max(0, depth(s, symbols[j], 10));
-          into += Math.max(0, depth(a, names[j], 6));
-          into += Math.max(0, depth(a, symbols[j], 6));
-          into += Math.max(0, depth(s, names[j], 6));
+          if (hasName(i) && hasName(j))
+            into += Math.max(0, depth(a, names[j], 6));
+          if (hasName(i)) into += Math.max(0, depth(a, symbols[j], 6));
+          if (hasName(j)) into += Math.max(0, depth(s, names[j], 6));
           if (into) sum += 400 + 20 * into;
         }
       }
       // What does not fit is seen from further away.
       const room = (down ? area.width : area.height) - 16;
-      sum += Math.max(0, high - low - room) * 20;
+      sum += Math.max(0, high - low - room) * (dense ? 300 : 20);
       for (let e = 0; e < links.length; e++) {
         if (sum >= most) return sum;
         const [f, t] = links[e];
@@ -299,14 +354,14 @@ export function layoutWay(
         // Where a long way stands close, its lines lean to stay visible.
         const seen =
           Math.hypot(a.x - b.x, a.y - b.y) - nodes[f].radius - nodes[t].radius;
-        if (seen < visible) sum += (visible - seen) * 12;
+        if (seen < visible) sum += (visible - seen) * (dense ? 240 : 12);
         for (let i = 0; i < n; i++) {
           if (i === f || i === t) {
-            const inside = within(a, b, names[i], 1);
+            const inside = hasName(i) ? within(a, b, names[i], 1) : 0;
             if (inside) sum += 130 + 300 * inside;
             continue;
           }
-          const name = within(a, b, names[i], 4);
+          const name = hasName(i) ? within(a, b, names[i], 4) : 0;
           if (name) sum += 400 + 900 * name;
           const sign = within(a, b, symbols[i], 9);
           if (sign) sum += 400 + 900 * sign;
@@ -395,15 +450,15 @@ export function layoutWay(
 
   let found: (WayLayout & { cost: number }) | undefined;
   const tried = new Set<string>();
-  for (const most of [Infinity, 3, 2, 1])
-    for (const late of [false, true]) {
+  for (const most of dense ? [Infinity] : [Infinity, 3, 2, 1])
+    for (const late of dense ? [false] : [false, true]) {
       const early = levelsOf(ids, edges, late);
       const level = most === Infinity ? early : spread(early, most);
       const key = ids.map((id) => level.get(id)).join();
       if (tried.has(key)) continue;
       tried.add(key);
       // From another start a long way finds another arrangement.
-      const { state, along, best } = [1, 0.5, 1.6]
+      const { state, along, best } = (dense ? [1] : [1, 0.5, 1.6])
         .slice(0, most === Infinity && new Set(level.values()).size > 6 ? 3 : 1)
         .map((apart) => solve(level, apart))
         .reduce((a, b) => (b.best < a.best ? b : a));
@@ -421,7 +476,21 @@ export function layoutWay(
             },
           ]),
       );
-      const layout = grown(places);
+      const measuredLayout = dense
+        ? measured(places, nodes, area)
+        : grown(places);
+      const layout = dense
+        ? {
+            ...measuredLayout,
+            zoom: 1,
+            middle: {
+              x: (measuredLayout.box.left + measuredLayout.box.right) / 2,
+              y:
+                (measuredLayout.box.top + measuredLayout.box.bottom) / 2 +
+                profile!.hint / 2,
+            },
+          }
+        : measuredLayout;
       const cost = best + (1 / layout.zoom - 1) * 900;
       if (!found || cost < found.cost) found = { ...layout, cost };
     }
