@@ -48,6 +48,9 @@ export type PictureObserver = {
   opening: () => void;
   markerAudit: () => ReturnType<typeof auditMarkers>;
   surveyClouds: typeof surveyClouds;
+  openingVisibility: (
+    strokes: readonly { from: Point; to: Point; alpha: number }[],
+  ) => ReturnType<typeof openingVisibility>;
 };
 
 declare global {
@@ -332,6 +335,37 @@ function surveyClouds(ids: readonly string[], screens: readonly Screen[]) {
   return { ids, counts: [...counts], positives, areaCandidates, boundaries };
 }
 
+function openingVisibility(
+  f: Frame | undefined,
+  strokes: readonly { from: Point; to: Point; alpha: number }[],
+) {
+  if (!f) return undefined;
+  const visible = {
+    left: 0,
+    top: 0,
+    right: f.screen.width,
+    bottom: f.screen.height - f.screen.foot,
+  };
+  const erased = [...f.labels.values(), ...f.figures, ...(f.headings ?? [])];
+  const remaining = [...strokes];
+  return f.open
+    .filter((o) => o.own)
+    .map((o) => {
+      const i = remaining.findIndex(
+        (s) =>
+          Math.hypot(s.from.x - o.from.x, s.from.y - o.from.y) < 1e-6 &&
+          Math.hypot(s.to.x - o.to.x, s.to.y - o.to.y) < 1e-6 &&
+          s.alpha > 0,
+      );
+      if (i >= 0) remaining.splice(i, 1);
+      return {
+        id: o.line.id,
+        painted: i >= 0,
+        visible: visibleStrokeLength(o, visible, erased),
+      };
+    });
+}
+
 window.atlasPicture = {
   look: (id) => live?.look(id),
   hit: (p) => live?.hit(p),
@@ -359,4 +393,9 @@ window.atlasPicture = {
   markerAudit: () =>
     auditMarkers((live as unknown as { last?: Frame } | undefined)?.last),
   surveyClouds,
+  openingVisibility: (strokes) =>
+    openingVisibility(
+      (live as unknown as { last?: Frame } | undefined)?.last,
+      strokes,
+    ),
 };
