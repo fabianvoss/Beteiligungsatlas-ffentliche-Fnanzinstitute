@@ -1,0 +1,3 @@
+{"id":"stadt-st-blasien","phase":"farther-ray","factor":13.643437500000001,"to":{"x":193.75368941612675,"y":193.9479931626384},"zoom":68.2171875,"name":true,"centerHit":true,"robust":false,"along":false}
+{"id":"stadt-st-blasien","phase":"side-a","factor":13.643437500000001,"to":{"x":275.0520068373616,"y":269.75368941612675},"zoom":68.2171875,"name":true,"centerHit":true,"robust":false,"along":false}
+{"id":"stadt-st-blasien","phase":"side-b","factor":13.643437500000001,"to":{"x":117.94799316263838,"y":275.24631058387325},"zoom":68.2171875,"name":true,"centerHit":true,"robust":false,"along":false}
