@@ -9,6 +9,7 @@ import {
   sum,
   unsettled,
   type CapitalNet,
+  type DirectQualification,
   type InfluenceAttribution,
   type NonDivisibleAttributed,
   type ReportedAggregate,
@@ -29,6 +30,8 @@ export type WayStep = {
   influenceAttribution?: InfluenceAttribution;
   /** A reported unallocated relation is merely a possible route, not a counted vote. */
   unallocatedReport?: string;
+  /** Source-backed direct classification of the unchanged original quote. */
+  directQualification?: DirectQualification;
   /** The direct dependent row is context, not added to the group aggregate. */
   containedInGroup?: string;
 };
@@ -615,6 +618,9 @@ export function netViews(core: ShareCore) {
           influenceAttribution: h.influenceAttribution,
         }),
         ...(h.unallocatedReport && { unallocatedReport: h.unallocatedReport }),
+        ...(core.directQualification?.(h.id) && {
+          directQualification: core.directQualification(h.id),
+        }),
         ...(effective.contained.has(h.id) && {
           containedInGroup: effective.contained.get(h.id),
         }),
@@ -876,6 +882,9 @@ export function netViews(core: ShareCore) {
             to: s.target,
             share: s.share,
             id: s.id,
+            ...(s.directQualification && {
+              directQualification: s.directQualification,
+            }),
           })),
         ),
       ]),

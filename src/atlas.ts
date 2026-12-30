@@ -742,8 +742,12 @@ export function loadAtlas(
     reportedAggregates?: readonly string[];
     /** Source-backed indirect or held-in-trust reports without proved allocation or voting. */
     unallocatedReports?: readonly UnallocatedReportApproval[];
+    /** Sole named, source-backed direct classification for the staged solver. */
+    directQualifications?: readonly string[];
   } = {},
 ) {
+  if (options.directQualifications?.length && !options.associationEndpoints)
+    throw Error("#190: direkter Nachweis nur im Verbands-Opt-in");
   if (options.unallocatedReports?.length && !options.associationEndpoints)
     throw Error("#190: ungeklärte Zurechnung nur im Verbands-Opt-in");
   if (options.reportedAggregates?.length && !options.associationEndpoints)
@@ -883,6 +887,7 @@ export function loadAtlas(
         influenceAttributions: options.influenceAttributions,
         reportedAggregates: options.reportedAggregates,
         unallocatedReports: options.unallocatedReports,
+        directQualifications: options.directQualifications,
       }
     : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =

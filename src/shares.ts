@@ -1,4 +1,9 @@
-import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
+import type {
+  Connection,
+  Evidence,
+  ProfileData,
+  RelationshipKind,
+} from "./atlas.ts";
 import { associationOwners } from "./association-endpoints.ts";
 import type { Band, partitionEndpoint } from "./owner-partition.ts";
 
@@ -109,6 +114,32 @@ export type ReportedAggregate = {
   | { kind: "reported-indirect"; voting: "offen"; beneficiary?: never }
   | { kind: "reported-trust"; voting: "offen"; beneficiary: "offen" }
 );
+/** A reviewed direct classification of the unchanged, originally unclear quote.
+ * This is selection-specific solver evidence, not a change to the source records. */
+export type DirectQualification = {
+  id: "lbank-bwk";
+  source: "lbank";
+  target: "bwk";
+  originalCombined: "ungeklärt";
+  originalQuoteEvidence: Evidence;
+  share: Share;
+  corroboration: readonly { url: string; location: string; finding: string }[];
+};
+const bwkCorroboration = [
+  {
+    url: "https://www.bwk.de/unternehmen/historie",
+    location: "Seit Gründung · Stabile Gesellschafterstruktur",
+    finding:
+      "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %.",
+  },
+  {
+    url: "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+    location:
+      "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+    finding:
+      "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11.",
+  },
+] as const;
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -306,13 +337,18 @@ export function capitalShares(
     influenceAttributions?: readonly InfluenceAttributionApproval[];
     reportedAggregates?: readonly string[];
     unallocatedReports?: readonly UnallocatedReportApproval[];
+    directQualifications?: readonly string[];
   },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
   guardedCycles = false,
+  /** Internal comparison solvers use precisely the already validated named proof. */
+  qualifiedRows?: ReadonlyMap<string, DirectQualification>,
 ) {
+  const directProofs = new Map(qualifiedRows ?? []);
   /** What the published figure contains besides the holder's own direct stake. */
-  const combined = (r: Connection) => r.combined?.value ?? null;
+  const combined = (r: Connection) =>
+    directProofs.has(r.id) ? null : (r.combined?.value ?? null);
   const basisOf = (r: Connection) => profile(r.target).stakes.basis;
   function measure(r: Connection) {
     const basis = basisOf(r);
@@ -448,6 +484,9 @@ export function capitalShares(
         target: r.target,
         basis: basisOf(r),
         combined: combined(r),
+        ...(directProofs.has(r.id) && {
+          directQualification: directProofs.get(r.id),
+        }),
         ...(conflicted ? { input: "offen" as const, share: open } : measure(r)),
         reason: reason && { reason, connection: r.id },
       };
@@ -659,6 +698,69 @@ export function capitalShares(
   const trustees = hidden.includes("Treuhand")
     ? []
     : proven.filter((r) => r.kinds.includes("Treuhand"));
+  // Sole named source-supported correction, without changing profile/graph
+  // or adding the other issuer shareholders. Reject an outdated/changed row;
+  // no generic "combined is direct" rule, no change to the quote or its band.
+  const selectedDirect = endpointMode?.directQualifications ?? [];
+  if (new Set(selectedDirect).size !== selectedDirect.length)
+    throw Error("#190: doppelter direkter Nachweis");
+  for (const id of selectedDirect) {
+    const r = connections.find((r) => r.id === id);
+    const other = connections.find((r) => r.id === "lbbw-bwk");
+    if (
+      id !== "lbank-bwk" ||
+      !r ||
+      r.source !== "lbank" ||
+      r.target !== "bwk" ||
+      profile(r.source).kind !== "Bank" ||
+      profile(r.target).kind !== "Gesellschaft" ||
+      profile(r.target).structure.status !== "teilweise" ||
+      r.combined?.value !== "ungeklärt" ||
+      r.combined.evidence.length ||
+      r.combined.conflict ||
+      r.bp !== 1000 ||
+      r.cents !== null ||
+      r.quotePrecision !== 1 ||
+      r.quote?.value !== 1000 ||
+      r.quote.evidence.length !== 1 ||
+      !r.quote.evidence.some(
+        (e) =>
+          e.source === "lbbw-lbank-bericht2025" &&
+          e.location === "S. 219 · Nr. 4" &&
+          e.extract ===
+            "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]",
+      ) ||
+      !other ||
+      other.source !== "lbbw" ||
+      other.target !== r.target ||
+      other.bp !== 4000 ||
+      other.combined ||
+      openReason(other, false) ||
+      basisOf(r) !== "Kapitalquote" ||
+      openReason(r, false) ||
+      !holdings(r.target).includes(r) ||
+      !holdings(r.target).includes(other) ||
+      profile(r.target).structure.groups.length ||
+      circleOf(r.target).size > 1 ||
+      trustees.some(
+        (t) =>
+          [r.source, r.target].includes(t.source) ||
+          [r.source, r.target].includes(t.target),
+      )
+    )
+      throw Error(
+        "#190: nicht belegte oder geänderte direkte BWK-Qualifizierung",
+      );
+    directProofs.set(id, {
+      id,
+      source: r.source,
+      target: r.target,
+      originalCombined: "ungeklärt",
+      originalQuoteEvidence: r.quote.evidence,
+      share: measure(r).share,
+      corroboration: bwkCorroboration,
+    });
+  }
   // Explicit per-relation policy, only for a proved legal aggregate of the
   // selected kind. No other combined quote changes behavior. In particular
   // do not subtract a supposed own portion or assimilate it to a Verband rest.
@@ -1514,6 +1616,7 @@ export function capitalShares(
       undefined,
       allowed,
       !!endpointMode?.cycles,
+      directProofs,
     );
     if (
       endpointMode?.cycles &&
@@ -1545,6 +1648,7 @@ export function capitalShares(
           undefined,
           allowed,
           !!endpointMode?.cycles,
+          directProofs,
         ).calculate
       : calculate;
     // Prove ordinary combined/group results unchanged by the association-row
@@ -1559,6 +1663,7 @@ export function capitalShares(
         undefined,
         excludedAttributions.size ? economicRow : undefined,
         !!endpointMode?.cycles,
+        directProofs,
       ).calculate;
     const beforeUp = partition ? comparison(partition.hard) : undefined;
     const beforeDown = partition ? comparison(new Set()) : undefined;
@@ -1825,6 +1930,9 @@ export function capitalShares(
     ...(endpointMode && {
       associationEndpoints: true as const,
       ...(endpointMode.influenceCycles && { influenceCycles: true as const }),
+      ...(directProofs.size && {
+        directQualification: (id: string) => directProofs.get(id),
+      }),
       ...(influenceProofs.size && {
         influenceAttribution: (id: string) => influenceProofs.get(id),
       }),
