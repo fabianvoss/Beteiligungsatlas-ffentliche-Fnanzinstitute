@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: |
-          test "$(git rev-parse HEAD^)" = c0d3af33207983a98cc4f903514488124f3b2471
+          test "$(git rev-parse HEAD^)" = bdbab5432d4cde249cac077322dcb1d189ea53f7
           git merge-base --is-ancestor c2450780271cd0f0c2f264185a3842d7fdcdaf3d HEAD
           git diff --exit-code c2450780271cd0f0c2f264185a3842d7fdcdaf3d HEAD -- data src
           test "$(git hash-object tests/all-nets.spec.ts)" = 20b069263ace7c64a97cf29b434e31355171157f
@@ -59,14 +59,14 @@ jobs:
           pnpm typecheck
           cp tests/all-nets.spec.ts "$out/spec.original"
           cp tests/closeup-native.ts "$out/native.original"
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path("tests/all-nets.spec.ts")
-          s=p.read_text()
-          anchor='    const stock = count ? "grown" : "recorded";'
-          assert s.count(anchor)==1
-          p.write_text(s.replace(anchor,anchor+'\n    console.log("CLOSEST", JSON.stringify({stock, graphCount, foundCount: found.length, zoom, modelClosest, modelNear}));'))
-          PY
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          import assert from "node:assert/strict";
+          const p="tests/all-nets.spec.ts", s=readFileSync(p,"utf8");
+          const anchor='    const stock = count ? "grown" : "recorded";';
+          assert.equal(s.split(anchor).length,2);
+          writeFileSync(p,s.replace(anchor,anchor+'\n    console.log("CLOSEST", JSON.stringify({stock, graphCount, foundCount: found.length, zoom, modelClosest, modelNear}));'));
+          JS
           set +e
           pnpm exec playwright test tests/all-nets.spec.ts --project=Desktop --project=Mobil --grep "$pattern" --workers=1 --retries=0 --reporter=list > "$out/chromium.log" 2>&1
           chromium=$?
@@ -77,14 +77,14 @@ jobs:
           set -e
           mutation=0
           if test "$STOCK" = main; then
-            python3 - <<'PY'
-          from pathlib import Path
-          p=Path("tests/closeup-native.ts")
-          s=p.read_text()
-          old='hyphenated(byId.get(id)!.short)'
-          assert s.count(old)==1
-          p.write_text(s.replace(old,'"X"'))
-          PY
+            node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          import assert from "node:assert/strict";
+          const p="tests/closeup-native.ts", s=readFileSync(p,"utf8");
+          const old='hyphenated(byId.get(id)!.short)';
+          assert.equal(s.split(old).length,2);
+          writeFileSync(p,s.replace(old,'"X"'));
+          JS
             set +e
             pnpm exec playwright test tests/all-nets.spec.ts --project=Mobil --grep 'Ganz nah hat jede Institution Zeichen und Namen$' --workers=1 --retries=0 --reporter=list > "$out/model-only-mutant.log" 2>&1
             mutant=$?
