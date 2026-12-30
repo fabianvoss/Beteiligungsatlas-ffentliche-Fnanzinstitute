@@ -737,8 +737,12 @@ export function loadAtlas(
     nonDivisibleAttributed?: readonly string[];
     /** Named, separately proved legal votes or reported dependent-group proxies. */
     influenceAttributions?: readonly InfluenceAttributionApproval[];
+    /** Reported group aggregates excluded from economic ownership, on the same named source proof. */
+    reportedAggregates?: readonly string[];
   } = {},
 ) {
+  if (options.reportedAggregates?.length && !options.associationEndpoints)
+    throw Error("#190: Konzernangabe nur im Verbands-Opt-in");
   if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
     throw Error("#190: Zurechnung nur im Verbands-Opt-in");
   if (options.influenceCycles && !options.associationEndpoints)
@@ -872,6 +876,7 @@ export function loadAtlas(
         influenceCycles: options.influenceCycles,
         nonDivisibleAttributed: options.nonDivisibleAttributed,
         influenceAttributions: options.influenceAttributions,
+        reportedAggregates: options.reportedAggregates,
       }
     : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =

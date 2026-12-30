@@ -11,6 +11,7 @@ import {
   type CapitalNet,
   type InfluenceAttribution,
   type NonDivisibleAttributed,
+  type ReportedAggregate,
   type OwnPart,
   type Share,
   type ShareCore,
@@ -60,6 +61,8 @@ export type ViewStake = {
   }[];
   /** This known individual vote must not be added to these potentially covering group reports. */
   nonAdditiveWithGroups?: string[];
+  /** Separate group report may cover this proved economic contribution, never add that report. */
+  possibleReportedOverlap?: string[];
   /** The direct holders of the target whose shares this line counts. */
   holders: string[];
   /** Whether it runs over others at least in part. */
@@ -89,6 +92,8 @@ export type NetView = {
   unknownOwners?: Share;
   /** Legal aggregate disclosed separately; never included in economic owner stakes. */
   nonDivisibleAttributed?: NonDivisibleAttributed[];
+  /** Reported group context at original source/target; never economic owner rows. */
+  reportedAggregates?: ReportedAggregate[];
   /** A named influence proof of a skipped controlled link, informational only: never an extra counted stake. */
   skippedInfluenceAttributions?: ViewStake[];
   /** Who stands between and is left out. */
@@ -764,6 +769,7 @@ export function netViews(core: ShareCore) {
 
   type Calculated = ReturnType<typeof calculate>;
   type Part = {
+    possibleReportedOverlap?: string[];
     share: Calculated;
     trustee?: string;
     partial: boolean;
@@ -794,6 +800,9 @@ export function netViews(core: ShareCore) {
         parts.flatMap((p) => p.own).map((o): [string, OwnPart] => [o.at, o]),
       ).values(),
     ];
+    const reportedOverlap = unique(
+      parts.flatMap((p) => p.possibleReportedOverlap ?? []),
+    );
     const indirect =
       via.length > 0 || own.length > 0 || paths.some((p) => p.steps.length > 1);
     return {
@@ -804,6 +813,9 @@ export function netViews(core: ShareCore) {
           ? unsettled
           : sum(shares.map((s) => s.total)),
       known,
+      ...(reportedOverlap.length && {
+        possibleReportedOverlap: reportedOverlap,
+      }),
       ...(residual[0] && {
         unknownHolders: residual[0].unknownHolders,
         unknownHolderFactor: residual[0].unknownHolderFactor,
@@ -863,6 +875,9 @@ export function netViews(core: ShareCore) {
               own: s.own,
               deducted: s.deducted,
               kinds: kindsOf(s.share),
+              ...(s.possibleReportedOverlap && {
+                possibleReportedOverlap: s.possibleReportedOverlap,
+              }),
               ...(s.unknownHolders && {
                 unknownHolders: s.unknownHolders,
                 unknownHolderFactor: s.unknownHolderFactor,
@@ -871,27 +886,44 @@ export function netViews(core: ShareCore) {
           ];
         }),
     );
+    // A supported trustee contributes proved holdings at the upper end.
+    // Carry the report context as the original nonnumeric disclosure too;
+    // never attach a new reported quota to the principal.
+    const holdingNets = [undefined, ...trusteesOf(id)]
+      .filter((trustee) => !trustee || principalOf(trustee) === id)
+      .map((trustee) => ({
+        trustee,
+        net: trustee ? capitalNet(trustee) : net,
+      }));
+    const reportedAggregates = [
+      ...new Map(
+        holdingNets
+          .flatMap(({ net }) => net.reportedAggregates ?? [])
+          .map((r) => [r.id, r]),
+      ).values(),
+    ];
     const held = group(
-      [undefined, ...trusteesOf(id)]
-        .filter((trustee) => !trustee || principalOf(trustee) === id)
-        .flatMap((trustee) =>
-          capitalNet(trustee ?? id)
-            .stakes.filter((s) => s.source === (trustee ?? id))
-            .map((s): [string, Part] => [
-              s.target,
-              {
-                share: core.associationEndpoints
-                  ? s.share
-                  : calculate(trustee ?? id, s.target),
-                trustee,
-                partial: false,
-                elsewhere: [],
-                own: s.own,
-                deducted: s.deducted,
-                kinds: kindsOf(s.share),
-              },
-            ]),
-        ),
+      holdingNets.flatMap(({ trustee, net: holderNet }) =>
+        holderNet.stakes
+          .filter((s) => s.source === (trustee ?? id))
+          .map((s): [string, Part] => [
+            s.target,
+            {
+              share: core.associationEndpoints
+                ? s.share
+                : calculate(trustee ?? id, s.target),
+              trustee,
+              partial: false,
+              elsewhere: [],
+              own: s.own,
+              deducted: s.deducted,
+              kinds: kindsOf(s.share),
+              ...(s.possibleReportedOverlap && {
+                possibleReportedOverlap: s.possibleReportedOverlap,
+              }),
+            },
+          ]),
+      ),
     );
     /**
      * The net knows how much of a holder's share stands with another end, but
@@ -917,6 +949,7 @@ export function netViews(core: ShareCore) {
       ...stakes.flatMap((s) => [s.source, s.target, ...s.via]),
       ...net.skipped.above,
       ...net.skipped.below,
+      ...reportedAggregates.flatMap((r) => [r.source, r.target]),
       ...(net.nonDivisibleAttributed ?? []).flatMap((r) => [
         r.source,
         r.target,
@@ -925,12 +958,16 @@ export function netViews(core: ShareCore) {
     return {
       stakes,
       skipped: net.skipped,
+      ...(reportedAggregates.length && { reportedAggregates }),
       ...(net.nonDivisibleAttributed && {
         nonDivisibleAttributed: net.nonDivisibleAttributed,
       }),
       ...(net.unknownOwners && { unknownOwners: net.unknownOwners }),
       supported: supportedBeside(id, known),
-      differs: net.differs || stakes.some((s) => s.via.length > 0),
+      differs:
+        net.differs ||
+        reportedAggregates.length > 0 ||
+        stakes.some((s) => s.via.length > 0),
     };
   }
 

@@ -88,6 +88,19 @@ export type InfluenceAttribution = InfluenceAttributionApproval & {
   directVoting: boolean;
   directEconomic: "offen";
 };
+/** Reported group quote, not an immediate legal or economic owner share.
+ * Kept at its original source/target; never projected or added to known economic holdings. */
+export type ReportedAggregate = {
+  id: string;
+  kind: "reported-group";
+  source: string;
+  target: string;
+  reported: Share;
+  evidence: InfluenceAttributionApproval["evidence"];
+  directEconomic: "offen";
+  economicOwn: Share;
+  possibleOverlap: true;
+};
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -283,6 +296,7 @@ export function capitalShares(
     influenceCycles?: boolean;
     nonDivisibleAttributed?: readonly string[];
     influenceAttributions?: readonly InfluenceAttributionApproval[];
+    reportedAggregates?: readonly string[];
   },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
@@ -757,7 +771,33 @@ export function capitalShares(
       return [p.id, proof] as const;
     }),
   );
-  const excludedAttributions = new Set(attributionRows.map((r) => r.id));
+  // The explicitly approved report must be the same validated dependent-group
+  // source used for influence. Legal/voting input stays unchanged.
+  const selectedReports = endpointMode?.reportedAggregates ?? [];
+  if (new Set(selectedReports).size !== selectedReports.length)
+    throw Error("#190: doppelte Konzernangabe in Freigabe");
+  const reportedRows: ReportedAggregate[] = selectedReports.map((id) => {
+    const proof = influenceProofs.get(id);
+    if (!proof || proof.kind !== "group-capital-proxy")
+      throw Error(
+        "#190: unbelegte wirtschaftlich nicht aufteilbare Konzernangabe",
+      );
+    return {
+      id,
+      kind: "reported-group",
+      source: proof.source,
+      target: proof.target,
+      reported: proof.reported,
+      evidence: proof.evidence,
+      directEconomic: "offen",
+      economicOwn: unsettled,
+      possibleOverlap: true,
+    };
+  });
+  const excludedAttributions = new Set([
+    ...attributionRows.map((r) => r.id),
+    ...reportedRows.map((r) => r.id),
+  ]);
   const economicRow = (r: Connection) => !excludedAttributions.has(r.id);
   const economicAbove: Neighbors = (id) =>
     holdings(id)
@@ -767,6 +807,23 @@ export function capitalShares(
     result.paths.some((p) =>
       p.steps.some((s) => excludedAttributions.has(s.id)),
     );
+  // A separately proved contribution into the same target may be covered by
+  // the reported group. This does not invalidate its proved economic minimum,
+  // but no group amount is added and the aggregate allocation remains open.
+  const reportedDescendants = remember((id) => reach(id, below));
+  const possibleReportedOverlap = (result: ReturnType<typeof calculate>) =>
+    reportedRows
+      .filter((r) =>
+        result.paths.some((p) =>
+          p.steps.some(
+            (step) =>
+              step.id === r.id ||
+              (step.target === r.target &&
+                reportedDescendants(r.source).has(step.source)),
+          ),
+        ),
+      )
+      .map((r) => r.id);
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function trusteesBetween(source: string, target: string) {
     const leading = leadingTo(target);
@@ -1408,7 +1465,7 @@ export function capitalShares(
         hidden,
         hard,
         undefined,
-        attributionRows.length ? economicRow : undefined,
+        excludedAttributions.size ? economicRow : undefined,
         !!endpointMode?.cycles,
       ).calculate;
     const beforeUp = partition ? comparison(partition.hard) : undefined;
@@ -1491,7 +1548,7 @@ export function capitalShares(
             !!(factor && endpointMode?.cycles),
           );
           verifyComplex(baseline, uncut, !!factor);
-          if (attributionRows.length)
+          if (excludedAttributions.size)
             verifyPolicyInteractions(calculate(source, id));
         }
         return factor ? scaleResult(measured, factor) : measured;
@@ -1533,6 +1590,7 @@ export function capitalShares(
       elsewhere: string[];
       unknownHolders?: Share;
       unknownHolderFactor?: Share;
+      possibleReportedOverlap?: string[];
     }[] = [
       ...divided
         .filter(
@@ -1557,10 +1615,14 @@ export function capitalShares(
               ]
             : dividedOwn;
           const all = calculate(source, id);
+          const overlapsReported = possibleReportedOverlap(all);
           return {
             source,
             target: id,
             share,
+            ...(overlapsReported.length && {
+              possibleReportedOverlap: overlapsReported,
+            }),
             ...(factor && {
               unknownHolders: share.known,
               unknownHolderFactor: bandOf(factor),
@@ -1574,7 +1636,8 @@ export function capitalShares(
               (share.total.state === "berechnet" &&
                 (all.paths.length > share.paths.length ||
                   all.total.state === "offen" ||
-                  mayIncludeAttributed(all))),
+                  mayIncludeAttributed(all) ||
+                  overlapsReported.length > 0)),
             /** The ends that stand for the rest. */
             elsewhere: [
               ...new Set(
@@ -1608,16 +1671,22 @@ export function capitalShares(
           // An unproved association path does not get its own holding line,
           // but cannot make a second, known path a complete economic interest.
           const all = partition ? calculate(id, target) : reachedShare;
-          if (attributionRows.length) verifyPolicyInteractions(all);
+          if (excludedAttributions.size) verifyPolicyInteractions(all);
+          const overlapsReported = possibleReportedOverlap(all);
           const share =
             reachedShare.total.state === "berechnet" &&
-            (all.total.state === "offen" || mayIncludeAttributed(all))
+            (all.total.state === "offen" ||
+              mayIncludeAttributed(all) ||
+              overlapsReported.length > 0)
               ? { ...reachedShare, total: unsettled, open: all.open }
               : reachedShare;
           return {
             source: id,
             target,
             share,
+            ...(overlapsReported.length && {
+              possibleReportedOverlap: overlapsReported,
+            }),
             own: firstOwn(share.paths),
             deducted: false,
             indirect: isIndirect(share),
@@ -1629,8 +1698,14 @@ export function capitalShares(
     const nonDivisibleAttributed = attributionRows.filter(
       (r) => scope?.has(r.source) && scope.has(r.target),
     );
+    const reportedAggregates = reportedRows.filter(
+      (r) =>
+        (scope?.has(r.source) && scope.has(r.target)) ||
+        stakes.some((s) => s.possibleReportedOverlap?.includes(r.id)),
+    );
     return {
       stakes,
+      ...(reportedAggregates.length && { reportedAggregates }),
       ...(nonDivisibleAttributed.length && { nonDivisibleAttributed }),
       ...(ownResidual && { unknownOwners: ownResidual }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
@@ -1640,6 +1715,7 @@ export function capitalShares(
         !!partition?.residual.size ||
         !!partition?.ownResidual ||
         nonDivisibleAttributed.length > 0 ||
+        reportedAggregates.length > 0 ||
         stakes.some((s) => s.indirect),
       skipped,
     };
