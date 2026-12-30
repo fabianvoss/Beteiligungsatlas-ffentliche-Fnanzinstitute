@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { netViews } from "./views.ts";
+import { partitionEndpoint } from "./owner-partition.ts";
 import {
   add,
   capitalShares,
@@ -725,7 +726,10 @@ function indexByTarget<T extends { target: string }>(rows: T[]) {
   return index;
 }
 
-export function loadAtlas(input: unknown) {
+export function loadAtlas(
+  input: unknown,
+  options: { associationEndpoints?: "acyclic" } = {},
+) {
   const data = schema.parse(input);
   validate(data);
   const institutions = data.institutions.map((i) => ({
@@ -846,13 +850,20 @@ export function loadAtlas(input: unknown) {
   /** The Länder of its seat, none if there is no evidence for it. */
   const landsOf = (id: string) => profiles.get(id)?.lands ?? [];
   const { asOf, updated, scope, gaps, sources, coverage } = data;
+  const endpointMode =
+    options.associationEndpoints === "acyclic"
+      ? { partition: partitionEndpoint }
+      : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
-    capitalShares(connections, profile);
+    capitalShares(connections, profile, [], new Set(), endpointMode);
   const views = netViews(core);
   /** Relationships of a hidden kind do not count either. */
   const viewsWithout = (hidden: string[]) =>
     hidden.length
-      ? netViews(capitalShares(connections, profile, hidden).core)
+      ? netViews(
+          capitalShares(connections, profile, hidden, new Set(), endpointMode)
+            .core,
+        )
       : views;
   return {
     asOf,
@@ -876,7 +887,13 @@ export function loadAtlas(input: unknown) {
     /** Relationships of a hidden kind do not count either. */
     capitalNet: (id: string, hidden: string[] = []) =>
       hidden.length
-        ? capitalShares(connections, profile, hidden).capitalNet(id)
+        ? capitalShares(
+            connections,
+            profile,
+            hidden,
+            new Set(),
+            endpointMode,
+          ).capitalNet(id)
         : capitalNet(id),
   };
 }

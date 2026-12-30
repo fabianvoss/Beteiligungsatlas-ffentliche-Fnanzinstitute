@@ -41,6 +41,9 @@ export type ViewStake = {
   total: Share;
   /** The proven part. */
   known: Share;
+  /** The part of this interest retained because the Verband's holders are unknown (#190 opt-in). */
+  unknownHolders?: Share;
+  unknownHolderFactor?: Share;
   attributed: boolean;
   /** The direct holders of the target whose shares this line counts. */
   holders: string[];
@@ -67,6 +70,8 @@ export type ViewStake = {
 };
 export type NetView = {
   stakes: ViewStake[];
+  /** Unknown holders of the selected Verband itself, not a self-relation. */
+  unknownOwners?: Share;
   /** Who stands between and is left out. */
   skipped: CapitalNet["skipped"];
   /** Trägerschaften without a share. A share is open there unless none can exist. */
@@ -352,6 +357,8 @@ export function netViews(core: ShareCore) {
   }
 
   function influenceNet(id: string): NetView {
+    if (core.associationEndpoints)
+      throw Error("#190: Einfluss noch nicht freigegeben");
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<
       string,
@@ -430,6 +437,8 @@ export function netViews(core: ShareCore) {
     own: OwnPart[];
     deducted: boolean;
     kinds: RelationshipKind[];
+    unknownHolders?: Share;
+    unknownHolderFactor?: Share;
   };
   function merge(
     source: string,
@@ -439,6 +448,9 @@ export function netViews(core: ShareCore) {
     rest: string[] = [],
   ): ViewStake {
     const shares = parts.map((p) => p.share);
+    const residual = parts.filter((p) => p.unknownHolders !== undefined);
+    if (residual.length && parts.length !== 1)
+      throw Error("#190: nicht eindeutige Restzuordnung");
     const known = proven(shares.map((s) => s.known));
     const partial = rest.length > 0 || parts.some((p) => p.partial);
     const paths = shares.flatMap((s) => s.paths);
@@ -458,6 +470,10 @@ export function netViews(core: ShareCore) {
           ? unsettled
           : sum(shares.map((s) => s.total)),
       known,
+      ...(residual[0] && {
+        unknownHolders: residual[0].unknownHolders,
+        unknownHolderFactor: residual[0].unknownHolderFactor,
+      }),
       attributed: shares.some((s) => s.attributed),
       holders: unique(paths.map((p) => p.steps.at(-1)!.source)),
       indirect,
@@ -513,6 +529,10 @@ export function netViews(core: ShareCore) {
               own: s.own,
               deducted: s.deducted,
               kinds: kindsOf(s.share),
+              ...(s.unknownHolders && {
+                unknownHolders: s.unknownHolders,
+                unknownHolderFactor: s.unknownHolderFactor,
+              }),
             },
           ];
         }),
@@ -526,7 +546,9 @@ export function netViews(core: ShareCore) {
             .map((s): [string, Part] => [
               s.target,
               {
-                share: calculate(trustee ?? id, s.target),
+                share: core.associationEndpoints
+                  ? s.share
+                  : calculate(trustee ?? id, s.target),
                 trustee,
                 partial: false,
                 elsewhere: [],
@@ -565,6 +587,7 @@ export function netViews(core: ShareCore) {
     return {
       stakes,
       skipped: net.skipped,
+      ...(net.unknownOwners && { unknownOwners: net.unknownOwners }),
       supported: supportedBeside(id, known),
       differs: net.differs || stakes.some((s) => s.via.length > 0),
     };

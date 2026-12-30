@@ -1,4 +1,6 @@
 import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
+import { associationOwners } from "./association-endpoints.ts";
+import type { Band, partitionEndpoint } from "./owner-partition.ts";
 
 /** What the stakes in an institution are measured by, and the Beziehungsart that carries it. */
 export const basisKinds = {
@@ -236,6 +238,8 @@ export function capitalShares(
     id: string,
   ) => Pick<
     ProfileData,
+    | "id"
+    | "holders"
     | "kind"
     | "type"
     | "structure"
@@ -249,6 +253,10 @@ export function capitalShares(
   hidden: string[] = [],
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
+  /** Deliberately opt-in; production uses the existing net until #190 is accepted. */
+  endpointMode?: { partition: typeof partitionEndpoint },
+  /** Internal upward solver prunes only the already validated rows. */
+  rowAllowed?: (row: Connection) => boolean,
 ) {
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
@@ -480,7 +488,11 @@ export function capitalShares(
   }
   function holdings(id: string) {
     const { basis, rows } = profile(id).stakes;
-    return ends.has(id) || hidden.includes(basisKinds[basis]) ? [] : rows;
+    return ends.has(id) || hidden.includes(basisKinds[basis])
+      ? []
+      : rowAllowed
+        ? rows.filter(rowAllowed)
+        : rows;
   }
   function chains(
     source: string,
@@ -866,6 +878,58 @@ export function capitalShares(
       !isCircular(id)
     );
   }
+  /** First opt-in package only: do not claim new answers for unsupported paths. */
+  function requireAcyclicNet(id: string) {
+    if (!endpointMode) return;
+    if (hidden.length) throw Error("#190: Filter nicht freigegeben");
+    const scope = new Set([...reach(id, above), ...reach(id, below)]);
+    if ([...scope].some(isCircular))
+      throw Error("#190: Kreis nicht freigegeben");
+    if (trustees.some((r) => scope.has(r.source) || scope.has(r.target)))
+      throw Error("#190: Treuhand nicht freigegeben");
+    if (
+      [...scope].some(
+        (at) =>
+          profile(at).structure.groups.length ||
+          holdings(at).some((r) => combined(r)),
+      )
+    )
+      throw Error("#190: Zusammenfassung oder Zurechnung nicht freigegeben");
+    return scope;
+  }
+  const partitionOf = remember((id: string) => {
+    const p = profile(id);
+    if (!endpointMode || p.kind !== "Verband") return undefined;
+    const partition = endpointMode.partition(p, (r) => ({
+      share: measure(r).share,
+      proven: !openReason(r, true) && !combined(r),
+    }));
+    if (partition.status !== "partitioned")
+      throw Error("#190: ungeklärte Rundung");
+    return {
+      ids: new Set(partition.forward.map((r) => r.id)),
+      residual: partition.terminal?.factor ?? null,
+    };
+  });
+  const throughAssociation = (row: Connection) =>
+    partitionOf(row.target)?.ids.has(row.id) ?? true;
+  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
+  function scaleResult(share: ReturnType<typeof calculate>, factor: Band) {
+    const f = bandOf(factor);
+    const by = (s: Share) => (s.state === "berechnet" ? product([s, f]) : s);
+    return {
+      ...share,
+      known: by(share.known),
+      total: by(share.total),
+      direct: by(share.direct),
+      indirect: by(share.indirect),
+      paths: share.paths.map((p) => ({
+        ...p,
+        share: by(p.share),
+        plain: by(p.plain),
+      })),
+    };
+  }
   /**
    * The holders at the end of every chain above an institution and those between, nearest first.
    * A Regionalverband keeps its own holders, behind them would stand dozens of small shares.
@@ -890,9 +954,13 @@ export function capitalShares(
     const reached = new Set<string>();
     const open = new Set([id]);
     for (const at of open)
-      for (const held of below(at)) {
+      for (const held of endpointMode
+        ? investments(at)
+            .filter(throughAssociation)
+            .map((r) => r.target)
+        : below(at)) {
         reached.add(held);
-        if (!isRegional(held)) {
+        if (endpointMode || !isRegional(held)) {
           open.add(held);
           continue;
         }
@@ -1018,8 +1086,42 @@ export function capitalShares(
    * Links between them are skipped, their part remains in the shares.
    */
   function capitalNet(id: string) {
-    const { last, between } = owners(id);
-    const upwards = capitalShares(connections, profile, hidden, last);
+    const scope = requireAcyclicNet(id);
+    const allowed =
+      scope &&
+      ((row: Connection) => !scope.has(row.target) || throughAssociation(row));
+    const partition = endpointMode
+      ? associationOwners(id, above, isEnd, (at) => {
+          const found = partitionOf(at);
+          return (
+            found && {
+              holders: holdings(at)
+                .filter(throughAssociation)
+                .map((r) => r.source),
+              residual: found.residual,
+            }
+          );
+        })
+      : undefined;
+    const { last, between } = partition ?? owners(id);
+    const upwards = capitalShares(
+      connections,
+      profile,
+      hidden,
+      partition?.hard ?? last,
+      undefined,
+      allowed,
+    );
+    const downwards = allowed
+      ? capitalShares(
+          connections,
+          profile,
+          hidden,
+          new Set(),
+          undefined,
+          allowed,
+        ).calculate
+      : calculate;
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
@@ -1028,14 +1130,31 @@ export function capitalShares(
       id,
       [...last].map((source) => upwards.calculate(source, id)),
     );
-    const stakes = [
-      ...divided.map(({ share, own, deducted, isOpen }) => {
-        const { source } = share;
+    const stakes: {
+      source: string;
+      target: string;
+      share: ReturnType<typeof calculate>;
+      own: OwnPart[];
+      deducted: boolean;
+      indirect: boolean;
+      partial: boolean;
+      elsewhere: string[];
+      unknownHolders?: Share;
+      unknownHolderFactor?: Share;
+    }[] = [
+      ...divided.map(({ share: original, own, deducted, isOpen }) => {
+        const { source } = original;
+        const factor = partition?.residual.get(source);
+        const share = factor ? scaleResult(original, factor) : original;
         const all = calculate(source, id);
         return {
           source,
           target: id,
           share,
+          ...(factor && {
+            unknownHolders: share.known,
+            unknownHolderFactor: bandOf(factor),
+          }),
           own,
           deducted,
           indirect: isIndirect(share) || own.length > 0,
@@ -1048,12 +1167,24 @@ export function capitalShares(
           /** The ends that stand for the rest. */
           elsewhere: [
             ...new Set(
-              all.paths.flatMap((p) =>
-                p.steps
-                  .slice(1)
-                  .map((s) => s.source)
-                  .filter((other) => last.has(other)),
-              ),
+              all.paths
+                .filter(
+                  (p) =>
+                    !partition ||
+                    !share.paths.some(
+                      (kept) =>
+                        kept.steps.length === p.steps.length &&
+                        kept.steps.every(
+                          (step, i) => step.id === p.steps[i].id,
+                        ),
+                    ),
+                )
+                .flatMap((p) =>
+                  p.steps
+                    .slice(1)
+                    .map((s) => s.source)
+                    .filter((other) => last.has(other)),
+                ),
             ),
           ],
         };
@@ -1061,7 +1192,15 @@ export function capitalShares(
       ...reached
         .filter((other) => !isLink(other))
         .map((target) => {
-          const share = calculate(id, target);
+          const reachedShare = downwards(id, target);
+          // An unproved association path does not get its own holding line,
+          // but cannot make a second, known path a complete economic interest.
+          const all = partition ? calculate(id, target) : reachedShare;
+          const share =
+            reachedShare.total.state === "berechnet" &&
+            all.total.state === "offen"
+              ? { ...reachedShare, total: unsettled, open: all.open }
+              : reachedShare;
           return {
             source: id,
             target,
@@ -1076,10 +1215,15 @@ export function capitalShares(
     ];
     return {
       stakes,
+      ...(partition?.ownResidual && {
+        unknownOwners: bandOf(partition.ownResidual),
+      }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
       differs:
         between.size > 0 ||
         skipped.below.length > 0 ||
+        !!partition?.residual.size ||
+        !!partition?.ownResidual ||
         stakes.some((s) => s.indirect),
       skipped,
     };
@@ -1094,6 +1238,7 @@ export function capitalShares(
     trustees,
     calculate,
     capitalNet,
+    ...(endpointMode && { associationEndpoints: true as const }),
     wholeShare: wholly,
     sponsorships: connections.filter((r) =>
       r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
