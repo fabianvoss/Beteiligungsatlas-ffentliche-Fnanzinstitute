@@ -1,0 +1,92 @@
+name: Diagnose öffentliche Kamera #178 #202
+on:
+  push:
+    branches: [dot/verify-178-202-public]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    container: ${{ matrix.project == 'iPhone' && 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199' || null }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 6ce26d3b3616c018b14c06f6f05a8bbf53414fae
+      - run: |
+          test "$(git rev-parse HEAD)" = "6ce26d3b3616c018b14c06f6f05a8bbf53414fae"
+          test "$(git rev-parse HEAD^{tree})" = "dc57981d39d90833e1f3df6546db1fb136a685a7"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.project != 'iPhone'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: matrix.project == 'iPhone'
+        run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - run: |
+          cat > tests/diagnose-178-202.spec.ts <<'EOF'
+          import {test, expect} from "@playwright/test";
+          import {pathToFileURL} from "node:url";
+          import {back, freeze, installClock, net, openWay, phone, settled, title, wayResult, onWay} from "./controls.ts";
+          const url = pathToFileURL("dist/index.html").href;
+          const chooseWay = async (page) => {
+            await page.setViewportSize(phone(page) ? {width:375,height:812} : {width:1264,height:585});
+            await installClock(page);
+            await page.emulateMedia({reducedMotion:"no-preference"});
+            await page.goto(url);
+            await openWay(page,"Vermögen","Brandkasse Hannover","VöV Rück");
+            await expect(wayResult(page)).toBeVisible();
+            await expect(onWay(page)).toHaveCount(8);
+          };
+          const isLeft = async page => {
+            await expect(title(page)).toHaveText("Beziehungsnetz");
+            await expect(wayResult(page)).toHaveCount(0);
+            await expect(net(page).locator('[aria-pressed="true"]')).toHaveCount(0);
+          };
+          test("Weg: zweimal zurück, keine Auswahl", async ({page}) => {
+            await chooseWay(page);
+            await back(page).click();
+            await settled(page);
+            await expect(title(page)).toHaveText("Brandkasse Hannover");
+            await expect(wayResult(page)).toHaveCount(0);
+            await back(page).click();
+            await settled(page);
+            await isLeft(page);
+          });
+          test("Weg: Kreuz löst Auswahl", async ({page}) => {
+            await chooseWay(page);
+            await page.getByRole("button",{name:"Auswahl aufheben"}).click();
+            await settled(page);
+            await isLeft(page);
+          });
+          for (const ms of [0,250])
+            test("Weg: Drehung während Rückkehr "+ms+" ms", async ({page}) => {
+              await chooseWay(page);
+              await freeze(page);
+              await page.getByRole("button",{name:/zur Startansicht$/}).click();
+              if(ms) await page.clock.runFor(ms);
+              const before=page.viewportSize()!;
+              await page.setViewportSize({width:before.height,height:before.width});
+              console.log("ROTATION",ms, before,page.viewportSize());
+              await page.clock.runFor(2000);
+              await page.clock.resume();
+              await settled(page);
+              await isLeft(page);
+            });
+          EOF
+          pnpm exec playwright test tests/diagnose-178-202.spec.ts --project="${{ matrix.project }}" --workers=1 --reporter=list
+        env:
+          WEBKIT: "1"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: failure()
+        with:
+          name: diagnose-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
