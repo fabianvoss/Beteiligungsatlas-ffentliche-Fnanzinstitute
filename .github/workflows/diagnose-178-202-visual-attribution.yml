@@ -7,7 +7,7 @@ permissions:
 jobs:
   affected:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --user 1001
@@ -29,63 +29,55 @@ jobs:
       - run: |
           cat >> tests/same-picture/page.ts <<'EOF'
           
-          // Diagnostic only. Source modules and official scenarios are unmodified.
-          window.compare = (unit, names) => {
-            const target = unit.setting.pace === 90 ? "Gemeinde Hollern-Twielenfleth noch einmal" : "NORD/LB noch einmal";
-            const stages = [window.base, window.branch, window.base].map((side,i)=>new Stage(side,window.sprites[i===1?1:0],unit.setting));
-            const trace = stages.map(()=>[]);
-            let step = "";
-            stages.forEach((stage,i)=>{
-              const nets = stage.picture.nets;
-              const run = nets.netOf;
-              let lastInput;
-              nets.netOf=function(chosen,recorded,sky,screen){
-                const prior=this.last;
-                const input={id:chosen.id,foot:chosen.foot,left:!!chosen.left,way:chosen.way?.length??0,width:screen.width,height:screen.height};
-                const result=run.call(this,chosen,recorded,sky,screen);
-                const reuse=result===prior;
-                trace[i].push({step,input,prior:lastInput,reuse,priorLeft:prior?.left,outputCircle:[...result.circle.entries()].slice(0,2)});
-                if(!reuse) lastInput=input;
-                return result;
-              };
-            });
-            const steps=stages.map(stage=>play(stage,unit));
-            const outcome={steps:0,pictures:0,names:0,changes:[]};
-            const snap=(stage)=>{
-              const {scene,picture}=stage;
-              const shown=stage.way(scene.focus,unit.view);
-              const own=scene.lines.filter(l=>l.own);
-              const expected=shown?.way?.lines??[];
-              const ids=new Set(expected.flatMap(l=>[l.source,l.target]));
-              return {focus:scene.focus,foot:scene.foot,away:scene.away,unnamed:scene.unnamed,expected:expected.map(l=>l.id),own:own.map(l=>({id:l.line.id,from:l.from,to:l.to,hit:picture.hit({x:(l.box.left+l.box.right)/2,y:(l.box.top+l.box.bottom)/2})?.line?.id})),stations:scene.institutions.filter(i=>ids.has(i.id)).map(i=>({id:i.id,symbol:i.symbol,name:!!i.name,x:i.x,y:i.y,hit:picture.hit(i)?.institution}))};
+          // Diagnostic only: replay full six affected scenarios against baseline with exact
+          // stale-left cache invalidation; official visual comparison is not redefined.
+          window.compare=(unit,names)=>{
+            const stages=[window.base,window.branch].map((side,i)=>new Stage(side,window.sprites[i],unit.setting));
+            const target=unit.setting.pace===90?"Gemeinde Hollern-Twielenfleth noch einmal":"NORD/LB noch einmal";
+            const old=stages[0].picture.nets;
+            const run=old.netOf;
+            const records=new WeakMap();
+            const invalidations=[];
+            let step="",index=0;
+            old.netOf=function(chosen,recorded,sky,screen){
+              const prior=this.last;
+              const input={id:chosen.id,foot:chosen.foot,left:!!chosen.left,way:chosen.way?.length??0,width:screen.width,height:screen.height};
+              const priorInput=prior&&records.get(prior);
+              const key=[screen.width,screen.height,chosen.id,chosen.own.map(l=>l.id+l.name).join()].join(" ");
+              // Identical predicate to old reuse, but invalidate only the recorded left cache.
+              if(chosen.way&&!chosen.left&&prior?.key===key&&prior.recorded===recorded&&priorInput?.left){
+                invalidations.push({index,step,prior:priorInput,input});
+                this.last=undefined;
+              }
+              const result=run.call(this,chosen,recorded,sky,screen);
+              if(!records.has(result)) records.set(result,input);
+              return result;
             };
-            let first;
+            const steps=stages.map(stage=>play(stage,unit));
+            const outcome={steps:0,pictures:0,names:0,changes:[],trace:undefined};
+            let postSteps=0,postPictures=0,atTarget=false,first;
+            const differences=[];
             for(;;){
               const values=steps.map(s=>s.next().value);
-              if(!values[0]) break;
-              step=values[0][0];
-              if(values.some(v=>!v||v[0]!==step)) throw Error("scenario diverged before target "+step);
-              if(step===target) {
-                // Counterfactual only: discard stale cache on old side, no source changes.
-                stages[2].picture.nets.last=undefined;
+              if(!values[0]&&!values[1]) break;
+              if(!values[0]||!values[1]||values[0][0]!==values[1][0]){
+                const found={entry:"Ablauf",first:[String(values[0]?.[0])+" → "+String(values[1]?.[0])],step:values[0]?.[0]??values[1]?.[0]};
+                differences.push(found);first??=found;break;
               }
+              step=values[0][0];index++;
               const entries=stages.map((stage,i)=>{stage.enter();return stage.play(values[i])});
+              const frames=entries[0].filter(x=>x.kind==="Bild").length;
               outcome.steps++;
-              outcome.pictures+=entries[0].filter(x=>x.kind==="Bild").length;
+              outcome.pictures+=frames;
               const diff=difference(entries[0],entries[1],stages[0].who);
-              if(diff&&!first) first={...diff,step};
-              if(step===target){
-                const oracle=difference(entries[2],entries[1],stages[0].who);
-                const summary=stages.map(snap);
-                const geometry=difference(entries[2].filter(x=>x.kind==="Szene"||x.kind==="Treffer"),entries[1].filter(x=>x.kind==="Szene"||x.kind==="Treffer"),stages[0].who);
-                const brief=trace.map(t=>t.filter(x=>x.step===target||x.step==="zurück"||x.step==="auf dem Weg etwas höher").slice(-8));
-                const info={target,first,oracle,geometry,trace:brief,summary};
-                outcome.found={...first,first:[...first.first,"DIAG "+JSON.stringify(info)]};
-                break;
-              }
+              if(diff){const found={...diff,step,index};differences.push(found);first??=found;}
+              if(atTarget){postSteps++;postPictures+=frames;}
+              if(step===target)atTarget=true;
             }
             stages.forEach(s=>s.picture.destroy());
-            if(!outcome.found) throw Error("target not reached: "+target);
+            if(!atTarget||!invalidations.some(x=>x.step===target))throw Error("expected invalidation absent: "+target);
+            outcome.found=first;
+            outcome.trace={target,totalSteps:outcome.steps,totalFrames:outcome.pictures,postSteps,postPictures,invalidations,differences:differences.slice(0,20),differenceCount:differences.length};
             return outcome;
           };
           
@@ -98,7 +90,10 @@ jobs:
           const old="words.every((word) => nameOf(unit).includes(word)),";
           const fresh='unit.view !== "direct" && words.every((word) => nameOf(unit).includes(word)),';
           if(text.split(old).length!==2) throw Error("unexpected original filter");
-          fs.writeFileSync(p,text.replace(old,fresh));
+          const replaced=text.replace(old,fresh);
+          const marker="if (!outcome.pictures)";
+          if(replaced.split(marker).length!==2) throw Error("unexpected original result marker");
+          fs.writeFileSync(p,replaced.replace(marker,"console.log(\"CONTINUATION\", JSON.stringify(outcome.trace));\n      "+marker));
           JS
           git diff --exit-code HEAD -- src data tests/same-picture/scenarios.ts
           pnpm vergleich --all --base 00fe882e8c688f28a8470ca29ddec8871d4e7746 Bewegung '393×566' '1093 Institutionen'
