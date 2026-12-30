@@ -10,7 +10,7 @@ import { atlas } from "../src/model.ts";
 import { Skies, type OpenSky } from "../src/open-sky.ts";
 import { overlaps, square } from "../src/point.ts";
 import { symbolFrom, symbolFull } from "../src/sizes.ts";
-import { graph, grown } from "./graphs.ts";
+import { graph, stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
@@ -33,9 +33,10 @@ const told = (sky: OpenSky) => {
   };
 };
 
+const stress = stressGraph(atlas.graph, 2000);
 for (const [stock, net] of [
   ["heute", atlas.graph],
-  ["2.000 Institutionen", grown(atlas.graph, 2000)],
+  [`${stress.institutions.length} Institutionen`, stress],
 ] as const)
   for (const [format, screen] of [
     ["Handy", phone],

@@ -11,7 +11,7 @@ import { atlas } from "../src/model.ts";
 import { Skies } from "../src/open-sky.ts";
 import { hubDegree, symbolFull } from "../src/sizes.ts";
 import { placeTexts, type Memory, type Want } from "../src/texts.ts";
-import { grown } from "./graphs.ts";
+import { stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const formats = {
@@ -28,9 +28,10 @@ const known = [
   "zv-vereinigte-sparkasse-im-maerkischen-kreis",
 ];
 
+const stress = stressGraph(atlas.graph, 2000);
 const stocks = [
   ["heute", atlas.graph],
-  ["2.000 Institutionen", grown(atlas.graph, 2000)],
+  [`${stress.institutions.length} Institutionen`, stress],
 ] as [string, typeof atlas.graph][];
 const other = process.env.BESTAND;
 if (other) {

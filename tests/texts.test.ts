@@ -19,7 +19,7 @@ import {
   type Placed,
   type Want,
 } from "../src/texts.ts";
-import { graph, grown } from "./graphs.ts";
+import { graph, stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
@@ -189,11 +189,12 @@ function clear(
 /** Who got something first, which also settles what is drawn first. */
 const order = ({ symbols, labels }: Placed) => [[...symbols], [...labels]];
 
+const stress = stressGraph(atlas.graph, 2000);
 for (const [format, screen] of Object.entries(screens)) {
   const stocks = {
     "Himmel, heute": () => skies(atlas.graph, screen),
-    "Himmel, 2.000 Institutionen": () =>
-      skies(grown(atlas.graph, 2000), screen),
+    [`Himmel, ${stress.institutions.length} Institutionen`]: () =>
+      skies(stress, screen),
     "Netze und ein Weg": () => nets(screen),
   };
   for (const [stock, all] of Object.entries(stocks))

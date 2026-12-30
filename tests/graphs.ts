@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import type { Graph, Institution } from "../src/atlas.ts";
 
 /** A made-up net of these institutions and links. */
@@ -57,4 +58,19 @@ export function grown(base: Graph, to: number): Graph {
     });
   }
   return { institutions, relationships };
+}
+
+/** Distinct stress sizes even once the recorded net exceeds the old fixtures. */
+export function stressCount(length: number, floor: 1500 | 2000) {
+  return Math.max(floor, Math.ceil(length * (floor === 1500 ? 1.25 : 1.5)));
+}
+
+/** The stress net really has the requested number of different institutions. */
+export function stressGraph(base: Graph, floor: 1500 | 2000): Graph {
+  const count = stressCount(base.institutions.length, floor);
+  const net = grown(base, count);
+  assert.ok(count > base.institutions.length);
+  assert.equal(net.institutions.length, count);
+  assert.equal(new Set(net.institutions.map(({ id }) => id)).size, count);
+  return net;
 }
