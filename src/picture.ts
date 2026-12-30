@@ -811,9 +811,17 @@ export class Picture {
               : share && "share";
       /** On which side of its symbol the name stands on the way. */
       const beside = active.way?.sides.get(id);
+      const opening = active.clouds?.opens.get(id);
+      const nameReady = !opening || z + 1e-6 >= opening.name;
+      const signReady = !opening || z + 1e-6 >= opening.sign;
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
-        morph === 1 && (own ? z >= active.roomy - 1e-6 : z >= 1 && clear > 0.5);
+        morph === 1 &&
+        (opening
+          ? nameReady
+          : own
+            ? z >= active.roomy - 1e-6
+            : z >= 1 && clear > 0.5);
       return {
         id,
         x,
@@ -822,13 +830,14 @@ export class Picture {
         degree: sky.degree(id),
         role,
         size:
-          alpha <= 0.2 || (stars && !own)
+          alpha <= 0.2 || (stars && !own) || !signReady
             ? 0
             : role === "chosen"
               ? large
               : small,
         // Around a selection, only what one looks at is told.
-        name: alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
+        name:
+          nameReady && alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
         rows:
           beside !== undefined
             ? []
@@ -838,7 +847,7 @@ export class Picture {
                   ? active.figures.get(id)
                   : share && [share],
               ),
-        first: beside,
+        first: beside ?? (opening ? 2 : undefined),
         promised: certain ? (beside ?? 2) : undefined,
         sides: this.sidesFor(active, item, focus!, morph),
       };

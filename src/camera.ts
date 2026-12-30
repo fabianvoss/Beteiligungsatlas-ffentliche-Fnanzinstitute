@@ -108,12 +108,13 @@ export function standing(
 
 /** From where one sees a selection as it opens, or from another zoom. */
 function detail({ sky, net }: Terrain, k = net!.opens): Camera {
-  const { id, k0, way } = net!;
+  const { id, k0, way, clouds } = net!;
   const { x, y } = sky.places.get(id)!;
-  if (!way) return { x, y, k };
+  const middle = way?.middle ?? clouds?.middle;
+  if (!middle) return { x, y, k };
   // While it folds into the sky, its middle comes to the selection.
   const w = morphAt(k, sky) / k0;
-  return { x: x + way.middle.x * w, y: y + way.middle.y * w, k };
+  return { x: x + middle.x * w, y: y + middle.y * w, k };
 }
 
 function limit(k: number, { sky, net }: Terrain) {
@@ -471,7 +472,7 @@ export class Journey {
     }
     this.camera = { x, y, k };
     if (!now) return told;
-    const { opens, way, extent } = now;
+    const { opens, way, clouds, extent } = now;
     const pull = (target: Point, t: number) => {
       x = mix(x, target.x, clamp(t));
       y = mix(y, target.y, clamp(t));
@@ -481,7 +482,8 @@ export class Journey {
       Math.log(k / start) / (Math.log(end / start) || 1);
     if (k < camera.k) {
       // Zooming out first ends with the whole way in the middle.
-      if (way && k >= opens) pull(detail(t, k), part(camera.k, opens));
+      if ((way || clouds) && k >= opens)
+        pull(detail(t, k), part(camera.k, opens));
       else {
         // Then with the whole sky, but not before the net folds back into it.
         const start = Math.min(camera.k, sky.fit * sky.zooms.net);
