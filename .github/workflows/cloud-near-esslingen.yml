@@ -1,0 +1,124 @@
+name: Cloud actual Chromium Esslingen marker diagnosis (never merge)
+on:
+  push:
+    branches: [dot/verify-199-near-esslingen-diagnose]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Mobil]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=e69cca80f3f7ec4580b50129b0423b3536ba8bb4
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 7f553ad260fe975175031b39be9a14b19caedd9f
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Read-only actual Chromium mobile Esslingen marker rejection
+        shell: bash
+        run: |
+          cat >> tests/picture-observer.ts <<'EOF'
+          import type {Measure} from "../src/open-sky.ts";
+          import {reserveCloudFigures} from "../src/texts.ts";
+          import {hit as realHit} from "../src/touch.ts";
+          import {center,overlaps,square} from "../src/point.ts";
+          import {figureText} from "../src/lines.ts";
+          declare global {interface Window {atlasNearDiagnose?:()=>unknown}}
+          window.atlasNearDiagnose=()=>{
+            const instance=live as unknown as {last:Frame,text:Measure};
+            const final=instance.last,frame={...final,figures:final.figures.filter(f=>!f.marker)},selection=frame.selection!;
+            const id="kreissparkasse-esslingen-nuertingen",item=frame.items.find(i=>i.id===id)!,label=frame.labels.get(item);
+            const old=sceneOf(frame).lines;
+            const robust=(f:Frame,t:typeof old[number])=>{
+              const mid=center(t.box),p={x:Math.round(mid.x),y:Math.round(mid.y)};
+              const exact=(q:Point)=>{const h=realHit(f,q);return !!h&&"line" in h&&h.line===t.line;};
+              for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)if(!exact({x:p.x+x,y:p.y+y}))return false;
+              if(t.figure)return true;
+              const dx=t.to.x-t.from.x,dy=t.to.y-t.from.y,d=Math.hypot(dx,dy);
+              for(let n=-7;n<=7;n++)if(!exact({x:Math.round(p.x+dx/d*n),y:Math.round(p.y+dy/d*n)}))return false;
+              return true;
+            };
+            const protectedTargets=old.flatMap(t=>{const p=center(t.box),h=realHit(frame,p);return h&&"line" in h&&h.line===t.line?[{t,p,robust:robust(frame,t)}]:[]});
+            const given=new Set(old.map(t=>t.line));
+            const candidates=frame.open.flatMap(o=>{
+              if(!o.own||given.has(o.line))return [];
+              const other=o.line.source===selection.id?o.line.target:o.line.source,opens=selection.clouds!.opens.get(other),i=frame.items.find(i=>i.id===other);
+              if(!opens||!i||!frame.symbols.has(i)||frame.camera.k/selection.k0+1e-6<opens.sign||i.x<0||i.x>frame.screen.width||i.y<0||i.y>frame.screen.height-frame.screen.foot)return [];
+              const label=frame.labels.get(i);if(!label)return [];
+              return [{line:o.line,label,text:o.line.value?figureText(o.line):o.line.kind}];
+            });
+            const attempts:unknown[]=[];
+            const result=reserveCloudFigures(frame,instance.text,candidates,protectedTargets.map(t=>t.p),figures=>{
+              const next={...frame,figures:[...frame.figures,...figures]},after=new Map(sceneOf(next).lines.map(t=>[t.line,t]));
+              const problems=protectedTargets.flatMap(old=>{
+                const n=after.get(old.t.line),p=n&&center(n.box),h=p&&realHit(next,p);
+                if(!n||!p||!h||!("line" in h)||h.line!==old.t.line)return [{id:old.t.line.id,reason:"missing",old:old.p}];
+                const moved=Math.hypot(p.x-old.p.x,p.y-old.p.y)>1e-6;
+                if((old.robust||moved)&&!robust(next,n))return [{id:old.t.line.id,reason:"degraded",old:old.p,new:p,moved,oldRobust:old.robust}];
+                return [];
+              });
+              const markersGood=figures.every(f=>{const t=after.get(f.line);return !!t&&robust(next,t)});
+              attempts.push({candidate:figures.at(-1),problems,markersGood,regenerated:after.size});return problems.length===0&&markersGood;
+            });
+            return {screen:frame.screen,item,label,symbol:frame.symbols.has(item),actual:frame.open.find(o=>o.line.id==="kreissparkasse-esslingen-nuertingen-mitglied-svbw"),opens:selection.clouds?.opens.get(id),zoom:final.camera.k/selection.k0,oldExact:protectedTargets.length,oldRobust:protectedTargets.filter(t=>t.robust).length,candidates:candidates.map(r=>({line:r.line.id,label:r.label,text:r.text,width:instance.text.row({text:r.text})+6})),actualMarkers:final.figures.filter(f=>f.marker),attempts,result};
+          };
+          EOF
+          cat > tests/cloud-near-diagnose.spec.ts <<'EOF'
+          import {test,expect} from "@playwright/test";
+          import {observedUrl} from "./observed-url.ts";
+          import {choose,settled} from "./controls.ts";
+          test("Actual mobile Esslingen near marker rejection",async({page})=>{
+            await page.setViewportSize({width:393,height:663});await page.emulateMedia({reducedMotion:"reduce"});await page.goto(await observedUrl());await page.evaluate(()=>document.fonts.ready);
+            await choose(page,"SVBW");
+            await page.evaluate(()=>{const p=window.atlasPicture!,a=p.look("kreissparkasse-esslingen-nuertingen")!,f=p.frame()!;p.move(1e6,a,{x:f.screen.width/2,y:(f.screen.height-f.screen.foot)/2})});await settled(page);
+            const proof=await page.evaluate(()=>window.atlasNearDiagnose!());console.log("ATLAS_NEAR_DIAG "+JSON.stringify(proof));expect(proof).toBeTruthy();
+          });
+          EOF
+      - run: pnpm build
+      - run: pnpm exec playwright test cloud-near-diagnose.spec --project=${{ matrix.project }} --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
