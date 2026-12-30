@@ -10,8 +10,11 @@ import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
 import { hubDegree } from "../src/sizes.ts";
-import { gap, type Point, type Rect } from "../src/point.ts";
+import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
+import type { Frame } from "../src/frame.ts";
+import { figureText } from "../src/lines.ts";
+import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
 import {
@@ -239,6 +242,224 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /** Strict opening geometry of the two historical Desktop OEV cases. */
+    physicalWay(id: string, target: string, expected: WayIdentity) {
+      if (width !== 1264 || height !== 418 || count !== undefined)
+        throw Error("Physical way requires the actual Desktop frame");
+      const sight = sightNets(id, [])?.assets;
+      const route = sight?.net.lines.find(
+        (line) => line.source === id && line.target === target,
+      );
+      if (
+        !sight ||
+        !route?.steps ||
+        !matchesSteps(route.steps, expected.expectedSteps)
+      )
+        throw Error("Physical way differs from manifest steps");
+      const foot = 79 + (route.stake?.elsewhere.length ? 19 : 0);
+      const lines = stepLines(route.steps);
+      const members = new Set(
+        route.steps.flatMap((step) => [step.from, step.to]),
+      );
+      const strokes: Stroke[] = [];
+      const bottom = below.getContext("2d")!;
+      const top = above.getContext("2d")!;
+      const original = {
+        clearRect: bottom.clearRect,
+        beginPath: bottom.beginPath,
+        moveTo: bottom.moveTo,
+        lineTo: bottom.lineTo,
+        stroke: bottom.stroke,
+      };
+      let path: Point[] = [];
+      bottom.clearRect = function (...args) {
+        strokes.length = 0;
+        original.clearRect.apply(this, args);
+      };
+      bottom.beginPath = function () {
+        path = [];
+        original.beginPath.call(this);
+      };
+      bottom.moveTo = function (x, y) {
+        path.push({ x, y });
+        original.moveTo.call(this, x, y);
+      };
+      bottom.lineTo = function (x, y) {
+        path.push({ x, y });
+        original.lineTo.call(this, x, y);
+      };
+      bottom.stroke = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        if (!args.length && path.length === 2 && this.globalAlpha > 0)
+          strokes.push({ from: path[0], to: path[1], width: this.lineWidth });
+        Reflect.apply(original.stroke, this, args);
+      } as typeof bottom.stroke;
+      type Tile = { kind: string; symbol: boolean };
+      let painted = new Map<string, (Tile & { diameter: number })[]>();
+      const topOriginal = {
+        clearRect: top.clearRect,
+        drawImage: top.drawImage,
+      };
+      const tiles = new Map<HTMLCanvasElement, Tile>();
+      for (const [kind, tile] of sprites.stars)
+        tiles.set(tile, { kind, symbol: false });
+      for (const [kind, tile] of sprites.symbols)
+        tiles.set(tile, { kind, symbol: true });
+      const pixelKey = (p: Point) => [p.x, p.y].map((n) => n.toFixed(3)).join();
+      top.clearRect = function (...args) {
+        painted = new Map();
+        topOriginal.clearRect.apply(this, args);
+      };
+      top.drawImage = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        const tile = tiles.get(args[0] as HTMLCanvasElement);
+        if (args.length === 5 && tile && this.globalAlpha > 0.3) {
+          const [, x, y, w, h] = args as [
+            HTMLCanvasElement,
+            number,
+            number,
+            number,
+            number,
+          ];
+          const key = pixelKey({ x: x + w / 2, y: y + h / 2 });
+          const at = painted.get(key) ?? [];
+          at.push({ ...tile, diameter: w });
+          painted.set(key, at);
+        }
+        Reflect.apply(topOriginal.drawImage, this, args);
+      } as typeof top.drawImage;
+      try {
+        // This revision has no destination field on Shown.way. The real way is
+        // opened with its exact source, opposite endpoint and ordered steps.
+        rest(() =>
+          picture.show(
+            {
+              recorded,
+              focus: id,
+              own: calculatedLines(sight.net),
+              calculated: true,
+              way: { lines, foot },
+            },
+            "home",
+          ),
+        );
+      } finally {
+        Object.assign(bottom, original);
+        Object.assign(top, topOriginal);
+      }
+      const frame = (picture as unknown as { last: Frame }).last;
+      const errors = flaws(foot);
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const hitId = (p: Point) => {
+        const hit = picture.hit(p);
+        return (
+          hit &&
+          ("institution" in hit
+            ? "institution:" + hit.institution
+            : "line:" + hit.line.id)
+        );
+      };
+      const exact = (p: Point, want: string) =>
+        [hitId(p), hitId(rounded(p))].every((h) => h === want);
+      const normalizeName = (name: string) => name.replace(/[\s\u00ad-]/g, "");
+      const places = scene.institutions.filter((station) =>
+        members.has(station.id),
+      );
+      for (const member of members) {
+        const place = places.find((p) => p.id === member);
+        if (!place) {
+          errors.push("missing station:" + member);
+          continue;
+        }
+        const { x, y } = rounded(place);
+        const inside = x >= 0 && y >= 0 && x < width && y < height - foot;
+        const tile = painted
+          .get(pixelKey(place))
+          ?.find(
+            (t) =>
+              t.symbol === place.symbol &&
+              t.kind === frame.institutions.get(member)?.kind &&
+              t.diameter > 0,
+          );
+        if (
+          place.pale ||
+          !tile ||
+          !inside ||
+          !top.getImageData(x, y, 1, 1).data[3] ||
+          !exact(place, "institution:" + member)
+        )
+          errors.push("station not actually drawn/tappable:" + member);
+        if (
+          place.x < 16 ||
+          place.y < 16 ||
+          place.x > width - 16 ||
+          place.y > height - foot - 16
+        )
+          errors.push("rim:" + member);
+        const name = place.name;
+        if (
+          (member === id || member === target) &&
+          (!place.symbol ||
+            !name ||
+            normalizeName(name.lines.join("")) !==
+              normalizeName(short.get(member)!))
+        )
+          errors.push("endpoint:" + member);
+        if (name && !exact(center(name), "institution:" + member))
+          errors.push("name target:" + member);
+      }
+      const visible = { left: 0, top: 0, right: width, bottom: height - foot };
+      const masked = [
+        ...frame.labels.values(),
+        ...frame.figures,
+        ...places.map((p) => square(p, p.symbol ? p.size / 2 : 9)),
+      ];
+      for (const line of lines) {
+        const open = frame.open.find((o) => o.own && o.line === line);
+        if (!open) {
+          errors.push("missing line:" + line.id);
+          continue;
+        }
+        const stroke = strokes.find(
+          (s) => gap(s.from, open.from) < 1e-6 && gap(s.to, open.to) < 1e-6,
+        );
+        if (!stroke || visibleLength(stroke, visible, masked) <= 1e-6)
+          errors.push("line not individually visible:" + line.id);
+        const drawn = scene.lines.find((l) => l.own && l.line === line);
+        if (!drawn || !exact(center(drawn.box), "line:" + line.id))
+          errors.push("line target:" + line.id);
+        const figure = frame.figures.find((f) => f.line === line);
+        if (line.value && (!drawn?.figure || figure?.text !== figureText(line)))
+          errors.push("exact figure:" + line.id);
+        if (open.from.x >= open.to.x) errors.push("route order:" + line.id);
+        if (stroke)
+          for (const foreign of foreignStations(
+            stroke,
+            line.source,
+            line.target,
+            places,
+          ))
+            errors.push("foreign station on " + line.id + ":" + foreign);
+        for (const [member, name] of frame.labels)
+          if (
+            members.has(member.id) &&
+            !touches(line, member.id) &&
+            within(open.from, open.to, name)
+          )
+            errors.push("foreign name on " + line.id + ":" + member.id);
+        for (const f of frame.figures)
+          if (f.line !== line && within(open.from, open.to, f))
+            errors.push("foreign figure on " + line.id + ":" + f.line.id);
+      }
+      return { members: places.length, lines: lines.length, errors };
     },
     /**
      * Every way that opens from the nets of these institutions. Between the
