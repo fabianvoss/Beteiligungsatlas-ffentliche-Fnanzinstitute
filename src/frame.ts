@@ -27,7 +27,7 @@ export type Shown = {
    * A way between the focus and one of its neighbors stands in the net: its
    * steps, and how much of the picture the result below covers.
    */
-  way?: { lines: Line[]; foot: number };
+  way?: { lines: Line[]; foot: number; destination?: string };
 };
 
 /** A line of small text under a name, a figure if it belongs to a line. */
