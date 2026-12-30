@@ -1,0 +1,12 @@
+2026-12-30T09:44:15.1326838Z [36;1mCANDIDATE=ef2a77c143e13936c2ee639bfbfd9d4961f01e74[0m
+2026-12-30T09:44:15.1327440Z [36;1mgit fetch --depth=1 origin "$CANDIDATE"[0m
+2026-12-30T09:44:15.1328016Z [36;1mtest "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"[0m
+2026-12-30T09:44:15.1329029Z [36;1mtest "$(git rev-parse "$CANDIDATE^{tree}")" = e50d5bc7abda6a507bfa305cc6aac3032d922a68[0m
+2026-12-30T09:44:15.1330070Z [36;1mgit ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do[0m
+2026-12-30T09:44:15.1331863Z [36;1m  git show "$CANDIDATE:$path" > "$path"[0m
+2026-12-30T09:44:15.1332529Z [36;1m  test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"[0m
+2026-12-30T09:44:15.1338764Z [36;1mnode --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'[0m
+2026-12-30T09:44:15.2042535Z + CANDIDATE=ef2a77c143e13936c2ee639bfbfd9d4961f01e74
+2026-12-30T09:44:17.8652647Z + node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+2026-12-30T09:44:18.4340657Z ATLAS_GRAPH 2197 3350 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+2026-12-30T09:44:21.3205690Z ##[error]Process completed with exit code 1.

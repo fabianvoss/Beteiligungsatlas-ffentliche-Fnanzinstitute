@@ -1,0 +1,84 @@
+Exact source ef2a77c143e13936c2ee639bfbfd9d4961f01e74 tree e50d5bc7abda6a507bfa305cc6aac3032d922a68
+Immutable stock ec99: 2197 institutions/3350 recorded relations, all original guards. Native 36/36 disjoint primary jobs, 18/18 exact positive measured cells, 3874/3874 own lines, 3878 actual inverse grip restores zero resets, 181 marker audits no missing/degraded/newly-wholly-hidden. All opening center hits/real Canvas lines exact (mathematical positive visible segment; not per-line raster contrast). Device-specific prior weak48 exact rerun, no new IDs. Exact run partition first DM52721034489, iPhone first52721586180, Desktop rest52722263782, Mobil rest52722482869, iPhone rest corrected52724339772, weak corrected52724388982. Setup reds 52723729124 and52723974262: matrix regex removed WEBKIT and manifest env; iPhone project not found (0 actual tests), Mobile weak green empty manifest not proof. Only env restored to exact prior; no source/test/timeout changed. Raw red representative job163175665125 preserved.
+Remaining 64 cells/8841 own IDs, exact manifest rotation-and-canonical-manifest.jsonl, 93 jobs. No global proof/acceptance yet. Separate ordinary Straubing #159 pre-existing blocker; current native fluidity imperfect (Mobile zoom p95~67ms, drag~133ms; iPhone zoom p95~133ms, drag145–152ms), exact current same-run earlier improvement. Parent approved one narrowly causal transparent background tapping hit-first optimization only after this checkpoint.
+
+{
+  "counts": {
+    "Mobil": {
+      "pass": 1388,
+      "restored": 1391,
+      "markers": 66,
+      "audits": 66
+    },
+    "Desktop": {
+      "pass": 1098,
+      "restored": 1098,
+      "markers": 49,
+      "audits": 49
+    },
+    "iPhone": {
+      "pass": 1388,
+      "restored": 1389,
+      "markers": 66,
+      "audits": 66
+    }
+  },
+  "weak": {
+    "Mobil": [
+      "gemeinde-emmingen-liptingen-sparkasse-engen-gottmadingen",
+      "gemeinde-gailingen-am-hochrhein-sparkasse-engen-gottmadingen",
+      "gemeinde-guetenbach-sparkasse-schwarzwald-baar",
+      "gemeinde-heddesheim-sparkasse-rhein-neckar-nord",
+      "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+      "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+      "gemeinde-kirchzarten-sparkasse-hochschwarzwald",
+      "gemeinde-limbach-sparkasse-neckartal-odenwald",
+      "gemeinde-lottstetten-sparkasse-hochrhein",
+      "gemeinde-marxzell-sparkasse-karlsruhe",
+      "gemeinde-reichenau-bezirkssparkasse-reichenau",
+      "gemeinde-rheinmuenster-sparkasse-buehl",
+      "gemeinde-rust-sparkasse-offenburg-ortenau",
+      "gemeinde-schwanau-sparkasse-offenburg-ortenau",
+      "gemeinde-sinzheim-sparkasse-buehl",
+      "gemeinde-st-leon-rot-sparkasse-heidelberg",
+      "gemeinde-st-maergen-sparkasse-hochschwarzwald",
+      "gemeinde-st-peter-sparkasse-hochschwarzwald",
+      "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+      "gemeinde-umkirch-sparkasse-freiburg-noerdlicher-breisgau",
+      "gemeinde-utzenfeld-sparkasse-wiesental",
+      "gemeinde-volkertshausen-sparkasse-hegau-bodensee",
+      "gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau",
+      "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+      "gemeinde-zaisenhausen-sparkasse-kraichgau",
+      "kreissparkasse-stendal-osv",
+      "sparkasse-altbayern-vbg",
+      "stadt-huefingen-sparkasse-schwarzwald-baar",
+      "stadt-schiltach-sparkasse-wolfach"
+    ],
+    "Desktop": [],
+    "iPhone": [
+      "gemeinde-buchenbach-sparkasse-hochschwarzwald",
+      "gemeinde-haeusern-sparkasse-st-blasien",
+      "gemeinde-immenstaad-am-bodensee-sparkasse-salem-heiligenberg",
+      "gemeinde-inzlingen-sparkasse-loerrach-rheinfelden",
+      "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+      "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+      "gemeinde-kirchzarten-sparkasse-hochschwarzwald",
+      "gemeinde-kuernbach-sparkasse-kraichgau",
+      "gemeinde-lauf-sparkasse-buehl",
+      "gemeinde-lobbach-sparkasse-heidelberg",
+      "gemeinde-lottstetten-sparkasse-hochrhein",
+      "gemeinde-mauer-sparkasse-heidelberg",
+      "gemeinde-muggensturm-sparkasse-rastatt-gernsbach",
+      "gemeinde-rheinmuenster-sparkasse-buehl",
+      "gemeinde-volkertshausen-sparkasse-hegau-bodensee",
+      "gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau",
+      "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+      "stadt-schwetzingen-sparkasse-heidelberg",
+      "stadt-stockach-sparkasse-hegau-bodensee"
+    ]
+  },
+  "partitions": 36,
+  "bad": [],
+  "missing": []
+}
