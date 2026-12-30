@@ -12,6 +12,7 @@ import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
 import { returnVisits } from "./representative-identity.ts";
 import { gestureCoverageErrors } from "./representative-gestures.ts";
+import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -95,6 +96,46 @@ for (const r of manifest.routes) {
     );
     expect(resultFound.count).toBe(1);
     expect(resultFound.found).toEqual([]);
+  });
+}
+// These two verified native Desktop geometry regressions are mandatory even
+// when another test already opens the same route. They are not a star waiver.
+for (const focus of physicalFocuses) {
+  const route = manifest.routes.find(
+    (r) =>
+      r.view === "assets" &&
+      r.focus === focus &&
+      r.source === focus &&
+      r.target === physicalTarget,
+  );
+  test(`Physische OEV-Öffnung: ${focus} → ${physicalTarget}`, async ({
+    page,
+  }, info) => {
+    test.skip(
+      info.project.name !== "Desktop",
+      "Confirmed native Desktop regression",
+    );
+    test.skip(
+      !route,
+      "Mandatory physical route absent; full candidate coverage incomplete",
+    );
+    if (!route) throw Error("Missing mandatory physical route");
+    const measured = await page.evaluate(
+      async ({ size, route }) =>
+        (await window.openMap(size)).physicalWay(route.focus, route.target, {
+          source: route.source,
+          target: route.target,
+          expectedSteps: route.steps,
+        }),
+      { size: screen(page), route },
+    );
+    info.annotations.push({
+      type: "historical regression",
+      description: "52782925026 / 163376197741",
+    });
+    expect(measured.members).toBe(route.members.length);
+    expect(measured.lines).toBe(route.steps.length);
+    expect(measured.errors).toEqual([]);
   });
 }
 for (const n of manifest.nets) {
