@@ -1,0 +1,110 @@
+name: "#193: isolated native close-up measurement proof"
+on:
+  push:
+    branches: [dot/193-closeup-measure-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [main, candidate]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = c0d3af33207983a98cc4f903514488124f3b2471
+          git merge-base --is-ancestor c2450780271cd0f0c2f264185a3842d7fdcdaf3d HEAD
+          git diff --exit-code c2450780271cd0f0c2f264185a3842d7fdcdaf3d HEAD -- data src
+          test "$(git hash-object tests/all-nets.spec.ts)" = 20b069263ace7c64a97cf29b434e31355171157f
+          test "$(git hash-object tests/all-nets.tsx)" = 74610ba13e16e52fea4f12548ab2a55a25dfdcc0
+          test "$(git hash-object tests/closeup.test.ts)" = 555a5f72a5c1725c5574736dcb2902d7396d57d3
+          test "$(git hash-object tests/closeup-policy.ts)" = 2bcbbcbde68bec5206c4e5ef8760c4dd5b1d0916
+          test "$(git hash-object tests/closeup-native.ts)" = 636ec4b89c383b5c13c22ac3c68ee97626a2cfa3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - name: Native targeted measurement and one model-only negative control
+        env:
+          STOCK: ${{ matrix.stock }}
+          WEBKIT: "1"
+        run: |
+          set -e
+          out="$RUNNER_TEMP/closeup-evidence"
+          mkdir -p "$out"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          if test "$STOCK" = candidate; then
+            git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+            git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+            expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+            pattern='Ganz nah hat jede Institution Zeichen und Namen$'
+          else
+            expected=8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4
+            pattern='Ganz nah hat jede Institution Zeichen und Namen'
+          fi
+          echo "STOCK=$STOCK GRAPH=$(digest)"
+          test "$(digest)" = "$expected"
+          pnpm typecheck
+          cp tests/all-nets.spec.ts "$out/spec.original"
+          cp tests/closeup-native.ts "$out/native.original"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tests/all-nets.spec.ts")
+          s=p.read_text()
+          anchor='    const stock = count ? "grown" : "recorded";'
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+'\n    console.log("CLOSEST", JSON.stringify({stock, graphCount, foundCount: found.length, zoom, modelClosest, modelNear}));'))
+          PY
+          set +e
+          pnpm exec playwright test tests/all-nets.spec.ts --project=Desktop --project=Mobil --grep "$pattern" --workers=1 --retries=0 --reporter=list > "$out/chromium.log" 2>&1
+          chromium=$?
+          cat "$out/chromium.log"
+          pnpm exec playwright test tests/all-nets.spec.ts --project=iPhone --grep "$pattern" --workers=1 --retries=0 --reporter=list > "$out/iphone.log" 2>&1
+          iphone=$?
+          cat "$out/iphone.log"
+          set -e
+          mutation=0
+          if test "$STOCK" = main; then
+            python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tests/closeup-native.ts")
+          s=p.read_text()
+          old='hyphenated(byId.get(id)!.short)'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'"X"'))
+          PY
+            set +e
+            pnpm exec playwright test tests/all-nets.spec.ts --project=Mobil --grep 'Ganz nah hat jede Institution Zeichen und Namen$' --workers=1 --retries=0 --reporter=list > "$out/model-only-mutant.log" 2>&1
+            mutant=$?
+            set -e
+            cat "$out/model-only-mutant.log"
+            if test "$mutant" = 0 || ! grep -F 'expect(zoom).toBeCloseTo(modelClosest, 6)' "$out/model-only-mutant.log" || ! grep -F '1 failed' "$out/model-only-mutant.log"; then mutation=1; fi
+          fi
+          cp "$out/native.original" tests/closeup-native.ts
+          cp "$out/spec.original" tests/all-nets.spec.ts
+          test "$(digest)" = "$expected"
+          if test "$STOCK" = candidate; then
+            git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+            git restore --source=c0d3af33207983a98cc4f903514488124f3b2471 --staged --worktree data src/model.ts
+          fi
+          git diff --exit-code c0d3af33207983a98cc4f903514488124f3b2471 -- src data tests
+          echo "CHROMIUM_STATUS=$chromium IPHONE_STATUS=$iphone MUTATION_STATUS=$mutation"
+          test "$chromium" = 0 && test "$iphone" = 0 && test "$mutation" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: closeup-193-${{ matrix.stock }}
+          path: ${{ runner.temp }}/closeup-evidence/*.log
+          if-no-files-found: warn
