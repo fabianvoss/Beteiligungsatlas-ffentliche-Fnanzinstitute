@@ -3,9 +3,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import universe from "../data/universe/sparkassen-bremen-hamburg-2025-12-31.json" with { type: "json" };
-// Select the researched source package, independently of the model under test.
-const expanded = existsSync(
+// Select the relevant researched source package, independently of the model under test.
+const versichererLbs = existsSync(
   new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
+const verbundunternehmen = existsSync(
+  new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
 );
 
 const incoming = (id: string) =>
@@ -118,7 +121,7 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
   assert.deepEqual(holders("neue-leben-holding"), [
     ["haspa-finanzholding", 2320],
     // SFCR 2025 PDF-S.6: 67.5% less one share; no exact bp.
-    ...(expanded ? [["hdi-deutschland-bancassurance", null]] : []),
+    ...(versichererLbs ? [["hdi-deutschland-bancassurance", null]] : []),
     // Outside the two cities, recorded with Brandenburg.
     ["mbs", 150],
     ["sparkasse-bremen", 780],
@@ -127,7 +130,7 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
     // Outside the two cities, recorded with Hessen.
     ["frankfurter-sparkasse", 320],
     // Pensionskasse GB 2025 PDF-S.4; KSK Köln GB 2025 PDF-S.73.
-    ...(expanded
+    ...(versichererLbs
       ? [
           ["haspa", null],
           ["kreissparkasse-koeln", 637],
@@ -136,7 +139,7 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
     ["nassauische-sparkasse", 470],
     ["neue-leben-holding", 4900],
     ["sparkasse-bremen", 800],
-    ...(expanded
+    ...(versichererLbs
       ? [
           ["sparkasse-hannover", null],
           ["stadtsparkasse-duesseldorf", null],
@@ -147,7 +150,7 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
     // Outside the two cities, recorded with Berlin.
     ["bsk1818", 1200],
     // DFB GB 2025, PDF-S.3: general partner and 53% limited partner.
-    ...(expanded
+    ...(verbundunternehmen
       ? [
           ["deutsche-factoring-gmbh", null],
           ["deutsche-leasing-kg", 5300],
@@ -155,12 +158,14 @@ test("Freie Sparkassen verbinden sich über gemeinsame Gesellschaften", () => {
       : []),
     ["freie-sparkassen-beteiligungsgesellschaft", 3500],
   ]);
-  if (expanded) {
+  if (verbundunternehmen) {
     assert.deepEqual(
       atlas.relationship("deutsche-factoring-gmbh-deutsche-factoring-bank")
         .kinds,
       ["Komplementärstellung"],
     );
+  }
+  if (versichererLbs) {
     assert.match(
       atlas.relationship("hdi-deutschland-bancassurance-neue-leben-holding")
         .open ?? "",

@@ -4,9 +4,12 @@ import assert from "node:assert/strict";
 import { composeSnapshot, loadAtlas } from "../src/atlas.ts";
 import { atlas, reference } from "../src/model.ts";
 import { evidence, example } from "./example.ts";
-// Select the researched source package, independently of the model under test.
-const expanded = existsSync(
+// Select the relevant researched source package, independently of the model under test.
+const versichererLbs = existsSync(
   new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
+const verbundunternehmen = existsSync(
+  new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
 );
 
 // Gemeindeverzeichnis des Statistischen Bundesamts, Gebietsstand 31.12.2025.
@@ -45,15 +48,18 @@ test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
     "Bertrange",
     "Luxemburg",
   ]);
-  if (expanded) {
-    for (const [id, seat] of [
-      ["oberoesterreichische-versicherung", "Linz"],
-      ["sv-rueckversicherung", "Bertrange"],
-      ["skp-re", "Luxemburg"],
-    ]) {
-      assert.equal(atlas.profile(id).seats?.value, seat, id);
-      assert.deepEqual(atlas.profile(id).lands, [], id);
-    }
+  const foreignSeats = [
+    ...(versichererLbs
+      ? [
+          ["oberoesterreichische-versicherung", "Linz"],
+          ["sv-rueckversicherung", "Bertrange"],
+        ]
+      : []),
+    ...(verbundunternehmen ? [["skp-re", "Luxemburg"]] : []),
+  ];
+  for (const [id, seat] of foreignSeats) {
+    assert.equal(atlas.profile(id).seats?.value, seat, id);
+    assert.deepEqual(atlas.profile(id).lands, [], id);
   }
   const missing = atlas.graph.institutions.flatMap(({ id }) => {
     const seats = atlas.profile(id).seats?.value?.split(/, | und /) ?? [];

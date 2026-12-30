@@ -8,8 +8,8 @@ import universe from "../data/universe/sparkassen-brandenburg-2025-12-31.json" w
 import mecklenburg from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import sachsenAnhalt from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
-// Select the researched source package, independently of the model under test.
-const expanded = existsSync(
+// Select the relevant researched source package, independently of the model under test.
+const versichererLbs = existsSync(
   new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
 );
 
@@ -127,7 +127,7 @@ test("Feuersozietät, neue leben und die Gesellschafterlisten sind verknüpft", 
     assert.equal(r.bp, bp, r.id);
     assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
   }
-  if (expanded) {
+  if (versichererLbs) {
     // VöV SFCR 2025, PDF-S.13 and GB 2025, PDF-S.50:
     // nominal, uncalled capital is not a proven surplus/liquidation share.
     for (const id of ["feuersozietaet-bb", "vkb"]) {

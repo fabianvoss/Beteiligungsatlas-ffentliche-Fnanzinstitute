@@ -5,9 +5,21 @@ import { loadAtlas } from "../src/atlas.ts";
 import { add, greater, whole } from "../src/shares.ts";
 import { evidence, snapshotOf } from "./example.ts";
 import { atlas, reference } from "../src/model.ts";
-// Select the researched source package, independently of the model under test.
-const expanded = existsSync(
+// Select the relevant researched source package, independently of the model under test.
+const rheinlandPfalz = existsSync(
+  new URL("../data/rheinland-pfalz-2025-12-31.json", import.meta.url),
+);
+const bayern = existsSync(
+  new URL("../data/bayern-2025-12-31.json", import.meta.url),
+);
+const badenWuerttemberg = existsSync(
+  new URL("../data/baden-wuerttemberg-2025-12-31.json", import.meta.url),
+);
+const versichererLbs = existsSync(
   new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
+const verbundunternehmen = existsSync(
+  new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
 );
 
 const trust = (source: string, target: string) => ({
@@ -78,23 +90,108 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   assert.deepEqual(assetsNet("D").supported, []);
   assert.equal(direct.differs, false);
   const kusel = atlas.capitalNet("ksk-kusel");
-  assert.equal(totals(kusel)["ksk-kusel > s-international-saar-pfalz"], 447);
   assert.deepEqual(atlas.assetsNet("ksk-kusel").supported, []);
-  if (expanded) {
-    // Kusel GB 2025 PDF-S.15 and SVRP Satzung §6 Abs.2.
-    assert.equal(totals(kusel)["ksk-kusel > svrp"], 286);
-    assert.equal(totals(kusel)["ksk-kusel > vkb"], 28);
-    assert.equal(totals(kusel)["landkreis-kusel > ksk-kusel"], 10000);
-    assert.ok(kusel.skipped.below.includes("vbg"));
-    assert.deepEqual(kusel.skipped.above, []);
-    assert.equal(kusel.differs, true);
-  } else {
-    assert.deepEqual(totals(kusel), {
-      "ksk-kusel > s-international-saar-pfalz": 447,
-    });
-    assert.deepEqual(kusel.skipped, none);
-    assert.equal(kusel.differs, false);
+  // #33: Kusel GB 2025 PDF-S.15, SVRP Satzung §6 Abs.2, and the
+  // SVRP's recorded holdings (286 bp × 158 bp VKB, 367 bp SVH).
+  // #34: direct 28 bp VBG × 8392 bp VKB joins the SVRP path.
+  // #134: conflicting SV Gebäude share leaves its path open.
+  // #26: the reinsurance holding now stands; new Provinzial and LBS
+  // paths, including 286 × 3333 × 4450 / 10⁸ = 42 bp.
+  // #28: services reached via SIZ, ÖRAG, DAV and Pensionsmanagement.
+  const expected: Record<string, number | string> = {
+    "ksk-kusel > s-international-saar-pfalz": 447,
+  };
+  if (rheinlandPfalz) {
+    const downstream: Record<string, number | string> = {
+      svrp: 286,
+      vkb: bayern ? 28 : 5,
+      "buergschaftsbank-rheinland-pfalz": "offen",
+      "s-ifg": "offen",
+      "sv-sachsen-allgemeine": bayern ? 7 : 3,
+      "sv-sachsen-leben": bayern ? 7 : 3,
+      "sv-pojistovna": bayern ? 7 : 3,
+      ...(versichererLbs
+        ? {
+            "sv-holding-stuttgart": 10,
+            "lbs-sued": 21,
+            "provinzial-holding": 42,
+          }
+        : {
+            "sv-gebaeude": badenWuerttemberg ? "offen" : 10,
+            "sv-leben": 10,
+          }),
+      ...(bayern
+        ? {
+            "saarland-feuerversicherung": 28,
+            "feuersozietaet-bb": 28,
+            ...(!versichererLbs ? { "voev-rueck": "offen" } : {}),
+            "bayerischer-versicherungsverband": 28,
+            "vkb-konzern-rueck": 28,
+            "bayerische-landesbrandversicherung": 28,
+            bavariadirekt: 28,
+            "bayern-versicherung-leben": 21,
+            "vkb-pensionskasse": "offen",
+            "bayerische-beamtenkrankenkasse": versichererLbs ? "offen" : 21,
+            "union-krankenversicherung": versichererLbs ? "offen" : 21,
+            "union-reiseversicherung": versichererLbs ? "offen" : 21,
+            "mbg-berlin-brandenburg": 0,
+            "deutsche-rueck": badenWuerttemberg ? "offen" : 9,
+            oerag: versichererLbs ? 32 : 9,
+            "bgg-bayern": "offen",
+            "mbg-sachsen": 0,
+          }
+        : {}),
+      ...(versichererLbs
+        ? {
+            "deutsche-rueck-schweiz": "offen",
+            "deutsche-assistance-versicherung": 32,
+            "sparkassen-pensionskasse": 9,
+          }
+        : {}),
+      ...(verbundunternehmen
+        ? {
+            "siz-service": "offen",
+            "oev-online-dienste": "offen",
+            oevx: "offen",
+            idf: "offen",
+            "s-vm": "offen",
+            "sparkassen-pensionsfonds": "offen",
+            "s-markt-mehrwert": 16,
+            "s-markt-mehrwert-geschaeftsfuehrung": 16,
+            "da-shared-service": 32,
+            "cyco-cyber-competence": 21,
+            "reha-assist": 23,
+            "assistance-partner-verwaltung": 4,
+          }
+        : {}),
+    };
+    expected["landkreis-kusel > ksk-kusel"] = 10000;
+    for (const [id, bp] of Object.entries(downstream))
+      expected["ksk-kusel > " + id] = bp;
   }
+  assert.deepEqual(totals(kusel), expected);
+  const skippedBelow = rheinlandPfalz
+    ? [
+        ...(!versichererLbs ? ["sv-holding-stuttgart"] : []),
+        "mbg-rheinland-pfalz",
+        ...(versichererLbs ? ["provinzial-rheinland-holding"] : []),
+        ...(verbundunternehmen ? ["siz"] : []),
+        ...(bayern
+          ? ["vbg", "consal", "vkb-rechtsschutz-service", "baybg"]
+          : []),
+        ...(versichererLbs
+          ? ["bav-beteiligung-oeffentliche-versicherer", "s-pensionsmanagement"]
+          : []),
+        "bsoe",
+        "sv-holding-dresden",
+        ...(verbundunternehmen
+          ? ["deutsche-assistance-service", "assistance-partner"]
+          : []),
+      ]
+    : [];
+  assert.deepEqual(kusel.skipped.above, []);
+  assert.deepEqual([...kusel.skipped.below].sort(), skippedBelow.sort());
+  assert.equal(kusel.differs, rheinlandPfalz);
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
@@ -484,8 +581,9 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     below: [
       "ao-beteiligungsgesellschaft",
       "norddeutsche-gesellschaft-vermoegensanlagen",
-      ...(expanded
-        ? ["consal", "deutsche-assistance-service", "assistance-partner"]
+      ...(bayern ? ["consal"] : []),
+      ...(verbundunternehmen
+        ? ["deutsche-assistance-service", "assistance-partner"]
         : []),
     ],
   });
@@ -503,46 +601,114 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     "sv-gebaeude": 2000,
     svn: 29,
   };
-  if (expanded) {
-    for (const [id, bp] of Object.entries(original))
-      assert.equal(dr[id], bp, id);
-    // Deutsche Rück GB 2025: new direct BGV and further traced association paths.
-    assert.equal(dr.bgv, 250);
-    assert.equal(dr.svwl, 557);
-    assert.equal(dr.sgvsh, 258);
-    assert.deepEqual(atlas.capitalNet("svn").skipped, {
-      above: [],
-      below: [
-        "siz",
-        "consal",
-        "deutsche-assistance-service",
-        "assistance-partner",
-      ],
-    });
-  } else {
-    assert.deepEqual(dr, original);
-    assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
-  }
+  // #34: BVV holds 25.10%; via VKB the recorded VBG, SVSaar, SVB and
+  // SVRP shares (83.92%, .28%, 14.22%, 1.58%) reach Deutsche Rück.
+  const throughVkb = bayern ? { vbg: 2106, svsaar: 7, svb: 357, svrp: 40 } : {};
+  // #26: new direct BGV 2.5%, PH 25.10%, SAS 2.5%. PH owners:
+  // 10.28% SGVSH, 22.20% SVWL, 44.50% Rheinland Holding split
+  // 34/33.33/32.67, 23.02% LWL. SAS: 51% Sachsen holding,
+  // 49% BSOE, itself 55% SVH / 45% Bayern Leben.
+  // The remaining BW shares trace the recorded SVBW-KG capital
+  // and its ten Beteiligungs-KGs (Nr. 9 is incomplete and stays).
+  // Literal cohorts are rounded only at the end of those paths.
+  const insurerAdditions = versichererLbs
+    ? {
+        bgv: 250,
+        sgvsh: 258,
+        svwl: 557,
+        vbg: 2141,
+        svsaar: 7,
+        svb: 363,
+        svrp: 415,
+        rsgv: 380,
+        "landschaftsverband-rheinland": 365,
+        "landschaftsverband-westfalen-lippe": 578,
+        "beteiligungsgesellschaft-sparkassen-sachsen": 128,
+        sgvht: 22,
+        "genossenschaftsverband-bayern": 14,
+        svbw: 0,
+        "kreissparkasse-heilbronn": 2,
+        "sparkasse-karlsruhe": 2,
+        "sparkasse-heidelberg": 1,
+        "sparkasse-freiburg-noerdlicher-breisgau": 1,
+        "sparkasse-kraichgau": 1,
+        "sparkasse-tauberfranken": 1,
+        "sparkasse-rhein-neckar-nord": 2,
+        "sparkasse-offenburg-ortenau": 1,
+        "sparkasse-bodensee": 1,
+        "sparkasse-hegau-bodensee": 1,
+        "sparkasse-hochrhein": 1,
+        "sparkasse-neckartal-odenwald": 1,
+        "sparkasse-schwarzwald-baar": 1,
+        "svb-versicherungsbeteiligung-nr-9": 1,
+        "landkreis-boeblingen": 2,
+        "zv-sparkasse-pforzheim-calw": 2,
+        "landkreis-ludwigsburg": 2,
+        "landkreis-goeppingen": 1,
+        "landkreis-esslingen": 2,
+        "rems-murr-kreis": 2,
+        ostalbkreis: 1,
+        "landkreis-ravensburg": 1,
+        "landkreis-biberach": 1,
+        "landkreis-reutlingen": 1,
+        "landkreis-tuebingen": 1,
+        zollernalbkreis: 1,
+        "sparkasse-bonndorf-stuehlingen": 0,
+        "sparkasse-kinzigtal": 0,
+        "sparkasse-wolfach": 0,
+        "sparkasse-wiesental": 0,
+        "sparkasse-st-blasien": 0,
+        "bezirkssparkasse-reichenau": 0,
+        "landkreis-freudenstadt": 1,
+        "landkreis-heidenheim": 1,
+        "landkreis-rottweil": 1,
+        "landkreis-tuttlingen": 1,
+        "landkreis-schwaebisch-hall": 1,
+        "sparkasse-rastatt-gernsbach": 1,
+        "sparkasse-pfullendorf-messkirch": 0,
+        "sparkasse-baden-baden-gaggenau": 0,
+        "sparkasse-hanauerland": 0,
+        "sparkasse-hochschwarzwald": 0,
+        "sparkasse-markgraeflerland": 0,
+        "sparkasse-loerrach-rheinfelden": 0,
+        "sparkasse-staufen-breisach": 0,
+        "stadt-ulm": 1,
+        "alb-donau-kreis": 1,
+        "landkreis-sigmaringen": 0,
+        hohenlohekreis: 0,
+      }
+    : {};
+  assert.deepEqual(dr, { ...original, ...throughVkb, ...insurerAdditions });
+  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+    above: [],
+    below: [
+      ...(verbundunternehmen ? ["siz"] : []),
+      ...(bayern ? ["consal"] : []),
+      ...(verbundunternehmen
+        ? ["deutsche-assistance-service", "assistance-partner"]
+        : []),
+    ],
+  });
 });
 
 test("Jeder Versicherer ist als solcher gekennzeichnet, auch eine tatsächlich rückversichernde Holding", () => {
   // Provinzial Holding GB 2025 PDF-S.13; SV Konzern GB 2025 PDF-S.4:
   // both actively undertake reinsurance business (Glossar: Versicherer).
-  const active = new Set(
-    expanded
+  const active = new Set([
+    ...(versichererLbs
       ? [
           "provinzial-holding",
           "sv-holding-stuttgart",
           "bgv-versicherung",
           "badische-rechtsschutzversicherung",
           "andsafe",
-          "skp-re",
         ]
-      : [],
-  );
+      : []),
+    ...(verbundunternehmen ? ["skp-re"] : []),
+  ]);
   for (const id of active)
     assert.equal(atlas.profile(id).kind, "Versicherer", id);
-  if (!expanded) {
+  if (!versichererLbs) {
     for (const id of ["provinzial-holding", "sv-holding-stuttgart"])
       assert.equal(atlas.profile(id).kind, "Gesellschaft", id);
   }
