@@ -19,6 +19,7 @@ import { grown, plain } from "./graphs.ts";
 import { regainProbes } from "./regain-probes.ts";
 import { nearestOther } from "./other-probes.ts";
 import { straubingNearProof } from "./straubing-near-exception.ts";
+import { kulmbachNearProof } from "./kulmbach-near-exception.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -328,6 +329,30 @@ async function open({ width, height, count, graphDigest }: Survey) {
           !last.selection?.way
         ) {
           const proved = straubingNearProof(
+            picture,
+            () => scene,
+            above,
+            rest,
+            own.map((l) => l.id),
+          );
+          rest(() => picture.show(shown, "home"));
+          if (proved) found.splice(missingName, 1);
+        } else if (
+          missingName === openingStart &&
+          found.length === openingStart + 1 &&
+          id === "zv-sparkasse-kulmbach-kronach" &&
+          view === "assets" &&
+          width === 1264 &&
+          height === 418 &&
+          foot === 0 &&
+          count === undefined &&
+          graphDigest ===
+            "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" &&
+          last.active &&
+          !last.selection?.clouds &&
+          !last.selection?.way
+        ) {
+          const proved = kulmbachNearProof(
             picture,
             () => scene,
             above,

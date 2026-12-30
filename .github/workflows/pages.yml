@@ -1,4 +1,4 @@
-name: Kulmbach native ordinary constraint and actual app header verification
+name: Kulmbach canonical exact near acceptance verification
 on:
   push:
     branches: [dot/159-kulmbach-native-verification]
@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: a2eda8dff1e54fe6e1531a6d566df6cdc7512a40
-          REFERENCE_TREE: a0567ca8803a7549bc7b3f6bd64f7fb987ca9a05
+          REFERENCE: 1dba3c2532d5e7215718ace748a842af7caa6660
+          REFERENCE_TREE: 6d8e724b1e54736c6415e055c01ae0247205a9d0
           PRODUCTION: db90efb5562eab028196e4a85b3ae98a609ada38
           PRODUCTION_TREE: 36fa1dc47ee0a9f43fbc06da0308b3d4e6201276
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
           test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
           test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
-          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/kulmbach-app-header.full.ts\ntests/kulmbach-constraint.full.ts\ntests/kulmbach-probe.ts'
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ndocs/karte-und-profile.md\ndocs/research/159-kulmbach-near-exception.md\ntests/all-nets.tsx\ntests/kulmbach-acceptance.full.ts\ntests/kulmbach-near-exception.ts'
           echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
           echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
           echo "ATLAS_EXACT_FIXTURE $FIXTURE"
@@ -48,7 +48,9 @@ jobs:
           done < <(git ls-tree -r --name-only "$PRODUCTION" src tests scripts)
           git show "$REFERENCE:tests/straubing-near-exception.ts" > tests/straubing-near-exception.ts
           test "$(git hash-object tests/straubing-near-exception.ts)" = "$(git rev-parse "$REFERENCE:tests/straubing-near-exception.ts")"
-          for path in tests/kulmbach-app-header.full.ts tests/kulmbach-constraint.full.ts tests/kulmbach-harness.tsx tests/kulmbach-probe.ts; do
+          git show "$REFERENCE:tests/straubing-acceptance.full.ts" > tests/straubing-acceptance.full.ts
+          test "$(git hash-object tests/straubing-acceptance.full.ts)" = "$(git rev-parse "$REFERENCE:tests/straubing-acceptance.full.ts")"
+          for path in tests/all-nets.tsx tests/kulmbach-acceptance.full.ts tests/kulmbach-near-exception.ts; do
             git show "$GITHUB_SHA:$path" > "$path"
             test "$(git hash-object "$path")" = "$(git rev-parse "$GITHUB_SHA:$path")"
           done
@@ -58,8 +60,9 @@ jobs:
           for path in build.ts playwright.config.ts package.json pnpm-lock.yaml; do
             test "$(git hash-object "$path")" = "$(git rev-parse "$PRODUCTION:$path")"
           done
-          pnpm build
-          cp tests/kulmbach-app-header.full.ts tests/kulmbach-app-header.spec.ts
-          cp tests/kulmbach-constraint.full.ts tests/kulmbach-constraint.spec.ts
-      - name: One native desktop diagnostic with real app header
-        run: pnpm exec playwright test kulmbach-app-header.spec kulmbach-constraint.spec --project=Desktop --workers=1 --reporter=list
+          cp tests/kulmbach-acceptance.full.ts tests/kulmbach-acceptance.spec.ts
+          cp tests/straubing-acceptance.full.ts tests/straubing-acceptance.spec.ts
+      - name: Exact Kulmbach canonical native desktop acceptance
+        run: pnpm exec playwright test kulmbach-acceptance.spec --project=Desktop --workers=1 --reporter=list
+      - name: Preserve prior exact Straubing native mobile acceptance
+        run: pnpm exec playwright test straubing-acceptance.spec --project=Mobil --workers=1 --reporter=list
