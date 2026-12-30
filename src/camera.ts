@@ -272,6 +272,28 @@ export class Journey {
     if (camera.k)
       camera.y += (middleOf(after).y - middleOf(before).y) / camera.k;
   }
+  /** Exact, untouched ordinary opening before a calculated view covers room.
+   * Never infer this from a near-enough camera after somebody moved it. */
+  ordinaryOpeningAt(t: Terrain, at = this.camera) {
+    const net = this.chosen(t);
+    if (
+      !net ||
+      net.clouds ||
+      net.way ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    return this.atOpening(detail(t), at);
+  }
+  private atOpening(was: Camera, at: Camera) {
+    return !(
+      Math.abs(Math.log(at.k / was.k)) > 1e-8 ||
+      Math.hypot(at.x - was.x, at.y - was.y) * at.k > 1e-6
+    );
+  }
   /** The measured opening may change between an ordinary circle and clouds
    * after the preview takes just a few pixels. Re-open only a still-exact
    * opening of this same institution, never someone's moved/held camera or
@@ -295,12 +317,7 @@ export class Journey {
     const was = detail(before),
       now = detail(after);
     if (was.x === now.x && was.y === now.y && was.k === now.k) return false;
-    if (
-      Math.abs(Math.log(at.k / was.k)) > 1e-8 ||
-      Math.hypot(at.x - was.x, at.y - was.y) * at.k > 1e-6
-    )
-      return false;
-    return true;
+    return this.atOpening(was, at);
   }
   reopenCloud(before: Terrain, after: Terrain, at = this.camera) {
     if (!this.canReopenCloud(before, after, at)) return false;

@@ -154,6 +154,10 @@ export class Picture {
   // A raw pointer-down may precede the Journey's first grip. Defer only a
   // formerly exact cloud opening, then discard it at the very first move.
   private delayedCloud?: { before: Terrain; at: Camera };
+  // An untouched direct/ordinary opening may pass through another ordinary
+  // calculated view whose note settles the picture 14px away from its exact
+  // detail. Remember the original only until a genuine cloud view or gesture.
+  private viewOpening?: { before: Terrain; at: Camera };
   private text: Lettering;
   private report: Report;
 
@@ -234,6 +238,8 @@ export class Picture {
     top = this.top,
   ) {
     if (!width || !height) return;
+    if (width !== this.width || height !== this.height)
+      this.viewOpening = undefined;
     const raised = this.top - top;
     this.top = top;
     const before = this.width ? this.terrain : undefined;
@@ -323,8 +329,31 @@ export class Picture {
     const left = !shown.focus && this.active;
     const before = this.width && this.active ? this.terrain : undefined;
     const cameraBefore = { ...this.journey.view };
+    const changingView =
+      aim === "here" &&
+      !!before?.net &&
+      shown.focus === before.net.id &&
+      shown.recorded === this.shown.recorded &&
+      !shown.way &&
+      !before.net.way &&
+      (shown.calculated || this.shown.calculated) &&
+      wording(shown.own) !== wording(before.net.own);
+    const originalOpening =
+      changingView && !this.held && before
+        ? this.journey.ordinaryOpeningAt(before, cameraBefore)
+          ? { before, at: cameraBefore }
+          : this.viewOpening
+        : undefined;
     if (aim !== "here" || shown.focus !== this.active?.id)
       this.delayedCloud = undefined;
+    if (
+      aim !== "here" ||
+      shown.focus !== this.active?.id ||
+      shown.recorded !== this.shown.recorded ||
+      shown.way ||
+      this.active?.way
+    )
+      this.viewOpening = undefined;
     // Left or found again by zooming, it already shows that.
     const known =
       aim === "here" &&
@@ -356,6 +385,7 @@ export class Picture {
         if (this.selection !== before.net)
           this.reframeCloud(before, cameraBefore);
       }
+      if (this.selection?.clouds) this.viewOpening = undefined;
       return this.draw();
     }
     this.settleTexts();
@@ -368,12 +398,18 @@ export class Picture {
     if (aim === "home" && !shown.focus) {
       this.tween = undefined;
       this.flyHome();
-    } else if (!(
-      aim === "here" &&
-      before &&
-      this.reframeCloud(before, cameraBefore)
-    ))
-      this.go(shorter ? "opening" : aim);
+    } else {
+      const reframed =
+        aim === "here" &&
+        before &&
+        (this.reframeCloud(before, cameraBefore) ||
+          (!!originalOpening &&
+            !!this.selection?.clouds &&
+            this.reframeCloud(originalOpening.before, originalOpening.at)));
+      if (!reframed) this.go(shorter ? "opening" : aim);
+      this.viewOpening =
+        !reframed && !this.selection?.clouds ? originalOpening : undefined;
+    }
     // However long all of this took, the movement is seen from its beginning.
     if (this.tween) this.tween.start = performance.now();
     this.draw();
@@ -435,6 +471,7 @@ export class Picture {
   move(factor: number, from: Point, to = from) {
     if (!this.width) return;
     this.delayedCloud = undefined;
+    this.viewOpening = undefined;
     this.tell(this.journey.zoom(this.terrain, factor, from, to));
     this.draw();
   }
@@ -442,6 +479,7 @@ export class Picture {
   zoomBy(factor: number, on = this.mid) {
     if (!this.width) return;
     this.delayedCloud = undefined;
+    this.viewOpening = undefined;
     const now = performance.now();
     this.tell(this.journey.glide(this.terrain, factor, on, now));
     this.draw();
@@ -535,6 +573,7 @@ export class Picture {
   hold(held: boolean) {
     if (held === this.held) return;
     this.held = held;
+    if (held) this.viewOpening = undefined;
     if (!held) {
       const delayed = this.delayedCloud;
       this.delayedCloud = undefined;

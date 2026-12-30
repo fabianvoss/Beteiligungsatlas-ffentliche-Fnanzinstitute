@@ -206,3 +206,144 @@ test("Gleiche Auswahl wechselt bei Fußnotenhöhe auch ohne Resize und wartet au
   const after = picture.look(focus)!;
   assert.ok(Math.hypot(moved.x - after.x, moved.y - after.y) < 1e-6);
 });
+
+test("Ein unberührter berechneter Ansichtswechsel trägt die genaue Öffnung durch einen gewöhnlichen Zwischenschritt", (t) => {
+  const queue: (() => void)[] = [];
+  let now = performance.now();
+  t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
+    queue.push(f);
+    return 1;
+  }) as typeof setTimeout);
+  t.mock.method(globalThis, "clearTimeout", noop);
+  Object.assign(globalThis, {
+    document: {
+      createElement: surface,
+      fonts: Object.assign(new EventTarget(), {
+        check: () => true,
+        load: () => Promise.resolve([]),
+      }),
+    },
+    window: globalThis,
+    matchMedia: () => ({ matches: true }),
+    requestAnimationFrame: (f: FrameRequestCallback) => {
+      queue.push(() => f((now += 100)));
+      return 1;
+    },
+    cancelAnimationFrame: noop,
+    Path2D: class {
+      moveTo = noop;
+      lineTo = noop;
+      arc = noop;
+      closePath = noop;
+      rect = noop;
+    },
+  });
+  const flush = () => {
+    for (let i = 0; queue.length; i++) {
+      assert.ok(i < 100);
+      queue.shift()!();
+    }
+  };
+  const focus = "Verband";
+  const members = Array.from(
+    { length: 300 },
+    (_, n) => "Kommune mit einem langen Namen " + n,
+  );
+  const stock = graph(
+    [focus, ...members],
+    members.map((id) => [id, focus]),
+  );
+  const recorded = recordedLines(stock);
+  const direct = { recorded, own: recorded.slice(0, 3), focus, foot: 0 };
+  const influence = {
+    recorded,
+    own: recorded.slice(0, 6),
+    focus,
+    foot: 28,
+    calculated: true,
+  };
+  const assets = { recorded, own: recorded, focus, foot: 28, calculated: true };
+  let scene!: Scene;
+  const picture = new Picture(surface(), surface(), stock, {
+    moving: noop,
+    rest: (s) => (scene = s),
+    focused: noop,
+  });
+  t.after(() => picture.destroy());
+  const set = (shown: typeof direct, aim: "opening" | "here" = "here") => {
+    picture.show(shown, aim);
+    flush();
+  };
+  const checkAt = (at: { x: number; y: number }) => {
+    const p = picture.look(focus)!;
+    assert.ok(Math.hypot(p.x - at.x, p.y - at.y) < 1e-6);
+  };
+  picture.resize(393, 545, 1);
+  flush();
+  set(direct, "opening");
+  const center = picture.look(focus)!;
+  set(influence);
+  checkAt(center); // Ordinary notes retain the exact former center.
+  assert.ok(!scene.headings?.length);
+  set(assets);
+  assert.ok(scene.headings?.length);
+  assert.ok(picture.look(focus)!.y > 0.65 * (545 - 28));
+  for (const id of [focus, ...members]) {
+    const p = picture.look(id)!;
+    assert.ok(p.x >= 0 && p.x <= 393 && p.y >= 0 && p.y <= 517, id);
+    assert.deepEqual(picture.hit(p), { institution: id });
+  }
+  set(direct);
+  checkAt(center);
+  set(influence);
+  checkAt(center);
+  // User's small real pan after the intermediate ordinary view invalidates
+  // the remembered opening, just as a near zoom or held pointer does.
+  picture.move(1, center, { x: center.x, y: center.y + 14 });
+  flush();
+  const moved = picture.look(focus)!;
+  set(assets);
+  checkAt(moved);
+  set(direct, "opening");
+  set(influence);
+  const held = picture.look(focus)!;
+  picture.hold(true);
+  set(assets);
+  checkAt(held);
+  picture.hold(false);
+  flush();
+  checkAt(held);
+  set(direct, "opening");
+  set(influence);
+  picture.move(1.25, center);
+  flush();
+  const zoomed = picture.place();
+  set(assets);
+  const stillZoomed = picture.place();
+  assert.deepEqual(
+    { x: stillZoomed.x, y: stillZoomed.y, zoom: stillZoomed.zoom },
+    { x: zoomed.x, y: zoomed.y, zoom: zoomed.zoom },
+  );
+  set(direct, "opening");
+  set(influence);
+  const explicit = picture.place();
+  picture.show(assets, explicit);
+  flush();
+  const saved = picture.place();
+  assert.deepEqual(
+    { x: saved.x, y: saved.y, zoom: saved.zoom },
+    { x: explicit.x, y: explicit.y, zoom: explicit.zoom },
+  );
+  set(direct, "opening");
+  set(influence);
+  const filtered = picture.place();
+  set({ ...assets, recorded: [...recorded] });
+  const stillFiltered = picture.place();
+  assert.deepEqual(
+    { x: stillFiltered.x, y: stillFiltered.y, zoom: stillFiltered.zoom },
+    { x: filtered.x, y: filtered.y, zoom: filtered.zoom },
+  );
+  set(direct, "opening");
+  set(assets); // direct bypass still opens the measured cloud.
+  assert.ok(picture.look(focus)!.y > 0.65 * (545 - 28));
+});
