@@ -169,3 +169,36 @@ test("Reject unproved source, wrong report kind, duplicate approval and selectin
   ] as const)
     assert.throws(() => loadAtlas(d, o), /#190:/);
 });
+test("An independently controlling other holder does not close an explicit related unallocated report in the reverse direction", () => {
+  const data = snapshotOf(
+    [
+      ["G", "D", "1/1"],
+      ["D", "T", "1/5"],
+      ["A", "T", "3/5"],
+      ["T", "Q", "1/1"],
+    ],
+    {
+      relationships: [quote("G", "T", 6000, "reported-indirect")],
+      institution: { T: { kind: "Bank" }, Q: { kind: "Bank" } },
+      structure: { D: "vollständig", T: "teilweise", Q: "vollständig" },
+    },
+  );
+  const a = loadAtlas(data, opts("G-T", "reported-indirect"));
+  const up = held(a.influenceNet("T"), "G", "T")!,
+    down = held(a.influenceNet("G"), "G", "T")!;
+  for (const s of [up, down]) {
+    assert.deepEqual(s.known.value, r(1n, 5n));
+    assert.equal(s.total.state, "offen");
+    assert.deepEqual(
+      s.reasons!.counted.map((x) => x.holder),
+      ["D"],
+    );
+    const report = s.steps.find((s) => s.id === "G-T")!;
+    assert.equal(report.unallocatedReport, "G-T");
+    assert.equal(report.share!.state, "offen");
+  }
+  assert.deepEqual(up.steps, down.steps);
+  assert.equal(held(a.influenceNet("G"), "G", "Q"), undefined);
+  assert.deepEqual(held(a.influenceNet("A"), "A", "Q")!.known.value, r(1n));
+  assert.deepEqual(held(a.influenceNet("Q"), "A", "Q")!.known.value, r(1n));
+});

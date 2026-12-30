@@ -115,3 +115,27 @@ supported and 10 exact prior guard reasons. Existing 3,279 default and all named
 prior proof JSON unchanged. Full project check 645/645 passed, typecheck,
 format and build passed. Compact proof 190-unallocated-reports-results.json,
 raw 33 local batch files in adjacent atlas-unallocated-reports-census folder.
+
+## Independent review correction
+
+A fresh public-loadAtlas adversarial case found an asymmetry: a reported
+indirect 60% at G→T, independently proved 20% through wholly held D, a
+separate A→T direct 60%, and T→Q 100%. The former opt-in gave G→T known 20%,
+total open when seen by T, but calculated 20% when seen by G because the
+ordinary other-controller suppression in openWays also suppressed the
+explicit unallocated report.
+
+The narrow correction preserves the explicit report's open possible path
+even if a separate controller has established control. The ordinary unknown
+path rule is otherwise unchanged. Report still contributes no counted vote,
+no control, and no new economic holding. Reproduced RED 3/4, after change
+GREEN 4/4: G known20/open both directions, identical original source steps,
+only D counted; A retains Q100% control in both directions and G has no Q
+influence row. Whole-stock active/flag-off repetition and prior proof follow
+the exact same immutable comparison.
+
+Repeated active 4,394 and flag-off 4,394: all 32 batch JSON files byte-identical
+to the parent proof. Prior named/default JSON identical again. Full project
+check 646/646, no failures or skips; typecheck, formatting, build passed.
+Correction proof: 190-unallocated-direction-results.json; independent
+raw repetition in adjacent atlas-unallocated-direction-census folder.

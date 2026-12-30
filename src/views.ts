@@ -409,8 +409,14 @@ export function netViews(core: ShareCore) {
       seen = new Set<string>(),
     ): WayStep[] {
       return above(at).flatMap((h) => {
+        // Another proved controller can close an ordinary uncertain route,
+        // but cannot resolve the allocation of an explicitly unallocated
+        // report. Keep that original possible path open in both directions;
+        // it remains excluded from counted rows and voting control.
         const unknown =
-          open || (h.share.state !== "berechnet" && !taken(at, from));
+          open ||
+          !!h.unallocatedReport ||
+          (h.share.state !== "berechnet" && !taken(at, from));
         const share = h.trustee ? null : h.share;
         const step = {
           from: h.source,
