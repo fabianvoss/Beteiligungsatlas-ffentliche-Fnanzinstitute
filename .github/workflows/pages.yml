@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: 1dba3c2532d5e7215718ace748a842af7caa6660
-          REFERENCE_TREE: 6d8e724b1e54736c6415e055c01ae0247205a9d0
+          REFERENCE: 4c8fbcaa0ff8ffc8184197cbdbc1c9d4fd9430dd
+          REFERENCE_TREE: efa8bb41c883019f127b839e9f6ca996d2b95fe0
           PRODUCTION: db90efb5562eab028196e4a85b3ae98a609ada38
           PRODUCTION_TREE: 36fa1dc47ee0a9f43fbc06da0308b3d4e6201276
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
           test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
           test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
-          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ndocs/karte-und-profile.md\ndocs/research/159-kulmbach-near-exception.md\ntests/all-nets.tsx\ntests/kulmbach-acceptance.full.ts\ntests/kulmbach-near-exception.ts'
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/kulmbach-acceptance.full.ts'
           echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
           echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
           echo "ATLAS_EXACT_FIXTURE $FIXTURE"

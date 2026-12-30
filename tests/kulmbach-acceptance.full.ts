@@ -35,8 +35,8 @@ test("Kulmbach: canonical opening checks plus mandatory live ordinary near-name 
     .digest("hex");
   const wrongDigest = await page.evaluate(async () => {
     const map = await window.openMap({
-      width: 393,
-      height: 566,
+      width: 1264,
+      height: 418,
       graphDigest: "not-the-tested-stock",
     });
     return map.nets(["zv-sparkasse-kulmbach-kronach"], "assets");
