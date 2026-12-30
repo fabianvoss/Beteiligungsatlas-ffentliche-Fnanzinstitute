@@ -1,0 +1,74 @@
+name: QA 216 Manifest-Audit nur Typen und Titellisten
+on:
+  push:
+    branches: [dot/qa-216-list-check-v2]
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check tests/representative-manifest.ts tests/representative.spec.ts playwright.config.ts docs/research/qa-216/
+      - name: Kleinbestand historische Identitäten ausdrücklich nicht verfügbar
+        run: |
+          node tests/representative-manifest.ts > "$RUNNER_TEMP/small-manifest.json"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const m=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/small-manifest.json","utf8"));const absent=m.namedCoverage.filter(x=>x.sky.status==="unavailable");console.log("SMALL_NAMED",JSON.stringify({digest:m.digest,named:m.namedCoverage.length,unavailable:absent,missing:m.missing.length}));if(m.exact||m.namedCoverage.length!==20||!absent.length||absent.some(x=>x.gesture.status!=="unavailable"||!m.missing.some(y=>y.startsWith("sky/"+x.id+" "))))process.exit(1)'
+      - name: Exakten unveränderten Prüfdatenstand einsetzen
+        run: |
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log(atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: pnpm typecheck
+      - name: Repräsentativer Manifest- und Listennachweis (kein Browserlauf)
+        env:
+          WEBKIT: "1"
+          ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+          ATLAS_REPRESENTATIVE_MANIFEST_OUT: ${{ runner.temp }}/representative-manifest.json
+        run: |
+          pnpm exec playwright test representative.spec --list | tee "$RUNNER_TEMP/representative-list.txt"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const m=JSON.parse(readFileSync(process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT,"utf8"));console.log("MANIFEST",JSON.stringify({digest:m.digest,counts:m.counts,missing:m.missing,gestureIds:m.gestureIds.length,skyIds:m.skyIds.length,named:m.namedCoverage.length,eligible:m.namedCoverage.filter(x=>x.gesture.status==="selected").length,skyOnly:m.namedCoverage.filter(x=>x.gesture.status==="sky-only").length}));if(!m.exact||m.missing.length||m.namedCoverage.length!==20||m.namedCoverage.filter(x=>x.gesture.status==="selected").length!==7||m.namedCoverage.filter(x=>x.gesture.status==="sky-only").length!==13)process.exit(1)'
+      - name: Externes vollständiges Manifest akzeptiert, exakte Liste
+        env:
+          WEBKIT: "1"
+          ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+          ATLAS_REPRESENTATIVE_MANIFEST: ${{ runner.temp }}/representative-manifest.json
+        run: |
+          pnpm exec playwright test representative.spec --list > "$RUNNER_TEMP/external-list.txt"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const get=f=>readFileSync(process.env.RUNNER_TEMP+"/"+f,"utf8").split("\n").map(x=>x.trim()).filter(x=>/^\[(Desktop|Mobil|iPhone)\] › tests\/representative.spec.ts:/.test(x)).sort();const a=get("representative-list.txt"),b=get("external-list.txt");console.log("EXTERNAL_VALID",JSON.stringify({actual:a.length,external:b.length,unique:new Set(b).size}));if(a.length!==375||JSON.stringify(a)!==JSON.stringify(b))process.exit(1)'
+      - name: Manipuliertes Manifest trotz unverändertem Graph-Digest und falschem Seal ablehnen
+        env:
+          WEBKIT: "1"
+          ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+        run: |
+          node --input-type=module -e 'import {readFileSync,writeFileSync} from "node:fs";const p=process.env.RUNNER_TEMP;const m=JSON.parse(readFileSync(p+"/representative-manifest.json","utf8"));m.routes[0].reasons[0]+=" tampered";writeFileSync(p+"/bad-manifest.json",JSON.stringify(m))'
+          bad="$RUNNER_TEMP/bad-manifest.json"
+          seal="$(sha256sum "$bad" | cut -d" " -f1)"
+          if ATLAS_REPRESENTATIVE_MANIFEST="$bad" ATLAS_REPRESENTATIVE_MANIFEST_SHA256="$seal" TEST_WORKER_INDEX=0 pnpm exec playwright test representative.spec --list > "$RUNNER_TEMP/bad-list.txt" 2>&1; then echo "Bad manifest unexpectedly accepted"; exit 1; fi
+          grep -F 'External representative manifest differs from fresh deterministic generation' "$RUNNER_TEMP/bad-list.txt"
+      - name: Vollständigen ursprünglichen Korpus unverändert listen (kein Browserlauf)
+        env:
+          WEBKIT: "1"
+          ATLAS_ALL_NETS: "1"
+        run: |
+          pnpm exec playwright test all-nets.spec --list | tee "$RUNNER_TEMP/exhaustive-list.txt"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const expected=readFileSync("docs/research/sternwolken-200/canonical-full-manifest.jsonl","utf8").trim().split("\n").slice(1).map(l=>JSON.parse(l).id).sort();const actual=readFileSync(process.env.RUNNER_TEMP+"/exhaustive-list.txt","utf8").split("\n").map(l=>l.trim()).filter(l=>/^\[(Desktop|Mobil|iPhone)\] › tests\/all-nets.spec.ts:/.test(l)).sort();console.log("ORIGINAL",JSON.stringify({expected:expected.length,actual:actual.length,unique:new Set(actual).size,missing:expected.filter(x=>!actual.includes(x)).slice(0,5),extra:actual.filter(x=>!expected.includes(x)).slice(0,5)}));if(JSON.stringify(expected)!==JSON.stringify(actual))process.exit(1)'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qa216-audit-list-only
+          path: |
+            ${{ runner.temp }}/small-manifest.json
+            ${{ runner.temp }}/representative-manifest.json
+            ${{ runner.temp }}/representative-list.txt
+            ${{ runner.temp }}/external-list.txt
+            ${{ runner.temp }}/bad-list.txt
+            ${{ runner.temp }}/exhaustive-list.txt
+          if-no-files-found: warn
