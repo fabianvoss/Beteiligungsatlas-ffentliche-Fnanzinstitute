@@ -1,4 +1,14 @@
 import { Picture } from "../src/picture.ts";
+import { atlas } from "../src/model.ts";
+import { sightNets } from "../src/holdings.tsx";
+import { calculatedLines, membersOf } from "../src/surroundings.ts";
+import { rowsOf, touches, type Line } from "../src/lines.ts";
+import { namedCircle } from "../src/selection-names.ts";
+import { room } from "../src/circle.ts";
+import { nameWidth } from "../src/lettering.ts";
+import { symbolSizes } from "../src/sizes.ts";
+import { denseArrangement } from "../src/selection-clouds.ts";
+import type { Measure, Screen } from "../src/open-sky.ts";
 import type { Point } from "../src/point.ts";
 import { ends, isOwn, type Frame } from "../src/frame.ts";
 import { center, passage } from "../src/point.ts";
@@ -37,6 +47,7 @@ export type PictureObserver = {
   scene: () => Scene | undefined;
   opening: () => void;
   markerAudit: () => ReturnType<typeof auditMarkers>;
+  surveyClouds: typeof surveyClouds;
 };
 
 declare global {
@@ -155,6 +166,172 @@ function auditMarkers(f: Frame | undefined) {
       .map((o) => o.line.id),
   };
 }
+
+// Actual production gate survey, without paying for the surroundingNet which
+// is laid out *after* the cloud eligibility decision. The area prefilter is
+// the exact necessary rejection already in denseArrangement, in native fonts.
+function surveyClouds(ids: readonly string[], screens: readonly Screen[]) {
+  const internal = live as unknown as {
+    last: Frame;
+    text: Measure;
+    nets: {
+      roomFor(
+        id: string,
+        old: Map<string, Point>,
+        figures: ReadonlyMap<string, readonly Line[]>,
+        screen: Screen,
+      ): number;
+    };
+  };
+  const { last, text: measure, nets } = internal,
+    recorded = last.shown.recorded,
+    sky = last.sky;
+  const counts = new Map<string, Record<string, number>>();
+  const positives = [],
+    areaCandidates = [],
+    boundaries = [];
+  for (const id of ids) {
+    const sights = sightNets(id, []);
+    const variants = [
+      { view: "direct", own: recorded.filter((l) => touches(l, id)) },
+      ...(sights
+        ? [
+            {
+              view: "influence",
+              own: calculatedLines(sights.influence.net).filter((l) =>
+                touches(l, id),
+              ),
+            },
+            {
+              view: "assets",
+              own: calculatedLines(sights.assets.net).filter((l) =>
+                touches(l, id),
+              ),
+            },
+          ]
+        : []),
+    ];
+    for (const shape of screens)
+      for (const { view, own } of variants) {
+        const screen = {
+          ...shape,
+          foot: view !== "direct" && shape.narrow ? 28 : 0,
+        };
+        const key = [shape.width, shape.height, shape.narrow, view].join("/");
+        const c = counts.get(key) ?? {
+          checked: 0,
+          areaReject: 0,
+          boundaryChecked: 0,
+          areaCandidate: 0,
+          gapReject: 0,
+          nearReject: 0,
+          layoutReject: 0,
+          positive: 0,
+        };
+        counts.set(key, c);
+        c.checked++;
+        const members = membersOf(atlas.graph, id, own),
+          diameter = symbolSizes(screen.narrow).small;
+        const figures = new Map<string, Line[]>();
+        for (const line of own)
+          if (line.value) {
+            const other = line.source === id ? line.target : line.source;
+            figures.set(other, [...(figures.get(other) ?? []), line]);
+          }
+        const area = members.reduce(
+          (sum, m) =>
+            sum +
+            diameter * diameter +
+            Math.min(
+              ...[72, nameWidth, 130, 150].map((wrap) => {
+                const b = measure.block(
+                  m.id,
+                  (figures.get(m.id) ?? []).flatMap(rowsOf),
+                  wrap,
+                );
+                return b.width * b.height;
+              }),
+            ),
+          diameter * diameter,
+        );
+        const available = screen.width * (screen.height - screen.foot);
+        const areaReject = area <= available;
+        if (areaReject) c.areaReject++;
+        else c.areaCandidate++;
+        // A mathematical area rejection is necessary regardless of old circle
+        // or near limit. Independently execute production gate for all near
+        // boundary rejects (>=85% of capacity), and the actual known fixtures.
+        const boundary =
+          areaReject &&
+          (area >= 0.85 * available ||
+            ["svbw", "svwl", "svb", "svn", "sgvht", "helaba"].includes(id));
+        if (areaReject && !boundary) continue;
+        if (boundary) c.boundaryChecked++;
+        const old = namedCircle(
+          id,
+          members,
+          own,
+          sky,
+          room(screen.width, screen.height - screen.foot, members.length),
+          screen,
+          measure,
+          recorded,
+        );
+        const points = [...old.values()];
+        let gap = Infinity;
+        for (let i = 0; i < points.length; i++)
+          for (let j = 0; j < i; j++)
+            gap = Math.min(
+              gap,
+              Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y),
+            );
+        let near: number | undefined;
+        const oldNear = () =>
+          (near ??= nets.roomFor(id, old, figures, screen)) >= 12;
+        const plan = denseArrangement(
+          id,
+          members,
+          own,
+          old,
+          screen,
+          measure,
+          oldNear,
+        );
+        const result = {
+          id,
+          view,
+          screen,
+          area,
+          available,
+          gap: Number.isFinite(gap) ? gap : null,
+          near,
+          own: own.map((l) => l.id),
+          memberCount: members.length,
+          positive: !!plan,
+        };
+        if (boundary) {
+          boundaries.push(result);
+          if (plan)
+            throw new Error(
+              "Exact necessary area prefilter false negative " + id,
+            );
+        } else {
+          areaCandidates.push(result);
+          if (plan) {
+            c.positive++;
+            positives.push({
+              ...result,
+              headings: plan.clouds.map((g) => g.heading.text),
+            });
+          } else if (gap >= diameter + 2) c.gapReject++;
+          else if (gap >= diameter / 2 && !oldNear()) c.nearReject++;
+          else c.layoutReject++;
+        }
+      }
+  }
+  return { ids, counts: [...counts], positives, areaCandidates, boundaries };
+}
+
 window.atlasPicture = {
   look: (id) => live?.look(id),
   hit: (p) => live?.hit(p),
@@ -181,4 +358,5 @@ window.atlasPicture = {
   },
   markerAudit: () =>
     auditMarkers((live as unknown as { last?: Frame } | undefined)?.last),
+  surveyClouds,
 };
