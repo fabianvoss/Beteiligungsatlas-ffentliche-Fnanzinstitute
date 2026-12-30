@@ -309,7 +309,8 @@ export function arrange(
       let low = rimLow,
         high = rimHigh;
       for (const { heading } of clouds) {
-        low = Math.max(low, 7 - heading.at.y);
+        // Board.inside keeps two actual pixels at the top.
+        low = Math.max(low, 9 - heading.at.y);
         high = Math.min(high, height - hintHeight - 7 - heading.at.y);
       }
       for (const item of all) {
