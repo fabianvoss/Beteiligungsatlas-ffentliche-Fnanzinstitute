@@ -14,6 +14,12 @@ import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
+import {
+  matchesNet,
+  matchesSteps,
+  type NetIdentity,
+  type WayIdentity,
+} from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
 
 export type View = "direct" | "influence" | "assets";
@@ -177,11 +183,16 @@ async function open({ width, height, count }: Survey) {
         .map((n) => n.id)
         .filter((_, i) => i % (every * parts) === every * part),
     /** Every net of these institutions in a view. */
-    nets(ids: string[], view: View) {
+    nets(ids: string[], view: View, expected?: NetIdentity) {
+      if (expected && ids.length !== 1)
+        throw Error("Expected one selected net");
       const found: string[] = [];
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
-        if (view !== "direct" && !sight) continue;
+        if (view !== "direct" && !sight) {
+          if (expected) found.push(`Missing selected net: ${view}/${id}`);
+          continue;
+        }
         const own = (sight ? calculatedLines(sight.net) : recorded).filter(
           (l) => l.source === id || l.target === id,
         );
@@ -194,6 +205,15 @@ async function open({ width, height, count }: Survey) {
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
         const members = new Set(own.flatMap((l) => [l.source, l.target]));
         members.add(id);
+        if (
+          expected &&
+          !matchesNet(
+            own.map((l) => l.id),
+            [...members],
+            expected,
+          )
+        )
+          found.push(at + "selected net identity differs");
         let without = 0;
         for (const member of members) {
           const place = places.get(member);
@@ -228,7 +248,10 @@ async function open({ width, height, count }: Survey) {
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
+      only?: WayIdentity,
     ) {
+      if (only && ids.length !== 1)
+        throw Error("Expected one selected way focus");
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -238,7 +261,13 @@ async function open({ width, height, count }: Survey) {
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps) continue;
+          if (only && (source !== only.source || target !== only.target))
+            continue;
           count++;
+          if (only && !matchesSteps(steps, only.expectedSteps))
+            found.push(
+              `Selected way step identity differs: ${view}/${id}/${source}/${target}`,
+            );
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
