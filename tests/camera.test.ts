@@ -395,6 +395,75 @@ test("Ein höherer Bildschirm zeigt dasselbe, ein gedrehter öffnet neu", () => 
   assert.equal(drive.journey.away(turned), false);
 });
 
+test("Ein gespeicherter Platz behält beim Zurückändern der Höhe exakt seinen Maßstab", () => {
+  // Native SVBW return failures: same layout and camera center, one ulp
+  // from ratio multiplication on each engine, in opposite directions.
+  const base = today(phone);
+  const terrain = (height: number, fit: number): Terrain => ({
+    ...base,
+    screen: { ...phone, height },
+    sky: { ...base.sky, fit, closest: 20 },
+  });
+  const samples = [
+    {
+      fit: 0.5499576232576211,
+      taller: 0.556427712943005,
+      zoom: 6.875000000000001,
+      transit: 3.8254405264831597,
+      original: 3.7809586598961453,
+      x: -44.38876721131405,
+      y: 219.3114116627444,
+    },
+    {
+      fit: 0.5499576232580549,
+      taller: 0.5564277129434437,
+      zoom: 6.875,
+      transit: 3.8254405264861755,
+      original: 3.7809586598991274,
+      x: -44.38876721108586,
+      y: 219.3114116629044,
+    },
+  ];
+  for (const { fit, taller, zoom, transit, original, x, y } of samples) {
+    const before = terrain(544, taller);
+    const after = terrain(538, fit);
+    const journey = new Journey();
+    journey.open(before, { x, y, zoom });
+    assert.equal(journey.view.k, transit);
+    assert.notEqual(transit * (fit / taller), original);
+    assert.equal(journey.resized(before, after), true);
+    assert.deepEqual(journey.view, { x, y, k: original });
+    // The flight has a start to be scaled together with its current camera.
+    journey.open(before, { x, y, zoom });
+    journey.flyHome({ ...before, calm: false }, 1000);
+    assert.equal(journey.resized(before, after), true);
+    assert.equal(journey.view.k, transit * (fit / taller));
+  }
+
+  // At an unchanged fit, even the divide/multiply round trip is unwanted:
+  // a reader's actual zoom may not be an exact product of normalized zoom.
+  const { fit, zoom, x, y } = samples[0];
+  const before = terrain(538, fit);
+  const after = terrain(544, fit);
+  const journey = new Journey();
+  journey.open(before, { x, y, zoom });
+  journey.zoom(before, 1.23, middle(before));
+  const camera = journey.view;
+  assert.notEqual((camera.k / fit) * fit, camera.k);
+  assert.equal(journey.resized(before, after), true);
+  assert.deepEqual(journey.view, camera);
+
+  // The explicit open is still clamped before resizing; no larger zoom
+  // is restored simply because the screen changed.
+  journey.open(before, { x, y, zoom: 100 });
+  assert.equal(journey.view.k, before.sky.fit * before.sky.closest);
+  const taller = terrain(544, samples[0].taller);
+  assert.equal(journey.resized(before, taller), true);
+  assert.ok(
+    Math.abs(journey.view.k / taller.sky.fit - before.sky.closest) < 1e-9,
+  );
+});
+
 test("Wird mit dem Verlassen der Kopf niedriger, bleibt alles unter dem Finger", () => {
   const drive = new Drive(today(phone, id));
   drive.zoomTo(zooms.left * 0.9, () => middle(drive.t));
