@@ -1,0 +1,102 @@
+name: "#193: Release point (isolated exact proof)"
+on:
+  push:
+    branches: [dot/193-release-point-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [main, insurer]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = 309e82540441447bbb595f563c8bc21eef1c4091
+          test "$(git rev-parse HEAD^^)" = 09bf199d6527e219deb59755626bfa4c318e9635
+          test "$(git rev-parse HEAD^^^{tree})" = 7260fcddbeade8c6a7735f7a8a2b99bdb552ace1
+          test "$(git rev-parse HEAD^^{tree})" = 349490b0aaca7bc49cbbef08d4854d90d61219a6
+          test "$(git diff --name-only HEAD^^ HEAD^)" = tests/release.spec.ts
+          git diff --exit-code HEAD^ HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Focused native release point measurement
+        env:
+          STOCK: ${{ matrix.stock }}
+        run: |
+          set -e
+          out="$RUNNER_TEMP/release-point-evidence"
+          mkdir -p "$out"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          case "$STOCK" in
+            main)
+              ref=0e252e7c8f4205c75ef255a68c9e85fc6a1e459c
+              expected=8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4 ;;
+            insurer)
+              ref=3d70ad6fc6a36c0d6090c9e156b0cf6d42e78f93
+              expected=b42351ce2d4d43a90fd82898eac77abefb5518cc1e592e09f83e6e83fe5ccaec ;;
+            *) exit 1 ;;
+          esac
+          git fetch --depth=1 origin "$ref"
+          git checkout "$ref" -- data src/model.ts
+          actual="$(digest)"
+          echo "STOCK=$STOCK REF=$ref GRAPH=$actual" | tee "$out/stock.log"
+          test "$actual" = "$expected"
+          git diff --exit-code "$ref" -- data src/model.ts
+          pnpm typecheck
+          pnpm exec prettier --check tests/release.spec.ts
+          pnpm build
+          cases='Fokus Ganz herausgezoomt und (anderswo|an der ausgewählten Institution) heran'
+          pnpm exec playwright test tests/release.spec.ts --project=Mobil --grep "$cases" --list | tee "$out/titles.log"
+          grep -Fq 'Total: 2 tests in 1 file' "$out/titles.log"
+          set +e
+          pnpm exec playwright test tests/release.spec.ts --project=Mobil --grep "$cases" --workers=1 --retries=0 --reporter=list > "$out/native.log" 2>&1
+          native=$?
+          set -e
+          cat "$out/native.log"
+          if test -d test-results; then cp -r test-results "$out/native-results"; fi
+          echo "NATIVE_STATUS=$native"
+          test "$native" = 0
+          if test "$STOCK" = insurer; then
+            test "$(grep -c 'Release star Brandkasse Hannover' "$out/native.log")" = 2
+            python3 - <<'PY'
+          from pathlib import Path
+          path=Path("tests/release.spec.ts")
+          baseline=path.read_text()
+          anchor="x: x + width / 2 + (p.x - (left + right) / 2) * fit,"
+          assert baseline.count(anchor)==1
+          path.write_text(baseline.replace(anchor, "x: x + width / 2 + (p.x - (left + right) / 2) * fit + 80,",1))
+          PY
+            set +e
+            pnpm exec playwright test tests/release.spec.ts --project=Mobil --grep 'Fokus Ganz herausgezoomt und anderswo heran' --workers=1 --retries=0 --reporter=list > "$out/negative.log" 2>&1
+            negative=$?
+            set -e
+            cat "$out/negative.log"
+            if test -d test-results; then cp -r test-results "$out/negative-results"; fi
+            git restore tests/release.spec.ts
+            test "$negative" != 0
+            grep -Fq '1 failed' "$out/negative.log"
+            grep -Fq 'No verified visible release star: Brandkasse Hannover' "$out/negative.log"
+            echo "NEGATIVE_STATUS=REJECTED"
+          fi
+          git diff --exit-code HEAD^ -- tests
+          test "$(digest)" = "$expected"
+          git diff --exit-code "$ref" -- data src/model.ts
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: release-point-193-${{ matrix.stock }}
+          path: ${{ runner.temp }}/release-point-evidence
+          if-no-files-found: warn
