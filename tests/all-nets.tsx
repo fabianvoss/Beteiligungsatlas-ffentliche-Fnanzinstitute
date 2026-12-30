@@ -382,7 +382,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
     ) {
       const found: string[] = [];
       const nearProofs: unknown[] = [];
-      let count = 0;
+      let routeCount = 0;
       const down = width <= height;
       for (const id of ids) {
         const sight = sightNets(id, [])?.[view];
@@ -391,7 +391,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
         for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps || (only && (source!==only.source || target!==only.target))) continue;
           const routeStart=found.length;
-          count++;
+          routeCount++;
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
@@ -484,6 +484,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
           // flaw. No near proof for chosen or either path endpoint.
           if(only?.prove===false || !openingClean || !missingNear.length ||
              found.length!==routeStart+missingNear.length ||
+             count!==undefined ||
              graphDigest!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" ||
              scene.unnamed)continue;
           const frame=()=> (picture as unknown as {last:Frame}).last;
@@ -494,9 +495,19 @@ async function open({ width, height, count, graphDigest }: Survey) {
             return h===identity(hitReference(f,p))?h:null;
           };
           const centerOf=(b:Rect)=>({x:(b.left+b.right)/2,y:(b.top+b.bottom)/2});
+          const rounded=(p:Point)=>({x:Math.round(p.x),y:Math.round(p.y)});
+          const exactLineHit=(f:Frame,p:Point,l:(typeof lines)[number])=>{
+            const actual=picture.hit(p), reference=hitReference(f,p);
+            return actual&&"line" in actual&&actual.line===l&&reference&&"line" in reference&&reference.line===l?"line:"+l.id:null;
+          };
+          const onScreen=(p:Point)=>p.x>=0&&p.x<width&&p.y>=0&&p.y<height-foot;
+          const routeIsExact=(f:Frame)=>{
+            const route=f.selection?.way?.lines;
+            return !!route&&route.length===lines.length&&route.every((l,i)=>l===lines[i]);
+          };
           const snapshot=()=>{
             const f=frame();
-            return {scene, camera:{...f.camera}, z:f.camera.k/f.selection!.k0,
+            return {scene, camera:{...f.camera}, z:f.camera.k/f.selection!.k0, routeExact:routeIsExact(f),
               positions:[...all].map(id=>[id,f.positions.get(id)]),
               hitCenters:scene.institutions.filter(n=>all.has(n.id)).map(n=>[n.id,exactHit(f,n)]),
               hitLines:scene.lines.filter(l=>lines.includes(l.line)).map(l=>[l.line.id,exactHit(f,centerOf(l.box))])};
@@ -509,9 +520,10 @@ async function open({ width, height, count, graphDigest }: Survey) {
               originalZoom:original.z, originalPoint:member&&{x:member.x,y:member.y},
               blockers:[] as {side:number; reasons:string[]}[],fullName:[] as readonly string[], centeredName:[] as readonly string[],
               centeredZoom:0,centeredPoint:null as Point|null, centeredHit:null as string|null,
+              namePoint:null as Point|null,nameHit:null as string|null,nameRoundedHit:null as string|null,
               incident:[] as unknown[], restored:false, reason:"not attempted"};
             nearProofs.push(proof);
-            if(!f.active||f.morph!==1||!f.selection?.way||f.selection.id!==id||
+            if(!f.active||f.morph!==1||!f.selection?.way||f.selection.id!==id||!routeIsExact(f)||
                n.id===id||n.id===source||n.id===target||!member||!member.symbol||member.pale||
                member.name||exactHit(f,member)!=="institution:"+n.id||!near(member)){
               proof.reason="not an eligible visible true member";every=false;break;
@@ -539,7 +551,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
                 if(o.own&&(side!==f.selection.way.sides.get(n.id)||!touches(o.line,n.id))&&crosses(o.from,o.to,box))reasons.push("line:"+o.line.id);
               proof.blockers.push({side,reasons});
             }
-            if(proof.blockers.some(b=>!b.reasons.length)){
+            if(proof.blockers.length!==8||proof.blockers.some(b=>!b.reasons.length)){
               proof.reason="ordinary measured label room not proven blocked";every=false;break;
             }
             let centeredClean=false;
@@ -549,24 +561,35 @@ async function open({ width, height, count, graphDigest }: Survey) {
               const p=scene.institutions.find(m=>m.id===n.id);
               proof.centeredPoint=p&&{x:p.x,y:p.y};proof.centeredZoom=centered.camera.k/centered.selection!.k0;
               proof.centeredName=p?.name?.lines??[];proof.centeredHit=p?exactHit(centered,p):null;
-              const incident=lines.filter(l=>l.value&&touches(l,n.id));
+              const namePoint=p?.name&&centerOf(p.name);
+              if(namePoint){
+                proof.namePoint=namePoint;
+                proof.nameHit=exactHit(centered,namePoint);
+                proof.nameRoundedHit=exactHit(centered,rounded(namePoint));
+              }
+              const incident=lines.filter(l=>touches(l,n.id));
               const actual=incident.map(l=>{
-                const drawn=scene.lines.find(o=>o.line===l&&o.figure);
+                const drawn=scene.lines.find(o=>o.line===l&&o.own&&(!l.value||o.figure));
                 const before=original.scene.lines.find(o=>o.line===l&&o.figure);
                 const value=drawn&&(drawn.box as Rect&{text?:string}).text;
                 const originalValue=before&&(before.box as Rect&{text?:string}).text;
                 // If a line was outside the first near viewport, its exact
                 // real declared figure text still must be shown, never guessed.
-                const expected=originalValue??l.value;
-                return{id:l.id,value,expected,hit:drawn?exactHit(centered,centerOf(drawn.box)):null};
+                const expected=l.value?(originalValue??l.value):undefined;
+                const target=drawn&&centerOf(drawn.box);
+                return{id:l.id,valued:!!l.value,value,expected,visible:!!target&&onScreen(target)&&onScreen(rounded(target)),
+                  hit:target?exactLineHit(centered,target,l):null,roundedHit:target?exactLineHit(centered,rounded(target),l):null};
               });
               proof.incident=actual;
               const start=found.length;free();const lineFlaws=found.splice(start);
               centeredClean=!!p?.symbol&&!p.pale&&same(proof.centeredZoom,original.z)&&same({x:p.x,y:p.y},middle)&&
                 same(proof.centeredName,body.lines)&&proof.centeredHit==="institution:"+n.id&&
-                actual.length>0&&actual.every(o=>o.value===o.expected&&o.hit==="line:"+o.id)&&
+                !!namePoint&&onScreen(namePoint)&&onScreen(rounded(namePoint))&&
+                proof.nameHit==="institution:"+n.id&&proof.nameRoundedHit==="institution:"+n.id&&
+                actual.length>0&&actual.every(o=>o.visible&&(!o.valued||o.value===o.expected)&&
+                  o.hit==="line:"+o.id&&o.roundedHit==="line:"+o.id)&&
                 flaws(foot).length===0&&lineFlaws.length===0&&
-                centered.selection?.way?.lines.every((l,i)=>l===lines[i])===true;
+                centered.active&&centered.morph===1&&centered.selection?.id===id&&routeIsExact(centered);
               proof.reason=centeredClean?"actual same-zoom full name and incident values":"centered proof failed";
             }finally{
               // Re-open the exact original path and repeat the same number
@@ -581,7 +604,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
             found.splice(routeStart,missingNear.length);
         }
       }
-      return { count, found, nearProofs };
+      return { count: routeCount, found, nearProofs };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
