@@ -1,0 +1,1950 @@
+{
+  "ref": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "digest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+  "hsgvDirect": [
+    {
+      "id": "haspa-hsgv",
+      "source": "haspa",
+      "share": {
+        "state": "berechnet",
+        "value": {
+          "numerator": "7487n",
+          "denominator": "10000n"
+        },
+        "min": {
+          "numerator": "14973n",
+          "denominator": "20000n"
+        },
+        "max": {
+          "numerator": "599n",
+          "denominator": "800n"
+        },
+        "bp": 7487,
+        "exact": false,
+        "range": null
+      }
+    },
+    {
+      "id": "sparkasse-bremen-hsgv",
+      "source": "sparkasse-bremen",
+      "share": {
+        "state": "berechnet",
+        "value": {
+          "numerator": "103n",
+          "denominator": "500n"
+        },
+        "min": {
+          "numerator": "411n",
+          "denominator": "2000n"
+        },
+        "max": {
+          "numerator": "413n",
+          "denominator": "2000n"
+        },
+        "bp": 2060,
+        "exact": false,
+        "range": {
+          "from": 2055,
+          "to": 2065
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "hsgv",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "haspa",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-bremen",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "nordlb",
+      "unsupported": "#190: Treuhand nicht freigegeben"
+    },
+    {
+      "id": "helaba",
+      "unsupported": "#190: Kreis nicht freigegeben"
+    },
+    {
+      "id": "lbbw",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-aurich-norden",
+      "oldOwners": [
+        {
+          "source": "landkreis-aurich",
+          "target": "zv-sparkasse-aurich-norden",
+          "known": ["4339/5000", "4339/5000", "4339/5000"],
+          "total": ["4339/5000", "4339/5000", "4339/5000"],
+          "steps": ["landkreis-aurich-zv-sparkasse-aurich-norden"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-aurich", ["4339/5000", "4339/5000", "4339/5000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-norden",
+          "target": "zv-sparkasse-aurich-norden",
+          "known": ["661/5000", "661/5000", "661/5000"],
+          "total": ["661/5000", "661/5000", "661/5000"],
+          "steps": ["stadt-norden-zv-sparkasse-aurich-norden"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-norden", ["661/5000", "661/5000", "661/5000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-aurich",
+          "target": "zv-sparkasse-aurich-norden",
+          "known": ["4339/5000", "4339/5000", "4339/5000"],
+          "total": ["4339/5000", "4339/5000", "4339/5000"],
+          "steps": ["landkreis-aurich-zv-sparkasse-aurich-norden"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-aurich", ["4339/5000", "4339/5000", "4339/5000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-norden",
+          "target": "zv-sparkasse-aurich-norden",
+          "known": ["661/5000", "661/5000", "661/5000"],
+          "total": ["661/5000", "661/5000", "661/5000"],
+          "steps": ["stadt-norden-zv-sparkasse-aurich-norden"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-norden", ["661/5000", "661/5000", "661/5000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-aurich-norden",
+          "target": "sparkasse-aurich-norden",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-aurich-norden-sparkasse-aurich-norden"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-aurich-norden", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-duderstadt",
+      "oldOwners": [
+        {
+          "source": "landkreis-goettingen",
+          "target": "zv-sparkasse-duderstadt",
+          "known": ["1/2", "1/2", "1/2"],
+          "total": ["1/2", "1/2", "1/2"],
+          "steps": ["landkreis-goettingen-zv-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-goettingen", ["1/2", "1/2", "1/2"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-duderstadt",
+          "target": "zv-sparkasse-duderstadt",
+          "known": ["1/2", "1/2", "1/2"],
+          "total": ["1/2", "1/2", "1/2"],
+          "steps": ["stadt-duderstadt-zv-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-duderstadt", ["1/2", "1/2", "1/2"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-goettingen",
+          "target": "zv-sparkasse-duderstadt",
+          "known": ["1/2", "1/2", "1/2"],
+          "total": ["1/2", "1/2", "1/2"],
+          "steps": ["landkreis-goettingen-zv-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-goettingen", ["1/2", "1/2", "1/2"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-duderstadt",
+          "target": "zv-sparkasse-duderstadt",
+          "known": ["1/2", "1/2", "1/2"],
+          "total": ["1/2", "1/2", "1/2"],
+          "steps": ["stadt-duderstadt-zv-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-duderstadt", ["1/2", "1/2", "1/2"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-duderstadt",
+          "target": "sparkasse-duderstadt",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-duderstadt-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-duderstadt", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-lueneburg",
+      "oldOwners": [
+        {
+          "source": "landkreis-lueneburg",
+          "target": "zv-sparkasse-lueneburg",
+          "known": ["3/5", "3/5", "3/5"],
+          "total": ["3/5", "3/5", "3/5"],
+          "steps": ["landkreis-lueneburg-zv-sparkasse-lueneburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-lueneburg", ["3/5", "3/5", "3/5"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-lueneburg",
+          "target": "zv-sparkasse-lueneburg",
+          "known": ["2/5", "2/5", "2/5"],
+          "total": ["2/5", "2/5", "2/5"],
+          "steps": ["stadt-lueneburg-zv-sparkasse-lueneburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-lueneburg", ["2/5", "2/5", "2/5"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-lueneburg",
+          "target": "zv-sparkasse-lueneburg",
+          "known": ["3/5", "3/5", "3/5"],
+          "total": ["3/5", "3/5", "3/5"],
+          "steps": ["landkreis-lueneburg-zv-sparkasse-lueneburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-lueneburg", ["3/5", "3/5", "3/5"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-lueneburg",
+          "target": "zv-sparkasse-lueneburg",
+          "known": ["2/5", "2/5", "2/5"],
+          "total": ["2/5", "2/5", "2/5"],
+          "steps": ["stadt-lueneburg-zv-sparkasse-lueneburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-lueneburg", ["2/5", "2/5", "2/5"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-lueneburg",
+          "target": "sparkasse-lueneburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-lueneburg-sparkasse-lueneburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-lueneburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-nordwest",
+      "oldOwners": [
+        {
+          "source": "landkreis-nordwestmecklenburg",
+          "target": "zv-sparkasse-mecklenburg-nordwest",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": [
+            "landkreis-nordwestmecklenburg-zv-sparkasse-mecklenburg-nordwest"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-nordwestmecklenburg", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-wismar",
+          "target": "zv-sparkasse-mecklenburg-nordwest",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["stadt-wismar-zv-sparkasse-mecklenburg-nordwest"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-wismar", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [],
+      "unknownOwners": ["1/1", "1/1", "1/1"],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-mecklenburg-nordwest",
+          "target": "sparkasse-mecklenburg-nordwest",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-mecklenburg-nordwest-sparkasse-mecklenburg-nordwest"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-mecklenburg-nordwest", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-oder-spree",
+      "oldOwners": [
+        {
+          "source": "landkreis-oder-spree",
+          "target": "zv-sparkasse-oder-spree",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-oder-spree-zv-sparkasse-oder-spree"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-oder-spree", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-frankfurt-oder",
+          "target": "zv-sparkasse-oder-spree",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["stadt-frankfurt-oder-zv-sparkasse-oder-spree"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-frankfurt-oder", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [],
+      "unknownOwners": ["1/1", "1/1", "1/1"],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-oder-spree",
+          "target": "sparkasse-oder-spree",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-oder-spree-sparkasse-oder-spree"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-oder-spree", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "oldOwners": [
+        {
+          "source": "landkreis-uelzen",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["58/125", "58/125", "58/125"],
+          "total": ["58/125", "58/125", "58/125"],
+          "steps": ["landkreis-uelzen-zv-sparkasse-uelzen-luechow-dannenberg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-uelzen", ["58/125", "58/125", "58/125"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-luechow-dannenberg",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["9/25", "9/25", "9/25"],
+          "total": ["9/25", "9/25", "9/25"],
+          "steps": [
+            "landkreis-luechow-dannenberg-zv-sparkasse-uelzen-luechow-dannenberg"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-luechow-dannenberg", ["9/25", "9/25", "9/25"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-uelzen",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["22/125", "22/125", "22/125"],
+          "total": ["22/125", "22/125", "22/125"],
+          "steps": ["stadt-uelzen-zv-sparkasse-uelzen-luechow-dannenberg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-uelzen", ["22/125", "22/125", "22/125"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-uelzen",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["58/125", "58/125", "58/125"],
+          "total": ["58/125", "58/125", "58/125"],
+          "steps": ["landkreis-uelzen-zv-sparkasse-uelzen-luechow-dannenberg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-uelzen", ["58/125", "58/125", "58/125"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-luechow-dannenberg",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["9/25", "9/25", "9/25"],
+          "total": ["9/25", "9/25", "9/25"],
+          "steps": [
+            "landkreis-luechow-dannenberg-zv-sparkasse-uelzen-luechow-dannenberg"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-luechow-dannenberg", ["9/25", "9/25", "9/25"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-uelzen",
+          "target": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "known": ["22/125", "22/125", "22/125"],
+          "total": ["22/125", "22/125", "22/125"],
+          "steps": ["stadt-uelzen-zv-sparkasse-uelzen-luechow-dannenberg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-uelzen", ["22/125", "22/125", "22/125"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "target": "sparkasse-uelzen-luechow-dannenberg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-uelzen-luechow-dannenberg-sparkasse-uelzen-luechow-dannenberg"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-uelzen-luechow-dannenberg", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-leerwittmund",
+      "oldOwners": [
+        {
+          "source": "landkreis-leer",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["7/18", "7/18", "7/18"],
+          "total": ["7/18", "7/18", "7/18"],
+          "steps": ["landkreis-leer-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-leer", ["7/18", "7/18", "7/18"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-wittmund",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["1/3", "1/3", "1/3"],
+          "total": ["1/3", "1/3", "1/3"],
+          "steps": ["landkreis-wittmund-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-wittmund", ["1/3", "1/3", "1/3"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-leer",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["2/9", "2/9", "2/9"],
+          "total": ["2/9", "2/9", "2/9"],
+          "steps": ["stadt-leer-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-leer", ["2/9", "2/9", "2/9"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-weener",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["1/18", "1/18", "1/18"],
+          "total": ["1/18", "1/18", "1/18"],
+          "steps": ["stadt-weener-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-weener", ["1/18", "1/18", "1/18"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-leer",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["7/18", "7/18", "7/18"],
+          "total": ["7/18", "7/18", "7/18"],
+          "steps": ["landkreis-leer-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-leer", ["7/18", "7/18", "7/18"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-wittmund",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["1/3", "1/3", "1/3"],
+          "total": ["1/3", "1/3", "1/3"],
+          "steps": ["landkreis-wittmund-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-wittmund", ["1/3", "1/3", "1/3"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-leer",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["2/9", "2/9", "2/9"],
+          "total": ["2/9", "2/9", "2/9"],
+          "steps": ["stadt-leer-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-leer", ["2/9", "2/9", "2/9"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-weener",
+          "target": "zv-sparkasse-leerwittmund",
+          "known": ["1/18", "1/18", "1/18"],
+          "total": ["1/18", "1/18", "1/18"],
+          "steps": ["stadt-weener-zv-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-weener", ["1/18", "1/18", "1/18"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-leerwittmund",
+          "target": "sparkasse-leerwittmund",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-leerwittmund-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-leerwittmund", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-hildesheim-goslar-peine",
+      "oldOwners": [
+        {
+          "source": "landkreis-hildesheim",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["59/200", "59/200", "59/200"],
+          "total": ["59/200", "59/200", "59/200"],
+          "steps": [
+            "landkreis-hildesheim-zv-sparkasse-hildesheim-goslar-peine"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-hildesheim", ["59/200", "59/200", "59/200"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-hildesheim",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["59/200", "59/200", "59/200"],
+          "total": ["59/200", "59/200", "59/200"],
+          "steps": ["stadt-hildesheim-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-hildesheim", ["59/200", "59/200", "59/200"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-goslar",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["113/1000", "113/1000", "113/1000"],
+          "total": ["113/1000", "113/1000", "113/1000"],
+          "steps": ["landkreis-goslar-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-goslar", ["113/1000", "113/1000", "113/1000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-goslar",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["87/1000", "87/1000", "87/1000"],
+          "total": ["87/1000", "87/1000", "87/1000"],
+          "steps": ["stadt-goslar-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-goslar", ["87/1000", "87/1000", "87/1000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-peine",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["21/100", "21/100", "21/100"],
+          "total": ["21/100", "21/100", "21/100"],
+          "steps": ["landkreis-peine-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-peine", ["21/100", "21/100", "21/100"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-hildesheim",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["59/200", "59/200", "59/200"],
+          "total": ["59/200", "59/200", "59/200"],
+          "steps": [
+            "landkreis-hildesheim-zv-sparkasse-hildesheim-goslar-peine"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-hildesheim", ["59/200", "59/200", "59/200"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-hildesheim",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["59/200", "59/200", "59/200"],
+          "total": ["59/200", "59/200", "59/200"],
+          "steps": ["stadt-hildesheim-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-hildesheim", ["59/200", "59/200", "59/200"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-goslar",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["113/1000", "113/1000", "113/1000"],
+          "total": ["113/1000", "113/1000", "113/1000"],
+          "steps": ["landkreis-goslar-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["landkreis-goslar", ["113/1000", "113/1000", "113/1000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-goslar",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["87/1000", "87/1000", "87/1000"],
+          "total": ["87/1000", "87/1000", "87/1000"],
+          "steps": ["stadt-goslar-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-goslar", ["87/1000", "87/1000", "87/1000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-peine",
+          "target": "zv-sparkasse-hildesheim-goslar-peine",
+          "known": ["21/100", "21/100", "21/100"],
+          "total": ["21/100", "21/100", "21/100"],
+          "steps": ["landkreis-peine-zv-sparkasse-hildesheim-goslar-peine"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-peine", ["21/100", "21/100", "21/100"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-hildesheim-goslar-peine",
+          "target": "sparkasse-hildesheim-goslar-peine",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-hildesheim-goslar-peine-sparkasse-hildesheim-goslar-peine"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-hildesheim-goslar-peine", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-schaumburg",
+      "oldOwners": [
+        {
+          "source": "landkreis-schaumburg",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["27/50", "27/50", "27/50"],
+          "total": ["27/50", "27/50", "27/50"],
+          "steps": ["landkreis-schaumburg-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-schaumburg", ["27/50", "27/50", "27/50"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-bueckeburg",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/25", "3/25", "3/25"],
+          "total": ["3/25", "3/25", "3/25"],
+          "steps": ["stadt-bueckeburg-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-bueckeburg", ["3/25", "3/25", "3/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-obernkirchen",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/50", "3/50", "3/50"],
+          "total": ["3/50", "3/50", "3/50"],
+          "steps": ["stadt-obernkirchen-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-obernkirchen", ["3/50", "3/50", "3/50"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-rinteln",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["4/25", "4/25", "4/25"],
+          "total": ["4/25", "4/25", "4/25"],
+          "steps": ["stadt-rinteln-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-rinteln", ["4/25", "4/25", "4/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-stadthagen",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/25", "3/25", "3/25"],
+          "total": ["3/25", "3/25", "3/25"],
+          "steps": ["stadt-stadthagen-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-stadthagen", ["3/25", "3/25", "3/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-schaumburg",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["27/50", "27/50", "27/50"],
+          "total": ["27/50", "27/50", "27/50"],
+          "steps": ["landkreis-schaumburg-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-schaumburg", ["27/50", "27/50", "27/50"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-bueckeburg",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/25", "3/25", "3/25"],
+          "total": ["3/25", "3/25", "3/25"],
+          "steps": ["stadt-bueckeburg-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-bueckeburg", ["3/25", "3/25", "3/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-obernkirchen",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/50", "3/50", "3/50"],
+          "total": ["3/50", "3/50", "3/50"],
+          "steps": ["stadt-obernkirchen-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-obernkirchen", ["3/50", "3/50", "3/50"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-rinteln",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["4/25", "4/25", "4/25"],
+          "total": ["4/25", "4/25", "4/25"],
+          "steps": ["stadt-rinteln-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-rinteln", ["4/25", "4/25", "4/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-stadthagen",
+          "target": "zv-sparkasse-schaumburg",
+          "known": ["3/25", "3/25", "3/25"],
+          "total": ["3/25", "3/25", "3/25"],
+          "steps": ["stadt-stadthagen-zv-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-stadthagen", ["3/25", "3/25", "3/25"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-schaumburg",
+          "target": "sparkasse-schaumburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-schaumburg-sparkasse-schaumburg"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-schaumburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-marburg-biedenkopf",
+      "oldOwners": [
+        {
+          "source": "gemeinde-allendorf",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["259/10000", "259/10000", "259/10000"],
+          "total": ["259/10000", "259/10000", "259/10000"],
+          "steps": ["gemeinde-allendorf-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["gemeinde-allendorf", ["259/10000", "259/10000", "259/10000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-battenberg",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["189/10000", "189/10000", "189/10000"],
+          "total": ["189/10000", "189/10000", "189/10000"],
+          "steps": ["stadt-battenberg-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["stadt-battenberg", ["189/10000", "189/10000", "189/10000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-hatzfeld",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["51/5000", "51/5000", "51/5000"],
+          "total": ["51/5000", "51/5000", "51/5000"],
+          "steps": ["stadt-hatzfeld-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-hatzfeld", ["51/5000", "51/5000", "51/5000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-marburg",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["59/250", "59/250", "59/250"],
+          "total": ["59/250", "59/250", "59/250"],
+          "steps": ["stadt-marburg-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-marburg", ["59/250", "59/250", "59/250"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-marburg-biedenkopf",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["177/250", "177/250", "177/250"],
+          "total": ["177/250", "177/250", "177/250"],
+          "steps": ["landkreis-marburg-biedenkopf-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              [
+                "landkreis-marburg-biedenkopf",
+                ["177/250", "177/250", "177/250"]
+              ]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "gemeinde-muenchhausen",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["1/1000", "1/1000", "1/1000"],
+          "total": ["1/1000", "1/1000", "1/1000"],
+          "steps": ["gemeinde-muenchhausen-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["gemeinde-muenchhausen", ["1/1000", "1/1000", "1/1000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "gemeinde-allendorf",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["259/10000", "259/10000", "259/10000"],
+          "total": ["259/10000", "259/10000", "259/10000"],
+          "steps": ["gemeinde-allendorf-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["gemeinde-allendorf", ["259/10000", "259/10000", "259/10000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-battenberg",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["189/10000", "189/10000", "189/10000"],
+          "total": ["189/10000", "189/10000", "189/10000"],
+          "steps": ["stadt-battenberg-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["stadt-battenberg", ["189/10000", "189/10000", "189/10000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-hatzfeld",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["51/5000", "51/5000", "51/5000"],
+          "total": ["51/5000", "51/5000", "51/5000"],
+          "steps": ["stadt-hatzfeld-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-hatzfeld", ["51/5000", "51/5000", "51/5000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-marburg",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["59/250", "59/250", "59/250"],
+          "total": ["59/250", "59/250", "59/250"],
+          "steps": ["stadt-marburg-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-marburg", ["59/250", "59/250", "59/250"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-marburg-biedenkopf",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["177/250", "177/250", "177/250"],
+          "total": ["177/250", "177/250", "177/250"],
+          "steps": ["landkreis-marburg-biedenkopf-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              [
+                "landkreis-marburg-biedenkopf",
+                ["177/250", "177/250", "177/250"]
+              ]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "gemeinde-muenchhausen",
+          "target": "zv-marburg-biedenkopf",
+          "known": ["1/1000", "1/1000", "1/1000"],
+          "total": ["1/1000", "1/1000", "1/1000"],
+          "steps": ["gemeinde-muenchhausen-zv-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["gemeinde-muenchhausen", ["1/1000", "1/1000", "1/1000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "zv-marburg-biedenkopf",
+          "target": "sparkasse-marburg-biedenkopf",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-marburg-biedenkopf-sparkasse-marburg-biedenkopf"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-marburg-biedenkopf", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "zv-marburg-biedenkopf",
+          "target": "s-international-mittelhessen",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": [
+            "zv-marburg-biedenkopf-sparkasse-marburg-biedenkopf",
+            "sparkasse-marburg-biedenkopf-s-international-mittelhessen"
+          ],
+          "reasons": {
+            "held": [["sparkasse-marburg-biedenkopf", ["1/1", "1/1", "1/1"]]],
+            "counted": [["sparkasse-marburg-biedenkopf", "offen"]],
+            "blocked": [],
+            "openOver": ["sparkasse-marburg-biedenkopf"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-mbs",
+      "oldOwners": [
+        {
+          "source": "landkreis-dahme-spreewald",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-dahme-spreewald-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-dahme-spreewald", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-havelland",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-havelland-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-havelland", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-oberhavel",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-oberhavel-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-oberhavel", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-potsdam-mittelmark",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-potsdam-mittelmark-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-potsdam-mittelmark", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "landkreis-teltow-flaeming",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-teltow-flaeming-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-teltow-flaeming", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-brandenburg-havel",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["stadt-brandenburg-havel-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-brandenburg-havel", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-potsdam",
+          "target": "zv-mbs",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["stadt-potsdam-zv-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-potsdam", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [],
+      "unknownOwners": ["1/1", "1/1", "1/1"],
+      "holdings": [
+        {
+          "source": "zv-mbs",
+          "target": "mbs",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-mbs-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-mbs", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "zv-mbs",
+          "target": "neue-leben-holding",
+          "known": ["3/200", "29/2000", "31/2000"],
+          "total": ["3/200", "29/2000", "31/2000"],
+          "steps": ["zv-mbs-mbs", "mbs-neue-leben-holding"],
+          "reasons": {
+            "held": [["mbs", ["1/1", "1/1", "1/1"]]],
+            "counted": [["mbs", ["3/200", "29/2000", "31/2000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "zv-sparkasse-spree-neisse",
+      "oldOwners": [
+        {
+          "source": "landkreis-spree-neisse",
+          "target": "zv-sparkasse-spree-neisse",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["landkreis-spree-neisse-zv-sparkasse-spree-neisse"],
+          "reasons": {
+            "held": [],
+            "counted": [["landkreis-spree-neisse", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "stadt-cottbus",
+          "target": "zv-sparkasse-spree-neisse",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": ["stadt-cottbus-zv-sparkasse-spree-neisse"],
+          "reasons": {
+            "held": [],
+            "counted": [["stadt-cottbus", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [],
+      "unknownOwners": ["1/1", "1/1", "1/1"],
+      "holdings": [
+        {
+          "source": "zv-sparkasse-spree-neisse",
+          "target": "sparkasse-spree-neisse",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-spree-neisse-sparkasse-spree-neisse"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-spree-neisse", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "zv-sparkasse-spree-neisse",
+          "target": "osv",
+          "known": ["4/125", "63/2000", "13/400"],
+          "total": ["4/125", "63/2000", "13/400"],
+          "steps": [
+            "zv-sparkasse-spree-neisse-sparkasse-spree-neisse",
+            "sparkasse-spree-neisse-osv"
+          ],
+          "reasons": {
+            "held": [["sparkasse-spree-neisse", ["1/1", "1/1", "1/1"]]],
+            "counted": [
+              ["sparkasse-spree-neisse", ["4/125", "63/2000", "13/400"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "zv-sparkasse-spree-neisse",
+          "target": "bg-sparkassen-brandenburg",
+          "known": ["103/1000", "41/400", "207/2000"],
+          "total": ["103/1000", "41/400", "207/2000"],
+          "steps": [
+            "zv-sparkasse-spree-neisse-sparkasse-spree-neisse",
+            "sparkasse-spree-neisse-bg-sparkassen-brandenburg"
+          ],
+          "reasons": {
+            "held": [["sparkasse-spree-neisse", ["1/1", "1/1", "1/1"]]],
+            "counted": [
+              ["sparkasse-spree-neisse", ["103/1000", "41/400", "207/2000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbv",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-ostseesparkasse-rostock",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-magdeburg",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-schwerin",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-neubrandenburg-demmin",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-vorpommern",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "szv",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-aurich-norden",
+      "oldOwners": [
+        {
+          "source": "landkreis-aurich",
+          "target": "sparkasse-aurich-norden",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-aurich-zv-sparkasse-aurich-norden",
+            "zv-sparkasse-aurich-norden-sparkasse-aurich-norden"
+          ],
+          "reasons": {
+            "held": [
+              [
+                "zv-sparkasse-aurich-norden",
+                ["4339/5000", "4339/5000", "4339/5000"]
+              ]
+            ],
+            "counted": [["zv-sparkasse-aurich-norden", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-aurich",
+          "target": "sparkasse-aurich-norden",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-aurich-zv-sparkasse-aurich-norden",
+            "zv-sparkasse-aurich-norden-sparkasse-aurich-norden"
+          ],
+          "reasons": {
+            "held": [
+              [
+                "zv-sparkasse-aurich-norden",
+                ["4339/5000", "4339/5000", "4339/5000"]
+              ]
+            ],
+            "counted": [["zv-sparkasse-aurich-norden", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-duderstadt",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-duderstadt",
+          "target": "sparkasse-duderstadt",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-duderstadt-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-duderstadt", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-duderstadt",
+          "target": "sparkasse-duderstadt",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-duderstadt-sparkasse-duderstadt"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-duderstadt", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-lueneburg",
+      "oldOwners": [
+        {
+          "source": "landkreis-lueneburg",
+          "target": "sparkasse-lueneburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-lueneburg-zv-sparkasse-lueneburg",
+            "zv-sparkasse-lueneburg-sparkasse-lueneburg"
+          ],
+          "reasons": {
+            "held": [["zv-sparkasse-lueneburg", ["3/5", "3/5", "3/5"]]],
+            "counted": [["zv-sparkasse-lueneburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-lueneburg",
+          "target": "sparkasse-lueneburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-lueneburg-zv-sparkasse-lueneburg",
+            "zv-sparkasse-lueneburg-sparkasse-lueneburg"
+          ],
+          "reasons": {
+            "held": [["zv-sparkasse-lueneburg", ["3/5", "3/5", "3/5"]]],
+            "counted": [["zv-sparkasse-lueneburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-mecklenburg-nordwest",
+          "target": "sparkasse-mecklenburg-nordwest",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-mecklenburg-nordwest-sparkasse-mecklenburg-nordwest"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-mecklenburg-nordwest", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-mecklenburg-nordwest",
+          "target": "sparkasse-mecklenburg-nordwest",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-mecklenburg-nordwest-sparkasse-mecklenburg-nordwest"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-mecklenburg-nordwest", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-oder-spree",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-oder-spree",
+          "target": "sparkasse-oder-spree",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-oder-spree-sparkasse-oder-spree"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-oder-spree", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-oder-spree",
+          "target": "sparkasse-oder-spree",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-oder-spree-sparkasse-oder-spree"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-oder-spree", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-uelzen-luechow-dannenberg",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "target": "sparkasse-uelzen-luechow-dannenberg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-uelzen-luechow-dannenberg-sparkasse-uelzen-luechow-dannenberg"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-uelzen-luechow-dannenberg", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-uelzen-luechow-dannenberg",
+          "target": "sparkasse-uelzen-luechow-dannenberg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-uelzen-luechow-dannenberg-sparkasse-uelzen-luechow-dannenberg"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-uelzen-luechow-dannenberg", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-leerwittmund",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-leerwittmund",
+          "target": "sparkasse-leerwittmund",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-leerwittmund-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-leerwittmund", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-leerwittmund",
+          "target": "sparkasse-leerwittmund",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-leerwittmund-sparkasse-leerwittmund"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-leerwittmund", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-hildesheim-goslar-peine",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-hildesheim-goslar-peine",
+          "target": "sparkasse-hildesheim-goslar-peine",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-hildesheim-goslar-peine-sparkasse-hildesheim-goslar-peine"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-hildesheim-goslar-peine", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-hildesheim-goslar-peine",
+          "target": "sparkasse-hildesheim-goslar-peine",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "zv-sparkasse-hildesheim-goslar-peine-sparkasse-hildesheim-goslar-peine"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["zv-sparkasse-hildesheim-goslar-peine", ["1/1", "1/1", "1/1"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-schaumburg",
+      "oldOwners": [
+        {
+          "source": "landkreis-schaumburg",
+          "target": "sparkasse-schaumburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-schaumburg-zv-sparkasse-schaumburg",
+            "zv-sparkasse-schaumburg-sparkasse-schaumburg"
+          ],
+          "reasons": {
+            "held": [["zv-sparkasse-schaumburg", ["27/50", "27/50", "27/50"]]],
+            "counted": [["zv-sparkasse-schaumburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-schaumburg",
+          "target": "sparkasse-schaumburg",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-schaumburg-zv-sparkasse-schaumburg",
+            "zv-sparkasse-schaumburg-sparkasse-schaumburg"
+          ],
+          "reasons": {
+            "held": [["zv-sparkasse-schaumburg", ["27/50", "27/50", "27/50"]]],
+            "counted": [["zv-sparkasse-schaumburg", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": []
+    },
+    {
+      "id": "sparkasse-marburg-biedenkopf",
+      "oldOwners": [
+        {
+          "source": "landkreis-marburg-biedenkopf",
+          "target": "sparkasse-marburg-biedenkopf",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-marburg-biedenkopf-zv-marburg-biedenkopf",
+            "zv-marburg-biedenkopf-sparkasse-marburg-biedenkopf"
+          ],
+          "reasons": {
+            "held": [
+              ["zv-marburg-biedenkopf", ["177/250", "177/250", "177/250"]]
+            ],
+            "counted": [["zv-marburg-biedenkopf", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "landkreis-marburg-biedenkopf",
+          "target": "sparkasse-marburg-biedenkopf",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": [
+            "landkreis-marburg-biedenkopf-zv-marburg-biedenkopf",
+            "zv-marburg-biedenkopf-sparkasse-marburg-biedenkopf"
+          ],
+          "reasons": {
+            "held": [
+              ["zv-marburg-biedenkopf", ["177/250", "177/250", "177/250"]]
+            ],
+            "counted": [["zv-marburg-biedenkopf", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "sparkasse-marburg-biedenkopf",
+          "target": "s-international-mittelhessen",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "steps": [
+            "sparkasse-marburg-biedenkopf-s-international-mittelhessen"
+          ],
+          "reasons": {
+            "held": [],
+            "counted": [["sparkasse-marburg-biedenkopf", "offen"]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbs",
+      "oldOwners": [
+        {
+          "source": "zv-mbs",
+          "target": "mbs",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-mbs-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-mbs", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-mbs",
+          "target": "mbs",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-mbs-mbs"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-mbs", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "mbs",
+          "target": "neue-leben-holding",
+          "known": ["3/200", "29/2000", "31/2000"],
+          "total": ["3/200", "29/2000", "31/2000"],
+          "steps": ["mbs-neue-leben-holding"],
+          "reasons": {
+            "held": [],
+            "counted": [["mbs", ["3/200", "29/2000", "31/2000"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "sparkasse-spree-neisse",
+      "oldOwners": [
+        {
+          "source": "zv-sparkasse-spree-neisse",
+          "target": "sparkasse-spree-neisse",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-spree-neisse-sparkasse-spree-neisse"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-spree-neisse", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "owners": [
+        {
+          "source": "zv-sparkasse-spree-neisse",
+          "target": "sparkasse-spree-neisse",
+          "known": ["1/1", "1/1", "1/1"],
+          "total": ["1/1", "1/1", "1/1"],
+          "steps": ["zv-sparkasse-spree-neisse-sparkasse-spree-neisse"],
+          "reasons": {
+            "held": [],
+            "counted": [["zv-sparkasse-spree-neisse", ["1/1", "1/1", "1/1"]]],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ],
+      "holdings": [
+        {
+          "source": "sparkasse-spree-neisse",
+          "target": "osv",
+          "known": ["4/125", "63/2000", "13/400"],
+          "total": ["4/125", "63/2000", "13/400"],
+          "steps": ["sparkasse-spree-neisse-osv"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["sparkasse-spree-neisse", ["4/125", "63/2000", "13/400"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        },
+        {
+          "source": "sparkasse-spree-neisse",
+          "target": "bg-sparkassen-brandenburg",
+          "known": ["103/1000", "41/400", "207/2000"],
+          "total": ["103/1000", "41/400", "207/2000"],
+          "steps": ["sparkasse-spree-neisse-bg-sparkassen-brandenburg"],
+          "reasons": {
+            "held": [],
+            "counted": [
+              ["sparkasse-spree-neisse", ["103/1000", "41/400", "207/2000"]]
+            ],
+            "blocked": [],
+            "openOver": []
+          }
+        }
+      ]
+    }
+  ]
+}

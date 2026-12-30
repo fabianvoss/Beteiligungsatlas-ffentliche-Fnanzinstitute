@@ -1357,7 +1357,20 @@ export function capitalShares(
     trustees,
     calculate,
     capitalNet,
-    ...(endpointMode && { associationEndpoints: true as const }),
+    ...(endpointMode && {
+      associationEndpoints: true as const,
+      requireAcyclicNet(id: string) {
+        // The cycle packet covers Vermögen only; the influence packet proves
+        // only acyclic control. Do not equate their current opt-in scopes.
+        if (endpointMode.cycles)
+          throw Error("#190: Einfluss bei Kreis-Opt-in nicht freigegeben");
+        requireSupportedNet(id);
+      },
+      associationResidual(id: string) {
+        const residual = partitionOf(id)?.residual;
+        return residual ? bandOf(residual) : undefined;
+      },
+    }),
     wholeShare: wholly,
     sponsorships: connections.filter((r) =>
       r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),

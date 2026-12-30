@@ -188,11 +188,13 @@ export function netViews(core: ShareCore) {
    * Worked out once and the same for every institution. Only a Regionalverband
    * at the end has a Control of its own: Its holders count there and nowhere
    * else, because behind a Regionalverband nothing is attributed further up.
-   * The parameter goes with this exception (ADR-0013).
+   * In opted-in #190 this exception is disabled and the key is always empty.
    */
   const control = remember((regionalEnd: string): Control => {
     const above = (at: string) =>
-      core.isRegional(at) && at !== regionalEnd ? [] : knownHolders(at);
+      !core.associationEndpoints && core.isRegional(at) && at !== regionalEnd
+        ? []
+        : knownHolders(at);
     const ancestors = remember((at) => {
       const ids = new Set([at]);
       for (const one of ids) for (const h of above(one)) ids.add(h.source);
@@ -224,7 +226,7 @@ export function netViews(core: ShareCore) {
   /** How the shares in one institution are attributed to those above it. */
   function attribution(end: string, seenFromEnd: boolean) {
     const { above, ancestors, controls, masters } = control(
-      core.isRegional(end) ? end : "",
+      !core.associationEndpoints && core.isRegional(end) ? end : "",
     );
     /** Who a direct holder's share counts for: whoever controls it and is not controlled. */
     function top(holder: string) {
@@ -357,8 +359,13 @@ export function netViews(core: ShareCore) {
   }
 
   function influenceNet(id: string): NetView {
-    if (core.associationEndpoints)
-      throw Error("#190: Einfluss noch nicht freigegeben");
+    core.requireAcyclicNet?.(id);
+    // Keep unknown members in Control/openWays as evidence, not as separate
+    // displayed holdings of a Verband. The residual is not a voting share.
+    const shown = (row: Holder, target: string) =>
+      !core.associationEndpoints ||
+      profile(target).kind !== "Verband" ||
+      row.share.state === "berechnet";
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<
       string,
@@ -367,8 +374,11 @@ export function netViews(core: ShareCore) {
     const between = new Set<string>();
     const { top, chain, line } = attribution(id, true);
     for (const row of holdersOf(id)) {
-      if (row.trustee) continue;
-      const owner = core.isRegional(id) ? row.source : top(row.source);
+      if (row.trustee || !shown(row, id)) continue;
+      const owner =
+        !core.associationEndpoints && core.isRegional(id)
+          ? row.source
+          : top(row.source);
       const through = owner === row.source ? [] : chain(owner, row.source);
       through.forEach((at) => between.add(at));
       (owned.get(owner) ?? owned.set(owner, []).get(owner)!).push({
@@ -392,13 +402,18 @@ export function netViews(core: ShareCore) {
       const { above, controls, chain, line } = attribution(target, false);
       const held = controls(id);
       const parts = above(target)
-        .filter((row) => !row.trustee && held.has(row.source))
+        .filter(
+          (row) => !row.trustee && held.has(row.source) && shown(row, target),
+        )
         .map((row) => ({
           holder: row.source,
           row,
           through: row.source === id ? [] : chain(id, row.source),
         }));
       if (!parts.length) continue;
+      // Other holders of a reached target can affect the explanation of control.
+      // Keep the entire returned opt-in target unsupported if its net is complex.
+      core.requireAcyclicNet?.(target);
       parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
       // What a controlled link holds stands for it.
       if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
@@ -415,9 +430,11 @@ export function netViews(core: ShareCore) {
       ...between,
       ...skippedBelow,
     ]);
+    const unknownOwners = core.associationResidual?.(id);
     return {
       stakes,
       skipped,
+      ...(unknownOwners && { unknownOwners }),
       supported: supportedBeside(id, known),
       differs:
         skipped.above.length > 0 ||
