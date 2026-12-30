@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import nordlbSource from "../data/atlas-2025-12-31.json" with { type: "json" };
+import lbsSource from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import svnSource from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import { atlas, reference } from "../src/model.ts";
+import { loadAtlas } from "../src/atlas.ts";
+import { snapshotOf, evidence } from "./example.ts";
 
 /** Anteil am Stammkapital des SVN zum 31.12.2025 in Basispunkten. */
 const quotes: Record<string, number> = {
@@ -133,20 +139,120 @@ test("Beim SVN stehen seine Sparkassen, nicht deren Kommunen", () => {
   );
   for (const s of owners)
     assert.equal(s.share.total.bp, quotes[s.source] ?? null, s.source);
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  assert.deepEqual(atlas.capitalNet("svn").skipped.above, []);
+  assert.deepEqual(
+    atlas.capitalNet("svn").skipped.below.sort(),
+    expectedBelow(atlas, "svn").skipped,
+  );
   assert.equal(totals("svn")["svn > nordlb"], 888);
 });
 
-/** Where the SVN itself holds capital, the only places the net shows behind it. */
-const holdings = [
-  "lbs-nordwest",
-  "nordlb",
-  "oevb-leben",
-  "oevb-sach",
-  "oldenburgische-landesbrandkasse",
-  "ostfriesische-brandkasse",
-  "provinzial-leben-hannover",
-];
+/** Independently classify the recorded paths under ADR-0007. The graph supplies
+ * edges; neither capitalNet nor capitalShare supplies the expected result. */
+function expectedBelow(stock: typeof atlas, origin: string) {
+  const { institutions } = stock.graph;
+  const relationships = stock.graph.relationships.map((r) =>
+    stock.relationship(r.id),
+  );
+  const outgoing = (id: string) =>
+    relationships
+      .filter(
+        (r) =>
+          r.source === id &&
+          (r.kinds.includes("Kapitalbeteiligung") ||
+            r.associationShare !== undefined ||
+            (r.soleHolder &&
+              !relationships.some(
+                (other) =>
+                  other.target === r.target &&
+                  other.kinds.includes("Kapitalbeteiligung"),
+              ))),
+      )
+      .map((r) => r.target);
+  const regional = (id: string) => {
+    const n = institutions.find((n) => n.id === id)!;
+    return n.kind === "Verband" && n.type !== "Sparkassenzweckverband";
+  };
+  function link(id: string) {
+    const n = institutions.find((n) => n.id === id)!;
+    if (
+      (n.kind !== "Gesellschaft" && n.type !== "Sparkassenzweckverband") ||
+      !outgoing(id).length
+    )
+      return false;
+    // A company in a circle is an endpoint, not an omitted intermediate.
+    const seen = new Set(outgoing(id));
+    for (const other of seen) {
+      if (other === id) return false;
+      outgoing(other).forEach((next) => seen.add(next));
+    }
+    return true;
+  }
+  const targets = new Set<string>();
+  const skipped = new Set<string>();
+  function visit(path: string[]) {
+    const last = path.at(-1)!;
+    if (path.length > 1) (link(last) ? skipped : targets).add(last);
+    // Behind a non-origin Regionalverband, only its own stakes (including
+    // those through omitted companies) are visible.
+    const regionalIndex = path.findIndex((id, i) => i > 0 && regional(id));
+    if (
+      regionalIndex >= 0 &&
+      path.slice(regionalIndex + 1).some((id) => !link(id))
+    )
+      return;
+    for (const next of outgoing(last))
+      if (!path.includes(next)) visit([...path, next]);
+  }
+  visit([origin]);
+  return { targets: [...targets].sort(), skipped: [...skipped].sort() };
+}
+
+// A complete small worked example retains the exact inclusion/exclusion
+// contract independently of subsequent research in the live data.
+const exampleStock = loadAtlas(
+  snapshotOf(
+    [
+      ["Kommune", "Sparkasse", "100"],
+      ["Sparkasse", "Verband", "10"],
+      ["Verband", "Bank", "50"],
+      ["Bank", "Enkel", "100"],
+      ["Verband", "Holding", "20"],
+      ["Holding", "Versicherer", "50"],
+      ["Verband", "Versicherer", "20"],
+      ["Sparkasse", "Eigene Tochter", "30"],
+    ],
+    {
+      institution: {
+        Kommune: { kind: "Kommune" },
+        Sparkasse: { kind: "Bank" },
+        Verband: { kind: "Verband" },
+        Bank: { kind: "Bank" },
+        Versicherer: { kind: "Versicherer" },
+      },
+      relationships: [
+        {
+          id: "Verband-Mitgliedschaft",
+          source: "Versicherer",
+          target: "Mitgliedschaft",
+          role: { value: "Mitgliedschaft", evidence },
+        },
+      ],
+    },
+  ),
+);
+const exampleTargets = (id: string) =>
+  exampleStock
+    .capitalNet(id)
+    .stakes.filter((s) => s.source === id)
+    .map((s) => s.target)
+    .sort();
+const exampleHoldings = [
+  "Bank",
+  "Eigene Tochter",
+  "Verband",
+  "Versicherer",
+].sort();
 const targets = (id: string) =>
   atlas
     .capitalNet(id)
@@ -165,11 +271,41 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
     167,
   );
   assert.equal(net["sparkasse-hannover > ostfriesische-brandkasse"], 417);
-  assert.deepEqual(targets("sparkasse-hannover"), [...holdings, "svn"].sort());
+  assert.deepEqual(
+    targets("sparkasse-hannover"),
+    expectedBelow(atlas, "sparkasse-hannover").targets,
+  );
+  assert.deepEqual(exampleTargets("Sparkasse"), exampleHoldings);
   // The value counts every way behind the SVN, also over the NORD/LB.
+  // Independent source arithmetic: Sparkasse -> SVN -> LBS and
+  // Sparkasse -> SVN -> NORD/LB -> LBS. Keep the NORD/LB amount ratio
+  // unrounded until the final sum, not the rounded displayed 8.88 %.
+  const spar = svnSource.relationships.find(
+    (r) => r.id === "sparkasse-hannover-svn",
+  )!.quote!.value!;
+  const amount = Number(
+    nordlbSource.relationships.find((r) => r.id === "svn-nordlb")!.capital!
+      .value,
+  );
+  const base = Number(
+    nordlbSource.institutions.find((i) => i.id === "nordlb")!.capital!.value,
+  );
+  const lbs = (id: string) =>
+    lbsSource.relationships.find((r) => r.id === id + "-lbs-nordwest")!.quote!
+      .value!;
+  const expected = Math.round(
+    (spar / 10000) * (lbs("svn") + (amount / base) * lbs("nordlb")),
+  );
+  assert.equal(net["sparkasse-hannover > lbs-nordwest"], expected);
+  // Two independently worked contributions: 10% * 20% = 2% and
+  // 10% * 20% * 50% = 1%. Both paths must count despite the hidden Holding.
   assert.equal(
-    net["sparkasse-hannover > lbs-nordwest"],
-    atlas.capitalShare("sparkasse-hannover", "lbs-nordwest").total.bp,
+    exampleStock
+      .capitalNet("Sparkasse")
+      .stakes.find(
+        (r) => r.source === "Sparkasse" && r.target === "Versicherer",
+      )?.share.total.bp,
+    300,
   );
 });
 
@@ -180,13 +316,11 @@ test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
   assert.equal(net["landkreis-osnabrueck > nordlb"], 51);
   assert.deepEqual(
     targets("landkreis-osnabrueck"),
-    [
-      ...holdings,
-      "svn",
-      "kreissparkasse-bersenbrueck",
-      "kreissparkasse-melle",
-      "sparkasse-osnabrueck",
-    ].sort(),
+    expectedBelow(atlas, "landkreis-osnabrueck").targets,
+  );
+  assert.deepEqual(
+    exampleTargets("Kommune"),
+    [...exampleHoldings, "Sparkasse"].sort(),
   );
 });
 
@@ -194,12 +328,69 @@ test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () =
   const listed = atlas
     .capitalChains("sparkasse-hannover")
     .investments.map((p) => p.id);
-  for (const id of ["voev-rueck", "deutsche-rueck", "nordlb-luxembourg"]) {
+  for (const id of ["deutsche-rueck", "nordlb-luxembourg"]) {
     assert.ok(!targets("sparkasse-hannover").includes(id), id);
     assert.ok(listed.includes(id), id);
+    assert.ok(targets("svn").includes(id), id);
   }
-  // The SVN's own net is unchanged.
-  assert.ok(targets("svn").includes("voev-rueck"));
+  // PR #163's source package revised the classification of the formerly
+  // recorded capital amounts. The 2025 VöV report (p. 50) identifies uncalled
+  // nominal capital; SFCR pp. 12–13 records SV Leben 10.06% and Feuersozietät
+  // 1.92%. Those are not evidenced economic shares. Do not select the
+  // expectation from the actual relation or its note.
+  const nominalOnly = existsSync(
+    new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+  );
+  const voev = link("provinzial-leben-hannover", "voev-rueck");
+  assert.deepEqual(voev.kinds, [
+    nominalOnly ? "Mitgliedschaft" : "Kapitalbeteiligung",
+  ]);
+  if (nominalOnly) {
+    assert.match(
+      link("sv-leben", "voev-rueck").note?.value ?? "",
+      /10,06 % nominales, nicht eingefordertes Stammkapital/,
+    );
+    assert.match(
+      link("feuersozietaet-bb", "voev-rueck").note?.value ?? "",
+      /1,92 % nominales, nicht eingefordertes Stammkapital/,
+    );
+    for (const id of [
+      "provinzial-leben-hannover",
+      "sv-leben",
+      "feuersozietaet-bb",
+    ]) {
+      assert.deepEqual(link(id, "voev-rueck").kinds, ["Mitgliedschaft"], id);
+      assert.equal(
+        atlas.capitalShare(id, "voev-rueck").direct.state,
+        "nicht erfasst",
+        id,
+      );
+    }
+  } else {
+    assert.equal(voev.capital?.value, 8800000n);
+    assert.equal(link("feuersozietaet-bb", "voev-rueck").quote?.value, 192);
+  }
+  assert.ok(!targets("sparkasse-hannover").includes("voev-rueck"));
+  assert.equal(listed.includes("voev-rueck"), !nominalOnly);
+  assert.equal(targets("svn").includes("voev-rueck"), !nominalOnly);
+  assert.deepEqual(
+    exampleTargets("Verband"),
+    ["Bank", "Enkel", "Versicherer"].sort(),
+  );
+  assert.deepEqual(exampleStock.capitalNet("Verband").skipped, {
+    above: [],
+    below: ["Holding"],
+  });
+  assert.ok(
+    exampleStock
+      .capitalChains("Sparkasse")
+      .investments.some((p) => p.id === "Enkel"),
+  );
+  assert.ok(
+    !exampleStock
+      .capitalChains("Sparkasse")
+      .investments.some((p) => p.id === "Mitgliedschaft"),
+  );
 });
 
 test("Von der Kommune über Zweckverband, Sparkasse und SVN bis zur NORD/LB", () => {
