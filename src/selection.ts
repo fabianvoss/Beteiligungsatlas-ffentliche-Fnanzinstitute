@@ -29,6 +29,8 @@ export type Chosen = Readonly<{
   foot: number;
   /** The steps of a way between it and one of its neighbors. */
   way?: readonly Line[];
+  /** Explicit opposite endpoint of the opened calculated line. */
+  wayDestination?: string;
   /** It was left: only its light remains in the sky. */
   left?: boolean;
 }>;
@@ -36,6 +38,8 @@ export type Chosen = Readonly<{
 /** A way as it stands around the selection, in pixels at zoom 1. */
 export type Way = Readonly<{
   lines: readonly Line[];
+  /** Explicit opposite endpoint, never inferred from the steps. */
+  destination?: string;
   /** The recorded lines between the same two: drawn once, as part of it. */
   told: ReadonlySet<Line>;
   /** Who stands on it, and on which sides of them their names. */
@@ -135,7 +139,9 @@ export class Nets {
       clouds: arrangement,
     } = this.netOf(chosen, recorded, sky, screen);
     const opens = sky.fit * sky.zooms.opens;
-    const found = steps && this.wayFrom(id, steps, around, recorded, screen);
+    const found =
+      steps &&
+      this.wayFrom(id, steps, around, recorded, screen, chosen.wayDestination);
     const net = found?.net ?? around;
     const clouds = steps ? undefined : arrangement;
     if (retainOrdinary && !retainOrdinary.clouds && !clouds && !steps) {
@@ -251,6 +257,7 @@ export class Nets {
     net: Places,
     recorded: readonly Line[],
     { width, height, foot, narrow }: Screen,
+    destination?: string,
   ) {
     const ids = [...new Set(lines.flatMap((l) => [l.source, l.target]))];
     const nodes = ids.map((id) => {
@@ -303,6 +310,7 @@ export class Nets {
     );
     const way: Way = {
       lines,
+      ...(destination !== undefined && { destination }),
       told: new Set(
         recorded.filter(({ source, target }) =>
           lines.some((l) => l.source === source && l.target === target),
