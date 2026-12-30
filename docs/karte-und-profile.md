@@ -65,7 +65,7 @@ Um die Auswahl stehen ihre Nachbarn auf einem geteilten Kreis, Eigentümer oben,
 
 Der Anteil steht unter dem Namen des Nachbarn, sonst auf der Linie. Reicht der Platz nicht, bekommen die höchsten Anteile zuerst ihren Namen. Herangehen zeigt die übrigen, ein Hinweis unter dem Netz sagt das und nennt das Profil. Jede Linie lässt sich auch ohne sichtbare Zahl öffnen und nennt Vorleseprogrammen ihren Wert.
 
-Namen stehen neben, über oder unter ihrem Symbol, wo Platz ist. Kein Name ragt aus dem Bild, keine Linie läuft durch einen Namen oder eine Zahl. `tests/all-nets.spec.ts` prüft das für jede Institution in allen Ansichten bei Handy- und Laptopgröße.
+Namen stehen neben, über oder unter ihrem Symbol, wo Platz ist. Kein Name ragt aus dem Bild, keine Linie läuft durch einen Namen oder eine Zahl. Die Browser-Abnahme nach [#216](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/216) prüft das am tatsächlichen Bestand; der vollständige Korpus bleibt diagnostisch ausführbar.
 
 ### Umgebung
 
@@ -108,12 +108,12 @@ In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Inst
 
 - **Reihenfolge.** Jeder Schritt führt am Handy nach unten und am Rechner nach rechts, auch in verzweigten Wegen. Linien laufen kurz und kreuzen sich nur, wo es nicht anders geht.
 - **Schritte.** Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht. Eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Ein Tipp auf Linie oder Zahl öffnet die Beziehung.
-- **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Fehlen von weitem Namen oder Zahlen, sagt das ein Hinweis, und Herangehen zeigt sie. Schieben ordnet nichts neu und wählt nichts.
+- **Platz.** Lange und verzweigte Wege nehmen mehr Raum in der Karte ein, die Schrift bleibt gleich groß. Bei Extremwegen hat der ganze sichtbare Weg Vorrang. Zwischenstationen können als einzeln anwählbare Sterne erscheinen, Auswahl und Ziel bleiben vollständig benannt. Bei Platzmangel dürfen Zahlen erst beim Heranzoomen erscheinen. Ein Hinweis macht fehlende Namen oder Zahlen kenntlich; Herangehen zeigt sie vollständig. Schieben ordnet nichts neu und wählt nichts.
 - **Ergebnis.** Unten auf der Karte steht, was der Weg für dieses Paar ergibt, daneben „Rechenweg“ oder „Beziehung“. Führt der Weg über einen Kreis, sagt ein Satz darüber, welchen Anteil eine Institution an sich selbst hält. Der Weg hält sich beim Öffnen darüber. Liegt später etwas darunter, öffnet ein Tipp dort nichts, Schieben und Zoomen gehen weiter.
 - **Weitergehen.** Ein Tipp auf eine Institution des Wegs wählt sie aus und zeigt ihr Netz. „Zurück“ führt wieder zum Weg, an dieselbe Stelle und in dieselbe Ansicht, ein weiteres „Zurück“ ins unveränderte Netz davor.
 - **Verlassen.** Der Weg löst sich beim [Herauszoomen](#herauszoomen) wie der Fokus. Zurück kommt er, wo man an der ausgewählten Institution herangeht, auch nach „Gesamtansicht“, und mit „Zurück“. Eine andere Ansicht schließt den Weg.
 
-`tests/all-nets.spec.ts` prüft für jeden Weg des Bestands in beiden Ansichten bei Handy- und Laptopgröße, dass er beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/selection.ts` (der Weg im Netz), `src/lines.ts` und `src/paint.ts` (Linien, Zahlen und Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
+Die Browser-Abnahme nach [#216](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/216) prüft, dass der Weg beim Öffnen vollständig über dem Ergebnis steht, nichts sich überdeckt, kein Schritt durch einen fremden Namen oder Anteil läuft und jede Institution und Linie zu treffen ist, von nah auch, dass kein Name und kein Anteil fehlt. Code: `src/way-layout.ts` (Reihenfolge), `src/selection.ts` (der Weg im Netz), `src/lines.ts` und `src/paint.ts` (Linien, Zahlen und Zeichnung), `src/way.tsx` (Ergebnis und Rechenweg).
 
 „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Bei einem Eigentümer im Kreis nennt der Rechenweg zuerst die Zahl im Netz und warum sie unter seiner Quote liegt. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 

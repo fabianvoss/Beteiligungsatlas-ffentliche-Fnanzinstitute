@@ -33,6 +33,7 @@ Zusammengefasst am 2026-12-29, präzisiert am 2026-12-30 aus den Einträgen daru
 
 **Festhalten**
 
+- Die Roadmap zeigt Reihenfolge und Stand, Tickets beschreiben Ziel und Abnahme. Technische Nachweise liegen in Prüfprotokollen oder Pull Requests; Tickets verlinken sie.
 - Regeln und Entscheidungen kommen datiert ins Wiki. Es ist öffentlich: keine Angaben zu Personen. Was ein neuer Eintrag überholt, wird im selben Zug markiert.
 - Retro nach etwa jeder fünften Sitzung, Lint des Wikis nach jedem Länderpaket, beides auch in Pausen. Fällige Durchgänge vor dem nächsten Aufgabenblock delegieren und datiert dokumentieren.
 
