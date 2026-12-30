@@ -45,6 +45,7 @@ export type Tappable = Pick<
   | "symbols"
   | "labels"
   | "figures"
+  | "headings"
   | "open"
 > & { sky: Pick<OpenSky, "fit" | "degree"> };
 
@@ -73,6 +74,7 @@ export type Scene = {
   focus?: string;
   institutions: Placed[];
   lines: Drawn[];
+  headings?: Frame["headings"];
   /** Some neighbors stand without their name, or some of the way without theirs. */
   unnamed: boolean;
   /** Not the whole sky in the middle. */
@@ -105,6 +107,7 @@ export function hit(frame: Tappable, p: Point): Hit | undefined {
   if (found) return { institution: found };
   for (const [item, label] of frame.labels)
     if (holds(label, p)) return { institution: item.id };
+  if (frame.headings?.some((heading) => holds(heading, p))) return;
   let line: Line | undefined;
   best = 14;
   for (const { from, to, line: other, own } of frame.open) {
@@ -257,6 +260,7 @@ export function sceneOf(frame: Tappable): Scene {
       };
     }),
     lines,
+    ...(frame.headings?.length && { headings: frame.headings }),
     unnamed:
       !!active &&
       // Close enough for all, only the edge of the picture cuts names off.

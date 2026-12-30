@@ -85,6 +85,10 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
     ),
   );
 
+  assert.ok(scene.headings?.length);
+  assert.ok(
+    scene.headings.every((h) => h.text.includes("Banken") && h.alpha > 0),
+  );
   for (const point of scene.institutions)
     assert.deepEqual(picture.hit(point), { institution: point.id }, point.id);
   const star = scene.institutions.find(
@@ -96,5 +100,7 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
   flush();
   const near = scene.institutions.find(({ id }) => id === star.id);
   assert.ok(near?.symbol && near.name, star.id);
+  assert.ok(!scene.headings?.length);
+
   assert.deepEqual(picture.hit(near), { institution: star.id });
 });

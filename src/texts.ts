@@ -8,6 +8,7 @@ import {
   hintHeight,
   type Figure,
   type Label,
+  type Heading,
   type Open,
   type Row,
 } from "./frame.ts";
@@ -100,6 +101,7 @@ export type Ground = Readonly<{
   sparse: boolean;
   /** The lines that tell what they are. */
   open: readonly Open[];
+  headings?: readonly Heading[];
   /** If something is chosen: how the net around it stands. */
   net?: Readonly<{
     /** The own lines are a way. No name stands on them. */
@@ -136,6 +138,7 @@ export type Placed = Readonly<{
   /** Rare alternatives, still to be checked against the actual tap targets. */
   compactCandidates?: readonly CompactCandidate[];
   figures: readonly Figure[];
+  headings?: readonly Heading[];
   /** Names and figures that no star may shine through. */
   names: readonly Rect[];
   memory: Memory;
@@ -182,13 +185,38 @@ export function placeTexts(
     ...fallback,
   ]);
   lateSkyNames(wants, board, stars.symbols);
-  const names = [...labels.values(), ...steps, ...fallback];
+  // A decoration never takes priority from an actual institution, number
+  // or relationship target. It receives a measured room from the same Board.
+  const headings: Heading[] = [];
+  for (const heading of ground.headings ?? []) {
+    if (!board.inside(heading) || !board.free(heading)) continue;
+    if (
+      wants.some((w) =>
+        overlaps(
+          heading,
+          square(
+            w,
+            w.role === "chosen"
+              ? halfSymbol(true, ground.screen!.narrow)
+              : w.size
+                ? w.size / 2
+                : 3,
+          ),
+        ),
+      )
+    )
+      continue;
+    board.take([heading], true);
+    headings.push(heading);
+  }
+  const names = [...labels.values(), ...steps, ...fallback, ...headings];
   const figures = [...steps, ...loose, ...fallback];
   const compactCandidates = lateCompactNames(wants, board, stars.symbols);
   return {
     ...stars,
     labels,
     figures,
+    ...(headings.length && { headings }),
     names,
     memory: { sides, slots },
     ...(compactCandidates?.length ? { compactCandidates } : {}),

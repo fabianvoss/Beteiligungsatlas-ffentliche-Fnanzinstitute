@@ -14,6 +14,7 @@ import {
   type Told,
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
+import { cloudHeadings, cloudLanes } from "./cloud-render.ts";
 import { Skies, type Grown, type OpenSky, type Screen } from "./open-sky.ts";
 import { Painter } from "./paint.ts";
 import {
@@ -453,7 +454,15 @@ export class Picture {
     const { screen, shown, lanes, selection } = this;
     const active = !!this.active;
     const camera = this.journey.view;
-    return { ...last, screen, shown, lanes, camera, selection, active };
+    return {
+      ...last,
+      screen,
+      shown,
+      lanes: last.selection?.clouds ? last.lanes : lanes,
+      camera,
+      selection,
+      active,
+    };
   }
 
   /**
@@ -658,7 +667,9 @@ export class Picture {
     // Those of the same rank stay in the order of their ids.
     items.sort((a, b) => b.rank - a.rank);
 
-    const open = this.openLines(active, camera, positions, clear, morph);
+    const cloudPart = morph * (glide?.part ?? 1);
+    const lanes = cloudLanes(active, this.lanes, cloudPart);
+    const open = this.openLines(active, camera, positions, clear, morph, lanes);
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = netNames
       ? this.netWants(netNames, items, camera, standings, shares, hub)
@@ -687,6 +698,17 @@ export class Picture {
         compactSky: view.compactSky && !active && !glide,
         sparse: this.sky.sparse,
         open,
+        headings:
+          active &&
+          focus &&
+          cloudHeadings(
+            active,
+            positions.get(active.id)!,
+            z,
+            cloudPart,
+            this.text,
+            this.narrow,
+          ),
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
         unfolding,
         goal,
@@ -710,7 +732,7 @@ export class Picture {
               : // On the way back into the sky they shrink to what they are there.
                 mix(size, usual, morph);
     }
-    const { byId, shown, lanes, selection } = this;
+    const { byId, shown, selection } = this;
     const frame: Frame = {
       screen: this.screen,
       sky,
@@ -732,6 +754,7 @@ export class Picture {
       ),
       names: placed.names,
       figures: placed.figures,
+      ...(placed.headings && { headings: placed.headings }),
       open,
       clear,
       morph,
@@ -877,8 +900,9 @@ export class Picture {
     positions: Map<string, Point>,
     clear: Map<string, number>,
     morph: number,
+    lanes: ReadonlyMap<Line, number>,
   ): Open[] {
-    const { lanes, screen } = this;
+    const { screen } = this;
     const found: Open[] = [];
     const add = (line: Line, own: boolean) => {
       const [from, to] = ends(line, { positions, lanes });
