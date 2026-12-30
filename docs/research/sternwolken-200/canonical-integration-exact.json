@@ -1,0 +1,67 @@
+{
+  "head": "d39a0612cdb6b47114a2ce99ce7d1ef08de804e6",
+  "tree": "8451698e88f6dd186b2bc59e4c6fd26d89512ba1",
+  "base": "db90efb5562eab028196e4a85b3ae98a609ada38",
+  "checked": [
+    {
+      "path": "tests/all-nets.tsx",
+      "sha": "df6f5b42bcfdb1c4507ae2a933d6463829cb459d"
+    },
+    {
+      "path": "tests/all-nets.spec.ts",
+      "sha": "8826378943ea7f55f3fde1440d0ee6f09b52d1a7"
+    },
+    {
+      "path": "tests/straubing-near-exception.ts",
+      "sha": "b1fbb3228b5014569ec6f61eec37eac9ce5490bb"
+    },
+    {
+      "path": "tests/straubing-acceptance.full.ts",
+      "sha": "43ea050bdba3232393c4afff83f0fc2f48a587e6"
+    },
+    {
+      "path": "docs/karte-und-profile.md",
+      "sha": "bc37e33f9fb7cce536b73dbdaf98a4f7ba9b5d78"
+    },
+    {
+      "path": "docs/research/159-straubing-near-exception.md",
+      "sha": "21f004065125a2349f5e4e1ed4e25428d9f82b2b"
+    },
+    {
+      "path": "tests/straubing-app-header.full.ts",
+      "sha": "d85a9283d46a01e2f635deaa46d26a32c1e8cdf5"
+    },
+    {
+      "path": "src/camera.ts",
+      "sha": "2e63999138b2e4a4fd6c7420242014ac4699c1d1"
+    },
+    {
+      "path": "src/picture.ts",
+      "sha": "4df17b780d613938d647ece5a7ddfb6d52e43348"
+    },
+    {
+      "path": "src/touch.ts",
+      "sha": "faa84a81f726810e168685a4d6fb26ea69936d9e"
+    }
+  ],
+  "modified": [
+    "docs/karte-und-profile.md",
+    "docs/research/159-straubing-near-exception.md",
+    "docs/research/sternwolken-200/rotation-native-163196874775.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163196875300.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163196875312.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163201475814.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163201476252.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163204672996.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163207362449.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163207362945.jsonl",
+    "docs/research/sternwolken-200/rotation-native-163207363014.jsonl",
+    "docs/research/sternwolken-200/rotation-view-opening-native-proof.txt",
+    "tests/all-nets.spec.ts",
+    "tests/all-nets.tsx",
+    "tests/straubing-acceptance.full.ts",
+    "tests/straubing-app-header.full.ts",
+    "tests/straubing-near-exception.ts"
+  ],
+  "production": []
+}

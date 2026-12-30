@@ -1,0 +1,2607 @@
+Exact native same-run before/after opening fingerprint run52733422171 all11 jobs PASS. Baseline ef2a77c143e13936c2ee639bfbfd9d4961f01e74 vs final db90efb5562eab028196e4a85b3ae98a609ada38; test-only observer/harness ac5305a74db02211bebe47f827f57f1224a21834, runner758fdaf00221d02ddf40bae66e9dca40626cc2de. Actual same pinned browser per device/partition, immutable ec99 stock2197/3350 with original guards. All82 exact measured screen and physical viewport cells, ordered12,715 own IDs and actual own stroke witness visibility unchanged, full actual Frame/Scene/place/Journey and camera/center/Canvas proof SHA-256 per cell. 49 cells byte-identical all5 fingerprints;33 changed by measured actual cloud opening,331 bad center hits/out-of-bounds device-specific baseline→0, all candidate own center/line strokes visible, no new hidden or shape mismatch. Changed Desktop1/348 all actual final near tested, Mobil16/1193 and iPhone16/1193 pending near. All18 primary cells and rotated Desktop SVBW byte-identical full starting states; subsequent gesture/hit code unchanged, no delayed captured opening in actual clouds. Existing exact primary3874/weak48 and rotated Desktop SVBW513/weak21 logically carried; native final rotated VBG348/348 direct proof. 4735/12715 near IDs accepted with exact unchanged state equivalence or final native proof, 7980 other-dimensional pending; do not identify opening proof with near matrix completion. Full original canonical actual run52734925290 separately queued.
+
+{
+  "pairs": [
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 300.6487695749441,
+      "newY": 300.6487695749441,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 77.20956719817772,
+      "newY": 77.20956719817772,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svwl",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 92
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 325.3939393939394,
+      "newY": 325.3939393939394,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 66.03271028037383,
+      "newY": 66.03271028037383,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 212.48260869565217,
+      "newY": 212.48260869565217,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 161.89041095890417,
+      "newY": 161.89041095890417,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 159.36619718309854,
+      "newY": 159.36619718309854,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sv-holding-dresden",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 78
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 4,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 193,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sv-sachsen-allgemeine",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 71
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 165,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "bsoe",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 77
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 177.99999899999997,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sv-holding-stuttgart",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 79
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 3,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 190.91666666666666,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "deutsche-assistance-versicherung",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 73
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 5,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 193,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "bav-beteiligung-oeffentliche-versicherer",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 65
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 119.94623655913979,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "deutsche-assistance-service",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 68
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 107,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svn",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 64
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 85.67219917012447,
+      "newY": 85.67219917012447,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 153.5281385281385,
+      "newY": 153.5281385281385,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 1264,
+          "height": 418,
+          "foot": 0,
+          "narrow": false
+        },
+        "viewport": {
+          "width": 1264,
+          "height": 585
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 240.999999,
+      "newY": 240.999999,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 1264,
+          "height": 418,
+          "foot": 0,
+          "narrow": false
+        },
+        "viewport": {
+          "width": 1264,
+          "height": 585
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 216.77966101694918,
+      "newY": 216.77966101694918,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 1264,
+          "height": 418,
+          "foot": 0,
+          "narrow": false
+        },
+        "viewport": {
+          "width": 1264,
+          "height": 585
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 151.24503311258277,
+      "newY": 151.24503311258277,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 1264,
+          "height": 418,
+          "foot": 0,
+          "narrow": false
+        },
+        "viewport": {
+          "width": 1264,
+          "height": 585
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 108.00000000000004,
+      "newY": 108.00000000000004,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 585,
+          "height": 1146,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 585,
+          "height": 1264
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 816.8757062146892,
+      "newY": 816.8757062146892,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Desktop",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 585,
+          "height": 1146,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 585,
+          "height": 1264
+        },
+        "total": 348
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 4,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 573,
+      "newY": 389.3162055335969,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 99
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 43,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 283,
+      "newY": 65,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 192.63713080168773,
+      "newY": 192.63713080168773,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 233.125,
+      "newY": 233.125,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 82
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 157.7843137254902,
+      "newY": 157.7843137254902,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 125.999999,
+      "newY": 125.999999,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 113.00000000000003,
+      "newY": 113.00000000000003,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 162.13537117903928,
+      "newY": 162.13537117903928,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 157.74336283185835,
+      "newY": 157.74336283185835,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "influence",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 66
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 105.25000000000003,
+      "newY": 105.25000000000003,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 89.02985074626869,
+      "newY": 89.02985074626869,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 312.7225950782998,
+      "newY": 312.7225950782998,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 73.18260869565208,
+      "newY": 73.18260869565208,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sgvht",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 63
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 177.45853658536586,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "rsgv",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 83
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 49,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 71.37383177570094,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svwl",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 92
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 112.67364016736401,
+      "newY": 112.67364016736401,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 71.37383177570094,
+      "newY": 71.37383177570094,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 71.37383177570094,
+      "newY": 71.37383177570094,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 99
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 42,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 283,
+      "newY": 65,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 192.63713080168776,
+      "newY": 192.63713080168776,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 233.12499999999997,
+      "newY": 233.12499999999997,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 82
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 157.7843137254902,
+      "newY": 157.7843137254902,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 125.99999900000002,
+      "newY": 125.99999900000002,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 112.99999999999997,
+      "newY": 112.99999999999997,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 162.13537117903928,
+      "newY": 162.13537117903928,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 153.5281385281385,
+      "newY": 153.5281385281385,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "influence",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 66
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 105.24999999999997,
+      "newY": 105.24999999999997,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 89.02985074626866,
+      "newY": 89.02985074626866,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 312.72259507829983,
+      "newY": 312.72259507829983,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 73.18260869565214,
+      "newY": 73.18260869565214,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sgvht",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 63
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 177.45853658536586,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "rsgv",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 83
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 49,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 71.37383177570094,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svwl",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 92
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 112.67364016736401,
+      "newY": 112.67364016736401,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "svrp",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 77
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 50,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 73.79245283018865,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "oerag",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 75
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 148.0841121495327,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "deutsche-rueck",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 68
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 162.21495327102804,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sv-leben",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 69
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 3,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 190.91666666666666,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "sv-bw-beteiligungen",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 78
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 173.04444444444445,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "Mobil",
+      "cell": {
+        "focus": "consal",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 70
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 7,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 205.85714285714283,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 513
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 300.6487695749441,
+      "newY": 300.6487695749441,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svbw",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 77.20956719817775,
+      "newY": 77.20956719817775,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svwl",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 92
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 325.3939393939394,
+      "newY": 325.3939393939394,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svwl",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 99
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 89.13181818181818,
+      "newY": 89.13181818181818,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svb",
+        "view": "direct",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 134
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 212.48260869565217,
+      "newY": 212.48260869565217,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "influence",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 103
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 161.89041095890417,
+      "newY": 161.89041095890417,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 663
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 159.36619718309862,
+      "newY": 159.36619718309862,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svn",
+        "view": "direct",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 0,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 64
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 85.6721991701245,
+      "newY": 85.6721991701245,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "vbg",
+        "view": "assets",
+        "screen": {
+          "width": 393,
+          "height": 566,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 393,
+          "height": 684
+        },
+        "total": 348
+      },
+      "diff": [],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 157.74336283185838,
+      "newY": 157.74336283185838,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "svrp",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 77
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 50,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 73.79245283018867,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "oerag",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 75
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 148.0841121495327,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "deutsche-rueck",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 68
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 162.21495327102804,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sv-leben",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 69
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 3,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160.00000000000003,
+      "newY": 190.91666666666663,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sv-bw-beteiligungen",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 78
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160.00000000000003,
+      "newY": 173.04444444444442,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "consal",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 70
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 7,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160.00000000000003,
+      "newY": 205.85714285714286,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sv-holding-dresden",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 78
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 4,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 193,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sv-sachsen-allgemeine",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 71
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 165,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "bsoe",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 77
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160.00000000000003,
+      "newY": 177.99999899999997,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "sv-holding-stuttgart",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 79
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 3,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160.00000000000003,
+      "newY": 190.91666666666663,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "deutsche-assistance-versicherung",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 73
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 5,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 193,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "bav-beteiligung-oeffentliche-versicherer",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 65
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers",
+        "strokes"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 119.94623655913979,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    },
+    {
+      "project": "iPhone",
+      "cell": {
+        "focus": "deutsche-assistance-service",
+        "view": "assets",
+        "screen": {
+          "width": 663,
+          "height": 320,
+          "foot": 28,
+          "narrow": true
+        },
+        "viewport": {
+          "width": 663,
+          "height": 393
+        },
+        "total": 68
+      },
+      "diff": [
+        "frame",
+        "scene",
+        "state",
+        "centers"
+      ],
+      "oldBad": 0,
+      "newBad": 0,
+      "oldHidden": 0,
+      "newHidden": 0,
+      "oldY": 160,
+      "newY": 107,
+      "exactShape": true,
+      "ownExact": true,
+      "candidateStroke": true,
+      "baselineStroke": true
+    }
+  ],
+  "summary": {
+    "pairs": 82,
+    "unchanged": 49,
+    "changed": 33,
+    "oldBad": 331,
+    "newBad": 0,
+    "oldHidden": 0,
+    "newHidden": 0,
+    "shapeFailures": 0,
+    "ownDiff": 0,
+    "strokeFailures": 0,
+    "changedByProject": {
+      "Desktop": {
+        "cells": 1,
+        "ids": 348,
+        "oldBad": 4
+      },
+      "Mobil": {
+        "cells": 16,
+        "ids": 1193,
+        "oldBad": 164
+      },
+      "iPhone": {
+        "cells": 16,
+        "ids": 1193,
+        "oldBad": 163
+      }
+    }
+  }
+}
