@@ -1,0 +1,77 @@
+name: Cloud actual weak background own endpoints (never merge)
+on:
+  push:
+    branches: [dot/verify-200-near-rotation-mobile-weak]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - project: iPhone
+            part: 0
+            ids: '["gemeinde-hirschberg-an-der-bergstrasse-sparkasse-rhein-neckar-nord","gemeinde-malterdingen-sparkasse-freiburg-noerdlicher-breisgau","gemeinde-moos-sparkasse-hegau-bodensee","gemeinde-mudau-sparkasse-neckartal-odenwald","gemeinde-nordrach-sparkasse-kinzigtal","gemeinde-oberried-sparkasse-hochschwarzwald","gemeinde-orsingen-nenzingen-sparkasse-hegau-bodensee","gemeinde-ottersweier-sparkasse-buehl","gemeinde-schwarzach-sparkasse-neckartal-odenwald","gemeinde-seckach-sparkasse-neckartal-odenwald","gemeinde-siegelsbach-sparkasse-kraichgau","gemeinde-sinzheim-sparkasse-buehl","gemeinde-soelden-sparkasse-freiburg-noerdlicher-breisgau","gemeinde-st-peter-sparkasse-hochschwarzwald","gemeinde-stegen-sparkasse-hochschwarzwald"]'
+          - project: iPhone
+            part: 1
+            ids: '["gemeinde-steinach-sparkasse-kinzigtal","gemeinde-steinmauern-sparkasse-rastatt-gernsbach","gemeinde-steisslingen-sparkasse-hegau-bodensee","gemeinde-todtmoos-sparkasse-hochrhein","gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen","gemeinde-wieden-sparkasse-wiesental","gemeinde-wittnau-sparkasse-freiburg-noerdlicher-breisgau","gemeinde-wutach-sparkasse-bonndorf-stuehlingen","gemeinde-wyhl-am-kaiserstuhl-sparkasse-freiburg-noerdlicher-breisgau","gemeinde-zaisenhausen-sparkasse-kraichgau","stadt-rheinfelden-baden-sparkasse-loerrach-rheinfelden","stadt-villingen-schwenningen-sparkasse-schwarzwald-baar"]'
+          - project: Mobil
+            part: 0
+            ids: '["gemeinde-hirschberg-an-der-bergstrasse-sparkasse-rhein-neckar-nord","gemeinde-meckesheim-sparkasse-heidelberg","gemeinde-muggensturm-sparkasse-rastatt-gernsbach","gemeinde-murg-sparkasse-hochrhein","gemeinde-oftersheim-sparkasse-heidelberg","gemeinde-steinen-sparkasse-loerrach-rheinfelden","gemeinde-sulzfeld-sparkasse-kraichgau","gemeinde-wittnau-sparkasse-freiburg-noerdlicher-breisgau"]'
+    env:
+      WEBKIT: "1"
+      ATLAS_WEAK_IDS: ${{ matrix.ids }}
+      ATLAS_WEAK_VIEWPORT: '{"width":663,"height":393}'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=66a9d6ec10b8a1d4b85e9edd9ef230c5dccb2027
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 15d0c633b8f838d5d131307a7b1ce19c7dc7cbc0
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: cp tests/cloud-near-rotation-mobile-weak.full.ts tests/cloud-near-rotation-mobile-weak.spec.ts
+      - run: pnpm build
+      - run: pnpm exec playwright test cloud-near-rotation-mobile-weak.spec --project=${{ matrix.project }} --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}-${{ matrix.part }}
+          path: test-results/
+          if-no-files-found: ignore
