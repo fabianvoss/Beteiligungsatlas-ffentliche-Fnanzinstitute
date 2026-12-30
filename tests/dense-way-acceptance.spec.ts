@@ -81,7 +81,10 @@ for (const [target, positive] of [
       expect(actual.starProofs).toHaveLength(1);
       expect(actual.starProofs[0]).toMatchObject({ accepted: true });
     } else {
-      expect(baseline.found.length).toBeGreaterThan(2);
+      expect(baseline.found).toEqual([
+        "Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben",
+        "Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Bayern-Versicherung Leben ist nicht hervorgehoben",
+      ]);
       expect(actual.found).toEqual(baseline.found);
       expect(actual.starProofs).toEqual([]);
     }
