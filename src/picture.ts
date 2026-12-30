@@ -687,7 +687,11 @@ export class Picture {
         compactSky: view.compactSky && !active && !glide,
         sparse: this.sky.sparse,
         open,
-        net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
+        net: netNames && {
+          way: !!netNames.way,
+          compactWay: netNames.way?.compact && z < 1,
+          figures: explore >= 0.5,
+        },
         unfolding,
         goal,
       },

@@ -104,6 +104,7 @@ export type Ground = Readonly<{
   net?: Readonly<{
     /** The own lines are a way. No name stands on them. */
     way: boolean;
+    compactWay?: boolean;
     /** Other lines tell their figures as well. */
     figures: boolean;
   }>;
@@ -1191,21 +1192,21 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     0,
     sure ? own.length : Math.round((width * height) / 20000),
   );
-  if (sure) for (const want of own) symbol(want);
+  if (sure || ground.net!.compactWay) for (const want of own) symbol(want);
   const points = own.map((want) => ({ want, box: square(want, 9) }));
   const labelOwn = (own: Want) =>
     label(own, () =>
       points.flatMap(({ want, box }) => (want === own ? [] : [box])),
     );
   for (const want of lead) {
-    if (!sure) symbol(want);
+    if (!sure && !ground.net!.compactWay) symbol(want);
     labelOwn(want);
   }
   // Neighbors before the rest: nothing pale stands on their names.
   for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
   const missing = own.filter(({ id, name }) => name && !labels.has(id));
-  if (missing.length <= 8)
+  if (missing.length <= 8 && !ground.net!.compactWay)
     for (const want of missing)
       board.trade(want, own, (want) => {
         labelOwn(want);

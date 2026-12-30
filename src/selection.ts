@@ -16,6 +16,7 @@ import { neighborsOf } from "./sky.ts";
 import { halfSymbol, roomUnder, symbolSizes } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
 import { focusSides, namedCircle } from "./selection-names.ts";
+import { compactWay } from "./way-compact.ts";
 import { layoutWay, nameBox, type Side, type WayLayout } from "./way-layout.ts";
 
 /** What is to stand in the middle, and with which lines. */
@@ -33,6 +34,7 @@ export type Chosen = Readonly<{
 
 /** A way as it stands around the selection, in pixels at zoom 1. */
 export type Way = Readonly<{
+  compact?: boolean;
   lines: readonly Line[];
   /** The recorded lines between the same two: drawn once, as part of it. */
   told: ReadonlySet<Line>;
@@ -212,7 +214,16 @@ export class Nets {
     };
     // A deep way takes a while. Coming back to it, it is known.
     const key = JSON.stringify([nodes, edges, area]);
-    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
+    const known =
+      this.ways.get(key) ??
+      compactWay(
+        layoutWay(nodes, edges, area),
+        nodes,
+        lines,
+        focus,
+        { width, height, foot, narrow },
+        this.measure,
+      );
     this.ways.set(key, known);
     const { places, box, zoom, middle } = known;
     const { x, y } = places.get(focus)!;
@@ -244,6 +255,7 @@ export class Nets {
       (symbolSizes(narrow).small / 2 + 6) / zoom,
     );
     const way: Way = {
+      compact: known.compact,
       lines,
       told: new Set(
         recorded.filter(({ source, target }) =>
@@ -267,7 +279,12 @@ export class Nets {
       members: new Map(
         ids
           .filter((id) => id !== focus)
-          .map((id) => [id, 100 - standing.indexOf(id)]),
+          .map((id) => [
+            id,
+            known.compact && !edges.some((e) => e.from === id)
+              ? 1000
+              : 100 - standing.indexOf(id),
+          ]),
       ),
     };
   }

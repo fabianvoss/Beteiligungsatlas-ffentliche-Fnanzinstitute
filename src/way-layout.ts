@@ -18,6 +18,7 @@ type WayEdge = { from: string; to: string; figure?: number };
 /** Where a name stands beside its symbol: right, left, below or above. */
 export type Side = 0 | 1 | 2 | 3;
 export type WayLayout = {
+  compact?: boolean;
   /** The institutions, the owner first, with the sides of their names. */
   places: Map<string, Point & { side: Side }>;
   /** What all of it takes up. */
