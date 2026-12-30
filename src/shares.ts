@@ -75,6 +75,19 @@ export type NonDivisibleAttributed = {
   economicOwn: Share;
   possibleOverlap: true;
 };
+/** Explicit source-backed election for a named legal vote or group proxy. */
+export type InfluenceAttributionApproval = {
+  id: string;
+  kind: "statutory-voting" | "group-capital-proxy";
+  evidence: readonly { source: string; location: string }[];
+};
+export type InfluenceAttribution = InfluenceAttributionApproval & {
+  source: string;
+  target: string;
+  reported: Share;
+  directVoting: boolean;
+  directEconomic: "offen";
+};
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -269,6 +282,7 @@ export function capitalShares(
     cycles?: boolean;
     influenceCycles?: boolean;
     nonDivisibleAttributed?: readonly string[];
+    influenceAttributions?: readonly InfluenceAttributionApproval[];
   },
   /** Internal upward solver prunes only the already validated rows. */
   rowAllowed?: (row: Connection) => boolean,
@@ -674,6 +688,74 @@ export function capitalShares(
         possibleOverlap: true,
       };
     },
+  );
+  const selectedInfluence = endpointMode?.influenceAttributions ?? [];
+  if (
+    new Set(selectedInfluence.map((p) => p.id)).size !==
+    selectedInfluence.length
+  )
+    throw Error("#190: doppelte Einflusszurechnung in Freigabe");
+  const influenceProofs = new Map(
+    selectedInfluence.map((p) => {
+      const r = connections.find((r) => r.id === p.id);
+      if (
+        !r ||
+        !combined(r) ||
+        !r.combined?.evidence.length ||
+        !p.evidence.length ||
+        p.evidence.some(
+          (e) =>
+            !e.location.trim() ||
+            ![
+              ...(r.combined?.evidence ?? []),
+              ...(r.capital?.evidence ?? []),
+              ...(r.quote?.evidence ?? []),
+            ].some((f) => f.source === e.source),
+        ) ||
+        basisOf(r) !== "Kapitalquote" ||
+        profile(r.target).kind === "Verband" ||
+        openReason(r, false) ||
+        !holdings(r.target).includes(r) ||
+        circleOf(r.target).size > 1 ||
+        profile(r.target).structure.groups.some((g) =>
+          g.members.some((m) => m.id === r.id),
+        ) ||
+        trustees.some(
+          (t) =>
+            [r.source, r.target].includes(t.source) ||
+            [r.source, r.target].includes(t.target),
+        )
+      )
+        throw Error("#190: nicht belegte oder komplexe Einflusszurechnung");
+      const reported = measure(r).share;
+      if (
+        reported.state !== "berechnet" ||
+        !greater(reported.value, none) ||
+        greater(reported.value, whole)
+      )
+        throw Error("#190: unbelegte Einflusszurechnung");
+      if (p.kind === "statutory-voting") {
+        if (!attributionRows.some((a) => a.id === r.id) || !reported.exact)
+          throw Error(
+            "#190: gesetzliche Einflusszurechnung ohne belegtes Trägeraggregat",
+          );
+      } else if (
+        p.kind !== "group-capital-proxy" ||
+        profile(r.source).kind === "Verband" ||
+        !r.quote?.evidence.length
+      ) {
+        throw Error("#190: nicht belegte Konzern-Einflusszurechnung");
+      }
+      const proof: InfluenceAttribution = {
+        ...p,
+        source: r.source,
+        target: r.target,
+        reported,
+        directVoting: p.kind === "statutory-voting",
+        directEconomic: "offen",
+      };
+      return [p.id, proof] as const;
+    }),
   );
   const excludedAttributions = new Set(attributionRows.map((r) => r.id));
   const economicRow = (r: Connection) => !excludedAttributions.has(r.id);
@@ -1575,6 +1657,9 @@ export function capitalShares(
     ...(endpointMode && {
       associationEndpoints: true as const,
       ...(endpointMode.influenceCycles && { influenceCycles: true as const }),
+      ...(influenceProofs.size && {
+        influenceAttribution: (id: string) => influenceProofs.get(id),
+      }),
       requireAcyclicNet(id: string) {
         // The earlier Vermögen cycle option remains independent. Only the
         // separate influence proof flag can admit a voting ancestor cone.

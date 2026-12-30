@@ -9,6 +9,7 @@ import {
   sum,
   unsettled,
   type CapitalNet,
+  type InfluenceAttribution,
   type NonDivisibleAttributed,
   type OwnPart,
   type Share,
@@ -23,6 +24,10 @@ export type WayStep = {
   share: Share | null;
   /** The relationship behind it. */
   id: string;
+  /** Original reported group proxy or statutory voting attribution, not an ordinary direct vote. */
+  influenceAttribution?: InfluenceAttribution;
+  /** The direct dependent row is context, not added to the group aggregate. */
+  containedInGroup?: string;
 };
 /** Why a share counts, or does not, by influence. */
 export type Reasons = {
@@ -46,6 +51,15 @@ export type ViewStake = {
   unknownHolders?: Share;
   unknownHolderFactor?: Share;
   attributed: boolean;
+  /** Named reported attribution and actual included/potentially overlapping relation IDs. */
+  influenceAttributions?: {
+    proof: InfluenceAttribution;
+    contained: string[];
+    possibleOverlap: string[];
+    countedAtTarget: boolean;
+  }[];
+  /** This known individual vote must not be added to these potentially covering group reports. */
+  nonAdditiveWithGroups?: string[];
   /** The direct holders of the target whose shares this line counts. */
   holders: string[];
   /** Whether it runs over others at least in part. */
@@ -75,6 +89,8 @@ export type NetView = {
   unknownOwners?: Share;
   /** Legal aggregate disclosed separately; never included in economic owner stakes. */
   nonDivisibleAttributed?: NonDivisibleAttributed[];
+  /** A named influence proof of a skipped controlled link, informational only: never an extra counted stake. */
+  skippedInfluenceAttributions?: ViewStake[];
   /** Who stands between and is left out. */
   skipped: CapitalNet["skipped"];
   /** Trägerschaften without a share. A share is open there unless none can exist. */
@@ -144,6 +160,7 @@ export function netViews(core: ShareCore) {
     combined: boolean;
     /** Any published quote of uncertain/attributed extent, not only attribution. */
     complex?: boolean;
+    influenceAttribution?: InfluenceAttribution;
     kind: RelationshipKind;
     trustee?: string;
     noVotingMajority?: boolean;
@@ -171,6 +188,9 @@ export function netViews(core: ShareCore) {
         proven: reason !== "Beteiligung nicht belegt",
         combined: combined === "zugerechnete Anteile",
         complex: !!combined,
+        ...(core.influenceAttribution?.(r.id) && {
+          influenceAttribution: core.influenceAttribution(r.id),
+        }),
         kind: basisKinds[basis],
         noVotingMajority: r.noVotingMajority?.value === true,
       };
@@ -178,6 +198,46 @@ export function netViews(core: ShareCore) {
   }
 
   const knownHolders = remember(holdersOf);
+  // The explicitly named group report already represents shares of dependent
+  // institutions. An actual alternative path may be contained: never add its
+  // direct row to the same group aggregate. Unproved dependency remains an
+  // explicit open overlap in the explanation, not an invented separate vote.
+  const groupReport = (h: Holder) =>
+    h.influenceAttribution?.kind === "group-capital-proxy";
+  function effectiveRows(
+    rows: Holder[],
+    ancestors: (id: string) => ReadonlySet<string>,
+  ) {
+    const contained = new Map<string, string>();
+    for (const g of rows.filter(groupReport)) {
+      const covered = rows.filter(
+        (h) => h.id !== g.id && ancestors(h.source).has(g.source),
+      );
+      if (
+        covered.some(
+          (h) =>
+            groupReport(h) ||
+            (h.complex && !h.influenceAttribution) ||
+            contained.has(h.id),
+        )
+      )
+        throw Error("#190: mehrdeutige Überschneidung der Einflusszurechnung");
+      const subtotal = proven(covered.map((h) => h.share));
+      if (
+        subtotal.state === "berechnet" &&
+        g.share.state === "berechnet" &&
+        greater(subtotal.value, g.share.value)
+      )
+        throw Error(
+          "#190: abgedeckte Einzelanteile übersteigen Konzern-Einflusszurechnung",
+        );
+      for (const h of covered) contained.set(h.id, g.id);
+    }
+    return {
+      rows: contained.size ? rows.filter((h) => !contained.has(h.id)) : rows,
+      contained,
+    };
+  }
 
   /** Who stands above whom, and who controls whom with more than half. */
   type Control = {
@@ -226,17 +286,22 @@ export function netViews(core: ShareCore) {
         for (const at of [...core.below(one), ...trusteesOf(one)]) {
           if (held.has(at) || (cone && !cone.has(at))) continue;
           const own = above(at).filter((h) => held.has(h.source));
+          const counted = effectiveRows(own, ancestors).rows;
           if (
             !own.some((h) => h.noVotingMajority) &&
-            majority(own.map((h) => h.share))
+            majority(counted.map((h) => h.share))
           ) {
             if (core.associationEndpoints) {
               // Do not turn an attributed or ambiguously combined quote into
               // proof of voting control. The existing strict majority must
               // already be supported by ordinary individual rows alone.
               if (
-                own.some((h) => h.complex) &&
-                !majority(own.filter((h) => !h.complex).map((h) => h.share))
+                counted.some((h) => h.complex && !groupReport(h)) &&
+                !majority(
+                  counted
+                    .filter((h) => !h.complex || groupReport(h))
+                    .map((h) => h.share),
+                )
               )
                 throw Error(
                   "#190: Zurechnung als Einflussmehrheit nicht freigegeben" +
@@ -337,7 +402,15 @@ export function netViews(core: ShareCore) {
         const unknown =
           open || (h.share.state !== "berechnet" && !taken(at, from));
         const share = h.trustee ? null : h.share;
-        const step = { from: h.source, to: at, share, id: h.id };
+        const step = {
+          from: h.source,
+          to: at,
+          share,
+          id: h.id,
+          ...(h.influenceAttribution && {
+            influenceAttribution: h.influenceAttribution,
+          }),
+        };
         if (h.source === from) return unknown ? [step] : [];
         // Only where `from` stands above, so that no chain is followed in vain.
         if (seen.has(h.source) || !ancestors(h.source).has(from)) return [];
@@ -364,7 +437,14 @@ export function netViews(core: ShareCore) {
       source: string,
       parts: { holder: string; row: Holder; through: string[] }[],
     ): ViewStake {
-      const shares = parts.map((p) => p.row.share);
+      const effective = effectiveRows(
+        parts.map((p) => p.row),
+        ancestors,
+      );
+      const countedParts = parts.filter(
+        (p) => !effective.contained.has(p.row.id),
+      );
+      const shares = countedParts.map((p) => p.row.share);
       const known = proven(shares);
       const through = unique(parts.flatMap((p) => p.through));
       const links = through.flatMap((at) =>
@@ -383,13 +463,45 @@ export function netViews(core: ShareCore) {
         // old display semantics. It must not be forwarded through a controller
         // or treated as a legally/economically owned Verband share. Check the
         // existing exact path/overlap calculation, not an inferred split.
-        const complexParts = parts.filter((p) => p.row.complex);
-        const paths = core.calculate(source, end);
-        const combinedPaths = paths.paths.filter((p) =>
-          p.steps.some((s) => s.combined),
+        const statutoryParts = parts.filter(
+          (p) => p.row.influenceAttribution?.kind === "statutory-voting",
         );
         if (
-          links.some((h) => h.complex) ||
+          links.some(
+            (h) => h.influenceAttribution?.kind === "statutory-voting",
+          ) ||
+          statutoryParts.some(
+            (p) =>
+              p.row.source !== source ||
+              p.through.length ||
+              via.length ||
+              parts.length !== 1,
+          )
+        )
+          throw Error(
+            "#190: gesetzliche Einflusszurechnung nur unmittelbar freigegeben",
+          );
+        const complexParts = parts.filter(
+          (p) => p.row.complex && !p.row.influenceAttribution,
+        );
+        const paths = core.calculate(source, end);
+        if (
+          statutoryParts.length &&
+          (paths.paths.length !== 1 ||
+            paths.paths[0].steps.length !== 1 ||
+            paths.paths[0].steps[0].id !== statutoryParts[0].row.id ||
+            !paths.paths[0].counted ||
+            paths.paths[0].contained ||
+            paths.paths[0].replaced)
+        )
+          throw Error(
+            "#190: gesetzliche Einflusszurechnung mit weiterem Weg nicht freigegeben",
+          );
+        const combinedPaths = paths.paths.filter((p) =>
+          p.steps.some((s) => s.combined && !core.influenceAttribution?.(s.id)),
+        );
+        if (
+          links.some((h) => h.complex && !h.influenceAttribution) ||
           combinedPaths.length ||
           complexParts.length
         ) {
@@ -427,25 +539,82 @@ export function netViews(core: ShareCore) {
           );
       }
       const held = controls(source);
+      const proofs = unique(
+        [...links, ...parts.map((p) => p.row)].flatMap((h) =>
+          h.influenceAttribution ? [h.influenceAttribution] : [],
+        ),
+      );
+      const influenceAttributions = proofs.map((proof) => {
+        const coverage =
+          proof.kind === "group-capital-proxy"
+            ? effectiveRows(above(proof.target), ancestors).contained
+            : new Map<string, string>();
+        const potential = [...coverage]
+          .filter(([, gid]) => gid === proof.id)
+          .map(([id]) => id);
+        const covered = above(proof.target).filter((h) =>
+          potential.includes(h.id),
+        );
+        const contained = covered
+          .filter((h) => controls(proof.source).has(h.source))
+          .map((h) => h.id);
+        const possibleOverlap = covered
+          .filter((h) => !contained.includes(h.id))
+          .map((h) => h.id);
+        return {
+          proof,
+          contained,
+          possibleOverlap,
+          countedAtTarget:
+            proof.target === end &&
+            countedParts.some((p) => p.row.id === proof.id),
+        };
+      });
+      const targetCoverage = effectiveRows(above(end), ancestors).contained;
+      const overlapRows = countedParts.flatMap((p) => {
+        const gid = targetCoverage.get(p.row.id);
+        if (!gid) return [];
+        const group = above(end).find((h) => h.id === gid)!;
+        return [{ gid, potential: !controls(group.source).has(p.row.source) }];
+      });
+      const nonAdditiveWithGroups = unique(overlapRows.map((r) => r.gid));
+      const potentialOverlap =
+        influenceAttributions.some(
+          (a) => a.countedAtTarget && a.possibleOverlap.length,
+        ) || overlapRows.some((r) => r.potential);
       const stepOf = (h: Holder, to: string): WayStep => ({
         from: h.source,
         to,
         share: h.trustee ? null : h.share,
         id: h.id,
+        ...(h.influenceAttribution && {
+          influenceAttribution: h.influenceAttribution,
+        }),
+        ...(effective.contained.has(h.id) && {
+          containedInGroup: effective.contained.get(h.id),
+        }),
       });
-      const from = (at: string) => above(at).filter((h) => held.has(h.source));
+      const allFrom = (at: string) =>
+        above(at).filter((h) => held.has(h.source));
+      const from = (at: string) => effectiveRows(allFrom(at), ancestors).rows;
       return {
         source,
         target: end,
         total:
-          open.length && known.state === "berechnet" ? unsettled : sum(shares),
+          (open.length || potentialOverlap) && known.state === "berechnet"
+            ? unsettled
+            : sum(shares),
         known,
-        attributed: parts.some(
-          (p) => p.row.combined && p.row.share.state === "berechnet",
+        attributed: countedParts.some(
+          (p) =>
+            (p.row.combined || p.row.influenceAttribution) &&
+            p.row.share.state === "berechnet",
         ),
-        holders: unique(parts.map((p) => p.holder)),
+        ...(influenceAttributions.length && { influenceAttributions }),
+        ...(nonAdditiveWithGroups.length && { nonAdditiveWithGroups }),
+        holders: unique(countedParts.map((p) => p.holder)),
         indirect: parts.some((p) => p.holder !== source),
-        proven: parts.every((p) => p.row.proven),
+        proven: countedParts.every((p) => p.row.proven),
         kind: via.length
           ? "Treuhand"
           : colorOf([...parts.map((p) => p.row), ...links].map((h) => h.kind)),
@@ -457,7 +626,11 @@ export function netViews(core: ShareCore) {
         steps: distinct([
           ...links.map((h) => stepOf(h, h.at)),
           ...parts.map((p) => stepOf(p.row, end)),
-          ...open,
+          ...open.map((s) =>
+            effective.contained.has(s.id)
+              ? { ...s, containedInGroup: effective.contained.get(s.id) }
+              : s,
+          ),
         ]),
         reasons: {
           held: through
@@ -466,7 +639,7 @@ export function netViews(core: ShareCore) {
               at,
               share: proven(from(at).map((h) => h.share)),
             })),
-          counted: parts.map((p) => ({
+          counted: countedParts.map((p) => ({
             holder: p.holder,
             share: p.row.share,
           })),
@@ -475,7 +648,7 @@ export function netViews(core: ShareCore) {
             .map((at) => ({
               at,
               share: proven(from(at).map((h) => h.share)),
-              noVotingMajority: from(at).some((h) => h.noVotingMajority),
+              noVotingMajority: allFrom(at).some((h) => h.noVotingMajority),
             }))
             .filter((b) => b.share.state === "berechnet"),
           openOver: unique(
@@ -529,6 +702,7 @@ export function netViews(core: ShareCore) {
     }
     const passed = new Set<string>();
     const skippedBelow: string[] = [];
+    const skippedInfluenceAttributions: ViewStake[] = [];
     for (const target of reached) {
       if (target === id) continue;
       const { above, controls, chain, line } = attribution(target, false);
@@ -549,8 +723,15 @@ export function netViews(core: ShareCore) {
       verifyInfluenceCone(target);
       parts.forEach((p) => p.through.forEach((at) => passed.add(at)));
       // What a controlled link holds stands for it.
-      if (held.has(target) && core.isLink(target)) skippedBelow.push(target);
-      else stakes.push(line(id, parts));
+      if (held.has(target) && core.isLink(target)) {
+        skippedBelow.push(target);
+        // Preserve the actual named group proof in both directions, even when
+        // its controlled Gesellschaft is skipped in favor of its holdings.
+        // This is an informational proof of the original link, not an extra
+        // stake to add to that institution's downstream holdings.
+        if (parts.some((p) => p.row.influenceAttribution))
+          skippedInfluenceAttributions.push(line(id, parts));
+      } else stakes.push(line(id, parts));
     }
 
     const trustLines = new Set(stakes.flatMap((s) => s.via));
@@ -568,6 +749,9 @@ export function netViews(core: ShareCore) {
       stakes,
       skipped,
       ...(unknownOwners && { unknownOwners }),
+      ...(skippedInfluenceAttributions.length && {
+        skippedInfluenceAttributions,
+      }),
       supported: supportedBeside(id, known),
       differs:
         skipped.above.length > 0 ||

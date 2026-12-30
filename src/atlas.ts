@@ -10,6 +10,7 @@ import {
   rounded,
   whole,
   type Basis,
+  type InfluenceAttributionApproval,
 } from "./shares.ts";
 
 const text = z.string().trim().min(1);
@@ -734,12 +735,16 @@ export function loadAtlas(
     influenceCycles?: boolean;
     /** Explicitly approved relation IDs, never a blanket rule for combined quotes. */
     nonDivisibleAttributed?: readonly string[];
+    /** Named, separately proved legal votes or reported dependent-group proxies. */
+    influenceAttributions?: readonly InfluenceAttributionApproval[];
   } = {},
 ) {
   if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
     throw Error("#190: Zurechnung nur im Verbands-Opt-in");
   if (options.influenceCycles && !options.associationEndpoints)
     throw Error("#190: Einfluss bei Kreisen nur im Verbands-Opt-in");
+  if (options.influenceAttributions?.length && !options.associationEndpoints)
+    throw Error("#190: Einflusszurechnung nur im Verbands-Opt-in");
   const data = schema.parse(input);
   validate(data);
   const institutions = data.institutions.map((i) => ({
@@ -866,6 +871,7 @@ export function loadAtlas(
         cycles: options.associationEndpoints === "cycles",
         influenceCycles: options.influenceCycles,
         nonDivisibleAttributed: options.nonDivisibleAttributed,
+        influenceAttributions: options.influenceAttributions,
       }
     : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
