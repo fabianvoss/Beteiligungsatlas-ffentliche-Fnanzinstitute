@@ -88,7 +88,18 @@ export type Want = Readonly<
 >;
 
 /** What there is besides those who want a name. */
+/** Only supplied for the two bounded fresh-way opening boards, never during
+ * ordinary movement or another net. The accepted mode may be replayed. */
+export type WayOpening =
+  | Readonly<{ kind: "inspect"; destination: string }>
+  | Readonly<{
+      kind: "symbols-first";
+      destination: string;
+      priorNamed: ReadonlySet<string>;
+    }>;
+
 export type Ground = Readonly<{
+  wayOpening?: WayOpening;
   /** Without one there is no edge: the plan of the whole sky. */
   screen?: Screen;
   /**
@@ -134,6 +145,10 @@ export type CompactCandidate = Readonly<{ id: string; label: Label }>;
 export type Placed = Readonly<{
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
+  /** An earlier optional own name alone prevented this own full symbol. */
+  textBlockedOwn?: ReadonlySet<string>;
+  /** Prior name has no legal position even ignoring all optional labels. */
+  deferrableOwn?: ReadonlySet<string>;
   /** How large the symbols still are that make room for a name, here and `also`. */
   shrunk: ReadonlyMap<string, readonly number[]>;
   /** Actual diameters in the unfolding picture, between the two plans. */
@@ -447,6 +462,8 @@ function lateCompactNames(
 
 type Given = {
   symbols: Set<string>;
+  textBlockedOwn?: Set<string>;
+  deferrableOwn?: Set<string>;
   shrunk: Map<string, number[]>;
   unfoldingSizes?: Map<string, number>;
   /** The figures of a way. */
@@ -1082,6 +1099,14 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
+  const opening = (ground.net!.way && ground.wayOpening) || undefined;
+  const textBlockedOwn =
+    opening?.kind === "inspect" ? new Set<string>() : undefined;
+  const deferrableOwn =
+    opening?.kind === "symbols-first" ? new Set<string>() : undefined;
+  const optional = (want: Want) =>
+    want.role === "neighbor" && want.id !== opening?.destination;
+  const ownById = textBlockedOwn && new Map(own.map((want) => [want.id, want]));
   // Where some go without a name, a line below says so.
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
@@ -1106,7 +1131,24 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     )
       return false;
     const box = square(want, want.size / 2);
-    if (taken.cover([box], ({ text }) => text)) return false;
+    if (taken.cover([box], ({ text }) => text)) {
+      if (textBlockedOwn && isOwn(want)) {
+        // At this point only previously written names can be text; steps
+        // and all background names have not yet been allocated.
+        const blockers = [...board.texts].filter(([, room]) =>
+          meet([box], room),
+        );
+        if (
+          blockers.length &&
+          blockers.every(([id]) => {
+            const earlier = ownById?.get(id);
+            return earlier && optional(earlier);
+          })
+        )
+          textBlockedOwn.add(want.id);
+      }
+      return false;
+    }
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
     if (
@@ -1224,18 +1266,25 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     0,
     sure ? own.length : Math.round((width * height) / 20000),
   );
-  if (sure) for (const want of own) symbol(want);
+  if (sure || opening?.kind === "symbols-first")
+    for (const want of own) symbol(want);
   const points = own.map((want) => ({ want, box: square(want, 9) }));
   const labelOwn = (own: Want) =>
     label(own, () =>
       points.flatMap(({ want, box }) => (want === own ? [] : [box])),
     );
-  for (const want of lead) {
-    if (!sure) symbol(want);
-    labelOwn(want);
+  if (opening?.kind === "symbols-first") {
+    for (const want of own) if (!optional(want)) labelOwn(want);
+    for (const want of own)
+      if (optional(want) && opening.priorNamed.has(want.id)) labelOwn(want);
+  } else {
+    for (const want of lead) {
+      if (!sure) symbol(want);
+      labelOwn(want);
+    }
+    // Neighbors before the rest: nothing pale stands on their names.
+    for (const want of own.slice(lead.length)) symbol(want);
   }
-  // Neighbors before the rest: nothing pale stands on their names.
-  for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
   const missing = own.filter(({ id, name }) => name && !labels.has(id));
   if (missing.length <= 8)
@@ -1244,6 +1293,46 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         labelOwn(want);
         return labels.has(want.id);
       });
+  if (opening?.kind === "symbols-first" && deferrableOwn)
+    for (const want of own) {
+      if (
+        !optional(want) ||
+        !opening.priorNamed.has(want.id) ||
+        labels.has(want.id) ||
+        !symbols.has(want)
+      )
+        continue;
+      const at = labelAt(
+        want,
+        halfSymbol(false, narrow),
+        measure.block(want.id, want.rows, nameWidth),
+      );
+      const order = new Set(
+        [want.first, ...want.sides].filter(
+          (side): side is number => side !== undefined,
+        ),
+      );
+      // Ignore all optional text: a newly visible name cannot justify losing
+      // an old one. Every legal side must be obstructed by immutable geometry.
+      if (
+        order.size &&
+        [...order].every((side) => {
+          const box = at(side);
+          return (
+            !board.inside(box) ||
+            [...symbols].some((other) =>
+              overlaps(box, square(other, other.size / 2)),
+            ) ||
+            way.some(
+              ({ line, from, to }) =>
+                (side !== want.first || !touches(line, want.id)) &&
+                crosses(from, to, box),
+            )
+          );
+        })
+      )
+        deferrableOwn.add(want.id);
+    }
   const steps = stepFigures(way, board);
   for (const want of others)
     if (symbol(want) && want.promised !== undefined) label(want);
@@ -1251,6 +1340,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   return {
     symbols: new Set([...symbols].map(({ id }) => id)),
     shrunk: new Map(),
+    ...(textBlockedOwn?.size && { textBlockedOwn }),
+    ...(deferrableOwn?.size && { deferrableOwn }),
     steps,
   };
 }
