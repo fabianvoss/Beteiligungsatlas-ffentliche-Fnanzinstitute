@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
 import { phone } from "./controls.ts";
+import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -215,12 +216,24 @@ for (const count of [undefined, 1500]) {
     page,
   }) => {
     test.slow(!!count, "Doppelt so viele Bildschirme");
-    const { found, zoom } = await page.evaluate(
-      async (size) => (await window.openMap(size)).closest(),
-      { ...screen(page), count },
-    );
+    const { found, zoom, modelClosest, modelNear, graphCount } =
+      await page.evaluate(
+        async (size) => (await window.openMap(size)).closest(),
+        { ...screen(page), count },
+      );
+    const stock = count ? "grown" : "recorded";
     expect(found).toEqual([]);
-    expect(zoom).toBeLessThan(count ? 80 : 40);
+    expect(graphCount).toBe(
+      Math.max(count ?? 0, atlas.graph.institutions.length),
+    );
+    expect(zoom).toBeCloseTo(modelClosest, 6);
+    expect
+      .soft(
+        withinClosestLimit(modelClosest, stock),
+        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(stock)}`,
+      )
+      .toBe(true);
+    expect(zoom).toBeLessThan(closestLimit(stock));
   });
 
   test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
