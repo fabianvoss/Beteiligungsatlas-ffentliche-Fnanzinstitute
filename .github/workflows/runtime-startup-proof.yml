@@ -113,7 +113,7 @@ jobs:
           '  expect(first.count).toBeGreaterThan(0);expect(first.lost).toEqual([]);\n'+
           '});\n');
           JS
-      - name: Diagnostic only: separate startup and first sampled ID boundaries, Desktop
+      - name: 'Diagnostic only: separate startup and first sampled ID boundaries, Desktop'
         shell: bash
         run: |
           pnpm exec playwright test all-nets.spec --project="${{ matrix.project }}" --workers=1 --grep 'Runtime 194 diagnostic startup first ID$' --reporter=list
