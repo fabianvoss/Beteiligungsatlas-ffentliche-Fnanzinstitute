@@ -12,23 +12,13 @@ import { Picture, type Scene } from "../src/picture.ts";
 import type { Frame } from "../src/frame.ts";
 import { visibleStrokeLength } from "../src/texts.ts";
 import { hubDegree } from "../src/sizes.ts";
-import {
-  crosses,
-  gap,
-  overlaps,
-  square,
-  type Point,
-  type Rect,
-} from "../src/point.ts";
-import { spots } from "../src/closeup.ts";
-import { hitReference } from "../src/touch.ts";
+import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
 import { regainProbes } from "./regain-probes.ts";
 import { nearestOther } from "./other-probes.ts";
 import { straubingNearProof } from "./straubing-near-exception.ts";
-import { kulmbachNearProof } from "./kulmbach-near-exception.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -240,6 +230,214 @@ async function open({ width, height, count, graphDigest }: Survey) {
   }
 
   return {
+    vorderpfalzProbe(target: string, historyOnly = false) {
+      const id = "zv-sparkasse-vorderpfalz",
+        foot = 79;
+      const sight = sightNets(id, [])!.assets;
+      const { steps, stake } = sight.net.lines.find(
+        (l) => l.source === id && l.target === target,
+      )!;
+      if (!steps || stake?.elsewhere.length) throw Error("not canonical way");
+      const lines = stepLines(steps),
+        all = new Set(steps.flatMap((s) => [s.from, s.to]));
+      const shown = {
+        recorded,
+        focus: id,
+        own: calculatedLines(sight.net),
+        calculated: true,
+        way: { lines, foot, destination: target },
+      };
+      const ordinary = {
+        recorded,
+        focus: id,
+        own: shown.own,
+        calculated: true,
+      };
+      const missing = "sv-sachsen-allgemeine";
+      const identity = (h: ReturnType<Picture["hit"]>) =>
+        !h
+          ? null
+          : "institution" in h
+            ? "institution:" + h.institution
+            : "line:" + h.line.id;
+      const state = () => {
+        const f = (picture as unknown as { last: Frame }).last;
+        const places = scene.institutions.filter((n) => all.has(n.id));
+        const items = f.items.filter((n) => all.has(n.id));
+        const p = f.positions.get(missing)!;
+        const rank = items.find((n) => n.id === missing)!.rank;
+        const dimensions = { usual: 34, chosen: 48 };
+        const box = {
+          left: p.x - 17,
+          right: p.x + 17,
+          top: p.y - 17,
+          bottom: p.y + 17,
+        };
+        return {
+          screen: f.screen,
+          camera: f.camera,
+          morph: f.morph,
+          z: f.camera.k / f.selection!.k0,
+          unnamed: scene.unnamed,
+          layout: {
+            k0: f.selection!.k0,
+            middle: f.selection!.way!.middle,
+            box: f.selection!.way!.box,
+            positions: [...all].map((id) => ({
+              id,
+              net: f.selection!.net.get(id),
+              side: f.selection!.way!.sides.get(id),
+            })),
+          },
+          members: places.map((n) => ({
+            ...n,
+            rank: items.find((a) => a.id === n.id)?.rank,
+            hit: identity(picture.hit({ x: n.x, y: n.y })),
+          })),
+          missingPoint: p,
+          blockers: {
+            neighborSymbols: places
+              .filter((n) => n.id !== missing && n.symbol)
+              .map((n) => ({
+                id: n.id,
+                distance: gap(n, p),
+                threshold: Math.max(36, ((n.id === id ? 48 : 34) + 34) / 2),
+                rank: items.find((a) => a.id === n.id)?.rank,
+              }))
+              .sort((a, b) => a.distance - b.distance),
+            intersectingNames: [...f.labels]
+              .filter(
+                ([item, label]) => item.id !== missing && overlap(box, label),
+              )
+              .map(([item, label]) => ({
+                id: item.id,
+                rank: item.rank,
+                earlier: item.rank > rank,
+                box: label,
+              })),
+            dimensions,
+          },
+          lineAudit: scene.lines
+            .filter((l) => lines.includes(l.line))
+            .map((l) => ({
+              id: l.line.id,
+              from: l.from,
+              to: l.to,
+              figure: l.figure,
+              box: l.box,
+              hit: identity(
+                picture.hit({
+                  x: (l.box.left + l.box.right) / 2,
+                  y: (l.box.top + l.box.bottom) / 2,
+                }),
+              ),
+            })),
+          flaws: flaws(foot),
+          missingName: places.find((n) => n.id === missing)?.name ?? null,
+        };
+      };
+      rest(() => picture.show(ordinary, "home"));
+      rest(() => picture.show(shown, "home"));
+      const baseline = state();
+      rest(() => picture.show(ordinary, "home"));
+      rest(() => picture.show(shown, "opening"));
+      const opening = state();
+      const mid = { x: width / 2, y: (height - foot) / 2 };
+      const frame = () => (picture as unknown as { last: Frame }).last;
+      // The exact normal gesture route, bounded to viewport-sized drags,
+      // never assigning a camera or mutating the layout.
+      function bring(at: () => Point) {
+        for (let i = 0; i < 24; i++) {
+          const { x, y } = at(),
+            dx = Math.max(-width / 3, Math.min(width / 3, x - mid.x)),
+            dy = Math.max(
+              -(height - foot) / 3,
+              Math.min((height - foot) / 3, y - mid.y),
+            );
+          if (Math.hypot(dx, dy) < 1) break;
+          rest(() => picture.move(1, { x: mid.x + dx, y: mid.y + dy }, mid));
+        }
+      }
+      const nearNames: string[] = [],
+        nearFigures: string[] = [];
+      if (!historyOnly) {
+        rest(() => picture.move(2 / opening.z, mid));
+        for (const member of all) {
+          bring(() => frame().positions.get(member)!);
+          const f = frame(),
+            item = f.items.find((n) => n.id === member),
+            name = item && f.labels.get(item);
+          if (
+            item &&
+            name &&
+            f.symbols.has(item) &&
+            identity(picture.hit({ x: item.x, y: item.y })) ===
+              "institution:" + member &&
+            identity(
+              picture.hit({
+                x: (name.left + name.right) / 2,
+                y: (name.top + name.bottom) / 2,
+              }),
+            ) ===
+              "institution:" + member
+          )
+            nearNames.push(member);
+        }
+        for (const line of lines) {
+          bring(() => {
+            const f = frame(),
+              a = f.positions.get(line.source)!,
+              b = f.positions.get(line.target)!;
+            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          });
+          const found = scene.lines.find((l) => l.line === line && l.figure);
+          if (
+            found &&
+            identity(
+              picture.hit({
+                x: (found.box.left + found.box.right) / 2,
+                y: (found.box.top + found.box.bottom) / 2,
+              }),
+            ) ===
+              "line:" + line.id
+          )
+            nearFigures.push(line.id);
+        }
+        rest(() => picture.show(ordinary, "home"));
+        rest(() => picture.show(shown, "opening"));
+      }
+      const reopened = state();
+      // Same public saved-Place round trip as navigation.focus then Back.
+      // Use a real institution on this very route, no synthetic line/geometry.
+      const saved = picture.place();
+      const nextId = "sv-gebaeude";
+      const next = sightNets(nextId, [])!.assets.net;
+      rest(() =>
+        picture.show(
+          {
+            recorded,
+            focus: nextId,
+            own: calculatedLines(next),
+            calculated: true,
+          },
+          "home",
+        ),
+      );
+      rest(() => picture.show(shown, saved));
+      const restored = state();
+      return {
+        id,
+        target,
+        ordered: lines.map((l) => l.id),
+        memberCount: all.size,
+        baseline,
+        opening,
+        nearNames,
+        nearFigures,
+        reopened,
+        restored,
+      };
+    },
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>
@@ -346,30 +544,6 @@ async function open({ width, height, count, graphDigest }: Survey) {
           );
           rest(() => picture.show(shown, "home"));
           if (proved) found.splice(missingName, 1);
-        } else if (
-          missingName === openingStart &&
-          found.length === openingStart + 1 &&
-          id === "zv-sparkasse-kulmbach-kronach" &&
-          view === "assets" &&
-          width === 1264 &&
-          height === 418 &&
-          foot === 0 &&
-          count === undefined &&
-          graphDigest ===
-            "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" &&
-          last.active &&
-          !last.selection?.clouds &&
-          !last.selection?.way
-        ) {
-          const proved = kulmbachNearProof(
-            picture,
-            () => scene,
-            above,
-            rest,
-            own.map((l) => l.id),
-          );
-          rest(() => picture.show(shown, "home"));
-          if (proved) found.splice(missingName, 1);
         }
       }
       return found;
@@ -383,26 +557,17 @@ async function open({ width, height, count, graphDigest }: Survey) {
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
-      // Only focused native proof tests use this selector. All canonical counts
-      // and original opening checks keep their exact previous behavior.
-      only?: { source: string; target: string; prove?: boolean },
     ) {
       const found: string[] = [];
-      const nearProofs: unknown[] = [];
-      let routeCount = 0;
+      let count = 0;
       const down = width <= height;
       for (const id of ids) {
         const sight = sightNets(id, [])?.[view];
         if (!sight) continue;
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
-          if (
-            !steps ||
-            (only && (source !== only.source || target !== only.target))
-          )
-            continue;
-          const routeStart = found.length;
-          routeCount++;
+          if (!steps) continue;
+          count++;
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
@@ -472,321 +637,24 @@ async function open({ width, height, count, graphDigest }: Survey) {
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
           if (!scene.unnamed) continue;
-          const openingClean =
-            found.length === routeStart &&
-            !!places.get(id)?.name &&
-            !!places.get(source)?.name &&
-            !!places.get(target)?.name;
           const middle = { x: width / 2, y: (height - foot) / 2 };
-          let nearSteps = 0;
-          for (; nearSteps < 20 && scene.unnamed; nearSteps++)
+          for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
           // Names at the edge would be cut off, and a figure stands anywhere on
           // its line.
           const near = ({ x, y }: Point) =>
             x > 130 && x < width - 130 && y > 60 && y < height - foot - 60;
-          const missingNear = scene.institutions.filter(
-            (n) => all.has(n.id) && !n.name && near(n),
-          );
-          for (const n of missingNear)
-            found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
+          for (const n of scene.institutions)
+            if (all.has(n.id) && !n.name && near(n))
+              found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
           for (const { line, from, to, figure, own } of scene.lines)
             if (own && line.value && !figure && near(from) && near(to))
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
-          // The original assertions above run first. A proof can retire ONLY
-          // their exact missing-name result, never any unrelated opening/near
-          // flaw. No near proof for chosen or either path endpoint.
-          if (
-            only?.prove === false ||
-            !openingClean ||
-            !missingNear.length ||
-            found.length !== routeStart + missingNear.length ||
-            count !== undefined ||
-            graphDigest !==
-              "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" ||
-            scene.unnamed
-          )
-            continue;
-          const frame = () => (picture as unknown as { last: Frame }).last;
-          const measure = (
-            picture as unknown as { text: import("../src/open-sky.ts").Measure }
-          ).text;
-          const identity = (h: ReturnType<Picture["hit"]>) =>
-            !h
-              ? null
-              : "institution" in h
-                ? "institution:" + h.institution
-                : "line:" + h.line.id;
-          const exactHit = (f: Frame, p: Point) => {
-            const h = identity(picture.hit(p));
-            return h === identity(hitReference(f, p)) ? h : null;
-          };
-          const centerOf = (b: Rect) => ({
-            x: (b.left + b.right) / 2,
-            y: (b.top + b.bottom) / 2,
-          });
-          const rounded = (p: Point) => ({
-            x: Math.round(p.x),
-            y: Math.round(p.y),
-          });
-          const exactLineHit = (
-            f: Frame,
-            p: Point,
-            l: (typeof lines)[number],
-          ) => {
-            const actual = picture.hit(p),
-              reference = hitReference(f, p);
-            return actual &&
-              "line" in actual &&
-              actual.line === l &&
-              reference &&
-              "line" in reference &&
-              reference.line === l
-              ? "line:" + l.id
-              : null;
-          };
-          const onScreen = (p: Point) =>
-            p.x >= 0 && p.x < width && p.y >= 0 && p.y < height - foot;
-          const routeIsExact = (f: Frame) => {
-            const route = f.selection?.way?.lines;
-            return (
-              !!route &&
-              route.length === lines.length &&
-              route.every((l, i) => l === lines[i])
-            );
-          };
-          const snapshot = () => {
-            const f = frame();
-            return {
-              scene,
-              camera: { ...f.camera },
-              z: f.camera.k / f.selection!.k0,
-              routeExact: routeIsExact(f),
-              positions: [...all].map((id) => [id, f.positions.get(id)]),
-              hitCenters: scene.institutions
-                .filter((n) => all.has(n.id))
-                .map((n) => [n.id, exactHit(f, n)]),
-              hitLines: scene.lines
-                .filter((l) => lines.includes(l.line))
-                .map((l) => [l.line.id, exactHit(f, centerOf(l.box))]),
-            };
-          };
-          const original = snapshot();
-          let every = true;
-          for (const n of missingNear) {
-            const f = frame(),
-              member = scene.institutions.find((m) => m.id === n.id);
-            const proof = {
-              source,
-              target,
-              focus: id,
-              member: n.id,
-              view,
-              screen: f.screen,
-              route: lines.map((l) => l.id),
-              originalFlaw: at + "nah: " + short.get(n.id) + " ohne Namen",
-              originalZoom: original.z,
-              originalPoint: member && { x: member.x, y: member.y },
-              blockers: [] as { side: number; reasons: string[] }[],
-              fullName: [] as readonly string[],
-              centeredName: [] as readonly string[],
-              centeredZoom: 0,
-              centeredPoint: null as Point | null,
-              centeredHit: null as string | null,
-              namePoint: null as Point | null,
-              nameHit: null as string | null,
-              nameRoundedHit: null as string | null,
-              incident: [] as unknown[],
-              restored: false,
-              reason: "not attempted",
-            };
-            nearProofs.push(proof);
-            if (
-              !f.active ||
-              f.morph !== 1 ||
-              !f.selection?.way ||
-              f.selection.id !== id ||
-              !routeIsExact(f) ||
-              n.id === id ||
-              n.id === source ||
-              n.id === target ||
-              !member ||
-              !member.symbol ||
-              member.pale ||
-              member.name ||
-              exactHit(f, member) !== "institution:" + n.id ||
-              !near(member)
-            ) {
-              proof.reason = "not an eligible visible true member";
-              every = false;
-              break;
-            }
-            const body = measure.block(n.id),
-              radius = member.size / 2;
-            proof.fullName = body.lines;
-            // Each of the actual eight ordinary way-station label positions
-            // must be unusable in the real current frame. The final painter
-            // rejected them already; this independently establishes why no
-            // unoccupied normal room remains, not a generic clipping waiver.
-            const candidates = spots(
-              member,
-              radius,
-              body.width,
-              body.height,
-            ).slice(0, 8);
-            for (const [side, [x, y]] of candidates.entries()) {
-              const box = {
-                left: x,
-                top: y,
-                right: x + body.width,
-                bottom: y + body.height,
-              };
-              const reasons: string[] = [];
-              if (
-                box.left < 2 ||
-                box.right > width - 2 ||
-                box.top < 2 ||
-                box.bottom > height - foot - 2
-              )
-                reasons.push("rim");
-              for (const [item, label] of f.labels)
-                if (item.id !== n.id && overlaps(box, label))
-                  reasons.push("name:" + item.id);
-              for (const item of f.symbols)
-                if (overlaps(box, square(item, item.size / 2)))
-                  reasons.push("symbol:" + item.id);
-              for (const other of all)
-                if (
-                  other !== n.id &&
-                  overlaps(box, square(f.positions.get(other)!, 9))
-                )
-                  reasons.push("point:" + other);
-              for (const figure of f.figures)
-                if (overlaps(box, figure))
-                  reasons.push("figure:" + figure.line.id);
-              for (const o of f.open)
-                if (
-                  o.own &&
-                  (side !== f.selection.way.sides.get(n.id) ||
-                    !touches(o.line, n.id)) &&
-                  crosses(o.from, o.to, box)
-                )
-                  reasons.push("line:" + o.line.id);
-              proof.blockers.push({ side, reasons });
-            }
-            if (
-              proof.blockers.length !== 8 ||
-              proof.blockers.some((b) => !b.reasons.length)
-            ) {
-              proof.reason = "ordinary measured label room not proven blocked";
-              every = false;
-              break;
-            }
-            let centeredClean = false;
-            try {
-              rest(() => picture.move(1, member, middle));
-              const centered = frame();
-              const p = scene.institutions.find((m) => m.id === n.id);
-              proof.centeredPoint = p ? { x: p.x, y: p.y } : null;
-              proof.centeredZoom = centered.camera.k / centered.selection!.k0;
-              proof.centeredName = p?.name?.lines ?? [];
-              proof.centeredHit = p ? exactHit(centered, p) : null;
-              const namePoint = p?.name && centerOf(p.name);
-              if (namePoint) {
-                proof.namePoint = namePoint;
-                proof.nameHit = exactHit(centered, namePoint);
-                proof.nameRoundedHit = exactHit(centered, rounded(namePoint));
-              }
-              const incident = lines.filter((l) => touches(l, n.id));
-              const actual = incident.map((l) => {
-                const drawn = scene.lines.find(
-                  (o) => o.line === l && o.own && (!l.value || o.figure),
-                );
-                const before = original.scene.lines.find(
-                  (o) => o.line === l && o.figure,
-                );
-                const value =
-                  drawn && (drawn.box as Rect & { text?: string }).text;
-                const originalValue =
-                  before && (before.box as Rect & { text?: string }).text;
-                // If a line was outside the first near viewport, its exact
-                // real declared figure text still must be shown, never guessed.
-                const expected = l.value
-                  ? (originalValue ?? l.value)
-                  : undefined;
-                const target = drawn && centerOf(drawn.box);
-                return {
-                  id: l.id,
-                  valued: !!l.value,
-                  value,
-                  expected,
-                  visible:
-                    !!target && onScreen(target) && onScreen(rounded(target)),
-                  hit: target ? exactLineHit(centered, target, l) : null,
-                  roundedHit: target
-                    ? exactLineHit(centered, rounded(target), l)
-                    : null,
-                };
-              });
-              proof.incident = actual;
-              const start = found.length;
-              free();
-              const lineFlaws = found.splice(start);
-              centeredClean =
-                !!p?.symbol &&
-                !p.pale &&
-                same(proof.centeredZoom, original.z) &&
-                same({ x: p.x, y: p.y }, middle) &&
-                same(proof.centeredName, body.lines) &&
-                proof.centeredHit === "institution:" + n.id &&
-                !!namePoint &&
-                onScreen(namePoint) &&
-                onScreen(rounded(namePoint)) &&
-                proof.nameHit === "institution:" + n.id &&
-                proof.nameRoundedHit === "institution:" + n.id &&
-                actual.length > 0 &&
-                actual.every(
-                  (o) =>
-                    o.visible &&
-                    (!o.valued || o.value === o.expected) &&
-                    o.hit === "line:" + o.id &&
-                    o.roundedHit === "line:" + o.id,
-                ) &&
-                flaws(foot).length === 0 &&
-                lineFlaws.length === 0 &&
-                centered.active &&
-                centered.morph === 1 &&
-                centered.selection?.id === id &&
-                routeIsExact(centered);
-              proof.reason = centeredClean
-                ? "actual same-zoom full name and incident values"
-                : "centered proof failed";
-            } finally {
-              // Re-open the exact original path and repeat the same number
-              // of canonical zoom movements, not direct camera/scene edits.
-              rest(() =>
-                picture.show({ ...shown, way: { lines, foot } }, "home"),
-              );
-              for (let i = 0; i < nearSteps; i++)
-                rest(() => picture.move(1.1, middle));
-              proof.restored = same(snapshot(), original);
-            }
-            if (!centeredClean || !proof.restored) {
-              every = false;
-              break;
-            }
-          }
-          if (
-            every &&
-            nearProofs.length &&
-            missingNear.length === found.length - routeStart
-          )
-            found.splice(routeStart, missingNear.length);
         }
       }
-      return { count: routeCount, found, nearProofs };
+      return { count, found };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
