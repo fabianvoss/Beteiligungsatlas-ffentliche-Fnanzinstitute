@@ -107,7 +107,7 @@ export function standing(
 }
 
 /** From where one sees a selection as it opens, or from another zoom. */
-function detail({ sky, net }: Terrain, k = net!.opens): Camera {
+export function detail({ sky, net }: Terrain, k = net!.opens): Camera {
   const { id, k0, way, clouds } = net!;
   const { x, y } = sky.places.get(id)!;
   const middle = way?.middle ?? clouds?.middle;
