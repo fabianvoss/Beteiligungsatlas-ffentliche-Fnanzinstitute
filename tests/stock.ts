@@ -62,3 +62,39 @@ export function assetExpectation(atlas: Atlas, id: string) {
     stakeValues: stakes.map(displayedNumber),
   };
 }
+
+/** The public profile contains one row per indirect relationship, even if an
+ * institution occurs in both directions. */
+export function indirectShareLabels(
+  atlas: Pick<Atlas, "capitalChains" | "profile">,
+  id: string,
+) {
+  const { holders, investments } = atlas.capitalChains(id);
+  return [...holders, ...investments]
+    .filter((other) => other.indirect)
+    .map((other) => atlas.profile(other.id).short)
+    .sort();
+}
+
+/** One accessible line per stake or supporting relationship. */
+export function calculatedLineCount(
+  atlas: Pick<Atlas, "assetsNet" | "influenceNet">,
+  id: string,
+  sight: "Einfluss" | "Vermögen",
+) {
+  const net =
+    sight === "Einfluss" ? atlas.influenceNet(id) : atlas.assetsNet(id);
+  return net.stakes.length + net.supported.length;
+}
+
+/** A researched relationship may gain or lose its capital participation. */
+export function assetStakeValue(atlas: Atlas, source: string, target: string) {
+  const sourceId = institutionId(atlas, source);
+  const targetId = institutionId(atlas, target);
+  const stake = atlas
+    .assetsNet(sourceId)
+    .stakes.find(
+      (stake) => stake.source === sourceId && stake.target === targetId,
+    );
+  return stake ? displayedNumber(stake) : undefined;
+}

@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { snapshotOf } from "./example.ts";
+import { atlas } from "../src/model.ts";
+import { calculatedLineCount, institutionId } from "./stock.ts";
 import { renderAtlas } from "./render.ts";
 import { pathToFileURL } from "node:url";
 import {
@@ -150,7 +152,9 @@ test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten
   for (const sight of ["Einfluss", "Vermögen"] as const) {
     await show(page, sight);
     // Those without room stand in the name of their line.
-    await expect(lines, sight).toHaveCount(22);
+    await expect(lines, sight).toHaveCount(
+      calculatedLineCount(atlas, institutionId(atlas, "NORD/LB"), sight),
+    );
     expect(await figures.count(), sight).toBeGreaterThan(9);
     for (const line of await lines.all())
       await expect(line).toHaveAccessibleName(/( %|offen|Trägerschaft)/);

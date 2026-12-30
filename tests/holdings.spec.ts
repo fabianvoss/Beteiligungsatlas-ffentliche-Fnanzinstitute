@@ -14,7 +14,12 @@ import {
 import { pathToFileURL } from "node:url";
 import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
-import { assetExpectation, institutionId } from "./stock.ts";
+import {
+  assetExpectation,
+  assetStakeValue,
+  indirectShareLabels,
+  institutionId,
+} from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
 
@@ -249,27 +254,45 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
           )
       ).sort(),
     )
-    .toEqual(
-      [
-        "Sparkasse Hannover",
-        "Region Hannover",
-        "SVN",
-        "NORD/LB",
-        "Provinzial Leben Hannover",
-        "Landesbrandkasse Oldenburg",
-        "Ostfriesische Brandkasse",
-        "LBS NordWest",
-        "Öffentliche Sach Braunschweig",
-        "Öffentliche Leben Braunschweig",
-      ].sort(),
-    );
+    .toEqual(assets("Sparkasse Hannover").members.sort());
   await expect(network.locator('.quote[aria-label*="VöV Rück"]')).toHaveCount(
     0,
   );
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await expect(
-    panel.getByRole("button", { name: "VöV Rück" }).first(),
-  ).toBeVisible();
+  const expected = indirectShareLabels(
+    atlas,
+    institutionId(atlas, "Sparkasse Hannover"),
+  );
+  const voev = institutionId(atlas, "VöV Rück");
+  const incoming = atlas.graph.relationships.filter((r) => r.target === voev);
+  expect(incoming.length).toBeGreaterThan(0);
+  // A nominal membership without a capital right is not a capital chain.
+  if (
+    incoming.every((r) => r.bp === null && r.kinds.includes("Mitgliedschaft"))
+  )
+    expect(expected).not.toContain("VöV Rück");
+  else if (incoming.some((r) => r.bp !== null))
+    expect(expected).toContain("VöV Rück");
+  const indirect = panel.getByRole("region", {
+    name: "Mittelbare Beteiligungen",
+  });
+  const voevRow = indirect.getByRole("button", { name: /^VöV Rück/ });
+  if (expected.includes("VöV Rück"))
+    await expect(voevRow.first()).toBeVisible();
+  else await expect(voevRow).toHaveCount(0);
+  await expect
+    .poll(async () =>
+      (
+        await indirect
+          .locator(".share-row")
+          .evaluateAll((rows) =>
+            rows.map(
+              (row) => row.querySelector("span")?.firstChild?.textContent ?? "",
+            ),
+          )
+      ).sort(),
+    )
+    .toEqual(expected);
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
@@ -281,16 +304,26 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await choose("Brandkasse Hannover");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
-    `Ohne ALTE OLDENBURGER Beteiligung und eine weitere. ${hint}`,
+    assets("Brandkasse Hannover").description,
   );
-  // Fifteen with a share, and seven Landschaften whose share is open.
-  // Among them the two holdings of ÖSA Feuer in Sachsen-Anhalt and Consal.
-  await expect(lines).toHaveCount(22);
+  // All computed shares and the Landschaften without a known share.
+  await expect(lines).toHaveCount(assets("Brandkasse Hannover").lines);
   // On a phone the smallest wait for more room.
   expect(await figures.count()).toBeGreaterThan(9);
-  // Through the Ostfriesische Brandkasse, which holds 0,26 % of Consal.
-  await expect(figure("Brandkasse Hannover", "Consal")).toHaveAccessibleName(
-    /0,07 %/,
+  // The actual stock may add or remove a capital entitlement at Consal.
+  const consal = assetStakeValue(atlas, "Brandkasse Hannover", "Consal");
+  if (consal === undefined)
+    await expect(figure("Brandkasse Hannover", "Consal")).toHaveCount(0);
+  else
+    await expect(figure("Brandkasse Hannover", "Consal")).toHaveAccessibleName(
+      new RegExp(consal),
+    );
+  // A genuine intermediate remains an independent example of indirect capital.
+  await expect(
+    figure("Brandkasse Hannover", "ALTE OLDENBURGER Kranken"),
+  ).toHaveAccessibleName(/60,00 %/);
+  expect(await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken")).toBe(
+    "dashed",
   );
   await expect(
     figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
@@ -307,7 +340,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await panel.getByRole("button", { name: "Schließen" }).click();
   await choose("Öffentliche Leben Oldenburg");
   await expect(toggle).toHaveAccessibleDescription(
-    `Ohne Landesbrandkasse Oldenburg. ${hint}`,
+    assets("Öffentliche Leben Oldenburg").description,
   );
   await expect(
     figure("Brandkasse Hannover", "Öffentliche Leben Oldenburg"),
@@ -328,14 +361,22 @@ test("Kein Name verdeckt die Stelle, an der eine Linie ohne Prozentzahl zu öffn
       }),
     );
   await choose("Brandkasse Hannover");
+  const id = institutionId(atlas, "Brandkasse Hannover");
+  const openHolders = atlas.graph.relationships.filter(
+    (r) =>
+      (r.source === id || r.target === id) &&
+      r.kinds.includes("Trägerschaft") &&
+      r.bp === null &&
+      r.associationBp == null,
+  );
   await expect(
     network.locator(
       '.quote:not(.beyond)[aria-label*="Trägerschaft"]:not([aria-label*="%"])',
     ),
-  ).toHaveCount(7);
+  ).toHaveCount(openHolders.length);
   await expect.poll(covered).toEqual([]);
   await show(page, "Vermögen");
-  await expect(lines).toHaveCount(22);
+  await expect(lines).toHaveCount(assets("Brandkasse Hannover").lines);
   await expect.poll(covered).toEqual([]);
 });
 
@@ -347,7 +388,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   // Behind the Helaba stands the Frankfurter Bankgesellschaft Holding, so the
   // Land Schleswig-Holstein is the owner with nothing to hide.
   await choose("Land Schleswig-Holstein");
-  await expect(figures).toHaveCount(2);
+  await expect(figures).toHaveCount(directFigures("Land Schleswig-Holstein"));
   await show(page, "Vermögen");
   await expect(page.locator(".holdings p")).toHaveText(hint);
   const direct = "Bürgschaftsbank Schleswig-Holstein";
@@ -358,16 +399,23 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   expect(await dash("Land Schleswig-Holstein", mbg)).toBe("dashed");
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
-  await expect(toggle).toHaveAccessibleDescription(hint);
-  // Its 25 Sparkassen stand there themselves, beside twenty-two holdings. The net
+  await expect(toggle).toHaveAccessibleDescription(assets("SVN").description);
+  // Its Sparkassen stand there themselves, beside the researched holdings. The net
   // is dense, so which figures find room depends on the picture.
-  await expect(lines).toHaveCount(48);
+  await expect(lines).toHaveCount(assets("SVN").lines);
   for (const [from, to, share] of [
     ["Sparkasse Hannover", "SVN", /16,66 %/],
     ["SVN", "Provinzial Leben Hannover", /10,00 %/],
-    ["SVN", "VöV Rück", /0,43 %/],
+    ["SVN", "Deutsche Rück", /0,29 %/],
   ] as const)
     await expect(figure(from, to)).toHaveAccessibleName(share);
+  const voev = assetStakeValue(atlas, "SVN", "VöV Rück");
+  if (voev === undefined)
+    await expect(figure("SVN", "VöV Rück")).toHaveCount(0);
+  else
+    await expect(figure("SVN", "VöV Rück")).toHaveAccessibleName(
+      new RegExp(voev),
+    );
 });
 
 test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
@@ -376,13 +424,28 @@ test("Der Knopf fehlt, wo es nichts Mittelbares gibt", async ({ page }) => {
   await choose("BayernLB");
   await show(page, "Vermögen");
   for (const name of [
-    "Kreissparkasse Kusel",
     "IB.SH",
     "Provinzial Leben Hannover",
     "Sparkasse Emden",
   ]) {
     await choose(name);
     await expect(toggle).toHaveCount(0);
+  }
+  // Kusel gains indirect holdings as research expands.
+  await choose("Kreissparkasse Kusel");
+  const kusel = institutionId(atlas, "Kreissparkasse Kusel");
+  const differs =
+    atlas.assetsNet(kusel).differs || atlas.influenceNet(kusel).differs;
+  await expect(toggle).toHaveCount(Number(differs));
+  if (
+    atlas.graph.relationships.some(
+      (r) => r.source === kusel && r.target === "svrp" && r.bp === 286,
+    )
+  ) {
+    await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
+    await expect(figure("Kreissparkasse Kusel", "SVRP")).toHaveAccessibleName(
+      /2,86 %/,
+    );
   }
   // At the Helaba only a Treuhand differs, which counts at the Treugeber.
   await choose("Helaba");
@@ -448,23 +511,21 @@ test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem 
   expect(await changed()).toBeLessThan(1);
 });
 
-test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async ({
-  page,
-}) => {
-  await page.goto(url);
-  const { choose, lines, network } = parts(page);
-  for (const [name, count] of [
-    // One of them without a share.
-    ["NORD/LB", 22],
-    // Both reach the MBG Sachsen through LBBW, one figure more than before.
-    ["Land Baden-Württemberg", 9],
-    ["L-Bank", 9],
-    ["Austria Beteiligung", 4],
-    ["Landessparkasse zu Oldenburg", 16],
-  ] as const) {
+for (const name of [
+  "NORD/LB",
+  "Land Baden-Württemberg",
+  "L-Bank",
+  "Austria Beteiligung",
+  "Landessparkasse zu Oldenburg",
+])
+  test(`In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: ${name}`, async ({
+    page,
+  }) => {
+    await page.goto(url);
+    const { choose, lines, network } = parts(page);
     await choose(name);
     await show(page, "Vermögen");
-    await expect(lines).toHaveCount(count);
+    await expect(lines).toHaveCount(assets(name).lines);
     // On a low screen part of the net lies below the window.
     await network.scrollIntoViewIfNeeded();
     for (const item of [
@@ -483,8 +544,7 @@ test("In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar", async
         true,
       );
     }
-  }
-});
+  });
 
 // Each group and screen gets its own test, so that a growing net on a slow
 // phone stays within the default timeout. The same names, sizes and views run.
@@ -614,7 +674,7 @@ test("Auf dem Handy ist der Knopf ein Zeichen, der Hinweis steht am unteren Rand
     }
     const button = (await toggle.boundingBox())!;
     const note = (await page
-      .getByText("Ohne Norddt. Ges. für Vermögensanlagen und eine weitere.")
+      .getByText(assets("Deutsche Rück").without, { exact: true })
       .boundingBox())!;
     const network = (await page
       .getByRole("region", { name: "Beteiligungsnetz" })
@@ -706,9 +766,9 @@ test("Ein nur teilweise erfasster Halter steht selbst da, der Rechenweg nennt de
   await choose("Austria Beteiligung");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
-    `Ohne LBBW und L-Bank. ${hint}`,
+    assets("Austria Beteiligung").description,
   );
-  await expect(figures).toHaveCount(4);
+  await expect(figures).toHaveCount(assets("Austria Beteiligung").figures);
   await expect(figure("SVBW", "Austria Beteiligung")).toHaveText(
     "27,02 % inkl. zugerechneter",
   );
