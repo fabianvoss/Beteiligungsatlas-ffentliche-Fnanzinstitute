@@ -8,6 +8,7 @@ import { room } from "../src/circle.ts";
 import { nameWidth } from "../src/lettering.ts";
 import { symbolSizes } from "../src/sizes.ts";
 import { denseArrangement } from "../src/selection-clouds.ts";
+import { arrange as beforeRim } from "./star-arrangement-before-rim.ts";
 import type { Measure, Screen } from "../src/open-sky.ts";
 import type { Point } from "../src/point.ts";
 import { ends, isOwn, type Frame } from "../src/frame.ts";
@@ -322,9 +323,33 @@ function surveyClouds(ids: readonly string[], screens: readonly Screen[]) {
           areaCandidates.push(result);
           if (plan) {
             c.positive++;
+            const measured = members.map((m) => ({
+              ...m,
+              rows: (figures.get(m.id) ?? []).flatMap(rowsOf),
+            }));
+            const oldPlan = beforeRim(
+              measured,
+              screen,
+              measure,
+              screen.narrow ? id : undefined,
+            );
+            const relativeSame =
+              JSON.stringify([...plan.at]) ===
+                JSON.stringify([...oldPlan.at]) &&
+              JSON.stringify([...plan.opens]) ===
+                JSON.stringify([...oldPlan.opens]) &&
+              JSON.stringify(plan.clouds) === JSON.stringify(oldPlan.clouds);
+            if (!relativeSame)
+              throw new Error(
+                "Rim correction changed relative cloud geometry " + id,
+              );
             positives.push({
               ...result,
               headings: plan.clouds.map((g) => g.heading.text),
+              relativeSame,
+              oldMiddle: oldPlan.middle,
+              middle: plan.middle,
+              shift: plan.middle.y - oldPlan.middle.y,
             });
           } else if (gap >= diameter + 2) c.gapReject++;
           else if (gap >= diameter / 2 && !oldNear()) c.nearReject++;

@@ -263,7 +263,7 @@ export function arrange(
     up.height + down.height
       ? (spare * up.height) / (up.height + down.height)
       : spare / 2;
-  const top = topFocus + up.height + extra;
+  let top = topFocus + up.height + extra;
   const at = new Map<string, Point>();
   const clouds: Arrangement["clouds"][number][] = [];
   const put = (plan: Plan, y0: number, above: boolean) => {
@@ -294,6 +294,39 @@ export function arrange(
   };
   put(up, -topFocus - up.height, true);
   put(down, bottomFocus, false);
+  // The opening camera may use spare room on the other side of a cloud.
+  // Keep the established 12px institution-center rim without changing any
+  // relative member/heading position or the measured reveal thresholds.
+  // Also keep the actual reserved name blocks and captions inside their
+  // existing Board space (including the real dense-hint strip).
+  if (clouds.length && at.size) {
+    const epsilon = 0.000001;
+    const minY = Math.min(...[...at.values()].map((p) => p.y));
+    const maxY = Math.max(...[...at.values()].map((p) => p.y));
+    const rimLow = 12 - minY + epsilon;
+    const rimHigh = height - 12 - maxY - epsilon;
+    if (top < rimLow || top > rimHigh) {
+      let low = rimLow,
+        high = rimHigh;
+      for (const { heading } of clouds) {
+        low = Math.max(low, 7 - heading.at.y);
+        high = Math.min(high, height - hintHeight - 7 - heading.at.y);
+      }
+      for (const item of all) {
+        if (!shown.has(item.member.id)) continue;
+        const p = at.get(item.member.id)!;
+        const blockHeight = item.height - radius * 2 - 3 - 2 * padding;
+        low = Math.max(low, radius - p.y);
+        high = Math.min(
+          high,
+          height - hintHeight - p.y - radius - 3 - blockHeight,
+        );
+      }
+      // Never squeeze/reshuffle an arrangement or sacrifice a name merely
+      // to move the opening. Use only a demonstrably free interval.
+      if (low <= high) top = Math.max(low, Math.min(high, top));
+    }
+  }
   const opens = new Map<string, { sign: number; name: number }>();
   for (const a of all) {
     const id = a.member.id;

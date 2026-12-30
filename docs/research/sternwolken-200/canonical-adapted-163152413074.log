@@ -1,0 +1,2380 @@
+﻿2026-12-30T09:00:27.6084128Z Current runner version: '2.338.2'
+2026-12-30T09:00:27.6105454Z ##[group]Runner Image Provisioner
+2026-12-30T09:00:27.6106203Z Hosted Compute Agent
+2026-12-30T09:00:27.6106865Z Version: 20261111.635
+2026-12-30T09:00:27.6107441Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-30T09:00:27.6108090Z Build Date: 2026-11-11T01:49:01Z
+2026-12-30T09:00:27.6108650Z Worker ID: {d86d55ad-1d91-4085-9510-42fda90a05e0}
+2026-12-30T09:00:27.6109431Z Region: westus3
+2026-12-30T09:00:27.6109896Z Cloud: Azure
+2026-12-30T09:00:27.6110378Z ##[endgroup]
+2026-12-30T09:00:27.6111781Z ##[group]Operating System
+2026-12-30T09:00:27.6112312Z Ubuntu
+2026-12-30T09:00:27.6113111Z 24.04.5
+2026-12-30T09:00:27.6113559Z LTS
+2026-12-30T09:00:27.6114012Z ##[endgroup]
+2026-12-30T09:00:27.6114540Z ##[group]Runner Image
+2026-12-30T09:00:27.6115046Z Image: ubuntu-24.04
+2026-12-30T09:00:27.6115549Z Version: 20261129.29.1
+2026-12-30T09:00:27.6116851Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-30T09:00:27.6118234Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-30T09:00:27.6119036Z ##[endgroup]
+2026-12-30T09:00:27.6120022Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T09:00:27.6121865Z Contents: read
+2026-12-30T09:00:27.6122469Z Metadata: read
+2026-12-30T09:00:27.6122948Z ##[endgroup]
+2026-12-30T09:00:27.6124785Z Secret source: Actions
+2026-12-30T09:00:27.6125575Z Cache mode: write
+2026-12-30T09:00:27.6126311Z Prepare workflow directory
+2026-12-30T09:00:27.6477247Z Prepare all required actions
+2026-12-30T09:00:27.6517544Z Getting action download info
+2026-12-30T09:00:28.0768712Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-30T09:00:28.1928249Z Download action repository 'actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+2026-12-30T09:00:28.3398898Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-30T09:00:28.8247747Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-30T09:00:29.1063074Z Complete job name: verify (Desktop)
+2026-12-30T09:00:29.1597159Z ##[group]Checking docker version
+2026-12-30T09:00:29.1608465Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-30T09:00:29.2209956Z '1.48'
+2026-12-30T09:00:29.2221877Z Docker daemon API version: '1.48'
+2026-12-30T09:00:29.2223076Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-30T09:00:29.2390353Z '1.48'
+2026-12-30T09:00:29.2406167Z Docker client API version: '1.48'
+2026-12-30T09:00:29.2411944Z ##[endgroup]
+2026-12-30T09:00:29.2414364Z ##[group]Clean up resources from previous jobs
+2026-12-30T09:00:29.2420430Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=9c2c1b"
+2026-12-30T09:00:29.2588026Z ##[command]/usr/bin/docker network prune --force --filter "label=9c2c1b"
+2026-12-30T09:00:29.2728047Z ##[endgroup]
+2026-12-30T09:00:29.2728853Z ##[group]Create local container network
+2026-12-30T09:00:29.2737940Z ##[command]/usr/bin/docker network create --label 9c2c1b github_network_373478cde84c4101ad8017b62b60aed7
+2026-12-30T09:00:29.3321107Z 5f0cd2224f5655d6f644757b7f6040d95e7b912b6248a665fac8850af8b08bb9
+2026-12-30T09:00:29.3342999Z ##[endgroup]
+2026-12-30T09:00:29.3366446Z ##[group]Starting job container
+2026-12-30T09:00:29.3386370Z ##[command]/usr/bin/docker pull mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+2026-12-30T09:00:30.4539012Z mcr.microsoft.com/playwright@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199: Pulling from playwright
+2026-12-30T09:00:31.0495413Z 973cd1c1109b: Pulling fs layer
+2026-12-30T09:00:31.0496048Z a0480e6dc841: Pulling fs layer
+2026-12-30T09:00:31.0497093Z 5fbabb95e882: Pulling fs layer
+2026-12-30T09:00:31.0497497Z 61a8e752248f: Pulling fs layer
+2026-12-30T09:00:31.0497874Z b87703488604: Pulling fs layer
+2026-12-30T09:00:31.0498276Z 5adc666b3e67: Pulling fs layer
+2026-12-30T09:00:31.0498662Z e41011197308: Pulling fs layer
+2026-12-30T09:00:31.0498915Z b87703488604: Waiting
+2026-12-30T09:00:31.0499171Z 61a8e752248f: Waiting
+2026-12-30T09:00:31.0499503Z 5adc666b3e67: Waiting
+2026-12-30T09:00:31.0499728Z e41011197308: Waiting
+2026-12-30T09:00:32.3452434Z 973cd1c1109b: Verifying Checksum
+2026-12-30T09:00:32.3452999Z 973cd1c1109b: Download complete
+2026-12-30T09:00:32.6653949Z 5fbabb95e882: Verifying Checksum
+2026-12-30T09:00:32.6655033Z 5fbabb95e882: Download complete
+2026-12-30T09:00:33.1479385Z 973cd1c1109b: Pull complete
+2026-12-30T09:00:33.1488792Z a0480e6dc841: Verifying Checksum
+2026-12-30T09:00:33.1489336Z a0480e6dc841: Download complete
+2026-12-30T09:00:34.8068631Z 5adc666b3e67: Verifying Checksum
+2026-12-30T09:00:34.8069268Z 5adc666b3e67: Download complete
+2026-12-30T09:00:35.2940276Z 61a8e752248f: Verifying Checksum
+2026-12-30T09:00:35.2940770Z 61a8e752248f: Download complete
+2026-12-30T09:00:35.8487945Z e41011197308: Verifying Checksum
+2026-12-30T09:00:35.8489028Z e41011197308: Download complete
+2026-12-30T09:00:36.0317088Z b87703488604: Verifying Checksum
+2026-12-30T09:00:36.0317552Z b87703488604: Download complete
+2026-12-30T09:00:43.8800468Z a0480e6dc841: Pull complete
+2026-12-30T09:00:44.1201021Z 5fbabb95e882: Pull complete
+2026-12-30T09:00:53.9196842Z 61a8e752248f: Pull complete
+2026-12-30T09:01:01.0230163Z b87703488604: Pull complete
+2026-12-30T09:01:04.0354228Z 5adc666b3e67: Pull complete
+2026-12-30T09:01:06.7552453Z e41011197308: Pull complete
+2026-12-30T09:01:06.7584092Z Digest: sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+2026-12-30T09:01:06.7590599Z Status: Downloaded newer image for mcr.microsoft.com/playwright@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+2026-12-30T09:01:06.7599378Z mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+2026-12-30T09:01:06.7669380Z ##[command]/usr/bin/docker create --name 303a3160bc6f491998f271d56b37c7ab_mcrmicrosoftcomplaywrightv1661noblesha2566e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199_ed4012 --label 9c2c1b --workdir /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute --network github_network_373478cde84c4101ad8017b62b60aed7 --user 1001 -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 "-f" "/dev/null"
+2026-12-30T09:01:06.7932932Z 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:01:06.7956800Z ##[command]/usr/bin/docker start 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:01:06.9511905Z 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:01:06.9533666Z ##[command]/usr/bin/docker ps --all --filter id=8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-30T09:01:06.9653432Z 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 Up Less than a second
+2026-12-30T09:01:06.9673437Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:01:06.9791963Z HOME=/github/home
+2026-12-30T09:01:06.9792517Z GITHUB_ACTIONS=true
+2026-12-30T09:01:06.9793036Z CI=true
+2026-12-30T09:01:06.9793282Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-30T09:01:06.9793605Z LANG=C.UTF-8
+2026-12-30T09:01:06.9793784Z LC_ALL=C.UTF-8
+2026-12-30T09:01:06.9793986Z PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+2026-12-30T09:01:06.9810863Z ##[endgroup]
+2026-12-30T09:01:06.9818514Z ##[group]Waiting for all services to be ready
+2026-12-30T09:01:06.9819996Z ##[endgroup]
+2026-12-30T09:01:07.0117820Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-30T09:01:07.0118329Z with:
+2026-12-30T09:01:07.0118533Z   ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:07.0118862Z   repository: fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:07.0120882Z   token: ***
+2026-12-30T09:01:07.0121067Z   ssh-strict: true
+2026-12-30T09:01:07.0121244Z   ssh-user: git
+2026-12-30T09:01:07.0121422Z   persist-credentials: true
+2026-12-30T09:01:07.0121613Z   clean: true
+2026-12-30T09:01:07.0121791Z   sparse-checkout-cone-mode: true
+2026-12-30T09:01:07.0122021Z   fetch-depth: 1
+2026-12-30T09:01:07.0122188Z   fetch-tags: false
+2026-12-30T09:01:07.0122362Z   show-progress: true
+2026-12-30T09:01:07.0122532Z   lfs: false
+2026-12-30T09:01:07.0122685Z   submodules: false
+2026-12-30T09:01:07.0122855Z   set-safe-directory: true
+2026-12-30T09:01:07.0123062Z   allow-unsafe-pr-checkout: false
+2026-12-30T09:01:07.0123401Z env:
+2026-12-30T09:01:07.0123590Z   WEBKIT: 1
+2026-12-30T09:01:07.0123852Z ##[endgroup]
+2026-12-30T09:01:07.0173220Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:01:07.2918060Z Syncing repository: fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:07.2919826Z ##[group]Getting Git version info
+2026-12-30T09:01:07.2920340Z Working directory is '/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute'
+2026-12-30T09:01:07.2921116Z [command]/usr/bin/git version
+2026-12-30T09:01:07.2921432Z git version 2.43.0
+2026-12-30T09:01:07.2923665Z ##[endgroup]
+2026-12-30T09:01:07.2937756Z Temporarily overriding HOME='/__w/_temp/805dcd95-b94d-4e70-8a5f-335d8296749a' before making global git config changes
+2026-12-30T09:01:07.2947219Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T09:01:07.2959256Z [command]/usr/bin/git config --global --add safe.directory /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:07.2976055Z Deleting the contents of '/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute'
+2026-12-30T09:01:07.2988444Z ##[group]Determining repository object format
+2026-12-30T09:01:07.2988836Z ##[endgroup]
+2026-12-30T09:01:07.2989134Z ##[group]Initializing the repository
+2026-12-30T09:01:07.2989636Z [command]/usr/bin/git init /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:07.3024041Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T09:01:07.3025016Z hint: is subject to change. To configure the initial branch name to use in all
+2026-12-30T09:01:07.3025850Z hint: of your new repositories, which will suppress this warning, call:
+2026-12-30T09:01:07.3026422Z hint: 
+2026-12-30T09:01:07.3026891Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T09:01:07.3027295Z hint: 
+2026-12-30T09:01:07.3027611Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T09:01:07.3028009Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T09:01:07.3028307Z hint: 
+2026-12-30T09:01:07.3028476Z hint: 	git branch -m <name>
+2026-12-30T09:01:07.3032933Z Initialized empty Git repository in /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git/
+2026-12-30T09:01:07.3041973Z [command]/usr/bin/git remote add origin https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:07.3072713Z ##[endgroup]
+2026-12-30T09:01:07.3073159Z ##[group]Disabling automatic garbage collection
+2026-12-30T09:01:07.3076253Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T09:01:07.3107616Z ##[endgroup]
+2026-12-30T09:01:07.3108063Z ##[group]Setting up auth
+2026-12-30T09:01:07.3112796Z Removing SSH command configuration
+2026-12-30T09:01:07.3120484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T09:01:07.3151653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T09:01:07.3395888Z Removing HTTP extra header
+2026-12-30T09:01:07.3399233Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T09:01:07.3433699Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T09:01:07.3680985Z Removing includeIf entries pointing to credentials config files
+2026-12-30T09:01:07.3684860Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T09:01:07.3724332Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T09:01:07.3978036Z [command]/usr/bin/git config --file /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T09:01:07.4019883Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git.path /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:01:07.4057212Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git/worktrees/*.path /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:01:07.4091854Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:01:07.4125955Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:01:07.4157960Z ##[endgroup]
+2026-12-30T09:01:07.4158296Z ##[group]Fetching the repository
+2026-12-30T09:01:07.4165289Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:08.4637159Z From https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:08.4637682Z  * branch            ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -> FETCH_HEAD
+2026-12-30T09:01:08.4660624Z [command]/usr/bin/git rev-parse --verify --quiet ec99cf9f9a9f80bc35bf6a6f8681275d14517560^{object}
+2026-12-30T09:01:08.4691095Z ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:08.4694964Z ##[endgroup]
+2026-12-30T09:01:08.4695422Z ##[group]Determining the checkout info
+2026-12-30T09:01:08.4696410Z ##[endgroup]
+2026-12-30T09:01:08.4700994Z [command]/usr/bin/git sparse-checkout disable
+2026-12-30T09:01:08.4750394Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-30T09:01:08.4783775Z ##[group]Checking out the ref
+2026-12-30T09:01:08.4788290Z [command]/usr/bin/git checkout --progress --force ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:08.5189457Z Note: switching to 'ec99cf9f9a9f80bc35bf6a6f8681275d14517560'.
+2026-12-30T09:01:08.5189761Z 
+2026-12-30T09:01:08.5189942Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-30T09:01:08.5190779Z changes and commit them, and you can discard any commits you make in this
+2026-12-30T09:01:08.5191253Z state without impacting any branches by switching back to a branch.
+2026-12-30T09:01:08.5191541Z 
+2026-12-30T09:01:08.5191729Z If you want to create a new branch to retain commits you create, you may
+2026-12-30T09:01:08.5192179Z do so (now or later) by using -c with the switch command. Example:
+2026-12-30T09:01:08.5192699Z 
+2026-12-30T09:01:08.5192818Z   git switch -c <new-branch-name>
+2026-12-30T09:01:08.5193025Z 
+2026-12-30T09:01:08.5193139Z Or undo this operation with:
+2026-12-30T09:01:08.5193298Z 
+2026-12-30T09:01:08.5193390Z   git switch -
+2026-12-30T09:01:08.5193516Z 
+2026-12-30T09:01:08.5193753Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-30T09:01:08.5194098Z 
+2026-12-30T09:01:08.5194387Z HEAD is now at ec99cf9 Use all six exact candidate files for isolated browser proof (temporary)
+2026-12-30T09:01:08.5197944Z ##[endgroup]
+2026-12-30T09:01:08.5247305Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T09:01:08.5277936Z ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:08.5515115Z ##[group]Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+2026-12-30T09:01:08.5515421Z with:
+2026-12-30T09:01:08.5515611Z   node-version: 24
+2026-12-30T09:01:08.5515784Z   check-latest: false
+2026-12-30T09:01:08.5517917Z   token: ***
+2026-12-30T09:01:08.5518097Z   package-manager-cache: true
+2026-12-30T09:01:08.5518289Z env:
+2026-12-30T09:01:08.5518437Z   WEBKIT: 1
+2026-12-30T09:01:08.5518590Z ##[endgroup]
+2026-12-30T09:01:08.5524087Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:01:08.7584170Z Found in cache @ /__t/node/24.22.3/x64
+2026-12-30T09:01:08.7586858Z ##[group]Environment details
+2026-12-30T09:01:09.0659436Z node: v24.22.3
+2026-12-30T09:01:09.0659804Z npm: 11.19.1
+2026-12-30T09:01:09.0660033Z yarn: 1.22.22
+2026-12-30T09:01:09.0660913Z ##[endgroup]
+2026-12-30T09:01:09.0824418Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-30T09:01:09.0824711Z with:
+2026-12-30T09:01:09.0824870Z   dest: ~/setup-pnpm
+2026-12-30T09:01:09.0825043Z   run_install: null
+2026-12-30T09:01:09.0825204Z   cache: false
+2026-12-30T09:01:09.0825380Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-30T09:01:09.0825611Z   package_json_file: package.json
+2026-12-30T09:01:09.0825809Z   standalone: false
+2026-12-30T09:01:09.0825972Z env:
+2026-12-30T09:01:09.0826120Z   WEBKIT: 1
+2026-12-30T09:01:09.0826273Z ##[endgroup]
+2026-12-30T09:01:09.0830774Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:01:09.2968770Z ##[group]Running self-installer...
+2026-12-30T09:01:11.0475598Z 
+2026-12-30T09:01:11.0482305Z added 1 package, and audited 2 packages in 2s
+2026-12-30T09:01:11.0482650Z 
+2026-12-30T09:01:11.0482872Z 1 package is looking for funding
+2026-12-30T09:01:11.0483343Z   run `npm fund` for details
+2026-12-30T09:01:11.0483487Z 
+2026-12-30T09:01:11.0483588Z found 0 vulnerabilities
+2026-12-30T09:01:11.6417179Z Checking for updates...
+2026-12-30T09:01:11.7962379Z Switching pnpm from v11.28.10 to v11.25.0...
+2026-12-30T09:01:12.2683354Z .../v11/e1-1a2c62e984d-2d23d06cdf034a4f  | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-30T09:01:12.2701022Z .../v11/e1-1a2c62e984d-2d23d06cdf034a4f  |   +1 +
+2026-12-30T09:01:12.4910830Z .../v11/e1-1a2c62e984d-2d23d06cdf034a4f  | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-30T09:01:13.0189175Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-30T09:01:13.0217519Z Successfully updated pnpm to v11.25.0
+2026-12-30T09:01:13.0541068Z ##[endgroup]
+2026-12-30T09:01:13.0541611Z Installation Completed!
+2026-12-30T09:01:13.0698944Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-30T09:01:13.0699313Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-30T09:01:13.0701505Z shell: sh -e {0}
+2026-12-30T09:01:13.0701686Z env:
+2026-12-30T09:01:13.0701844Z   WEBKIT: 1
+2026-12-30T09:01:13.0702056Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:01:13.0702314Z ##[endgroup]
+2026-12-30T09:01:13.5052342Z ? Verifying lockfile against supply-chain policies (64 entries)...
+2026-12-30T09:01:13.5110194Z Lockfile is up to date, resolution step is skipped
+2026-12-30T09:01:13.5824723Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-30T09:01:13.5888330Z Packages: +19
+2026-12-30T09:01:13.5888679Z +++++++++++++++++++
+2026-12-30T09:01:13.8780368Z Packages are copied from the content-addressable store to the virtual store.
+2026-12-30T09:01:13.8784656Z   Content-addressable store is at: /__w/.pnpm-store/v11
+2026-12-30T09:01:13.8785851Z   Virtual store is at:             node_modules/.pnpm
+2026-12-30T09:01:14.5831179Z Progress: resolved 19, reused 0, downloaded 18, added 18
+2026-12-30T09:01:14.7750809Z Progress: resolved 19, reused 0, downloaded 19, added 19, done
+2026-12-30T09:01:14.8440099Z ✓ Lockfile passes supply-chain policies (64 entries in 1.3s)
+2026-12-30T09:01:14.8829523Z 
+2026-12-30T09:01:14.8838579Z dependencies:
+2026-12-30T09:01:14.8839057Z + @fontsource-variable/ibm-plex-sans 5.3.1
+2026-12-30T09:01:14.8839482Z + lucide-react 1.94.0
+2026-12-30T09:01:14.8839768Z + react 19.3.1
+2026-12-30T09:01:14.8840043Z + react-dom 19.3.1
+2026-12-30T09:01:14.8840299Z + zod 4.6.7
+2026-12-30T09:01:14.8840451Z 
+2026-12-30T09:01:14.8840615Z devDependencies:
+2026-12-30T09:01:14.8840910Z + @playwright/test 1.66.1
+2026-12-30T09:01:14.8841251Z + @types/node 26.6.12
+2026-12-30T09:01:14.8841551Z + @types/react 19.3.4
+2026-12-30T09:01:14.8841927Z + @types/react-dom 19.3.0
+2026-12-30T09:01:14.8842265Z + esbuild 0.28.2
+2026-12-30T09:01:14.8842535Z + prettier 3.10.3
+2026-12-30T09:01:14.8842812Z + typescript 7.1.2
+2026-12-30T09:01:14.8843048Z 
+2026-12-30T09:01:14.9031943Z Done in 1.7s using pnpm v11.25.0
+2026-12-30T09:01:14.9793965Z ##[group]Run node scripts/check-playwright-image.ts
+2026-12-30T09:01:14.9794489Z [36;1mnode scripts/check-playwright-image.ts[0m
+2026-12-30T09:01:14.9795001Z shell: sh -e {0}
+2026-12-30T09:01:14.9795252Z env:
+2026-12-30T09:01:14.9795482Z   WEBKIT: 1
+2026-12-30T09:01:14.9795794Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:01:14.9796179Z ##[endgroup]
+2026-12-30T09:01:15.0901260Z Playwright-Image und Projekt nutzen Version 1.66.1.
+2026-12-30T09:01:15.1076255Z ##[group]Run set -euxo pipefail
+2026-12-30T09:01:15.1076812Z [36;1mset -euxo pipefail[0m
+2026-12-30T09:01:15.1077295Z [36;1mtest "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"[0m
+2026-12-30T09:01:15.1077980Z [36;1mgit ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data[0m
+2026-12-30T09:01:15.1078700Z [36;1msort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data[0m
+2026-12-30T09:01:15.1079348Z [36;1mdiff -u /tmp/atlas-expected-data /tmp/atlas-actual-data[0m
+2026-12-30T09:01:15.1079847Z [36;1mgit hash-object src/model.ts > /tmp/atlas-model[0m
+2026-12-30T09:01:15.1080326Z [36;1mCANDIDATE=008606a2adfffd699a852ff9f4fbacb30cd61741[0m
+2026-12-30T09:01:15.1080775Z [36;1mgit fetch --depth=1 origin "$CANDIDATE"[0m
+2026-12-30T09:01:15.1081213Z [36;1mtest "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"[0m
+2026-12-30T09:01:15.1081850Z [36;1mtest "$(git rev-parse "$CANDIDATE^{tree}")" = d299b6f15d62b8e672cd58b6cbc04037c378c168[0m
+2026-12-30T09:01:15.1082610Z [36;1mgit ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do[0m
+2026-12-30T09:01:15.1083207Z [36;1m  test "$path" = "src/model.ts" && continue[0m
+2026-12-30T09:01:15.1083611Z [36;1m  mkdir -p "$(dirname "$path")"[0m
+2026-12-30T09:01:15.1083983Z [36;1m  git show "$CANDIDATE:$path" > "$path"[0m
+2026-12-30T09:01:15.1084484Z [36;1m  test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"[0m
+2026-12-30T09:01:15.1085170Z [36;1mdone[0m
+2026-12-30T09:01:15.1085535Z [36;1mgit hash-object src/model.ts | diff -u /tmp/atlas-model -[0m
+2026-12-30T09:01:15.1086249Z [36;1mwhile read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data[0m
+2026-12-30T09:01:15.1089005Z [36;1mnode --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'[0m
+2026-12-30T09:01:15.1094138Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T09:01:15.1094516Z env:
+2026-12-30T09:01:15.1094743Z   WEBKIT: 1
+2026-12-30T09:01:15.1095054Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:01:15.1095440Z ##[endgroup]
+2026-12-30T09:01:15.1629708Z ++ git rev-parse HEAD
+2026-12-30T09:01:15.1644228Z + test ec99cf9f9a9f80bc35bf6a6f8681275d14517560 = ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+2026-12-30T09:01:15.1650835Z + git ls-tree -r HEAD data
+2026-12-30T09:01:15.1651200Z + awk '{ print $3 " " $4 }'
+2026-12-30T09:01:15.1651489Z + sort
+2026-12-30T09:01:15.1669199Z + sort tests/fullstock-diagnostic-manifest.txt
+2026-12-30T09:01:15.1684283Z + diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+2026-12-30T09:01:15.1695361Z + git hash-object src/model.ts
+2026-12-30T09:01:15.1710007Z + CANDIDATE=008606a2adfffd699a852ff9f4fbacb30cd61741
+2026-12-30T09:01:15.1718302Z + git fetch --depth=1 origin 008606a2adfffd699a852ff9f4fbacb30cd61741
+2026-12-30T09:01:16.3302171Z From https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:01:16.3303118Z  * branch            008606a2adfffd699a852ff9f4fbacb30cd61741 -> FETCH_HEAD
+2026-12-30T09:01:16.3328008Z ++ git rev-parse FETCH_HEAD
+2026-12-30T09:01:16.3341233Z + test 008606a2adfffd699a852ff9f4fbacb30cd61741 = 008606a2adfffd699a852ff9f4fbacb30cd61741
+2026-12-30T09:01:16.3344060Z ++ git rev-parse '008606a2adfffd699a852ff9f4fbacb30cd61741^{tree}'
+2026-12-30T09:01:16.3358540Z + test d299b6f15d62b8e672cd58b6cbc04037c378c168 = d299b6f15d62b8e672cd58b6cbc04037c378c168
+2026-12-30T09:01:16.3362775Z + IFS=
+2026-12-30T09:01:16.3363264Z + read -r path
+2026-12-30T09:01:16.3363939Z + git ls-tree -r --name-only 008606a2adfffd699a852ff9f4fbacb30cd61741 src tests scripts
+2026-12-30T09:01:16.3379406Z + test scripts/check-evidence.ts = src/model.ts
+2026-12-30T09:01:16.3382796Z ++ dirname scripts/check-evidence.ts
+2026-12-30T09:01:16.3393525Z + mkdir -p scripts
+2026-12-30T09:01:16.3408063Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/check-evidence.ts
+2026-12-30T09:01:16.3429945Z ++ git hash-object scripts/check-evidence.ts
+2026-12-30T09:01:16.3444949Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/check-evidence.ts
+2026-12-30T09:01:16.3458221Z + test 965f92034f021c118cdd54042c198373df03b2ac = 965f92034f021c118cdd54042c198373df03b2ac
+2026-12-30T09:01:16.3459561Z + IFS=
+2026-12-30T09:01:16.3460133Z + read -r path
+2026-12-30T09:01:16.3460779Z + test scripts/check-playwright-image.ts = src/model.ts
+2026-12-30T09:01:16.3465949Z ++ dirname scripts/check-playwright-image.ts
+2026-12-30T09:01:16.3472153Z + mkdir -p scripts
+2026-12-30T09:01:16.3488572Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/check-playwright-image.ts
+2026-12-30T09:01:16.3508812Z ++ git hash-object scripts/check-playwright-image.ts
+2026-12-30T09:01:16.3523478Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/check-playwright-image.ts
+2026-12-30T09:01:16.3535378Z + test a8ef7cbff01290ed22284dd7e27a7dfa4bc846fd = a8ef7cbff01290ed22284dd7e27a7dfa4bc846fd
+2026-12-30T09:01:16.3536168Z + IFS=
+2026-12-30T09:01:16.3537227Z + read -r path
+2026-12-30T09:01:16.3537639Z + test scripts/evidence-match.ts = src/model.ts
+2026-12-30T09:01:16.3538973Z ++ dirname scripts/evidence-match.ts
+2026-12-30T09:01:16.3548259Z + mkdir -p scripts
+2026-12-30T09:01:16.3560226Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/evidence-match.ts
+2026-12-30T09:01:16.3580761Z ++ git hash-object scripts/evidence-match.ts
+2026-12-30T09:01:16.3595854Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/evidence-match.ts
+2026-12-30T09:01:16.3609026Z + test 0fc964ec069c44fb7d4c4a07aa0a4081b46cb1a1 = 0fc964ec069c44fb7d4c4a07aa0a4081b46cb1a1
+2026-12-30T09:01:16.3609765Z + IFS=
+2026-12-30T09:01:16.3609974Z + read -r path
+2026-12-30T09:01:16.3610258Z + test scripts/generate-plex-shaping.py = src/model.ts
+2026-12-30T09:01:16.3612912Z ++ dirname scripts/generate-plex-shaping.py
+2026-12-30T09:01:16.3623216Z + mkdir -p scripts
+2026-12-30T09:01:16.3635597Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/generate-plex-shaping.py
+2026-12-30T09:01:16.3654494Z ++ git hash-object scripts/generate-plex-shaping.py
+2026-12-30T09:01:16.3670334Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:scripts/generate-plex-shaping.py
+2026-12-30T09:01:16.3683095Z + test 54fe793bce7fe6bb91764f93992be1e9bc5efa82 = 54fe793bce7fe6bb91764f93992be1e9bc5efa82
+2026-12-30T09:01:16.3683628Z + IFS=
+2026-12-30T09:01:16.3683846Z + read -r path
+2026-12-30T09:01:16.3684150Z + test src/app.tsx = src/model.ts
+2026-12-30T09:01:16.3695860Z ++ dirname src/app.tsx
+2026-12-30T09:01:16.3696479Z + mkdir -p src
+2026-12-30T09:01:16.3708906Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/app.tsx
+2026-12-30T09:01:16.3728783Z ++ git hash-object src/app.tsx
+2026-12-30T09:01:16.3743109Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/app.tsx
+2026-12-30T09:01:16.3755536Z + test c741c737a93e4fcc0862a941920e4e1bb283d6ea = c741c737a93e4fcc0862a941920e4e1bb283d6ea
+2026-12-30T09:01:16.3756682Z + IFS=
+2026-12-30T09:01:16.3757070Z + read -r path
+2026-12-30T09:01:16.3757582Z + test src/around.ts = src/model.ts
+2026-12-30T09:01:16.3758792Z ++ dirname src/around.ts
+2026-12-30T09:01:16.3767661Z + mkdir -p src
+2026-12-30T09:01:16.3779266Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/around.ts
+2026-12-30T09:01:16.3799195Z ++ git hash-object src/around.ts
+2026-12-30T09:01:16.3814271Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/around.ts
+2026-12-30T09:01:16.3827046Z + test 5cf80ebad5d7ab485d4098c44532c4b50f36d92c = 5cf80ebad5d7ab485d4098c44532c4b50f36d92c
+2026-12-30T09:01:16.3827893Z + IFS=
+2026-12-30T09:01:16.3828295Z + read -r path
+2026-12-30T09:01:16.3829060Z + test src/association.tsx = src/model.ts
+2026-12-30T09:01:16.3830025Z ++ dirname src/association.tsx
+2026-12-30T09:01:16.3839087Z + mkdir -p src
+2026-12-30T09:01:16.3852665Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/association.tsx
+2026-12-30T09:01:16.3872583Z ++ git hash-object src/association.tsx
+2026-12-30T09:01:16.3886368Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/association.tsx
+2026-12-30T09:01:16.3898960Z + test 5c9e095546219c366cce1db063140343a9d77683 = 5c9e095546219c366cce1db063140343a9d77683
+2026-12-30T09:01:16.3900199Z + IFS=
+2026-12-30T09:01:16.3900581Z + read -r path
+2026-12-30T09:01:16.3901071Z + test src/atlas.ts = src/model.ts
+2026-12-30T09:01:16.3902257Z ++ dirname src/atlas.ts
+2026-12-30T09:01:16.3911324Z + mkdir -p src
+2026-12-30T09:01:16.3937890Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/atlas.ts
+2026-12-30T09:01:16.3952843Z ++ git hash-object src/atlas.ts
+2026-12-30T09:01:16.3968551Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/atlas.ts
+2026-12-30T09:01:16.3981782Z + test e0aa16c707ab6277a6d50f4c185eda024fb175d3 = e0aa16c707ab6277a6d50f4c185eda024fb175d3
+2026-12-30T09:01:16.3982557Z + IFS=
+2026-12-30T09:01:16.3982969Z + read -r path
+2026-12-30T09:01:16.3983464Z + test src/camera.ts = src/model.ts
+2026-12-30T09:01:16.3984857Z ++ dirname src/camera.ts
+2026-12-30T09:01:16.3995980Z + mkdir -p src
+2026-12-30T09:01:16.4010530Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/camera.ts
+2026-12-30T09:01:16.4030804Z ++ git hash-object src/camera.ts
+2026-12-30T09:01:16.4045372Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/camera.ts
+2026-12-30T09:01:16.4058573Z + test 4c1b60caba362e1f07ca2031fa4ae616ea920c69 = 4c1b60caba362e1f07ca2031fa4ae616ea920c69
+2026-12-30T09:01:16.4059179Z + IFS=
+2026-12-30T09:01:16.4059429Z + read -r path
+2026-12-30T09:01:16.4059766Z + test src/capital.css = src/model.ts
+2026-12-30T09:01:16.4061349Z ++ dirname src/capital.css
+2026-12-30T09:01:16.4069746Z + mkdir -p src
+2026-12-30T09:01:16.4083156Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/capital.css
+2026-12-30T09:01:16.4107833Z ++ git hash-object src/capital.css
+2026-12-30T09:01:16.4120321Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/capital.css
+2026-12-30T09:01:16.4133519Z + test 5bc7b4f0b04cd4d91d1b11dc31a16c0e5d9a83bf = 5bc7b4f0b04cd4d91d1b11dc31a16c0e5d9a83bf
+2026-12-30T09:01:16.4134123Z + IFS=
+2026-12-30T09:01:16.4134378Z + read -r path
+2026-12-30T09:01:16.4134736Z + test src/capital.tsx = src/model.ts
+2026-12-30T09:01:16.4136399Z ++ dirname src/capital.tsx
+2026-12-30T09:01:16.4144955Z + mkdir -p src
+2026-12-30T09:01:16.4158564Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/capital.tsx
+2026-12-30T09:01:16.4178276Z ++ git hash-object src/capital.tsx
+2026-12-30T09:01:16.4192610Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/capital.tsx
+2026-12-30T09:01:16.4205042Z + test 7770b9f7a469e0aa361d66e4f353c7c903d8baf7 = 7770b9f7a469e0aa361d66e4f353c7c903d8baf7
+2026-12-30T09:01:16.4205721Z + IFS=
+2026-12-30T09:01:16.4205980Z + read -r path
+2026-12-30T09:01:16.4207099Z + test src/circle-clearance.ts = src/model.ts
+2026-12-30T09:01:16.4208040Z ++ dirname src/circle-clearance.ts
+2026-12-30T09:01:16.4217051Z + mkdir -p src
+2026-12-30T09:01:16.4229166Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/circle-clearance.ts
+2026-12-30T09:01:16.4251477Z ++ git hash-object src/circle-clearance.ts
+2026-12-30T09:01:16.4266726Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/circle-clearance.ts
+2026-12-30T09:01:16.4280228Z + test bbac856d690f834cc70e29932fe6a0492bea57fb = bbac856d690f834cc70e29932fe6a0492bea57fb
+2026-12-30T09:01:16.4280966Z + IFS=
+2026-12-30T09:01:16.4281424Z + read -r path
+2026-12-30T09:01:16.4281787Z + test src/circle.ts = src/model.ts
+2026-12-30T09:01:16.4290539Z ++ dirname src/circle.ts
+2026-12-30T09:01:16.4291383Z + mkdir -p src
+2026-12-30T09:01:16.4302370Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/circle.ts
+2026-12-30T09:01:16.4321458Z ++ git hash-object src/circle.ts
+2026-12-30T09:01:16.4334697Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/circle.ts
+2026-12-30T09:01:16.4347468Z + test f8ca713e4b9b35bf1558c558723ac7a54a611c73 = f8ca713e4b9b35bf1558c558723ac7a54a611c73
+2026-12-30T09:01:16.4348467Z + IFS=
+2026-12-30T09:01:16.4348843Z + read -r path
+2026-12-30T09:01:16.4349331Z + test src/closeup.ts = src/model.ts
+2026-12-30T09:01:16.4350282Z ++ dirname src/closeup.ts
+2026-12-30T09:01:16.4360421Z + mkdir -p src
+2026-12-30T09:01:16.4372489Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/closeup.ts
+2026-12-30T09:01:16.4390407Z ++ git hash-object src/closeup.ts
+2026-12-30T09:01:16.4405322Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/closeup.ts
+2026-12-30T09:01:16.4418042Z + test 557be203a4b2aa573b2d26c956e867afeeaa0d0f = 557be203a4b2aa573b2d26c956e867afeeaa0d0f
+2026-12-30T09:01:16.4418613Z + IFS=
+2026-12-30T09:01:16.4418858Z + read -r path
+2026-12-30T09:01:16.4419258Z + test src/cloud-render.ts = src/model.ts
+2026-12-30T09:01:16.4421497Z ++ dirname src/cloud-render.ts
+2026-12-30T09:01:16.4431346Z + mkdir -p src
+2026-12-30T09:01:16.4444057Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/cloud-render.ts
+2026-12-30T09:01:16.4478137Z ++ git hash-object src/cloud-render.ts
+2026-12-30T09:01:16.4489862Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/cloud-render.ts
+2026-12-30T09:01:16.4508538Z + test 986293bc3e6393cee37c42c039af331baf8f5be6 = 986293bc3e6393cee37c42c039af331baf8f5be6
+2026-12-30T09:01:16.4510293Z + IFS=
+2026-12-30T09:01:16.4510700Z + read -r path
+2026-12-30T09:01:16.4511192Z + test src/coverage.tsx = src/model.ts
+2026-12-30T09:01:16.4511722Z ++ dirname src/coverage.tsx
+2026-12-30T09:01:16.4522530Z + mkdir -p src
+2026-12-30T09:01:16.4537046Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/coverage.tsx
+2026-12-30T09:01:16.4558472Z ++ git hash-object src/coverage.tsx
+2026-12-30T09:01:16.4573021Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/coverage.tsx
+2026-12-30T09:01:16.4587393Z + test 335b9ac55c38925fece8991833fb4c753250ed7d = 335b9ac55c38925fece8991833fb4c753250ed7d
+2026-12-30T09:01:16.4588787Z + IFS=
+2026-12-30T09:01:16.4589161Z + read -r path
+2026-12-30T09:01:16.4589651Z + test src/details.tsx = src/model.ts
+2026-12-30T09:01:16.4590152Z ++ dirname src/details.tsx
+2026-12-30T09:01:16.4598397Z + mkdir -p src
+2026-12-30T09:01:16.4609105Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/details.tsx
+2026-12-30T09:01:16.4629904Z ++ git hash-object src/details.tsx
+2026-12-30T09:01:16.4656471Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/details.tsx
+2026-12-30T09:01:16.4669486Z + test 3cef927afeda600eaa9d39fad92ab3cb353aaa4c = 3cef927afeda600eaa9d39fad92ab3cb353aaa4c
+2026-12-30T09:01:16.4670109Z + IFS=
+2026-12-30T09:01:16.4670457Z + read -r path
+2026-12-30T09:01:16.4671199Z + test src/evidence-location.ts = src/model.ts
+2026-12-30T09:01:16.4674388Z ++ dirname src/evidence-location.ts
+2026-12-30T09:01:16.4682792Z + mkdir -p src
+2026-12-30T09:01:16.4693760Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/evidence-location.ts
+2026-12-30T09:01:16.4713979Z ++ git hash-object src/evidence-location.ts
+2026-12-30T09:01:16.4728884Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/evidence-location.ts
+2026-12-30T09:01:16.4741572Z + test 7368c49889a3f31ca9995b2586d96ce1a8a25ce2 = 7368c49889a3f31ca9995b2586d96ce1a8a25ce2
+2026-12-30T09:01:16.4742227Z + IFS=
+2026-12-30T09:01:16.4742488Z + read -r path
+2026-12-30T09:01:16.4742841Z + test src/evidence.tsx = src/model.ts
+2026-12-30T09:01:16.4744931Z ++ dirname src/evidence.tsx
+2026-12-30T09:01:16.4754750Z + mkdir -p src
+2026-12-30T09:01:16.4768271Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/evidence.tsx
+2026-12-30T09:01:16.4791921Z ++ git hash-object src/evidence.tsx
+2026-12-30T09:01:16.4806412Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/evidence.tsx
+2026-12-30T09:01:16.4820180Z + test 7ca66f6343a40fe0059b7c351b5f79a24ee041f8 = 7ca66f6343a40fe0059b7c351b5f79a24ee041f8
+2026-12-30T09:01:16.4820787Z + IFS=
+2026-12-30T09:01:16.4821025Z + read -r path
+2026-12-30T09:01:16.4821346Z + test src/filters.tsx = src/model.ts
+2026-12-30T09:01:16.4823278Z ++ dirname src/filters.tsx
+2026-12-30T09:01:16.4832506Z + mkdir -p src
+2026-12-30T09:01:16.4843507Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/filters.tsx
+2026-12-30T09:01:16.4862244Z ++ git hash-object src/filters.tsx
+2026-12-30T09:01:16.4875440Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/filters.tsx
+2026-12-30T09:01:16.4889092Z + test 032828bd79baf5842515976973073fbc72aeee30 = 032828bd79baf5842515976973073fbc72aeee30
+2026-12-30T09:01:16.4889684Z + IFS=
+2026-12-30T09:01:16.4889940Z + read -r path
+2026-12-30T09:01:16.4890289Z + test src/frame.ts = src/model.ts
+2026-12-30T09:01:16.4891532Z ++ dirname src/frame.ts
+2026-12-30T09:01:16.4900467Z + mkdir -p src
+2026-12-30T09:01:16.4913394Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/frame.ts
+2026-12-30T09:01:16.4945179Z ++ git hash-object src/frame.ts
+2026-12-30T09:01:16.4949760Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/frame.ts
+2026-12-30T09:01:16.4962689Z + test a62056795adcb672e3be6b82699e4cba875fb1ef = a62056795adcb672e3be6b82699e4cba875fb1ef
+2026-12-30T09:01:16.4963539Z + IFS=
+2026-12-30T09:01:16.4963953Z + read -r path
+2026-12-30T09:01:16.4964325Z + test src/gestures.ts = src/model.ts
+2026-12-30T09:01:16.4965921Z ++ dirname src/gestures.ts
+2026-12-30T09:01:16.4975311Z + mkdir -p src
+2026-12-30T09:01:16.4986203Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/gestures.ts
+2026-12-30T09:01:16.5016076Z ++ git hash-object src/gestures.ts
+2026-12-30T09:01:16.5020892Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/gestures.ts
+2026-12-30T09:01:16.5036377Z + test 56b648ddd5ccfc1766c8ed0a6c0aa0adc353d31d = 56b648ddd5ccfc1766c8ed0a6c0aa0adc353d31d
+2026-12-30T09:01:16.5037282Z + IFS=
+2026-12-30T09:01:16.5037552Z + read -r path
+2026-12-30T09:01:16.5037909Z + test src/groups.ts = src/model.ts
+2026-12-30T09:01:16.5046003Z ++ dirname src/groups.ts
+2026-12-30T09:01:16.5047890Z + mkdir -p src
+2026-12-30T09:01:16.5059171Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/groups.ts
+2026-12-30T09:01:16.5080737Z ++ git hash-object src/groups.ts
+2026-12-30T09:01:16.5096088Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/groups.ts
+2026-12-30T09:01:16.5108711Z + test 32f1c6cf438f5569e7d34b1b9e5800dd898a1e06 = 32f1c6cf438f5569e7d34b1b9e5800dd898a1e06
+2026-12-30T09:01:16.5109513Z + IFS=
+2026-12-30T09:01:16.5109979Z + read -r path
+2026-12-30T09:01:16.5110428Z + test src/holdings.tsx = src/model.ts
+2026-12-30T09:01:16.5112480Z ++ dirname src/holdings.tsx
+2026-12-30T09:01:16.5122335Z + mkdir -p src
+2026-12-30T09:01:16.5136334Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/holdings.tsx
+2026-12-30T09:01:16.5155809Z ++ git hash-object src/holdings.tsx
+2026-12-30T09:01:16.5170457Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/holdings.tsx
+2026-12-30T09:01:16.5182741Z + test d9adee738c242410a9fe63d0e862714052d40c24 = d9adee738c242410a9fe63d0e862714052d40c24
+2026-12-30T09:01:16.5183379Z + IFS=
+2026-12-30T09:01:16.5183728Z + read -r path
+2026-12-30T09:01:16.5184025Z + test src/lettering.ts = src/model.ts
+2026-12-30T09:01:16.5186237Z ++ dirname src/lettering.ts
+2026-12-30T09:01:16.5196979Z + mkdir -p src
+2026-12-30T09:01:16.5208054Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/lettering.ts
+2026-12-30T09:01:16.5226977Z ++ git hash-object src/lettering.ts
+2026-12-30T09:01:16.5241582Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/lettering.ts
+2026-12-30T09:01:16.5253550Z + test ef25e1068c80fdb0bab9d5c5b61390348ac3b73e = ef25e1068c80fdb0bab9d5c5b61390348ac3b73e
+2026-12-30T09:01:16.5254635Z + IFS=
+2026-12-30T09:01:16.5254898Z + read -r path
+2026-12-30T09:01:16.5255373Z + test src/lines.ts = src/model.ts
+2026-12-30T09:01:16.5257962Z ++ dirname src/lines.ts
+2026-12-30T09:01:16.5266503Z + mkdir -p src
+2026-12-30T09:01:16.5280469Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/lines.ts
+2026-12-30T09:01:16.5300045Z ++ git hash-object src/lines.ts
+2026-12-30T09:01:16.5317093Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/lines.ts
+2026-12-30T09:01:16.5330834Z + test 47848a106a09e05c426660733cbfffb4fc52b237 = 47848a106a09e05c426660733cbfffb4fc52b237
+2026-12-30T09:01:16.5331391Z + IFS=
+2026-12-30T09:01:16.5331624Z + read -r path
+2026-12-30T09:01:16.5331938Z + test src/links.tsx = src/model.ts
+2026-12-30T09:01:16.5341494Z ++ dirname src/links.tsx
+2026-12-30T09:01:16.5342647Z + mkdir -p src
+2026-12-30T09:01:16.5356457Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/links.tsx
+2026-12-30T09:01:16.5376044Z ++ git hash-object src/links.tsx
+2026-12-30T09:01:16.5390001Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/links.tsx
+2026-12-30T09:01:16.5404794Z + test 446db1f5e6506f3954bb1d1de5a5cebcd46e55db = 446db1f5e6506f3954bb1d1de5a5cebcd46e55db
+2026-12-30T09:01:16.5405232Z + IFS=
+2026-12-30T09:01:16.5405403Z + read -r path
+2026-12-30T09:01:16.5405650Z + test src/model.ts = src/model.ts
+2026-12-30T09:01:16.5405864Z + continue
+2026-12-30T09:01:16.5406021Z + IFS=
+2026-12-30T09:01:16.5406269Z + read -r path
+2026-12-30T09:01:16.5406726Z + test src/navigation.ts = src/model.ts
+2026-12-30T09:01:16.5407711Z ++ dirname src/navigation.ts
+2026-12-30T09:01:16.5417239Z + mkdir -p src
+2026-12-30T09:01:16.5427907Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/navigation.ts
+2026-12-30T09:01:16.5446292Z ++ git hash-object src/navigation.ts
+2026-12-30T09:01:16.5459880Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/navigation.ts
+2026-12-30T09:01:16.5472265Z + test ad2c15e588e1ce0fa4f11e9543947e8fe2ce17e7 = ad2c15e588e1ce0fa4f11e9543947e8fe2ce17e7
+2026-12-30T09:01:16.5473609Z + IFS=
+2026-12-30T09:01:16.5473985Z + read -r path
+2026-12-30T09:01:16.5474480Z + test src/network.tsx = src/model.ts
+2026-12-30T09:01:16.5475419Z ++ dirname src/network.tsx
+2026-12-30T09:01:16.5485654Z + mkdir -p src
+2026-12-30T09:01:16.5495639Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/network.tsx
+2026-12-30T09:01:16.5515522Z ++ git hash-object src/network.tsx
+2026-12-30T09:01:16.5530304Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/network.tsx
+2026-12-30T09:01:16.5542254Z + test b159dcc0fd1101991946907400712f57e26247be = b159dcc0fd1101991946907400712f57e26247be
+2026-12-30T09:01:16.5543670Z + IFS=
+2026-12-30T09:01:16.5544178Z + read -r path
+2026-12-30T09:01:16.5544889Z + test src/open-sky.ts = src/model.ts
+2026-12-30T09:01:16.5546244Z ++ dirname src/open-sky.ts
+2026-12-30T09:01:16.5556072Z + mkdir -p src
+2026-12-30T09:01:16.5567359Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/open-sky.ts
+2026-12-30T09:01:16.5585760Z ++ git hash-object src/open-sky.ts
+2026-12-30T09:01:16.5600617Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/open-sky.ts
+2026-12-30T09:01:16.5613046Z + test 3f160dddd9d969d2a96ea6b3eb221d4c230aa418 = 3f160dddd9d969d2a96ea6b3eb221d4c230aa418
+2026-12-30T09:01:16.5614257Z + IFS=
+2026-12-30T09:01:16.5630580Z + read -r path
+2026-12-30T09:01:16.5631024Z + test src/outside.ts = src/model.ts
+2026-12-30T09:01:16.5632553Z ++ dirname src/outside.ts
+2026-12-30T09:01:16.5632900Z + mkdir -p src
+2026-12-30T09:01:16.5657939Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/outside.ts
+2026-12-30T09:01:16.5671900Z ++ git hash-object src/outside.ts
+2026-12-30T09:01:16.5682578Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/outside.ts
+2026-12-30T09:01:16.5695242Z + test f99cf29a90dd8e63837a9c27b1d062ebdfeb4d5a = f99cf29a90dd8e63837a9c27b1d062ebdfeb4d5a
+2026-12-30T09:01:16.5695895Z + IFS=
+2026-12-30T09:01:16.5696156Z + read -r path
+2026-12-30T09:01:16.5696690Z + test src/paint.ts = src/model.ts
+2026-12-30T09:01:16.5697108Z ++ dirname src/paint.ts
+2026-12-30T09:01:16.5702160Z + mkdir -p src
+2026-12-30T09:01:16.5713441Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/paint.ts
+2026-12-30T09:01:16.5733400Z ++ git hash-object src/paint.ts
+2026-12-30T09:01:16.5748068Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/paint.ts
+2026-12-30T09:01:16.5761361Z + test b891a3888cb39fc749257be64a9028279915bbdc = b891a3888cb39fc749257be64a9028279915bbdc
+2026-12-30T09:01:16.5762194Z + IFS=
+2026-12-30T09:01:16.5762657Z + read -r path
+2026-12-30T09:01:16.5763179Z + test src/phone.ts = src/model.ts
+2026-12-30T09:01:16.5763749Z ++ dirname src/phone.ts
+2026-12-30T09:01:16.5773251Z + mkdir -p src
+2026-12-30T09:01:16.5784513Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/phone.ts
+2026-12-30T09:01:16.5813195Z ++ git hash-object src/phone.ts
+2026-12-30T09:01:16.5819318Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/phone.ts
+2026-12-30T09:01:16.5832483Z + test fd4b9f90d9027585ed8b58136520e2a0fdaf772a = fd4b9f90d9027585ed8b58136520e2a0fdaf772a
+2026-12-30T09:01:16.5833043Z + IFS=
+2026-12-30T09:01:16.5833284Z + read -r path
+2026-12-30T09:01:16.5835036Z + test src/picture.ts = src/model.ts
+2026-12-30T09:01:16.5835428Z ++ dirname src/picture.ts
+2026-12-30T09:01:16.5844488Z + mkdir -p src
+2026-12-30T09:01:16.5856445Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/picture.ts
+2026-12-30T09:01:16.5887381Z ++ git hash-object src/picture.ts
+2026-12-30T09:01:16.5892195Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/picture.ts
+2026-12-30T09:01:16.5904619Z + test 28862803745f540d88d717a3972ab2bcf6d7660b = 28862803745f540d88d717a3972ab2bcf6d7660b
+2026-12-30T09:01:16.5905679Z + IFS=
+2026-12-30T09:01:16.5905930Z + read -r path
+2026-12-30T09:01:16.5907470Z + test src/point.ts = src/model.ts
+2026-12-30T09:01:16.5908398Z ++ dirname src/point.ts
+2026-12-30T09:01:16.5918787Z + mkdir -p src
+2026-12-30T09:01:16.5933507Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/point.ts
+2026-12-30T09:01:16.5951962Z ++ git hash-object src/point.ts
+2026-12-30T09:01:16.5965903Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/point.ts
+2026-12-30T09:01:16.5978695Z + test eefc9cd22dd2c33c4a8dad059a9838832a7b7730 = eefc9cd22dd2c33c4a8dad059a9838832a7b7730
+2026-12-30T09:01:16.5979281Z + IFS=
+2026-12-30T09:01:16.5979530Z + read -r path
+2026-12-30T09:01:16.5979859Z + test src/regions.ts = src/model.ts
+2026-12-30T09:01:16.5981818Z ++ dirname src/regions.ts
+2026-12-30T09:01:16.5992394Z + mkdir -p src
+2026-12-30T09:01:16.6004779Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/regions.ts
+2026-12-30T09:01:16.6027361Z ++ git hash-object src/regions.ts
+2026-12-30T09:01:16.6037343Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/regions.ts
+2026-12-30T09:01:16.6049588Z + test b5708c130fe89e688a34aad669abcad7236378ec = b5708c130fe89e688a34aad669abcad7236378ec
+2026-12-30T09:01:16.6050442Z + IFS=
+2026-12-30T09:01:16.6050878Z + read -r path
+2026-12-30T09:01:16.6051393Z + test src/selection-clouds.ts = src/model.ts
+2026-12-30T09:01:16.6052205Z ++ dirname src/selection-clouds.ts
+2026-12-30T09:01:16.6061775Z + mkdir -p src
+2026-12-30T09:01:16.6073195Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection-clouds.ts
+2026-12-30T09:01:16.6093022Z ++ git hash-object src/selection-clouds.ts
+2026-12-30T09:01:16.6106872Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection-clouds.ts
+2026-12-30T09:01:16.6120616Z + test 37cd7ab26a09424700e2ab64269756f8d273ff97 = 37cd7ab26a09424700e2ab64269756f8d273ff97
+2026-12-30T09:01:16.6121206Z + IFS=
+2026-12-30T09:01:16.6121451Z + read -r path
+2026-12-30T09:01:16.6121824Z + test src/selection-names.ts = src/model.ts
+2026-12-30T09:01:16.6122268Z ++ dirname src/selection-names.ts
+2026-12-30T09:01:16.6131818Z + mkdir -p src
+2026-12-30T09:01:16.6144773Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection-names.ts
+2026-12-30T09:01:16.6164098Z ++ git hash-object src/selection-names.ts
+2026-12-30T09:01:16.6178366Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection-names.ts
+2026-12-30T09:01:16.6191402Z + test c306e19c7832c5c29b274bf742cd1db40bb191e2 = c306e19c7832c5c29b274bf742cd1db40bb191e2
+2026-12-30T09:01:16.6192266Z + IFS=
+2026-12-30T09:01:16.6192645Z + read -r path
+2026-12-30T09:01:16.6193783Z + test src/selection.ts = src/model.ts
+2026-12-30T09:01:16.6194332Z ++ dirname src/selection.ts
+2026-12-30T09:01:16.6202136Z + mkdir -p src
+2026-12-30T09:01:16.6212745Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection.ts
+2026-12-30T09:01:16.6232368Z ++ git hash-object src/selection.ts
+2026-12-30T09:01:16.6247833Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/selection.ts
+2026-12-30T09:01:16.6260685Z + test b94c4a16f6b63e8432ab43e61a3d46df09e95ef1 = b94c4a16f6b63e8432ab43e61a3d46df09e95ef1
+2026-12-30T09:01:16.6261441Z + IFS=
+2026-12-30T09:01:16.6261785Z + read -r path
+2026-12-30T09:01:16.6262117Z + test src/share-view.tsx = src/model.ts
+2026-12-30T09:01:16.6263073Z ++ dirname src/share-view.tsx
+2026-12-30T09:01:16.6273825Z + mkdir -p src
+2026-12-30T09:01:16.6286702Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/share-view.tsx
+2026-12-30T09:01:16.6309452Z ++ git hash-object src/share-view.tsx
+2026-12-30T09:01:16.6324818Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/share-view.tsx
+2026-12-30T09:01:16.6338376Z + test a567a3954ea24a74d0934c8c6ecb55516da5294d = a567a3954ea24a74d0934c8c6ecb55516da5294d
+2026-12-30T09:01:16.6338962Z + IFS=
+2026-12-30T09:01:16.6339185Z + read -r path
+2026-12-30T09:01:16.6339503Z + test src/share.css = src/model.ts
+2026-12-30T09:01:16.6342173Z ++ dirname src/share.css
+2026-12-30T09:01:16.6351454Z + mkdir -p src
+2026-12-30T09:01:16.6362013Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/share.css
+2026-12-30T09:01:16.6381716Z ++ git hash-object src/share.css
+2026-12-30T09:01:16.6396162Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/share.css
+2026-12-30T09:01:16.6408399Z + test 84d3fee07ec45dcdb282bec7cc9b920770e86ea1 = 84d3fee07ec45dcdb282bec7cc9b920770e86ea1
+2026-12-30T09:01:16.6409165Z + IFS=
+2026-12-30T09:01:16.6409538Z + read -r path
+2026-12-30T09:01:16.6409998Z + test src/shares.ts = src/model.ts
+2026-12-30T09:01:16.6410777Z ++ dirname src/shares.ts
+2026-12-30T09:01:16.6421757Z + mkdir -p src
+2026-12-30T09:01:16.6434627Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/shares.ts
+2026-12-30T09:01:16.6455377Z ++ git hash-object src/shares.ts
+2026-12-30T09:01:16.6469940Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/shares.ts
+2026-12-30T09:01:16.6482222Z + test 33385f53257eb6edd930ab0ac66b33d6279de21a = 33385f53257eb6edd930ab0ac66b33d6279de21a
+2026-12-30T09:01:16.6482781Z + IFS=
+2026-12-30T09:01:16.6483021Z + read -r path
+2026-12-30T09:01:16.6483357Z + test src/sizes.ts = src/model.ts
+2026-12-30T09:01:16.6484902Z ++ dirname src/sizes.ts
+2026-12-30T09:01:16.6494002Z + mkdir -p src
+2026-12-30T09:01:16.6505603Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sizes.ts
+2026-12-30T09:01:16.6524881Z ++ git hash-object src/sizes.ts
+2026-12-30T09:01:16.6538664Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sizes.ts
+2026-12-30T09:01:16.6551867Z + test a1a45b73acdbed9072d6a39b829967d9832a86a0 = a1a45b73acdbed9072d6a39b829967d9832a86a0
+2026-12-30T09:01:16.6552467Z + IFS=
+2026-12-30T09:01:16.6552735Z + read -r path
+2026-12-30T09:01:16.6553094Z + test src/skip.tsx = src/model.ts
+2026-12-30T09:01:16.6554877Z ++ dirname src/skip.tsx
+2026-12-30T09:01:16.6563623Z + mkdir -p src
+2026-12-30T09:01:16.6575920Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/skip.tsx
+2026-12-30T09:01:16.6595088Z ++ git hash-object src/skip.tsx
+2026-12-30T09:01:16.6610461Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/skip.tsx
+2026-12-30T09:01:16.6623141Z + test 2520fc89c7ad1aa94617df64982a25fd728e2126 = 2520fc89c7ad1aa94617df64982a25fd728e2126
+2026-12-30T09:01:16.6623814Z + IFS=
+2026-12-30T09:01:16.6624214Z + read -r path
+2026-12-30T09:01:16.6624529Z + test src/sky.ts = src/model.ts
+2026-12-30T09:01:16.6626035Z ++ dirname src/sky.ts
+2026-12-30T09:01:16.6636865Z + mkdir -p src
+2026-12-30T09:01:16.6647355Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sky.ts
+2026-12-30T09:01:16.6667958Z ++ git hash-object src/sky.ts
+2026-12-30T09:01:16.6683564Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sky.ts
+2026-12-30T09:01:16.6695871Z + test 3cae7fe104f1fabf7ad9e528204c60951a6b1b39 = 3cae7fe104f1fabf7ad9e528204c60951a6b1b39
+2026-12-30T09:01:16.6696439Z + IFS=
+2026-12-30T09:01:16.6696787Z + read -r path
+2026-12-30T09:01:16.6697119Z + test src/sparkassen.ts = src/model.ts
+2026-12-30T09:01:16.6698540Z ++ dirname src/sparkassen.ts
+2026-12-30T09:01:16.6708402Z + mkdir -p src
+2026-12-30T09:01:16.6721327Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sparkassen.ts
+2026-12-30T09:01:16.6740593Z ++ git hash-object src/sparkassen.ts
+2026-12-30T09:01:16.6754802Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sparkassen.ts
+2026-12-30T09:01:16.6769897Z + test c87424aaece89f4b9c20c4e686c9da0638b21202 = c87424aaece89f4b9c20c4e686c9da0638b21202
+2026-12-30T09:01:16.6770477Z + IFS=
+2026-12-30T09:01:16.6770725Z + read -r path
+2026-12-30T09:01:16.6771160Z + test src/spread.ts = src/model.ts
+2026-12-30T09:01:16.6771636Z ++ dirname src/spread.ts
+2026-12-30T09:01:16.6781350Z + mkdir -p src
+2026-12-30T09:01:16.6793885Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/spread.ts
+2026-12-30T09:01:16.6817165Z ++ git hash-object src/spread.ts
+2026-12-30T09:01:16.6832247Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/spread.ts
+2026-12-30T09:01:16.6844997Z + test 2ae1587ae76347cedd2445a68bc748fb044815c8 = 2ae1587ae76347cedd2445a68bc748fb044815c8
+2026-12-30T09:01:16.6846158Z + IFS=
+2026-12-30T09:01:16.6846644Z + read -r path
+2026-12-30T09:01:16.6847351Z + test src/sprites.tsx = src/model.ts
+2026-12-30T09:01:16.6848162Z ++ dirname src/sprites.tsx
+2026-12-30T09:01:16.6857466Z + mkdir -p src
+2026-12-30T09:01:16.6868679Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sprites.tsx
+2026-12-30T09:01:16.6888873Z ++ git hash-object src/sprites.tsx
+2026-12-30T09:01:16.6904237Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/sprites.tsx
+2026-12-30T09:01:16.6917325Z + test 3f66ebcedab78188b4c3476be209440560b13f87 = 3f66ebcedab78188b4c3476be209440560b13f87
+2026-12-30T09:01:16.6917951Z + IFS=
+2026-12-30T09:01:16.6918185Z + read -r path
+2026-12-30T09:01:16.6918531Z + test src/star-arrangement.ts = src/model.ts
+2026-12-30T09:01:16.6920747Z ++ dirname src/star-arrangement.ts
+2026-12-30T09:01:16.6930214Z + mkdir -p src
+2026-12-30T09:01:16.6942542Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/star-arrangement.ts
+2026-12-30T09:01:16.6962356Z ++ git hash-object src/star-arrangement.ts
+2026-12-30T09:01:16.6977535Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/star-arrangement.ts
+2026-12-30T09:01:16.6993340Z + test eca004f6281d7d5edea8a21137c0a245de7b4ec0 = eca004f6281d7d5edea8a21137c0a245de7b4ec0
+2026-12-30T09:01:16.6994555Z + IFS=
+2026-12-30T09:01:16.6994997Z + read -r path
+2026-12-30T09:01:16.6995537Z + test src/stars.ts = src/model.ts
+2026-12-30T09:01:16.6996050Z ++ dirname src/stars.ts
+2026-12-30T09:01:16.7003367Z + mkdir -p src
+2026-12-30T09:01:16.7015448Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/stars.ts
+2026-12-30T09:01:16.7035860Z ++ git hash-object src/stars.ts
+2026-12-30T09:01:16.7051056Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/stars.ts
+2026-12-30T09:01:16.7064569Z + test 76c135052ec45035f0100f197ae69467b484ebec = 76c135052ec45035f0100f197ae69467b484ebec
+2026-12-30T09:01:16.7065368Z + IFS=
+2026-12-30T09:01:16.7065767Z + read -r path
+2026-12-30T09:01:16.7066229Z + test src/style.css = src/model.ts
+2026-12-30T09:01:16.7069881Z ++ dirname src/style.css
+2026-12-30T09:01:16.7079626Z + mkdir -p src
+2026-12-30T09:01:16.7090840Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/style.css
+2026-12-30T09:01:16.7110237Z ++ git hash-object src/style.css
+2026-12-30T09:01:16.7125023Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/style.css
+2026-12-30T09:01:16.7139312Z + test 1008ee32edc91649b2b44dbbc1ac6e47db8fe373 = 1008ee32edc91649b2b44dbbc1ac6e47db8fe373
+2026-12-30T09:01:16.7139906Z + IFS=
+2026-12-30T09:01:16.7140148Z + read -r path
+2026-12-30T09:01:16.7140515Z + test src/surroundings.ts = src/model.ts
+2026-12-30T09:01:16.7148608Z ++ dirname src/surroundings.ts
+2026-12-30T09:01:16.7150803Z + mkdir -p src
+2026-12-30T09:01:16.7161212Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/surroundings.ts
+2026-12-30T09:01:16.7181055Z ++ git hash-object src/surroundings.ts
+2026-12-30T09:01:16.7195854Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/surroundings.ts
+2026-12-30T09:01:16.7209983Z + test 620aee4962bbb4b2aaf7fb4988f802462dc6da2c = 620aee4962bbb4b2aaf7fb4988f802462dc6da2c
+2026-12-30T09:01:16.7210582Z + IFS=
+2026-12-30T09:01:16.7210814Z + read -r path
+2026-12-30T09:01:16.7211132Z + test src/symbols.ts = src/model.ts
+2026-12-30T09:01:16.7213220Z ++ dirname src/symbols.ts
+2026-12-30T09:01:16.7222754Z + mkdir -p src
+2026-12-30T09:01:16.7235971Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/symbols.ts
+2026-12-30T09:01:16.7258385Z ++ git hash-object src/symbols.ts
+2026-12-30T09:01:16.7272283Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/symbols.ts
+2026-12-30T09:01:16.7284934Z + test 3729c27fa817128ea54386652fdaf5a444ce8571 = 3729c27fa817128ea54386652fdaf5a444ce8571
+2026-12-30T09:01:16.7285983Z + IFS=
+2026-12-30T09:01:16.7286423Z + read -r path
+2026-12-30T09:01:16.7287029Z + test src/texts.ts = src/model.ts
+2026-12-30T09:01:16.7288460Z ++ dirname src/texts.ts
+2026-12-30T09:01:16.7296865Z + mkdir -p src
+2026-12-30T09:01:16.7308890Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/texts.ts
+2026-12-30T09:01:16.7330584Z ++ git hash-object src/texts.ts
+2026-12-30T09:01:16.7345778Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/texts.ts
+2026-12-30T09:01:16.7360679Z + test 9ef4225793f654fbab7af2f9296a9b6f36e757da = 9ef4225793f654fbab7af2f9296a9b6f36e757da
+2026-12-30T09:01:16.7361250Z + IFS=
+2026-12-30T09:01:16.7361486Z + read -r path
+2026-12-30T09:01:16.7361899Z + test src/touch.ts = src/model.ts
+2026-12-30T09:01:16.7362295Z ++ dirname src/touch.ts
+2026-12-30T09:01:16.7371285Z + mkdir -p src
+2026-12-30T09:01:16.7382236Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/touch.ts
+2026-12-30T09:01:16.7405666Z ++ git hash-object src/touch.ts
+2026-12-30T09:01:16.7420967Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/touch.ts
+2026-12-30T09:01:16.7434860Z + test faa84a81f726810e168685a4d6fb26ea69936d9e = faa84a81f726810e168685a4d6fb26ea69936d9e
+2026-12-30T09:01:16.7435707Z + IFS=
+2026-12-30T09:01:16.7435940Z + read -r path
+2026-12-30T09:01:16.7436253Z + test src/views.ts = src/model.ts
+2026-12-30T09:01:16.7437825Z ++ dirname src/views.ts
+2026-12-30T09:01:16.7446733Z + mkdir -p src
+2026-12-30T09:01:16.7458673Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/views.ts
+2026-12-30T09:01:16.7479486Z ++ git hash-object src/views.ts
+2026-12-30T09:01:16.7494496Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/views.ts
+2026-12-30T09:01:16.7507506Z + test 63f2aa60c923f391c9e3cff612d03376083f7abb = 63f2aa60c923f391c9e3cff612d03376083f7abb
+2026-12-30T09:01:16.7508065Z + IFS=
+2026-12-30T09:01:16.7508304Z + read -r path
+2026-12-30T09:01:16.7508646Z + test src/way-layout.ts = src/model.ts
+2026-12-30T09:01:16.7510349Z ++ dirname src/way-layout.ts
+2026-12-30T09:01:16.7519180Z + mkdir -p src
+2026-12-30T09:01:16.7532319Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way-layout.ts
+2026-12-30T09:01:16.7552719Z ++ git hash-object src/way-layout.ts
+2026-12-30T09:01:16.7567768Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way-layout.ts
+2026-12-30T09:01:16.7580993Z + test 2e28841f58612624cc7bb3d4afea3ea804f9f783 = 2e28841f58612624cc7bb3d4afea3ea804f9f783
+2026-12-30T09:01:16.7581627Z + IFS=
+2026-12-30T09:01:16.7581870Z + read -r path
+2026-12-30T09:01:16.7582200Z + test src/way.css = src/model.ts
+2026-12-30T09:01:16.7583800Z ++ dirname src/way.css
+2026-12-30T09:01:16.7592633Z + mkdir -p src
+2026-12-30T09:01:16.7604790Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way.css
+2026-12-30T09:01:16.7624305Z ++ git hash-object src/way.css
+2026-12-30T09:01:16.7638535Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way.css
+2026-12-30T09:01:16.7650815Z + test 6a3c9a6e54480b095289eb6038713cfc18003db7 = 6a3c9a6e54480b095289eb6038713cfc18003db7
+2026-12-30T09:01:16.7651378Z + IFS=
+2026-12-30T09:01:16.7651666Z + read -r path
+2026-12-30T09:01:16.7651990Z + test src/way.tsx = src/model.ts
+2026-12-30T09:01:16.7654551Z ++ dirname src/way.tsx
+2026-12-30T09:01:16.7663997Z + mkdir -p src
+2026-12-30T09:01:16.7679615Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way.tsx
+2026-12-30T09:01:16.7700304Z ++ git hash-object src/way.tsx
+2026-12-30T09:01:16.7714561Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:src/way.tsx
+2026-12-30T09:01:16.7728799Z + test 11b691d68d1d0fcfce44343b6c0f3f2b9e22f2ee = 11b691d68d1d0fcfce44343b6c0f3f2b9e22f2ee
+2026-12-30T09:01:16.7729462Z + IFS=
+2026-12-30T09:01:16.7730176Z + read -r path
+2026-12-30T09:01:16.7730724Z + test tests/all-nets.spec.ts = src/model.ts
+2026-12-30T09:01:16.7731423Z ++ dirname tests/all-nets.spec.ts
+2026-12-30T09:01:16.7740153Z + mkdir -p tests
+2026-12-30T09:01:16.7755222Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/all-nets.spec.ts
+2026-12-30T09:01:16.7774762Z ++ git hash-object tests/all-nets.spec.ts
+2026-12-30T09:01:16.7789752Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/all-nets.spec.ts
+2026-12-30T09:01:16.7801944Z + test 2f2d01a318138ccb6a416f4983cc8ae11a59aa01 = 2f2d01a318138ccb6a416f4983cc8ae11a59aa01
+2026-12-30T09:01:16.7802824Z + IFS=
+2026-12-30T09:01:16.7803254Z + read -r path
+2026-12-30T09:01:16.7803835Z + test tests/all-nets.tsx = src/model.ts
+2026-12-30T09:01:16.7804975Z ++ dirname tests/all-nets.tsx
+2026-12-30T09:01:16.7814157Z + mkdir -p tests
+2026-12-30T09:01:16.7826283Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/all-nets.tsx
+2026-12-30T09:01:16.7847086Z ++ git hash-object tests/all-nets.tsx
+2026-12-30T09:01:16.7862162Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/all-nets.tsx
+2026-12-30T09:01:16.7875227Z + test 968c78b9bcd6ecfb9045ebba4f4d5f018101fa35 = 968c78b9bcd6ecfb9045ebba4f4d5f018101fa35
+2026-12-30T09:01:16.7875930Z + IFS=
+2026-12-30T09:01:16.7876184Z + read -r path
+2026-12-30T09:01:16.7876731Z + test tests/association-shares.test.ts = src/model.ts
+2026-12-30T09:01:16.7879861Z ++ dirname tests/association-shares.test.ts
+2026-12-30T09:01:16.7888113Z + mkdir -p tests
+2026-12-30T09:01:16.7899617Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/association-shares.test.ts
+2026-12-30T09:01:16.7919092Z ++ git hash-object tests/association-shares.test.ts
+2026-12-30T09:01:16.7934023Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/association-shares.test.ts
+2026-12-30T09:01:16.7947182Z + test 7da8f4c7afe23bd5100953b050b894aca54d34cc = 7da8f4c7afe23bd5100953b050b894aca54d34cc
+2026-12-30T09:01:16.7947898Z + IFS=
+2026-12-30T09:01:16.7948137Z + read -r path
+2026-12-30T09:01:16.7948500Z + test tests/atlas.spec.ts = src/model.ts
+2026-12-30T09:01:16.7950859Z ++ dirname tests/atlas.spec.ts
+2026-12-30T09:01:16.7959528Z + mkdir -p tests
+2026-12-30T09:01:16.7971789Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/atlas.spec.ts
+2026-12-30T09:01:16.7991412Z ++ git hash-object tests/atlas.spec.ts
+2026-12-30T09:01:16.8006048Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/atlas.spec.ts
+2026-12-30T09:01:16.8019069Z + test 35606bf7275847c2ae4ce26fea4bc95558d8fbc8 = 35606bf7275847c2ae4ce26fea4bc95558d8fbc8
+2026-12-30T09:01:16.8019658Z + IFS=
+2026-12-30T09:01:16.8019918Z + read -r path
+2026-12-30T09:01:16.8020301Z + test tests/atlas.test.ts = src/model.ts
+2026-12-30T09:01:16.8021860Z ++ dirname tests/atlas.test.ts
+2026-12-30T09:01:16.8031094Z + mkdir -p tests
+2026-12-30T09:01:16.8044543Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/atlas.test.ts
+2026-12-30T09:01:16.8064432Z ++ git hash-object tests/atlas.test.ts
+2026-12-30T09:01:16.8079287Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/atlas.test.ts
+2026-12-30T09:01:16.8091203Z + test 68bf140662388a1b787e570d81bb8f0f62116cdb = 68bf140662388a1b787e570d81bb8f0f62116cdb
+2026-12-30T09:01:16.8092732Z + IFS=
+2026-12-30T09:01:16.8093175Z + read -r path
+2026-12-30T09:01:16.8093672Z + test tests/bayern-saar.spec.ts = src/model.ts
+2026-12-30T09:01:16.8094953Z ++ dirname tests/bayern-saar.spec.ts
+2026-12-30T09:01:16.8104792Z + mkdir -p tests
+2026-12-30T09:01:16.8116653Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bayern-saar.spec.ts
+2026-12-30T09:01:16.8147522Z ++ git hash-object tests/bayern-saar.spec.ts
+2026-12-30T09:01:16.8154586Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bayern-saar.spec.ts
+2026-12-30T09:01:16.8168290Z + test b126dddf6c427b86e02c121aae2322e02fef6184 = b126dddf6c427b86e02c121aae2322e02fef6184
+2026-12-30T09:01:16.8168910Z + IFS=
+2026-12-30T09:01:16.8169159Z + read -r path
+2026-12-30T09:01:16.8169528Z + test tests/bayernlb.test.ts = src/model.ts
+2026-12-30T09:01:16.8171214Z ++ dirname tests/bayernlb.test.ts
+2026-12-30T09:01:16.8179153Z + mkdir -p tests
+2026-12-30T09:01:16.8191903Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bayernlb.test.ts
+2026-12-30T09:01:16.8209649Z ++ git hash-object tests/bayernlb.test.ts
+2026-12-30T09:01:16.8223033Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bayernlb.test.ts
+2026-12-30T09:01:16.8236166Z + test 846c9b4970160b47d7543008fce8d9584298d2ce = 846c9b4970160b47d7543008fce8d9584298d2ce
+2026-12-30T09:01:16.8237305Z + IFS=
+2026-12-30T09:01:16.8237733Z + read -r path
+2026-12-30T09:01:16.8238169Z + test tests/belegabgleich.test.ts = src/model.ts
+2026-12-30T09:01:16.8239802Z ++ dirname tests/belegabgleich.test.ts
+2026-12-30T09:01:16.8249121Z + mkdir -p tests
+2026-12-30T09:01:16.8260070Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/belegabgleich.test.ts
+2026-12-30T09:01:16.8277920Z ++ git hash-object tests/belegabgleich.test.ts
+2026-12-30T09:01:16.8291475Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/belegabgleich.test.ts
+2026-12-30T09:01:16.8304444Z + test d1c8890fcbd46e68861bb851c826da483705e40b = d1c8890fcbd46e68861bb851c826da483705e40b
+2026-12-30T09:01:16.8305211Z + IFS=
+2026-12-30T09:01:16.8305670Z + read -r path
+2026-12-30T09:01:16.8306124Z + test tests/berliner-sparkasse.test.ts = src/model.ts
+2026-12-30T09:01:16.8307757Z ++ dirname tests/berliner-sparkasse.test.ts
+2026-12-30T09:01:16.8316739Z + mkdir -p tests
+2026-12-30T09:01:16.8330849Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/berliner-sparkasse.test.ts
+2026-12-30T09:01:16.8359355Z ++ git hash-object tests/berliner-sparkasse.test.ts
+2026-12-30T09:01:16.8363440Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/berliner-sparkasse.test.ts
+2026-12-30T09:01:16.8375360Z + test 537a5cd52ac4dd733b06d3e952036e6a16e3c23d = 537a5cd52ac4dd733b06d3e952036e6a16e3c23d
+2026-12-30T09:01:16.8376767Z + IFS=
+2026-12-30T09:01:16.8377273Z + read -r path
+2026-12-30T09:01:16.8377712Z + test tests/brandenburg-berlin.test.ts = src/model.ts
+2026-12-30T09:01:16.8380637Z ++ dirname tests/brandenburg-berlin.test.ts
+2026-12-30T09:01:16.8389378Z + mkdir -p tests
+2026-12-30T09:01:16.8401070Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/brandenburg-berlin.test.ts
+2026-12-30T09:01:16.8419498Z ++ git hash-object tests/brandenburg-berlin.test.ts
+2026-12-30T09:01:16.8432497Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/brandenburg-berlin.test.ts
+2026-12-30T09:01:16.8444923Z + test 0f9c0632120ab023ca85b4b8f2fb651b64e951c6 = 0f9c0632120ab023ca85b4b8f2fb651b64e951c6
+2026-12-30T09:01:16.8445701Z + IFS=
+2026-12-30T09:01:16.8446183Z + read -r path
+2026-12-30T09:01:16.8446698Z + test tests/bremen-hamburg.test.ts = src/model.ts
+2026-12-30T09:01:16.8447806Z ++ dirname tests/bremen-hamburg.test.ts
+2026-12-30T09:01:16.8456732Z + mkdir -p tests
+2026-12-30T09:01:16.8467217Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bremen-hamburg.test.ts
+2026-12-30T09:01:16.8485868Z ++ git hash-object tests/bremen-hamburg.test.ts
+2026-12-30T09:01:16.8500114Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/bremen-hamburg.test.ts
+2026-12-30T09:01:16.8513945Z + test 59af04ac61b8b7a9f4b1f0a837ba9ae4d3778639 = 59af04ac61b8b7a9f4b1f0a837ba9ae4d3778639
+2026-12-30T09:01:16.8514674Z + IFS=
+2026-12-30T09:01:16.8515067Z + read -r path
+2026-12-30T09:01:16.8515523Z + test tests/camera.test.ts = src/model.ts
+2026-12-30T09:01:16.8516189Z ++ dirname tests/camera.test.ts
+2026-12-30T09:01:16.8525978Z + mkdir -p tests
+2026-12-30T09:01:16.8539901Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/camera.test.ts
+2026-12-30T09:01:16.8563797Z ++ git hash-object tests/camera.test.ts
+2026-12-30T09:01:16.8578618Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/camera.test.ts
+2026-12-30T09:01:16.8593126Z + test b7d369baf06f7b76cf5891fc158208c3c71167fc = b7d369baf06f7b76cf5891fc158208c3c71167fc
+2026-12-30T09:01:16.8594073Z + IFS=
+2026-12-30T09:01:16.8594494Z + read -r path
+2026-12-30T09:01:16.8595077Z + test tests/capital-net.test.ts = src/model.ts
+2026-12-30T09:01:16.8595724Z ++ dirname tests/capital-net.test.ts
+2026-12-30T09:01:16.8603708Z + mkdir -p tests
+2026-12-30T09:01:16.8615273Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/capital-net.test.ts
+2026-12-30T09:01:16.8634494Z ++ git hash-object tests/capital-net.test.ts
+2026-12-30T09:01:16.8649294Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/capital-net.test.ts
+2026-12-30T09:01:16.8661941Z + test 71855b21b26e3052c34c82f736a64b00bd762733 = 71855b21b26e3052c34c82f736a64b00bd762733
+2026-12-30T09:01:16.8662614Z + IFS=
+2026-12-30T09:01:16.8662867Z + read -r path
+2026-12-30T09:01:16.8663459Z + test tests/circles.test.ts = src/model.ts
+2026-12-30T09:01:16.8664522Z ++ dirname tests/circles.test.ts
+2026-12-30T09:01:16.8673243Z + mkdir -p tests
+2026-12-30T09:01:16.8684643Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/circles.test.ts
+2026-12-30T09:01:16.8703548Z ++ git hash-object tests/circles.test.ts
+2026-12-30T09:01:16.8717539Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/circles.test.ts
+2026-12-30T09:01:16.8729872Z + test a67fe181f047ed2c80174ed11572eae32f413a4a = a67fe181f047ed2c80174ed11572eae32f413a4a
+2026-12-30T09:01:16.8731006Z + IFS=
+2026-12-30T09:01:16.8731374Z + read -r path
+2026-12-30T09:01:16.8731756Z + test tests/closeup.test.ts = src/model.ts
+2026-12-30T09:01:16.8734027Z ++ dirname tests/closeup.test.ts
+2026-12-30T09:01:16.8743275Z + mkdir -p tests
+2026-12-30T09:01:16.8757176Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/closeup.test.ts
+2026-12-30T09:01:16.8778808Z ++ git hash-object tests/closeup.test.ts
+2026-12-30T09:01:16.8792707Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/closeup.test.ts
+2026-12-30T09:01:16.8805357Z + test a2800b05f20728e92b8b8b881ae469e625897d8a = a2800b05f20728e92b8b8b881ae469e625897d8a
+2026-12-30T09:01:16.8806254Z + IFS=
+2026-12-30T09:01:16.8806885Z + read -r path
+2026-12-30T09:01:16.8807191Z + test tests/cloud-census.full.ts = src/model.ts
+2026-12-30T09:01:16.8809458Z ++ dirname tests/cloud-census.full.ts
+2026-12-30T09:01:16.8819831Z + mkdir -p tests
+2026-12-30T09:01:16.8832616Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-census.full.ts
+2026-12-30T09:01:16.8851082Z ++ git hash-object tests/cloud-census.full.ts
+2026-12-30T09:01:16.8865810Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-census.full.ts
+2026-12-30T09:01:16.8878356Z + test cebe35ec06f5e06c0d5d4119d9e470650e38083c = cebe35ec06f5e06c0d5d4119d9e470650e38083c
+2026-12-30T09:01:16.8879374Z + IFS=
+2026-12-30T09:01:16.8879954Z + read -r path
+2026-12-30T09:01:16.8880614Z + test tests/cloud-gate.full.ts = src/model.ts
+2026-12-30T09:01:16.8884815Z ++ dirname tests/cloud-gate.full.ts
+2026-12-30T09:01:16.8891841Z + mkdir -p tests
+2026-12-30T09:01:16.8904919Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-gate.full.ts
+2026-12-30T09:01:16.8924458Z ++ git hash-object tests/cloud-gate.full.ts
+2026-12-30T09:01:16.8938223Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-gate.full.ts
+2026-12-30T09:01:16.8950686Z + test 69f291b1e987c9d41499817c6ccb18539557b8f8 = 69f291b1e987c9d41499817c6ccb18539557b8f8
+2026-12-30T09:01:16.8952051Z + IFS=
+2026-12-30T09:01:16.8952317Z + read -r path
+2026-12-30T09:01:16.8952710Z + test tests/cloud-near-all.full.ts = src/model.ts
+2026-12-30T09:01:16.8953674Z ++ dirname tests/cloud-near-all.full.ts
+2026-12-30T09:01:16.8962692Z + mkdir -p tests
+2026-12-30T09:01:16.8977430Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-all.full.ts
+2026-12-30T09:01:16.9000798Z ++ git hash-object tests/cloud-near-all.full.ts
+2026-12-30T09:01:16.9015226Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-all.full.ts
+2026-12-30T09:01:16.9029414Z + test ae2f3003c4d583fe81a76d76e9c3427420c2d12d = ae2f3003c4d583fe81a76d76e9c3427420c2d12d
+2026-12-30T09:01:16.9030194Z + IFS=
+2026-12-30T09:01:16.9030688Z + read -r path
+2026-12-30T09:01:16.9031308Z + test tests/cloud-near-final.full.ts = src/model.ts
+2026-12-30T09:01:16.9032139Z ++ dirname tests/cloud-near-final.full.ts
+2026-12-30T09:01:16.9041080Z + mkdir -p tests
+2026-12-30T09:01:16.9052419Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-final.full.ts
+2026-12-30T09:01:16.9070547Z ++ git hash-object tests/cloud-near-final.full.ts
+2026-12-30T09:01:16.9084804Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-final.full.ts
+2026-12-30T09:01:16.9098741Z + test ca66a047dad0d49d3c129d328b30d474307de735 = ca66a047dad0d49d3c129d328b30d474307de735
+2026-12-30T09:01:16.9099378Z + IFS=
+2026-12-30T09:01:16.9099630Z + read -r path
+2026-12-30T09:01:16.9100307Z + test tests/cloud-near-panned.full.ts = src/model.ts
+2026-12-30T09:01:16.9100877Z ++ dirname tests/cloud-near-panned.full.ts
+2026-12-30T09:01:16.9110356Z + mkdir -p tests
+2026-12-30T09:01:16.9125051Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-panned.full.ts
+2026-12-30T09:01:16.9143943Z ++ git hash-object tests/cloud-near-panned.full.ts
+2026-12-30T09:01:16.9159181Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-panned.full.ts
+2026-12-30T09:01:16.9172192Z + test 1c8aa467c72bd89cb7f64168439a7a9bea527957 = 1c8aa467c72bd89cb7f64168439a7a9bea527957
+2026-12-30T09:01:16.9172750Z + IFS=
+2026-12-30T09:01:16.9173013Z + read -r path
+2026-12-30T09:01:16.9173440Z + test tests/cloud-near-weak.full.ts = src/model.ts
+2026-12-30T09:01:16.9175411Z ++ dirname tests/cloud-near-weak.full.ts
+2026-12-30T09:01:16.9185688Z + mkdir -p tests
+2026-12-30T09:01:16.9196965Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-weak.full.ts
+2026-12-30T09:01:16.9216155Z ++ git hash-object tests/cloud-near-weak.full.ts
+2026-12-30T09:01:16.9230467Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near-weak.full.ts
+2026-12-30T09:01:16.9243448Z + test ef0cb9f72c888a09af7dd98fa0e8d54c99b9c719 = ef0cb9f72c888a09af7dd98fa0e8d54c99b9c719
+2026-12-30T09:01:16.9244176Z + IFS=
+2026-12-30T09:01:16.9244410Z + read -r path
+2026-12-30T09:01:16.9245083Z + test tests/cloud-near.full.ts = src/model.ts
+2026-12-30T09:01:16.9247003Z ++ dirname tests/cloud-near.full.ts
+2026-12-30T09:01:16.9257186Z + mkdir -p tests
+2026-12-30T09:01:16.9271089Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near.full.ts
+2026-12-30T09:01:16.9290099Z ++ git hash-object tests/cloud-near.full.ts
+2026-12-30T09:01:16.9304516Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-near.full.ts
+2026-12-30T09:01:16.9316745Z + test bd647682194a31925f5cf7dd2bf7a14a86ce12d4 = bd647682194a31925f5cf7dd2bf7a14a86ce12d4
+2026-12-30T09:01:16.9317989Z + IFS=
+2026-12-30T09:01:16.9318262Z + read -r path
+2026-12-30T09:01:16.9318660Z + test tests/cloud-picture.test.ts = src/model.ts
+2026-12-30T09:01:16.9320734Z ++ dirname tests/cloud-picture.test.ts
+2026-12-30T09:01:16.9331867Z + mkdir -p tests
+2026-12-30T09:01:16.9343250Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-picture.test.ts
+2026-12-30T09:01:16.9361128Z ++ git hash-object tests/cloud-picture.test.ts
+2026-12-30T09:01:16.9375525Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-picture.test.ts
+2026-12-30T09:01:16.9388182Z + test a93c6a461cb6675c533fd38c9fed3a340f2a9baf = a93c6a461cb6675c533fd38c9fed3a340f2a9baf
+2026-12-30T09:01:16.9389052Z + IFS=
+2026-12-30T09:01:16.9389459Z + read -r path
+2026-12-30T09:01:16.9389862Z + test tests/cloud-polish.full.ts = src/model.ts
+2026-12-30T09:01:16.9391563Z ++ dirname tests/cloud-polish.full.ts
+2026-12-30T09:01:16.9399853Z + mkdir -p tests
+2026-12-30T09:01:16.9412952Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-polish.full.ts
+2026-12-30T09:01:16.9435587Z ++ git hash-object tests/cloud-polish.full.ts
+2026-12-30T09:01:16.9449726Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-polish.full.ts
+2026-12-30T09:01:16.9461789Z + test 833ea9c633223bbd19a43d8a68147b74cfdf925b = 833ea9c633223bbd19a43d8a68147b74cfdf925b
+2026-12-30T09:01:16.9462517Z + IFS=
+2026-12-30T09:01:16.9463275Z + read -r path
+2026-12-30T09:01:16.9464015Z + test tests/cloud-public.full.ts = src/model.ts
+2026-12-30T09:01:16.9465533Z ++ dirname tests/cloud-public.full.ts
+2026-12-30T09:01:16.9474210Z + mkdir -p tests
+2026-12-30T09:01:16.9485345Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-public.full.ts
+2026-12-30T09:01:16.9503755Z ++ git hash-object tests/cloud-public.full.ts
+2026-12-30T09:01:16.9518714Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-public.full.ts
+2026-12-30T09:01:16.9532248Z + test cef5e4fad64d0d90703e0608f283789788f81563 = cef5e4fad64d0d90703e0608f283789788f81563
+2026-12-30T09:01:16.9533318Z + IFS=
+2026-12-30T09:01:16.9533758Z + read -r path
+2026-12-30T09:01:16.9534176Z + test tests/cloud-selection.test.ts = src/model.ts
+2026-12-30T09:01:16.9535977Z ++ dirname tests/cloud-selection.test.ts
+2026-12-30T09:01:16.9543701Z + mkdir -p tests
+2026-12-30T09:01:16.9555452Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-selection.test.ts
+2026-12-30T09:01:16.9574700Z ++ git hash-object tests/cloud-selection.test.ts
+2026-12-30T09:01:16.9589308Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-selection.test.ts
+2026-12-30T09:01:16.9601652Z + test 632173eb7c2e0494b9959de102ae269b687611dd = 632173eb7c2e0494b9959de102ae269b687611dd
+2026-12-30T09:01:16.9602380Z + IFS=
+2026-12-30T09:01:16.9602817Z + read -r path
+2026-12-30T09:01:16.9603418Z + test tests/cloud-tempo.full.ts = src/model.ts
+2026-12-30T09:01:16.9613032Z ++ dirname tests/cloud-tempo.full.ts
+2026-12-30T09:01:16.9613561Z + mkdir -p tests
+2026-12-30T09:01:16.9624895Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-tempo.full.ts
+2026-12-30T09:01:16.9643781Z ++ git hash-object tests/cloud-tempo.full.ts
+2026-12-30T09:01:16.9658804Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/cloud-tempo.full.ts
+2026-12-30T09:01:16.9671537Z + test c15e87f88b9e464a3340e9df3950676489c92f84 = c15e87f88b9e464a3340e9df3950676489c92f84
+2026-12-30T09:01:16.9673291Z + IFS=
+2026-12-30T09:01:16.9673620Z + read -r path
+2026-12-30T09:01:16.9674065Z + test tests/compact-sky.test.ts = src/model.ts
+2026-12-30T09:01:16.9677225Z ++ dirname tests/compact-sky.test.ts
+2026-12-30T09:01:16.9684758Z + mkdir -p tests
+2026-12-30T09:01:16.9695766Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/compact-sky.test.ts
+2026-12-30T09:01:16.9714534Z ++ git hash-object tests/compact-sky.test.ts
+2026-12-30T09:01:16.9728863Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/compact-sky.test.ts
+2026-12-30T09:01:16.9741921Z + test a51646008b45efa355cdf59bf1da374795008b75 = a51646008b45efa355cdf59bf1da374795008b75
+2026-12-30T09:01:16.9742687Z + IFS=
+2026-12-30T09:01:16.9742938Z + read -r path
+2026-12-30T09:01:16.9743379Z + test tests/controls.ts = src/model.ts
+2026-12-30T09:01:16.9744646Z ++ dirname tests/controls.ts
+2026-12-30T09:01:16.9755297Z + mkdir -p tests
+2026-12-30T09:01:16.9765723Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/controls.ts
+2026-12-30T09:01:16.9785631Z ++ git hash-object tests/controls.ts
+2026-12-30T09:01:16.9799918Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/controls.ts
+2026-12-30T09:01:16.9813206Z + test 09cd1e93d1887eee6f26c5dd925cbd61fad97925 = 09cd1e93d1887eee6f26c5dd925cbd61fad97925
+2026-12-30T09:01:16.9813860Z + IFS=
+2026-12-30T09:01:16.9814121Z + read -r path
+2026-12-30T09:01:16.9814567Z + test tests/dense-network.spec.ts = src/model.ts
+2026-12-30T09:01:16.9816198Z ++ dirname tests/dense-network.spec.ts
+2026-12-30T09:01:16.9824886Z + mkdir -p tests
+2026-12-30T09:01:16.9839036Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/dense-network.spec.ts
+2026-12-30T09:01:16.9857142Z ++ git hash-object tests/dense-network.spec.ts
+2026-12-30T09:01:16.9871381Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/dense-network.spec.ts
+2026-12-30T09:01:16.9883936Z + test 305855bcf30725d43491edd35eb2fbd0db25ef49 = 305855bcf30725d43491edd35eb2fbd0db25ef49
+2026-12-30T09:01:16.9884643Z + IFS=
+2026-12-30T09:01:16.9884888Z + read -r path
+2026-12-30T09:01:16.9885271Z + test tests/drawn-stroke.test.ts = src/model.ts
+2026-12-30T09:01:16.9887339Z ++ dirname tests/drawn-stroke.test.ts
+2026-12-30T09:01:16.9895940Z + mkdir -p tests
+2026-12-30T09:01:16.9907913Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/drawn-stroke.test.ts
+2026-12-30T09:01:16.9926783Z ++ git hash-object tests/drawn-stroke.test.ts
+2026-12-30T09:01:16.9940721Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/drawn-stroke.test.ts
+2026-12-30T09:01:16.9953971Z + test d41ac443c5bbafbddc4ce9c191cab1de3ab19989 = d41ac443c5bbafbddc4ce9c191cab1de3ab19989
+2026-12-30T09:01:16.9954990Z + IFS=
+2026-12-30T09:01:16.9955743Z + read -r path
+2026-12-30T09:01:16.9956511Z + test tests/drawn-stroke.ts = src/model.ts
+2026-12-30T09:01:16.9957254Z ++ dirname tests/drawn-stroke.ts
+2026-12-30T09:01:16.9964996Z + mkdir -p tests
+2026-12-30T09:01:16.9978581Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/drawn-stroke.ts
+2026-12-30T09:01:16.9995423Z ++ git hash-object tests/drawn-stroke.ts
+2026-12-30T09:01:17.0009724Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/drawn-stroke.ts
+2026-12-30T09:01:17.0022650Z + test 022c95318f2f084954841b25b845f15b08e85756 = 022c95318f2f084954841b25b845f15b08e85756
+2026-12-30T09:01:17.0023318Z + IFS=
+2026-12-30T09:01:17.0023559Z + read -r path
+2026-12-30T09:01:17.0023977Z + test tests/evidence-location.test.ts = src/model.ts
+2026-12-30T09:01:17.0025853Z ++ dirname tests/evidence-location.test.ts
+2026-12-30T09:01:17.0034679Z + mkdir -p tests
+2026-12-30T09:01:17.0045540Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/evidence-location.test.ts
+2026-12-30T09:01:17.0064836Z ++ git hash-object tests/evidence-location.test.ts
+2026-12-30T09:01:17.0078697Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/evidence-location.test.ts
+2026-12-30T09:01:17.0092035Z + test 31cf36eef82963fe07d45be9ee3d1f33869251ec = 31cf36eef82963fe07d45be9ee3d1f33869251ec
+2026-12-30T09:01:17.0094496Z + IFS=
+2026-12-30T09:01:17.0094750Z + read -r path
+2026-12-30T09:01:17.0095115Z + test tests/evidence.spec.ts = src/model.ts
+2026-12-30T09:01:17.0095552Z ++ dirname tests/evidence.spec.ts
+2026-12-30T09:01:17.0102641Z + mkdir -p tests
+2026-12-30T09:01:17.0116976Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/evidence.spec.ts
+2026-12-30T09:01:17.0134558Z ++ git hash-object tests/evidence.spec.ts
+2026-12-30T09:01:17.0159768Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/evidence.spec.ts
+2026-12-30T09:01:17.0163111Z + test 3d25c542db946407afa4c4894cd9736edb2e7917 = 3d25c542db946407afa4c4894cd9736edb2e7917
+2026-12-30T09:01:17.0163692Z + IFS=
+2026-12-30T09:01:17.0165796Z + read -r path
+2026-12-30T09:01:17.0166261Z + test tests/example.ts = src/model.ts
+2026-12-30T09:01:17.0168093Z ++ dirname tests/example.ts
+2026-12-30T09:01:17.0183831Z + mkdir -p tests
+2026-12-30T09:01:17.0196371Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/example.ts
+2026-12-30T09:01:17.0215982Z ++ git hash-object tests/example.ts
+2026-12-30T09:01:17.0232229Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/example.ts
+2026-12-30T09:01:17.0247366Z + test 339a9c8a91571c97f4bd4777224e10de8166f557 = 339a9c8a91571c97f4bd4777224e10de8166f557
+2026-12-30T09:01:17.0247991Z + IFS=
+2026-12-30T09:01:17.0248226Z + read -r path
+2026-12-30T09:01:17.0248577Z + test tests/explore.spec.ts = src/model.ts
+2026-12-30T09:01:17.0250120Z ++ dirname tests/explore.spec.ts
+2026-12-30T09:01:17.0260220Z + mkdir -p tests
+2026-12-30T09:01:17.0272046Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/explore.spec.ts
+2026-12-30T09:01:17.0292138Z ++ git hash-object tests/explore.spec.ts
+2026-12-30T09:01:17.0306922Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/explore.spec.ts
+2026-12-30T09:01:17.0320147Z + test f3dbaf772b0ac68a80c3ed80c8f20b9b5c310d9a = f3dbaf772b0ac68a80c3ed80c8f20b9b5c310d9a
+2026-12-30T09:01:17.0320730Z + IFS=
+2026-12-30T09:01:17.0320961Z + read -r path
+2026-12-30T09:01:17.0321312Z + test tests/fit-cache.test.ts = src/model.ts
+2026-12-30T09:01:17.0323093Z ++ dirname tests/fit-cache.test.ts
+2026-12-30T09:01:17.0334713Z + mkdir -p tests
+2026-12-30T09:01:17.0344765Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/fit-cache.test.ts
+2026-12-30T09:01:17.0364191Z ++ git hash-object tests/fit-cache.test.ts
+2026-12-30T09:01:17.0379100Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/fit-cache.test.ts
+2026-12-30T09:01:17.0392787Z + test 440c8032094b3d423e117128f345aef79c74f5cd = 440c8032094b3d423e117128f345aef79c74f5cd
+2026-12-30T09:01:17.0393357Z + IFS=
+2026-12-30T09:01:17.0393529Z + read -r path
+2026-12-30T09:01:17.0394130Z + test tests/graphs.ts = src/model.ts
+2026-12-30T09:01:17.0395403Z ++ dirname tests/graphs.ts
+2026-12-30T09:01:17.0405882Z + mkdir -p tests
+2026-12-30T09:01:17.0417320Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/graphs.ts
+2026-12-30T09:01:17.0439508Z ++ git hash-object tests/graphs.ts
+2026-12-30T09:01:17.0454750Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/graphs.ts
+2026-12-30T09:01:17.0467393Z + test c952e200665ccd51cebe6ccb8b908e0681358de5 = c952e200665ccd51cebe6ccb8b908e0681358de5
+2026-12-30T09:01:17.0468232Z + IFS=
+2026-12-30T09:01:17.0468489Z + read -r path
+2026-12-30T09:01:17.0471981Z + test tests/helaba.spec.ts = src/model.ts
+2026-12-30T09:01:17.0472410Z ++ dirname tests/helaba.spec.ts
+2026-12-30T09:01:17.0479635Z + mkdir -p tests
+2026-12-30T09:01:17.0492959Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/helaba.spec.ts
+2026-12-30T09:01:17.0511606Z ++ git hash-object tests/helaba.spec.ts
+2026-12-30T09:01:17.0525714Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/helaba.spec.ts
+2026-12-30T09:01:17.0538846Z + test 233fb5caa43ebcf81509a0156c03dcca53b030d7 = 233fb5caa43ebcf81509a0156c03dcca53b030d7
+2026-12-30T09:01:17.0539527Z + IFS=
+2026-12-30T09:01:17.0539767Z + read -r path
+2026-12-30T09:01:17.0541553Z + test tests/helaba.test.ts = src/model.ts
+2026-12-30T09:01:17.0542131Z ++ dirname tests/helaba.test.ts
+2026-12-30T09:01:17.0550791Z + mkdir -p tests
+2026-12-30T09:01:17.0562261Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/helaba.test.ts
+2026-12-30T09:01:17.0581914Z ++ git hash-object tests/helaba.test.ts
+2026-12-30T09:01:17.0595554Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/helaba.test.ts
+2026-12-30T09:01:17.0608231Z + test 2b2e8c075331f3bd603ca893b114f52c32fed9ec = 2b2e8c075331f3bd603ca893b114f52c32fed9ec
+2026-12-30T09:01:17.0624476Z + IFS=
+2026-12-30T09:01:17.0625058Z + read -r path
+2026-12-30T09:01:17.0625440Z + test tests/hessen.test.ts = src/model.ts
+2026-12-30T09:01:17.0625870Z ++ dirname tests/hessen.test.ts
+2026-12-30T09:01:17.0626198Z + mkdir -p tests
+2026-12-30T09:01:17.0634022Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/hessen.test.ts
+2026-12-30T09:01:17.0652918Z ++ git hash-object tests/hessen.test.ts
+2026-12-30T09:01:17.0667869Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/hessen.test.ts
+2026-12-30T09:01:17.0682777Z + test cf36429afc3c9595da6d480db897a3d01f497cbf = cf36429afc3c9595da6d480db897a3d01f497cbf
+2026-12-30T09:01:17.0683598Z + IFS=
+2026-12-30T09:01:17.0684055Z + read -r path
+2026-12-30T09:01:17.0684849Z + test tests/holdings.spec.ts = src/model.ts
+2026-12-30T09:01:17.0685546Z ++ dirname tests/holdings.spec.ts
+2026-12-30T09:01:17.0694733Z + mkdir -p tests
+2026-12-30T09:01:17.0706225Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/holdings.spec.ts
+2026-12-30T09:01:17.0730352Z ++ git hash-object tests/holdings.spec.ts
+2026-12-30T09:01:17.0745180Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/holdings.spec.ts
+2026-12-30T09:01:17.0758257Z + test b1687a009dcd641cfac7da0cdfbe72f63d829c66 = b1687a009dcd641cfac7da0cdfbe72f63d829c66
+2026-12-30T09:01:17.0760378Z + IFS=
+2026-12-30T09:01:17.0760620Z + read -r path
+2026-12-30T09:01:17.0760996Z + test tests/large-network.spec.ts = src/model.ts
+2026-12-30T09:01:17.0762090Z ++ dirname tests/large-network.spec.ts
+2026-12-30T09:01:17.0772290Z + mkdir -p tests
+2026-12-30T09:01:17.0785469Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/large-network.spec.ts
+2026-12-30T09:01:17.0806140Z ++ git hash-object tests/large-network.spec.ts
+2026-12-30T09:01:17.0821467Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/large-network.spec.ts
+2026-12-30T09:01:17.0835206Z + test 13b895b3f84608611f6189f8196c61ef7999bc0d = 13b895b3f84608611f6189f8196c61ef7999bc0d
+2026-12-30T09:01:17.0835980Z + IFS=
+2026-12-30T09:01:17.0836430Z + read -r path
+2026-12-30T09:01:17.0837218Z + test tests/large-network.tsx = src/model.ts
+2026-12-30T09:01:17.0837943Z ++ dirname tests/large-network.tsx
+2026-12-30T09:01:17.0847170Z + mkdir -p tests
+2026-12-30T09:01:17.0858003Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/large-network.tsx
+2026-12-30T09:01:17.0876971Z ++ git hash-object tests/large-network.tsx
+2026-12-30T09:01:17.0891147Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/large-network.tsx
+2026-12-30T09:01:17.0904545Z + test d8b5c7e04e884f8646c3caa36cbee5c09f207cf1 = d8b5c7e04e884f8646c3caa36cbee5c09f207cf1
+2026-12-30T09:01:17.0905191Z + IFS=
+2026-12-30T09:01:17.0905432Z + read -r path
+2026-12-30T09:01:17.0905804Z + test tests/lbbw.spec.ts = src/model.ts
+2026-12-30T09:01:17.0907208Z ++ dirname tests/lbbw.spec.ts
+2026-12-30T09:01:17.0915391Z + mkdir -p tests
+2026-12-30T09:01:17.0927068Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lbbw.spec.ts
+2026-12-30T09:01:17.0947145Z ++ git hash-object tests/lbbw.spec.ts
+2026-12-30T09:01:17.0961158Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lbbw.spec.ts
+2026-12-30T09:01:17.0974376Z + test e12830c0cbd507421ce2e64b4140dad0d47d2376 = e12830c0cbd507421ce2e64b4140dad0d47d2376
+2026-12-30T09:01:17.0975110Z + IFS=
+2026-12-30T09:01:17.0975360Z + read -r path
+2026-12-30T09:01:17.0975733Z + test tests/lettering.test.ts = src/model.ts
+2026-12-30T09:01:17.0976776Z ++ dirname tests/lettering.test.ts
+2026-12-30T09:01:17.0985830Z + mkdir -p tests
+2026-12-30T09:01:17.0997119Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lettering.test.ts
+2026-12-30T09:01:17.1017581Z ++ git hash-object tests/lettering.test.ts
+2026-12-30T09:01:17.1030886Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lettering.test.ts
+2026-12-30T09:01:17.1043660Z + test 12774515c53cc2998ed61a567f468143aaac8a58 = 12774515c53cc2998ed61a567f468143aaac8a58
+2026-12-30T09:01:17.1044271Z + IFS=
+2026-12-30T09:01:17.1044515Z + read -r path
+2026-12-30T09:01:17.1044859Z + test tests/letters.ts = src/model.ts
+2026-12-30T09:01:17.1046159Z ++ dirname tests/letters.ts
+2026-12-30T09:01:17.1055176Z + mkdir -p tests
+2026-12-30T09:01:17.1066227Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/letters.ts
+2026-12-30T09:01:17.1085554Z ++ git hash-object tests/letters.ts
+2026-12-30T09:01:17.1099691Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/letters.ts
+2026-12-30T09:01:17.1112866Z + test 0703cf500d49764932ab0f38d042036d09bd7621 = 0703cf500d49764932ab0f38d042036d09bd7621
+2026-12-30T09:01:17.1113789Z + IFS=
+2026-12-30T09:01:17.1114929Z + read -r path
+2026-12-30T09:01:17.1115451Z + test tests/lines.test.ts = src/model.ts
+2026-12-30T09:01:17.1116246Z ++ dirname tests/lines.test.ts
+2026-12-30T09:01:17.1123416Z + mkdir -p tests
+2026-12-30T09:01:17.1134347Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lines.test.ts
+2026-12-30T09:01:17.1153378Z ++ git hash-object tests/lines.test.ts
+2026-12-30T09:01:17.1167077Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/lines.test.ts
+2026-12-30T09:01:17.1181152Z + test 9e2185551295194078c52897fc15b7a99f1a64d1 = 9e2185551295194078c52897fc15b7a99f1a64d1
+2026-12-30T09:01:17.1181807Z + IFS=
+2026-12-30T09:01:17.1182040Z + read -r path
+2026-12-30T09:01:17.1182522Z + test tests/map-readability.spec.ts = src/model.ts
+2026-12-30T09:01:17.1184116Z ++ dirname tests/map-readability.spec.ts
+2026-12-30T09:01:17.1193590Z + mkdir -p tests
+2026-12-30T09:01:17.1203937Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/map-readability.spec.ts
+2026-12-30T09:01:17.1223647Z ++ git hash-object tests/map-readability.spec.ts
+2026-12-30T09:01:17.1237770Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/map-readability.spec.ts
+2026-12-30T09:01:17.1250377Z + test 38b063b241cb0ede59d06221e7363a422826878b = 38b063b241cb0ede59d06221e7363a422826878b
+2026-12-30T09:01:17.1251585Z + IFS=
+2026-12-30T09:01:17.1252153Z + read -r path
+2026-12-30T09:01:17.1253211Z + test tests/map.ts = src/model.ts
+2026-12-30T09:01:17.1253690Z ++ dirname tests/map.ts
+2026-12-30T09:01:17.1261488Z + mkdir -p tests
+2026-12-30T09:01:17.1272707Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/map.ts
+2026-12-30T09:01:17.1292409Z ++ git hash-object tests/map.ts
+2026-12-30T09:01:17.1306227Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/map.ts
+2026-12-30T09:01:17.1319199Z + test 2b3c0d99cbc87bd94f06f26672d85a1084db0227 = 2b3c0d99cbc87bd94f06f26672d85a1084db0227
+2026-12-30T09:01:17.1320386Z + IFS=
+2026-12-30T09:01:17.1320762Z + read -r path
+2026-12-30T09:01:17.1321336Z + test tests/mecklenburg-vorpommern.test.ts = src/model.ts
+2026-12-30T09:01:17.1322955Z ++ dirname tests/mecklenburg-vorpommern.test.ts
+2026-12-30T09:01:17.1331084Z + mkdir -p tests
+2026-12-30T09:01:17.1343006Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/mecklenburg-vorpommern.test.ts
+2026-12-30T09:01:17.1363012Z ++ git hash-object tests/mecklenburg-vorpommern.test.ts
+2026-12-30T09:01:17.1378197Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/mecklenburg-vorpommern.test.ts
+2026-12-30T09:01:17.1392550Z + test bc5ded1c362ab90b2d9282cece9a6bcdd9c9bd4b = bc5ded1c362ab90b2d9282cece9a6bcdd9c9bd4b
+2026-12-30T09:01:17.1393154Z + IFS=
+2026-12-30T09:01:17.1393385Z + read -r path
+2026-12-30T09:01:17.1393725Z + test tests/modules.test.ts = src/model.ts
+2026-12-30T09:01:17.1394168Z ++ dirname tests/modules.test.ts
+2026-12-30T09:01:17.1403694Z + mkdir -p tests
+2026-12-30T09:01:17.1416879Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/modules.test.ts
+2026-12-30T09:01:17.1439616Z ++ git hash-object tests/modules.test.ts
+2026-12-30T09:01:17.1453592Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/modules.test.ts
+2026-12-30T09:01:17.1467974Z + test 6f7eea3fdd75986fd5402ea90785291c15524481 = 6f7eea3fdd75986fd5402ea90785291c15524481
+2026-12-30T09:01:17.1468555Z + IFS=
+2026-12-30T09:01:17.1468805Z + read -r path
+2026-12-30T09:01:17.1470118Z + test tests/movement.spec.ts = src/model.ts
+2026-12-30T09:01:17.1473126Z ++ dirname tests/movement.spec.ts
+2026-12-30T09:01:17.1479772Z + mkdir -p tests
+2026-12-30T09:01:17.1491226Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/movement.spec.ts
+2026-12-30T09:01:17.1511824Z ++ git hash-object tests/movement.spec.ts
+2026-12-30T09:01:17.1525639Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/movement.spec.ts
+2026-12-30T09:01:17.1539462Z + test acae2752d89fca9b9b76e25ae4666d31ebfabe1a = acae2752d89fca9b9b76e25ae4666d31ebfabe1a
+2026-12-30T09:01:17.1540052Z + IFS=
+2026-12-30T09:01:17.1540299Z + read -r path
+2026-12-30T09:01:17.1540693Z + test tests/name-clearance.test.ts = src/model.ts
+2026-12-30T09:01:17.1542039Z ++ dirname tests/name-clearance.test.ts
+2026-12-30T09:01:17.1551114Z + mkdir -p tests
+2026-12-30T09:01:17.1561890Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/name-clearance.test.ts
+2026-12-30T09:01:17.1581489Z ++ git hash-object tests/name-clearance.test.ts
+2026-12-30T09:01:17.1595699Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/name-clearance.test.ts
+2026-12-30T09:01:17.1608561Z + test e096775480e9b19b85316546d23bad25325e6a66 = e096775480e9b19b85316546d23bad25325e6a66
+2026-12-30T09:01:17.1609322Z + IFS=
+2026-12-30T09:01:17.1609598Z + read -r path
+2026-12-30T09:01:17.1610024Z + test tests/nbank.test.ts = src/model.ts
+2026-12-30T09:01:17.1612669Z ++ dirname tests/nbank.test.ts
+2026-12-30T09:01:17.1622598Z + mkdir -p tests
+2026-12-30T09:01:17.1634883Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nbank.test.ts
+2026-12-30T09:01:17.1657985Z ++ git hash-object tests/nbank.test.ts
+2026-12-30T09:01:17.1672295Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nbank.test.ts
+2026-12-30T09:01:17.1698566Z + test dbafa0a043bfbd84c39e8ba127d4f402730fc6d7 = dbafa0a043bfbd84c39e8ba127d4f402730fc6d7
+2026-12-30T09:01:17.1699322Z + IFS=
+2026-12-30T09:01:17.1699558Z + read -r path
+2026-12-30T09:01:17.1699916Z + test tests/near-symbol.test.ts = src/model.ts
+2026-12-30T09:01:17.1700352Z ++ dirname tests/near-symbol.test.ts
+2026-12-30T09:01:17.1706848Z + mkdir -p tests
+2026-12-30T09:01:17.1713085Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/near-symbol.test.ts
+2026-12-30T09:01:17.1735214Z ++ git hash-object tests/near-symbol.test.ts
+2026-12-30T09:01:17.1750819Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/near-symbol.test.ts
+2026-12-30T09:01:17.1765215Z + test c328cbe3f7276dd444f8c99b1d2ca4ca8847ee39 = c328cbe3f7276dd444f8c99b1d2ca4ca8847ee39
+2026-12-30T09:01:17.1766030Z + IFS=
+2026-12-30T09:01:17.1766511Z + read -r path
+2026-12-30T09:01:17.1767339Z + test tests/neighbor-wrap.test.ts = src/model.ts
+2026-12-30T09:01:17.1768140Z ++ dirname tests/neighbor-wrap.test.ts
+2026-12-30T09:01:17.1778185Z + mkdir -p tests
+2026-12-30T09:01:17.1790844Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/neighbor-wrap.test.ts
+2026-12-30T09:01:17.1818245Z ++ git hash-object tests/neighbor-wrap.test.ts
+2026-12-30T09:01:17.1831846Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/neighbor-wrap.test.ts
+2026-12-30T09:01:17.1845975Z + test a9d192eec948e4b9f32cf6f349f047b31037bc8c = a9d192eec948e4b9f32cf6f349f047b31037bc8c
+2026-12-30T09:01:17.1846690Z + IFS=
+2026-12-30T09:01:17.1846926Z + read -r path
+2026-12-30T09:01:17.1847337Z + test tests/nordlb-beteiligungen.test.ts = src/model.ts
+2026-12-30T09:01:17.1848666Z ++ dirname tests/nordlb-beteiligungen.test.ts
+2026-12-30T09:01:17.1858932Z + mkdir -p tests
+2026-12-30T09:01:17.1871498Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordlb-beteiligungen.test.ts
+2026-12-30T09:01:17.1902966Z ++ git hash-object tests/nordlb-beteiligungen.test.ts
+2026-12-30T09:01:17.1918500Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordlb-beteiligungen.test.ts
+2026-12-30T09:01:17.1934678Z + test 4177d823aec6fcee0e5f1f7fbe7ab4e6d9273bf4 = 4177d823aec6fcee0e5f1f7fbe7ab4e6d9273bf4
+2026-12-30T09:01:17.1935242Z + IFS=
+2026-12-30T09:01:17.1935478Z + read -r path
+2026-12-30T09:01:17.1935910Z + test tests/nordrhein-westfalen.spec.ts = src/model.ts
+2026-12-30T09:01:17.1941094Z ++ dirname tests/nordrhein-westfalen.spec.ts
+2026-12-30T09:01:17.1957145Z + mkdir -p tests
+2026-12-30T09:01:17.1968382Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordrhein-westfalen.spec.ts
+2026-12-30T09:01:17.2023508Z ++ git hash-object tests/nordrhein-westfalen.spec.ts
+2026-12-30T09:01:17.2039153Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordrhein-westfalen.spec.ts
+2026-12-30T09:01:17.2052320Z + test e25c4209c649c9b822d9d56a08730e0881808d6b = e25c4209c649c9b822d9d56a08730e0881808d6b
+2026-12-30T09:01:17.2053316Z + IFS=
+2026-12-30T09:01:17.2053577Z + read -r path
+2026-12-30T09:01:17.2054008Z + test tests/nordrhein-westfalen.test.ts = src/model.ts
+2026-12-30T09:01:17.2057529Z ++ dirname tests/nordrhein-westfalen.test.ts
+2026-12-30T09:01:17.2065917Z + mkdir -p tests
+2026-12-30T09:01:17.2097371Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordrhein-westfalen.test.ts
+2026-12-30T09:01:17.2117272Z ++ git hash-object tests/nordrhein-westfalen.test.ts
+2026-12-30T09:01:17.2125622Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/nordrhein-westfalen.test.ts
+2026-12-30T09:01:17.2131850Z + test 07790f3f0215de8571ac481c776c9dba034dad9d = 07790f3f0215de8571ac481c776c9dba034dad9d
+2026-12-30T09:01:17.2132430Z + IFS=
+2026-12-30T09:01:17.2132882Z + read -r path
+2026-12-30T09:01:17.2133284Z + test tests/observed-app.tsx = src/model.ts
+2026-12-30T09:01:17.2136282Z ++ dirname tests/observed-app.tsx
+2026-12-30T09:01:17.2146282Z + mkdir -p tests
+2026-12-30T09:01:17.2158531Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/observed-app.tsx
+2026-12-30T09:01:17.2180016Z ++ git hash-object tests/observed-app.tsx
+2026-12-30T09:01:17.2194686Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/observed-app.tsx
+2026-12-30T09:01:17.2209248Z + test 26def35650c14475a88a9b6822a917ba9ab4eae3 = 26def35650c14475a88a9b6822a917ba9ab4eae3
+2026-12-30T09:01:17.2210211Z + IFS=
+2026-12-30T09:01:17.2210680Z + read -r path
+2026-12-30T09:01:17.2211071Z + test tests/observed-url.ts = src/model.ts
+2026-12-30T09:01:17.2218116Z ++ dirname tests/observed-url.ts
+2026-12-30T09:01:17.2221204Z + mkdir -p tests
+2026-12-30T09:01:17.2231946Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/observed-url.ts
+2026-12-30T09:01:17.2253933Z ++ git hash-object tests/observed-url.ts
+2026-12-30T09:01:17.2269219Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/observed-url.ts
+2026-12-30T09:01:17.2284590Z + test 2f3d5d14a1b10bfe8631570fe8300dc4e4155172 = 2f3d5d14a1b10bfe8631570fe8300dc4e4155172
+2026-12-30T09:01:17.2285305Z + IFS=
+2026-12-30T09:01:17.2285693Z + read -r path
+2026-12-30T09:01:17.2286184Z + test tests/open-sky.test.ts = src/model.ts
+2026-12-30T09:01:17.2286941Z ++ dirname tests/open-sky.test.ts
+2026-12-30T09:01:17.2296721Z + mkdir -p tests
+2026-12-30T09:01:17.2307896Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/open-sky.test.ts
+2026-12-30T09:01:17.2428884Z ++ git hash-object tests/open-sky.test.ts
+2026-12-30T09:01:17.2443746Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/open-sky.test.ts
+2026-12-30T09:01:17.2457075Z + test ad3148369da2eb65d5314c8159c99a51964372df = ad3148369da2eb65d5314c8159c99a51964372df
+2026-12-30T09:01:17.2457796Z + IFS=
+2026-12-30T09:01:17.2458108Z + read -r path
+2026-12-30T09:01:17.2458496Z + test tests/other-probes.test.ts = src/model.ts
+2026-12-30T09:01:17.2460941Z ++ dirname tests/other-probes.test.ts
+2026-12-30T09:01:17.2470338Z + mkdir -p tests
+2026-12-30T09:01:17.2483402Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/other-probes.test.ts
+2026-12-30T09:01:17.2505293Z ++ git hash-object tests/other-probes.test.ts
+2026-12-30T09:01:17.2525548Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/other-probes.test.ts
+2026-12-30T09:01:17.2533687Z + test f8e34833de6641ad274cf224d0544c21bc97e982 = f8e34833de6641ad274cf224d0544c21bc97e982
+2026-12-30T09:01:17.2534443Z + IFS=
+2026-12-30T09:01:17.2535047Z + read -r path
+2026-12-30T09:01:17.2535682Z + test tests/other-probes.ts = src/model.ts
+2026-12-30T09:01:17.2537824Z ++ dirname tests/other-probes.ts
+2026-12-30T09:01:17.2554824Z + mkdir -p tests
+2026-12-30T09:01:17.2565023Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/other-probes.ts
+2026-12-30T09:01:17.2586502Z ++ git hash-object tests/other-probes.ts
+2026-12-30T09:01:17.2601388Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/other-probes.ts
+2026-12-30T09:01:17.2617819Z + test fca888e50f249c620a5e4bf5d387fad36fe8285b = fca888e50f249c620a5e4bf5d387fad36fe8285b
+2026-12-30T09:01:17.2618216Z + IFS=
+2026-12-30T09:01:17.2618390Z + read -r path
+2026-12-30T09:01:17.2618753Z + test tests/own-figures.test.ts = src/model.ts
+2026-12-30T09:01:17.2619927Z ++ dirname tests/own-figures.test.ts
+2026-12-30T09:01:17.2630143Z + mkdir -p tests
+2026-12-30T09:01:17.2644233Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/own-figures.test.ts
+2026-12-30T09:01:17.2667486Z ++ git hash-object tests/own-figures.test.ts
+2026-12-30T09:01:17.2682358Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/own-figures.test.ts
+2026-12-30T09:01:17.2696209Z + test c8f080c32e8c57380891871618cd3e2887903f97 = c8f080c32e8c57380891871618cd3e2887903f97
+2026-12-30T09:01:17.2697034Z + IFS=
+2026-12-30T09:01:17.2697266Z + read -r path
+2026-12-30T09:01:17.2697599Z + test tests/paint.test.ts = src/model.ts
+2026-12-30T09:01:17.2698862Z ++ dirname tests/paint.test.ts
+2026-12-30T09:01:17.2710363Z + mkdir -p tests
+2026-12-30T09:01:17.2721616Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/paint.test.ts
+2026-12-30T09:01:17.3467383Z ++ git hash-object tests/paint.test.ts
+2026-12-30T09:01:17.3483064Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/paint.test.ts
+2026-12-30T09:01:17.3496133Z + test 62ee3f0faf0d594dcd553dfd8ed50d756801f115 = 62ee3f0faf0d594dcd553dfd8ed50d756801f115
+2026-12-30T09:01:17.3497724Z + IFS=
+2026-12-30T09:01:17.3497992Z + read -r path
+2026-12-30T09:01:17.3498402Z + test tests/painted-stars.test.ts = src/model.ts
+2026-12-30T09:01:17.3500798Z ++ dirname tests/painted-stars.test.ts
+2026-12-30T09:01:17.3511711Z + mkdir -p tests
+2026-12-30T09:01:17.3525417Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/painted-stars.test.ts
+2026-12-30T09:01:17.3547547Z ++ git hash-object tests/painted-stars.test.ts
+2026-12-30T09:01:17.3563806Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/painted-stars.test.ts
+2026-12-30T09:01:17.3577194Z + test 301d70b39a4d2c5f30f86fb563559f2b01ae74bc = 301d70b39a4d2c5f30f86fb563559f2b01ae74bc
+2026-12-30T09:01:17.3578114Z + IFS=
+2026-12-30T09:01:17.3578479Z + read -r path
+2026-12-30T09:01:17.3578995Z + test tests/painted-stars.ts = src/model.ts
+2026-12-30T09:01:17.3580680Z ++ dirname tests/painted-stars.ts
+2026-12-30T09:01:17.3590197Z + mkdir -p tests
+2026-12-30T09:01:17.3604637Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/painted-stars.ts
+2026-12-30T09:01:17.3623185Z ++ git hash-object tests/painted-stars.ts
+2026-12-30T09:01:17.3637599Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/painted-stars.ts
+2026-12-30T09:01:17.3650983Z + test 3c3acf535f02273da7a05006ac9a51c88a768ff0 = 3c3acf535f02273da7a05006ac9a51c88a768ff0
+2026-12-30T09:01:17.3651741Z + IFS=
+2026-12-30T09:01:17.3652178Z + read -r path
+2026-12-30T09:01:17.3652671Z + test tests/phone.spec.ts = src/model.ts
+2026-12-30T09:01:17.3655390Z ++ dirname tests/phone.spec.ts
+2026-12-30T09:01:17.3666875Z + mkdir -p tests
+2026-12-30T09:01:17.3680811Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/phone.spec.ts
+2026-12-30T09:01:17.3701911Z ++ git hash-object tests/phone.spec.ts
+2026-12-30T09:01:17.3716458Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/phone.spec.ts
+2026-12-30T09:01:17.3728931Z + test e73fde495d7aa3981f07887b45ec2702c9d41dfe = e73fde495d7aa3981f07887b45ec2702c9d41dfe
+2026-12-30T09:01:17.3729683Z + IFS=
+2026-12-30T09:01:17.3730013Z + read -r path
+2026-12-30T09:01:17.3730379Z + test tests/picture-observer.ts = src/model.ts
+2026-12-30T09:01:17.3731943Z ++ dirname tests/picture-observer.ts
+2026-12-30T09:01:17.3741561Z + mkdir -p tests
+2026-12-30T09:01:17.3755236Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/picture-observer.ts
+2026-12-30T09:01:17.3774325Z ++ git hash-object tests/picture-observer.ts
+2026-12-30T09:01:17.3790109Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/picture-observer.ts
+2026-12-30T09:01:17.3804699Z + test bcfec2fd9d888a7dbac346d7af00fe6b83f552ce = bcfec2fd9d888a7dbac346d7af00fe6b83f552ce
+2026-12-30T09:01:17.3805534Z + IFS=
+2026-12-30T09:01:17.3805994Z + read -r path
+2026-12-30T09:01:17.3806781Z + test tests/picture-transition.test.ts = src/model.ts
+2026-12-30T09:01:17.3807524Z ++ dirname tests/picture-transition.test.ts
+2026-12-30T09:01:17.3816821Z + mkdir -p tests
+2026-12-30T09:01:17.3827893Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/picture-transition.test.ts
+2026-12-30T09:01:17.3848372Z ++ git hash-object tests/picture-transition.test.ts
+2026-12-30T09:01:17.3863246Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/picture-transition.test.ts
+2026-12-30T09:01:17.3875930Z + test d144a5d88c959e2d4fed4826e39c1df11efc72ce = d144a5d88c959e2d4fed4826e39c1df11efc72ce
+2026-12-30T09:01:17.3876631Z + IFS=
+2026-12-30T09:01:17.3876883Z + read -r path
+2026-12-30T09:01:17.3877167Z + test tests/playwright-image.test.ts = src/model.ts
+2026-12-30T09:01:17.3879190Z ++ dirname tests/playwright-image.test.ts
+2026-12-30T09:01:17.3888878Z + mkdir -p tests
+2026-12-30T09:01:17.3900890Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/playwright-image.test.ts
+2026-12-30T09:01:17.3920951Z ++ git hash-object tests/playwright-image.test.ts
+2026-12-30T09:01:17.3934961Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/playwright-image.test.ts
+2026-12-30T09:01:17.3949150Z + test 0a86b48ae8155d3a8a4115ba91303f471045751c = 0a86b48ae8155d3a8a4115ba91303f471045751c
+2026-12-30T09:01:17.3949723Z + IFS=
+2026-12-30T09:01:17.3949962Z + read -r path
+2026-12-30T09:01:17.3950362Z + test tests/plex-shaping-data.json = src/model.ts
+2026-12-30T09:01:17.3951282Z ++ dirname tests/plex-shaping-data.json
+2026-12-30T09:01:17.3960554Z + mkdir -p tests
+2026-12-30T09:01:17.3973526Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping-data.json
+2026-12-30T09:01:17.4000917Z ++ git hash-object tests/plex-shaping-data.json
+2026-12-30T09:01:17.4018582Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping-data.json
+2026-12-30T09:01:17.4031294Z + test 65eb8430c85e0893ea6bf08c0331b99522bd9047 = 65eb8430c85e0893ea6bf08c0331b99522bd9047
+2026-12-30T09:01:17.4032494Z + IFS=
+2026-12-30T09:01:17.4032876Z + read -r path
+2026-12-30T09:01:17.4033395Z + test tests/plex-shaping.test.ts = src/model.ts
+2026-12-30T09:01:17.4034358Z ++ dirname tests/plex-shaping.test.ts
+2026-12-30T09:01:17.4043052Z + mkdir -p tests
+2026-12-30T09:01:17.4056491Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping.test.ts
+2026-12-30T09:01:17.4075077Z ++ git hash-object tests/plex-shaping.test.ts
+2026-12-30T09:01:17.4089080Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping.test.ts
+2026-12-30T09:01:17.4102573Z + test bd9e45ab7f5243058367c04da86a6727e7a01cdc = bd9e45ab7f5243058367c04da86a6727e7a01cdc
+2026-12-30T09:01:17.4103272Z + IFS=
+2026-12-30T09:01:17.4103534Z + read -r path
+2026-12-30T09:01:17.4103913Z + test tests/plex-shaping.ts = src/model.ts
+2026-12-30T09:01:17.4105147Z ++ dirname tests/plex-shaping.ts
+2026-12-30T09:01:17.4114015Z + mkdir -p tests
+2026-12-30T09:01:17.4125799Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping.ts
+2026-12-30T09:01:17.4143973Z ++ git hash-object tests/plex-shaping.ts
+2026-12-30T09:01:17.4158421Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-shaping.ts
+2026-12-30T09:01:17.4170811Z + test a5e4141f235fbf7f520bc6021b4736bc8bbd931c = a5e4141f235fbf7f520bc6021b4736bc8bbd931c
+2026-12-30T09:01:17.4171989Z + IFS=
+2026-12-30T09:01:17.4172362Z + read -r path
+2026-12-30T09:01:17.4172862Z + test tests/plex-widths.ts = src/model.ts
+2026-12-30T09:01:17.4173662Z ++ dirname tests/plex-widths.ts
+2026-12-30T09:01:17.4182348Z + mkdir -p tests
+2026-12-30T09:01:17.4193730Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-widths.ts
+2026-12-30T09:01:17.4214081Z ++ git hash-object tests/plex-widths.ts
+2026-12-30T09:01:17.4228875Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/plex-widths.ts
+2026-12-30T09:01:17.4241800Z + test a64904f1a79040885c93e310b1c00c7b1da87c35 = a64904f1a79040885c93e310b1c00c7b1da87c35
+2026-12-30T09:01:17.4242703Z + IFS=
+2026-12-30T09:01:17.4243073Z + read -r path
+2026-12-30T09:01:17.4243576Z + test tests/profiles.spec.ts = src/model.ts
+2026-12-30T09:01:17.4245019Z ++ dirname tests/profiles.spec.ts
+2026-12-30T09:01:17.4253328Z + mkdir -p tests
+2026-12-30T09:01:17.4266821Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/profiles.spec.ts
+2026-12-30T09:01:17.4286786Z ++ git hash-object tests/profiles.spec.ts
+2026-12-30T09:01:17.4301197Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/profiles.spec.ts
+2026-12-30T09:01:17.4313555Z + test 134965b22a7c2d96ef2d8d0c7ab96e82f6e31e2d = 134965b22a7c2d96ef2d8d0c7ab96e82f6e31e2d
+2026-12-30T09:01:17.4314748Z + IFS=
+2026-12-30T09:01:17.4314993Z + read -r path
+2026-12-30T09:01:17.4315357Z + test tests/promises.test.ts = src/model.ts
+2026-12-30T09:01:17.4316510Z ++ dirname tests/promises.test.ts
+2026-12-30T09:01:17.4325464Z + mkdir -p tests
+2026-12-30T09:01:17.4340082Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/promises.test.ts
+2026-12-30T09:01:17.4360139Z ++ git hash-object tests/promises.test.ts
+2026-12-30T09:01:17.4376512Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/promises.test.ts
+2026-12-30T09:01:17.4389676Z + test f2421f360f02846ee4acd85414d15c175885d7a4 = f2421f360f02846ee4acd85414d15c175885d7a4
+2026-12-30T09:01:17.4390472Z + IFS=
+2026-12-30T09:01:17.4390925Z + read -r path
+2026-12-30T09:01:17.4392077Z + test tests/regain-probes.test.ts = src/model.ts
+2026-12-30T09:01:17.4392825Z ++ dirname tests/regain-probes.test.ts
+2026-12-30T09:01:17.4401444Z + mkdir -p tests
+2026-12-30T09:01:17.4413267Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regain-probes.test.ts
+2026-12-30T09:01:17.4434309Z ++ git hash-object tests/regain-probes.test.ts
+2026-12-30T09:01:17.4448343Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regain-probes.test.ts
+2026-12-30T09:01:17.4463230Z + test 959ee7385a7c0637f488d95f7034e851c6879807 = 959ee7385a7c0637f488d95f7034e851c6879807
+2026-12-30T09:01:17.4463935Z + IFS=
+2026-12-30T09:01:17.4464181Z + read -r path
+2026-12-30T09:01:17.4464550Z + test tests/regain-probes.ts = src/model.ts
+2026-12-30T09:01:17.4466063Z ++ dirname tests/regain-probes.ts
+2026-12-30T09:01:17.4475718Z + mkdir -p tests
+2026-12-30T09:01:17.4486677Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regain-probes.ts
+2026-12-30T09:01:17.4506229Z ++ git hash-object tests/regain-probes.ts
+2026-12-30T09:01:17.4520419Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regain-probes.ts
+2026-12-30T09:01:17.4533425Z + test 31c1155d64f6224bd3d85852ea5210e2ed8de9bb = 31c1155d64f6224bd3d85852ea5210e2ed8de9bb
+2026-12-30T09:01:17.4534155Z + IFS=
+2026-12-30T09:01:17.4534429Z + read -r path
+2026-12-30T09:01:17.4534834Z + test tests/regionalverbande.spec.ts = src/model.ts
+2026-12-30T09:01:17.4536672Z ++ dirname tests/regionalverbande.spec.ts
+2026-12-30T09:01:17.4545279Z + mkdir -p tests
+2026-12-30T09:01:17.4559069Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regionalverbande.spec.ts
+2026-12-30T09:01:17.4580539Z ++ git hash-object tests/regionalverbande.spec.ts
+2026-12-30T09:01:17.4594731Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regionalverbande.spec.ts
+2026-12-30T09:01:17.4608321Z + test ec9de8af2f03107151e05b78d472b003dc316bb7 = ec9de8af2f03107151e05b78d472b003dc316bb7
+2026-12-30T09:01:17.4609100Z + IFS=
+2026-12-30T09:01:17.4609374Z + read -r path
+2026-12-30T09:01:17.4609801Z + test tests/regionalverbande.test.ts = src/model.ts
+2026-12-30T09:01:17.4611338Z ++ dirname tests/regionalverbande.test.ts
+2026-12-30T09:01:17.4619966Z + mkdir -p tests
+2026-12-30T09:01:17.4634016Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regionalverbande.test.ts
+2026-12-30T09:01:17.4657580Z ++ git hash-object tests/regionalverbande.test.ts
+2026-12-30T09:01:17.4672571Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regionalverbande.test.ts
+2026-12-30T09:01:17.4685548Z + test a5a8ba865f209a41209c06a2a9a4a192c0f87857 = a5a8ba865f209a41209c06a2a9a4a192c0f87857
+2026-12-30T09:01:17.4686312Z + IFS=
+2026-12-30T09:01:17.4686879Z + read -r path
+2026-12-30T09:01:17.4687614Z + test tests/regions.spec.ts = src/model.ts
+2026-12-30T09:01:17.4689467Z ++ dirname tests/regions.spec.ts
+2026-12-30T09:01:17.4698457Z + mkdir -p tests
+2026-12-30T09:01:17.4712152Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regions.spec.ts
+2026-12-30T09:01:17.4732434Z ++ git hash-object tests/regions.spec.ts
+2026-12-30T09:01:17.4746468Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regions.spec.ts
+2026-12-30T09:01:17.4759197Z + test 23c6db40e1ce44cc0f4e743f9dd3f70ec14cb107 = 23c6db40e1ce44cc0f4e743f9dd3f70ec14cb107
+2026-12-30T09:01:17.4760382Z + IFS=
+2026-12-30T09:01:17.4760829Z + read -r path
+2026-12-30T09:01:17.4761199Z + test tests/regions.test.ts = src/model.ts
+2026-12-30T09:01:17.4762776Z ++ dirname tests/regions.test.ts
+2026-12-30T09:01:17.4773752Z + mkdir -p tests
+2026-12-30T09:01:17.4784577Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regions.test.ts
+2026-12-30T09:01:17.4805176Z ++ git hash-object tests/regions.test.ts
+2026-12-30T09:01:17.4819476Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/regions.test.ts
+2026-12-30T09:01:17.4832345Z + test 17523ce7624e785b46106758c8e73b229f0dd682 = 17523ce7624e785b46106758c8e73b229f0dd682
+2026-12-30T09:01:17.4833154Z + IFS=
+2026-12-30T09:01:17.4833364Z + read -r path
+2026-12-30T09:01:17.4833670Z + test tests/release.spec.ts = src/model.ts
+2026-12-30T09:01:17.4843669Z ++ dirname tests/release.spec.ts
+2026-12-30T09:01:17.4847358Z + mkdir -p tests
+2026-12-30T09:01:17.4857988Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/release.spec.ts
+2026-12-30T09:01:17.4878294Z ++ git hash-object tests/release.spec.ts
+2026-12-30T09:01:17.4892067Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/release.spec.ts
+2026-12-30T09:01:17.4904886Z + test fe85b24f29e5ba3e821b18707de5250a79578486 = fe85b24f29e5ba3e821b18707de5250a79578486
+2026-12-30T09:01:17.4905555Z + IFS=
+2026-12-30T09:01:17.4905742Z + read -r path
+2026-12-30T09:01:17.4906003Z + test tests/remembered-shares.test.ts = src/model.ts
+2026-12-30T09:01:17.4907537Z ++ dirname tests/remembered-shares.test.ts
+2026-12-30T09:01:17.4916257Z + mkdir -p tests
+2026-12-30T09:01:17.4927235Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/remembered-shares.test.ts
+2026-12-30T09:01:17.4947391Z ++ git hash-object tests/remembered-shares.test.ts
+2026-12-30T09:01:17.4961003Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/remembered-shares.test.ts
+2026-12-30T09:01:17.4973406Z + test 6e32a278370f06a6d3571502e0790e887b2729fb = 6e32a278370f06a6d3571502e0790e887b2729fb
+2026-12-30T09:01:17.4974002Z + IFS=
+2026-12-30T09:01:17.4974179Z + read -r path
+2026-12-30T09:01:17.4974420Z + test tests/render.ts = src/model.ts
+2026-12-30T09:01:17.4976032Z ++ dirname tests/render.ts
+2026-12-30T09:01:17.4985067Z + mkdir -p tests
+2026-12-30T09:01:17.4996445Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/render.ts
+2026-12-30T09:01:17.5016212Z ++ git hash-object tests/render.ts
+2026-12-30T09:01:17.5030242Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/render.ts
+2026-12-30T09:01:17.5042883Z + test 0fb10b766f329a49ddf27e762ad5e27bba6c0d98 = 0fb10b766f329a49ddf27e762ad5e27bba6c0d98
+2026-12-30T09:01:17.5043306Z + IFS=
+2026-12-30T09:01:17.5043472Z + read -r path
+2026-12-30T09:01:17.5043717Z + test tests/saarland.test.ts = src/model.ts
+2026-12-30T09:01:17.5045660Z ++ dirname tests/saarland.test.ts
+2026-12-30T09:01:17.5054260Z + mkdir -p tests
+2026-12-30T09:01:17.5065654Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/saarland.test.ts
+2026-12-30T09:01:17.5085586Z ++ git hash-object tests/saarland.test.ts
+2026-12-30T09:01:17.5099836Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/saarland.test.ts
+2026-12-30T09:01:17.5112485Z + test 2f1b4797caa8e8b3f81f38efbbfe674e77812f67 = 2f1b4797caa8e8b3f81f38efbbfe674e77812f67
+2026-12-30T09:01:17.5113194Z + IFS=
+2026-12-30T09:01:17.5113435Z + read -r path
+2026-12-30T09:01:17.5113789Z + test tests/saarlb.test.ts = src/model.ts
+2026-12-30T09:01:17.5115640Z ++ dirname tests/saarlb.test.ts
+2026-12-30T09:01:17.5125025Z + mkdir -p tests
+2026-12-30T09:01:17.5136125Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/saarlb.test.ts
+2026-12-30T09:01:17.5156069Z ++ git hash-object tests/saarlb.test.ts
+2026-12-30T09:01:17.5170105Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/saarlb.test.ts
+2026-12-30T09:01:17.5182739Z + test 9336d29e8d3ae3045ac9fa86663ff4d55e51f39c = 9336d29e8d3ae3045ac9fa86663ff4d55e51f39c
+2026-12-30T09:01:17.5183409Z + IFS=
+2026-12-30T09:01:17.5183643Z + read -r path
+2026-12-30T09:01:17.5184036Z + test tests/sachsen-anhalt.test.ts = src/model.ts
+2026-12-30T09:01:17.5185846Z ++ dirname tests/sachsen-anhalt.test.ts
+2026-12-30T09:01:17.5195431Z + mkdir -p tests
+2026-12-30T09:01:17.5207366Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sachsen-anhalt.test.ts
+2026-12-30T09:01:17.5227017Z ++ git hash-object tests/sachsen-anhalt.test.ts
+2026-12-30T09:01:17.5240169Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sachsen-anhalt.test.ts
+2026-12-30T09:01:17.5253678Z + test 6f7bee1bd260b5f4f81d45f4819cda65350cec4e = 6f7bee1bd260b5f4f81d45f4819cda65350cec4e
+2026-12-30T09:01:17.5254236Z + IFS=
+2026-12-30T09:01:17.5254473Z + read -r path
+2026-12-30T09:01:17.5254810Z + test tests/sachsen.test.ts = src/model.ts
+2026-12-30T09:01:17.5255238Z ++ dirname tests/sachsen.test.ts
+2026-12-30T09:01:17.5263947Z + mkdir -p tests
+2026-12-30T09:01:17.5275474Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sachsen.test.ts
+2026-12-30T09:01:17.5295315Z ++ git hash-object tests/sachsen.test.ts
+2026-12-30T09:01:17.5309708Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sachsen.test.ts
+2026-12-30T09:01:17.5322480Z + test 4a14564898f638074a37eb1b8a26f28bb97ff86c = 4a14564898f638074a37eb1b8a26f28bb97ff86c
+2026-12-30T09:01:17.5323003Z + IFS=
+2026-12-30T09:01:17.5323337Z + read -r path
+2026-12-30T09:01:17.5323837Z + test tests/same-picture.test.ts = src/model.ts
+2026-12-30T09:01:17.5325877Z ++ dirname tests/same-picture.test.ts
+2026-12-30T09:01:17.5334453Z + mkdir -p tests
+2026-12-30T09:01:17.5345778Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture.test.ts
+2026-12-30T09:01:17.5365142Z ++ git hash-object tests/same-picture.test.ts
+2026-12-30T09:01:17.5379968Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture.test.ts
+2026-12-30T09:01:17.5392724Z + test 976d8075b32b4db7d906291e642edc17a76a133d = 976d8075b32b4db7d906291e642edc17a76a133d
+2026-12-30T09:01:17.5393508Z + IFS=
+2026-12-30T09:01:17.5393905Z + read -r path
+2026-12-30T09:01:17.5394323Z + test tests/same-picture/clock.ts = src/model.ts
+2026-12-30T09:01:17.5395375Z ++ dirname tests/same-picture/clock.ts
+2026-12-30T09:01:17.5403858Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5415557Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/clock.ts
+2026-12-30T09:01:17.5434990Z ++ git hash-object tests/same-picture/clock.ts
+2026-12-30T09:01:17.5448947Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/clock.ts
+2026-12-30T09:01:17.5462945Z + test 3d80978071ae67d02fad8d1979a9b06f714fb487 = 3d80978071ae67d02fad8d1979a9b06f714fb487
+2026-12-30T09:01:17.5463553Z + IFS=
+2026-12-30T09:01:17.5463794Z + read -r path
+2026-12-30T09:01:17.5464086Z + test tests/same-picture/difference.ts = src/model.ts
+2026-12-30T09:01:17.5465307Z ++ dirname tests/same-picture/difference.ts
+2026-12-30T09:01:17.5474375Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5485454Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/difference.ts
+2026-12-30T09:01:17.5505955Z ++ git hash-object tests/same-picture/difference.ts
+2026-12-30T09:01:17.5519677Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/difference.ts
+2026-12-30T09:01:17.5532344Z + test 5694fc9b526bd632223d92dda226ccf4b32a6828 = 5694fc9b526bd632223d92dda226ccf4b32a6828
+2026-12-30T09:01:17.5533087Z + IFS=
+2026-12-30T09:01:17.5533323Z + read -r path
+2026-12-30T09:01:17.5533693Z + test tests/same-picture/names.ts = src/model.ts
+2026-12-30T09:01:17.5535803Z ++ dirname tests/same-picture/names.ts
+2026-12-30T09:01:17.5544248Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5554937Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/names.ts
+2026-12-30T09:01:17.5575350Z ++ git hash-object tests/same-picture/names.ts
+2026-12-30T09:01:17.5589673Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/names.ts
+2026-12-30T09:01:17.5602911Z + test 8389a3c8c417f15870723aaaa7f6d7a316659dd6 = 8389a3c8c417f15870723aaaa7f6d7a316659dd6
+2026-12-30T09:01:17.5603430Z + IFS=
+2026-12-30T09:01:17.5603604Z + read -r path
+2026-12-30T09:01:17.5603855Z + test tests/same-picture/page.ts = src/model.ts
+2026-12-30T09:01:17.5605509Z ++ dirname tests/same-picture/page.ts
+2026-12-30T09:01:17.5614498Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5625679Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/page.ts
+2026-12-30T09:01:17.5645342Z ++ git hash-object tests/same-picture/page.ts
+2026-12-30T09:01:17.5659731Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/page.ts
+2026-12-30T09:01:17.5672362Z + test 263a79dd2af192ca1011be6e8b9ac0d830abdc42 = 263a79dd2af192ca1011be6e8b9ac0d830abdc42
+2026-12-30T09:01:17.5673057Z + IFS=
+2026-12-30T09:01:17.5673357Z + read -r path
+2026-12-30T09:01:17.5673740Z + test tests/same-picture/recording.ts = src/model.ts
+2026-12-30T09:01:17.5675277Z ++ dirname tests/same-picture/recording.ts
+2026-12-30T09:01:17.5683982Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5695585Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/recording.ts
+2026-12-30T09:01:17.5716384Z ++ git hash-object tests/same-picture/recording.ts
+2026-12-30T09:01:17.5730305Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/recording.ts
+2026-12-30T09:01:17.5743283Z + test 06fe17410b0e647759221d87127bd1375e75cb8b = 06fe17410b0e647759221d87127bd1375e75cb8b
+2026-12-30T09:01:17.5743852Z + IFS=
+2026-12-30T09:01:17.5744141Z + read -r path
+2026-12-30T09:01:17.5744516Z + test tests/same-picture/run.ts = src/model.ts
+2026-12-30T09:01:17.5746791Z ++ dirname tests/same-picture/run.ts
+2026-12-30T09:01:17.5755157Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5766823Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/run.ts
+2026-12-30T09:01:17.5787483Z ++ git hash-object tests/same-picture/run.ts
+2026-12-30T09:01:17.5801470Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/run.ts
+2026-12-30T09:01:17.5814493Z + test 90bf2bdef19f64f1eab70f4bf8724a13e2587123 = 90bf2bdef19f64f1eab70f4bf8724a13e2587123
+2026-12-30T09:01:17.5815439Z + IFS=
+2026-12-30T09:01:17.5815704Z + read -r path
+2026-12-30T09:01:17.5816114Z + test tests/same-picture/scenarios.ts = src/model.ts
+2026-12-30T09:01:17.5817879Z ++ dirname tests/same-picture/scenarios.ts
+2026-12-30T09:01:17.5826049Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5837192Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/scenarios.ts
+2026-12-30T09:01:17.5857956Z ++ git hash-object tests/same-picture/scenarios.ts
+2026-12-30T09:01:17.5872330Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/scenarios.ts
+2026-12-30T09:01:17.5884849Z + test 0c6a12f3ae51445912ece2c361acbbd75a1e767e = 0c6a12f3ae51445912ece2c361acbbd75a1e767e
+2026-12-30T09:01:17.5885678Z + IFS=
+2026-12-30T09:01:17.5885910Z + read -r path
+2026-12-30T09:01:17.5886275Z + test tests/same-picture/side.ts = src/model.ts
+2026-12-30T09:01:17.5888103Z ++ dirname tests/same-picture/side.ts
+2026-12-30T09:01:17.5897346Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5908035Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/side.ts
+2026-12-30T09:01:17.5928069Z ++ git hash-object tests/same-picture/side.ts
+2026-12-30T09:01:17.5941859Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/side.ts
+2026-12-30T09:01:17.5955225Z + test aebe3e80223a1ba0b81b2ce70a74159e7f7f99b0 = aebe3e80223a1ba0b81b2ce70a74159e7f7f99b0
+2026-12-30T09:01:17.5955825Z + IFS=
+2026-12-30T09:01:17.5956069Z + read -r path
+2026-12-30T09:01:17.5956804Z + test tests/same-picture/stage.ts = src/model.ts
+2026-12-30T09:01:17.5957778Z ++ dirname tests/same-picture/stage.ts
+2026-12-30T09:01:17.5966644Z + mkdir -p tests/same-picture
+2026-12-30T09:01:17.5978007Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/stage.ts
+2026-12-30T09:01:17.5998368Z ++ git hash-object tests/same-picture/stage.ts
+2026-12-30T09:01:17.6012262Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/same-picture/stage.ts
+2026-12-30T09:01:17.6024665Z + test a36a9035074c05aeee03e8c953ea34b999eae542 = a36a9035074c05aeee03e8c953ea34b999eae542
+2026-12-30T09:01:17.6025340Z + IFS=
+2026-12-30T09:01:17.6025583Z + read -r path
+2026-12-30T09:01:17.6025981Z + test tests/schleswig-holstein.test.ts = src/model.ts
+2026-12-30T09:01:17.6028291Z ++ dirname tests/schleswig-holstein.test.ts
+2026-12-30T09:01:17.6036396Z + mkdir -p tests
+2026-12-30T09:01:17.6048326Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/schleswig-holstein.test.ts
+2026-12-30T09:01:17.6067874Z ++ git hash-object tests/schleswig-holstein.test.ts
+2026-12-30T09:01:17.6082039Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/schleswig-holstein.test.ts
+2026-12-30T09:01:17.6094844Z + test 1605b3986a5d7ba13bb9eb756ecce71ff0456e80 = 1605b3986a5d7ba13bb9eb756ecce71ff0456e80
+2026-12-30T09:01:17.6095489Z + IFS=
+2026-12-30T09:01:17.6095718Z + read -r path
+2026-12-30T09:01:17.6096067Z + test tests/search.spec.ts = src/model.ts
+2026-12-30T09:01:17.6098246Z ++ dirname tests/search.spec.ts
+2026-12-30T09:01:17.6106889Z + mkdir -p tests
+2026-12-30T09:01:17.6118013Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/search.spec.ts
+2026-12-30T09:01:17.6137805Z ++ git hash-object tests/search.spec.ts
+2026-12-30T09:01:17.6152186Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/search.spec.ts
+2026-12-30T09:01:17.6164928Z + test fa04d4e21abfeba58ee007bec36c5239512d4d1b = fa04d4e21abfeba58ee007bec36c5239512d4d1b
+2026-12-30T09:01:17.6165625Z + IFS=
+2026-12-30T09:01:17.6165869Z + read -r path
+2026-12-30T09:01:17.6166216Z + test tests/selection.test.ts = src/model.ts
+2026-12-30T09:01:17.6168783Z ++ dirname tests/selection.test.ts
+2026-12-30T09:01:17.6178333Z + mkdir -p tests
+2026-12-30T09:01:17.6188862Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/selection.test.ts
+2026-12-30T09:01:17.6209523Z ++ git hash-object tests/selection.test.ts
+2026-12-30T09:01:17.6224372Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/selection.test.ts
+2026-12-30T09:01:17.6236891Z + test d4f006bea21c2d7d6d1943e592ea0d0c68b916b1 = d4f006bea21c2d7d6d1943e592ea0d0c68b916b1
+2026-12-30T09:01:17.6237807Z + IFS=
+2026-12-30T09:01:17.6238242Z + read -r path
+2026-12-30T09:01:17.6238531Z + test tests/shares.spec.ts = src/model.ts
+2026-12-30T09:01:17.6240337Z ++ dirname tests/shares.spec.ts
+2026-12-30T09:01:17.6249022Z + mkdir -p tests
+2026-12-30T09:01:17.6261015Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/shares.spec.ts
+2026-12-30T09:01:17.6281430Z ++ git hash-object tests/shares.spec.ts
+2026-12-30T09:01:17.6295727Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/shares.spec.ts
+2026-12-30T09:01:17.6308952Z + test 1dfdaa7c8fa8a5d9115af2219dbac24ba71cd12d = 1dfdaa7c8fa8a5d9115af2219dbac24ba71cd12d
+2026-12-30T09:01:17.6309796Z + IFS=
+2026-12-30T09:01:17.6310234Z + read -r path
+2026-12-30T09:01:17.6310606Z + test tests/shares.test.ts = src/model.ts
+2026-12-30T09:01:17.6311818Z ++ dirname tests/shares.test.ts
+2026-12-30T09:01:17.6320730Z + mkdir -p tests
+2026-12-30T09:01:17.6332040Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/shares.test.ts
+2026-12-30T09:01:17.6353287Z ++ git hash-object tests/shares.test.ts
+2026-12-30T09:01:17.6368066Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/shares.test.ts
+2026-12-30T09:01:17.6380973Z + test 703586d972892033889cce7ccc92a5ae72699e33 = 703586d972892033889cce7ccc92a5ae72699e33
+2026-12-30T09:01:17.6381575Z + IFS=
+2026-12-30T09:01:17.6381747Z + read -r path
+2026-12-30T09:01:17.6382220Z + test tests/sicherungssystem.test.ts = src/model.ts
+2026-12-30T09:01:17.6383675Z ++ dirname tests/sicherungssystem.test.ts
+2026-12-30T09:01:17.6392219Z + mkdir -p tests
+2026-12-30T09:01:17.6404002Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sicherungssystem.test.ts
+2026-12-30T09:01:17.6424872Z ++ git hash-object tests/sicherungssystem.test.ts
+2026-12-30T09:01:17.6438451Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sicherungssystem.test.ts
+2026-12-30T09:01:17.6452204Z + test 561c60f6d53dc601c2d89e95fd4768a962508b68 = 561c60f6d53dc601c2d89e95fd4768a962508b68
+2026-12-30T09:01:17.6452574Z + IFS=
+2026-12-30T09:01:17.6452745Z + read -r path
+2026-12-30T09:01:17.6453012Z + test tests/sitze.test.ts = src/model.ts
+2026-12-30T09:01:17.6454133Z ++ dirname tests/sitze.test.ts
+2026-12-30T09:01:17.6463308Z + mkdir -p tests
+2026-12-30T09:01:17.6474658Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sitze.test.ts
+2026-12-30T09:01:17.6494746Z ++ git hash-object tests/sitze.test.ts
+2026-12-30T09:01:17.6510279Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sitze.test.ts
+2026-12-30T09:01:17.6523522Z + test a3183b0b4ce6c9888482bbe9f7baf8bef248ae85 = a3183b0b4ce6c9888482bbe9f7baf8bef248ae85
+2026-12-30T09:01:17.6537376Z + IFS=
+2026-12-30T09:01:17.6537647Z + read -r path
+2026-12-30T09:01:17.6538036Z + test tests/sky-fallback.test.ts = src/model.ts
+2026-12-30T09:01:17.6538695Z ++ dirname tests/sky-fallback.test.ts
+2026-12-30T09:01:17.6539388Z + mkdir -p tests
+2026-12-30T09:01:17.6547329Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sky-fallback.test.ts
+2026-12-30T09:01:17.6566987Z ++ git hash-object tests/sky-fallback.test.ts
+2026-12-30T09:01:17.6580429Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sky-fallback.test.ts
+2026-12-30T09:01:17.6592525Z + test baf2a757ede103c9d3e6c1dc7c58d430e64042c7 = baf2a757ede103c9d3e6c1dc7c58d430e64042c7
+2026-12-30T09:01:17.6593246Z + IFS=
+2026-12-30T09:01:17.6593491Z + read -r path
+2026-12-30T09:01:17.6593833Z + test tests/sky.test.ts = src/model.ts
+2026-12-30T09:01:17.6595846Z ++ dirname tests/sky.test.ts
+2026-12-30T09:01:17.6605161Z + mkdir -p tests
+2026-12-30T09:01:17.6615692Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sky.test.ts
+2026-12-30T09:01:17.6636252Z ++ git hash-object tests/sky.test.ts
+2026-12-30T09:01:17.6650110Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sky.test.ts
+2026-12-30T09:01:17.6663031Z + test 1d5e4e8a573da1eb1165ece8e7cf6f46d8ad812d = 1d5e4e8a573da1eb1165ece8e7cf6f46d8ad812d
+2026-12-30T09:01:17.6663813Z + IFS=
+2026-12-30T09:01:17.6664072Z + read -r path
+2026-12-30T09:01:17.6664457Z + test tests/sparkassen-niedersachsen.spec.ts = src/model.ts
+2026-12-30T09:01:17.6666519Z ++ dirname tests/sparkassen-niedersachsen.spec.ts
+2026-12-30T09:01:17.6675695Z + mkdir -p tests
+2026-12-30T09:01:17.6687183Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-niedersachsen.spec.ts
+2026-12-30T09:01:17.6707706Z ++ git hash-object tests/sparkassen-niedersachsen.spec.ts
+2026-12-30T09:01:17.6721765Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-niedersachsen.spec.ts
+2026-12-30T09:01:17.6734783Z + test 0b35e6c43cfa2862a9972eb258ce1300282003a9 = 0b35e6c43cfa2862a9972eb258ce1300282003a9
+2026-12-30T09:01:17.6735478Z + IFS=
+2026-12-30T09:01:17.6735720Z + read -r path
+2026-12-30T09:01:17.6737758Z + test tests/sparkassen-niedersachsen.test.ts = src/model.ts
+2026-12-30T09:01:17.6738346Z ++ dirname tests/sparkassen-niedersachsen.test.ts
+2026-12-30T09:01:17.6746364Z + mkdir -p tests
+2026-12-30T09:01:17.6758308Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-niedersachsen.test.ts
+2026-12-30T09:01:17.6778359Z ++ git hash-object tests/sparkassen-niedersachsen.test.ts
+2026-12-30T09:01:17.6792138Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-niedersachsen.test.ts
+2026-12-30T09:01:17.6804867Z + test 0a9d2f0550f7d79ae5cb24c0cbefc10f145d7837 = 0a9d2f0550f7d79ae5cb24c0cbefc10f145d7837
+2026-12-30T09:01:17.6805728Z + IFS=
+2026-12-30T09:01:17.6805973Z + read -r path
+2026-12-30T09:01:17.6806398Z + test tests/sparkassen-universum.test.ts = src/model.ts
+2026-12-30T09:01:17.6808226Z ++ dirname tests/sparkassen-universum.test.ts
+2026-12-30T09:01:17.6817201Z + mkdir -p tests
+2026-12-30T09:01:17.6828219Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-universum.test.ts
+2026-12-30T09:01:17.6848812Z ++ git hash-object tests/sparkassen-universum.test.ts
+2026-12-30T09:01:17.6862495Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/sparkassen-universum.test.ts
+2026-12-30T09:01:17.6874679Z + test 035a9086bd0b1b6f8d6e85e95241425e373219da = 035a9086bd0b1b6f8d6e85e95241425e373219da
+2026-12-30T09:01:17.6875415Z + IFS=
+2026-12-30T09:01:17.6875645Z + read -r path
+2026-12-30T09:01:17.6875958Z + test tests/star-arrangement-check.ts = src/model.ts
+2026-12-30T09:01:17.6878245Z ++ dirname tests/star-arrangement-check.ts
+2026-12-30T09:01:17.6887075Z + mkdir -p tests
+2026-12-30T09:01:17.6898858Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-arrangement-check.ts
+2026-12-30T09:01:17.6918114Z ++ git hash-object tests/star-arrangement-check.ts
+2026-12-30T09:01:17.6931549Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-arrangement-check.ts
+2026-12-30T09:01:17.6944440Z + test 64ffbb29cca4f07758009aa581af829962fba60e = 64ffbb29cca4f07758009aa581af829962fba60e
+2026-12-30T09:01:17.6945085Z + IFS=
+2026-12-30T09:01:17.6945552Z + read -r path
+2026-12-30T09:01:17.6945916Z + test tests/star-arrangement.test.ts = src/model.ts
+2026-12-30T09:01:17.6947336Z ++ dirname tests/star-arrangement.test.ts
+2026-12-30T09:01:17.6956022Z + mkdir -p tests
+2026-12-30T09:01:17.6967836Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-arrangement.test.ts
+2026-12-30T09:01:17.6988877Z ++ git hash-object tests/star-arrangement.test.ts
+2026-12-30T09:01:17.7003314Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-arrangement.test.ts
+2026-12-30T09:01:17.7017080Z + test fdd0545251534e1404deab42cce59088263794b8 = fdd0545251534e1404deab42cce59088263794b8
+2026-12-30T09:01:17.7017716Z + IFS=
+2026-12-30T09:01:17.7017977Z + read -r path
+2026-12-30T09:01:17.7018904Z + test tests/star-coordinates.ts = src/model.ts
+2026-12-30T09:01:17.7020944Z ++ dirname tests/star-coordinates.ts
+2026-12-30T09:01:17.7029422Z + mkdir -p tests
+2026-12-30T09:01:17.7040924Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-coordinates.ts
+2026-12-30T09:01:17.7059926Z ++ git hash-object tests/star-coordinates.ts
+2026-12-30T09:01:17.7074273Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/star-coordinates.ts
+2026-12-30T09:01:17.7086065Z + test 962923acfa240a27b30d4dc7dcad07af19cf7492 = 962923acfa240a27b30d4dc7dcad07af19cf7492
+2026-12-30T09:01:17.7086662Z + IFS=
+2026-12-30T09:01:17.7086898Z + read -r path
+2026-12-30T09:01:17.7087155Z + test tests/stars.test.ts = src/model.ts
+2026-12-30T09:01:17.7089452Z ++ dirname tests/stars.test.ts
+2026-12-30T09:01:17.7097913Z + mkdir -p tests
+2026-12-30T09:01:17.7108974Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stars.test.ts
+2026-12-30T09:01:17.7129229Z ++ git hash-object tests/stars.test.ts
+2026-12-30T09:01:17.7142582Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stars.test.ts
+2026-12-30T09:01:17.7155339Z + test c9375756a3d5ecc6dcecf6a41ba50a12fb0ed2fd = c9375756a3d5ecc6dcecf6a41ba50a12fb0ed2fd
+2026-12-30T09:01:17.7155935Z + IFS=
+2026-12-30T09:01:17.7156113Z + read -r path
+2026-12-30T09:01:17.7156354Z + test tests/stock.test.ts = src/model.ts
+2026-12-30T09:01:17.7158258Z ++ dirname tests/stock.test.ts
+2026-12-30T09:01:17.7167086Z + mkdir -p tests
+2026-12-30T09:01:17.7178491Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stock.test.ts
+2026-12-30T09:01:17.7198966Z ++ git hash-object tests/stock.test.ts
+2026-12-30T09:01:17.7212751Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stock.test.ts
+2026-12-30T09:01:17.7226215Z + test 0f9660f06ed2b1ebf93be3af117a7f190c6a90ac = 0f9660f06ed2b1ebf93be3af117a7f190c6a90ac
+2026-12-30T09:01:17.7226904Z + IFS=
+2026-12-30T09:01:17.7227075Z + read -r path
+2026-12-30T09:01:17.7227284Z + test tests/stock.ts = src/model.ts
+2026-12-30T09:01:17.7228928Z ++ dirname tests/stock.ts
+2026-12-30T09:01:17.7237988Z + mkdir -p tests
+2026-12-30T09:01:17.7249185Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stock.ts
+2026-12-30T09:01:17.7269137Z ++ git hash-object tests/stock.ts
+2026-12-30T09:01:17.7284097Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/stock.ts
+2026-12-30T09:01:17.7297251Z + test a7f8ce3f735ff6e148122b6e65f0dcc254b31d5d = a7f8ce3f735ff6e148122b6e65f0dcc254b31d5d
+2026-12-30T09:01:17.7297987Z + IFS=
+2026-12-30T09:01:17.7298225Z + read -r path
+2026-12-30T09:01:17.7298598Z + test tests/straubing-name.full.ts = src/model.ts
+2026-12-30T09:01:17.7300531Z ++ dirname tests/straubing-name.full.ts
+2026-12-30T09:01:17.7309066Z + mkdir -p tests
+2026-12-30T09:01:17.7319821Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/straubing-name.full.ts
+2026-12-30T09:01:17.7338152Z ++ git hash-object tests/straubing-name.full.ts
+2026-12-30T09:01:17.7353075Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/straubing-name.full.ts
+2026-12-30T09:01:17.7366475Z + test 862e04fcda3985979c696f59d1332ecbdb733a0b = 862e04fcda3985979c696f59d1332ecbdb733a0b
+2026-12-30T09:01:17.7367133Z + IFS=
+2026-12-30T09:01:17.7367383Z + read -r path
+2026-12-30T09:01:17.7368534Z + test tests/straubing-probe.ts = src/model.ts
+2026-12-30T09:01:17.7369316Z ++ dirname tests/straubing-probe.ts
+2026-12-30T09:01:17.7377126Z + mkdir -p tests
+2026-12-30T09:01:17.7388145Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/straubing-probe.ts
+2026-12-30T09:01:17.7406810Z ++ git hash-object tests/straubing-probe.ts
+2026-12-30T09:01:17.7420129Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/straubing-probe.ts
+2026-12-30T09:01:17.7434325Z + test 570f290690adcdb078223c98da064f9ffe327aa1 = 570f290690adcdb078223c98da064f9ffe327aa1
+2026-12-30T09:01:17.7434710Z + IFS=
+2026-12-30T09:01:17.7434886Z + read -r path
+2026-12-30T09:01:17.7435210Z + test tests/surroundings.test.ts = src/model.ts
+2026-12-30T09:01:17.7435983Z ++ dirname tests/surroundings.test.ts
+2026-12-30T09:01:17.7444983Z + mkdir -p tests
+2026-12-30T09:01:17.7455895Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/surroundings.test.ts
+2026-12-30T09:01:17.7476046Z ++ git hash-object tests/surroundings.test.ts
+2026-12-30T09:01:17.7489816Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/surroundings.test.ts
+2026-12-30T09:01:17.7503004Z + test 0e10dfb38980dd143af4eb7cf4a1cf79e8b641e8 = 0e10dfb38980dd143af4eb7cf4a1cf79e8b641e8
+2026-12-30T09:01:17.7503566Z + IFS=
+2026-12-30T09:01:17.7503804Z + read -r path
+2026-12-30T09:01:17.7504207Z + test tests/svn-stammkapital.test.ts = src/model.ts
+2026-12-30T09:01:17.7505185Z ++ dirname tests/svn-stammkapital.test.ts
+2026-12-30T09:01:17.7514646Z + mkdir -p tests
+2026-12-30T09:01:17.7524841Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/svn-stammkapital.test.ts
+2026-12-30T09:01:17.7544733Z ++ git hash-object tests/svn-stammkapital.test.ts
+2026-12-30T09:01:17.7558957Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/svn-stammkapital.test.ts
+2026-12-30T09:01:17.7571076Z + test 0e10c018eaa150bc15900a34995eb8b058f7ae8d = 0e10c018eaa150bc15900a34995eb8b058f7ae8d
+2026-12-30T09:01:17.7571749Z + IFS=
+2026-12-30T09:01:17.7571981Z + read -r path
+2026-12-30T09:01:17.7572332Z + test tests/texts.test.ts = src/model.ts
+2026-12-30T09:01:17.7573770Z ++ dirname tests/texts.test.ts
+2026-12-30T09:01:17.7583634Z + mkdir -p tests
+2026-12-30T09:01:17.7595508Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/texts.test.ts
+2026-12-30T09:01:17.7615723Z ++ git hash-object tests/texts.test.ts
+2026-12-30T09:01:17.7629709Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/texts.test.ts
+2026-12-30T09:01:17.7642193Z + test 301233b7d51e0be71b18afee9df581b4de9e5604 = 301233b7d51e0be71b18afee9df581b4de9e5604
+2026-12-30T09:01:17.7643213Z + IFS=
+2026-12-30T09:01:17.7643588Z + read -r path
+2026-12-30T09:01:17.7643942Z + test tests/thueringen.test.ts = src/model.ts
+2026-12-30T09:01:17.7645783Z ++ dirname tests/thueringen.test.ts
+2026-12-30T09:01:17.7654396Z + mkdir -p tests
+2026-12-30T09:01:17.7665263Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/thueringen.test.ts
+2026-12-30T09:01:17.7684728Z ++ git hash-object tests/thueringen.test.ts
+2026-12-30T09:01:17.7701202Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/thueringen.test.ts
+2026-12-30T09:01:17.7713609Z + test ef572ce6c2bb9ee5f1d08079dcd193d383c09b27 = ef572ce6c2bb9ee5f1d08079dcd193d383c09b27
+2026-12-30T09:01:17.7714225Z + IFS=
+2026-12-30T09:01:17.7714398Z + read -r path
+2026-12-30T09:01:17.7714716Z + test tests/touch.test.ts = src/model.ts
+2026-12-30T09:01:17.7717184Z ++ dirname tests/touch.test.ts
+2026-12-30T09:01:17.7726684Z + mkdir -p tests
+2026-12-30T09:01:17.7737801Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/touch.test.ts
+2026-12-30T09:01:17.7759139Z ++ git hash-object tests/touch.test.ts
+2026-12-30T09:01:17.7774014Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/touch.test.ts
+2026-12-30T09:01:17.7786315Z + test a36010063585e0404c5f16db89be5df066a1e160 = a36010063585e0404c5f16db89be5df066a1e160
+2026-12-30T09:01:17.7787196Z + IFS=
+2026-12-30T09:01:17.7787444Z + read -r path
+2026-12-30T09:01:17.7787856Z + test tests/transition-collision.test.ts = src/model.ts
+2026-12-30T09:01:17.7789447Z ++ dirname tests/transition-collision.test.ts
+2026-12-30T09:01:17.7797717Z + mkdir -p tests
+2026-12-30T09:01:17.7808691Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/transition-collision.test.ts
+2026-12-30T09:01:17.7827147Z ++ git hash-object tests/transition-collision.test.ts
+2026-12-30T09:01:17.7841045Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/transition-collision.test.ts
+2026-12-30T09:01:17.7853258Z + test 081e40b5c898666d8275ee467dcc786021c1b9c1 = 081e40b5c898666d8275ee467dcc786021c1b9c1
+2026-12-30T09:01:17.7853928Z + IFS=
+2026-12-30T09:01:17.7854161Z + read -r path
+2026-12-30T09:01:17.7854483Z + test tests/vgh.test.ts = src/model.ts
+2026-12-30T09:01:17.7855956Z ++ dirname tests/vgh.test.ts
+2026-12-30T09:01:17.7864467Z + mkdir -p tests
+2026-12-30T09:01:17.7875957Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/vgh.test.ts
+2026-12-30T09:01:17.7896027Z ++ git hash-object tests/vgh.test.ts
+2026-12-30T09:01:17.7909569Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/vgh.test.ts
+2026-12-30T09:01:17.7921833Z + test 319fe63744f67aa9f55f8f0540b6afaea9bb29fa = 319fe63744f67aa9f55f8f0540b6afaea9bb29fa
+2026-12-30T09:01:17.7922540Z + IFS=
+2026-12-30T09:01:17.7922774Z + read -r path
+2026-12-30T09:01:17.7923115Z + test tests/views.spec.ts = src/model.ts
+2026-12-30T09:01:17.7924385Z ++ dirname tests/views.spec.ts
+2026-12-30T09:01:17.7932807Z + mkdir -p tests
+2026-12-30T09:01:17.7944243Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/views.spec.ts
+2026-12-30T09:01:17.7964313Z ++ git hash-object tests/views.spec.ts
+2026-12-30T09:01:17.7978364Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/views.spec.ts
+2026-12-30T09:01:17.7990840Z + test 50bd9b68693b434596f79e21d7dc8d6c2731e17f = 50bd9b68693b434596f79e21d7dc8d6c2731e17f
+2026-12-30T09:01:17.7991465Z + IFS=
+2026-12-30T09:01:17.7991694Z + read -r path
+2026-12-30T09:01:17.7992029Z + test tests/views.test.ts = src/model.ts
+2026-12-30T09:01:17.7993642Z ++ dirname tests/views.test.ts
+2026-12-30T09:01:17.8002497Z + mkdir -p tests
+2026-12-30T09:01:17.8013601Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/views.test.ts
+2026-12-30T09:01:17.8034689Z ++ git hash-object tests/views.test.ts
+2026-12-30T09:01:17.8048562Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/views.test.ts
+2026-12-30T09:01:17.8061227Z + test 3b624303a17c04254d5a18aa301689f21459c11d = 3b624303a17c04254d5a18aa301689f21459c11d
+2026-12-30T09:01:17.8061871Z + IFS=
+2026-12-30T09:01:17.8062097Z + read -r path
+2026-12-30T09:01:17.8062664Z + test tests/waiting.test.ts = src/model.ts
+2026-12-30T09:01:17.8064211Z ++ dirname tests/waiting.test.ts
+2026-12-30T09:01:17.8072844Z + mkdir -p tests
+2026-12-30T09:01:17.8084263Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/waiting.test.ts
+2026-12-30T09:01:17.8103826Z ++ git hash-object tests/waiting.test.ts
+2026-12-30T09:01:17.8117656Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/waiting.test.ts
+2026-12-30T09:01:17.8129853Z + test 341389c59f7a82eea0c48cd3abb52efc6752fe07 = 341389c59f7a82eea0c48cd3abb52efc6752fe07
+2026-12-30T09:01:17.8130501Z + IFS=
+2026-12-30T09:01:17.8130667Z + read -r path
+2026-12-30T09:01:17.8130900Z + test tests/way-hit.test.ts = src/model.ts
+2026-12-30T09:01:17.8132627Z ++ dirname tests/way-hit.test.ts
+2026-12-30T09:01:17.8141705Z + mkdir -p tests
+2026-12-30T09:01:17.8152269Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way-hit.test.ts
+2026-12-30T09:01:17.8170188Z ++ git hash-object tests/way-hit.test.ts
+2026-12-30T09:01:17.8183767Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way-hit.test.ts
+2026-12-30T09:01:17.8196384Z + test 90974c652c7ffc716c6701b61d465749f2ad6a11 = 90974c652c7ffc716c6701b61d465749f2ad6a11
+2026-12-30T09:01:17.8197237Z + IFS=
+2026-12-30T09:01:17.8197406Z + read -r path
+2026-12-30T09:01:17.8197648Z + test tests/way-layout.test.ts = src/model.ts
+2026-12-30T09:01:17.8199635Z ++ dirname tests/way-layout.test.ts
+2026-12-30T09:01:17.8209078Z + mkdir -p tests
+2026-12-30T09:01:17.8220355Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way-layout.test.ts
+2026-12-30T09:01:17.8240252Z ++ git hash-object tests/way-layout.test.ts
+2026-12-30T09:01:17.8253961Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way-layout.test.ts
+2026-12-30T09:01:17.8266465Z + test fd6226713d4b26027d8c20c816dd548fdc739d21 = fd6226713d4b26027d8c20c816dd548fdc739d21
+2026-12-30T09:01:17.8267160Z + IFS=
+2026-12-30T09:01:17.8267326Z + read -r path
+2026-12-30T09:01:17.8267555Z + test tests/way.spec.ts = src/model.ts
+2026-12-30T09:01:17.8268942Z ++ dirname tests/way.spec.ts
+2026-12-30T09:01:17.8277607Z + mkdir -p tests
+2026-12-30T09:01:17.8288515Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way.spec.ts
+2026-12-30T09:01:17.8308410Z ++ git hash-object tests/way.spec.ts
+2026-12-30T09:01:17.8322642Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/way.spec.ts
+2026-12-30T09:01:17.8334941Z + test c9a1370be4d42b935c36309d9da07341b275a6ae = c9a1370be4d42b935c36309d9da07341b275a6ae
+2026-12-30T09:01:17.8335692Z + IFS=
+2026-12-30T09:01:17.8335932Z + read -r path
+2026-12-30T09:01:17.8336279Z + test tests/zoom-limit.test.ts = src/model.ts
+2026-12-30T09:01:17.8339199Z ++ dirname tests/zoom-limit.test.ts
+2026-12-30T09:01:17.8347453Z + mkdir -p tests
+2026-12-30T09:01:17.8358319Z + git show 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/zoom-limit.test.ts
+2026-12-30T09:01:17.8377875Z ++ git hash-object tests/zoom-limit.test.ts
+2026-12-30T09:01:17.8391298Z ++ git rev-parse 008606a2adfffd699a852ff9f4fbacb30cd61741:tests/zoom-limit.test.ts
+2026-12-30T09:01:17.8404100Z + test 6571b8342309898183fa2e2c345442ee2a3e3cc5 = 6571b8342309898183fa2e2c345442ee2a3e3cc5
+2026-12-30T09:01:17.8404663Z + IFS=
+2026-12-30T09:01:17.8404901Z + read -r path
+2026-12-30T09:01:17.8410749Z + git hash-object src/model.ts
+2026-12-30T09:01:17.8411113Z + diff -u /tmp/atlas-model -
+2026-12-30T09:01:17.8421757Z + read -r blob path
+2026-12-30T09:01:17.8424836Z ++ git hash-object data/versicherer-lbs-2025-12-31.json
+2026-12-30T09:01:17.8441702Z + test 0499f5d48e209ca92e001d9042a920a32c7899d1 = 0499f5d48e209ca92e001d9042a920a32c7899d1
+2026-12-30T09:01:17.8442279Z + read -r blob path
+2026-12-30T09:01:17.8444858Z ++ git hash-object data/vgh-2025-12-31.json
+2026-12-30T09:01:17.8459659Z + test 06591f839ce36d8d9932cd4be8dc5777e7c905ad = 06591f839ce36d8d9932cd4be8dc5777e7c905ad
+2026-12-30T09:01:17.8460186Z + read -r blob path
+2026-12-30T09:01:17.8462022Z ++ git hash-object data/universe/sparkassen-niedersachsen-2025-12-31.json
+2026-12-30T09:01:17.8474273Z + test 0788e473ecad9ae22629136919cef8c708f19440 = 0788e473ecad9ae22629136919cef8c708f19440
+2026-12-30T09:01:17.8474852Z + read -r blob path
+2026-12-30T09:01:17.8476167Z ++ git hash-object data/sitze-2025-12-31.json
+2026-12-30T09:01:17.8496912Z + test 0e29f7f113b194a308846b13b500b663f02964be = 0e29f7f113b194a308846b13b500b663f02964be
+2026-12-30T09:01:17.8497501Z + read -r blob path
+2026-12-30T09:01:17.8499275Z ++ git hash-object data/universe/sparkassen-thueringen-2025-12-31.json
+2026-12-30T09:01:17.8510958Z + test 0ec1b3b1ce99b47773a952c56057c58e6dda5304 = 0ec1b3b1ce99b47773a952c56057c58e6dda5304
+2026-12-30T09:01:17.8511463Z + read -r blob path
+2026-12-30T09:01:17.8513472Z ++ git hash-object data/bremen-hamburg-2025-12-31.json
+2026-12-30T09:01:17.8527114Z + test 0ec57d07fc1e45bac7fb7cde20a57ad4512fce53 = 0ec57d07fc1e45bac7fb7cde20a57ad4512fce53
+2026-12-30T09:01:17.8527709Z + read -r blob path
+2026-12-30T09:01:17.8529523Z ++ git hash-object data/hanbg-2025-12-31.json
+2026-12-30T09:01:17.8541832Z + test 113affebe53f5725f61f3ae8f51add21170d901e = 113affebe53f5725f61f3ae8f51add21170d901e
+2026-12-30T09:01:17.8542227Z + read -r blob path
+2026-12-30T09:01:17.8544491Z ++ git hash-object data/universe/sparkassen-brandenburg-2025-12-31.json
+2026-12-30T09:01:17.8556924Z + test 195333cfa2e6541a3b398c86efb55eae5d6dbd49 = 195333cfa2e6541a3b398c86efb55eae5d6dbd49
+2026-12-30T09:01:17.8557509Z + read -r blob path
+2026-12-30T09:01:17.8559575Z ++ git hash-object data/universe/sparkassen-schleswig-holstein-2025-12-31.json
+2026-12-30T09:01:17.8571605Z + test 1da4d7ada5dfbdf12251a24e2b4ed5216769a2ff = 1da4d7ada5dfbdf12251a24e2b4ed5216769a2ff
+2026-12-30T09:01:17.8572194Z + read -r blob path
+2026-12-30T09:01:17.8574207Z ++ git hash-object data/rheinland-pfalz-2025-12-31.json
+2026-12-30T09:01:17.8591183Z + test 20cf586a6ae5eb468452edd285c9397a77dcb29c = 20cf586a6ae5eb468452edd285c9397a77dcb29c
+2026-12-30T09:01:17.8591764Z + read -r blob path
+2026-12-30T09:01:17.8593525Z ++ git hash-object data/verbundunternehmen-2025-12-31.json
+2026-12-30T09:01:17.8615348Z + test 2178f845af9f4d124db0572d8a3490ffa9b9c7cc = 2178f845af9f4d124db0572d8a3490ffa9b9c7cc
+2026-12-30T09:01:17.8615941Z + read -r blob path
+2026-12-30T09:01:17.8618133Z ++ git hash-object data/thueringen-2025-12-31.json
+2026-12-30T09:01:17.8633467Z + test 232fa274b92d79b1ea4e3616b7bf1931a34b40c4 = 232fa274b92d79b1ea4e3616b7bf1931a34b40c4
+2026-12-30T09:01:17.8633923Z + read -r blob path
+2026-12-30T09:01:17.8635768Z ++ git hash-object data/regionalverbande-2025-12-31.json
+2026-12-30T09:01:17.8649317Z + test 25e4264f34be3ee27d392304e1efbe339e4ed868 = 25e4264f34be3ee27d392304e1efbe339e4ed868
+2026-12-30T09:01:17.8649717Z + read -r blob path
+2026-12-30T09:01:17.8651640Z ++ git hash-object data/lbbw-2025-12-31.json
+2026-12-30T09:01:17.8665323Z + test 2de5bc7399b350d469792cf04c45d9a0db54c6ad = 2de5bc7399b350d469792cf04c45d9a0db54c6ad
+2026-12-30T09:01:17.8665901Z + read -r blob path
+2026-12-30T09:01:17.8667154Z ++ git hash-object data/universe/laender-2025-12-31.json
+2026-12-30T09:01:17.8679715Z + test 2e803aa2d9240ba1e3b925dd2ec563a27d845185 = 2e803aa2d9240ba1e3b925dd2ec563a27d845185
+2026-12-30T09:01:17.8680381Z + read -r blob path
+2026-12-30T09:01:17.8682272Z ++ git hash-object data/atlas-2025-12-31.json
+2026-12-30T09:01:17.8695490Z + test 341e35d6c39879a0ecb16a4b249680f137b412b7 = 341e35d6c39879a0ecb16a4b249680f137b412b7
+2026-12-30T09:01:17.8696064Z + read -r blob path
+2026-12-30T09:01:17.8698350Z ++ git hash-object data/universe/sparkassen-sachsen-2025-12-31.json
+2026-12-30T09:01:17.8710068Z + test 34ba0635ed1221d7c2909ca6fdc025031b3139f8 = 34ba0635ed1221d7c2909ca6fdc025031b3139f8
+2026-12-30T09:01:17.8710725Z + read -r blob path
+2026-12-30T09:01:17.8712854Z ++ git hash-object data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json
+2026-12-30T09:01:17.8725482Z + test 357be1e46a1b86173ada169c4d075a3e7264e87a = 357be1e46a1b86173ada169c4d075a3e7264e87a
+2026-12-30T09:01:17.8725937Z + read -r blob path
+2026-12-30T09:01:17.8727882Z ++ git hash-object data/sachsen-2025-12-31.json
+2026-12-30T09:01:17.8742965Z + test 3b92688f7fa7feb791bd327295ab2a5270b4f7f4 = 3b92688f7fa7feb791bd327295ab2a5270b4f7f4
+2026-12-30T09:01:17.8743548Z + read -r blob path
+2026-12-30T09:01:17.8745067Z ++ git hash-object data/nbank-2025-12-31.json
+2026-12-30T09:01:17.8757547Z + test 43a72669c1e1c68e6f825fe9c7633fbc2fec4344 = 43a72669c1e1c68e6f825fe9c7633fbc2fec4344
+2026-12-30T09:01:17.8757951Z + read -r blob path
+2026-12-30T09:01:17.8760200Z ++ git hash-object data/nordlb-beteiligungen-2025-12-31.json
+2026-12-30T09:01:17.8773313Z + test 44a48969b1ec029bd1bcef182f874626d27b11c3 = 44a48969b1ec029bd1bcef182f874626d27b11c3
+2026-12-30T09:01:17.8773684Z + read -r blob path
+2026-12-30T09:01:17.8776129Z ++ git hash-object data/universe/sparkassen-bremen-hamburg-2025-12-31.json
+2026-12-30T09:01:17.8797450Z + test 45092076b8910825170e0226ad8f7a2b708f1177 = 45092076b8910825170e0226ad8f7a2b708f1177
+2026-12-30T09:01:17.8797834Z + read -r blob path
+2026-12-30T09:01:17.8798129Z ++ git hash-object data/baden-wuerttemberg-2025-12-31.json
+2026-12-30T09:01:17.8842472Z + test 457bd2dd0b5e7d18129fd1f45323fc550d650130 = 457bd2dd0b5e7d18129fd1f45323fc550d650130
+2026-12-30T09:01:17.8843062Z + read -r blob path
+2026-12-30T09:01:17.8845178Z ++ git hash-object data/universe/sparkassen-baden-wuerttemberg-2025-12-31.json
+2026-12-30T09:01:17.8857549Z + test 469ce088804e37478e9bdea0f4969240de3b7180 = 469ce088804e37478e9bdea0f4969240de3b7180
+2026-12-30T09:01:17.8858123Z + read -r blob path
+2026-12-30T09:01:17.8860132Z ++ git hash-object data/universe/sparkassen-rheinland-pfalz-2025-12-31.json
+2026-12-30T09:01:17.8871993Z + test 492225cb06c0123a064fd6a0a7e87b51ff146115 = 492225cb06c0123a064fd6a0a7e87b51ff146115
+2026-12-30T09:01:17.8872601Z + read -r blob path
+2026-12-30T09:01:17.8874680Z ++ git hash-object data/sachsen-anhalt-2025-12-31.json
+2026-12-30T09:01:17.8889091Z + test 59bae39f481c005296a42617d98bf2ca0d2981de = 59bae39f481c005296a42617d98bf2ca0d2981de
+2026-12-30T09:01:17.8890041Z + read -r blob path
+2026-12-30T09:01:17.8902846Z ++ git hash-object data/universe/landesbanken-regionalverbaende-2025-12-31.json
+2026-12-30T09:01:17.8904258Z + test 65af6bf7185610cbabf709c5c8389282d92d2b81 = 65af6bf7185610cbabf709c5c8389282d92d2b81
+2026-12-30T09:01:17.8904876Z + read -r blob path
+2026-12-30T09:01:17.8907171Z ++ git hash-object data/saarlb-2025-12-31.json
+2026-12-30T09:01:17.8920107Z + test 69e136b3db82488fbdc8b03e480edeab96b72658 = 69e136b3db82488fbdc8b03e480edeab96b72658
+2026-12-30T09:01:17.8920490Z + read -r blob path
+2026-12-30T09:01:17.8922828Z ++ git hash-object data/universe/sparkassen-nordrhein-westfalen-svwl-2025-12-31.json
+2026-12-30T09:01:17.8934674Z + test 6bffb26d3a2f3cc898884507e5334359440de252 = 6bffb26d3a2f3cc898884507e5334359440de252
+2026-12-30T09:01:17.8935069Z + read -r blob path
+2026-12-30T09:01:17.8937568Z ++ git hash-object data/bayern-2025-12-31.json
+2026-12-30T09:01:17.8966963Z + test 771cee11530a48038879fd23064a0aad7cf55e39 = 771cee11530a48038879fd23064a0aad7cf55e39
+2026-12-30T09:01:17.8967625Z + read -r blob path
+2026-12-30T09:01:17.8969926Z ++ git hash-object data/universe/sparkassen-hessen-2025-12-31.json
+2026-12-30T09:01:17.8982349Z + test 7fd436bf8a87555fd653b6ad622256b53962c8e6 = 7fd436bf8a87555fd653b6ad622256b53962c8e6
+2026-12-30T09:01:17.8982875Z + read -r blob path
+2026-12-30T09:01:17.8985199Z ++ git hash-object data/brandenburg-berlin-2025-12-31.json
+2026-12-30T09:01:17.9000044Z + test 803545a10bfe5087a7f8142bdd739985730b2435 = 803545a10bfe5087a7f8142bdd739985730b2435
+2026-12-30T09:01:17.9000434Z + read -r blob path
+2026-12-30T09:01:17.9002955Z ++ git hash-object data/universe/sparkassen-bayern-2025-12-31.json
+2026-12-30T09:01:17.9015794Z + test 8575d5644acba725a54ade79f22626d30bd3a8eb = 8575d5644acba725a54ade79f22626d30bd3a8eb
+2026-12-30T09:01:17.9016368Z + read -r blob path
+2026-12-30T09:01:17.9018648Z ++ git hash-object data/mecklenburg-vorpommern-2025-12-31.json
+2026-12-30T09:01:17.9032993Z + test 88e662e811428e3957c27d0fc31d4913a8c44d05 = 88e662e811428e3957c27d0fc31d4913a8c44d05
+2026-12-30T09:01:17.9033561Z + read -r blob path
+2026-12-30T09:01:17.9035633Z ++ git hash-object data/helaba-2025-12-31.json
+2026-12-30T09:01:17.9050170Z + test 9dfcdf7fb35039120c85bdee42ba8f5cd3d85ad3 = 9dfcdf7fb35039120c85bdee42ba8f5cd3d85ad3
+2026-12-30T09:01:17.9050769Z + read -r blob path
+2026-12-30T09:01:17.9053087Z ++ git hash-object data/sicherungssystem-2025-12-31.json
+2026-12-30T09:01:17.9066884Z + test a9fea364601909cdd1391705519a0b9cee77449c = a9fea364601909cdd1391705519a0b9cee77449c
+2026-12-30T09:01:17.9067450Z + read -r blob path
+2026-12-30T09:01:17.9069633Z ++ git hash-object data/schleswig-holstein-2025-12-31.json
+2026-12-30T09:01:17.9085418Z + test aac2949b1c772ce58c71ad3f4757ad74e30ccd3c = aac2949b1c772ce58c71ad3f4757ad74e30ccd3c
+2026-12-30T09:01:17.9085937Z + read -r blob path
+2026-12-30T09:01:17.9089372Z ++ git hash-object data/universe/sparkassen-sachsen-anhalt-2025-12-31.json
+2026-12-30T09:01:17.9102006Z + test aefb5db6d41063c62a6b62cbb4bfb258d52b0421 = aefb5db6d41063c62a6b62cbb4bfb258d52b0421
+2026-12-30T09:01:17.9102594Z + read -r blob path
+2026-12-30T09:01:17.9104492Z ++ git hash-object data/universe/sparkassen-saarland-2025-12-31.json
+2026-12-30T09:01:17.9116338Z + test b1d0c929d66d4da4ca9d17010b172c80ce4729a6 = b1d0c929d66d4da4ca9d17010b172c80ce4729a6
+2026-12-30T09:01:17.9117041Z + read -r blob path
+2026-12-30T09:01:17.9118836Z ++ git hash-object data/nordrhein-westfalen-2025-12-31.json
+2026-12-30T09:01:17.9155549Z + test b6c7d88bd07d522a640c2ec4b9e6e23912f08bb3 = b6c7d88bd07d522a640c2ec4b9e6e23912f08bb3
+2026-12-30T09:01:17.9156468Z + read -r blob path
+2026-12-30T09:01:17.9158483Z ++ git hash-object data/sparkassen-niedersachsen-2025-12-31.json
+2026-12-30T09:01:17.9182050Z + test daa90514fed81ffa20843569ad6751eb01bfec9f = daa90514fed81ffa20843569ad6751eb01bfec9f
+2026-12-30T09:01:17.9182575Z + read -r blob path
+2026-12-30T09:01:17.9184697Z ++ git hash-object data/laender-2025-12-31.json
+2026-12-30T09:01:17.9197247Z + test e8f3e8d0d9e594844f2f6684090714e466244439 = e8f3e8d0d9e594844f2f6684090714e466244439
+2026-12-30T09:01:17.9197848Z + read -r blob path
+2026-12-30T09:01:17.9200192Z ++ git hash-object data/hessen-2025-12-31.json
+2026-12-30T09:01:17.9220378Z + test ebd99dfa07cb8dd4fbff330b7f433e98d862b866 = ebd99dfa07cb8dd4fbff330b7f433e98d862b866
+2026-12-30T09:01:17.9220935Z + read -r blob path
+2026-12-30T09:01:17.9222831Z ++ git hash-object data/berliner-sparkasse-2025-12-31.json
+2026-12-30T09:01:17.9235510Z + test f14a08dd8d4455e7f6fb4784af7a1908be5b288a = f14a08dd8d4455e7f6fb4784af7a1908be5b288a
+2026-12-30T09:01:17.9235936Z + read -r blob path
+2026-12-30T09:01:17.9238624Z ++ git hash-object data/saarland-2025-12-31.json
+2026-12-30T09:01:17.9253516Z + test f1dcd7d7d86aaae627d075b7e1d1b49a8f7ce68d = f1dcd7d7d86aaae627d075b7e1d1b49a8f7ce68d
+2026-12-30T09:01:17.9254119Z + read -r blob path
+2026-12-30T09:01:17.9256704Z ++ git hash-object data/universe/sparkassen-nordrhein-westfalen-rsgv-2025-12-31.json
+2026-12-30T09:01:17.9268758Z + test fa14a3b121a50ae2c76156f32154b586c848d07a = fa14a3b121a50ae2c76156f32154b586c848d07a
+2026-12-30T09:01:17.9269364Z + read -r blob path
+2026-12-30T09:01:17.9271441Z ++ git hash-object data/bayernlb-2025-12-31.json
+2026-12-30T09:01:17.9284168Z + test fd013c646c49f1e967eab999407f7d4450c505b2 = fd013c646c49f1e967eab999407f7d4450c505b2
+2026-12-30T09:01:17.9284965Z + read -r blob path
+2026-12-30T09:01:17.9286757Z + node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+2026-12-30T09:01:18.3776067Z ATLAS_GRAPH 2197 3350 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+2026-12-30T09:01:18.4094174Z ##[group]Run pnpm build
+2026-12-30T09:01:18.4094400Z [36;1mpnpm build[0m
+2026-12-30T09:01:18.4094793Z shell: sh -e {0}
+2026-12-30T09:01:18.4094962Z env:
+2026-12-30T09:01:18.4095110Z   WEBKIT: 1
+2026-12-30T09:01:18.4095308Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:01:18.4095554Z ##[endgroup]
+2026-12-30T09:01:18.8107274Z $ node build.ts
+2026-12-30T09:01:19.6904984Z ##[group]Run pnpm exec playwright test all-nets.spec --project=Desktop --workers=1 --reporter=list --grep 'Jede Auswahl ist lesbar und zu bedienen: (Unmittelbar|Vermögen), Teil (12|28|35)$'
+2026-12-30T09:01:19.6905975Z [36;1mpnpm exec playwright test all-nets.spec --project=Desktop --workers=1 --reporter=list --grep 'Jede Auswahl ist lesbar und zu bedienen: (Unmittelbar|Vermögen), Teil (12|28|35)$'[0m
+2026-12-30T09:01:19.6906797Z shell: sh -e {0}
+2026-12-30T09:01:19.6906963Z env:
+2026-12-30T09:01:19.6907118Z   WEBKIT: 1
+2026-12-30T09:01:19.6907325Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:01:19.6907576Z ##[endgroup]
+2026-12-30T09:01:40.2598250Z 
+2026-12-30T09:01:40.2598837Z Running 5 tests using 1 worker
+2026-12-30T09:01:40.2607994Z 
+2026-12-30T09:02:16.7492927Z   ✘  1 [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 12 (16.8s)
+2026-12-30T09:02:52.6390469Z   ✓  2 [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 28 (16.0s)
+2026-12-30T09:03:10.0142163Z   ✓  3 [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 35 (17.4s)
+2026-12-30T09:03:29.1948583Z   ✓  4 [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Vermögen, Teil 12 (19.2s)
+2026-12-30T09:03:46.2276912Z   ✓  5 [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Vermögen, Teil 28 (17.0s)
+2026-12-30T09:03:46.3142458Z 
+2026-12-30T09:03:46.3145643Z 
+2026-12-30T09:03:46.3154288Z   1) [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 12 
+2026-12-30T09:03:46.3155498Z 
+2026-12-30T09:03:46.3172529Z     Error: expect(received).toEqual(expected) // deep equality
+2026-12-30T09:03:46.3172951Z 
+2026-12-30T09:03:46.3173099Z     - Expected  -  1
+2026-12-30T09:03:46.3173388Z     + Received  + 11
+2026-12-30T09:03:46.3173559Z 
+2026-12-30T09:03:46.3173704Z     - Array []
+2026-12-30T09:03:46.3173964Z     + Array [
+2026-12-30T09:03:46.3174298Z     +   "SVBW, direct: KGG Handwerk BW steht am Rand",
+2026-12-30T09:03:46.3174724Z     +   "SVBW, direct: KGG Handel BW steht am Rand",
+2026-12-30T09:03:46.3175265Z     +   "SVBW, direct: KGG Industrie, Verkehr, Gastgewerbe BW steht am Rand",
+2026-12-30T09:03:46.3175765Z     +   "SVBW, direct: KGG Freie Berufe BW steht am Rand",
+2026-12-30T09:03:46.3176286Z     +   "SVBW, direct: KGG Gartenbau BW steht am Rand",
+2026-12-30T09:03:46.3176893Z     +   "SVBW, direct: KGG allgemein BW steht am Rand",
+2026-12-30T09:03:46.3177495Z     +   "SVBW, direct: MBG Baden-Württemberg steht am Rand",
+2026-12-30T09:03:46.3177990Z     +   "SVBW, direct: Sparkassen-Beteiligungen BW steht am Rand",
+2026-12-30T09:03:46.3178415Z     +   "SVBW, direct: SIZ steht am Rand",
+2026-12-30T09:03:46.3178778Z     + ]
+2026-12-30T09:03:46.3178926Z 
+2026-12-30T09:03:46.3179163Z       68 |         [screen(page), view, part] as const,
+2026-12-30T09:03:46.3179573Z       69 |       );
+2026-12-30T09:03:46.3179878Z     > 70 |       expect(flaws).toEqual([]);
+2026-12-30T09:03:46.3180234Z          |                     ^
+2026-12-30T09:03:46.3180507Z       71 |     });
+2026-12-30T09:03:46.3180750Z       72 |
+2026-12-30T09:03:46.3181173Z       73 | /** The room for a way on the same screens, where a long name takes two lines. */
+2026-12-30T09:03:46.3182143Z         at /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/tests/all-nets.spec.ts:70:21
+2026-12-30T09:03:46.3182781Z 
+2026-12-30T09:03:46.3183322Z     Error Context: test-results/tests-all-nets-Jede-Auswah-f529d-edienen-Unmittelbar-Teil-12-Desktop/error-context.md
+2026-12-30T09:03:46.3183892Z 
+2026-12-30T09:03:46.3183987Z   1 failed
+2026-12-30T09:03:46.3184679Z     [Desktop] › tests/all-nets.spec.ts:60:5 › Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 12 
+2026-12-30T09:03:46.3185245Z   4 passed (2.4m)
+2026-12-30T09:03:46.3617656Z ##[error]Process completed with exit code 1.
+2026-12-30T09:03:46.3666506Z ##[group]Run git hash-object src/model.ts | diff -u /tmp/atlas-model -
+2026-12-30T09:03:46.3667164Z [36;1mgit hash-object src/model.ts | diff -u /tmp/atlas-model -[0m
+2026-12-30T09:03:46.3667619Z [36;1mwhile read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data[0m
+2026-12-30T09:03:46.3668059Z shell: sh -e {0}
+2026-12-30T09:03:46.3668217Z env:
+2026-12-30T09:03:46.3668364Z   WEBKIT: 1
+2026-12-30T09:03:46.3668561Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:03:46.3668800Z ##[endgroup]
+2026-12-30T09:03:46.4950586Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-30T09:03:46.4950894Z with:
+2026-12-30T09:03:46.4951061Z   name: proof-Desktop
+2026-12-30T09:03:46.4951240Z   path: test-results/
+2026-12-30T09:03:46.4951412Z   if-no-files-found: ignore
+2026-12-30T09:03:46.4951608Z   compression-level: 6
+2026-12-30T09:03:46.4951783Z   overwrite: false
+2026-12-30T09:03:46.4951955Z   include-hidden-files: false
+2026-12-30T09:03:46.4952141Z env:
+2026-12-30T09:03:46.4952285Z   WEBKIT: 1
+2026-12-30T09:03:46.4952476Z   PNPM_HOME: /github/home/setup-pnpm/node_modules/.bin
+2026-12-30T09:03:46.4952889Z ##[endgroup]
+2026-12-30T09:03:46.4955763Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:03:46.7113943Z With the provided path, there will be 1 file uploaded
+2026-12-30T09:03:46.7116900Z Artifact name is valid!
+2026-12-30T09:03:46.7117567Z Root directory input is valid!
+2026-12-30T09:03:47.0205328Z Beginning upload of artifact content to blob storage
+2026-12-30T09:03:47.2413065Z Uploaded bytes 3577
+2026-12-30T09:03:47.2999468Z Finished uploading artifact content to blob storage!
+2026-12-30T09:03:47.3000316Z SHA256 digest of uploaded artifact zip is 9884117946fbdb670a99814d1d18a4a8069ed69e161bfed479677f69e7c92115
+2026-12-30T09:03:47.3000995Z Finalizing artifact upload
+2026-12-30T09:03:47.8179129Z Artifact proof-Desktop.zip successfully finalized. Artifact ID 18226811521
+2026-12-30T09:03:47.8180401Z Artifact proof-Desktop has been successfully uploaded! Final size is 3577 bytes. Artifact ID is 18226811521
+2026-12-30T09:03:47.8183857Z Artifact download URL: https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/actions/runs/52716807623/artifacts/18226811521
+2026-12-30T09:03:47.8380616Z Post job cleanup.
+2026-12-30T09:03:47.8383535Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:03:48.0418997Z Pruning is unnecessary.
+2026-12-30T09:03:48.0638228Z Post job cleanup.
+2026-12-30T09:03:48.0647661Z ##[command]/usr/bin/docker exec  8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583 sh -c "cat /etc/*release | grep ^ID"
+2026-12-30T09:03:48.2278845Z [command]/usr/bin/git version
+2026-12-30T09:03:48.2313332Z git version 2.43.0
+2026-12-30T09:03:48.2350810Z Temporarily overriding HOME='/__w/_temp/ee65c553-be23-4062-a6a6-e102d49bab4c' before making global git config changes
+2026-12-30T09:03:48.2351944Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T09:03:48.2355148Z [command]/usr/bin/git config --global --add safe.directory /__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute
+2026-12-30T09:03:48.2385873Z Removing SSH command configuration
+2026-12-30T09:03:48.2391184Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T09:03:48.2424769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T09:03:48.2708758Z Removing HTTP extra header
+2026-12-30T09:03:48.2712986Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T09:03:48.2752424Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T09:03:48.3010134Z Removing includeIf entries pointing to credentials config files
+2026-12-30T09:03:48.3015027Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T09:03:48.3048298Z includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git.path
+2026-12-30T09:03:48.3055387Z includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git/worktrees/*.path
+2026-12-30T09:03:48.3056445Z includeif.gitdir:/github/workspace/.git.path
+2026-12-30T09:03:48.3057253Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T09:03:48.3060348Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git.path
+2026-12-30T09:03:48.3085573Z /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3097212Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git.path /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3141733Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git/worktrees/*.path
+2026-12-30T09:03:48.3171138Z /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3179201Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/Beteiligungsatlas-ffentliche-Fnanzinstitute/Beteiligungsatlas-ffentliche-Fnanzinstitute/.git/worktrees/*.path /__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3223143Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-30T09:03:48.3244014Z /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3250597Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3300731Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T09:03:48.3316700Z /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3323471Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config
+2026-12-30T09:03:48.3361281Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T09:03:48.3581014Z Removing credentials config '/__w/_temp/git-credentials-5723d3d2-4e72-4b8a-8b21-8a775e8f9399.config'
+2026-12-30T09:03:48.3724076Z Stop and remove container: 303a3160bc6f491998f271d56b37c7ab_mcrmicrosoftcomplaywrightv1661noblesha2566e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199_ed4012
+2026-12-30T09:03:48.3728431Z ##[command]/usr/bin/docker rm --force 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:03:48.7011114Z 8014666aae75b9bd7bef8d6c6a0a58849c68452362cb76eaf7faf0a0e4158583
+2026-12-30T09:03:48.7037211Z Remove container network: github_network_373478cde84c4101ad8017b62b60aed7
+2026-12-30T09:03:48.7040612Z ##[command]/usr/bin/docker network rm github_network_373478cde84c4101ad8017b62b60aed7
+2026-12-30T09:03:48.9252617Z github_network_373478cde84c4101ad8017b62b60aed7
+2026-12-30T09:03:48.9318949Z Cleaning up orphan processes

@@ -123,6 +123,57 @@ for (const name of ["SVB", "SVWL", "SVBW", "SGVHT", "Helaba"])
       expect(r.heading.map((x) => x.text)).toContain("15 Städte");
     }
     if (name === "SVBW") {
+      const rim = await page.evaluate(() => {
+        const p = window.atlasPicture!,
+          f = p.frame()!,
+          id = f.selection!.id;
+        const ids = [
+          ...new Set([
+            id,
+            ...f.open
+              .filter((o) => o.own)
+              .flatMap((o) => [o.line.source, o.line.target]),
+          ]),
+        ];
+        const positions = ids.map((id) => ({ id, at: p.look(id)! }));
+        const bad = positions.filter(
+          ({ at }) =>
+            at.x < 12 ||
+            at.y < 12 ||
+            at.x > f.screen.width - 12 ||
+            at.y > f.screen.height - f.screen.foot - 12,
+        );
+        const exact = positions.filter(({ id, at }) => {
+          const h = p.hit(at),
+            ref = p.referenceHit(at);
+          return (
+            !h ||
+            !("institution" in h) ||
+            h.institution !== id ||
+            !ref ||
+            !("institution" in ref) ||
+            ref.institution !== id
+          );
+        });
+        return {
+          screen: f.screen,
+          count: ids.length,
+          bad,
+          exact,
+          range: {
+            top: Math.min(...positions.map((x) => x.at.y)),
+            bottom: Math.max(...positions.map((x) => x.at.y)),
+          },
+        };
+      });
+      console.log(
+        "ATLAS_TEMPO_RIM " +
+          JSON.stringify({ project: test.info().project.name, ...rim }),
+      );
+      expect(rim.count).toBe(514);
+      expect(rim.bad).toEqual([]);
+      expect(rim.exact).toEqual([]);
+      expect(r.heading.map((x) => x.text)).toContain("9 Gesellschaften");
       const actual = await page.evaluate(() =>
         ["zv-sparkasse-pforzheim-calw", "zv-sparkasse-ulm"].map((id) => ({
           id,
