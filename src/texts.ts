@@ -114,6 +114,10 @@ export type Ground = Readonly<{
     way: boolean;
     /** Measured dense-way intermediate stars, clear of unrelated strokes. */
     lineStars?: ReadonlySet<string>;
+    denseWay?: Readonly<{
+      protectedFigures: ReadonlySet<string>;
+      opening: boolean;
+    }>;
     /** Other lines tell their figures as well. */
     figures: boolean;
   }>;
@@ -1154,6 +1158,9 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
   const lineStars = ground.net!.way && ground.net!.lineStars;
   const deferred = lineStars ? new Set<Want>() : undefined;
+  if (ground.net!.denseWay?.opening)
+    for (const want of own)
+      if (!want.size) board.take([square(want, pointRoom)]);
   // Where some go without a name, a line below says so.
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
@@ -1353,7 +1360,14 @@ function stepFigures(way: readonly Open[], board: Board) {
   // Those with the least choice come first.
   const told = way
     .filter(({ line }) => line.value)
-    .sort((a, b) => byLength(length(a), length(b)));
+    .sort((a, b) => {
+      const protectedFigures = ground.net?.denseWay?.protectedFigures;
+      return (
+        Number(!!protectedFigures?.has(b.line.id)) -
+          Number(!!protectedFigures?.has(a.line.id)) ||
+        byLength(length(a), length(b))
+      );
+    });
   /** Where they stand on their lines, the first ones as they like. */
   const placed = (told: Open[], slots?: ReadonlyMap<string, number>) => {
     const places = new Map<Line, { t: number; box: Rect }>();
@@ -1374,10 +1388,23 @@ function stepFigures(way: readonly Open[], board: Board) {
     return places;
   };
   let places = placed(told, ground.goal?.slots ?? slots);
-  for (const order of [told, [...told].reverse()]) {
+  const protectedFigures = ground.net?.denseWay?.protectedFigures;
+  const retry = protectedFigures
+    ? [
+        ...told.filter((o) => protectedFigures.has(o.line.id)).reverse(),
+        ...told.filter((o) => !protectedFigures.has(o.line.id)).reverse(),
+      ]
+    : [...told].reverse();
+  const kept = (p: ReadonlyMap<Line, unknown>) =>
+    [...p.keys()].filter((l) => protectedFigures?.has(l.id)).length;
+  for (const order of [told, retry]) {
     if (places.size === told.length) break;
     const anew = placed(order);
-    if (anew.size > places.size) places = anew;
+    if (
+      kept(anew) > kept(places) ||
+      (kept(anew) === kept(places) && anew.size > places.size)
+    )
+      places = anew;
   }
   const found: Figure[] = [];
   for (const [line, { t, box }] of places) {
