@@ -237,10 +237,8 @@ test("Unsupported modes and relationships fail explicitly, without changing the 
     },
   );
   assert.doesNotThrow(() => loadAtlas(summary).assetsNet("T"));
-  assert.throws(
-    () => loadAtlas(summary, optIn).assetsNet("T"),
-    /Zusammenfassung oder Zurechnung/,
-  );
+  // An ordinary published comparison that does not replace a path is safe.
+  assert.doesNotThrow(() => loadAtlas(summary, optIn).assetsNet("T"));
   const combined = snapshotOf([["V", "T", "1/2"]], {
     relationships: [
       member("A", "V", "2/5"),
@@ -250,10 +248,8 @@ test("Unsupported modes and relationships fail explicitly, without changing the 
     structure: { T: "vollständig" },
   });
   assert.doesNotThrow(() => loadAtlas(combined).assetsNet("T"));
-  assert.throws(
-    () => loadAtlas(combined, optIn).assetsNet("T"),
-    /Zusammenfassung oder Zurechnung/,
-  );
+  // An independent ordinary combined quote keeps its own old semantics.
+  assert.doesNotThrow(() => loadAtlas(combined, optIn).assetsNet("T"));
   assert.throws(
     () => loadAtlas(partial, optIn).assetsNet("T", ["Mitgliedschaft"]),
     /Filter nicht freigegeben/,

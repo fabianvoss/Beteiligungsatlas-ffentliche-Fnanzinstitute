@@ -910,7 +910,7 @@ export function capitalShares(
     );
   }
   /** Staged opt-in: do not claim new answers for unsupported paths. */
-  function requireSupportedNet(id: string) {
+  function requireSupportedNet(id: string, influence = false) {
     if (!endpointMode) return;
     if (hidden.length) throw Error("#190: Filter nicht freigegeben");
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
@@ -965,8 +965,9 @@ export function capitalShares(
     if (
       [...scope].some(
         (at) =>
-          profile(at).structure.groups.length ||
-          holdings(at).some((r) => combined(r)),
+          (influence || profile(at).kind === "Verband") &&
+          (profile(at).structure.groups.length ||
+            holdings(at).some((r) => combined(r))),
       )
     )
       throw Error("#190: Zusammenfassung oder Zurechnung nicht freigegeben");
@@ -1224,6 +1225,52 @@ export function capitalShares(
           !!endpointMode?.cycles,
         ).calculate
       : calculate;
+    // Prove ordinary combined/group results unchanged by the association-row
+    // filter, using the same solver, hard ends and cycle setting. No second
+    // calculation model or inferred allocation; compare exact provenance too.
+    const comparison = (hard: Set<string>) =>
+      capitalShares(
+        connections,
+        profile,
+        hidden,
+        hard,
+        undefined,
+        undefined,
+        !!endpointMode?.cycles,
+      ).calculate;
+    const beforeUp = partition ? comparison(partition.hard) : undefined;
+    const beforeDown = partition ? comparison(new Set()) : undefined;
+    const hasComplex = (result: ReturnType<typeof calculate>) =>
+      result.summaries.length > 0 ||
+      result.paths.some(
+        (p) => p.replaced || p.contained || p.steps.some((s) => s.combined),
+      );
+    const exact = (result: ReturnType<typeof calculate>) =>
+      JSON.stringify(result, (_key, value) =>
+        typeof value === "bigint" ? `${value}n` : value,
+      );
+    function verifyComplex(
+      after: ReturnType<typeof calculate>,
+      before: ReturnType<typeof calculate>,
+      residual = false,
+    ) {
+      if (!hasComplex(after) && !hasComplex(before)) return;
+      if (
+        residual &&
+        [after, before].some(
+          (result) =>
+            result.paths.some((p) => p.steps.some((s) => s.combined)) ||
+            result.summaries.some((s) => s.use === "ersetzt Einzelanteile"),
+        )
+      )
+        throw Error(
+          "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben",
+        );
+      if (exact(after) !== exact(before))
+        throw Error(
+          "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben",
+        );
+    }
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
@@ -1238,6 +1285,25 @@ export function capitalShares(
           [],
           !!(factor && endpointMode?.cycles),
         );
+        if (beforeUp) {
+          const baseline = beforeUp(
+            source,
+            id,
+            [],
+            !!(factor && endpointMode?.cycles),
+          );
+          verifyComplex(measured, baseline, !!factor);
+          // A hard endpoint itself can hide the alternate leg of an overlapping
+          // combined quote. Compare the uncut graph as well; do not make a
+          // formerly overlapping figure definite by distributing its owners.
+          const uncut = beforeDown!(
+            source,
+            id,
+            [],
+            !!(factor && endpointMode?.cycles),
+          );
+          verifyComplex(baseline, uncut, !!factor);
+        }
         return factor ? scaleResult(measured, factor) : measured;
       }),
       endpointMode?.cycles && partition
@@ -1347,6 +1413,7 @@ export function capitalShares(
         .filter((other) => !isLink(other))
         .map((target) => {
           const reachedShare = downwards(id, target);
+          if (beforeDown) verifyComplex(reachedShare, beforeDown(id, target));
           // An unproved association path does not get its own holding line,
           // but cannot make a second, known path a complete economic interest.
           const all = partition ? calculate(id, target) : reachedShare;
@@ -1397,7 +1464,7 @@ export function capitalShares(
         // only acyclic control. Do not equate their current opt-in scopes.
         if (endpointMode.cycles)
           throw Error("#190: Einfluss bei Kreis-Opt-in nicht freigegeben");
-        requireSupportedNet(id);
+        requireSupportedNet(id, true);
       },
       associationResidual(id: string) {
         const residual = partitionOf(id)?.residual;
