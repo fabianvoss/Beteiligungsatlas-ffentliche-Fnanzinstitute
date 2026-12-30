@@ -347,3 +347,108 @@ test("Ein unberührter berechneter Ansichtswechsel trägt die genaue Öffnung du
   set(assets); // direct bypass still opens the measured cloud.
   assert.ok(picture.look(focus)!.y > 0.65 * (545 - 28));
 });
+
+test("Die zweite tatsächliche Fußnote eines unberührten berechneten Netzes öffnet erst dann die gemessene Wolke", (t) => {
+  const queue: (() => void)[] = [];
+  let now = performance.now();
+  t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
+    queue.push(f);
+    return 1;
+  }) as typeof setTimeout);
+  t.mock.method(globalThis, "clearTimeout", noop);
+  Object.assign(globalThis, {
+    document: {
+      createElement: surface,
+      fonts: Object.assign(new EventTarget(), {
+        check: () => true,
+        load: () => Promise.resolve([]),
+      }),
+    },
+    window: globalThis,
+    matchMedia: () => ({ matches: true }),
+    requestAnimationFrame: (f: FrameRequestCallback) => {
+      queue.push(() => f((now += 100)));
+      return 1;
+    },
+    cancelAnimationFrame: noop,
+    Path2D: class {
+      moveTo = noop;
+      lineTo = noop;
+      arc = noop;
+      closePath = noop;
+      rect = noop;
+    },
+  });
+  const flush = () => {
+    for (let i = 0; queue.length; i++) {
+      assert.ok(i < 100);
+      queue.shift()!();
+    }
+  };
+  const focus = "Verband";
+  const members = Array.from(
+    { length: 81 },
+    (_, i) => "Kommune mit einem langen Namen " + i,
+  );
+  const stock = graph(
+    [focus, ...members],
+    members.map((id) => [id, focus]),
+  );
+  const recorded = recordedLines(stock);
+  let scene!: Scene;
+  const picture = new Picture(surface(), surface(), stock, {
+    moving: noop,
+    rest: (s) => (scene = s),
+    focused: noop,
+  });
+  t.after(() => picture.destroy());
+  picture.resize(393, 578, 1);
+  flush();
+  const direct = { recorded, own: recorded.slice(0, 3), focus, foot: 0 };
+  const influence = {
+    recorded,
+    own: recorded,
+    focus,
+    calculated: true,
+    foot: 28,
+  };
+  const twoNotes = { ...influence, foot: 56 };
+  const set = (shown: typeof direct, aim: "opening" | "here" = "here") => {
+    picture.show(shown, aim);
+    flush();
+  };
+  const atCenter = () => picture.look(focus)!.y;
+  set(direct, "opening");
+  const opening = atCenter();
+  set(influence);
+  assert.ok(!scene.headings?.length);
+  assert.ok(Math.abs(atCenter() - opening) < 1e-6);
+  set(twoNotes);
+  assert.ok(scene.headings?.length);
+  assert.ok(
+    atCenter() > 0.65 * (578 - 56),
+    `Measured opening was ${atCenter()}`,
+  );
+  for (const id of [focus, ...members]) {
+    const p = picture.look(id)!;
+    assert.ok(p.x >= 0 && p.x <= 393 && p.y >= 0 && p.y <= 522, id);
+    assert.deepEqual(picture.hit(p), { institution: id });
+  }
+  set(direct, "opening");
+  set(influence);
+  const at = picture.look(focus)!;
+  picture.move(1, at, { x: at.x, y: at.y + 14 });
+  flush();
+  const moved = atCenter();
+  set(twoNotes);
+  assert.ok(Math.abs(atCenter() - moved) < 1e-6);
+  set(direct, "opening");
+  set(influence);
+  picture.hold(true);
+  const held = atCenter();
+  set(twoNotes);
+  assert.ok(Math.abs(atCenter() - held) < 1e-6);
+  picture.hold(false);
+  flush();
+  assert.ok(Math.abs(atCenter() - held) < 1e-6);
+});

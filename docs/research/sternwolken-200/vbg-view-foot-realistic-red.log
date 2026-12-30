@@ -1,0 +1,32 @@
+✔ Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen (676.291621ms)
+✔ Gleiche Auswahl wechselt bei Fußnotenhöhe auch ohne Resize und wartet auf die unverschobene Hand (207.161327ms)
+✔ Ein unberührter berechneter Ansichtswechsel trägt die genaue Öffnung durch einen gewöhnlichen Zwischenschritt (757.837877ms)
+✖ Die zweite tatsächliche Fußnote eines unberührten berechneten Netzes öffnet erst dann die gemessene Wolke (126.72886ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2744.672847
+
+✖ failing tests:
+
+test at tests/cloud-picture.test.ts:351:1
+✖ Die zweite tatsächliche Fußnote eines unberührten berechneten Netzes öffnet erst dann die gemessene Wolke (126.72886ms)
+  AssertionError [ERR_ASSERTION]: Measured opening was 289
+      at TestContext.<anonymous> (file:///workspace/scratch/de6e2b28b163/atlas-199-render/tests/cloud-picture.test.ts:428:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,12 @@
+✔ Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen (629.762761ms)
+✔ Gleiche Auswahl wechselt bei Fußnotenhöhe auch ohne Resize und wartet auf die unverschobene Hand (215.932861ms)
+✔ Ein unberührter berechneter Ansichtswechsel trägt die genaue Öffnung durch einen gewöhnlichen Zwischenschritt (773.189263ms)
+✔ Die zweite tatsächliche Fußnote eines unberührten berechneten Netzes öffnet erst dann die gemessene Wolke (180.430055ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2586.006201

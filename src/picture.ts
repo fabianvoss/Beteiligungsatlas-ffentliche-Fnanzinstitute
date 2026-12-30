@@ -382,8 +382,15 @@ export class Picture {
       // and its cache if the new one still has no clouds.
       if (before?.net && !before.net.way && screen.foot !== this.foot) {
         this.rebuild(before.net);
-        if (this.selection !== before.net)
-          this.reframeCloud(before, cameraBefore);
+        if (
+          this.selection !== before.net &&
+          !this.reframeCloud(before, cameraBefore) &&
+          !before.net.clouds &&
+          this.selection?.clouds &&
+          !this.held &&
+          this.viewOpening
+        )
+          this.reframeCloud(this.viewOpening.before, this.viewOpening.at);
       }
       if (this.selection?.clouds) this.viewOpening = undefined;
       return this.draw();
