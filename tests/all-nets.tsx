@@ -764,7 +764,12 @@ async function open({ width, height, count }: Survey) {
             rest(() => picture.move(0.8, middle));
         };
         out();
-        const spots = starOf(id, 9);
+        let spots = starOf(id, 9);
+        if (selected && !spots.length) {
+          // A narrow hit can fall between coarse samples at this same camera.
+          spots = starOf(id, 3);
+          if (!spots.length) spots = starOf(id, 1);
+        }
         let exercised = false;
         let reason = "no exact hit after zooming out";
         // In a crowd it cannot be hit. The first and the last are at its edge.

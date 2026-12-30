@@ -198,17 +198,19 @@ for (const view of ["direct", "influence", "assets"] as const) {
     }
   }
 }
-test("Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei drei Tempi", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  const found = await page.evaluate(
-    async ({ size, ids }) =>
-      (await window.openMap(size)).left(ids, [16, 90, 400]),
-    { size: screen(page), ids: manifest.skyIds },
-  );
-  expect(found).toEqual([]);
-});
+for (const pace of [16, 90, 400]) {
+  test(`Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei ${pace} ms`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const found = await page.evaluate(
+      async ({ size, ids, pace }) =>
+        (await window.openMap(size)).left(ids, [pace]),
+      { size: screen(page), ids: manifest.skyIds, pace },
+    );
+    expect(found).toEqual([]);
+  });
+}
 for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
     page,
