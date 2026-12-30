@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, reference } from "../src/model.ts";
+import { loadAtlas } from "../src/atlas.ts";
+import { snapshotOf, evidence } from "./example.ts";
 
 /** Anteil am Stammkapital des SVN zum 31.12.2025 in Basispunkten. */
 const quotes: Record<string, number> = {
@@ -133,20 +135,119 @@ test("Beim SVN stehen seine Sparkassen, nicht deren Kommunen", () => {
   );
   for (const s of owners)
     assert.equal(s.share.total.bp, quotes[s.source] ?? null, s.source);
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  assert.deepEqual(atlas.capitalNet("svn").skipped.above, []);
+  assert.deepEqual(
+    atlas.capitalNet("svn").skipped.below.sort(),
+    expectedBelow(atlas, "svn").skipped,
+  );
   assert.equal(totals("svn")["svn > nordlb"], 888);
 });
 
-/** Where the SVN itself holds capital, the only places the net shows behind it. */
-const holdings = [
-  "lbs-nordwest",
-  "nordlb",
-  "oevb-leben",
-  "oevb-sach",
-  "oldenburgische-landesbrandkasse",
-  "ostfriesische-brandkasse",
-  "provinzial-leben-hannover",
-];
+/** Independently classify the recorded paths under ADR-0007. The graph supplies
+ * edges; neither capitalNet nor capitalShare supplies the expected result. */
+function expectedBelow(stock: typeof atlas, origin: string) {
+  const { institutions } = stock.graph;
+  const relationships = stock.graph.relationships.map((r) =>
+    stock.relationship(r.id),
+  );
+  const outgoing = (id: string) =>
+    relationships
+      .filter(
+        (r) =>
+          r.source === id &&
+          (r.kinds.includes("Kapitalbeteiligung") ||
+            r.associationShare !== undefined ||
+            (r.soleHolder &&
+              !relationships.some(
+                (other) =>
+                  other.target === r.target &&
+                  other.kinds.includes("Kapitalbeteiligung"),
+              ))),
+      )
+      .map((r) => r.target);
+  const regional = (id: string) => {
+    const n = institutions.find((n) => n.id === id)!;
+    return n.kind === "Verband" && n.type !== "Sparkassenzweckverband";
+  };
+  function link(id: string) {
+    const n = institutions.find((n) => n.id === id)!;
+    if (
+      (n.kind !== "Gesellschaft" && n.type !== "Sparkassenzweckverband") ||
+      !outgoing(id).length
+    )
+      return false;
+    // A company in a circle is an endpoint, not an omitted intermediate.
+    const seen = new Set(outgoing(id));
+    for (const other of seen) {
+      if (other === id) return false;
+      outgoing(other).forEach((next) => seen.add(next));
+    }
+    return true;
+  }
+  const targets = new Set<string>();
+  const skipped = new Set<string>();
+  function visit(path: string[]) {
+    const last = path.at(-1)!;
+    if (path.length > 1) (link(last) ? skipped : targets).add(last);
+    // Behind a non-origin Regionalverband, only its own stakes (including
+    // those through omitted companies) are visible.
+    const regionalIndex = path.findIndex((id, i) => i > 0 && regional(id));
+    if (
+      regionalIndex >= 0 &&
+      path.slice(regionalIndex + 1).some((id) => !link(id))
+    )
+      return;
+    for (const next of outgoing(last))
+      if (!path.includes(next)) visit([...path, next]);
+  }
+  visit([origin]);
+  return { targets: [...targets].sort(), skipped: [...skipped].sort() };
+}
+
+// A complete small worked example retains the exact inclusion/exclusion
+// contract independently of subsequent research in the live data.
+const exampleStock = loadAtlas(
+  snapshotOf(
+    [
+      ["Kommune", "Sparkasse", "100"],
+      ["Sparkasse", "Verband", "10"],
+      ["Verband", "Bank", "50"],
+      ["Bank", "Enkel", "100"],
+      ["Verband", "Holding", "20"],
+      ["Holding", "Versicherer", "50"],
+      ["Sparkasse", "Eigene Tochter", "30"],
+    ],
+    {
+      institution: {
+        Kommune: { kind: "Kommune" },
+        Sparkasse: { kind: "Bank" },
+        Verband: { kind: "Verband" },
+        Bank: { kind: "Bank" },
+        Versicherer: { kind: "Versicherer" },
+      },
+      relationships: [
+        {
+          id: "Verband-Mitgliedschaft",
+          source: "Versicherer",
+          target: "Mitgliedschaft",
+          role: { value: "Mitgliedschaft", evidence },
+        },
+      ],
+    },
+  ),
+);
+const exampleTargets = (id: string) =>
+  exampleStock
+    .capitalNet(id)
+    .stakes.filter((s) => s.source === id)
+    .map((s) => s.target)
+    .sort();
+const exampleHoldings = [
+  "Bank",
+  "Eigene Tochter",
+  "Verband",
+  "Versicherer",
+].sort();
 const targets = (id: string) =>
   atlas
     .capitalNet(id)
@@ -165,12 +266,13 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
     167,
   );
   assert.equal(net["sparkasse-hannover > ostfriesische-brandkasse"], 417);
-  assert.deepEqual(targets("sparkasse-hannover"), [...holdings, "svn"].sort());
-  // The value counts every way behind the SVN, also over the NORD/LB.
-  assert.equal(
-    net["sparkasse-hannover > lbs-nordwest"],
-    atlas.capitalShare("sparkasse-hannover", "lbs-nordwest").total.bp,
+  assert.deepEqual(
+    targets("sparkasse-hannover"),
+    expectedBelow(atlas, "sparkasse-hannover").targets,
   );
+  assert.deepEqual(exampleTargets("Sparkasse"), exampleHoldings);
+  // The value counts every way behind the SVN, also over the NORD/LB.
+  assert.equal(net["sparkasse-hannover > lbs-nordwest"], 262);
 });
 
 test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
@@ -180,13 +282,11 @@ test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
   assert.equal(net["landkreis-osnabrueck > nordlb"], 51);
   assert.deepEqual(
     targets("landkreis-osnabrueck"),
-    [
-      ...holdings,
-      "svn",
-      "kreissparkasse-bersenbrueck",
-      "kreissparkasse-melle",
-      "sparkasse-osnabrueck",
-    ].sort(),
+    expectedBelow(atlas, "landkreis-osnabrueck").targets,
+  );
+  assert.deepEqual(
+    exampleTargets("Kommune"),
+    [...exampleHoldings, "Sparkasse"].sort(),
   );
 });
 
@@ -194,12 +294,40 @@ test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () =
   const listed = atlas
     .capitalChains("sparkasse-hannover")
     .investments.map((p) => p.id);
-  for (const id of ["voev-rueck", "deutsche-rueck", "nordlb-luxembourg"]) {
+  for (const id of ["deutsche-rueck", "nordlb-luxembourg"]) {
     assert.ok(!targets("sparkasse-hannover").includes(id), id);
     assert.ok(listed.includes(id), id);
+    assert.ok(targets("svn").includes(id), id);
   }
-  // The SVN's own net is unchanged.
-  assert.ok(targets("svn").includes("voev-rueck"));
+  // The uncalled VöV nominal amounts may be recorded only as membership.
+  // Follow the documented role, not the mere existence of a nominal amount.
+  const voev = atlas.graph.relationships.find(
+    (r) =>
+      r.source === "provinzial-leben-hannover" && r.target === "voev-rueck",
+  )!;
+  assert.ok(voev);
+  const hasCapital = voev.kinds.includes("Kapitalbeteiligung");
+  assert.ok(!targets("sparkasse-hannover").includes("voev-rueck"));
+  assert.equal(listed.includes("voev-rueck"), hasCapital);
+  assert.equal(targets("svn").includes("voev-rueck"), hasCapital);
+  assert.deepEqual(
+    exampleTargets("Verband"),
+    ["Bank", "Enkel", "Versicherer"].sort(),
+  );
+  assert.deepEqual(exampleStock.capitalNet("Verband").skipped, {
+    above: [],
+    below: ["Holding"],
+  });
+  assert.ok(
+    exampleStock
+      .capitalChains("Sparkasse")
+      .investments.some((p) => p.id === "Enkel"),
+  );
+  assert.ok(
+    !exampleStock
+      .capitalChains("Sparkasse")
+      .investments.some((p) => p.id === "Mitgliedschaft"),
+  );
 });
 
 test("Von der Kommune über Zweckverband, Sparkasse und SVN bis zur NORD/LB", () => {

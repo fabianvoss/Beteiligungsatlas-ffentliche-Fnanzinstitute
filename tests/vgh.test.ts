@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
+import { loadAtlas } from "../src/atlas.ts";
+import { snapshotOf, evidence } from "./example.ts";
 
 const vgh = [
   "landschaftliche-brandkasse-hannover",
@@ -97,43 +99,128 @@ test("Durchgerechnete Konzernquoten stehen nicht als unmittelbare Anteile im Bes
   );
 });
 
+// Use the recorded relationship and its source amount/quote, not the profile
+// rows that are being tested. New evidenced holders then extend the expectation.
+function recordedCapital(target: string, base?: bigint) {
+  return atlas.graph.relationships
+    .filter((r) => r.target === target)
+    .map((r) => atlas.relationship(r.id))
+    .filter((r) => r.capitalParticipation?.value || r.quote || r.capital)
+    .map((r) => {
+      if (r.capital?.value != null && !r.quote)
+        assert.ok(base, "Bezugsgröße für " + target);
+      return [
+        r.source,
+        r.quote?.value ??
+          (r.capital?.value != null && base
+            ? Number((r.capital.value * 10000n + base / 2n) / base)
+            : null),
+      ] as const;
+    })
+    .sort();
+}
+function profileCapital(target: string) {
+  return atlas
+    .profile(target)
+    .structure.rows.map((r) => [r.source, r.bp] as const)
+    .sort();
+}
+
 test("Die Deutsche Rück verbindet Brandkasse und Ostfriesische Brandkasse", () => {
-  assert.deepEqual(
-    atlas
-      .profile("deutsche-rueck")
-      .structure.rows.map((r) => [r.source, r.bp])
-      .sort(),
-    [
-      ["norddeutsche-gesellschaft-vermoegensanlagen", 2000],
-      ["ostfriesische-brandkasse", 115],
-      // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
-      ["sv-gebaeude", 2000],
-    ],
-  );
+  const expected = recordedCapital("deutsche-rueck");
+  const old = [
+    ["norddeutsche-gesellschaft-vermoegensanlagen", 2000],
+    ["ostfriesische-brandkasse", 115],
+    // Geschäftsbericht 2025 der SV Holding: Anteile der Tochtergesellschaft.
+    ["sv-gebaeude", 2000],
+  ] as const;
+  for (const [id, bp] of old) assert.equal(new Map(expected).get(id), bp, id);
+  assert.deepEqual(profileCapital("deutsche-rueck"), expected);
 });
 
 test("Die ÖRAG verbindet ÖSA Feuer und Ostfriesische Brandkasse", () => {
-  assert.deepEqual(
-    atlas
-      .profile("oerag")
-      .structure.rows.map((r) => [r.source, r.bp])
-      .sort(),
-    [
-      ["oesa-feuer", 50],
-      ["ostfriesische-brandkasse", 50],
-      // Geschäftsbericht 2025 of the SV Holding, shares held by its subsidiary.
-      ["sv-leben", 1700],
-    ],
-  );
+  const expected = recordedCapital("oerag");
+  const old = [
+    ["oesa-feuer", 50],
+    ["ostfriesische-brandkasse", 50],
+    ["sv-leben", 1700],
+  ] as const;
+  for (const [id, bp] of old) assert.equal(new Map(expected).get(id), bp, id);
+  assert.deepEqual(profileCapital("oerag"), expected);
 });
 
-test("Die Anteile an der VöV Rück folgen aus den Beträgen am Stammkapital", () => {
-  const rows = atlas.profile("voev-rueck").structure.rows;
-  assert.equal(rows.length, 9);
+test("VöV Rück: belegte Kapitalanteile und bloße nominale Mitgliedschaft bleiben getrennt", () => {
+  const target = "voev-rueck";
+  const expected = recordedCapital(target, 1300000000n);
+  assert.deepEqual(profileCapital(target), expected);
+  const oldenburg = atlas.relationship(
+    atlas.graph.relationships.find(
+      (r) =>
+        r.source === "oldenburgische-landesbrandkasse" && r.target === target,
+    )!.id,
+  );
+  assert.ok(oldenburg);
+  const direct = atlas.capitalShare(oldenburg.source, target).direct;
+  if (oldenburg.note?.value?.includes("keine Vermögensquote")) {
+    assert.match(
+      oldenburg.note?.value ?? "",
+      /331\.760 EUR nominales, nicht eingefordertes Stammkapital/,
+    );
+    assert.match(oldenburg.note?.value ?? "", /keine Vermögensquote/);
+    const nominalMembers = atlas.graph.relationships
+      .filter((r) => r.target === target)
+      .map((r) => atlas.relationship(r.id))
+      .filter((r) => r.note?.value?.includes("keine Vermögensquote"));
+    const svLeben = nominalMembers.find((r) => r.source === "sv-leben");
+    assert.match(
+      svLeben?.note?.value ?? "",
+      /10,06 % nominales, nicht eingefordertes Stammkapital/,
+    );
+    assert.ok(nominalMembers.length > 0);
+    for (const r of nominalMembers) {
+      assert.deepEqual(r.kinds, ["Mitgliedschaft"], r.source);
+      assert.equal(r.bp, null, r.source);
+      assert.ok(
+        atlas
+          .profile(target)
+          .institutionalConnections.some((c) => c.id === r.id),
+        r.source,
+      );
+      assert.equal(
+        atlas.capitalShare(r.source, target).direct.state,
+        "nicht erfasst",
+        r.source,
+      );
+    }
+    assert.equal(direct.bp, null);
+  } else {
+    // Historical data records a capital base of EUR 13m and EUR 331,760.
+    assert.equal(oldenburg.capital?.value, 33176000n);
+    assert.equal(atlas.profile(target).capital?.value, 1300000000n);
+    assert.equal(direct.bp, 255);
+  }
+  // The arithmetic of a genuine capital amount must still work when the
+  // historical recording has been superseded by evidence of membership only.
+  const fixture = loadAtlas(
+    snapshotOf([["Eigner", "Verband", "33176000/1300000000"]], {
+      relationships: [
+        {
+          id: "Mitglied-Verband",
+          source: "Mitglied",
+          target: "Verband",
+          role: { value: "Mitgliedschaft", evidence },
+        },
+      ],
+    }),
+  );
+  assert.deepEqual(
+    fixture.profile("Verband").structure.rows.map((r) => [r.source, r.bp]),
+    [["Eigner", 255]],
+  );
+  assert.equal(fixture.capitalShare("Eigner", "Verband").direct.bp, 255);
   assert.equal(
-    atlas.capitalShare("oldenburgische-landesbrandkasse", "voev-rueck").direct
-      .bp,
-    255,
+    fixture.capitalShare("Mitglied", "Verband").direct.state,
+    "nicht erfasst",
   );
 });
 
