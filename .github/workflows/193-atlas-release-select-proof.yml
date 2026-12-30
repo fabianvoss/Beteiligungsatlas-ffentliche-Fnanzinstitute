@@ -1,0 +1,118 @@
+name: "#193: Atlas hubs and release paths (isolated exact proof)"
+on:
+  push:
+    branches: [dot/193-atlas-release-select-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [main, insurer, combined]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = 09bf199d6527e219deb59755626bfa4c318e9635
+          test "$(git rev-parse 09bf199d6527e219deb59755626bfa4c318e9635^{tree})" = 7260fcddbeade8c6a7735f7a8a2b99bdb552ace1
+          git diff --exit-code 09bf199d6527e219deb59755626bfa4c318e9635 HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Native targeted run and independent controls
+        env:
+          STOCK: ${{ matrix.stock }}
+        run: |
+          set -e
+          out="$RUNNER_TEMP/fixture-evidence"
+          mkdir -p "$out"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          case "$STOCK" in
+            main)
+              ref=09bf199d6527e219deb59755626bfa4c318e9635
+              expected=8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4 ;;
+            insurer)
+              ref=3d70ad6fc6a36c0d6090c9e156b0cf6d42e78f93
+              expected=b42351ce2d4d43a90fd82898eac77abefb5518cc1e592e09f83e6e83fe5ccaec ;;
+            combined)
+              ref=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+              expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe ;;
+            *) exit 1 ;;
+          esac
+          if test "$STOCK" != main; then
+            git fetch --depth=1 origin "$ref"
+            git checkout "$ref" -- data src/model.ts
+          fi
+          test "$(digest)" = "$expected"
+          pnpm typecheck
+          pnpm build
+          set +e
+          pnpm exec playwright test tests/atlas.spec.ts tests/release.spec.ts --project=Desktop --project=Mobil --grep 'Aus der Nähe sind alle gleich groß|release.spec.ts.*(Fokus|Weg|Auch in der Bewegung|Eine unterbrochene Gesamtansicht)' --list > "$out/titles.log" 2>&1
+          list_status=$?
+          cat "$out/titles.log"
+          if test "$list_status" != 0 || ! grep -Fq 'Total: 44 tests in 2 files' "$out/titles.log"; then exit 1; fi
+          pnpm exec playwright test tests/atlas.spec.ts tests/release.spec.ts --project=Desktop --project=Mobil --grep 'Aus der Nähe sind alle gleich groß|release.spec.ts.*(Fokus|Weg|Auch in der Bewegung|Eine unterbrochene Gesamtansicht)' --workers=2 --retries=0 --reporter=list > "$out/native.log" 2>&1
+          native=$?
+          cat "$out/native.log"
+          python3 - "$out" <<'PYM'
+          import pathlib,re,subprocess,sys
+          out=pathlib.Path(sys.argv[1])
+          cases=[
+            ("hub-name", "atlas", "Aus der Nähe sind alle gleich groß", "  const hubs = await named.evaluateAll", '  await named.first().evaluate(el => el.setAttribute("aria-label", "Fehlerhafter Knoten"));', 'toContain(atlas.profile(id).short)'),
+            ("hub-order", "atlas", "Aus der Nähe sind alle gleich groß", "  const hubs = await named.evaluateAll", '  await named.evaluateAll(all => { const a=all[0].getAttribute("aria-label")!, b=all[1].getAttribute("aria-label")!; all[0].setAttribute("aria-label",b);all[1].setAttribute("aria-label",a); });', 'toBe(atlas.profile(largest.id).short)'),
+            ("release-missing", "release", "Zur Startansicht aus einem Weg mit normaler Bewegung", "  await way.isOpen(page);\n  await page.getByRole(\"button\", { name: /zur Startansicht$/ }).click();", '  await onWay(page).first().evaluate(el=>el.remove());', 'toEqual(members)'),
+            ("release-wrong", "release", "Zur Startansicht aus einem Weg mit normaler Bewegung", "  await way.isOpen(page);\n  await page.getByRole(\"button\", { name: /zur Startansicht$/ }).click();", '  await onWay(page).first().evaluate(el=>el.setAttribute("aria-label","Fehlerhafte Station"));', 'toEqual(members)'),
+            ("saar-missing", "release", "An einer anderen Institution des Wegs", "  await expectWayMembers(page, route.members);", '  await onWay(page).first().evaluate(el=>el.remove());', 'toEqual(members)'),
+            ("saar-wrong", "release", "An einer anderen Institution des Wegs", "  await expectWayMembers(page, route.members);", '  await onWay(page).first().evaluate(el=>el.setAttribute("aria-label","Fehlerhafte Station"));', 'toEqual(members)'),
+            ("lit-whole", "release", "Weg Halb herausgezoomt und an der ausgewählten Institution heran", '        expect(await isWhole(page, before)).toBe(true);', '        await onWay(page).first().evaluate(el=>el.remove());', 'expect(await isWhole(page, before)).toBe(true)'),
+            ("lit-after", "release", "Weg Ein wenig heraus und wieder heran löst nichts", '      const after = await places(page);\n      for (const name of await lit())', '      await onWay(page).first().evaluate(el=>el.remove());', 'expect(after.has(name)).toBe(true)'),
+          ]
+          failed=False
+          for id,file,title,anchor,mutation,marker in cases:
+              path=pathlib.Path('tests')/(file+'.spec.ts')
+              baseline=path.read_text()
+              assert baseline.count(anchor)==1,(id,anchor)
+              try:
+                  path.write_text(baseline.replace(anchor,mutation+'\n'+anchor,1))
+                  run=subprocess.run(['pnpm','exec','playwright','test',str(path),'--project=Desktop','--grep',re.escape(title),'--workers=1','--retries=0','--reporter=list'],capture_output=True,text=True,timeout=100)
+                  log=run.stdout+run.stderr
+                  (out/f'mutant-{id}.log').write_text(log)
+                  matched=run.returncode!=0 and '1 failed' in log and marker in log
+                  print('MUTANT',id,'REJECTED' if matched else 'UNPROVEN',flush=True)
+                  if not matched: print(log,flush=True)
+                  failed|=not matched
+              finally:
+                  path.write_text(baseline)
+          sys.exit(int(failed))
+          PYM
+          mutation=$?
+          set -e
+          git diff --exit-code 09bf199d6527e219deb59755626bfa4c318e9635 -- tests
+          test "$(digest)" = "$expected"
+          set +e
+          node --test tests/stock.test.ts > "$out/stock.log" 2>&1
+          stock=$?
+          cat "$out/stock.log"
+          set -e
+          test "$(digest)" = "$expected"
+          git diff --exit-code "$ref" -- data src/model.ts
+          git restore --source=09bf199d6527e219deb59755626bfa4c318e9635 --staged --worktree data src/model.ts
+          git diff --exit-code 09bf199d6527e219deb59755626bfa4c318e9635 -- src data tests
+          echo "NATIVE_STATUS=$native STOCK_STATUS=$stock MUTATION_STATUS=$mutation"
+          test "$native" = 0 && test "$stock" = 0 && test "$mutation" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas-release-select-193-${{ matrix.stock }}
+          path: ${{ runner.temp }}/fixture-evidence
+          if-no-files-found: warn
