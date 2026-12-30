@@ -1,0 +1,130 @@
+{
+  "defaultProof": {
+    "institutions": 1093,
+    "relationships": 1402,
+    "count": 3279,
+    "changes": [],
+    "oldDigest": "37d7bc16a99d9048b700de83c8862ceaba074f6b23a6608acddb7dde26badbea"
+  },
+  "assetProof": {
+    "accepted": 24,
+    "changedGuards": [
+      {
+        "id": "nordlb",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      }
+    ]
+  },
+  "influenceProof": {
+    "accepted": 24,
+    "changedGuards": [
+      {
+        "id": "nordlb",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      }
+    ]
+  },
+  "trustProof": "exact canonical prior JSON",
+  "cycleProof": {
+    "accepted": 0,
+    "changedGuards": [
+      {
+        "id": "frankfurter-sparkasse",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      },
+      {
+        "id": "helaba",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      },
+      {
+        "id": "sgvht",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      },
+      {
+        "id": "nordlb",
+        "before": "#190: Treuhand nicht freigegeben",
+        "after": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+      }
+    ]
+  },
+  "cycleSimpleAccepted": 24,
+  "combined": [
+    {
+      "id": "helaba",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sgvht",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "frankfurter-sparkasse",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sgvsh",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-suedholstein",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "nordlb",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "lbbw",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkassenstuetzungsfonds",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "alpha",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "gamma",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sicherungsreserve",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "beta",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "delta",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "mv",
+      "accepted": true,
+      "owners": 0,
+      "holdings": 0,
+      "supported": 0
+    },
+    {
+      "id": "lfi-mv",
+      "accepted": true,
+      "owners": 0,
+      "holdings": 0,
+      "supported": 0
+    }
+  ],
+  "stock": {
+    "ref": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+    "graphHash": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+    "institutions": 2197,
+    "relationships": 3350
+  }
+}

@@ -200,19 +200,25 @@ test("Unsupported modes and relationships fail explicitly, without changing the 
     () => loadAtlas(loop, optIn).assetsNet("G"),
     /Kreis nicht freigegeben/,
   );
-  const trust = snapshotOf([["V", "T", "1/1"]], {
-    relationships: [
-      member("A", "V", "2/5"),
-      {
-        id: "P-A",
-        source: "P",
-        target: "A",
-        role: { value: "Treuhand", evidence },
-      },
+  const trust = snapshotOf(
+    [
+      ["V", "T", "1/1"],
+      ["Q", "P", "1/1"],
     ],
-    institution: { V: { kind: "Verband" } },
-    structure: { T: "vollständig" },
-  });
+    {
+      relationships: [
+        member("A", "V", "2/5"),
+        {
+          id: "P-A",
+          source: "P",
+          target: "A",
+          role: { value: "Treuhand", evidence },
+        },
+      ],
+      institution: { V: { kind: "Verband" } },
+      structure: { T: "vollständig" },
+    },
+  );
   assert.doesNotThrow(() => loadAtlas(trust).assetsNet("T"));
   assert.throws(
     () => loadAtlas(trust, optIn).assetsNet("T"),
