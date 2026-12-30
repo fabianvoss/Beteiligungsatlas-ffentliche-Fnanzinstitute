@@ -1,0 +1,166 @@
+name: Dense way exact full-stock browser proof (never merge)
+on:
+  push:
+    branches: [dot/verify-192-compact]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=ecacb9a2a36eebd420f5f71013d96fa814648761
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 89567900c4a27c618f06dfa49f73491836be48d9
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Insert targeted observations in temporary runner test source
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from "node:fs";
+          import assert from "node:assert/strict";
+          const path="tests/all-nets.tsx";
+          let source=readFileSync(path,"utf8");
+          const start=source.indexOf("    ways(\n"),end=source.indexOf("    /**\n     * Zooms out of a way",start);
+          assert.ok(start>=0&&end>start);
+          let body=source.slice(start,end);
+          const substitutions=[
+          ["      result: { foot: number; sentence: number },\n    ) {","      result: { foot: number; sentence: number },\n      only?: {source:string;target:string},\n    ) {"],
+          ["      const found: string[] = [];","      const found: string[] = []; const observations: unknown[]=[];"],
+          ["          if (!steps) continue;","          if (!steps) continue;\n          if(only&&(only.source!==source||only.target!==target))continue;"],
+          ["          // From closer up everything carries its name,",`          if(only){
+                       const opening=scene; const ownLines=opening.lines.filter(l=>l.own); const members=opening.institutions.filter(n=>all.has(n.id));
+                       const m={x:width/2,y:(height-foot)/2};
+                       const recoveryNames=new Set<string>(),recoveryFigures=new Set<string>();
+                       const snapshot=()=>{ for(const n of scene.institutions)if(all.has(n.id)&&n.name&&n.symbol){const h=picture.hit(n);if(h&&"institution" in h&&h.institution===n.id)recoveryNames.add(n.id);} for(const l of scene.lines)if(l.own&&l.figure){const h=picture.hit({x:(l.box.left+l.box.right)/2,y:(l.box.top+l.box.bottom)/2});if(h&&"line" in h&&h.line===l.line)recoveryFigures.add(l.line.id);}};
+                       snapshot();
+                       if(source==="svb"&&target==="bgg-bayern"&&down){
+                         for(const endpoint of [...all].map(id=>[id,id] as const).concat(steps.map(s=>[s.from,s.to] as const))){
+                           rest(()=>picture.show({...shown,way:{lines,foot}},"home"));
+                           rest(()=>picture.move(1e6,m));
+                           const a=picture.look(endpoint[0])!,b=picture.look(endpoint[1])!;
+                           rest(()=>picture.move(1,{x:(a.x+b.x)/2,y:(a.y+b.y)/2},m));snapshot();
+                         }
+                         rest(()=>picture.show({...shown,way:{lines,foot}},"home"));
+                       }
+                       const chords=ownLines.flatMap(l=>members.filter(n=>n.id!==l.line.source&&n.id!==l.line.target&&within(l.from,l.to,{left:n.x-n.size/2,right:n.x+n.size/2,top:n.y-n.size/2,bottom:n.y+n.size/2})).map(n=>l.line.id+"/"+n.id));
+                       observations.push({source,target,focus:id,foot,steps:lines.map(l=>l.id),names:members.filter(n=>n.name).map(n=>n.id),members:members.map(n=>({id:n.id,x:n.x,y:n.y,symbol:n.symbol,pale:n.pale})),openingLines:ownLines.map(l=>({id:l.line.id,from:l.from,to:l.to,source:l.line.source,target:l.line.target,figure:l.figure,box:l.box})),chords,recoveryNames:[...recoveryNames],recoveryFigures:[...recoveryFigures],expectedFigures:lines.filter(l=>l.value).map(l=>l.id)});
+                    }
+                    // From closer up everything carries its name,`],
+          ["      return { count, found };","      return { count, found, observations };"]
+          ];
+          for(const [a,b] of substitutions){assert.equal(body.split(a).length,2,a);body=body.replace(a,b);}
+          writeFileSync(path,source.slice(0,start)+body+source.slice(end));
+          const spec="tests/all-nets.spec.ts";
+          writeFileSync(spec,readFileSync(spec,"utf8")+`
+          for (const [view,from,to] of [
+           ["assets","LBBW","MBG Baden-Württemberg"],
+           ["influence","LBBW","MBG Baden-Württemberg"],
+           ["assets","Helaba","S-MM Geschäftsführung"],
+           ["assets","Helaba","Private Equity Thüringen"],
+           ["assets","SVB","BGG Bayern"],
+          ] as const){
+           test("Dense Way Actual "+view+" "+from+" → "+to,async({page})=>{
+            const source=atlas.graph.institutions.filter(n=>n.short===from),target=atlas.graph.institutions.filter(n=>n.short===to);
+            expect(source).toHaveLength(1); expect(target).toHaveLength(1);
+            const exact={source:source[0].id,target:target[0].id};
+            const proof=await page.evaluate(async([size,view,result,exact])=>{
+              const map=await window.openMap(size);return map.ways([exact.source],view,result,exact);
+            },[wayScreen(page),view,result(page),exact] as const);
+            console.log("ATLAS_WAY_PROOF "+JSON.stringify({project:test.info().project.name,view,from,to,exact,proof}));
+            expect(proof.count).toBe(1);
+            expect(proof.found).toEqual([]);
+            const o=proof.observations[0] as any;
+            expect(o.chords).toEqual([]);
+            expect(o.openingLines.map((l:any)=>l.id).sort()).toEqual(o.steps.slice().sort());
+            if(from==="SVB"&&phone(page)){
+              expect(o.names).toEqual(expect.arrayContaining([exact.source,exact.target]));
+              expect(o.recoveryNames.slice().sort()).toEqual(o.members.map((n:any)=>n.id).sort());
+              expect(o.recoveryFigures.slice().sort()).toEqual(o.expectedFigures.slice().sort());
+            }
+           });
+          }
+          `);
+          JS
+          cat > tests/dense-way-public.spec.ts <<'EOF'
+          import {test,expect} from "@playwright/test";
+          import {observedUrl} from "./observed-url.ts";
+          import {openWay,net,onWay,settled,wayResult} from "./controls.ts";
+          import {atlas} from "../src/model.ts";
+          test("Dense Way Public actual UI opening",async({page})=>{
+           if(test.info().project.name!=="Desktop")await page.setViewportSize({width:393,height:663});
+           await page.emulateMedia({reducedMotion:"reduce"});
+           await page.goto(await observedUrl());
+           await page.evaluate(()=>document.fonts.ready);
+           await openWay(page,"Vermögen","SVB","BGG Bayern");
+           await settled(page);
+           const stations=await onWay(page).evaluateAll(all=>all.map(el=>({name:el.getAttribute("aria-label"),text:el.textContent,box:el.getBoundingClientRect().toJSON()})));
+           const lines=await net(page).locator("button.quote:not(.beyond)").evaluateAll(all=>all.map(el=>({name:el.getAttribute("aria-label"),text:el.textContent,box:el.getBoundingClientRect().toJSON()})));
+           console.log("ATLAS_PUBLIC_WAY "+JSON.stringify({project:test.info().project.name,stations,lines}));
+           expect(stations).toHaveLength(12);
+           expect(lines).toHaveLength(23);
+           const screen=(await net(page).boundingBox())!, floor=(await wayResult(page).boundingBox())!.y;
+           for(const n of stations){expect(n.box.x).toBeGreaterThanOrEqual(screen.x-1);expect(n.box.y).toBeGreaterThanOrEqual(screen.y-1);expect(n.box.right).toBeLessThanOrEqual(screen.x+screen.width+1);expect(n.box.bottom).toBeLessThanOrEqual(floor+1);}
+           expect(stations.filter(n=>n.text?.includes("SVB"))).toHaveLength(1);
+           expect(stations.filter(n=>n.text?.includes("BGG")&&n.text.includes("Bayern"))).toHaveLength(1);
+           const where=await net(page).locator(".viewport").count()?await net(page).locator(".viewport").boundingBox():await net(page).boundingBox();
+           const ids=atlas.graph.institutions.filter(n=>stations.some(s=>s.name===n.short));
+           const probe=await page.evaluate(({ids,lines,where})=>{
+            const p=window.atlasPicture!;return {stations:ids.map(n=>({id:n.id,hit:p.hit(p.look(n.id)!)})),lines:lines.map(l=>({name:l.name,hit:p.hit({x:l.box.x+l.box.width/2-where.x,y:l.box.y+l.box.height/2-where.y})}))};
+           },{ids,lines,where:where!});
+           console.log("ATLAS_PUBLIC_HIT "+JSON.stringify(probe));
+           expect(probe.stations).toHaveLength(12);
+           for(const x of probe.stations)expect(x.hit).toEqual({institution:x.id});
+           for(const x of probe.lines)expect(x.hit).toMatchObject({line:{name:x.name}});
+          });
+          EOF
+      - run: pnpm build
+      - name: Exact five paths and public UI, original test timeout
+        run: |
+          pnpm exec playwright test all-nets.spec dense-way-public.spec --project=${{ matrix.project }} --grep 'Dense Way' --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
