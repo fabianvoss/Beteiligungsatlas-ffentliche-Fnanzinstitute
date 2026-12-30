@@ -1190,7 +1190,9 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const sure = own.every(({ promised }) => promised !== undefined);
   const lead = own.slice(
     0,
-    sure ? own.length : Math.round((width * height) / 20000),
+    sure || ground.net!.compactWay
+      ? own.length
+      : Math.round((width * height) / 20000),
   );
   if (sure || ground.net!.compactWay) for (const want of own) symbol(want);
   const points = own.map((want) => ({ want, box: square(want, 9) }));

@@ -281,7 +281,7 @@ export class Nets {
           .filter((id) => id !== focus)
           .map((id) => [
             id,
-            known.compact && !edges.some((e) => e.from === id)
+            known.compact && known.priority === id
               ? 1000
               : 100 - standing.indexOf(id),
           ]),

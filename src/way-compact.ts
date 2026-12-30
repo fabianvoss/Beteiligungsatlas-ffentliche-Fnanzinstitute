@@ -345,10 +345,17 @@ export function compactWay(
   )
     return old;
   const edges = lines.map((l) => ({ from: l.source, to: l.target }));
-  const target = [...nodes]
-    .reverse()
-    .find((n) => !edges.some((e) => e.from === n.id))?.id;
-  if (!target || target === focus) return old;
+  const sources = nodes.filter((n) => !edges.some((e) => e.to === n.id));
+  const targets = nodes.filter((n) => !edges.some((e) => e.from === n.id));
+  // A calculated way connects two endpoints; either can be selected.
+  if (sources.length !== 1 || targets.length !== 1) return old;
+  const target =
+    sources[0].id === focus
+      ? targets[0].id
+      : targets[0].id === focus
+        ? sources[0].id
+        : undefined;
+  if (!target) return old;
   const H = screen.height - screen.foot - 20,
     W = screen.width;
   const cap = contacts(old.places, edges);
@@ -476,148 +483,170 @@ export function compactWay(
     return { placed, frame, scene: sceneOf(frame), at };
   };
   let best: { layout: WayLayout; score: number } | undefined;
-  for (const late of [false, true])
-    for (const mirror of [false, true])
-      for (const stagger of [0, 1, 2]) {
-        const p = diagram(nodes, edges, screen, 99, late, mirror, stagger);
-        if (!p) continue;
-        const c = contacts(p, edges);
-        if (
-          c.touch !== c.strict ||
-          c.touch > cap.touch ||
-          c.raw > cap.raw ||
-          c.strict > cap.strict
-        )
-          continue;
-        const absolute = (id: string) => {
-          const a = p.get(id)!;
-          return {
-            x: a.x * z + W / 2,
-            y: a.y * z + (screen.height - screen.foot) / 2,
+  // A seven-pixel viewport change (half the 14px figure row) can alter
+  // a channel sweep's choice. Keep a reserve on the vertical fit once, only
+  // when the unreserved layout failed its strict guards. Center the same
+  // geometry in the actual screen; names and hit targets are verified there.
+  for (const reserve of [0, 7]) {
+    if (best) break;
+    for (const late of [false, true])
+      for (const mirror of [false, true])
+        for (const stagger of [0, 1, 2]) {
+          const p = diagram(
+            nodes,
+            edges,
+            { ...screen, height: screen.height - reserve },
+            99,
+            late,
+            mirror,
+            stagger,
+          );
+          if (!p) continue;
+          const c = contacts(p, edges);
+          if (
+            c.touch !== c.strict ||
+            c.touch > cap.touch ||
+            c.raw > cap.raw ||
+            c.strict > cap.strict
+          )
+            continue;
+          const absolute = (id: string) => {
+            const a = p.get(id)!;
+            return {
+              x: a.x * z + W / 2,
+              y: a.y * z + (screen.height - screen.foot) / 2,
+            };
           };
-        };
-        const bad = nodes.filter((n) => {
-          const a = absolute(n.id),
-            b = square(a, n.radius);
-          return (
-            b.left < 3 ||
-            b.right > W - 3 ||
-            b.top < 3 ||
-            b.bottom > H - 3 ||
-            nodes.some(
-              (o) => o !== n && overlaps(b, square(absolute(o.id), o.radius)),
-            ) ||
-            edges.some(
-              (e) =>
-                e.from !== n.id &&
-                e.to !== n.id &&
-                within(absolute(e.from), absolute(e.to), b, 1),
-            )
-          );
-        });
-        if (bad.length) continue;
-        const short = edges.filter((e) => {
-          const a = absolute(e.from),
-            b = absolute(e.to);
-          return (
-            b.y - a.y < 20 ||
-            gap(a, b) -
-              nodes.find((n) => n.id === e.from)!.radius -
-              nodes.find((n) => n.id === e.to)!.radius <
-              26
-          );
-        });
-        if (short.length) continue;
-        const { placed, scene, frame, at } = test(p, z, { x: 0, y: 0 }, true);
-        if (
-          placed.symbols.size !== nodes.length ||
-          !placed.labels.has(focus) ||
-          !placed.labels.has(target) ||
-          scene.lines.filter((l) => l.own).length !== lines.length ||
-          nodes.some((n) => {
-            const h = hit(frame, at(n.id));
-            return !h || !("institution" in h) || h.institution !== n.id;
-          }) ||
-          scene.lines.some((l) => {
-            const h = hit(frame, {
-              x: (l.box.left + l.box.right) / 2,
-              y: (l.box.top + l.box.bottom) / 2,
-            });
-            if (!h || !("line" in h) || h.line !== l.line) return true;
-            if (l.figure) return false;
-            // Each bare line has an independently hittable interval (not a
-            // single coincident sample at an intersection).
-            const len = gap(l.from, l.to);
-            let run = 0;
-            for (let d = 0; d <= len; d += 1) {
-              const t = d / len;
-              const p = {
-                x: l.from.x + (l.to.x - l.from.x) * t,
-                y: l.from.y + (l.to.y - l.from.y) * t,
-              };
-              const own = hit(frame, p);
-              if (own && "line" in own && own.line === l.line) {
-                if (++run >= 15) return false;
-              } else run = 0;
+          const bad = nodes.filter((n) => {
+            const a = absolute(n.id),
+              b = square(a, n.radius);
+            return (
+              b.left < 3 ||
+              b.right > W - 3 ||
+              b.top < 3 ||
+              b.bottom > H - 3 ||
+              nodes.some(
+                (o) => o !== n && overlaps(b, square(absolute(o.id), o.radius)),
+              ) ||
+              edges.some(
+                (e) =>
+                  e.from !== n.id &&
+                  e.to !== n.id &&
+                  within(absolute(e.from), absolute(e.to), b, 1),
+              )
+            );
+          });
+          if (bad.length) continue;
+          const short = edges.filter((e) => {
+            const a = absolute(e.from),
+              b = absolute(e.to);
+            return (
+              b.y - a.y < 20 ||
+              gap(a, b) -
+                nodes.find((n) => n.id === e.from)!.radius -
+                nodes.find((n) => n.id === e.to)!.radius <
+                26
+            );
+          });
+          if (short.length) continue;
+          const { placed, scene, frame, at } = test(p, z, { x: 0, y: 0 }, true);
+          if (
+            placed.symbols.size !== nodes.length ||
+            !placed.labels.has(focus) ||
+            !placed.labels.has(target) ||
+            scene.lines.filter((l) => l.own).length !== lines.length ||
+            nodes.some((n) => {
+              const h = hit(frame, at(n.id));
+              return !h || !("institution" in h) || h.institution !== n.id;
+            }) ||
+            scene.lines.some((l) => {
+              const h = hit(frame, {
+                x: (l.box.left + l.box.right) / 2,
+                y: (l.box.top + l.box.bottom) / 2,
+              });
+              if (!h || !("line" in h) || h.line !== l.line) return true;
+              if (l.figure) return false;
+              // Each bare line has an independently hittable interval (not a
+              // single coincident sample at an intersection).
+              const len = gap(l.from, l.to);
+              let run = 0;
+              for (let d = 0; d <= len; d += 1) {
+                const t = d / len;
+                const p = {
+                  x: l.from.x + (l.to.x - l.from.x) * t,
+                  y: l.from.y + (l.to.y - l.from.y) * t,
+                };
+                const own = hit(frame, p);
+                if (own && "line" in own && own.line === l.line) {
+                  if (++run >= 15) return false;
+                } else run = 0;
+              }
+              return true;
+            })
+          )
+            continue;
+          // At the existing maximum way zoom, every station and every step can be
+          // inspected in its own local view. No amount of opening detail replaces this.
+          const allNames = new Set<string>(),
+            allFigures = new Set<string>();
+          for (const mid of [
+            ...p.values(),
+            ...edges.map((e) => {
+              const a = p.get(e.from)!,
+                b = p.get(e.to)!;
+              return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+            }),
+          ]) {
+            const near = test(p, 2.4, mid, false);
+            for (const id of near.placed.labels.keys()) {
+              const h = hit(near.frame, near.at(id));
+              if (h && "institution" in h && h.institution === id)
+                allNames.add(id);
             }
-            return true;
-          })
-        )
-          continue;
-        // At the existing maximum way zoom, every station and every step can be
-        // inspected in its own local view. No amount of opening detail replaces this.
-        const allNames = new Set<string>(),
-          allFigures = new Set<string>();
-        for (const mid of [
-          ...p.values(),
-          ...edges.map((e) => {
-            const a = p.get(e.from)!,
-              b = p.get(e.to)!;
-            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          }),
-        ]) {
-          const near = test(p, 2.4, mid, false);
-          for (const id of near.placed.labels.keys()) {
-            const h = hit(near.frame, near.at(id));
-            if (h && "institution" in h && h.institution === id)
-              allNames.add(id);
+            for (const f of near.placed.figures) {
+              const h = hit(near.frame, {
+                x: (f.left + f.right) / 2,
+                y: (f.top + f.bottom) / 2,
+              });
+              if (h && "line" in h && h.line === f.line)
+                allFigures.add(f.line.id);
+            }
           }
-          for (const f of near.placed.figures) {
-            const h = hit(near.frame, {
-              x: (f.left + f.right) / 2,
-              y: (f.top + f.bottom) / 2,
-            });
-            if (h && "line" in h && h.line === f.line)
-              allFigures.add(f.line.id);
-          }
-        }
-        if (
-          nodes.some((n) => !allNames.has(n.id)) ||
-          lines.some((l) => l.value && !allFigures.has(l.id))
-        )
-          continue;
-        const boxes = nodes.flatMap((n) => [
-          square(p.get(n.id)!, n.radius + 6),
-          nameBox(p.get(n.id)!, p.get(n.id)!.side, n.radius, n.width, n.height),
-        ]);
-        const box = {
-          left: Math.min(...boxes.map((b) => b.left)),
-          right: Math.max(...boxes.map((b) => b.right)),
-          top: Math.min(...boxes.map((b) => b.top)),
-          bottom: Math.max(...boxes.map((b) => b.bottom)),
-        };
-        const score = placed.labels.size + placed.figures.length;
-        if (!best || score > best.score)
-          best = {
-            layout: {
-              places: p,
-              box,
-              zoom: z,
-              middle: { x: 0, y: 0 },
-              compact: true,
-            },
-            score,
+          if (
+            nodes.some((n) => !allNames.has(n.id)) ||
+            lines.some((l) => l.value && !allFigures.has(l.id))
+          )
+            continue;
+          const boxes = nodes.flatMap((n) => [
+            square(p.get(n.id)!, n.radius + 6),
+            nameBox(
+              p.get(n.id)!,
+              p.get(n.id)!.side,
+              n.radius,
+              n.width,
+              n.height,
+            ),
+          ]);
+          const box = {
+            left: Math.min(...boxes.map((b) => b.left)),
+            right: Math.max(...boxes.map((b) => b.right)),
+            top: Math.min(...boxes.map((b) => b.top)),
+            bottom: Math.max(...boxes.map((b) => b.bottom)),
           };
-      }
+          const score = placed.labels.size + placed.figures.length;
+          if (!best || score > best.score)
+            best = {
+              layout: {
+                places: p,
+                box,
+                zoom: z,
+                middle: { x: 0, y: 0 },
+                compact: true,
+                priority: target,
+              },
+              score,
+            };
+        }
+  }
   return best?.layout ?? old;
 }
