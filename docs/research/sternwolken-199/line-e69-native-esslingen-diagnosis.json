@@ -1,0 +1,605 @@
+{
+  "screen": {
+    "width": 393,
+    "height": 545,
+    "foot": 0,
+    "narrow": true
+  },
+  "item": {
+    "id": "kreissparkasse-esslingen-nuertingen",
+    "alpha": 1,
+    "rank": 1999003,
+    "clear": 1,
+    "size": 28,
+    "x": 196.50000000000045,
+    "y": 272.5
+  },
+  "label": {
+    "left": 151.00000000000045,
+    "top": 289.5,
+    "right": 242.00000000000045,
+    "bottom": 331.5,
+    "lines": [
+      "Kreissparkasse",
+      "Esslingen-",
+      "Nürtingen"
+    ],
+    "rows": [],
+    "align": "center"
+  },
+  "symbol": true,
+  "actual": {
+    "line": {
+      "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "source": "kreissparkasse-esslingen-nuertingen",
+      "target": "svbw",
+      "kind": "Kapitalbeteiligung",
+      "style": "recorded",
+      "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+      "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "share": null
+    },
+    "own": true,
+    "from": {
+      "x": 196.50000000000045,
+      "y": 272.5
+    },
+    "to": {
+      "x": 2703.48,
+      "y": 1532.6575
+    }
+  },
+  "opens": {
+    "sign": 14,
+    "name": 14.700000000000001
+  },
+  "zoom": 20.002499999999998,
+  "oldExact": 146,
+  "oldRobust": 23,
+  "candidates": [
+    {
+      "line": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "label": {
+        "left": 151.00000000000045,
+        "top": 289.5,
+        "right": 242.00000000000045,
+        "bottom": 331.5,
+        "lines": [
+          "Kreissparkasse",
+          "Esslingen-",
+          "Nürtingen"
+        ],
+        "rows": [],
+        "align": "center"
+      },
+      "text": "Kapitalbeteiligung",
+      "width": 96
+    }
+  ],
+  "actualMarkers": [],
+  "attempts": [
+    {
+      "candidate": {
+        "left": 245.00000000000045,
+        "right": 341.00000000000045,
+        "top": 303.5,
+        "bottom": 317.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "stadt-huefingen-sparkasse-schwarzwald-baar",
+          "reason": "degraded",
+          "old": {
+            "x": 340.724192908654,
+            "y": 307.7265678768513
+          },
+          "new": {
+            "x": 318.1954829326926,
+            "y": 322.9870974097644
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-heddesheim-sparkasse-rhein-neckar-nord",
+          "reason": "degraded",
+          "old": {
+            "x": 311.9899046874998,
+            "y": 325.5925203337731
+          },
+          "new": {
+            "x": 294.2183442307696,
+            "y": 329.5885848721332
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-sinzheim-sparkasse-buehl",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 309.8973484031677
+          },
+          "new": {
+            "x": 344.5769230769233,
+            "y": 311.7295229951296
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 329.7071934099084
+          },
+          "new": {
+            "x": 359.3846153846157,
+            "y": 334.47186061801455
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    },
+    {
+      "candidate": {
+        "left": 245.00000000000045,
+        "right": 341.00000000000045,
+        "top": 289.5,
+        "bottom": 303.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "gemeinde-edingen-neckarhausen-sparkasse-rhein-neckar-nord",
+          "reason": "degraded",
+          "old": {
+            "x": 327.3918296874999,
+            "y": 291.62333139013526
+          },
+          "new": {
+            "x": 275.2618394230767,
+            "y": 306.5844048292522
+          },
+          "moved": true,
+          "oldRobust": true
+        },
+        {
+          "id": "gemeinde-hohberg-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 259.937389783654,
+            "y": 297.84247778306246
+          },
+          "new": {
+            "x": 130.874779567308,
+            "y": 327.63127189791203
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-sinzheim-sparkasse-buehl",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 309.8973484031677
+          },
+          "new": {
+            "x": 314.9615384615381,
+            "y": 310.81343569914867
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "zv-sparkasse-minden-luebbecke-svwl",
+          "reason": "degraded",
+          "old": {
+            "x": 290.4331018613052,
+            "y": 293.15384615384573
+          },
+          "new": {
+            "x": 290.18341838114117,
+            "y": 313.80769230769147
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    },
+    {
+      "candidate": {
+        "left": 245.00000000000045,
+        "right": 341.00000000000045,
+        "top": 317.5,
+        "bottom": 331.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "gemeinde-hirschberg-an-der-bergstrasse-sparkasse-rhein-neckar-nord",
+          "reason": "degraded",
+          "old": {
+            "x": 260.1834296875004,
+            "y": 319.86104658753766
+          },
+          "new": {
+            "x": 270.09239663461585,
+            "y": 317.22649632504056
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 329.7071934099084
+          },
+          "new": {
+            "x": 329.76923076923094,
+            "y": 332.5659937347721
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    },
+    {
+      "candidate": {
+        "left": 148.50000000000045,
+        "right": 244.50000000000045,
+        "top": 334.5,
+        "bottom": 348.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 213.8699127403852,
+            "y": 339.2642356564363
+          },
+          "new": {
+            "x": 276.416372475961,
+            "y": 328.41116717995124
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappelrodeck-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 175.5112361778847,
+            "y": 334.59190869069664
+          },
+          "new": {
+            "x": 246.67415745192284,
+            "y": 320.62841264101314
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 329.7071934099084
+          },
+          "new": {
+            "x": 329.76923076923094,
+            "y": 332.5659937347721
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uhldingen-muehlhofen-sparkasse-salem-heiligenberg",
+          "reason": "degraded",
+          "old": {
+            "x": 240.92307692307713,
+            "y": 337.146311637081
+          },
+          "new": {
+            "x": 181.69230769230808,
+            "y": 333.3345778705961
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 154.38548269230796,
+            "y": 335.5664947945878
+          },
+          "new": {
+            "x": 95.73185336538518,
+            "y": 347.46453687675273
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "stadt-schriesheim-sparkasse-rhein-neckar-nord",
+          "reason": "degraded",
+          "old": {
+            "x": 137.26923076923094,
+            "y": 343.629915648031
+          },
+          "new": {
+            "x": 122.4615384615388,
+            "y": 348.0055630863948
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    },
+    {
+      "candidate": {
+        "left": 146.00000000000045,
+        "right": 242.00000000000045,
+        "top": 334.5,
+        "bottom": 348.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 213.8699127403852,
+            "y": 339.2642356564363
+          },
+          "new": {
+            "x": 276.416372475961,
+            "y": 328.41116717995124
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappelrodeck-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 175.5112361778847,
+            "y": 334.59190869069664
+          },
+          "new": {
+            "x": 246.67415745192284,
+            "y": 320.62841264101314
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 329.7071934099084
+          },
+          "new": {
+            "x": 329.76923076923094,
+            "y": 332.5659937347721
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-wutach-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 196.5000000000009,
+            "y": 339.4948539031836
+          },
+          "new": {
+            "x": 270.5384615384619,
+            "y": 345.6943238619209
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 154.38548269230796,
+            "y": 335.5664947945878
+          },
+          "new": {
+            "x": 95.73185336538518,
+            "y": 347.46453687675273
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    },
+    {
+      "candidate": {
+        "left": 151.00000000000045,
+        "right": 247.00000000000045,
+        "top": 334.5,
+        "bottom": 348.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "problems": [
+        {
+          "id": "gemeinde-kippenheim-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 213.8699127403852,
+            "y": 339.2642356564363
+          },
+          "new": {
+            "x": 276.416372475961,
+            "y": 328.41116717995124
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappelrodeck-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 175.5112361778847,
+            "y": 334.59190869069664
+          },
+          "new": {
+            "x": 246.67415745192284,
+            "y": 320.62841264101314
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uehlingen-birkendorf-sparkasse-bonndorf-stuehlingen",
+          "reason": "degraded",
+          "old": {
+            "x": 285.3461538461538,
+            "y": 329.7071934099084
+          },
+          "new": {
+            "x": 329.76923076923094,
+            "y": 332.5659937347721
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-uhldingen-muehlhofen-sparkasse-salem-heiligenberg",
+          "reason": "degraded",
+          "old": {
+            "x": 240.92307692307713,
+            "y": 337.146311637081
+          },
+          "new": {
+            "x": 181.69230769230808,
+            "y": 333.3345778705961
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "gemeinde-kappel-grafenhausen-sparkasse-offenburg-ortenau",
+          "reason": "degraded",
+          "old": {
+            "x": 154.38548269230796,
+            "y": 335.5664947945878
+          },
+          "new": {
+            "x": 95.73185336538518,
+            "y": 347.46453687675273
+          },
+          "moved": true,
+          "oldRobust": false
+        },
+        {
+          "id": "stadt-schriesheim-sparkasse-rhein-neckar-nord",
+          "reason": "degraded",
+          "old": {
+            "x": 137.26923076923094,
+            "y": 343.629915648031
+          },
+          "new": {
+            "x": 122.4615384615388,
+            "y": 348.0055630863948
+          },
+          "moved": true,
+          "oldRobust": false
+        }
+      ],
+      "markersGood": true,
+      "regenerated": 147
+    }
+  ],
+  "result": []
+}
