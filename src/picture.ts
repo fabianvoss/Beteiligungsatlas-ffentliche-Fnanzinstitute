@@ -7,6 +7,7 @@ import {
   isUpright,
   Journey,
   middleOf,
+  openingCamera,
   standing,
   wholeSky,
   type Standing,
@@ -66,6 +67,11 @@ import {
 } from "./texts.ts";
 
 import { tangentWayStars } from "./way-stars.ts";
+import {
+  clippedWayOpening,
+  denseWayOpeningProof,
+  protectedWayFigures,
+} from "./dense-way-opening.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -114,7 +120,12 @@ type Report = {
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** What is selected, with all lines that are its own. */
 const contentOf = (active?: Selection) =>
-  [active?.id, wording(active?.own), wording(active?.way?.lines)].join(" ");
+  [
+    active?.id,
+    wording(active?.own),
+    wording(active?.way?.lines),
+    ...(active?.way?.dense ? [active.way.destination] : []),
+  ].join(" ");
 /** Before any text has stood anywhere. */
 const nowhere: Memory = { sides: new Map(), slots: new Map() };
 
@@ -139,6 +150,7 @@ export class Picture {
   private lanes: Frame["lanes"] = new Map();
   private aim: Aim = "home";
   private selection?: Selection;
+  private denseOpening?: { selection: Selection; camera: Camera; texts: Texts };
   /** Where the texts stand in the last picture. */
   private memory: Memory = nowhere;
   private last?: Frame;
@@ -298,8 +310,14 @@ export class Picture {
   private go(aim: Aim) {
     const { journey, terrain } = this;
     if (aim === "here" && journey.view.k) return;
-    if (typeof aim !== "object" || aim.upright !== isUpright(this.screen))
-      return journey.open(terrain);
+    if (typeof aim !== "object" || aim.upright !== isUpright(this.screen)) {
+      journey.open(terrain);
+      if (this.denseOpening && this.denseOpening.selection === this.active) {
+        this.settleTexts(this.denseOpening.texts);
+        if (this.tween) this.tween.texts = this.denseOpening.texts;
+      }
+      return;
+    }
     journey.open(terrain, aim);
     const texts =
       aim.texts?.of === contentOf(this.active) ? aim.texts : undefined;
@@ -366,7 +384,8 @@ export class Picture {
       shown.recorded === this.shown.recorded &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
-          wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
+          wording(shown.way?.lines) === wording(this.selection!.way?.lines) &&
+          shown.way?.destination === this.selection!.way?.destination));
     this.shown = shown;
     this.aim = aim;
     const { screen } = this;
@@ -375,7 +394,8 @@ export class Picture {
       aim === "here" &&
       !!shown.way &&
       !!this.active?.way &&
-      wording(shown.way.lines) !== wording(this.active.way.lines);
+      (wording(shown.way.lines) !== wording(this.active.way.lines) ||
+        shown.way.destination !== this.active.way.destination);
     this.foot = shown.way?.foot ?? shown.foot ?? 0;
     if (!this.width) return;
     // What stands still doesn't move when less or more below it is covered.
@@ -439,17 +459,63 @@ export class Picture {
     return this.journey.reopenCloud(before, this.terrain, at);
   }
   private rebuild(retainOrdinary?: Selection) {
-    this.select(retainOrdinary);
-    if (retainOrdinary && this.selection === retainOrdinary) return;
+    let selection = this.select(retainOrdinary);
+    if (retainOrdinary && selection === retainOrdinary) {
+      this.selection = selection;
+      return;
+    }
+    this.denseOpening = undefined;
     this.memory = { ...this.memory, slots: new Map() };
-    const { shown, selection } = this;
-    this.lanes = lanesOf(shown.recorded, selection?.lines);
+    const lanes = lanesOf(this.shown.recorded, selection?.lines);
+    if (
+      selection?.way?.destination &&
+      clippedWayOpening({ ...this.terrain, net: selection })
+    ) {
+      const prospect = (active: Selection) => {
+        const camera = openingCamera({ ...this.terrain, net: active });
+        return this.compose(
+          {
+            camera,
+            active,
+            away: false,
+            focusing: 1,
+            memory: nowhere,
+            compactSky: true,
+          },
+          { selection: active, lanes },
+        );
+      };
+      const before = prospect(selection).frame;
+      const alternate = this.select(undefined, protectedWayFigures(before));
+      if (alternate?.way?.dense) {
+        const proposed = prospect(alternate),
+          deferred = denseWayOpeningProof(before, proposed.frame, this.text);
+        if (deferred) {
+          selection = {
+            ...alternate,
+            way: {
+              ...alternate.way,
+              dense: { ...alternate.way.dense, deferred },
+            },
+          };
+          this.denseOpening = {
+            selection,
+            camera: { ...proposed.frame.camera },
+            texts: { of: contentOf(selection), ...proposed.memory },
+          };
+        }
+      }
+    }
+    this.selection = selection;
+    this.lanes = lanes;
   }
-  private select(retainOrdinary?: Selection) {
+  private select(
+    retainOrdinary?: Selection,
+    dense?: ReadonlySet<string>,
+  ): Selection | undefined {
     const { shown, selection } = this;
     const id = shown.focus ?? selection?.id;
     if (!id || !this.byId.has(id)) {
-      this.selection = undefined;
       this.journey.choose();
       return;
     }
@@ -457,12 +523,13 @@ export class Picture {
     // The light of the last selection keeps the lines it had.
     const { own, way } = shown.focus ? shown : selection!;
     const left = !shown.focus;
-    this.selection = this.nets.around(
-      { id, own, foot, way: way?.lines, left },
+    return this.nets.around(
+      { id, own, foot, way: way?.lines, destination: way?.destination, left },
       recorded,
       this.sky,
       this.screen,
       retainOrdinary,
+      dense,
     );
   }
 
@@ -621,6 +688,16 @@ export class Picture {
         this.settleTexts(texts);
       }
     }
+    const dense = this.denseOpening;
+    const canonical =
+      dense &&
+      dense.selection === this.active &&
+      !glide &&
+      dense.camera.k === journey.view.k &&
+      dense.camera.x === journey.view.x &&
+      dense.camera.y === journey.view.y
+        ? dense.texts
+        : undefined;
     const next = this.compose({
       camera: journey.view,
       away: journey.away(terrain),
@@ -628,8 +705,8 @@ export class Picture {
       focusing: journey.focusing,
       glide,
       compactSky: !moving && !this.held && !glide,
-      memory: this.memory,
-      goal: {
+      memory: canonical ?? this.memory,
+      goal: canonical ?? {
         sides: this.coming?.sides,
         slots: this.tween?.texts?.slots,
       },
@@ -650,7 +727,10 @@ export class Picture {
    * Where everything stands in a picture, and what gets symbol and name. It only
    * looks: the map stays as it is, also when nobody will see that picture.
    */
-  private compose(view: View): { frame: Frame; memory: Memory } {
+  private compose(
+    view: View,
+    prospective?: { selection: Selection; lanes: Frame["lanes"] },
+  ): { frame: Frame; memory: Memory } {
     const { camera, active, focusing, glide, memory, goal } = view;
     const { width, height, mid, screen, sky } = this;
     const small = Math.min(width, height);
@@ -767,7 +847,11 @@ export class Picture {
     items.sort((a, b) => b.rank - a.rank);
 
     const cloudPart = morph * (glide?.part ?? 1);
-    const lanes = cloudLanes(active, this.lanes, cloudPart);
+    const lanes = cloudLanes(
+      active,
+      prospective?.lanes ?? this.lanes,
+      cloudPart,
+    );
     const open = this.openLines(active, camera, positions, clear, morph, lanes);
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = netNames
@@ -792,6 +876,7 @@ export class Picture {
       netNames?.way &&
       this.shown.focus === netNames.id &&
       this.shown.way?.destination &&
+      !netNames.way.dense &&
       morph === 1 &&
       !glide
         ? tangentWayStars(netNames, {
@@ -826,6 +911,12 @@ export class Picture {
           way: !!netNames.way,
           figures: explore >= 0.5,
           ...(lineStars?.size && { lineStars }),
+          ...(netNames.way?.dense && {
+            denseWay: {
+              protectedFigures: netNames.way.dense.protectedFigures,
+              opening: z + 1e-6 < netNames.way.dense.detailAt,
+            },
+          }),
         },
         unfolding,
         goal,
@@ -850,7 +941,8 @@ export class Picture {
                 : // On the way back into the sky they shrink to what they are there.
                   mix(size, usual, morph);
       }
-      const { byId, shown, selection } = this;
+      const { byId, shown } = this;
+      const selection = prospective?.selection ?? this.selection;
       return {
         screen: this.screen,
         sky,
@@ -986,8 +1078,16 @@ export class Picture {
       /** On which side of its symbol the name stands on the way. */
       const beside = active.way?.sides.get(id);
       const opening = active.clouds?.opens.get(id);
-      const nameReady = !opening || z + 1e-6 >= opening.name;
-      const signReady = !opening || z + 1e-6 >= opening.sign;
+      const deferredDense =
+        active.way?.dense &&
+        id !== active.id &&
+        id !== active.way.dense.destination &&
+        own &&
+        z + 1e-6 < active.way.dense.detailAt;
+      const nameReady =
+        (!opening || z + 1e-6 >= opening.name) && !deferredDense;
+      const signReady =
+        (!opening || z + 1e-6 >= opening.sign) && !deferredDense;
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
         morph === 1 &&
