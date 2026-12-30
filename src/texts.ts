@@ -135,6 +135,8 @@ export type Memory = Readonly<{
 export type CompactCandidate = Readonly<{ id: string; label: Label }>;
 
 export type Placed = Readonly<{
+  /** Original Board for the final actual-frame guard, only on a tangent proposal. */
+  tangentBaseline?: Placed;
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
   /** Intermediate stars whose point room is reserved for a foreign stroke. */
@@ -234,7 +236,7 @@ export function placeTexts(
   for (const id of baseline.symbols)
     if (!candidate.symbols.has(id) && !candidate.lineStarReservations.has(id))
       return baseline;
-  return candidate;
+  return { ...candidate, tangentBaseline: baseline };
 }
 
 function placeOnBoard(

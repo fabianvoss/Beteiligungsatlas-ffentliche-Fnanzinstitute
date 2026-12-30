@@ -14,6 +14,7 @@ import {
   hit,
   hitReference,
   sceneOf,
+  tangentFrameKeepsTargets,
   type Tappable,
 } from "../src/touch.ts";
 
@@ -697,4 +698,58 @@ test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt di
     { x: 1e10, y: 1e10 },
   ])
     assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
+});
+
+test("A tangent-star Frame keeps the prior exact bare target and rejects a new foreign glyph", () => {
+  const ad = line("a", "d"),
+    ac = line("a", "c"),
+    cb = line("c", "b"),
+    bd = line("b", "d");
+  const way = [ad, ac, cb, bd];
+  const initial = frame(
+    { a: [50, 100], b: [200, 116], c: [200, 300], d: [350, 100] },
+    {
+      labels: { a: label(10, 125), d: label(310, 125) },
+      open: way.map((line) => ({ line, own: true })),
+      selection: chosenOf("a", { way }),
+      active: true,
+      morph: 1,
+      shown: {
+        recorded: way,
+        own: [],
+        focus: "a",
+        way: { lines: way, foot: 0, destination: "d" },
+      },
+    },
+  );
+  for (const item of initial.items)
+    if (item.id === "a" || item.id === "d") item.size = 34;
+  const before = {
+    ...initial,
+    symbols: new Set(
+      initial.items.filter(({ id }) => id === "a" || id === "d"),
+    ),
+  };
+  assert.equal(tangentFrameKeepsTargets(before, before), true);
+  const old = sceneOf(before).lines.find((l) => l.line === ad)!;
+  assert.equal(told(hit(before, center(old.box))), ad);
+  const p = center(old.box);
+  const stolen = {
+    ...before,
+    figures: [
+      {
+        left: p.x - 1,
+        right: p.x + 1,
+        top: p.y - 1,
+        bottom: p.y + 1,
+        text: "50 %",
+        line: bd,
+      },
+    ],
+  };
+  assert.equal(tangentFrameKeepsTargets(before, stolen), false);
+  const b = before.items.find(({ id }) => id === "b")!;
+  b.size = 34;
+  const chord = { ...before, symbols: new Set([...before.symbols, b]) };
+  assert.equal(tangentFrameKeepsTargets(before, chord), false);
 });

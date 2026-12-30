@@ -52,6 +52,7 @@ import {
   hintAt,
   hit,
   sceneOf,
+  tangentFrameKeepsTargets,
   type Scene,
   type Tappable,
 } from "./touch.ts";
@@ -60,6 +61,7 @@ import {
   placeTexts,
   type Ground,
   type Memory,
+  type Placed as BoardPlaced,
   type Want,
 } from "./texts.ts";
 
@@ -831,52 +833,68 @@ export class Picture {
       memory,
       this.text,
     );
-    const byItem = new Map(items.map((item) => [item.id, item]));
-    const { large, small: usual } = symbolSizes(this.narrow);
-    for (const item of items) {
-      const { id } = item;
-      const { size } = grown.get(id)!;
-      if (placed.unfoldingSizes) item.size = placed.unfoldingSizes.get(id)!;
-      else if (!netNames) item.size = placed.shrunk.get(id)?.[0] ?? size;
-      else if (placed.symbols.has(id))
-        item.size =
-          id === netNames.id
-            ? mix(usual, large, morph)
-            : netNames.members.has(id)
-              ? usual
-              : // On the way back into the sky they shrink to what they are there.
-                mix(size, usual, morph);
-    }
-    const { byId, shown, selection } = this;
-    const frame: Frame = {
-      screen: this.screen,
-      sky,
-      institutions: byId,
-      shown,
-      lanes,
-      // Showing something else moves it in place.
-      camera: { ...camera },
-      away: view.away,
-      selection,
-      active: !!active,
-      focusing,
-      light: this.journey.light,
-      positions,
-      items,
-      symbols: new Set([...placed.symbols].map((id) => byItem.get(id)!)),
-      ...(placed.lineStarReservations && {
-        lineStarReservations: placed.lineStarReservations,
-      }),
-      labels: new Map(
-        [...placed.labels].map(([id, label]) => [byItem.get(id)!, label]),
-      ),
-      names: placed.names,
-      figures: placed.figures,
-      ...(placed.headings && { headings: placed.headings }),
-      open,
-      clear,
-      morph,
+    const frameFor = (given: BoardPlaced, frameItems: Item[]): Frame => {
+      const byItem = new Map(frameItems.map((item) => [item.id, item]));
+      const { large, small: usual } = symbolSizes(this.narrow);
+      for (const item of frameItems) {
+        const { id } = item;
+        const { size } = grown.get(id)!;
+        if (given.unfoldingSizes) item.size = given.unfoldingSizes.get(id)!;
+        else if (!netNames) item.size = given.shrunk.get(id)?.[0] ?? size;
+        else if (given.symbols.has(id))
+          item.size =
+            id === netNames.id
+              ? mix(usual, large, morph)
+              : netNames.members.has(id)
+                ? usual
+                : // On the way back into the sky they shrink to what they are there.
+                  mix(size, usual, morph);
+      }
+      const { byId, shown, selection } = this;
+      return {
+        screen: this.screen,
+        sky,
+        institutions: byId,
+        shown,
+        lanes,
+        // Showing something else moves it in place.
+        camera: { ...camera },
+        away: view.away,
+        selection,
+        active: !!active,
+        focusing,
+        light: this.journey.light,
+        positions,
+        items: frameItems,
+        symbols: new Set([...given.symbols].map((id) => byItem.get(id)!)),
+        ...(given.lineStarReservations && {
+          lineStarReservations: given.lineStarReservations,
+        }),
+        labels: new Map(
+          [...given.labels].map(([id, label]) => [byItem.get(id)!, label]),
+        ),
+        names: given.names,
+        figures: given.figures,
+        ...(given.headings && { headings: given.headings }),
+        open,
+        clear,
+        morph,
+      };
     };
+    const baseline = placed.tangentBaseline;
+    const frame = frameFor(
+      placed,
+      baseline ? items.map((item) => ({ ...item })) : items,
+    );
+    if (baseline) {
+      const old = frameFor(
+        baseline,
+        items.map((item) => ({ ...item })),
+      );
+      if (!tangentFrameKeepsTargets(old, frame))
+        return { frame: old, memory: baseline.memory };
+    }
+    const byItem = new Map(frame.items.map((item) => [item.id, item]));
     const compact =
       placed.compactCandidates &&
       chooseCompact(frame, placed.compactCandidates);
