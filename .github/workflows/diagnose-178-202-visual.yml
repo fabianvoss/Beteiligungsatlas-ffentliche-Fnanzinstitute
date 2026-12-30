@@ -1,0 +1,26 @@
+name: Diagnose Kartenvergleich #178 #202
+on:
+  push:
+    branches: [dot/verify-178-202-visual]
+permissions:
+  contents: read
+jobs:
+  bild-gleich:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 6ce26d3b3616c018b14c06f6f05a8bbf53414fae
+          fetch-depth: 0
+      - run: |
+          test "$(git rev-parse HEAD)" = "6ce26d3b3616c018b14c06f6f05a8bbf53414fae"
+          test "$(git rev-parse HEAD^{tree})" = "dc57981d39d90833e1f3df6546db1fb136a685a7"
+          git diff --exit-code 00fe882e8c688f28a8470ca29ddec8871d4e7746 HEAD -- data src/model.ts
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm vergleich --all --base 00fe882e8c688f28a8470ca29ddec8871d4e7746
