@@ -1,4 +1,4 @@
-import { atlas as current } from "../src/model.ts";
+import type { atlas as current } from "../src/model.ts";
 import type { ViewStake } from "../src/views.ts";
 
 type Atlas = typeof current;
@@ -11,7 +11,7 @@ export function institutionId(atlas: Atlas, name: string) {
 // The public calculation is the oracle for the browser presentation, not the
 // UI's computed notes or rendered DOM. Exact out-of-band arithmetic examples
 // remain in holdings.spec.ts and the domain suite.
-export function omitted(names: string[]) {
+function omitted(names: string[]) {
   if (!names.length) return "";
   const listed = new Intl.ListFormat("de").format(names);
   if (names.length === 1 || (names.length === 2 && listed.length <= 45))
@@ -42,7 +42,7 @@ function displayedNumber(stake: ViewStake) {
 }
 export function assetExpectation(atlas: Atlas, id: string) {
   const { stakes, supported, skipped } = atlas.assetsNet(id);
-  const own = [...stakes, ...supported];
+  const links = [...stakes, ...supported];
   const short = (id: string) => atlas.profile(id).short;
   const without = omitted([...skipped.above, ...skipped.below].map(short));
   return {
@@ -53,12 +53,12 @@ export function assetExpectation(atlas: Atlas, id: string) {
     ]
       .filter(Boolean)
       .join(" "),
-    lines: own.length,
+    lines: links.length,
     figures: stakes.length + supported.filter((s) => s.open).length,
     members: [
-      ...new Set([id, ...own.flatMap((l) => [l.source, l.target])]),
+      ...new Set([id, ...links.flatMap((l) => [l.source, l.target])]),
     ].map(short),
-    owners: own.filter((l) => l.target === id).length,
+    owners: links.filter((l) => l.target === id).length,
     stakeValues: stakes.map(displayedNumber),
   };
 }
