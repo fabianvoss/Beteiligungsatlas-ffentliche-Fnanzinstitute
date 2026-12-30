@@ -422,3 +422,63 @@ test("Zwei Institutionen gleich nah am Finger: immer dieselbe zählt", () => {
   });
   assert.deepEqual(seen[0], seen[1]);
 });
+
+test("Ändert sich beim Rückflug aus einem Weg die Höhe, geht es weiter zur Gesamtansicht", () => {
+  const steps = stepLines(
+    atlas
+      .assetsNet("kreis-paderborn")
+      .stakes.find(({ target }) => target === "helaba")!.steps,
+  );
+  const before = {
+    ...today({ ...phone, foot: 120 }, "kreis-paderborn", steps),
+    calm: false,
+  };
+  const after = {
+    ...today({ ...phone, height: phone.height + 40 }, "kreis-paderborn", steps),
+    calm: false,
+  };
+  const journey = new Journey();
+  journey.open(before);
+  journey.flyHome(before, 1000);
+  journey.resized(before, after);
+  for (let now = 1016; now < 3000; now += 16)
+    journey.step(after, now, 16 / 130, false);
+  assert.deepEqual(journey.view, wholeSky(after.sky));
+  assert.equal(journey.active, false);
+});
+
+test("Ändert sich vor dem ersten Bild des Rückflugs die Größe, ändert sich der Maßstab nur einmal", () => {
+  const before = { ...today(phone, id), calm: false };
+  const after = {
+    ...today({ ...phone, width: phone.width - 40 }, id),
+    calm: false,
+  };
+  const journey = new Journey();
+  journey.open(before);
+  const oldZoom = journey.view.k / before.sky.fit;
+  assert.notEqual(before.sky.fit, after.sky.fit);
+  journey.flyHome(before, 1000);
+  journey.resized(before, after);
+  journey.step(after, 1000, 0, false);
+  assert.ok(Math.abs(journey.view.k / after.sky.fit - oldZoom) < 1e-9);
+});
+
+test("Dreht man während des Rückflugs das Gerät, bleibt die Auswahl verlassen", () => {
+  const before = { ...today(phone, id), calm: false };
+  const after = {
+    ...today({ ...phone, width: phone.height, height: phone.width }, id),
+    calm: false,
+  };
+  const journey = new Journey();
+  journey.open(before);
+  journey.flyHome(before, 1000);
+  journey.step(before, 1200, 1, false);
+  assert.ok(journey.flying && journey.leaving);
+  journey.resized(before, after);
+  for (let now = 1216; now < 3000; now += 16)
+    journey.step(after, now, 16 / 130, false);
+  assert.deepEqual(journey.view, wholeSky(after.sky));
+  assert.equal(journey.active, false);
+  assert.equal(journey.flying, false);
+  assert.equal(journey.leaving, false);
+});
