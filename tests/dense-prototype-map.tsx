@@ -658,6 +658,70 @@ async function open({ width, height, count, graphDigest }: Survey) {
         nearFigures.push(line.id);
     }
     console.log('DENSE_NEAR_VALUES '+JSON.stringify({nearFigures,nearValueEvidence}));
+    // Final evidence-only near probe: preserve the prior genuine z=2.4
+    // witnesses exactly, then revisit ONLY the four outstanding details at a
+    // higher scale that the existing actual camera permits. No relayout.
+    const expectedNearNames=["landkreis-germersheim","zv-sparkasse-suedpfalz","sparkasse-suedpfalz","vbg","vkb","oev-online-dienste","svrp","sv-holding-stuttgart","sv-gebaeude","provinzial-rheinland-holding","provinzial-holding","sv-leben","oerag","provinzial-versicherung","bsoe","sv-holding-dresden","provinzial-next","sv-sachsen-allgemeine"];
+    const expectedNearFigures=["step landkreis-germersheim zv-sparkasse-suedpfalz","step zv-sparkasse-suedpfalz sparkasse-suedpfalz","step sparkasse-suedpfalz vbg","step vbg vkb","step vkb oev-online-dienste","step sparkasse-suedpfalz svrp","step svrp vkb","step svrp sv-holding-stuttgart","step sv-holding-stuttgart sv-gebaeude","step sv-gebaeude oev-online-dienste","step svrp provinzial-rheinland-holding","step provinzial-rheinland-holding provinzial-holding","step provinzial-holding oev-online-dienste","step sv-holding-stuttgart sv-leben","step sv-leben oerag","step oerag oev-online-dienste","step vkb vkb-rechtsschutz-service","step vkb-rechtsschutz-service oerag","step provinzial-holding provinzial-versicherung","step provinzial-versicherung oev-online-dienste","step provinzial-holding provinzial-nord-brandkasse","step provinzial-nord-brandkasse oev-online-dienste","step sv-holding-stuttgart bsoe","step bsoe sv-holding-dresden","step sv-holding-dresden oev-online-dienste","step provinzial-holding provinzial-next","step provinzial-next oerag","step vkb bayern-versicherung-leben","step sv-holding-dresden sv-sachsen-allgemeine","step sv-sachsen-allgemeine oerag"];
+    if(JSON.stringify(nearNames)!==JSON.stringify(expectedNearNames)||
+       JSON.stringify(nearFigures)!==JSON.stringify(expectedNearFigures))
+      throw Error("not the exact prior near witness sets");
+    const highStationEvidence: any[]=[], highValueEvidence: any[]=[];
+    const stillNames=[...all].filter(member=>!nearNames.includes(member));
+    const stillLines=lines.filter(line=>!nearFigures.includes(line.id));
+    if(stillNames.length!==3||stillLines.length!==1)throw Error("not the four exact unanswered details");
+    capture(()=>rest(()=>picture.move(5.7/nearZ,mid)));
+    const highNearZ=frame().camera.k/frame().selection!.k0;
+    if(highNearZ<=nearZ+1e-6)throw Error("higher user zoom was not reachable");
+    const measurementAt=(picture as any).text;
+    function nearNameBlockers(member:string,item:any,f:Frame){
+      if(!item)return {missingItem:true};
+      const block=measurementAt.block(member,[]),
+        radius=member===f.selection!.id?24:14,
+        first=f.selection!.way!.sides.get(member);
+      return {block:{lines:block.lines,width:block.width,height:block.height},first,
+        slots:spots(item,radius,block.width,block.height).slice(0,8).map(([left,top],side)=>{
+          const box={left,top,right:left+block.width,bottom:top+block.height};
+          return {side,box,outside:left<2||top<2||box.right>width-2||box.bottom>height-foot-2,
+            foreignStrokes:f.open.filter(o=>o.own&&(side!==first||!touches(o.line,member))&&crosses(o.from,o.to,box)).map(o=>o.line.id),
+            stationTargets:f.items.filter(n=>all.has(n.id)&&n.id!==member&&overlaps(box,square(n,9))).map(n=>n.id),
+            fullSymbols:[...f.symbols].filter(n=>n.id!==member&&all.has(n.id)&&overlaps(box,square(n,n.size/2))).map(n=>n.id),
+            names:[...f.labels].filter(([n,b])=>n.id!==member&&overlaps(box,b)).map(([n,b])=>({id:n.id,box:{left:b.left,right:b.right,top:b.top,bottom:b.bottom}})),
+            figures:f.figures.filter(g=>overlaps(box,g)).map(g=>({id:g.line.id,box:{left:g.left,right:g.right,top:g.top,bottom:g.bottom}}))};
+        })};
+    }
+    function nearValueBlockers(line:any,f:Frame,o:any){
+      if(!o)return {missingOpen:true};
+      const w=measurement.edges.find((e:any)=>e.from===line.source&&e.to===line.target).figure;
+      return [.5,.45,.55,.4,.6,.35,.65,.3,.7].map(t=>{
+        const x=o.from.x+(o.to.x-o.from.x)*t,y=o.from.y+(o.to.y-o.from.y)*t,
+          box={left:x-w/2,right:x+w/2,top:y-7,bottom:y+7};
+        return {t,box,outside:box.left<2||box.top<2||box.right>width-2||box.bottom>height-foot-2,
+          foreignStrokes:f.open.filter(a=>a.own&&a.line!==line&&within(a.from,a.to,box)>0).map(a=>a.line.id),
+          fullSymbols:[...f.symbols].filter(n=>all.has(n.id)&&overlaps(box,square(n,n.size/2))).map(n=>n.id),
+          names:[...f.labels].filter(([n,b])=>overlaps(box,b)).map(([n,b])=>({id:n.id,box:{left:b.left,right:b.right,top:b.top,bottom:b.bottom}})),
+          figures:f.figures.filter(g=>g.line!==line&&overlaps(box,g)).map(g=>({id:g.line.id,box:{left:g.left,right:g.right,top:g.top,bottom:g.bottom}}))};
+      });
+    }
+    for(const member of stillNames){
+      capture(()=>{bring(()=>frame().positions.get(member)!);rest(()=>picture.draw());});
+      const f=frame(),item=f.items.find(n=>n.id===member),name=item&&f.labels.get(item),tile=actualTile(member);
+      const found=!!item&&!!name&&fullName(member,name)&&f.symbols.has(item)&&!!tile?.symbol&&tile.visible&&exact(item,"institution:"+member)&&exact(center(name),"institution:"+member);
+      const row={id:member,camera:f.camera,point:item&&{x:item.x,y:item.y},symbol:!!item&&f.symbols.has(item),tile,fullName:name?.lines,exactName:fullName(member,name),pointHits:item&&audit(item),nameHits:name&&audit(center(name)),found,...(!found&&{blockers:nearNameBlockers(member,item,f)})};
+      highStationEvidence.push(row);
+      if(found)nearNames.push(member);
+    }
+    for(const line of stillLines){
+      capture(()=>{bring(()=>{const f=frame(),a=f.positions.get(line.source)!,b=f.positions.get(line.target)!;return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};});rest(()=>picture.draw());});
+      const f=frame(),found=scene.lines.find(l=>l.line===line&&l.figure),figure=f.figures.find(g=>g.line===line),
+        o=f.open.find(o=>o.line===line&&o.own),
+        painted=!!o&&strokes.some(s=>gap(s.from,o.from)<1e-6&&gap(s.to,o.to)<1e-6),
+        visible=o?visibleStrokeLength(o,{left:0,top:0,right:width,bottom:height-foot},[...f.labels.values(),...f.figures,...(f.headings??[])]):0;
+      const correct=!!found&&painted&&visible>1e-6&&figure?.text===figureText(line)&&exact(center(found.box),"line:"+line.id);
+      highValueEvidence.push({id:line.id,expected:figureText(line),actual:figure?.text,box:found?.box,hits:found&&audit(center(found.box)),painted,visible,camera:f.camera,found:correct,...(!correct&&{blockers:nearValueBlockers(line,f,o)})});
+      if(correct)nearFigures.push(line.id);
+    }
+    console.log("DENSE_HIGH_NEAR "+JSON.stringify({highNearZ,highStationEvidence,highValueEvidence,nearNames,nearFigures}));
     const nearGeometryAfter = geometry();
     // Exact fresh re-opening and actual saved Place return.
     rest(() => picture.show(ordinary, "home"));
@@ -687,7 +751,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
       nearNames,
       nearFigures,
       nearGeometry,
-      nearGeometryAfter, nearZ, nearStationEvidence, nearValueEvidence, slotAudit,
+      nearGeometryAfter, nearZ, nearStationEvidence, nearValueEvidence, slotAudit, highNearZ, highStationEvidence, highValueEvidence,
       reopened,
       restored, measurement, screen:frame().screen, numericIds:lines.filter(l=>l.value).map(l=>l.id), stable: same(nearGeometry,opening.layout) && same(nearGeometryAfter,opening.layout) && same(reopened,opening) && same(restored,opening) && JSON.stringify(reopened.camera)===JSON.stringify(opening.camera) && JSON.stringify(restored.camera)===JSON.stringify(opening.camera) && JSON.stringify(nearGeometry)===JSON.stringify(opening.layout) && JSON.stringify(nearGeometryAfter)===JSON.stringify(opening.layout),
     };
