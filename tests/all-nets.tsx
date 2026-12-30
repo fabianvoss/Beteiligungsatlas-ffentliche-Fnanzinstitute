@@ -230,6 +230,121 @@ async function open({ width, height, count, graphDigest }: Survey) {
   }
 
   return {
+    vorderpfalzProbe(target: string) {
+      const id="zv-sparkasse-vorderpfalz", foot=79;
+      const sight=sightNets(id,[])!.assets;
+      const {steps,stake}=sight.net.lines.find(l=>l.source===id&&l.target===target)!;
+      if(!steps||stake?.elsewhere.length)throw Error("not canonical way");
+      const lines=stepLines(steps), all=new Set(steps.flatMap(s=>[s.from,s.to]));
+      const shown={recorded,focus:id,own:calculatedLines(sight.net),calculated:true,way:{lines,foot}};
+      const missing="sv-sachsen-allgemeine";
+      const identity=(h:ReturnType<Picture["hit"]>)=>!h?null:"institution" in h?"institution:"+h.institution:"line:"+h.line.id;
+      const state=()=>{
+        const f=(picture as unknown as {last:Frame}).last;
+        const places=scene.institutions.filter(n=>all.has(n.id));
+        const items=f.items.filter(n=>all.has(n.id));
+        const p=f.positions.get(missing)!;
+        const rank=items.find(n=>n.id===missing)!.rank;
+        const dimensions={usual:34,chosen:48};
+        const box={left:p.x-17,right:p.x+17,top:p.y-17,bottom:p.y+17};
+        return {screen:f.screen,camera:f.camera,morph:f.morph,z:f.camera.k/f.selection!.k0,unnamed:scene.unnamed,
+          layout:{k0:f.selection!.k0,middle:f.selection!.way!.middle,box:f.selection!.way!.box,
+            positions:[...all].map(id=>({id,net:f.selection!.net.get(id),side:f.selection!.way!.sides.get(id)}))},
+          members:places.map(n=>({...n,rank:items.find(a=>a.id===n.id)?.rank,hit:identity(picture.hit({x:n.x,y:n.y}))})),
+          missingPoint:p,
+          blockers:{neighborSymbols:places.filter(n=>n.id!==missing&&n.symbol).map(n=>({id:n.id,distance:gap(n,p),threshold:Math.max(36,((n.id===id?48:34)+34)/2),rank:items.find(a=>a.id===n.id)?.rank})).sort((a,b)=>a.distance-b.distance),
+            intersectingNames:[...f.labels].filter(([item,label])=>item.id!==missing&&overlap(box,label)).map(([item,label])=>({id:item.id,rank:item.rank,earlier:item.rank>rank,box:label})),dimensions},
+          lineAudit:scene.lines.filter(l=>lines.includes(l.line)).map(l=>({id:l.line.id,from:l.from,to:l.to,figure:l.figure,box:l.box,hit:identity(picture.hit({x:(l.box.left+l.box.right)/2,y:(l.box.top+l.box.bottom)/2}))})),
+          flaws:flaws(foot), missingName:places.find(n=>n.id===missing)?.name??null};
+      };
+      rest(()=>picture.show(shown,"home"));
+      const opening=state();
+      if(target==="deutsche-rueck"){
+        const ge=opening.members.find(n=>n.id==="sv-gebaeude")!;
+        const sa=opening.members.find(n=>n.id===missing)!;
+        const pr=opening.members.find(n=>n.id==="provinzial-holding")!;
+        const f=(picture as unknown as {last:Frame}).last;
+        if(!ge.name||!sa.name||!ge.symbol||sa.symbol||!pr.symbol||ge.x!==sa.x||sa.x!==pr.x||opening.morph!==1)
+          throw Error("Measured blocker changed");
+        // Current actual radii and body heights; below-side margin derives from
+        // the higher-priority normal member name (20 = radius + label gap).
+        const radius=ge.size/2, labelGap=ge.name.top-ge.y-radius;
+        const saBody=sa.name.bottom-sa.name.top, geBody=ge.name.bottom-ge.name.top;
+        const tolerance=1e-6;
+        const desiredSa=Math.min(sa.y,pr.y-pr.size/2-radius-labelGap-saBody-tolerance);
+        const desiredGe=Math.min(ge.y,desiredSa-radius-radius-labelGap-geBody-tolerance);
+        const shifts=new Map([[sa.id,desiredSa-sa.y],[ge.id,desiredGe-ge.y]]);
+        if([...shifts.values()].some(d=>!(d<0)))throw Error("No required two-center correction");
+        const net=f.selection!.net as Map<string,Point>, scale=opening.morph*opening.z;
+        // Test-only actual view state mutation; never production source.
+        for(const [member,dy] of shifts){const p=net.get(member)!;net.set(member,{...p,y:p.y+dy/scale});}
+        rest(()=>picture.draw());
+        const after=state();
+        const audit=(x:typeof opening)=>{
+          const room=(n:typeof x.members[number])=>{const r=n.id===id?28:17;return {left:n.x-r,right:n.x+r,top:n.y-r,bottom:n.y+r}};
+          const cross=(a:Point,b:Point,c:Point,d:Point)=>{
+            const turn=(p:Point,q:Point,r:Point)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
+            return turn(a,b,c)*turn(a,b,d)<-1e-10&&turn(c,d,a)*turn(c,d,b)<-1e-10;
+          };
+          const crosses=x.lineAudit.flatMap((l,i)=>x.lineAudit.slice(i+1).filter(o=>new Set([...l.id.split(" ").slice(1),...o.id.split(" ").slice(1)]).size===4&&cross(l.from,l.to,o.from,o.to)).map(o=>[l.id,o.id].sort().join("/"))).sort();
+          const chord=x.lineAudit.flatMap(l=>x.members.filter(n=>!l.id.split(" ").slice(1).includes(n.id)&&within(l.from,l.to,room(n),1)>0).map(n=>l.id+"/"+n.id));
+          const rim=x.members.filter(n=>{const b=room(n);return b.left<3||b.right>width-3||b.top<3||b.bottom>height-foot-20-3}).map(n=>n.id);
+          const collisions=x.members.flatMap((n,i)=>x.members.slice(i+1).filter(o=>overlap(room(n),room(o))).map(o=>n.id+"/"+o.id));
+          const short=x.lineAudit.filter(l=>gap(l.from,l.to)-(l.id.split(" ").slice(1).includes(id)?45:34)<26||l.from.x>=l.to.x).map(l=>l.id);
+          return {crosses,chord,rim,collisions,short};
+        };
+        const beforeAudit=audit(opening), afterAudit=audit(after);
+        const oldNames=opening.members.filter(n=>n.name).map(n=>n.id);
+        const problems=[
+          ...after.members.filter(n=>!n.symbol||n.pale||n.hit!=="institution:"+n.id).map(n=>"symbol/hit:"+n.id),
+          ...oldNames.filter(id=>!after.members.find(n=>n.id===id)?.name).map(n=>"lost-name:"+n),
+          ...[id,target].filter(id=>!after.members.find(n=>n.id===id)?.name).map(n=>"endpoint-name:"+n),
+          ...after.lineAudit.filter(l=>!l.figure||l.hit!=="line:"+l.id).map(l=>"line/hit:"+l.id),
+          ...after.members.filter(n=>{const o=opening.members.find(a=>a.id===n.id)!;return Math.abs(n.x-o.x)>1e-7||Math.abs(n.y-o.y-(shifts.get(n.id)??0))>1e-7;}).map(n=>"center:"+n.id),
+          ...after.flaws,...afterAudit.chord,...afterAudit.rim,...afterAudit.collisions,...afterAudit.short,
+          ...(JSON.stringify(beforeAudit.crosses)!==JSON.stringify(afterAudit.crosses)?["crossings changed"]:[]),
+          ...(JSON.stringify(after.camera)!==JSON.stringify(opening.camera)?["camera changed"]:[]),
+          ...(JSON.stringify(after.lineAudit.map(l=>l.id))!==JSON.stringify(opening.lineAudit.map(l=>l.id))?["line identity changed"]:[])
+        ];
+        const result={opening,after,beforeAudit,afterAudit,shifts:[...shifts],problems,nearNames:[] as string[],nearFigures:[] as string[]};
+        console.log("VORDERPFALZ_PROSPECTIVE "+JSON.stringify(result));
+        if(problems.length)return result;
+        // Reach names and quoted values through actual Picture zoom/pan only.
+        const mid={x:width/2,y:(height-foot)/2}, names=new Set<string>(), figures=new Set<string>();
+        const collect=()=>{
+          for(const n of scene.institutions)if(all.has(n.id)&&n.name&&n.symbol&&identity(picture.hit(n))==="institution:"+n.id)names.add(n.id);
+          for(const l of scene.lines)if(lines.includes(l.line)&&l.figure&&identity(picture.hit({x:(l.box.left+l.box.right)/2,y:(l.box.top+l.box.bottom)/2}))==="line:"+l.line.id)figures.add(l.line.id);
+        };
+        for(let i=0;i<20&&scene.unnamed;i++)rest(()=>picture.move(1.1,mid));
+        rest(()=>picture.move(1.5,mid));collect();
+        const bring=(point:()=>Point)=>{
+          for(let i=0;i<20;i++){const p=point(),dx=mid.x-p.x,dy=mid.y-p.y;
+            if(Math.hypot(dx,dy)<1e-6)break;
+            const t=Math.min(1,(width/3)/Math.abs(dx),(height/3)/Math.abs(dy));
+            rest(()=>picture.move(1,mid,{x:mid.x+dx*t,y:mid.y+dy*t}));}
+          collect();
+        };
+        const last=()=> (picture as unknown as {last:Frame}).last;
+        for(const member of all)if(!names.has(member))bring(()=>last().positions.get(member)!);
+        for(const line of lines)if(!figures.has(line.id))bring(()=>{const a=last().positions.get(line.source)!,b=last().positions.get(line.target)!;return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}});
+        result.nearNames=[...names];result.nearFigures=[...figures];
+        if(names.size!==all.size)result.problems.push("near names missing:"+[...all].filter(n=>!names.has(n)).join(","));
+        if(figures.size!==lines.length)result.problems.push("near values missing:"+lines.filter(l=>!figures.has(l.id)).map(l=>l.id).join(","));
+        console.log("VORDERPFALZ_PROSPECTIVE_NEAR "+JSON.stringify({names:[...names],figures:[...figures],problems:result.problems}));
+        return result;
+      }
+      const mid={x:width/2,y:(height-foot)/2};
+      const near=[];
+      for(let i=0;i<20&&scene.unnamed;i++){rest(()=>picture.move(1.1,mid));near.push(state());}
+      const firstNear=state();
+      // Same actual Picture interaction: bring the exact institution into the
+      // center, then zoom by a bounded natural sequence. No camera assignment.
+      const current=firstNear.missingPoint;
+      rest(()=>picture.move(1,current,mid));
+      const extra=[state()];
+      for(const mul of [1.1,1.25,1.25,1.25]){rest(()=>picture.move(mul,mid));extra.push(state());}
+      return {id,target,ordered:lines.map(l=>l.id),memberCount:all.size,opening,near:firstNear,nearSteps:near.map(x=>({z:x.z,unnamed:x.unnamed,missingName:x.missingName})),extra};
+    },
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>

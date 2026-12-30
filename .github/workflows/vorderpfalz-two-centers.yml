@@ -1,0 +1,82 @@
+name: Prospective Vorderpfalz two-center diagnostic (never merge)
+on:
+  push:
+    branches: [dot/verify-192-vorderpfalz-two-centers]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    env:
+      WEBKIT: ""
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=d39a0612cdb6b47114a2ce99ce7d1ef08de804e6
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 8451698e88f6dd186b2bc59e4c6fd26d89512ba1
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Add only the two diagnostic test sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          CANDIDATE=d39a0612cdb6b47114a2ce99ce7d1ef08de804e6
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git diff --name-only "$CANDIDATE" "$GITHUB_SHA" | sort | diff -u <(printf '%s\n' .github/workflows/vorderpfalz-two-centers.yml tests/vorderpfalz-two-centers.spec.ts tests/all-nets.tsx | sort) -
+          for path in tests/all-nets.tsx tests/vorderpfalz-two-centers.spec.ts; do
+            git show "$GITHUB_SHA:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$GITHUB_SHA:$path")"
+          done
+      - run: pnpm build
+      - run: pnpm exec playwright test vorderpfalz-two-centers.spec --project=Desktop --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - name: Reconfirm untouched candidate production source
+        if: always()
+        shell: bash
+        run: |
+          set -euxo pipefail
+          CANDIDATE=d39a0612cdb6b47114a2ce99ce7d1ef08de804e6
+          git ls-tree -r --name-only "$CANDIDATE" src | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-vorderpfalz-two-centers
+          path: test-results/
+          if-no-files-found: ignore
