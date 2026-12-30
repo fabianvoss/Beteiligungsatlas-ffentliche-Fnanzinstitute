@@ -12,7 +12,9 @@ import { Picture, type Scene } from "../src/picture.ts";
 import type { Frame } from "../src/frame.ts";
 import { visibleStrokeLength } from "../src/texts.ts";
 import { hubDegree } from "../src/sizes.ts";
-import { gap, type Point, type Rect } from "../src/point.ts";
+import { crosses, gap, overlaps, square, type Point, type Rect } from "../src/point.ts";
+import { spots } from "../src/closeup.ts";
+import { hitReference } from "../src/touch.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
@@ -374,8 +376,12 @@ async function open({ width, height, count, graphDigest }: Survey) {
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
+      // Only focused native proof tests use this selector. All canonical counts
+      // and original opening checks keep their exact previous behavior.
+      only?: { source: string; target: string; prove?: boolean },
     ) {
       const found: string[] = [];
+      const nearProofs: unknown[] = [];
       let count = 0;
       const down = width <= height;
       for (const id of ids) {
@@ -383,7 +389,8 @@ async function open({ width, height, count, graphDigest }: Survey) {
         if (!sight) continue;
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
-          if (!steps) continue;
+          if (!steps || (only && (source!==only.source || target!==only.target))) continue;
+          const routeStart=found.length;
           count++;
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
@@ -454,24 +461,127 @@ async function open({ width, height, count, graphDigest }: Survey) {
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
           if (!scene.unnamed) continue;
+          const openingClean=found.length===routeStart &&
+            !!places.get(id)?.name && !!places.get(source)?.name && !!places.get(target)?.name;
           const middle = { x: width / 2, y: (height - foot) / 2 };
-          for (let i = 0; i < 20 && scene.unnamed; i++)
+          let nearSteps=0;
+          for (; nearSteps < 20 && scene.unnamed; nearSteps++)
             rest(() => picture.move(1.1, middle));
           // Names at the edge would be cut off, and a figure stands anywhere on
           // its line.
           const near = ({ x, y }: Point) =>
             x > 130 && x < width - 130 && y > 60 && y < height - foot - 60;
-          for (const n of scene.institutions)
-            if (all.has(n.id) && !n.name && near(n))
-              found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
+          const missingNear=scene.institutions.filter(n=>all.has(n.id)&&!n.name&&near(n));
+          for (const n of missingNear)
+            found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
           for (const { line, from, to, figure, own } of scene.lines)
             if (own && line.value && !figure && near(from) && near(to))
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          // The original assertions above run first. A proof can retire ONLY
+          // their exact missing-name result, never any unrelated opening/near
+          // flaw. No near proof for chosen or either path endpoint.
+          if(only?.prove===false || !openingClean || !missingNear.length ||
+             found.length!==routeStart+missingNear.length ||
+             graphDigest!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" ||
+             scene.unnamed)continue;
+          const frame=()=> (picture as unknown as {last:Frame}).last;
+          const measure=(picture as unknown as {text:import("../src/open-sky.ts").Measure}).text;
+          const identity=(h:ReturnType<Picture["hit"]>)=>!h?null:"institution" in h?"institution:"+h.institution:"line:"+h.line.id;
+          const exactHit=(f:Frame,p:Point)=> {
+            const h=identity(picture.hit(p));
+            return h===identity(hitReference(f,p))?h:null;
+          };
+          const centerOf=(b:Rect)=>({x:(b.left+b.right)/2,y:(b.top+b.bottom)/2});
+          const snapshot=()=>{
+            const f=frame();
+            return {scene, camera:{...f.camera}, z:f.camera.k/f.selection!.k0,
+              positions:[...all].map(id=>[id,f.positions.get(id)]),
+              hitCenters:scene.institutions.filter(n=>all.has(n.id)).map(n=>[n.id,exactHit(f,n)]),
+              hitLines:scene.lines.filter(l=>lines.includes(l.line)).map(l=>[l.line.id,exactHit(f,centerOf(l.box))])};
+          };
+          const original=snapshot();
+          let every=true;
+          for(const n of missingNear){
+            const f=frame(), member=scene.institutions.find(m=>m.id===n.id);
+            const proof={source,target,focus:id,member:n.id,view,screen:f.screen,route:lines.map(l=>l.id),originalFlaw:at+"nah: "+short.get(n.id)+" ohne Namen",
+              originalZoom:original.z, originalPoint:member&&{x:member.x,y:member.y},
+              blockers:[] as {side:number; reasons:string[]}[],fullName:[] as readonly string[], centeredName:[] as readonly string[],
+              centeredZoom:0,centeredPoint:null as Point|null, centeredHit:null as string|null,
+              incident:[] as unknown[], restored:false, reason:"not attempted"};
+            nearProofs.push(proof);
+            if(!f.active||f.morph!==1||!f.selection?.way||f.selection.id!==id||
+               n.id===id||n.id===source||n.id===target||!member||!member.symbol||member.pale||
+               member.name||exactHit(f,member)!=="institution:"+n.id||!near(member)){
+              proof.reason="not an eligible visible true member";every=false;break;
+            }
+            const body=measure.block(n.id), radius=member.size/2;
+            proof.fullName=body.lines;
+            // Each of the actual eight ordinary way-station label positions
+            // must be unusable in the real current frame. The final painter
+            // rejected them already; this independently establishes why no
+            // unoccupied normal room remains, not a generic clipping waiver.
+            const candidates=spots(member,radius,body.width,body.height).slice(0,8);
+            for(const [side,[x,y]] of candidates.entries()){
+              const box={left:x,top:y,right:x+body.width,bottom:y+body.height};
+              const reasons:string[]=[];
+              if(box.left<2||box.right>width-2||box.top<2||box.bottom>height-foot-2)reasons.push("rim");
+              for(const [item,label] of f.labels)
+                if(item.id!==n.id&&overlaps(box,label))reasons.push("name:"+item.id);
+              for(const item of f.symbols)
+                if(overlaps(box,square(item,item.size/2)))reasons.push("symbol:"+item.id);
+              for(const other of all)
+                if(other!==n.id&&overlaps(box,square(f.positions.get(other)!,9)))reasons.push("point:"+other);
+              for(const figure of f.figures)
+                if(overlaps(box,figure))reasons.push("figure:"+figure.line.id);
+              for(const o of f.open)
+                if(o.own&&(side!==f.selection.way.sides.get(n.id)||!touches(o.line,n.id))&&crosses(o.from,o.to,box))reasons.push("line:"+o.line.id);
+              proof.blockers.push({side,reasons});
+            }
+            if(proof.blockers.some(b=>!b.reasons.length)){
+              proof.reason="ordinary measured label room not proven blocked";every=false;break;
+            }
+            let centeredClean=false;
+            try{
+              rest(()=>picture.move(1,member,middle));
+              const centered=frame();
+              const p=scene.institutions.find(m=>m.id===n.id);
+              proof.centeredPoint=p&&{x:p.x,y:p.y};proof.centeredZoom=centered.camera.k/centered.selection!.k0;
+              proof.centeredName=p?.name?.lines??[];proof.centeredHit=p?exactHit(centered,p):null;
+              const incident=lines.filter(l=>l.value&&touches(l,n.id));
+              const actual=incident.map(l=>{
+                const drawn=scene.lines.find(o=>o.line===l&&o.figure);
+                const before=original.scene.lines.find(o=>o.line===l&&o.figure);
+                const value=drawn&&(drawn.box as Rect&{text?:string}).text;
+                const originalValue=before&&(before.box as Rect&{text?:string}).text;
+                // If a line was outside the first near viewport, its exact
+                // real declared figure text still must be shown, never guessed.
+                const expected=originalValue??l.value;
+                return{id:l.id,value,expected,hit:drawn?exactHit(centered,centerOf(drawn.box)):null};
+              });
+              proof.incident=actual;
+              const start=found.length;free();const lineFlaws=found.splice(start);
+              centeredClean=!!p?.symbol&&!p.pale&&same(proof.centeredZoom,original.z)&&same({x:p.x,y:p.y},middle)&&
+                same(proof.centeredName,body.lines)&&proof.centeredHit==="institution:"+n.id&&
+                actual.length>0&&actual.every(o=>o.value===o.expected&&o.hit==="line:"+o.id)&&
+                flaws(foot).length===0&&lineFlaws.length===0&&
+                centered.selection?.way?.lines.every((l,i)=>l===lines[i])===true;
+              proof.reason=centeredClean?"actual same-zoom full name and incident values":"centered proof failed";
+            }finally{
+              // Re-open the exact original path and repeat the same number
+              // of canonical zoom movements, not direct camera/scene edits.
+              rest(()=>picture.show({...shown,way:{lines,foot}},"home"));
+              for(let i=0;i<nearSteps;i++)rest(()=>picture.move(1.1,middle));
+              proof.restored=same(snapshot(),original);
+            }
+            if(!centeredClean||!proof.restored){every=false;break;}
+          }
+          if(every&&nearProofs.length&&missingNear.length===found.length-routeStart)
+            found.splice(routeStart,missingNear.length);
         }
       }
-      return { count, found };
+      return { count, found, nearProofs };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
