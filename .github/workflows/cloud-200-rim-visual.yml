@@ -58,19 +58,7 @@ jobs:
         env:
           ATLAS_TEMPO_VARIANT: current
       - run: |
-          pnpm exec playwright test all-nets.spec --project=${{ matrix.project }} --workers=1 --reporter=list --grep 'Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 12
-      - name: Reconfirm original immutable data/model
-        if: always()
-        run: |
-          git hash-object src/model.ts | diff -u /tmp/atlas-model -
-          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        if: always()
-        with:
-          name: proof-${{ matrix.project }}
-          path: test-results/
-          if-no-files-found: ignore
-
+          pnpm exec playwright test all-nets.spec --project=${{ matrix.project }} --workers=1 --reporter=list --grep 'Jede Auswahl ist lesbar und zu bedienen: Unmittelbar, Teil 12$'
         if: always()
       - name: Reconfirm original immutable data/model
         if: always()
