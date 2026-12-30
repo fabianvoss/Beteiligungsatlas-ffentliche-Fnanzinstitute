@@ -28,6 +28,9 @@ jobs:
           - project: iPhone
             part: 1
             ids: '["gemeinde-winden-im-elztal-sparkasse-freiburg-noerdlicher-breisgau","gemeinde-wutach-sparkasse-bonndorf-stuehlingen","stadt-schwetzingen-sparkasse-heidelberg","stadt-stockach-sparkasse-hegau-bodensee"]'
+    env:
+      WEBKIT: "1"
+      ATLAS_WEAK_IDS: ${{ matrix.ids }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
