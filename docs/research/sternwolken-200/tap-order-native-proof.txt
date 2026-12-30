@@ -1,0 +1,38 @@
+Exact native same-run A/B 52726899819 jobs Desktop163186359956, Mobil163186360134, iPhone163186359510 all success. Candidate 60095f698e91a0bff0f091d98f4b3e788a3641a9 tree cc9700ff151e7f4e4b89a36c7bff6bf7cbd752f3 vs ef2a77c143e13936c2ee639bfbfd9d4961f01e74. Exact pinned devices and stock guards, same runner only touch.ts swapped, original 22-phase real gesture and 30s tests. All82 positive cells/12715 ordered own IDs, all geometry JSON exact versus ef2a. 66 visual frame records, 33 physical dialog witnesses, 33 accepted representative near proof audit with zero missing/degraded/whole hidden, same targeted canonical PASS. Not full candidate per-edge rerun.
+
+Mobil measured consistent gain: warm SVBW1559–1675→1475–1576ms; drag728–745→674–692ms, p95 100–117→83ms; five zoom1899/1904→1775/1773ms p95 67→50; inverse1976/1963→1809/1826ms p95 83→50, max183→150. SVWL first rotation remains~3.1s. Desktop zoom ~2%, p95 already17 unchanged, max83→67; drag forward slower407/439→456/471, inverse327/310→309/294, SVBW rotation1259→948ms.
+
+iPhone mixed: five zoom1996/1985→2123/1833ms p95 154/144→150/137; inverse2262/2063→2133/2097ms p95 152/166→139/148; drag679/684→668/632ms p95 159/156→155/150; drag-back690/691→395/498ms but p95 151/163→157/184; warm SVWL p95 93→506 once, back-to-SVBW1382→1532ms p95 291→340. Neither baseline nor candidate demonstrates consistently fluid native mobile interaction; iPhone gain not consistently material. Recommend no promotion given explicit parent criterion. No third variant, retain ef2a as exact verified baseline pending project lead decision. Remaining 8841 other-dimension exact targets and full canonical release checks separate. This does not claim #200 acceptance.
+
+{
+  "all": [
+    {
+      "project": "Desktop",
+      "cells": 6,
+      "ids": 1959,
+      "diff": [],
+      "near": 11,
+      "dialogs": 11,
+      "bad": 0
+    },
+    {
+      "project": "Mobil",
+      "cells": 38,
+      "ids": 5378,
+      "diff": [],
+      "near": 11,
+      "dialogs": 11,
+      "bad": 0
+    },
+    {
+      "project": "iPhone",
+      "cells": 38,
+      "ids": 5378,
+      "diff": [],
+      "near": 11,
+      "dialogs": 11,
+      "bad": 0
+    }
+  ],
+  "total": 12715
+}
