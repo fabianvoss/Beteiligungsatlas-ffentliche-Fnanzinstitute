@@ -316,10 +316,20 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     height = screen.height / scale;
   expect(hubs.length).toBeLessThanOrEqual(Math.round((width * height) / 17000));
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
-  for (const hub of ["Helaba", "NORD/LB", "SVN"]) expect(hubs).toContain(hub);
-  // Since Hessen more institutions are better connected than the DSGV, and a
-  // phone has no room for its name.
-  if (!phone(page)) expect(hubs).toContain("DSGV e.V.");
+  // Count distinct neighbours directly from the researched relationships,
+  // not from the map's own ranking or the names that happen to be displayed.
+  const degree = new Map(
+    atlas.graph.institutions.map(({ id }) => [id, new Set<string>()]),
+  );
+  for (const { source, target } of atlas.graph.relationships) {
+    degree.get(source)!.add(target);
+    degree.get(target)!.add(source);
+  }
+  const leaders = [...degree].sort(
+    ([a, linksA], [b, linksB]) => linksB.size - linksA.size || (a < b ? -1 : 1),
+  );
+  for (const [id] of leaders.slice(0, phone(page) ? 3 : 4))
+    expect(hubs).toContain(atlas.profile(id).short);
   // The largest shines widest. Next to the middle of a star all are bright.
   // Stars need not carry names: growing data can use the entire name budget
   // before reaching a smaller isolated hub. Project the whole current sky
@@ -335,11 +345,12 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   );
   const all = [...separate(map.positions)].map(([id, p]) => ({
     id,
-    degree: map.neighbors.get(id)!.size,
+    degree: degree.get(id)!.size,
     x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
     y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
   }));
-  const largest = all.find((s) => atlas.profile(s.id).short === hubs[0])!;
+  const largest = all.find((s) => s.id === leaders[0][0])!;
+  expect(hubs[0]).toBe(atlas.profile(largest.id).short);
   const center = await named.first().evaluate((el) => {
     const box = el.getBoundingClientRect();
     const canvas = el

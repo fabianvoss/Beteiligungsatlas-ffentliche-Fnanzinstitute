@@ -1,8 +1,16 @@
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { composeSnapshot, loadAtlas } from "../src/atlas.ts";
 import { atlas, reference } from "../src/model.ts";
 import { evidence, example } from "./example.ts";
+// Select the relevant researched source package, independently of the model under test.
+const versichererLbs = existsSync(
+  new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
+const verbundunternehmen = existsSync(
+  new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
+);
 
 // Gemeindeverzeichnis des Statistischen Bundesamts, Gebietsstand 31.12.2025.
 
@@ -30,11 +38,35 @@ test("Ohne belegten Sitz bleibt das Land leer", () => {
 });
 
 test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
-  const abroad = new Set(["Prag", "Luxemburg-Findel", "Zürich"]);
+  // Newly documented foreign seats: DR Swiss GB 2025 PDF-S.6,
+  // SV Konzern GB 2025 PDF-S.5 and SKP report 2025 PDF-S.7.
+  const abroad = new Set([
+    "Prag",
+    "Luxemburg-Findel",
+    "Zürich",
+    "Linz",
+    "Bertrange",
+    "Luxemburg",
+  ]);
+  const foreignSeats = [
+    ...(versichererLbs
+      ? [
+          ["oberoesterreichische-versicherung", "Linz"],
+          ["sv-rueckversicherung", "Bertrange"],
+        ]
+      : []),
+    ...(verbundunternehmen ? [["skp-re", "Luxemburg"]] : []),
+  ];
+  for (const [id, seat] of foreignSeats) {
+    assert.equal(atlas.profile(id).seats?.value, seat, id);
+    assert.deepEqual(atlas.profile(id).lands, [], id);
+  }
   const missing = atlas.graph.institutions.flatMap(({ id }) => {
     const seats = atlas.profile(id).seats?.value?.split(/, | und /) ?? [];
     const expected = seats.filter((seat) => !abroad.has(seat)).length;
-    return expected && atlas.profile(id).lands.length !== expected ? [id] : [];
+    return seats.length && atlas.profile(id).lands.length !== expected
+      ? [id]
+      : [];
   });
   assert.deepEqual(missing, []);
 });

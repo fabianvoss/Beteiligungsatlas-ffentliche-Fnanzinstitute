@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, reference, regionalOverview } from "../src/model.ts";
@@ -6,6 +7,13 @@ import data from "../data/thueringen-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/sachsen-2025-12-31.json" with { type: "json" };
 import universe from "../data/universe/sparkassen-thueringen-2025-12-31.json" with { type: "json" };
 import hessen from "../data/universe/sparkassen-hessen-2025-12-31.json" with { type: "json" };
+// Select the relevant researched source package, independently of the model under test.
+const badenWuerttemberg = existsSync(
+  new URL("../data/baden-wuerttemberg-2025-12-31.json", import.meta.url),
+);
+const versichererLbs = existsSync(
+  new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
 
 const ownersOf = (id: string) =>
   atlas
@@ -139,7 +147,17 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
   assert.equal(unnamed.bp, null);
   assert.match(unnamed.open ?? "", /in keiner gelesenen Unterlage/);
   assert.equal(link("sgvht", "sv-holding-stuttgart").bp, 3303);
-  assert.equal(link("sv-holding-stuttgart", "sv-gebaeude").bp, 9999);
+  const building = link("sv-holding-stuttgart", "sv-gebaeude");
+  assert.ok(building.kinds.includes("Kapitalbeteiligung"));
+  if (badenWuerttemberg) {
+    // SV Gebäude GB 2025 PDF-S.61 vs SV Holding GB 2025 PDF-S.57:
+    // 9.502.638/9.502.641 shares contradict both printed percentages.
+    assert.equal(building.bp, null);
+    assert.match(building.note?.value ?? "", /9\.502\.638\/9\.502\.641 Aktien/);
+    assert.match(building.open ?? "", /Keine Rundung auf 100 %/);
+  } else {
+    assert.equal(building.bp, 9999);
+  }
   // One company, one record: it lives in the Sachsen file.
   const holding = sachsen.institutions.find(
     (i) => i.id === "sv-holding-stuttgart",
@@ -153,6 +171,7 @@ test("Aufbaubank, Bürgschaftsbank, MBG und SV Versicherung hängen im Netz", ()
 
 test("Consal und Private Equity Thüringen verbinden untersuchte Institute", () => {
   assert.deepEqual(ownersOf("consal"), [
+    ...(versichererLbs ? ["bgv"] : []), // BGV GB 2025 PDF-S.35: 0.5%.
     "ostfriesische-brandkasse",
     "provinzial-holding",
     "sv-leben",
@@ -160,6 +179,7 @@ test("Consal und Private Equity Thüringen verbinden untersuchte Institute", () 
     "vkb",
   ]);
   assert.equal(link("sv-leben", "consal").bp, 1118);
+  if (versichererLbs) assert.equal(link("bgv", "consal").bp, 50);
   assert.deepEqual(ownersOf("private-equity-thueringen"), [
     "helaba",
     "sv-leben",

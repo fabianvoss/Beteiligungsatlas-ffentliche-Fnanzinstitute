@@ -17,14 +17,84 @@ import {
   zoom,
 } from "./controls.ts";
 import { places } from "./map.ts";
+import { atlas } from "../src/model.ts";
+import { institutionId } from "./stock.ts";
+import { direction, separate, sky } from "../src/sky.ts";
 
 // Fokus und Weg lösen sich beim Herauszoomen nach derselben Regel (#133).
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-// Its star is large enough to be a button in the whole sky as well.
+// Its star may lose its button in the growing whole sky.
 const chosen = "Brandkasse Hannover";
 
+// Keep the familiar way while it still has at least eight distinct stations.
+// A documented change in the capital relationships can remove a previous way;
+// choose a deterministic alternative of at least the same complexity.
+// Expected names come from the public calculation, never the displayed map.
+type ReleaseWay = { source: string; target: string; members: string[] };
+
+function releaseWay(
+  from: string,
+  preferred: string,
+  required?: string,
+): ReleaseWay | undefined {
+  if (!atlas.graph.institutions.some((n) => n.short === from)) return undefined;
+  const id = institutionId(atlas, from);
+  const candidates = atlas
+    .assetsNet(id)
+    .stakes.filter((stake) => stake.source === id)
+    .map((stake) => ({
+      source: from,
+      target: atlas.profile(stake.target).short,
+      members: [...new Set(stake.steps.flatMap(({ from, to }) => [from, to]))]
+        .map((id) => atlas.profile(id).short)
+        .sort(),
+    }))
+    .filter(
+      ({ members }) =>
+        members.length >= 8 && (!required || members.includes(required)),
+    );
+  const selected =
+    candidates.find(({ target }) => target === preferred) ??
+    candidates.sort(
+      (a, b) =>
+        a.members.length - b.members.length ||
+        a.target.localeCompare(b.target, "de"),
+    )[0];
+  return selected;
+}
+const selectedWay =
+  releaseWay(chosen, "VöV Rück") ??
+  releaseWay("SV Saar", "Bayerische Beamtenkrankenkasse");
+const saarWay = releaseWay(
+  "Sparkasse Saarbrücken",
+  "BBS Saarland",
+  "SRV GmbH & Co. KG",
+);
+
+function requireWay(route: ReleaseWay | undefined, description: string) {
+  if (!route) throw new Error("No suitable release way: " + description);
+  return route;
+}
+
+const wayFixture = () =>
+  requireWay(
+    selectedWay,
+    "Brandkasse Hannover or SV Saar, at least eight stations",
+  );
+
+async function expectWayMembers(page: Page, members: string[]) {
+  await expect
+    .poll(() =>
+      onWay(page).evaluateAll((all) =>
+        all.map((el) => el.getAttribute("aria-label")!).sort(),
+      ),
+    )
+    .toEqual(members);
+}
+
 const focus = {
+  source: () => chosen,
   open: (page: Page) => choose(page, chosen),
   isOpen: async (page: Page) => {
     await expect(title(page)).toHaveText(chosen);
@@ -33,15 +103,16 @@ const focus = {
   lit: async () => [chosen],
 };
 const way = {
-  open: (page: Page) => openWay(page, "Vermögen", chosen, "VöV Rück"),
+  source: () => wayFixture().source,
+  open: (page: Page) => {
+    const route = wayFixture();
+    return openWay(page, "Vermögen", route.source, route.target);
+  },
   isOpen: async (page: Page) => {
     await expect(wayResult(page)).toBeVisible();
-    await expect(onWay(page)).toHaveCount(8);
+    await expectWayMembers(page, wayFixture().members);
   },
-  lit: (page: Page) =>
-    onWay(page).evaluateAll((all) =>
-      all.map((el) => el.getAttribute("aria-label")!),
-    ),
+  lit: async () => wayFixture().members,
 };
 const kinds = { Fokus: focus, Weg: way };
 const isLeft = async (page: Page) => {
@@ -51,7 +122,8 @@ const isLeft = async (page: Page) => {
 };
 
 /** The head of the page still names the selection. */
-const isStillChosen = (page: Page) => expect(title(page)).toHaveText(chosen);
+const isStillChosen = (page: Page, source: string) =>
+  expect(title(page)).toHaveText(source);
 
 async function steps(
   page: Page,
@@ -73,12 +145,97 @@ async function isWhole(page: Page, names: string[]) {
     return at && at.x > x && at.x < x + width && at.y > y && at.y < y + height;
   });
 }
-/** Where the star of the selection stands. */
-const selection = async (page: Page) => (await places(page)).get(chosen)!;
+/** A projection only locates the search; the visible map must identify the star. */
+async function skyStar(page: Page, source: string): Promise<Point> {
+  const view = net(page);
+  const { x, y, width, height } = (await view.boundingBox())!;
+  // The screens in this spec use scale 1, as in the sky measurement in atlas.spec.
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
+    direction(atlas.landsOf(id)),
+  );
+  const { left, right, top, bottom } = map.box;
+  const fit = Math.min(
+    (width - 28) / (right - left),
+    (height - 28) / (bottom - top),
+  );
+  const p = separate(map.positions).get(institutionId(atlas, source))!;
+  const seed = {
+    x: x + width / 2 + (p.x - (left + right) / 2) * fit,
+    y: y + height / 2 + (p.y - (top + bottom) / 2) * fit,
+  };
+  const tooltip = view.locator(".map-tooltip");
+  const legal = (at: Point) =>
+    view.evaluate((el, at) => {
+      const target = document.elementFromPoint(at.x, at.y);
+      return !!target && el.contains(target);
+    }, at);
+  async function hint(at: Point) {
+    await page.mouse.move(at.x, at.y);
+    // Let React display the result of the real pointer event.
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    if ((await tooltip.count()) !== 1) return;
+    return tooltip.evaluate((el) => {
+      const style = (el as HTMLElement).style;
+      return {
+        text: el.textContent,
+        left: parseFloat(style.left),
+        top: parseFloat(style.top),
+      };
+    });
+  }
+  // Start without any hint left by the preceding actions.
+  await page.mouse.move(0, 0);
+  await expect(tooltip).toHaveCount(0);
+  const increments = [-24, -18, -12, -6, 0, 6, 12, 18, 24];
+  const offsets = increments
+    .flatMap((dx) => increments.map((dy) => ({ x: dx, y: dy })))
+    .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+  const margin = Math.min(width / 2, 128);
+  let nearest: unknown;
+  let matching: unknown;
+  for (const offset of offsets) {
+    const probe = { x: seed.x + offset.x, y: seed.y + offset.y };
+    if (!(await legal(probe))) continue;
+    const shown = await hint(probe);
+    nearest ??= shown;
+    if (!shown || shown.text !== source) continue;
+    matching = shown;
+    // The tooltip is centered on the star but clamped horizontally at the
+    // edges. A clamped coordinate cannot establish the star's center.
+    if (shown.left <= margin || shown.left >= width - margin) continue;
+    const at = { x: x + shown.left, y: y + shown.top };
+    if (gap(at, seed) > 24 || !(await legal(at))) continue;
+    // Re-hit the measured center itself, not just a point in its hit radius.
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveCount(0);
+    const confirmed = await hint(at);
+    if (
+      confirmed?.text === source &&
+      confirmed.left === shown.left &&
+      confirmed.top === shown.top
+    ) {
+      await page.mouse.move(0, 0);
+      console.log("Release star", source, { seed, at });
+      return at;
+    }
+  }
+  throw new Error(
+    `No verified visible release star: ${source} near (${seed.x}, ${seed.y}); ` +
+      `nearest: ${JSON.stringify(nearest)}, matching: ${JSON.stringify(matching)}`,
+  );
+}
+
+/** Where the star of the selection stands. Never zoom at the default center. */
+async function selection(page: Page, source: string, fullSky = false) {
+  const at = (await places(page)).get(source);
+  if (at) return at;
+  if (fullSky) return skyStar(page, source);
+  throw new Error("Missing release point: " + source);
+}
 /** An institution in the picture, as far from the selection as there is one. */
-async function faraway(page: Page) {
+async function faraway(page: Page, source: string, fullSky = false) {
   const all = await places(page);
-  const from = all.get(chosen)!;
+  const from = all.get(source) ?? (await selection(page, source, fullSky));
   const { x, y, width, height } = (await net(page).boundingBox())!;
   const result = (await wayResult(page).count())
     ? await wayResult(page).boundingBox()
@@ -122,7 +279,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto(url);
 });
 
-for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
+for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
   test.describe(kind, () => {
     // Half way out the institutions already stand in the sky, but the selection
     // is not left yet. All the way out it is.
@@ -136,9 +293,9 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         await open(page);
         await isOpen(page);
         await steps(page, "out", out);
-        if (far === "Halb") await expect(title(page)).toHaveText(chosen);
+        if (far === "Halb") await isStillChosen(page, source());
         else await isLeft(page);
-        const { name, place } = await faraway(page);
+        const { name, place } = await faraway(page, source(), far === "Ganz");
         const before = await places(page);
         const seen: number[] = [];
         let moved = false;
@@ -161,7 +318,7 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         expect(Math.max(...seen), name).toBeLessThan(5);
         await isLeft(page);
         // From the next institution it is one step back.
-        await choose(page, "SV Saar");
+        await choose(page, source() === "SV Saar" ? chosen : "SV Saar");
         await back(page).click();
         await settled(page);
         await isOpen(page);
@@ -171,9 +328,9 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         page,
       }) => {
         await open(page);
-        const before = await lit(page);
+        const before = await lit();
         await steps(page, "out", out);
-        const place = await selection(page);
+        const place = await selection(page, source(), far === "Ganz");
         // About as far as it was at first.
         await steps(page, "in", 4, place);
         for (let i = 4; i < out && !(await isWhole(page, before)); i++)
@@ -191,7 +348,7 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
       await page.getByRole("button", { name: /zur Startansicht$/ }).click();
       await settled(page);
       await isLeft(page);
-      const place = await selection(page);
+      const place = await selection(page, source());
       await steps(page, "in", 5, place);
       await isOpen(page);
     });
@@ -201,11 +358,11 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
     }) => {
       await open(page);
       await steps(page, "out", 4);
-      const { place } = await faraway(page);
+      const { place } = await faraway(page, source());
       await steps(page, "in", 1, place);
       await isLeft(page);
       await steps(page, "out", 2);
-      const there = await selection(page);
+      const there = await selection(page, source());
       await steps(page, "in", 6, there);
       await isOpen(page);
     });
@@ -219,13 +376,13 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
       await steps(page, "in", 2);
       await isOpen(page);
       const after = await places(page);
-      for (const name of await lit(page)) expect(after.has(name)).toBe(true);
+      for (const name of await lit()) expect(after.has(name)).toBe(true);
       for (const [name, place] of after)
         expect(gap(before.get(name) ?? place, place), name).toBeLessThan(2);
       await steps(page, "out", 2);
       const { x, y, width } = (await net(page).boundingBox())!;
       await steps(page, "in", 2, { x: x + width * 0.8, y: y + 120 });
-      await isStillChosen(page);
+      await isStillChosen(page, source());
     });
 
     test("Schieben löst nichts und ordnet nichts neu, auch nicht halb herausgezoomt", async ({
@@ -244,7 +401,7 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
         await touch("touchMove", x - 40);
         await touch("touchEnd");
         const after = await places(page);
-        await isStillChosen(page);
+        await isStillChosen(page, source());
         const moved = [...after].flatMap(([name, p]) => {
           const old = before.get(name);
           return old ? [{ x: p.x - old.x, y: p.y - old.y }] : [];
@@ -258,12 +415,16 @@ for (const [kind, { open, isOpen, lit }] of Object.entries(kinds))
 test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
-  await expect(onWay(page)).toHaveCount(8);
+  const route = requireWay(
+    saarWay,
+    "Sparkasse Saarbrücken via SRV GmbH & Co. KG, at least eight stations",
+  );
+  await openWay(page, "Vermögen", route.source, route.target);
+  await expectWayMembers(page, route.members);
   await steps(page, "out", 4);
   const all = await places(page);
   const place = all.get("SRV GmbH & Co. KG")!;
-  expect(gap(place, all.get("Sparkasse Saarbrücken")!)).toBeGreaterThan(70);
+  expect(gap(place, all.get(route.source)!)).toBeGreaterThan(70);
   await steps(page, "in", 6, place);
   await isLeft(page);
 });
@@ -278,7 +439,7 @@ test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
     [0.85, 0.7],
   ]) {
     await steps(page, "in", 4, { x: x + width * u, y: y + height * v });
-    await isStillChosen(page);
+    await isStillChosen(page, way.source());
     await expect(wayResult(page)).toBeVisible();
     await steps(page, "out", 4);
   }
@@ -293,7 +454,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   await way.open(page);
   await steps(page, "out", 9);
   await isLeft(page);
-  const place = await selection(page);
+  const place = await selection(page, way.source());
   // One step follows the other while the net still comes out of the sky.
   await freeze(page);
   for (let i = 0; i < 8; i++) {
@@ -319,7 +480,7 @@ test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen
   await zoom(page, "out");
   await page.clock.resume();
   await settled(page);
-  await steps(page, "in", 6, await selection(page));
+  await steps(page, "in", 6, await selection(page, focus.source()));
   await focus.isOpen(page);
 });
 

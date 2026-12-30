@@ -10,10 +10,21 @@ import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
 import { hubDegree } from "../src/sizes.ts";
-import { gap, type Point, type Rect } from "../src/point.ts";
+import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
+import type { Frame } from "../src/frame.ts";
+import { figureText } from "../src/lines.ts";
+import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
+import {
+  matchesNet,
+  matchesSteps,
+  type NetIdentity,
+  type WayIdentity,
+} from "./representative-identity.ts";
+import { measureClosest } from "./closeup-native.ts";
+import type { GestureObservation } from "./representative-gestures.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -176,11 +187,16 @@ async function open({ width, height, count }: Survey) {
         .map((n) => n.id)
         .filter((_, i) => i % (every * parts) === every * part),
     /** Every net of these institutions in a view. */
-    nets(ids: string[], view: View) {
+    nets(ids: string[], view: View, expected?: NetIdentity) {
+      if (expected && ids.length !== 1)
+        throw Error("Expected one selected net");
       const found: string[] = [];
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
-        if (view !== "direct" && !sight) continue;
+        if (view !== "direct" && !sight) {
+          if (expected) found.push(`Missing selected net: ${view}/${id}`);
+          continue;
+        }
         const own = (sight ? calculatedLines(sight.net) : recorded).filter(
           (l) => l.source === id || l.target === id,
         );
@@ -193,6 +209,15 @@ async function open({ width, height, count }: Survey) {
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
         const members = new Set(own.flatMap((l) => [l.source, l.target]));
         members.add(id);
+        if (
+          expected &&
+          !matchesNet(
+            own.map((l) => l.id),
+            [...members],
+            expected,
+          )
+        )
+          found.push(at + "selected net identity differs");
         let without = 0;
         for (const member of members) {
           const place = places.get(member);
@@ -218,6 +243,224 @@ async function open({ width, height, count }: Survey) {
       }
       return found;
     },
+    /** Strict opening geometry of the two historical Desktop OEV cases. */
+    physicalWay(id: string, target: string, expected: WayIdentity) {
+      if (width !== 1264 || height !== 418 || count !== undefined)
+        throw Error("Physical way requires the actual Desktop frame");
+      const sight = sightNets(id, [])?.assets;
+      const route = sight?.net.lines.find(
+        (line) => line.source === id && line.target === target,
+      );
+      if (
+        !sight ||
+        !route?.steps ||
+        !matchesSteps(route.steps, expected.expectedSteps)
+      )
+        throw Error("Physical way differs from manifest steps");
+      const foot = 79 + (route.stake?.elsewhere.length ? 19 : 0);
+      const lines = stepLines(route.steps);
+      const members = new Set(
+        route.steps.flatMap((step) => [step.from, step.to]),
+      );
+      const strokes: Stroke[] = [];
+      const bottom = below.getContext("2d")!;
+      const top = above.getContext("2d")!;
+      const original = {
+        clearRect: bottom.clearRect,
+        beginPath: bottom.beginPath,
+        moveTo: bottom.moveTo,
+        lineTo: bottom.lineTo,
+        stroke: bottom.stroke,
+      };
+      let path: Point[] = [];
+      bottom.clearRect = function (...args) {
+        strokes.length = 0;
+        original.clearRect.apply(this, args);
+      };
+      bottom.beginPath = function () {
+        path = [];
+        original.beginPath.call(this);
+      };
+      bottom.moveTo = function (x, y) {
+        path.push({ x, y });
+        original.moveTo.call(this, x, y);
+      };
+      bottom.lineTo = function (x, y) {
+        path.push({ x, y });
+        original.lineTo.call(this, x, y);
+      };
+      bottom.stroke = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        if (!args.length && path.length === 2 && this.globalAlpha > 0)
+          strokes.push({ from: path[0], to: path[1], width: this.lineWidth });
+        Reflect.apply(original.stroke, this, args);
+      } as typeof bottom.stroke;
+      type Tile = { kind: string; symbol: boolean };
+      let painted = new Map<string, (Tile & { diameter: number })[]>();
+      const topOriginal = {
+        clearRect: top.clearRect,
+        drawImage: top.drawImage,
+      };
+      const tiles = new Map<HTMLCanvasElement, Tile>();
+      for (const [kind, tile] of sprites.stars)
+        tiles.set(tile, { kind, symbol: false });
+      for (const [kind, tile] of sprites.symbols)
+        tiles.set(tile, { kind, symbol: true });
+      const pixelKey = (p: Point) => [p.x, p.y].map((n) => n.toFixed(3)).join();
+      top.clearRect = function (...args) {
+        painted = new Map();
+        topOriginal.clearRect.apply(this, args);
+      };
+      top.drawImage = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        const tile = tiles.get(args[0] as HTMLCanvasElement);
+        if (args.length === 5 && tile && this.globalAlpha > 0.3) {
+          const [, x, y, w, h] = args as [
+            HTMLCanvasElement,
+            number,
+            number,
+            number,
+            number,
+          ];
+          const key = pixelKey({ x: x + w / 2, y: y + h / 2 });
+          const at = painted.get(key) ?? [];
+          at.push({ ...tile, diameter: w });
+          painted.set(key, at);
+        }
+        Reflect.apply(topOriginal.drawImage, this, args);
+      } as typeof top.drawImage;
+      try {
+        // This revision has no destination field on Shown.way. The real way is
+        // opened with its exact source, opposite endpoint and ordered steps.
+        rest(() =>
+          picture.show(
+            {
+              recorded,
+              focus: id,
+              own: calculatedLines(sight.net),
+              calculated: true,
+              way: { lines, foot },
+            },
+            "home",
+          ),
+        );
+      } finally {
+        Object.assign(bottom, original);
+        Object.assign(top, topOriginal);
+      }
+      const frame = (picture as unknown as { last: Frame }).last;
+      const errors = flaws(foot);
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const hitId = (p: Point) => {
+        const hit = picture.hit(p);
+        return (
+          hit &&
+          ("institution" in hit
+            ? "institution:" + hit.institution
+            : "line:" + hit.line.id)
+        );
+      };
+      const exact = (p: Point, want: string) =>
+        [hitId(p), hitId(rounded(p))].every((h) => h === want);
+      const normalizeName = (name: string) => name.replace(/[\s\u00ad-]/g, "");
+      const places = scene.institutions.filter((station) =>
+        members.has(station.id),
+      );
+      for (const member of members) {
+        const place = places.find((p) => p.id === member);
+        if (!place) {
+          errors.push("missing station:" + member);
+          continue;
+        }
+        const { x, y } = rounded(place);
+        const inside = x >= 0 && y >= 0 && x < width && y < height - foot;
+        const tile = painted
+          .get(pixelKey(place))
+          ?.find(
+            (t) =>
+              t.symbol === place.symbol &&
+              t.kind === frame.institutions.get(member)?.kind &&
+              t.diameter > 0,
+          );
+        if (
+          place.pale ||
+          !tile ||
+          !inside ||
+          !top.getImageData(x, y, 1, 1).data[3] ||
+          !exact(place, "institution:" + member)
+        )
+          errors.push("station not actually drawn/tappable:" + member);
+        if (
+          place.x < 16 ||
+          place.y < 16 ||
+          place.x > width - 16 ||
+          place.y > height - foot - 16
+        )
+          errors.push("rim:" + member);
+        const name = place.name;
+        if (
+          (member === id || member === target) &&
+          (!place.symbol ||
+            !name ||
+            normalizeName(name.lines.join("")) !==
+              normalizeName(short.get(member)!))
+        )
+          errors.push("endpoint:" + member);
+        if (name && !exact(center(name), "institution:" + member))
+          errors.push("name target:" + member);
+      }
+      const visible = { left: 0, top: 0, right: width, bottom: height - foot };
+      const masked = [
+        ...frame.labels.values(),
+        ...frame.figures,
+        ...places.map((p) => square(p, p.symbol ? p.size / 2 : 9)),
+      ];
+      for (const line of lines) {
+        const open = frame.open.find((o) => o.own && o.line === line);
+        if (!open) {
+          errors.push("missing line:" + line.id);
+          continue;
+        }
+        const stroke = strokes.find(
+          (s) => gap(s.from, open.from) < 1e-6 && gap(s.to, open.to) < 1e-6,
+        );
+        if (!stroke || visibleLength(stroke, visible, masked) <= 1e-6)
+          errors.push("line not individually visible:" + line.id);
+        const drawn = scene.lines.find((l) => l.own && l.line === line);
+        if (!drawn || !exact(center(drawn.box), "line:" + line.id))
+          errors.push("line target:" + line.id);
+        const figure = frame.figures.find((f) => f.line === line);
+        if (line.value && (!drawn?.figure || figure?.text !== figureText(line)))
+          errors.push("exact figure:" + line.id);
+        if (open.from.x >= open.to.x) errors.push("route order:" + line.id);
+        if (stroke)
+          for (const foreign of foreignStations(
+            stroke,
+            line.source,
+            line.target,
+            places,
+          ))
+            errors.push("foreign station on " + line.id + ":" + foreign);
+        for (const [member, name] of frame.labels)
+          if (
+            members.has(member.id) &&
+            !touches(line, member.id) &&
+            within(open.from, open.to, name)
+          )
+            errors.push("foreign name on " + line.id + ":" + member.id);
+        for (const f of frame.figures)
+          if (f.line !== line && within(open.from, open.to, f))
+            errors.push("foreign figure on " + line.id + ":" + f.line.id);
+      }
+      return { members: places.length, lines: lines.length, errors };
+    },
     /**
      * Every way that opens from the nets of these institutions. Between the
      * same two another way can lead in another net, so each net counts.
@@ -227,7 +470,10 @@ async function open({ width, height, count }: Survey) {
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
+      only?: WayIdentity,
     ) {
+      if (only && ids.length !== 1)
+        throw Error("Expected one selected way focus");
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -237,7 +483,13 @@ async function open({ width, height, count }: Survey) {
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps) continue;
+          if (only && (source !== only.source || target !== only.target))
+            continue;
           count++;
+          if (only && !matchesSteps(steps, only.expectedSteps))
+            found.push(
+              `Selected way step identity differs: ${view}/${id}/${source}/${target}`,
+            );
           const foot =
             result.foot + (stake?.elsewhere.length ? result.sentence : 0);
           const at = `${short.get(id)}, ${view}, ${short.get(source)} → ${short.get(target)}: `;
@@ -386,7 +638,13 @@ async function open({ width, height, count }: Survey) {
      * closer and goes to another net. Tells where coming back shows anything
      * other than before.
      */
-    returned(ids: string[], view: View, foot: number) {
+    returned(
+      ids: string[],
+      view: View,
+      foot: number,
+      intervening?: Record<string, string>,
+    ) {
+      const visits: { focus: string; other?: string }[] = [];
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
@@ -410,7 +668,10 @@ async function open({ width, height, count }: Survey) {
           );
         const before = [scene.institutions, scene.lines];
         const place = picture.place();
-        const other = ids[(ids.indexOf(id) + 1) % ids.length];
+        const other =
+          intervening?.[id] ?? ids[(ids.indexOf(id) + 1) % ids.length];
+        if (intervening && (other === id || scene.focus !== id))
+          found.push(`Wrong opening focus ${id} → ${other}: ${scene.focus}`);
         const own = recorded.filter((line) => touches(line, other));
         // The other net can have more or less above it, so the map changes its
         // height, and changes it back right after coming back.
@@ -418,6 +679,11 @@ async function open({ width, height, count }: Survey) {
           picture.show({ recorded, focus: other, own }, "home");
           picture.resize(width, height + 6, 1);
         });
+        visits.push({ focus: id, other: scene.focus });
+        if (intervening && scene.focus !== other)
+          found.push(
+            `Wrong intervening focus ${id} → ${other}: ${scene.focus}`,
+          );
         rest(() => {
           picture.show(chosen(), place);
           picture.resize(width, height, 1);
@@ -425,8 +691,10 @@ async function open({ width, height, count }: Survey) {
         count++;
         if (!same(before, [scene.institutions, scene.lines]))
           found.push(short.get(id)!);
+        if (intervening && scene.focus !== id)
+          found.push(`Wrong restored focus ${id}: ${scene.focus}`);
       }
-      return { count, found };
+      return { count, found, visits };
     },
     /**
      * Opens each of these nets and returns to the whole sky, with so many
@@ -462,14 +730,25 @@ async function open({ width, height, count }: Survey) {
       view: Exclude<View, "direct">,
       foot: number,
       step: number,
+      selected = false,
     ) {
+      const observations: GestureObservation[] = [];
       const lost: string[] = [];
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) continue;
+        if (!net || !steps) {
+          if (selected)
+            observations.push({
+              id,
+              gesture: "regained",
+              status: "skipped",
+              reason: "no opening way",
+            });
+          continue;
+        }
         const way = { lines: stepLines(steps), foot };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
@@ -485,27 +764,58 @@ async function open({ width, height, count }: Survey) {
             rest(() => picture.move(0.8, middle));
         };
         out();
-        const spots = starOf(id, 9);
+        let spots = starOf(id, 9);
+        if (selected && !spots.length) {
+          // A narrow hit can fall between coarse samples at this same camera.
+          spots = starOf(id, 3);
+          if (!spots.length) spots = starOf(id, 1);
+        }
+        let exercised = false;
+        let reason = "no exact hit after zooming out";
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
           if (on !== spots[0]) out();
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
+          if (selected) {
+            const hit = picture.hit(on);
+            const problem = focus
+              ? "way did not dissolve"
+              : !hit || !("institution" in hit) || hit.institution !== id
+                ? "edge no longer hits selected focus"
+                : picture.place().zoom >= 3
+                  ? "already at zoom limit"
+                  : undefined;
+            if (problem) {
+              reason = problem;
+              // Another edge may be executable, but this failed attempt must remain red.
+              lost.push(`${id}: ${problem}`);
+              continue;
+            }
+            exercised = true;
+          }
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
             rest(() => picture.move(step, on));
           if (!focus) lost.push(short.get(id)!);
         }
+        if (selected)
+          observations.push(
+            exercised
+              ? { id, gesture: "regained", status: "exercised" }
+              : { id, gesture: "regained", status: "skipped", reason },
+          );
       }
       zoomed = () => {};
-      return { count, lost };
+      return { count, lost, ...(selected ? { observations } : {}) };
     },
     /**
      * Leaves the first way of each of these institutions, zooms in a little in
      * the middle, drags another institution there and zooms on. Tells where it
      * did not count what then stood in the middle.
      */
-    dragged(ids: string[], view: Exclude<View, "direct">) {
+    dragged(ids: string[], view: Exclude<View, "direct">, selected = false) {
+      const observations: GestureObservation[] = [];
       const wrong: string[] = [];
       const count = { back: 0, away: 0 };
       const middle = { x: width / 2, y: height / 2 };
@@ -513,7 +823,17 @@ async function open({ width, height, count }: Survey) {
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) continue;
+        if (!net || !steps) {
+          if (selected)
+            for (const gesture of ["back", "away"] as const)
+              observations.push({
+                id,
+                gesture,
+                status: "skipped",
+                reason: "no opening way",
+              });
+          continue;
+        }
         const way = { lines: stepLines(steps), foot: 0 };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
@@ -532,26 +852,73 @@ async function open({ width, height, count }: Survey) {
           focus = id;
           for (let i = 0; i < 30 && focus; i++)
             rest(() => picture.move(0.8, middle));
+          if (selected && focus) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "way did not dissolve",
+            });
+            continue;
+          }
           // First what is aimed at then, and at last what is dragged there.
           const bring = (id: string) =>
             rest(() => picture.move(1, star(id), middle));
-          bring(to === "back" ? others()[0] : id);
+          const first = to === "back" ? others()[0] : id;
+          if (selected && !first) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "no distinct initial drag target",
+            });
+            continue;
+          }
+          bring(first);
           rest(() => picture.move(1.1, middle));
           const last = to === "back" ? id : others()[0];
+          if (selected && !last) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "no distinct final drag target",
+            });
+            continue;
+          }
           bring(last);
           const hit = picture.hit(middle);
           // In a crowd another one is hit.
-          if (!hit || !("institution" in hit) || hit.institution !== last)
+          if (!hit || !("institution" in hit) || hit.institution !== last) {
+            if (selected)
+              observations.push({
+                id,
+                gesture: to,
+                status: "skipped",
+                reason: `centre expected ${last}; hit ${!hit ? "nothing" : "institution" in hit ? hit.institution : "a line"}`,
+              });
             continue;
+          }
+          if (selected && picture.place().zoom >= 3) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "already at zoom limit",
+            });
+            continue;
+          }
           count[to]++;
           for (let i = 0; i < 40 && picture.place().zoom < 3; i++)
             rest(() => picture.move(1.1, middle));
           if ((to === "back") !== !!focus)
             wrong.push(`${short.get(id)}, ${to}`);
+          if (selected)
+            observations.push({ id, gesture: to, status: "exercised" });
         }
       }
       zoomed = () => {};
-      return { count, wrong };
+      return { count, wrong, ...(selected ? { observations } : {}) };
     },
     /**
      * Comes back to a place of one view in the other. Tells where the texts
@@ -827,7 +1194,12 @@ async function open({ width, height, count }: Survey) {
       }
       const missing = full.institutions.filter((n) => !seen.has(n.id));
       found.push(...missing.map((n) => n.short + " nie zu sehen"));
-      return { found, zoom: zoom / home.zoom };
+      return {
+        found,
+        zoom: zoom / home.zoom,
+        ...measureClosest(full, width, height),
+        graphCount: full.institutions.length,
+      };
     },
   };
 }
