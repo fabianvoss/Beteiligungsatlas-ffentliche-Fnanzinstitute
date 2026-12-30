@@ -1,0 +1,302 @@
+// The pure arrangement of many neighbors around a selection (#174). No
+// painting, camera or graph access; all positions are relative to the selection.
+import type { Member, Sort } from "./circle.ts";
+import type { Row } from "./frame.ts";
+import type { Measure, Screen } from "./open-sky.ts";
+import type { Point } from "./point.ts";
+import { halfSymbol } from "./sizes.ts";
+
+export type Arrangement = Readonly<{
+  at: ReadonlyMap<string, Point>;
+  middle: Point;
+  clouds: readonly Readonly<{
+    sort: Sort;
+    above: boolean;
+    members: readonly string[];
+    heading: Readonly<{ text: string; at: Point }>;
+  }>[];
+  opens: ReadonlyMap<string, Readonly<{ sign: number; name: number }>>;
+}>;
+
+export type CloudMember = Readonly<Member & { rows?: readonly Row[] }>;
+type Item = Readonly<{ member: CloudMember; width: number; height: number }>;
+type Group = Readonly<{ above: boolean; sort: Sort; items: readonly Item[] }>;
+type GroupPlan = {
+  width: number;
+  height: number;
+  points: Map<string, Point>;
+  heading?: { text: string; at: Point };
+  stars: string[];
+};
+type Plan = { height: number; rows: readonly (readonly GroupPlan[])[] };
+const padding = 4;
+const minimumPitch = 8;
+const order = (a: Member, b: Member) =>
+  (b.share ?? -1) - (a.share ?? -1) ||
+  a.name.localeCompare(b.name, "de") ||
+  a.id.localeCompare(b.id);
+
+/** A group uses its exact symbol/name blocks first, then a separate heading
+ * and a loose deterministic grid. Neither the heading nor any star uses a
+ * name's reserved box. Returning undefined means that width is impossible. */
+function pack(
+  group: Group,
+  width: number,
+  shown: ReadonlySet<string>,
+  radius: number,
+  measure: Measure,
+  pitch: number,
+): GroupPlan | undefined {
+  const points = new Map<string, Point>();
+  const stars = group.items
+    .filter((i) => !shown.has(i.member.id))
+    .map((i) => i.member.id);
+  let x = padding,
+    y = padding,
+    rowHeight = 0;
+  for (const item of group.items) {
+    if (!shown.has(item.member.id)) continue;
+    if (item.width + 2 * padding > width) return;
+    if (x + item.width + padding > width) {
+      x = padding;
+      y += rowHeight;
+      rowHeight = 0;
+    }
+    points.set(item.member.id, { x: x + item.width / 2, y: y + radius + 2 });
+    x += item.width;
+    rowHeight = Math.max(rowHeight, item.height);
+  }
+  y += rowHeight;
+  let heading: GroupPlan["heading"];
+  if (stars.length) {
+    const text = `${stars.length} ${group.sort}`;
+    if (measure.row({ text }) + 2 * padding > width) return;
+    heading = { text, at: { x: width / 2, y: y + 9 } };
+    y += 18;
+    const columns = Math.max(1, Math.floor((width - 2 * padding - 2) / pitch));
+    const rows = Math.ceil(stars.length / columns);
+    for (let i = 0; i < stars.length; i++) {
+      const row = Math.floor(i / columns),
+        count = Math.min(columns, stars.length - row * columns);
+      // A centered last row uses the otherwise free space.
+      const col = i % columns;
+      points.set(stars[i], {
+        x: width / 2 + (col - (count - 1) / 2) * pitch + (row % 2 ? 1 : -1),
+        y: y + pitch / 2 + row * pitch,
+      });
+    }
+    y += rows * pitch;
+  }
+  return { width, height: y + padding, points, heading, stars };
+}
+
+/** Choose the row breaks and proportions of the available width jointly.
+ * Groups can share a row; the smallest total height wins. Width fractions
+ * are candidate partitions, not fixed allocations by institution type. */
+function side(
+  groups: readonly Group[],
+  width: number,
+  shown: ReadonlySet<string>,
+  radius: number,
+  measure: Measure,
+  pitch: number,
+): Plan | undefined {
+  const units = 12;
+  const variants = groups.map((g) =>
+    Array.from({ length: units + 1 }, (_, u) =>
+      u
+        ? pack(g, (width * u) / units, shown, radius, measure, pitch)
+        : undefined,
+    ),
+  );
+  const best: (Plan | undefined)[] = Array(groups.length + 1);
+  best[groups.length] = { height: 0, rows: [] };
+  for (let first = groups.length - 1; first >= 0; first--) {
+    const tryRow = (
+      next: number,
+      left: number,
+      row: GroupPlan[],
+      height: number,
+    ) => {
+      if (!left) {
+        const rest = best[next];
+        if (!rest) return;
+        const total = height + rest.height;
+        if (!best[first] || total < best[first]!.height - 1e-8)
+          best[first] = { height: total, rows: [row, ...rest.rows] };
+        return;
+      }
+      if (next >= groups.length || row.length >= 4) return;
+      for (let u = left; u >= 1; u--) {
+        const plan = variants[next][u];
+        if (plan)
+          tryRow(
+            next + 1,
+            left - u,
+            [...row, plan],
+            Math.max(height, plan.height),
+          );
+      }
+    };
+    tryRow(first, units, [], 0);
+  }
+  return best[0];
+}
+
+export function arrange(
+  members: readonly CloudMember[],
+  screen: Screen,
+  measure: Measure,
+): Arrangement {
+  const width = screen.width - 2 * padding,
+    height = screen.height - screen.foot;
+  const radius = halfSymbol(false, screen.narrow),
+    focus = halfSymbol(true, screen.narrow) + 28;
+  if (new Set(members.map((m) => m.id)).size !== members.length)
+    throw new Error("Doppelte Institution in Sternwolken");
+  const all = members.map((member) => {
+    const rows =
+      member.rows ?? (member.share === null ? [] : [{ text: "100,00 %" }]);
+    const block = measure.block(member.id, rows);
+    return {
+      member,
+      width: Math.max(radius * 2, block.width) + 2 * padding,
+      height: radius * 2 + 3 + block.height + 2 * padding,
+    };
+  });
+  const grouped = new Map<string, Item[]>();
+  for (const item of all) {
+    const key = `${item.member.owner}/${item.member.sort}`;
+    const list = grouped.get(key) ?? [];
+    list.push(item);
+    grouped.set(key, list);
+  }
+  const groups = [...grouped.values()]
+    .map((items) => ({
+      above: items[0].member.owner,
+      sort: items[0].member.sort,
+      items: items.sort((a, b) => order(a.member, b.member)),
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.above) - Number(a.above) ||
+        a.items.length - b.items.length ||
+        a.sort.localeCompare(b.sort, "de"),
+    );
+  const upper = groups.filter((g) => g.above),
+    lower = groups.filter((g) => !g.above);
+  const shown = new Set(members.map((m) => m.id));
+  const attempt = (pitch = minimumPitch) => {
+    const up = side(upper, width, shown, radius, measure, pitch),
+      down = side(lower, width, shown, radius, measure, pitch);
+    return up && down && up.height + down.height + focus * 2 <= height
+      ? { up, down }
+      : undefined;
+  };
+  let planned = attempt();
+  if (!planned) {
+    shown.clear();
+    // Small groups have first claim on room. Large owners are then protected
+    // before promoting whole remaining groups in order of size.
+    const priority = [...groups].sort(
+      (a, b) =>
+        a.items.length - b.items.length || a.sort.localeCompare(b.sort, "de"),
+    );
+    planned = attempt();
+    if (!planned)
+      throw new Error("Sternwolken passen nicht in den verfügbaren Raum");
+    const add = (list: readonly Item[]) => {
+      const ids = list.map((i) => i.member.id).filter((id) => !shown.has(id));
+      if (!ids.length) return;
+      ids.forEach((id) => shown.add(id));
+      const candidate = attempt();
+      if (candidate) planned = candidate;
+      else ids.forEach((id) => shown.delete(id));
+    };
+    for (const g of priority.filter((g) => g.items.length <= 3)) add(g.items);
+    for (const item of all
+      .filter((i) => (i.member.share ?? -1) >= 5)
+      .sort((a, b) => order(a.member, b.member)))
+      add([item]);
+    for (const g of priority.filter((g) => g.items.length > 3)) add(g.items);
+  }
+  // Give the clouds more air whenever that needs no demotion of an opening name.
+  if (shown.size < all.length)
+    for (const pitch of [10, 12, 14, 16, 18, 20]) {
+      const larger = attempt(pitch);
+      if (!larger) break;
+      planned = larger;
+    }
+  const { up, down } = planned;
+  const spare = height - focus * 2 - up.height - down.height;
+  const extra =
+    up.height + down.height
+      ? (spare * up.height) / (up.height + down.height)
+      : spare / 2;
+  const top = focus + up.height + extra;
+  const at = new Map<string, Point>();
+  const clouds: Arrangement["clouds"][number][] = [];
+  const put = (plan: Plan, y0: number, above: boolean) => {
+    let y = y0;
+    for (const row of plan.rows) {
+      let x = -width / 2;
+      for (const group of row) {
+        for (const [id, p] of group.points)
+          at.set(id, { x: p.x + x, y: p.y + y });
+        if (group.heading) {
+          const g = groups.find((g) =>
+            g.items.some((i) => i.member.id === group.stars[0]),
+          )!;
+          clouds.push({
+            sort: g.sort,
+            above,
+            members: group.stars,
+            heading: {
+              text: group.heading.text,
+              at: { x: group.heading.at.x + x, y: group.heading.at.y + y },
+            },
+          });
+        }
+        x += group.width;
+      }
+      y += Math.max(...row.map((g) => g.height));
+    }
+  };
+  put(up, -focus - up.height, true);
+  put(down, focus, false);
+  const opens = new Map<string, { sign: number; name: number }>();
+  for (const a of all) {
+    const id = a.member.id;
+    if (shown.has(id)) {
+      opens.set(id, { sign: 1, name: 1 });
+      continue;
+    }
+    const p = at.get(id)!;
+    let sign = 1,
+      name = 1;
+    for (const b of all) {
+      if (a === b) continue;
+      const q = at.get(b.member.id)!;
+      const dx = Math.abs(p.x - q.x),
+        dy = Math.abs(p.y - q.y);
+      sign = Math.max(
+        sign,
+        Math.min((radius + b.width / 2 + 4) / dx, (radius + b.height + 4) / dy),
+      );
+      name = Math.max(
+        name,
+        Math.min(
+          (a.width + b.width) / 2 / dx,
+          Math.max(a.height, b.height) / dy,
+        ),
+      );
+    }
+    opens.set(id, { sign, name: Math.max(sign * 1.05, name) });
+  }
+  return {
+    at,
+    middle: { x: 0, y: height / 2 - top },
+    clouds,
+    opens: new Map([...at.keys()].map((id) => [id, opens.get(id)!])),
+  };
+}
