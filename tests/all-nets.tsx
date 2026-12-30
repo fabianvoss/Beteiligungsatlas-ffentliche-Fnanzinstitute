@@ -14,6 +14,7 @@ import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
+import { measureClosest } from "./closeup-native.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -827,7 +828,12 @@ async function open({ width, height, count }: Survey) {
       }
       const missing = full.institutions.filter((n) => !seen.has(n.id));
       found.push(...missing.map((n) => n.short + " nie zu sehen"));
-      return { found, zoom: zoom / home.zoom };
+      return {
+        found,
+        zoom: zoom / home.zoom,
+        ...measureClosest(full, width, height),
+        graphCount: full.institutions.length,
+      };
     },
   };
 }

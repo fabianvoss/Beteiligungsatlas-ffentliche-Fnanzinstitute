@@ -6,6 +6,19 @@ import type { Point, Rect } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { fullSize } from "../src/sizes.ts";
 import { graph, grown } from "./graphs.ts";
+import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
+
+test("Die bisherige Grenze der größten Nähe ist strikt und endlich", () => {
+  assert.equal(closestLimit("recorded"), 40);
+  assert.equal(closestLimit("grown"), 80);
+  assert.ok(withinClosestLimit(39.99, "recorded"));
+  assert.ok(!withinClosestLimit(40, "recorded"));
+  assert.ok(withinClosestLimit(79.99, "grown"));
+  assert.ok(!withinClosestLimit(80, "grown"));
+  for (const zoom of [NaN, Infinity, -Infinity])
+    for (const stock of ["recorded", "grown"] as const)
+      assert.ok(!withinClosestLimit(zoom, stock));
+});
 
 const seat = (id: string) => direction(atlas.landsOf(id));
 const stocks = [
