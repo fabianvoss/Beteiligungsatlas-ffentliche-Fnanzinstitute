@@ -45,6 +45,7 @@ export type PictureObserver = {
   hold: (held: boolean) => void;
   move: (factor: number, from: Point, to?: Point) => void;
   frame: () => Frame | undefined;
+  openingState: () => unknown;
   scene: () => Scene | undefined;
   opening: () => void;
   markerAudit: () => ReturnType<typeof auditMarkers>;
@@ -407,6 +408,35 @@ window.atlasPicture = {
   hold: (held) => live!.hold(held),
   move: (factor, from, to) => live!.move(factor, from, to),
   frame: () => (live as unknown as { last?: Frame } | undefined)?.last,
+  openingState: () => {
+    const actual = live as unknown as {
+      viewOpening?: unknown;
+      delayedCloud?: unknown;
+      held?: boolean;
+      journey?: {
+        hold?: unknown;
+        grip?: unknown;
+        zooming?: unknown;
+        flight?: unknown;
+        lit?: number;
+        around?: number;
+      };
+    };
+    return {
+      place: live?.place(),
+      carried: !!actual.viewOpening,
+      delayed: !!actual.delayedCloud,
+      held: actual.held,
+      journey: actual.journey && {
+        hold: actual.journey.hold,
+        grip: actual.journey.grip,
+        zooming: actual.journey.zooming,
+        flight: actual.journey.flight,
+        lit: actual.journey.lit,
+        around: actual.journey.around,
+      },
+    };
+  },
   scene: () => {
     const f = (live as unknown as { last?: Frame } | undefined)?.last;
     return f && sceneOf(f);
