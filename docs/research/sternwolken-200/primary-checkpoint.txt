@@ -1,0 +1,9 @@
+Primary native checkpoint exact ef2a77c143e13936c2ee639bfbfd9d4961f01e74, tree e50d5bc7abda6a507bfa305cc6aac3032d922a68
+
+2440/3874 exact ordered primary target IDs (23/36 jobs), all passed, 2443 inverse restores, zero resets, zero missing/degraded/newly-wholly-hidden audit IDs. This is not global cloud acceptance. Remaining native jobs continue.
+
+Visual raster inspection: Desktop SVBW actual 5 headings (including 9 Gesellschaften), both purpose labels, selected name, high-share bank names, all centers in rim. Mobile SVWL actual 15 Städte, 28 Zweckverbände, 39 Sparkassen headings and selected/high-share names, clear legibility, no UI clipping. Desktop/mobile VBG assets actual heading/name clarity but dense bright crossing strokes and compact lower text on mobile remain visually busy. These four rendered images are not a broad finger-width/contrast guarantee for each line; actual stroke witnesses and hit oracle separate.
+
+Artifacts: Desktop SVBW 18227009350; Desktop VBG assets 18229046377; Mobil VBG assets 18228891235; Mobil SVWL 18226909994.
+
+Known ordinary Straubing #159 pre-existing selected-name failure remains separate, no canonical global green. Native input latency improvement measured against c36 but still gaps 67–150ms or more; no claim of fluid 60fps. Weak displaced background exact endpoint proofs still pending on ef2a.
