@@ -559,11 +559,42 @@ async function open({ width, height, count, graphDigest }: Survey) {
     const opening = snapshot(),
       saved = picture.place();
     const measurement = (globalThis as any).__denseMeasurement;
-    if (baseline || opening.errors.length) return { id,target, ordered: lines.map(l=>l.id),memberCount:all.size, opening, measurement, screen:frame().screen, numericIds:lines.filter(l=>l.value).map(l=>l.id) };
+    if (baseline) return { id,target, ordered: lines.map(l=>l.id),memberCount:all.size, opening, measurement, screen:frame().screen, numericIds:lines.filter(l=>l.value).map(l=>l.id) };
+    // Evidence only: freeze the exact previous native geometry and RED opening
+    // outcome. This test intentionally continues to measure the separate near
+    // requirement; the outer test still hard-fails the seven lost old figures.
+    const expectedLayout={"places":[["landkreis-germersheim",{"x":26,"y":0,"side":0}],["zv-sparkasse-suedpfalz",{"x":-26,"y":34.5,"side":1}],["sparkasse-suedpfalz",{"x":-52,"y":69,"side":0}],["vbg",{"x":-78,"y":103.5,"side":1}],["svrp",{"x":-13,"y":103.5,"side":0}],["provinzial-rheinland-holding",{"x":-104,"y":138,"side":0}],["vkb",{"x":-39,"y":138,"side":0}],["sv-holding-stuttgart",{"x":26,"y":138,"side":0}],["provinzial-holding",{"x":-130,"y":172.5,"side":1}],["sv-gebaeude",{"x":-65,"y":172.5,"side":0}],["bayern-versicherung-leben",{"x":0,"y":172.5,"side":0}],["vkb-rechtsschutz-service",{"x":65,"y":172.5,"side":0}],["sv-leben",{"x":130,"y":172.5,"side":0}],["provinzial-versicherung",{"x":-156,"y":207,"side":0}],["provinzial-nord-brandkasse",{"x":-91,"y":207,"side":1}],["provinzial-next",{"x":-26,"y":207,"side":0}],["bsoe",{"x":26,"y":207,"side":3}],["sv-holding-dresden",{"x":-13,"y":241.5,"side":0}],["sv-sachsen-allgemeine",{"x":52,"y":276,"side":2}],["oerag",{"x":169,"y":310.5,"side":1}],["oev-online-dienste",{"x":-52,"y":345,"side":1}]],"box":{"left":-169,"right":182,"top":-30,"bottom":365},"zoom":1,"middle":{"x":6.5,"y":177.5}};
+    const expectedOpeningLayout={"k0":2.7497881162902744,"middle":{"x":-19.5,"y":177.5},"box":{"left":-195,"right":156,"top":-30,"bottom":365},"positions":[{"id":"landkreis-germersheim","net":{"x":0,"y":0},"side":0},{"id":"zv-sparkasse-suedpfalz","net":{"x":-52,"y":34.5},"side":1},{"id":"sparkasse-suedpfalz","net":{"x":-78,"y":69},"side":0},{"id":"vbg","net":{"x":-104,"y":103.5},"side":1},{"id":"vkb","net":{"x":-65,"y":138},"side":0},{"id":"oev-online-dienste","net":{"x":-78,"y":345},"side":1},{"id":"svrp","net":{"x":-39,"y":103.5},"side":0},{"id":"sv-holding-stuttgart","net":{"x":0,"y":138},"side":0},{"id":"sv-gebaeude","net":{"x":-91,"y":172.5},"side":0},{"id":"provinzial-rheinland-holding","net":{"x":-130,"y":138},"side":0},{"id":"provinzial-holding","net":{"x":-156,"y":172.5},"side":1},{"id":"sv-leben","net":{"x":104,"y":172.5},"side":0},{"id":"oerag","net":{"x":143,"y":310.5},"side":1},{"id":"vkb-rechtsschutz-service","net":{"x":39,"y":172.5},"side":0},{"id":"provinzial-versicherung","net":{"x":-182,"y":207},"side":0},{"id":"provinzial-nord-brandkasse","net":{"x":-117,"y":207},"side":1},{"id":"bsoe","net":{"x":0,"y":207},"side":3},{"id":"sv-holding-dresden","net":{"x":-39,"y":241.5},"side":0},{"id":"provinzial-next","net":{"x":-52,"y":207},"side":0},{"id":"bayern-versicherung-leben","net":{"x":-26,"y":172.5},"side":0},{"id":"sv-sachsen-allgemeine","net":{"x":26,"y":276},"side":2}]};
+    const expectedErrors=["exact figure:step vbg vkb","exact figure:step vkb oev-online-dienste","exact figure:step vkb vkb-rechtsschutz-service","exact figure:step sv-holding-stuttgart bsoe","exact figure:step bsoe sv-holding-dresden","exact figure:step vkb bayern-versicherung-leben","exact figure:step bayern-versicherung-leben bsoe"];
+    if(JSON.stringify(measurement.layout)!==JSON.stringify(expectedLayout) ||
+       JSON.stringify(opening.layout)!==JSON.stringify(expectedOpeningLayout) ||
+       JSON.stringify(opening.errors)!==JSON.stringify(expectedErrors))
+      throw Error("not the exact measured prior dense profile and raw RED");
+    const slotAudit=expectedErrors.map((err:string)=>{
+      const lineId=err.replace("exact figure:","");
+      const line=lines.find(l=>l.id===lineId)!;
+      const stroke=opening.lineAudit.find((o:any)=>o.id===lineId) as any;
+      const measured=measurement.edges.find((e:any)=>e.from===line.source&&e.to===line.target);
+      const slots=[.5,.45,.55,.4,.6,.35,.65,.3,.7].map(t=>{
+        const x=stroke.from.x+(stroke.to.x-stroke.from.x)*t,
+              y=stroke.from.y+(stroke.to.y-stroke.from.y)*t,
+              box={left:x-measured.figure/2,right:x+measured.figure/2,top:y-7,bottom:y+7};
+        const foreignStrokes=opening.lineAudit.filter((o:any)=>o.id!==lineId&&within(o.from,o.to,box)>0).map(o=>o.id);
+        const mandatoryStations=opening.members.filter((m:any)=>overlaps(box,square(m,m.id===id?20:m.id===target?14:9))).map(m=>m.id);
+        const alreadyPlacedFigures=opening.lineAudit.filter((o:any)=>o.id!==lineId&&o.figure&&overlaps(box,o.box)).map(o=>o.id);
+        return {t,box,foreignStrokes,mandatoryStations,alreadyPlacedFigures};
+      });
+      const bareSlots=slots.filter(s=>!s.foreignStrokes.length&&!s.mandatoryStations.length).length;
+      if(bareSlots!==0)throw Error("unexpected old figure slot result "+lineId);
+      return {lineId,width:measured.figure,centerDistance:gap(stroke.from,stroke.to),bareSlots,slots};
+    });
+    console.log("DENSE_SAME_PROFILE_NEAR_START "+JSON.stringify({openingErrors:opening.errors,measurement,slotAudit}));
     const mid = { x: width / 2, y: (height - foot) / 2 };
     // Same fixed true-near scale on all three preregistered routes. Actual
     // gestures only, bounded viewport-sized drags, never camera assignment.
-    capture(() => rest(() => picture.move(2 / opening.z, mid)));
+    capture(() => rest(() => picture.move(2.4 / opening.z, mid)));
+    const nearZ = frame().camera.k / frame().selection!.k0;
+    if(nearZ<2-1e-6)throw Error('real camera did not reach promised full-symbol near profile');
     function bring(at: () => Point) {
       for (let i = 0; i < 24; i++) {
         const { x, y } = at(),
@@ -578,6 +609,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
     }
     const nearNames: string[] = [],
       nearFigures: string[] = [],
+      nearStationEvidence: any[] = [], nearValueEvidence: any[] = [],
       nearGeometry = geometry();
     for (const member of all) {
       capture(() => {
@@ -599,23 +631,33 @@ async function open({ width, height, count, graphDigest }: Survey) {
         exact(center(name), "institution:" + member)
       )
         nearNames.push(member);
+      nearStationEvidence.push({id:member,camera:f.camera,point:item&&{x:item.x,y:item.y},symbol:!!item&&f.symbols.has(item),tile,fullName:name?.lines,exactName:fullName(member,name),pointHits:item&&audit(item),nameHits:name&&audit(center(name))});
     }
+    console.log('DENSE_NEAR_STATIONS '+JSON.stringify({nearZ,nearNames,nearStationEvidence}));
     for (const line of lines) {
-      bring(() => {
-        const f = frame(),
-          a = f.positions.get(line.source)!,
-          b = f.positions.get(line.target)!;
-        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      capture(()=>{
+        bring(() => {
+          const f = frame(),
+            a = f.positions.get(line.source)!,
+            b = f.positions.get(line.target)!;
+          return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        });
+        rest(()=>picture.draw());
       });
-      const found = scene.lines.find((l) => l.line === line && l.figure),
-        figure = frame().figures.find((g) => g.line === line);
+      const f=frame(), found = scene.lines.find((l) => l.line === line && l.figure),
+        figure = f.figures.find((g) => g.line === line);
+      const o=f.open.find(o=>o.line===line&&o.own);
+      const painted=!!o&&strokes.some(s=>gap(s.from,o.from)<1e-6&&gap(s.to,o.to)<1e-6);
+      const visible=o?visibleStrokeLength(o,{left:0,top:0,right:width,bottom:height-foot},[...f.labels.values(),...f.figures,...(f.headings??[])]):0;
+      nearValueEvidence.push({id:line.id,expected:figureText(line),actual:figure?.text,box:found?.box,hits:found&&audit(center(found.box)),painted,visible,camera:f.camera});
       if (
-        found &&
+        found && painted && visible>1e-6 &&
         figure?.text === figureText(line) &&
         exact(center(found.box), "line:" + line.id)
       )
         nearFigures.push(line.id);
     }
+    console.log('DENSE_NEAR_VALUES '+JSON.stringify({nearFigures,nearValueEvidence}));
     const nearGeometryAfter = geometry();
     // Exact fresh re-opening and actual saved Place return.
     rest(() => picture.show(ordinary, "home"));
@@ -645,9 +687,9 @@ async function open({ width, height, count, graphDigest }: Survey) {
       nearNames,
       nearFigures,
       nearGeometry,
-      nearGeometryAfter,
+      nearGeometryAfter, nearZ, nearStationEvidence, nearValueEvidence, slotAudit,
       reopened,
-      restored, measurement, screen:frame().screen, numericIds:lines.filter(l=>l.value).map(l=>l.id), stable: same(nearGeometry,opening.layout) && same(nearGeometryAfter,opening.layout) && same(reopened,opening) && same(restored,opening),
+      restored, measurement, screen:frame().screen, numericIds:lines.filter(l=>l.value).map(l=>l.id), stable: same(nearGeometry,opening.layout) && same(nearGeometryAfter,opening.layout) && same(reopened,opening) && same(restored,opening) && JSON.stringify(reopened.camera)===JSON.stringify(opening.camera) && JSON.stringify(restored.camera)===JSON.stringify(opening.camera) && JSON.stringify(nearGeometry)===JSON.stringify(opening.layout) && JSON.stringify(nearGeometryAfter)===JSON.stringify(opening.layout),
     };
   }
 
