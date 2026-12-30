@@ -1,0 +1,264 @@
+{
+  "job": 163125983045,
+  "proofs": [
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "relationId": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Kapitalbeteiligung",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 243.40598297119186,
+        "right": 338.7803573608403,
+        "top": 303.5,
+        "bottom": 317.5,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "iPhone",
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "phase": "center-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "farther-ray-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "side-a-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "side-b-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "threshold-ray",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "threshold-side-a",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "phase": "threshold-side-b",
+      "accepted": true,
+      "id": "stadt-st-blasien",
+      "relationId": "stadt-st-blasien-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 70.48729217386881,
+        "right": 146.32580840922037,
+        "top": 309.2463105838733,
+        "bottom": 323.2463105838733,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-st-blasien-mitglied-svbw",
+          "source": "stadt-st-blasien",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt St. Blasien → SVBW · Mitgliedschaft",
+          "recorded": "stadt-st-blasien-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 68.21718750000001
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "iPhone",
+      "id": "stadt-st-blasien",
+      "phase": "threshold-side-b"
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-schopfheim",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-schopfheim",
+      "phase": "farther-ray-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "phase": "side-a-max",
+      "accepted": true,
+      "id": "stadt-schopfheim",
+      "relationId": "stadt-schopfheim-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 304.6980452703374,
+        "right": 380.53656150568895,
+        "top": 261.6462397924961,
+        "bottom": 275.6462397924961,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-schopfheim-mitglied-svbw",
+          "source": "stadt-schopfheim",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt Schopfheim → SVBW · Mitgliedschaft",
+          "recorded": "stadt-schopfheim-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "iPhone",
+      "id": "stadt-schopfheim",
+      "phase": "side-a-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "id": "stadt-staufen-im-breisgau",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "phase": "farther-ray-max",
+      "accepted": true,
+      "id": "stadt-staufen-im-breisgau",
+      "relationId": "stadt-staufen-im-breisgau-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 250.67409368989047,
+        "right": 326.51260992524203,
+        "top": 225.7576274477551,
+        "bottom": 239.7576274477551,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-staufen-im-breisgau-mitglied-svbw",
+          "source": "stadt-staufen-im-breisgau",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt Staufen im Breisgau → SVBW · Mitgliedschaft",
+          "recorded": "stadt-staufen-im-breisgau-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "iPhone",
+      "id": "stadt-staufen-im-breisgau",
+      "phase": "farther-ray-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "iPhone",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-radolfzell-am-bodensee",
+      "relationId": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 276,
+        "top": 415,
+        "right": 278,
+        "bottom": 417
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "iPhone",
+      "id": "stadt-radolfzell-am-bodensee",
+      "phase": "center-max"
+    }
+  ],
+  "errors": [
+    "2026-12-30T08:09:48.2021232Z   ✘  2 [iPhone] › tests/cloud-near-panned.spec.ts:137:3 › Sternwolken natürlicher Nah-Griff: stadt-st-blasien (30.1s)",
+    "2026-12-30T08:10:22.8871004Z   1 failed",
+    "2026-12-30T08:10:22.8872520Z   4 passed (1.3m)"
+  ]
+}

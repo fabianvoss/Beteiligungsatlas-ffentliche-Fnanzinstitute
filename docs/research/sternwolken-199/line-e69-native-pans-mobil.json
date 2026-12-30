@@ -1,0 +1,250 @@
+{
+  "job": 163125982639,
+  "proofs": [
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "phase": "farther-ray-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "phase": "side-a-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "phase": "side-b-max",
+      "accepted": true,
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "relationId": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Kapitalbeteiligung",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 16.699671407258847,
+        "right": 112.69967140725885,
+        "top": 373.72710873476535,
+        "bottom": 387.72710873476535,
+        "text": "Kapitalbeteiligung",
+        "line": {
+          "id": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "source": "kreissparkasse-esslingen-nuertingen",
+          "target": "svbw",
+          "kind": "Kapitalbeteiligung",
+          "style": "recorded",
+          "name": "Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung",
+          "recorded": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "Mobil",
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "phase": "side-b-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "farther-ray-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "side-a-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "side-b-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "threshold-ray",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-st-blasien",
+      "phase": "threshold-side-a",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-schopfheim",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-schopfheim",
+      "phase": "farther-ray-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "phase": "side-a-max",
+      "accepted": true,
+      "id": "stadt-schopfheim",
+      "relationId": "stadt-schopfheim-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 304.94980766047365,
+        "right": 381.94980766047365,
+        "top": 261.6462397924952,
+        "bottom": 275.6462397924952,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-schopfheim-mitglied-svbw",
+          "source": "stadt-schopfheim",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt Schopfheim → SVBW · Mitgliedschaft",
+          "recorded": "stadt-schopfheim-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "Mobil",
+      "id": "stadt-schopfheim",
+      "phase": "side-a-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "id": "stadt-staufen-im-breisgau",
+      "phase": "center-max",
+      "count": 0,
+      "accepted": false
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "phase": "farther-ray-max",
+      "accepted": true,
+      "id": "stadt-staufen-im-breisgau",
+      "relationId": "stadt-staufen-im-breisgau-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 250.57944342133578,
+        "right": 327.5794434213358,
+        "top": 225.7576274477542,
+        "bottom": 239.7576274477542,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-staufen-im-breisgau-mitglied-svbw",
+          "source": "stadt-staufen-im-breisgau",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt Staufen im Breisgau → SVBW · Mitgliedschaft",
+          "recorded": "stadt-staufen-im-breisgau-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "Mobil",
+      "id": "stadt-staufen-im-breisgau",
+      "phase": "farther-ray-max"
+    },
+    {
+      "kind": "PAN",
+      "project": "Mobil",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-radolfzell-am-bodensee",
+      "relationId": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 276,
+        "top": 415,
+        "right": 278,
+        "bottom": 417
+      },
+      "zoom": 100.0125
+    },
+    {
+      "kind": "PAN_DIALOG",
+      "project": "Mobil",
+      "id": "stadt-radolfzell-am-bodensee",
+      "phase": "center-max"
+    }
+  ],
+  "errors": [
+    "2026-12-30T08:09:38.3766940Z   ✘  2 [Mobil] › tests/cloud-near-panned.spec.ts:137:3 › Sternwolken natürlicher Nah-Griff: stadt-st-blasien (30.6s)",
+    "2026-12-30T08:10:05.2306693Z     Error: locator.evaluate: Test timeout of 30000ms exceeded.",
+    "2026-12-30T08:10:05.2314382Z   1 failed",
+    "2026-12-30T08:10:05.2315932Z   4 passed (1.1m)"
+  ]
+}

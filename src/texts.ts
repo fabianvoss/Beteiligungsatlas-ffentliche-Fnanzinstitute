@@ -6,6 +6,8 @@
 import { spots } from "./closeup.ts";
 import {
   hintHeight,
+  ends,
+  isOwn,
   type Figure,
   type Frame,
   type Label,
@@ -1404,6 +1406,36 @@ function ownFigures(
   return found;
 }
 
+/** Actual visible segment left after the union of the measured erasure
+ * rectangles, rather than considering each rectangle in isolation. */
+export function visibleStrokeLength(
+  o: Open,
+  visible: Rect,
+  boxes: readonly Rect[],
+) {
+  const seen = passage(o.from, o.to, visible);
+  if (!seen) return 0;
+  const parts = boxes
+    .flatMap((box) => {
+      const hit = passage(o.from, o.to, box);
+      if (!hit) return [];
+      const a = Math.max(hit[0], seen[0]),
+        b = Math.min(hit[1], seen[1]);
+      return a < b ? [[a, b] as const] : [];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  let end = seen[0],
+    kept = 0;
+  for (const [a, b] of parts) {
+    if (a > end) kept += a - end;
+    end = Math.max(end, b);
+  }
+  return (
+    (kept + Math.max(0, seen[1] - end)) *
+    Math.hypot(o.to.x - o.from.x, o.to.y - o.from.y)
+  );
+}
+
 /** An otherwise untappable own ray may receive an actual measured
  * relationship-kind row beside its named, opened neighbor. Re-use the
  * ordinary Board's room oracle with the real finished frame's reservations;
@@ -1414,6 +1446,9 @@ export function reserveCloudFigures(
     | "screen"
     | "selection"
     | "active"
+    | "shown"
+    | "positions"
+    | "lanes"
     | "items"
     | "symbols"
     | "labels"
@@ -1424,7 +1459,10 @@ export function reserveCloudFigures(
   measure: Measure,
   requests: readonly { line: Line; label: Label; text: string }[],
   protectedTargets: readonly Point[],
-  keepsTargets: (figures: readonly Figure[]) => boolean,
+  keepsTargets: (
+    figures: readonly Figure[],
+    allowWeakBackground: boolean,
+  ) => boolean,
 ): Figure[] {
   const board = new Board(
     {
@@ -1463,6 +1501,24 @@ export function reserveCloudFigures(
     right: frame.screen.width,
     bottom: frame.screen.height - frame.screen.foot,
   };
+  // Every recorded stroke the Painter can actually draw, also the pale
+  // background strokes that don't have an advertised target in this frame.
+  const drawn = [...frame.open];
+  const known = new Set(drawn.map((o) => o.line));
+  for (const line of frame.shown.recorded) {
+    if (
+      known.has(line) ||
+      (frame.active && frame.selection && isOwn(line, frame.selection))
+    )
+      continue;
+    const [from, to] = ends(line, frame);
+    if (passage(from, to, visible)) drawn.push({ line, from, to, own: false });
+  }
+  const erased: Rect[] = [
+    ...frame.labels.values(),
+    ...frame.figures,
+    ...(frame.headings ?? []),
+  ];
   const figures: Figure[] = [];
   for (const { line, label, text } of requests) {
     const w = measure.row({ text }) + 6,
@@ -1496,12 +1552,15 @@ export function reserveCloudFigures(
     for (const box of options) {
       if (!board.inside(box) || !board.free(box)) continue;
       let count = 0;
-      for (const o of frame.open) {
-        const met = passage(o.from, o.to, box);
-        if (!met) continue;
-        // Never erase the entire actually visible part of any own edge.
-        const seen = o.own && passage(o.from, o.to, visible);
-        if (seen && met[0] <= seen[0] + 1e-9 && met[1] >= seen[1] - 1e-9) {
+      for (const o of drawn) {
+        if (!passage(o.from, o.to, box)) continue;
+        // Consider the union of actual existing erasures and ALL proposed
+        // markers. Never newly erase the entire visible part of an own or
+        // background stroke, even if each marker alone would leave a sliver.
+        if (
+          visibleStrokeLength(o, visible, erased) > 1e-6 &&
+          visibleStrokeLength(o, visible, [...erased, ...figures, box]) <= 1e-6
+        ) {
           count = Infinity;
           break;
         }
@@ -1522,12 +1581,22 @@ export function reserveCloudFigures(
     possible.sort(
       (a, b) => a.affected - b.affected || a.crossings - b.crossings,
     );
-    for (const { box } of possible) {
-      const figure: Figure = { ...box, text, line, marker: true };
-      if (!keepsTargets([...figures, figure])) continue;
-      board.take([box], true);
-      figures.push(figure);
-      break;
+    // First keep every existing real target as before, including the
+    // formerly fragile background points. Only if none of these placements
+    // works may a still-exact previously fragile unrelated bare target move.
+    let chosen: Figure | undefined;
+    for (const allowWeakBackground of [false, true]) {
+      for (const { box } of possible) {
+        const figure: Figure = { ...box, text, line, marker: true };
+        if (!keepsTargets([...figures, figure], allowWeakBackground)) continue;
+        chosen = figure;
+        break;
+      }
+      if (chosen) break;
+    }
+    if (chosen) {
+      board.take([chosen], true);
+      figures.push(chosen);
     }
   }
   return figures;

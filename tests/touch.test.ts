@@ -16,6 +16,8 @@ import {
   type Tappable,
 } from "../src/touch.ts";
 
+import { visibleStrokeLength } from "../src/texts.ts";
+
 const width = 400,
   height = 600;
 const line = (source: string, target: string, value?: string): Line => ({
@@ -587,4 +589,25 @@ test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn ers
     cloudRelationFigures({ ...close, selection: normal }, measure),
     [],
   );
+});
+
+test("Mehrere echte Ausstanzungen dürfen zusammen keinen ganzen vorher sichtbaren Strich verdecken", () => {
+  const edge = {
+    line: line("a", "b"),
+    own: true,
+    from: { x: -10, y: 100 },
+    to: { x: 110, y: 100 },
+  };
+  const view = { left: 0, right: 100, top: 0, bottom: 200 };
+  const name = { left: 40, right: 60, top: 90, bottom: 110 };
+  const first = { left: -5, right: 40, top: 90, bottom: 110 },
+    second = { left: 60, right: 105, top: 90, bottom: 110 };
+  assert.ok(Math.abs(visibleStrokeLength(edge, view, [name]) - 80) < 1e-6);
+  assert.ok(
+    Math.abs(visibleStrokeLength(edge, view, [name, first]) - 40) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(visibleStrokeLength(edge, view, [name, second]) - 40) < 1e-6,
+  );
+  assert.ok(visibleStrokeLength(edge, view, [name, first, second]) < 1e-6);
 });

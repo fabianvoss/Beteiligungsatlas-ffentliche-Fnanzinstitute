@@ -26,7 +26,7 @@ import {
   type Point,
   type Rect,
 } from "./point.ts";
-import { figureText, type Line } from "./lines.ts";
+import { figureText, touches, type Line } from "./lines.ts";
 import { halfSymbol } from "./sizes.ts";
 import { reserveCloudFigures } from "./texts.ts";
 
@@ -417,29 +417,54 @@ export function cloudRelationFigures(
       ? [{ target, p, robust: robustTarget(frame, target) }]
       : [];
   });
-  const keepsTargets = (figures: Frame["figures"]) => {
+  const checked = new Map<string, { strict: boolean; weak: boolean }>();
+  const keepsTargets = (
+    figures: Frame["figures"],
+    allowWeakBackground: boolean,
+  ) => {
+    const key = figures
+      .map((f) => [f.line.id, f.left, f.top, f.right, f.bottom].join("/"))
+      .join(";");
+    const known = checked.get(key);
+    if (known) return allowWeakBackground ? known.weak : known.strict;
+    let strict = true,
+      weak = true;
     const next = { ...frame, figures: [...frame.figures, ...figures] };
     const after = new Map(sceneOf(next).lines.map((t) => [t.line, t]));
     for (const old of protectedTargets) {
       const changed = after.get(old.target.line);
-      if (!changed) return false;
+      if (!changed) {
+        strict = weak = false;
+        break;
+      }
       const p = center(changed.box),
         found = hit(next, p);
-      if (!found || !("line" in found) || found.line !== old.target.line)
-        return false;
-      // A displaced transparent target must find a genuinely robust region.
-      // An already robust target (especially every cloud-own bare target)
-      // cannot be degraded even if it stays at the same center.
-      if (
-        (old.robust || Math.hypot(p.x - old.p.x, p.y - old.p.y) > 1e-6) &&
-        !robustTarget(next, changed)
-      )
-        return false;
+      if (!found || !("line" in found) || found.line !== old.target.line) {
+        strict = weak = false;
+        break;
+      }
+      const moved = Math.hypot(p.x - old.p.x, p.y - old.p.y) > 1e-6;
+      const own = old.target.own || touches(old.target.line, chosen(frame)!.id);
+      // The selected relationship and every already robust target keep
+      // genuine practical reach. Only an unrelated, formerly fragile,
+      // transparent background affordance may move to another still-exact
+      // center when no strict placement exists; its visible stroke cannot
+      // be wholly erased (the actual Board checks the erasure union).
+      if ((own || old.robust || moved) && !robustTarget(next, changed)) {
+        strict = false;
+        if (own || old.robust || old.target.figure || changed.figure || !moved)
+          weak = false;
+      }
     }
-    return figures.every((f) => {
-      const target = after.get(f.line);
-      return !!target && robustTarget(next, target);
-    });
+    if (
+      !figures.every((f) => {
+        const target = after.get(f.line);
+        return !!target && robustTarget(next, target);
+      })
+    )
+      strict = weak = false;
+    checked.set(key, { strict, weak });
+    return allowWeakBackground ? weak : strict;
   };
   return reserveCloudFigures(
     frame,

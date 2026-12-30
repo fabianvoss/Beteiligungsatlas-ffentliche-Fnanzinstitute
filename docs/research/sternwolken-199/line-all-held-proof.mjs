@@ -8,7 +8,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Picture } from "../../../src/picture.ts";
 import { sceneOf, hit } from "../../../src/touch.ts";
-import { center } from "../../../src/point.ts";
+import { center, passage } from "../../../src/point.ts";
+import { ends, isOwn } from "../../../src/frame.ts";
+import { visibleStrokeLength } from "../../../src/texts.ts";
 import { plexWidth } from "../../../tests/plex-widths.ts";
 const root = resolve(process.argv[2]);
 const git = (...args) =>
@@ -200,6 +202,9 @@ for (const screen of selected) {
         same = n && exact(after, n, q);
       proof.push({
         id: t.line.id,
+        oldOwn: t.own || t.line.source === focus || t.line.target === focus,
+        oldFigure: t.figure,
+        newFigure: n?.figure,
         old: p,
         new: q,
         moved: q && Math.hypot(q.x - p.x, q.y - p.y) > 1e-6,
@@ -208,13 +213,59 @@ for (const screen of selected) {
         same: !!same,
       });
     }
+    const allowedWeak = proof.filter(
+      (t) =>
+        t.same &&
+        t.moved &&
+        !t.oldRobust &&
+        !t.newRobust &&
+        !t.oldOwn &&
+        !t.oldFigure &&
+        !t.newFigure,
+    );
+    const allowed = new Set(allowedWeak.map((t) => t.id));
+    const visible = {
+      left: 0,
+      top: 0,
+      right: screen.width,
+      bottom: screen.height - screen.foot,
+    };
+    const drawn = [...before.open],
+      known = new Set(drawn.map((o) => o.line));
+    for (const line of before.shown.recorded) {
+      if (known.has(line) || isOwn(line, before.selection)) continue;
+      const [from, to] = ends(line, before);
+      if (passage(from, to, visible))
+        drawn.push({ line, from, to, own: false });
+    }
+    const erased = (f) => [
+      ...f.labels.values(),
+      ...f.figures,
+      ...(f.headings ?? []),
+    ];
+    const oldErased = erased(before),
+      newErased = erased(after);
+    const newlyWholeHidden = drawn
+      .filter(
+        (o) =>
+          visibleStrokeLength(o, visible, oldErased) > 1e-6 &&
+          visibleStrokeLength(o, visible, newErased) <= 1e-6,
+      )
+      .map((o) => o.line.id);
     return {
       oldExact: proof.length,
       oldRobust: proof.filter((t) => t.oldRobust).length,
       moved: proof.filter((t) => t.moved).length,
       movedRobust: proof.filter((t) => t.moved && t.newRobust).length,
       missing: proof.filter((t) => !t.same),
-      degraded: proof.filter((t) => (t.moved || t.oldRobust) && !t.newRobust),
+      degraded: proof.filter(
+        (t) =>
+          (t.moved || t.oldRobust || t.oldOwn) &&
+          !t.newRobust &&
+          !allowed.has(t.id),
+      ),
+      allowedWeak,
+      newlyWholeHidden,
       proof,
     };
   };
@@ -257,11 +308,14 @@ for (const screen of selected) {
     const markerAudit = target?.marker ? auditMarker() : undefined;
     if (
       markerAudit &&
-      (markerAudit.missing.length || markerAudit.degraded.length)
+      (markerAudit.missing.length ||
+        markerAudit.degraded.length ||
+        markerAudit.newlyWholeHidden.length)
     )
       robust = false;
     return {
       phase,
+      symbol: !!scene.institutions.find((i) => i.id === id)?.symbol,
       name: !!q?.name,
       centerHit: q && picture.hit(q)?.institution === id,
       target: target
@@ -292,12 +346,18 @@ for (const screen of selected) {
       flush();
       fallbackResets++;
     }
-    const go = (factor) => {
+    const c = { x: screen.width / 2, y: (screen.height - screen.foot) / 2 };
+    const oldFocus = initial.get(focus),
+      dx = p.x - oldFocus.x,
+      dy = p.y - oldFocus.y,
+      d = Math.hypot(dx, dy),
+      delta = Math.min(screen.width, screen.height - screen.foot) * 0.2;
+    const far = { x: c.x + (dx / d) * delta, y: c.y + (dy / d) * delta },
+      a = { x: c.x - (dy / d) * delta, y: c.y + (dx / d) * delta },
+      b = { x: c.x + (dy / d) * delta, y: c.y - (dx / d) * delta };
+    const go = (factor, to = c) => {
       const at = picture.look(id);
-      picture.move(factor, at, {
-        x: screen.width / 2,
-        y: (screen.height - screen.foot) / 2,
-      });
+      picture.move(factor, at, to);
       picture.hold(false);
       flush();
     };
@@ -324,43 +384,69 @@ for (const screen of selected) {
         fallbackResets++;
       }
     };
-    go(1e6);
-    let result = check(line, id, "max");
-    const attempts = [result];
-    if (!result.name || !result.centerHit || !result.robust || !result.along) {
-      reset();
-      const threshold = picture.last.selection.clouds.opens.get(id).name;
-      for (const factor of [
-        Math.max(1.05, threshold * 1.05),
-        Math.max(1.1, threshold * 1.6),
-      ]) {
-        go(factor);
-        result = check(line, id, "threshold" + factor);
-        attempts.push(result);
-        if (result.name && result.centerHit && result.robust && result.along)
-          break;
-        reset();
-      }
+    const threshold = picture.last.selection.clouds.opens.get(id).name;
+    const phases = [
+      { phase: "max-center", factor: 1e6, to: c },
+      {
+        phase: "threshold-center",
+        factor: Math.max(1.05, threshold * 1.05),
+        to: c,
+      },
+      {
+        phase: "threshold-close",
+        factor: Math.max(1.1, threshold * 1.6),
+        to: c,
+      },
+      { phase: "farther-ray-max", factor: 1e6, to: far },
+      { phase: "side-a-max", factor: 1e6, to: a },
+      { phase: "side-b-max", factor: 1e6, to: b },
+      {
+        phase: "threshold-ray",
+        factor: Math.max(1.05, threshold * 1.05),
+        to: far,
+      },
+      {
+        phase: "threshold-side-a",
+        factor: Math.max(1.05, threshold * 1.05),
+        to: a,
+      },
+      {
+        phase: "threshold-side-b",
+        factor: Math.max(1.05, threshold * 1.05),
+        to: b,
+      },
+    ];
+    const attempts = [];
+    let result;
+    for (const phase of phases) {
+      go(phase.factor, phase.to);
+      const measured = check(line, id, phase.phase);
+      attempts.push(measured);
       if (
-        !result.name ||
-        !result.centerHit ||
-        !result.robust ||
-        !result.along
+        measured.symbol &&
+        measured.name &&
+        measured.centerHit &&
+        measured.robust &&
+        measured.along
       ) {
-        // last attempt already reset
-        results.push({ id, line: line.id, passed: false, attempts });
-        console.log(
-          JSON.stringify({
-            kind: "near",
-            screen,
-            id,
-            line: line.id,
-            passed: false,
-            attempts,
-          }),
-        );
-        continue;
+        result = measured;
+        break;
       }
+      reset();
+    }
+    if (!result) {
+      results.push({ id, line: line.id, passed: false, attempts });
+      console.log(
+        JSON.stringify({
+          kind: "near",
+          screen,
+          id,
+          line: line.id,
+          passed: false,
+          attempts,
+        }),
+      );
+      continue;
     }
     passed++;
     if (result.target?.marker) markers++;
