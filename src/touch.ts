@@ -733,11 +733,19 @@ function inside({ from, to }: Open, { width, height }: Screen) {
 /** Where a tap opens this line and nothing else, clear of the places set. */
 function tapping(
   frame: Tappable,
-  { line, from, to, part }: Open & { part: { start: number; end: number } },
+  {
+    line,
+    own,
+    from,
+    to,
+    part,
+  }: Open & { part: { start: number; end: number } },
   set: Point[],
 ) {
   const { start, end } = part;
   if (start > end) return;
+  const active = chosen(frame);
+  const cloud = !own && active?.clouds && !active.way;
   let best = 0;
   let found: Point | undefined;
   // From its middle outward to both ends, and closer still where many lines
@@ -750,11 +758,21 @@ function tapping(
       const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
       const t = mix(start, end, way);
       const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-      const room = distance(p, set);
-      if (room <= best) continue;
-      const opened = hit(frame, p);
-      if (opened && "line" in opened && opened.line === line)
+      if (cloud) {
+        // A background candidate with a different actual hit cannot win,
+        // regardless of its distance from the already placed targets.
+        const opened = hit(frame, p);
+        if (!opened || !("line" in opened) || opened.line !== line) continue;
+        const room = distance(p, set);
+        if (room <= best) continue;
         [best, found] = [room, p];
+      } else {
+        const room = distance(p, set);
+        if (room <= best) continue;
+        const opened = hit(frame, p);
+        if (opened && "line" in opened && opened.line === line)
+          [best, found] = [room, p];
+      }
     }
   return found;
 }

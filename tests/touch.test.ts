@@ -17,6 +17,7 @@ import {
   type Tappable,
 } from "../src/touch.ts";
 
+import { sceneOf as referenceScene } from "./touch-before-tap-order.ts";
 import { visibleStrokeLength } from "../src/texts.ts";
 
 const width = 400,
@@ -697,4 +698,68 @@ test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt di
     { x: 1e10, y: 1e10 },
   ])
     assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
+});
+
+test("Sternwolken: exakter Hintergrund-Tappunkt bleibt bei gleicher Reihenfolge auch mit Treffervorwahl gleich", () => {
+  const edges = [
+    line("focus", "a"),
+    line("focus", "b"),
+    line("x", "y"),
+    line("x", "z"),
+    line("y", "z"),
+    line("u", "v"),
+    line("u", "w"),
+  ];
+  const own = edges.slice(0, 2);
+  const ordinary = chosenOf("focus", { own });
+  const selection = {
+    ...ordinary,
+    clouds: {
+      at: new Map([
+        ["a", { x: 0, y: -100 }],
+        ["b", { x: 100, y: 0 }],
+      ]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map([["a", { sign: 1, name: 1 }]]),
+    },
+  };
+  let visited = 0;
+  for (const shift of [0, 0.25, 0.5, 1, 5, 20, 200, 1e9])
+    for (const morph of [0, 0.5, 0.99, 1])
+      for (const selected of [
+        selection,
+        ordinary,
+        { ...selection, way: chosenOf("focus", { way: own }).way },
+      ]) {
+        const base = frame(
+          {
+            focus: [200, 300],
+            a: [100, 100],
+            b: [300, 100],
+            x: [-30, 430],
+            y: [430, 430 + shift],
+            z: [400, 430 - shift],
+            u: [30, 470],
+            v: [370, 470 + shift],
+            w: [370, 470 - shift],
+          },
+          {
+            active: true,
+            morph,
+            selection: selected,
+            camera: { x: 0, y: 0, k: 25 },
+            shown: { recorded: edges, own },
+            open: edges.map((line) => ({ line, own: own.includes(line) })),
+          },
+        );
+        const before = referenceScene(base),
+          after = sceneOf(base);
+        assert.deepEqual(after, before);
+        after.lines.forEach((value, i) =>
+          assert.equal(value.line, before.lines[i].line),
+        );
+        visited += after.lines.length;
+      }
+  assert.ok(visited > 100);
 });
