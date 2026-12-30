@@ -14,7 +14,7 @@ import {
   type Open,
 } from "./frame.ts";
 import { lineHeight, rowBox } from "./lettering.ts";
-import type { OpenSky, Screen } from "./open-sky.ts";
+import type { Measure, OpenSky, Screen } from "./open-sky.ts";
 import {
   byLength,
   center,
@@ -26,7 +26,9 @@ import {
   type Point,
   type Rect,
 } from "./point.ts";
-import type { Line } from "./lines.ts";
+import { figureText, type Line } from "./lines.ts";
+import { halfSymbol } from "./sizes.ts";
+import { reserveCloudFigures } from "./texts.ts";
 
 /** All that touching needs to know of a frame. */
 export type Tappable = Pick<
@@ -68,6 +70,8 @@ export type Drawn = {
   /** Where the figure stands, or where a line without one is best tapped. */
   box: Rect;
   figure: boolean;
+  /** Visible text of an actual cloud fallback marker, never a fake figure. */
+  marker?: string;
 };
 /** What stands in the picture once it has come to rest. */
 export type Scene = {
@@ -179,8 +183,16 @@ export function hintAt(
   };
 }
 
+// A finished Frame is immutable. A cloud marker inspection and the later
+// resting overlay may ask for the very same frame; reuse the exact measured
+// targets when no actual marker changed its geometry. Ordinary paths remain
+// uncached and unchanged.
+const cloudScenes = new WeakMap<Tappable, Scene>();
 /** What lies over the picture, once it has come to rest. */
 export function sceneOf(frame: Tappable): Scene {
+  const cloud = !!chosen(frame)?.clouds;
+  const cached = cloud && cloudScenes.get(frame);
+  if (cached) return cached;
   const { items, symbols, labels, figures, open, camera, screen } = frame;
   const { width, height } = screen;
   const picture = { left: 0, top: 0, right: width, bottom: height };
@@ -204,6 +216,9 @@ export function sceneOf(frame: Tappable): Scene {
       : [active.id, ...active.net.keys()];
   if (active) shown.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const figureOf = new Map<Line, Rect>(figures.map((f) => [f.line, f]));
+  const markers = new Map(
+    figures.filter((f) => f.marker).map((f) => [f.line, f.text]),
+  );
   for (const label of labels.values())
     label.rows.forEach(({ line }, i) => {
       if (!line) return;
@@ -216,20 +231,39 @@ export function sceneOf(frame: Tappable): Scene {
   for (const { line, own, from, to } of open) {
     const box = figureOf.get(line);
     if (!box) continue;
-    lines.push({ line, own, from, to, box, figure: true });
+    const marker = markers.get(line);
+    lines.push({
+      line,
+      own,
+      from,
+      to,
+      box,
+      figure: true,
+      ...(marker && { marker }),
+    });
     set.push(center(box));
   }
   // The other lines get a place to tap. Those of the selection choose first,
   // and among them the shorter ones, which have less choice.
   const bare = open
     .filter(({ line }) => !figureOf.has(line))
-    .map((o) => ({ ...o, part: inside(o, screen) }))
+    .flatMap((o) => {
+      const cloud = cloudNeighbor(frame, o);
+      if (cloud && !openedCloudNeighbor(frame, cloud)) return [];
+      return [
+        {
+          ...o,
+          cloud: !!cloud,
+          part: cloud ? physicalPart(frame, o) : inside(o, screen),
+        },
+      ];
+    })
     .sort(
       (a, b) =>
         Number(b.own) - Number(a.own) || byLength(a.part.length, b.part.length),
     )
     .flatMap((o) => {
-      const at = tapping(frame, o, set);
+      const at = o.cloud ? cloudTapping(frame, o, set) : tapping(frame, o, set);
       // Where others lie this close, there is room once one comes closer.
       if (!at || (!(active && o.own) && distance(at, set) < 3)) return [];
       set.push(at);
@@ -238,11 +272,13 @@ export function sceneOf(frame: Tappable): Scene {
     });
   // None reaches the middle of another, also once the browser has rounded
   // both to whole pixels.
-  for (const { at, ...o } of bare) {
-    const half = Math.max(1, Math.min(12, distance(at, set) - 2));
+  for (const { at, cloud, ...o } of bare) {
+    // At a cloud stroke only advertise the actual measured small robust
+    // pointer region, not a larger invisible rectangle over nearby rays.
+    const half = cloud ? 1 : Math.max(1, Math.min(12, distance(at, set) - 2));
     lines.push({ ...o, box: square(at, half), figure: false });
   }
-  return {
+  const scene: Scene = {
     focus: active?.id,
     institutions: shown.map((item): Placed => {
       const label = labels.get(item);
@@ -271,6 +307,8 @@ export function sceneOf(frame: Tappable): Scene {
     away: frame.away,
     foot: screen.foot,
   };
+  if (cloud) cloudScenes.set(frame, scene);
+  return scene;
 }
 
 /** Accept a rare late label only where the actual existing targets survive.
@@ -343,6 +381,216 @@ function keepsTapRoom(before: Tappable, after: Tappable, o: Open) {
     return Math.max(0, best - 1) * unit;
   };
   return longest(after) >= Math.min(14, longest(before));
+}
+
+/** At a resting cloud frame, request a real visible marker only for an
+ * opened named neighbor whose own line has no independently robust scene
+ * target. The original hit oracle and all strokes stay unchanged. */
+export function cloudRelationFigures(
+  frame: Tappable,
+  measure: Measure,
+): Frame["figures"] {
+  if (!chosen(frame)?.clouds || frame.morph < 0.99) return [];
+  const candidates = frame.open.flatMap((o) => {
+    const cloud = cloudNeighbor(frame, o);
+    if (!cloud || !openedCloudNeighbor(frame, cloud)) return [];
+    const item = frame.items.find((i) => i.id === cloud.id)!;
+    const label = frame.labels.get(item);
+    if (!label) return [];
+    return [
+      {
+        line: o.line,
+        label,
+        text: o.line.value ? figureText(o.line) : o.line.kind,
+      },
+    ];
+  });
+  if (!candidates.length) return [];
+  const targets = sceneOf(frame).lines;
+  const given = new Set(targets.map((t) => t.line));
+  const requests = candidates.filter((r) => !given.has(r.line));
+  if (!requests.length) return [];
+  const protectedTargets = targets.flatMap((target) => {
+    const p = center(target.box),
+      found = hit(frame, p);
+    return found && "line" in found && found.line === target.line
+      ? [{ target, p, robust: robustTarget(frame, target) }]
+      : [];
+  });
+  const keepsTargets = (figures: Frame["figures"]) => {
+    const next = { ...frame, figures: [...frame.figures, ...figures] };
+    const after = new Map(sceneOf(next).lines.map((t) => [t.line, t]));
+    for (const old of protectedTargets) {
+      const changed = after.get(old.target.line);
+      if (!changed) return false;
+      const p = center(changed.box),
+        found = hit(next, p);
+      if (!found || !("line" in found) || found.line !== old.target.line)
+        return false;
+      // A displaced transparent target must find a genuinely robust region.
+      // An already robust target (especially every cloud-own bare target)
+      // cannot be degraded even if it stays at the same center.
+      if (
+        (old.robust || Math.hypot(p.x - old.p.x, p.y - old.p.y) > 1e-6) &&
+        !robustTarget(next, changed)
+      )
+        return false;
+    }
+    return figures.every((f) => {
+      const target = after.get(f.line);
+      return !!target && robustTarget(next, target);
+    });
+  };
+  return reserveCloudFigures(
+    frame,
+    measure,
+    requests,
+    protectedTargets.map((t) => t.p),
+    keepsTargets,
+  );
+}
+
+/** Cloud-own lines remain individually drawn and physically hit-tested at
+ * every zoom. Only a genuinely opened, visible endpoint may advertise its
+ * own independently measured bare target. Ordinary nets and ways are not
+ * subject to this gate. */
+function cloudNeighbor(frame: Tappable, { line, own }: Open) {
+  const active = chosen(frame);
+  if (!own || !active?.clouds || active.way) return;
+  const id = line.source === active.id ? line.target : line.source;
+  const opening = active.clouds.opens.get(id);
+  if (opening) return { id, opening };
+}
+function openedCloudNeighbor(
+  frame: Tappable,
+  cloud: NonNullable<ReturnType<typeof cloudNeighbor>>,
+) {
+  const selection = chosen(frame)!;
+  const item = frame.items.find((i) => i.id === cloud.id);
+  return (
+    frame.morph >= 0.99 &&
+    frame.camera.k / selection.k0 + 1e-6 >= cloud.opening.sign &&
+    !!item &&
+    frame.symbols.has(item) &&
+    item.x >= 0 &&
+    item.x <= frame.screen.width &&
+    item.y >= 0 &&
+    item.y <= frame.screen.height - frame.screen.foot
+  );
+}
+
+/** Physical usable screen, not a fraction of a possibly kilometers-long ray.
+ * Only for cloud-owned lines. Endpoint room is in actual pixels, including
+ * both the normal institution hit radius and the selected ring. */
+function physicalPart(frame: Tappable, { from, to, line }: Open) {
+  const { width, height, foot, narrow } = frame.screen;
+  const focus = chosen(frame)!.id;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  if (!length) return { start: 1, end: 0, length: 0 };
+  const clearance = (id: string) =>
+    Math.max(21, halfSymbol(id === focus, narrow) + 3);
+  let start = clearance(line.source) / length,
+    end = 1 - clearance(line.target) / length;
+  for (const [a, b, size] of [
+    [from.x, to.x, width],
+    [from.y, to.y, height - foot],
+  ]) {
+    if (a === b) {
+      if (a < 4 || a > size - 4) return { start: 1, end: 0, length: 0 };
+      continue;
+    }
+    const t = (4 - a) / (b - a),
+      u = (size - 4 - a) / (b - a);
+    start = Math.max(start, Math.min(t, u));
+    end = Math.min(end, Math.max(t, u));
+  }
+  return { start, end, length: Math.max(0, (end - start) * length) };
+}
+
+/** No synthetic nearest result: ask the identical real hit oracle at every
+ * integer neighbor of the candidate and a longitudinal interval on its own
+ * actual stroke. Fractional DOM or native pointer rounding cannot exchange
+ * that center for an adjacent ray. */
+function robustTarget(frame: Tappable, target: Drawn) {
+  const middle = center(target.box),
+    p = { x: Math.round(middle.x), y: Math.round(middle.y) };
+  return target.figure
+    ? robustPoint(frame, target.line, p)
+    : robustCloudTap(frame, target, p);
+}
+function robustPoint(frame: Tappable, line: Line, p: Point) {
+  for (let x = -1; x <= 1; x++)
+    for (let y = -1; y <= 1; y++) {
+      const q = { x: p.x + x, y: p.y + y };
+      if (
+        q.x < 0 ||
+        q.x > frame.screen.width ||
+        q.y < 0 ||
+        q.y > frame.screen.height - frame.screen.foot
+      )
+        return false;
+      const found = hit(frame, q);
+      if (!found || !("line" in found) || found.line !== line) return false;
+    }
+  return true;
+}
+function robustCloudTap(frame: Tappable, o: Open, p: Point) {
+  const exact = (q: Point) => {
+    if (
+      q.x < 0 ||
+      q.x > frame.screen.width ||
+      q.y < 0 ||
+      q.y > frame.screen.height - frame.screen.foot
+    )
+      return false;
+    const found = hit(frame, q);
+    return !!found && "line" in found && found.line === o.line;
+  };
+  if (!robustPoint(frame, o.line, p)) return false;
+  const dx = o.to.x - o.from.x,
+    dy = o.to.y - o.from.y,
+    d = Math.hypot(dx, dy);
+  for (let i = -7; i <= 7; i++)
+    if (
+      !exact({
+        x: Math.round(p.x + (dx / d) * i),
+        y: Math.round(p.y + (dy / d) * i),
+      })
+    )
+      return false;
+  return true;
+}
+function cloudTapping(
+  frame: Tappable,
+  o: Open & { part: ReturnType<typeof physicalPart> },
+  set: Point[],
+) {
+  const { start, end, length } = o.part;
+  if (length < 14) return;
+  // Visit the actual visible stroke from the middle outward, at most one
+  // physical pixel between consecutive samples, selecting a real pointer
+  // lattice point. Usually the first few samples suffice.
+  const steps = Math.max(1, Math.ceil(length));
+  const tried = new Set<string>();
+  for (let i = 0; i <= steps; i++) {
+    const t = mix(
+      start,
+      end,
+      Math.max(
+        0,
+        Math.min(1, 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps),
+      ),
+    );
+    const p = {
+      x: Math.round(mix(o.from.x, o.to.x, t)),
+      y: Math.round(mix(o.from.y, o.to.y, t)),
+    };
+    const key = p.x + "/" + p.y;
+    if (tried.has(key)) continue;
+    tried.add(key);
+    if (distance(p, set) < 3) continue;
+    if (robustCloudTap(frame, o, p)) return p;
+  }
 }
 
 /** The part of a line that is in the picture. */

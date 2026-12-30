@@ -1,6 +1,7 @@
 import { Picture } from "../src/picture.ts";
 import type { Point } from "../src/point.ts";
 import type { Frame } from "../src/frame.ts";
+import { sceneOf, type Scene } from "../src/touch.ts";
 
 // Capture the Picture the application actually uses, not another simulation.
 let live: Picture | undefined;
@@ -23,6 +24,9 @@ export type PictureObserver = {
   note: (foot: number) => void;
   hold: (held: boolean) => void;
   move: (factor: number, from: Point, to?: Point) => void;
+  frame: () => Frame | undefined;
+  scene: () => Scene | undefined;
+  opening: () => void;
 };
 
 declare global {
@@ -41,4 +45,13 @@ window.atlasPicture = {
   },
   hold: (held) => live!.hold(held),
   move: (factor, from, to) => live!.move(factor, from, to),
+  frame: () => (live as unknown as { last?: Frame } | undefined)?.last,
+  scene: () => {
+    const f = (live as unknown as { last?: Frame } | undefined)?.last;
+    return f && sceneOf(f);
+  },
+  opening: () => {
+    const f = (live as unknown as { last: Frame }).last;
+    live!.show(f.shown, "opening");
+  },
 };

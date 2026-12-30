@@ -7,6 +7,7 @@ import { spots } from "./closeup.ts";
 import {
   hintHeight,
   type Figure,
+  type Frame,
   type Label,
   type Heading,
   type Open,
@@ -17,12 +18,14 @@ import { figureText, figureWidth, touches, type Line } from "./lines.ts";
 import type { Block, Measure, Screen } from "./open-sky.ts";
 import {
   byLength,
+  center,
   crosses,
   gap,
   holds,
   mix,
   off,
   overlaps,
+  passage,
   square,
   type Point,
   type Rect,
@@ -1399,4 +1402,133 @@ function ownFigures(
     found.push({ ...place.box, text: figureText(line), line });
   }
   return found;
+}
+
+/** An otherwise untappable own ray may receive an actual measured
+ * relationship-kind row beside its named, opened neighbor. Re-use the
+ * ordinary Board's room oracle with the real finished frame's reservations;
+ * a marker takes no symbol/name, existing figure or verified target. */
+export function reserveCloudFigures(
+  frame: Pick<
+    Frame,
+    | "screen"
+    | "selection"
+    | "active"
+    | "items"
+    | "symbols"
+    | "labels"
+    | "figures"
+    | "headings"
+    | "open"
+  >,
+  measure: Measure,
+  requests: readonly { line: Line; label: Label; text: string }[],
+  protectedTargets: readonly Point[],
+  keepsTargets: (figures: readonly Figure[]) => boolean,
+): Figure[] {
+  const board = new Board(
+    {
+      screen: frame.screen,
+      zoom: 1,
+      sparse: false,
+      open: frame.open,
+      net: { way: false, figures: true },
+    },
+    { sides: new Map(), slots: new Map() },
+    measure,
+  );
+  // Cloud names can still be deferred; preserve the real Board's bottom
+  // hint clearance even if the current viewport happens not to need it.
+  board.hint = hintHeight;
+  for (const label of frame.labels.values()) board.take([label], true);
+  for (const figure of frame.figures) board.take([figure], true);
+  for (const heading of frame.headings ?? []) board.take([heading], true);
+  for (const item of frame.items) {
+    if (item.alpha < 0.2) continue;
+    const own =
+      item.id === frame.selection?.id || frame.selection?.members.has(item.id);
+    const radius = frame.symbols.has(item)
+      ? Math.max(
+          item.size / 2,
+          own
+            ? halfSymbol(item.id === frame.selection?.id, frame.screen.narrow)
+            : 0,
+        )
+      : 0;
+    board.take([square(item, Math.max(radius, own ? 9 : 3))]);
+  }
+  const visible = {
+    left: 0,
+    top: 0,
+    right: frame.screen.width,
+    bottom: frame.screen.height - frame.screen.foot,
+  };
+  const figures: Figure[] = [];
+  for (const { line, label, text } of requests) {
+    const w = measure.row({ text }) + 6,
+      h = 14,
+      mid = center(label),
+      space = 3;
+    const at = (x: number, y: number): Rect => ({
+      left: x - w / 2,
+      right: x + w / 2,
+      top: y - h / 2,
+      bottom: y + h / 2,
+    });
+    const options = [
+      at(mid.x, label.bottom + space + h / 2),
+      at(mid.x, label.top - space - h / 2),
+      at(label.right + space + w / 2, mid.y),
+      at(label.left - space - w / 2, mid.y),
+      // Just as with a row above/below, use the actual first/last visual
+      // name row on either side. Centering alone can cover an existing
+      // neighboring line target in the middle of a multi-row name.
+      at(label.right + space + w / 2, label.top + h / 2),
+      at(label.right + space + w / 2, label.bottom - h / 2),
+      at(label.left - space - w / 2, label.top + h / 2),
+      at(label.left - space - w / 2, label.bottom - h / 2),
+      at(label.left + w / 2, label.bottom + space + h / 2),
+      at(label.right - w / 2, label.bottom + space + h / 2),
+      at(label.left + w / 2, label.top - space - h / 2),
+      at(label.right - w / 2, label.top - space - h / 2),
+    ];
+    const possible: { box: Rect; affected: number; crossings: number }[] = [];
+    for (const box of options) {
+      if (!board.inside(box) || !board.free(box)) continue;
+      let count = 0;
+      for (const o of frame.open) {
+        const met = passage(o.from, o.to, box);
+        if (!met) continue;
+        // Never erase the entire actually visible part of any own edge.
+        const seen = o.own && passage(o.from, o.to, visible);
+        if (seen && met[0] <= seen[0] + 1e-9 && met[1] >= seen[1] - 1e-9) {
+          count = Infinity;
+          break;
+        }
+        count++;
+      }
+      if (Number.isFinite(count))
+        possible.push({
+          box,
+          affected: protectedTargets.filter((p) => overlaps(box, square(p, 2)))
+            .length,
+          crossings: count,
+        });
+    }
+    // A formerly verified transparent bare affordance is not painted text.
+    // Prefer not touching its existing center; otherwise only accept a real
+    // tentative marker if the caller actually remeasures all protected IDs
+    // with the same hit oracle. Never take away a previously valid target.
+    possible.sort(
+      (a, b) => a.affected - b.affected || a.crossings - b.crossings,
+    );
+    for (const { box } of possible) {
+      const figure: Figure = { ...box, text, line, marker: true };
+      if (!keepsTargets([...figures, figure])) continue;
+      board.take([box], true);
+      figures.push(figure);
+      break;
+    }
+  }
+  return figures;
 }

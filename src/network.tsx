@@ -315,7 +315,7 @@ export function Network({
       )}
     </button>
   );
-  const quote = ({ line, box, figure, own }: Drawn) => (
+  const quote = ({ line, box, figure, own, marker }: Drawn) => (
     <button
       key={line.id}
       className={
@@ -334,7 +334,8 @@ export function Network({
       onBlur={() => setHint(undefined)}
     >
       {figure &&
-        [line.before, line.value, line.after].filter(Boolean).join(" ")}
+        (marker ??
+          [line.before, line.value, line.after].filter(Boolean).join(" "))}
     </button>
   );
   return (

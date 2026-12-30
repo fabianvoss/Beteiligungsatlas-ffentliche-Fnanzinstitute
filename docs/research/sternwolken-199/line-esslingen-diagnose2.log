@@ -1,0 +1,127 @@
+STATE {
+  left: 152.41,
+  top: 289.5,
+  right: 240.59,
+  bottom: 331.5,
+  lines: [ 'Kreissparkasse', 'Esslingen-', 'Nürtingen' ],
+  rows: [],
+  align: 'center'
+} 138
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 148.686, right: 244.314, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 148.686, right: 244.314, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 243.59, right: 339.218, top: 303.5, bottom: 317.5 } {
+  labels: [],
+  targets: [ { x: 340.72419290865355, y: 307.7265678768513 } ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 53.782000000000004, right: 149.41, top: 303.5, bottom: 317.5 } {
+  labels: [ 'hohenzollerische-landesbank-kreissparkasse-sigmaringen' ],
+  targets: [],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 243.59, right: 339.218, top: 289.5, bottom: 303.5 } {
+  labels: [],
+  targets: [
+    { x: 327.3918296874999, y: 291.62333139013504 },
+    { x: 259.937389783654, y: 297.84247778306326 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 243.59, right: 339.218, top: 317.5, bottom: 331.5 } {
+  labels: [],
+  targets: [
+    { x: 311.9899046874998, y: 325.5925203337731 },
+    { x: 260.18342968749994, y: 319.86104658753743 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 53.782000000000004, right: 149.41, top: 289.5, bottom: 303.5 } {
+  labels: [ 'hohenzollerische-landesbank-kreissparkasse-sigmaringen' ],
+  targets: [ { x: 122.46153846153834, y: 292.3840948989042 } ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 53.782000000000004, right: 149.41, top: 317.5, bottom: 331.5 } {
+  labels: [ 'hohenzollerische-landesbank-kreissparkasse-sigmaringen' ],
+  targets: [],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 152.41, right: 248.03799999999998, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 144.96200000000002, right: 240.59, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 152.41, right: 248.03799999999998, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 144.96200000000002, right: 240.59, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+RESERVE []

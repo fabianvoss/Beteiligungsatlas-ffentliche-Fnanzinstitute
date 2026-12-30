@@ -37,7 +37,12 @@ export type Label = Rect & {
   rows: readonly Row[];
   align: CanvasTextAlign;
 };
-export type Figure = Rect & { text: string; line: Line };
+export type Figure = Rect & {
+  text: string;
+  line: Line;
+  /** A real, visible relationship-kind label beside an opened cloud member. */
+  marker?: true;
+};
 /** A non-interactive cloud caption, never an institution or a line. */
 export type Heading = Rect & { text: string; alpha: number };
 /** A line that can be opened. */

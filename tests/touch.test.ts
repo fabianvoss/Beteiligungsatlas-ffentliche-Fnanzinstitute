@@ -8,7 +8,13 @@ import { atlas } from "../src/model.ts";
 import { center, holds, type Point } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { recordedLines, touches, type Line } from "../src/surroundings.ts";
-import { hintAt, hit, sceneOf, type Tappable } from "../src/touch.ts";
+import {
+  cloudRelationFigures,
+  hintAt,
+  hit,
+  sceneOf,
+  type Tappable,
+} from "../src/touch.ts";
 
 const width = 400,
   height = 600;
@@ -467,4 +473,118 @@ test("Fehlt einem Nachbarn der Name, sagt es die Karte, bis alle Platz haben", (
   assert.equal(seen(false, { active: false }), false);
   assert.equal(seen(false, from(9)), true);
   assert.equal(seen(false, from(10)), false);
+});
+
+test("Sternwolken: eine lange Linie hat erst am eröffneten Stern einen echten robusten Nah-Treffraum", () => {
+  const edge = line("focus", "n");
+  const ordinary = chosenOf("focus", { own: [edge] });
+  const clouds = {
+    at: new Map([["n", { x: 300, y: -100 }]]),
+    middle: { x: 0, y: 0 },
+    clouds: [],
+    opens: new Map([["n", { sign: 4, name: 5 }]]),
+  };
+  const selection = { ...ordinary, clouds };
+  const base = frame(
+    { focus: [-6000, 300], n: [300, 300] },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      screen: { width, height, foot: 28, narrow: true },
+      open: [{ line: edge, own: true }],
+      shown: { recorded: [edge], own: [edge] },
+    },
+  );
+  const point = base.items.find((i) => i.id === "n")!;
+  assert.equal(sceneOf(base).lines.length, 0);
+  // A real physical stroke remains hit-tested; withholding the invisible
+  // keyboard/touch affordance does not silently remove competing geometry.
+  assert.equal(told(hit(base, { x: 200, y: 300 })), edge);
+  const close = {
+    ...base,
+    camera: { x: 0, y: 0, k: 25 },
+    symbols: new Set([point]),
+  };
+  const target = sceneOf(close).lines.find((l) => l.line === edge);
+  assert.ok(
+    target,
+    "Die sichtbaren letzten Pixel sind nicht die letzten sieben Prozent der langen Linie",
+  );
+  const p = center(target.box);
+  assert.equal(told(hit(close, p)), edge);
+  for (let x = -1; x <= 1; x++)
+    for (let y = -1; y <= 1; y++)
+      assert.equal(told(hit(close, { x: p.x + x, y: p.y + y })), edge);
+  for (let dx = -7; dx <= 7; dx++)
+    assert.equal(told(hit(close, { x: p.x + dx, y: p.y })), edge);
+  assert.equal(
+    sceneOf({ ...close, selection: ordinary }).lines.length,
+    0,
+    "Gewöhnliche Wege/Netze bleiben unverändert",
+  );
+});
+
+test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn erst ohne eigenen robusten Strich", () => {
+  const long = line("focus", "b"),
+    short = line("focus", "a"),
+    own = [long, short];
+  const normal = chosenOf("focus", { own });
+  const selection = {
+    ...normal,
+    clouds: {
+      at: new Map([
+        ["a", { x: 200, y: 300 }],
+        ["b", { x: 300, y: 300 }],
+      ]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map([
+        ["a", { sign: 4, name: 5 }],
+        ["b", { sign: 4, name: 5 }],
+      ]),
+    },
+  };
+  const base = frame(
+    { focus: [-6000, 300], a: [200, 300], b: [300, 300] },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      camera: { x: 0, y: 0, k: 25 },
+      open: own.map((line) => ({ line, own: true })),
+      shown: { recorded: own, own },
+      labels: { a: label(160, 318), b: label(260, 318) },
+    },
+  );
+  const close = {
+    ...base,
+    symbols: new Set(base.items.filter((i) => i.id !== "focus")),
+  };
+  assert.ok(sceneOf(close).lines.some((l) => l.line === long));
+  assert.ok(!sceneOf(close).lines.some((l) => l.line === short));
+  const measure = {
+    block: () => ({ lines: ["Name"], rows: [], width: 80, height: 14 }),
+    row: ({ text }: { text: string }) => text.length * 6,
+  };
+  const figures = cloudRelationFigures(close, measure);
+  assert.deepEqual(
+    figures.map((f) => [f.line.id, f.text, f.marker]),
+    [[short.id, short.kind, true]],
+  );
+  const after = { ...close, figures };
+  const marker = sceneOf(after).lines.find((l) => l.line === short)!;
+  assert.equal(marker.marker, short.kind);
+  for (const p of [
+    { x: 200, y: 300 },
+    { x: 300, y: 300 },
+  ])
+    assert.deepEqual(hit(after, p), hit(close, p));
+  assert.equal(told(hit(after, center(marker.box))), short);
+  assert.ok(sceneOf(after).lines.some((l) => l.line === long));
+  assert.deepEqual(cloudRelationFigures(after, measure), []);
+  assert.deepEqual(
+    cloudRelationFigures({ ...close, selection: normal }, measure),
+    [],
+  );
 });

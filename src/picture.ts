@@ -48,6 +48,7 @@ import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import {
   chooseCompact,
+  cloudRelationFigures,
   hintAt,
   hit,
   sceneOf,
@@ -819,6 +820,21 @@ export class Picture {
             [byItem.get(compact.id)!, compact.label],
           ]),
           names: [...frame.names, compact.label],
+        },
+        memory: placed.memory,
+      };
+    // Resting, actually painted relation markers are generated from the
+    // real finished Board and the same tap oracle as every other line.
+    const markers =
+      view.compactSky && active?.clouds
+        ? cloudRelationFigures(frame, this.text)
+        : [];
+    if (markers.length)
+      return {
+        frame: {
+          ...frame,
+          figures: [...frame.figures, ...markers],
+          names: [...frame.names, ...markers],
         },
         memory: placed.memory,
       };

@@ -1,0 +1,363 @@
+STATE kreissparkasse-esslingen-nuertingen {
+  item: {
+    id: 'kreissparkasse-esslingen-nuertingen',
+    alpha: 1,
+    rank: 1999003,
+    clear: 1,
+    size: 28,
+    x: 196.5,
+    y: 272.5
+  },
+  label: {
+    left: 152.41,
+    top: 289.5,
+    right: 240.59,
+    bottom: 331.5,
+    lines: [ 'Kreissparkasse', 'Esslingen-', 'Nürtingen' ],
+    rows: [],
+    align: 'center'
+  },
+  symbol: true,
+  actual: {
+    line: {
+      id: 'kreissparkasse-esslingen-nuertingen-mitglied-svbw',
+      source: 'kreissparkasse-esslingen-nuertingen',
+      target: 'svbw',
+      kind: 'Kapitalbeteiligung',
+      style: 'recorded',
+      value: undefined,
+      name: 'Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung',
+      recorded: 'kreissparkasse-esslingen-nuertingen-mitglied-svbw',
+      share: null
+    },
+    own: true,
+    from: { x: 196.5, y: 272.5 },
+    to: { x: 2703.4799999999996, y: 1532.6575000000007 }
+  },
+  targets: 138,
+  figs: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 148.686, right: 244.314, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 148.686, right: 244.314, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 243.59, right: 339.218, top: 303.5, bottom: 317.5 } {
+  labels: [],
+  figs: [],
+  targets: [ { x: 340.72419290865355, y: 307.7265678768513 } ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 53.782000000000004, right: 149.41, top: 303.5, bottom: 317.5 } {
+  labels: [
+    {
+      id: 'hohenzollerische-landesbank-kreissparkasse-sigmaringen',
+      b: [Object]
+    }
+  ],
+  figs: [],
+  targets: [],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 152.41, right: 248.03799999999998, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 144.96200000000002, right: 240.59, top: 334.5, bottom: 348.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 213.86991274038428, y: 339.2642356564371 },
+    { x: 175.5112361778847, y: 334.59190869069755 },
+    { x: 240.92307692307713, y: 337.1463116370818 },
+    { x: 196.5, y: 339.4948539031844 },
+    { x: 154.38548269230796, y: 335.5664947945887 },
+    { x: 167.4333034855772, y: 348.8122444776867 }
+  ],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 152.41, right: 248.03799999999998, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 144.96200000000002, right: 240.59, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 166.88461538461524, y: 272.5000000000009 },
+    { x: 152.07692307692332, y: 286.4962564266576 }
+  ],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+RESERVE []
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 148.686, right: 244.314, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 53.782000000000004, right: 149.41, top: 303.5, bottom: 317.5 } {
+  labels: [
+    {
+      id: 'hohenzollerische-landesbank-kreissparkasse-sigmaringen',
+      b: [Object]
+    }
+  ],
+  figs: [],
+  targets: [],
+  points: []
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 152.41, right: 248.03799999999998, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+DIAG kreissparkasse-esslingen-nuertingen-mitglied-svbw occupied { left: 144.96200000000002, right: 240.59, top: 272.5, bottom: 286.5 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [
+    {
+      id: 'kreissparkasse-esslingen-nuertingen',
+      x: 196.5,
+      y: 272.5,
+      size: 28
+    }
+  ]
+}
+WITHOUT OTHER TARGET RESERVATIONS [
+  {
+    left: 148.686,
+    right: 244.314,
+    top: 334.5,
+    bottom: 348.5,
+    text: 'Kapitalbeteiligung',
+    line: {
+      id: 'kreissparkasse-esslingen-nuertingen-mitglied-svbw',
+      source: 'kreissparkasse-esslingen-nuertingen',
+      target: 'svbw',
+      kind: 'Kapitalbeteiligung',
+      style: 'recorded',
+      value: undefined,
+      name: 'Kreissparkasse Esslingen-Nürtingen → SVBW · Mitgliedschaft und Kapitalbeteiligung',
+      recorded: 'kreissparkasse-esslingen-nuertingen-mitglied-svbw',
+      share: null
+    },
+    marker: true
+  }
+]
+STATE stadt-radolfzell-am-bodensee {
+  item: {
+    id: 'stadt-radolfzell-am-bodensee',
+    alpha: 1,
+    rank: 1999002,
+    clear: 1,
+    size: 34,
+    x: 632,
+    y: 209
+  },
+  label: {
+    left: 586.194,
+    top: 229,
+    right: 677.8059999999999,
+    bottom: 257,
+    lines: [ 'Stadt Radolfzell', 'am Bodensee' ],
+    rows: [],
+    align: 'center'
+  },
+  symbol: true,
+  actual: {
+    line: {
+      id: 'stadt-radolfzell-am-bodensee-mitglied-svbw',
+      source: 'stadt-radolfzell-am-bodensee',
+      target: 'svbw',
+      kind: 'Mitgliedschaft',
+      style: 'recorded',
+      value: undefined,
+      name: 'Stadt Radolfzell am Bodensee → SVBW · Mitgliedschaft',
+      recorded: 'stadt-radolfzell-am-bodensee-mitglied-svbw',
+      share: null
+    },
+    own: true,
+    from: { x: 632, y: 209 },
+    to: { x: -6042.091949969811, y: 2575.4086576255195 }
+  },
+  targets: 80,
+  figs: [
+    [ 'stadt-messkirch-mitglied-svbw', true ],
+    [ 'stadt-st-blasien-mitglied-svbw', true ]
+  ]
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 594.0255, right: 669.9745, top: 260, bottom: 274 } {
+  labels: [],
+  figs: [],
+  targets: [ { x: 624.1989384260899, y: 262.5351029501806 } ],
+  points: []
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 594.0255, right: 669.9745, top: 212, bottom: 226 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 680.8059999999999, right: 756.755, top: 236, bottom: 250 } {
+  labels: [],
+  figs: [],
+  targets: [ { x: 681.5706721580723, y: 248.52150672563425 } ],
+  points: []
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 507.24499999999995, right: 583.194, top: 236, bottom: 250 } {
+  labels: [],
+  figs: [],
+  targets: [
+    { x: 583.6923076923076, y: 239.00303580824618 },
+    { x: 556.1842089060497, y: 251.24259830952383 }
+  ],
+  points: []
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 586.194, right: 662.143, top: 260, bottom: 274 } {
+  labels: [],
+  figs: [],
+  targets: [ { x: 624.1989384260899, y: 262.5351029501806 } ],
+  points: []
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied {
+  left: 601.8569999999999,
+  right: 677.8059999999999,
+  top: 260,
+  bottom: 274
+} {
+  labels: [],
+  figs: [],
+  targets: [ { x: 624.1989384260899, y: 262.5351029501806 } ],
+  points: []
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 586.194, right: 662.143, top: 212, bottom: 226 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied {
+  left: 601.8569999999999,
+  right: 677.8059999999999,
+  top: 212,
+  bottom: 226
+} {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+RESERVE []
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 594.0255, right: 669.9745, top: 212, bottom: 226 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied { left: 586.194, right: 662.143, top: 212, bottom: 226 } {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+DIAG stadt-radolfzell-am-bodensee-mitglied-svbw occupied {
+  left: 601.8569999999999,
+  right: 677.8059999999999,
+  top: 212,
+  bottom: 226
+} {
+  labels: [],
+  figs: [],
+  targets: [],
+  points: [ { id: 'stadt-radolfzell-am-bodensee', x: 632, y: 209, size: 34 } ]
+}
+WITHOUT OTHER TARGET RESERVATIONS [
+  {
+    left: 680.8059999999999,
+    right: 756.755,
+    top: 236,
+    bottom: 250,
+    text: 'Mitgliedschaft',
+    line: {
+      id: 'stadt-radolfzell-am-bodensee-mitglied-svbw',
+      source: 'stadt-radolfzell-am-bodensee',
+      target: 'svbw',
+      kind: 'Mitgliedschaft',
+      style: 'recorded',
+      value: undefined,
+      name: 'Stadt Radolfzell am Bodensee → SVBW · Mitgliedschaft',
+      recorded: 'stadt-radolfzell-am-bodensee-mitglied-svbw',
+      share: null
+    },
+    marker: true
+  }
+]
