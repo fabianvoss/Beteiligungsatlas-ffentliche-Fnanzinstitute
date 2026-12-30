@@ -27,6 +27,10 @@ Am unveränderten b27-Kandidaten, native Diagnose Run 52782925026 / Job 16337619
 
 Sparkasse Vorderpfalz → OEV (19/29) und Zweckverband Vorderpfalz → OEV (20/30) haben tatsächliche sichtbare und treffbare Zwischensterne und vollständigen Nahbereich. Beide bleiben **echte rote Geometriefälle** (fremde Linien kreuzen/tangieren Stationskörper; sechs Öffnungsquoten je Fall fehlen, Notwendigkeit der Aufschiebung noch nicht vollständig belegt). Keine pauschale Ausnahme. #215 bleibt optional.
 
+### Historische dynamische Fingeranker
+
+Die früheren release.spec-Fälle HSGV, Heppenheim, Eifelkreis, Helaba und ÖSA Leben bezeichneten teils dynamisch gewählte weit entfernte Ankerpunkte, nicht eine feste Fokus-/Ziel-Testidentität. `release.spec.ts` einschließlich des tatsächlichen Pinch-Ankers und seiner Grenze von <5 Pixeln bleibt unverändert. Die bekannten Institutions-IDs sind als Himmel-/Bedienungsrisiken vermerkt; sie werden nicht als bereits exakt wiederholte historische Fingerkoordinaten ausgegeben. Wo die früheren Ankerpositionen im neuen Bestand noch erreichbar sind, folgt eine punktgenaue Diagnose mit echten Koordinaten; ein durch tatsächliches Bestandswachstum veränderter Ausgangspunkt wird dokumentiert, nicht erfunden.
+
 ## Prüfstatus
 
 Dieses Paket bereitet die Auswahl und die Ausführung vor. Es ersetzt keine unabhängige Codeprüfung oder native Ausführung auf dem exakten Kandidaten. Vor Freigabe: exaktes Manifest, Typen/Format, tatsächliche native Stichprobe und bekannte Regressionen, notwendige Diagnose der ungeklärten roten Fälle, vollständiger Fachcheck; keine Datenaktivierung oder Main-Merge durch dieses Paket.
