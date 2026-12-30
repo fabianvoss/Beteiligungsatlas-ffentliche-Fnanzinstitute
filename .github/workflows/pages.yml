@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: d39a0612cdb6b47114a2ce99ce7d1ef08de804e6
-          REFERENCE_TREE: 8451698e88f6dd186b2bc59e4c6fd26d89512ba1
+          REFERENCE: a2eda8dff1e54fe6e1531a6d566df6cdc7512a40
+          REFERENCE_TREE: a0567ca8803a7549bc7b3f6bd64f7fb987ca9a05
           PRODUCTION: db90efb5562eab028196e4a85b3ae98a609ada38
           PRODUCTION_TREE: 36fa1dc47ee0a9f43fbc06da0308b3d4e6201276
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
           test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
           test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
-          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/kulmbach-app-header.full.ts\ntests/kulmbach-constraint.full.ts\ntests/kulmbach-harness.tsx\ntests/kulmbach-probe.ts'
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/kulmbach-app-header.full.ts\ntests/kulmbach-constraint.full.ts\ntests/kulmbach-probe.ts'
           echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
           echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
           echo "ATLAS_EXACT_FIXTURE $FIXTURE"

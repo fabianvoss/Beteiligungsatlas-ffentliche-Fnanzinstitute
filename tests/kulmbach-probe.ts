@@ -336,6 +336,7 @@ function actual() {
     focusPoint: chosen && point(chosen.x, chosen.y),
     own: own.map((o) => o.line.id),
     sceneIds: current.map((l) => l.id),
+    sceneInstitutions: scene.institutions.map((i) => i.id),
     current,
     centers,
     rows,

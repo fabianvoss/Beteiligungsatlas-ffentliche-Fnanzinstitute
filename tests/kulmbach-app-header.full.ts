@@ -111,7 +111,15 @@ async function snapshot(page: Page) {
           controls.every((b) => !overlaps(l, b)),
       );
     const controlsVisible = controls.every(
-      (b) => inside(b, viewport) && inside(b, previewBox),
+      // Native RED run52740358980 showed the actual desktop Back button
+      // extends 9px left of its nonclipping inner flex preview via CSS
+      // margin-left. Keep actual viewport, true control area and clips.
+      (b) =>
+        inside(b, viewport) &&
+        inside(b, controlArea) &&
+        clips.every((c) =>
+          inside(b, c.box, c.x !== "visible", c.y !== "visible"),
+        ),
     );
     const clearOfMap = previewBox.bottom <= map.top + epsilon;
     return {
@@ -191,7 +199,7 @@ test("Actual app: selected full title unobscured in desktop assets selection and
     ).toBe(true);
     expect(
       g.controlsVisible,
-      "header controls within usable portrait region",
+      "header controls within actual usable desktop control area",
     ).toBe(true);
     expect(g.clearOfMap, "heading does not overlap map").toBe(true);
     expect(

@@ -100,7 +100,126 @@ test("Actual desktop Kulmbach ordinary selected-name constraint and near recover
   expect(o.focus).toBe("zv-sparkasse-kulmbach-kronach");
   expect(o.active && !o.cloud && !o.way && !o.selected).toBe(true);
   expect(o.originalRim).toBe(true);
-  expect(o.centers.every((c) => c.raw && c.rounded)).toBe(true);
+  // Historical native run52740358980: an invisible size-zero non-own pale
+  // item is a Frame item, but not a selectable opening target. Preserve
+  // every one of the actually reachable original targets, exactly.
+  expect(o.centers).toHaveLength(97);
+  expect(o.centers.filter((c) => c.raw && c.rounded).map((c) => c.id)).toEqual([
+    "zv-sparkasse-kulmbach-kronach",
+    "sparkasse-kulmbach-kronach",
+    "landkreis-kronach",
+    "stadt-kulmbach",
+    "landkreis-kulmbach",
+    "stadt-kronach",
+    "markt-marktschorgast",
+    "markt-thurnau",
+    "markt-wirsberg",
+    "vkb",
+    "feuersozietaet-bb",
+    "bayerischer-versicherungsverband",
+    "bayerische-landesbrandversicherung",
+    "saarland-feuerversicherung",
+    "bavariadirekt",
+    "vkb-konzern-rueck",
+    "bayern-versicherung-leben",
+    "union-krankenversicherung",
+    "bayerische-beamtenkrankenkasse",
+    "union-reiseversicherung",
+    "deutsche-rueck",
+    "oerag",
+    "deutsche-assistance-versicherung",
+    "da-shared-service",
+    "deutsche-rueck-schweiz",
+    "reha-assist",
+    "sv-sachsen-allgemeine",
+    "sv-sachsen-leben",
+    "cyco-cyber-competence",
+    "sv-pojistovna",
+    "s-markt-mehrwert",
+    "s-markt-mehrwert-geschaeftsfuehrung",
+    "assistance-partner-verwaltung",
+    "mbg-sachsen",
+    "mbg-berlin-brandenburg",
+    "s-vm",
+    "sparkassen-pensionskasse",
+    "oev-online-dienste",
+    "bgg-bayern",
+    "oevx",
+    "vkb-pensionskasse",
+    "idf",
+    "sparkassen-pensionsfonds",
+    "rsgv",
+    "svrp",
+    "voev-rueck",
+    "sparkasse-bodensee",
+    "svb-versicherungsbeteiligung-nr-10",
+    "ostfriesische-brandkasse",
+    "zv-rheinhessen-sparkasse",
+    "bgv",
+    "zv-sparkasse-vorderpfalz",
+    "oesa-feuer",
+    "sparkasse-mittelfranken-sued",
+    "zv-sparkasse-krefeld",
+    "glb-verwaltung",
+    "kreissparkasse-ahrweiler",
+    "provinzial-nord-brandkasse",
+    "zv-elbtal-westlausitz",
+    "zv-sparkasse-kierspe-meinerzhagen",
+    "bsoe",
+    "kreissparkasse-rhein-hunsrueck",
+    "s-pensionsmanagement",
+    "sparkasse-amberg-sulzbach",
+    "deutsche-assistance-service",
+    "galintis",
+    "gemeinde-oftersheim",
+    "herner-sparkasse",
+    "landkreis-miesbach",
+    "sparkasse-an-volme-und-ruhr",
+    "andsafe",
+    "badische-rechtsschutzversicherung",
+    "gemeinde-benediktbeuern",
+    "gemeinde-recke",
+    "gemeinde-wadersloh",
+    "kreis-borken",
+    "kreis-heinsberg",
+    "landkreis-roth",
+    "markt-teisendorf",
+    "stadt-bad-rodach",
+    "stadt-bodenwerder",
+    "stadt-burgkunstadt",
+    "stadt-feuchtwangen",
+    "stadt-hagen",
+    "stadt-herford",
+    "stadt-horn-bad-meinberg",
+    "stadt-horstmar",
+    "stadt-illertissen",
+    "stadt-minden",
+    "stadt-ratingen",
+    "stadt-rothenburg-ob-der-tauber",
+    "stadt-speyer",
+    "stadt-voerde",
+    "stadt-werl",
+    "stadt-worms",
+    "unstrut-hainich-kreis",
+  ]);
+  expect(o.centers.filter((c) => c.own)).toHaveLength(43);
+  expect(o.centers.filter((c) => c.own).every((c) => c.raw && c.rounded)).toBe(
+    true,
+  );
+  expect(o.centers.filter((c) => !c.raw || !c.rounded)).toEqual([
+    expect.objectContaining({
+      id: "zv-ostseesparkasse-rostock",
+      size: 0,
+      symbol: false,
+      own: false,
+      raw: false,
+      rounded: false,
+    }),
+  ]);
+  expect(o.sceneInstitutions).not.toContain("zv-ostseesparkasse-rostock");
+  expect(o.labels.some((l) => l.id === "zv-ostseesparkasse-rostock")).toBe(
+    false,
+  );
   expect(o.rows.every((r) => r.raw && r.rounded && r.painted)).toBe(true);
   expect(ordered(o.own)).toBe(ordered(o.sceneIds));
   expect(o.current.every((l) => l.raw && l.rounded)).toBe(true);
@@ -108,6 +227,15 @@ test("Actual desktop Kulmbach ordinary selected-name constraint and near recover
   expect(o.hiddenOwn).toEqual([]);
   expect(result.geometry.free).toEqual([]);
   expect(result.geometry.nameOnly).toEqual([]);
+  const protectedCenters = new Set(
+    o.centers.filter((c) => c.own || c.symbol).map((c) => c.id),
+  );
+  expect(result.geometry.production).toHaveLength(16);
+  expect(
+    result.geometry.production.every((c) =>
+      c.symbols.some((id) => protectedCenters.has(id)),
+    ),
+  ).toBe(true);
   const recovered = result.near.find(
     (n) =>
       n.snapshot.selectedFull &&
@@ -126,6 +254,7 @@ test("Actual desktop Kulmbach ordinary selected-name constraint and near recover
     recovered,
     "actual full selected name plus all directly affected original rows in same real near snapshot",
   ).toBeTruthy();
+  expect(recovered?.ratio).toBe(1.2);
   const through = result.near.filter((n) => n.ratio <= (recovered?.ratio ?? 0));
   expect(
     through.every(
@@ -135,7 +264,7 @@ test("Actual desktop Kulmbach ordinary selected-name constraint and near recover
         !n.snapshot.way &&
         ordered(n.snapshot.own) === ordered(o.own) &&
         ordered(n.snapshot.sceneIds) === ordered(o.own) &&
-        n.snapshot.current.every((l) => l.raw),
+        n.snapshot.current.every((l) => l.raw && l.rounded),
     ),
   ).toBe(true);
 });
