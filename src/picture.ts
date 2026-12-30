@@ -47,6 +47,7 @@ import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import {
   chooseCompact,
+  chooseSelection,
   hintAt,
   hit,
   sceneOf,
@@ -685,6 +686,7 @@ export class Picture {
         zoom: camera.k / this.sky.fit,
         nearSky: !active && !glide && camera.k / sky.fit >= sky.near * 0.999,
         compactSky: view.compactSky && !active && !glide,
+        restingSelection: view.compactSky && !!active && !glide && morph === 1,
         sparse: this.sky.sparse,
         open,
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
@@ -751,6 +753,34 @@ export class Picture {
         },
         memory: placed.memory,
       };
+    const chosenName =
+      placed.selectionCandidates &&
+      chooseSelection(frame, placed.selectionCandidates);
+    if (chosenName) {
+      const dropped = new Set(chosenName.drop);
+      const rooms = new Set(
+        [...frame.labels]
+          .filter(([item]) => dropped.has(item.id))
+          .map(([, label]) => label),
+      );
+      return {
+        frame: {
+          ...frame,
+          labels: new Map(
+            [...frame.labels]
+              .filter(([item]) => !dropped.has(item.id))
+              .concat([[byItem.get(chosenName.id)!, chosenName.label]]),
+          ),
+          names: [
+            ...frame.names.filter(
+              (label) => ![...rooms].some((room) => room === label),
+            ),
+            chosenName.label,
+          ],
+        },
+        memory: placed.memory,
+      };
+    }
     return { frame, memory: placed.memory };
   }
 

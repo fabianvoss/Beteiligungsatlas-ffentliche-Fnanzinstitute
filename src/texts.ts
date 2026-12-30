@@ -94,6 +94,8 @@ export type Ground = Readonly<{
   nearSky?: boolean;
   /** At rest, a documented compact label may rescue a still missing full name. */
   compactSky?: boolean;
+  /** The selected net has come to rest, not a way or a transition. */
+  restingSelection?: boolean;
   /** So many times the whole sky. */
   zoom: number;
   /** So few institutions that all of their lines tell their figures. */
@@ -123,6 +125,8 @@ export type Memory = Readonly<{
 }>;
 
 export type CompactCandidate = Readonly<{ id: string; label: Label }>;
+export type SelectionCandidate = CompactCandidate &
+  Readonly<{ drop: readonly string[] }>;
 
 export type Placed = Readonly<{
   /** Who has its symbol. */
@@ -135,6 +139,7 @@ export type Placed = Readonly<{
   labels: ReadonlyMap<string, Label>;
   /** Rare alternatives, still to be checked against the actual tap targets. */
   compactCandidates?: readonly CompactCandidate[];
+  selectionCandidates?: readonly SelectionCandidate[];
   figures: readonly Figure[];
   /** Names and figures that no star may shine through. */
   names: readonly Rect[];
@@ -185,6 +190,7 @@ export function placeTexts(
   const names = [...labels.values(), ...steps, ...fallback];
   const figures = [...steps, ...loose, ...fallback];
   const compactCandidates = lateCompactNames(wants, board, stars.symbols);
+  const selectionCandidates = lateSelectionName(wants, board, stars.symbols);
   return {
     ...stars,
     labels,
@@ -192,6 +198,7 @@ export function placeTexts(
     names,
     memory: { sides, slots },
     ...(compactCandidates?.length ? { compactCandidates } : {}),
+    ...(selectionCandidates?.length ? { selectionCandidates } : {}),
   };
 }
 
@@ -410,6 +417,73 @@ function lateCompactNames(
     }
     if (candidates.length) return candidates;
   }
+}
+
+/** Once the ordinary resting net has been placed, only its chosen name
+ * may take a conflicting plain name's room. Retain all symbols, point rooms
+ * and rows/figures. The final frame still checks real touch targets. */
+function lateSelectionName(
+  wants: readonly Want[],
+  board: Board,
+  symbols: ReadonlySet<string>,
+): SelectionCandidate[] | undefined {
+  const { ground, measure, labels, texts, taken } = board;
+  if (
+    !ground.restingSelection ||
+    !ground.screen ||
+    !ground.net ||
+    ground.net.way ||
+    ground.unfolding ||
+    ground.growing
+  )
+    return;
+  const want = wants.find((w) => w.role === "chosen" && w.name);
+  if (!want || labels.has(want.id) || !symbols.has(want.id)) return;
+  const sides = [
+    ...new Set([
+      ...board.order(want, true),
+      ...Array.from({ length: 16 }, (_, i) => i),
+    ]),
+  ];
+  const candidates: SelectionCandidate[] = [];
+  const seen = new Set<string>();
+  for (const wrap of [...focusWidths, 106, 120, 138, 150]) {
+    const at = labelAt(
+      want,
+      halfSymbol(true, ground.screen.narrow),
+      measure.block(want.id, want.rows, wrap),
+    );
+    for (const side of sides) {
+      const label = at(side);
+      const key = JSON.stringify(label);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (
+        !board.inside(label) ||
+        wants.some(
+          (other) => other !== want && overlaps(label, square(other, 9)),
+        )
+      )
+        continue;
+      const conflicting = [...labels].filter(([, other]) =>
+        overlaps(other, label),
+      );
+      if (conflicting.some(([, other]) => other.rows.length)) continue;
+      // Remove only the conflicting plain text rooms from the board for this
+      // question. Symbols and figures remain exactly where they stood.
+      const rooms = conflicting.map(([id]) => texts.get(id)!);
+      for (const room of rooms) taken.remove(room);
+      const free = board.free(label);
+      for (const room of rooms) taken.add(room, { text: true });
+      if (!free) continue;
+      candidates.push({
+        id: want.id,
+        label,
+        drop: conflicting.map(([id]) => id),
+      });
+    }
+  }
+  return candidates.sort((a, b) => a.drop.length - b.drop.length).slice(0, 8);
 }
 
 type Given = {

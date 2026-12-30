@@ -22,6 +22,7 @@ import {
   holds,
   mix,
   off,
+  overlaps,
   square,
   type Point,
   type Rect,
@@ -276,13 +277,34 @@ export function chooseCompact(
   candidates: readonly { id: string; label: Label }[],
 ) {
   if (!candidates.length || frame.active || frame.morph > 0) return;
+  return chooseName(frame, candidates);
+}
+
+/** The static selected name may supersede only colliding plain names. */
+export function chooseSelection(
+  frame: Tappable,
+  candidates: readonly { id: string; label: Label; drop: readonly string[] }[],
+) {
+  if (!frame.active || frame.morph !== 1 || frame.selection?.way) return;
+  return chooseName(
+    frame,
+    candidates.filter((c) => c.id === frame.selection?.id),
+  );
+}
+
+function chooseName<
+  T extends { id: string; label: Label; drop?: readonly string[] },
+>(frame: Tappable, candidates: readonly T[]): T | undefined {
+  if (!candidates.length) return;
   const old = sceneOf(frame);
   const targets = [
-    ...old.institutions.flatMap((i) => (i.name ? [i, center(i.name)] : [i])),
-    ...old.lines.map((l) => center(l.box)),
-  ].flatMap((p) => {
-    const before = hit(frame, p);
-    return before ? [{ p, before }] : [];
+    ...old.institutions.flatMap((i) =>
+      i.name ? [{ p: i }, { p: center(i.name), name: i.id }] : [{ p: i }],
+    ),
+    ...old.lines.map((l) => ({ p: center(l.box) })),
+  ].flatMap((target: { p: Point; name?: string }) => {
+    const before = hit(frame, target.p);
+    return before ? [{ ...target, before }] : [];
   });
   const same = (a: Hit, b: Hit | undefined) =>
     b &&
@@ -304,14 +326,54 @@ export function chooseCompact(
     );
     if (affected.some(({ line }) => line.source !== id && line.target !== id))
       continue;
+    const drop = new Set(candidate.drop ?? []);
+    if (
+      [...frame.labels].some(
+        ([other, former]) =>
+          drop.has(other.id) &&
+          (former.rows.length || !overlaps(label, former)),
+      )
+    )
+      continue;
     const next = {
       ...frame,
-      labels: new Map([...frame.labels, [item, label]]),
+      labels: new Map(
+        [...frame.labels]
+          .filter(([other]) => !drop.has(other.id))
+          .concat([[item, label]]),
+      ),
     };
     if (!same({ institution: id }, hit(next, center(label)))) continue;
-    if (targets.some(({ p, before }) => !same(before, hit(next, p)))) continue;
+    if (
+      targets.some(
+        ({ p, name, before }) =>
+          !(
+            name &&
+            drop.has(name) &&
+            "institution" in before &&
+            before.institution === name
+          ) && !same(before, hit(next, p)),
+      )
+    )
+      continue;
+    if (
+      drop.size &&
+      frame.items.some((p) => {
+        const before = hit(frame, p);
+        return before && !same(before, hit(next, p));
+      })
+    )
+      continue;
     if (affected.some((o) => !keepsTapRoom(frame, next, o))) continue;
-    const lines = new Set(sceneOf(next).lines.map(({ line }) => line));
+    const newScene = sceneOf(next);
+    if (
+      drop.size &&
+      old.institutions.some(
+        (i) => !newScene.institutions.some((other) => other.id === i.id),
+      )
+    )
+      continue;
+    const lines = new Set(newScene.lines.map(({ line }) => line));
     if (old.lines.some(({ line }) => !lines.has(line))) continue;
     return candidate;
   }
