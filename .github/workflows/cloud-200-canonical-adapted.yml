@@ -1,0 +1,94 @@
+name: Cloud actual revised canonical dense visibility (never merge)
+on:
+  push:
+    branches: [dot/verify-200-canonical-adapted]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=008606a2adfffd699a852ff9f4fbacb30cd61741
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = d299b6f15d62b8e672cd58b6cbc04037c378c168
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: pnpm build
+      - run: |
+          pnpm exec playwright test all-nets.spec --project=${{ matrix.project }} --workers=1 --reporter=list --grep 'Jede Auswahl ist lesbar und zu bedienen: (Unmittelbar|Vermögen), Teil (12|28|35)$'
+      - name: Exact current and two earlier ordinary selected-name attribution probes
+        if: always() && matrix.project == 'Mobil'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cp tests/straubing-name.full.ts tests/straubing-name.spec.ts
+          ATLAS_STRAUBING_VARIANT=eda pnpm exec playwright test straubing-name.spec --project=Mobil --workers=1 --reporter=list
+          for pair in 'c36 c36c148758c116fed871d4cca66dfa7bda751e72 8e43a2f8bc6ad94ac8eb80eca9e9f5ab9ad51f76' 'precloud ec5d58accb2d48b3e5ca87a7fcb22f5c9a031493 2b40e522e0f9fc7c4a4ec4422726977d8dd4594b'; do
+            read -r variant sha tree <<< "$pair"
+            git fetch --depth=1 origin "$sha"
+            test "$(git rev-parse "$sha^{tree}")" = "$tree"
+            git ls-tree -r --name-only "$sha" src > /tmp/atlas-prior-src
+            find src -type f | while IFS= read -r path; do
+              test "$path" = "src/model.ts" && continue
+              grep -Fxq "$path" /tmp/atlas-prior-src || rm "$path"
+            done
+            while IFS= read -r path; do
+              test "$path" = "src/model.ts" && continue
+              mkdir -p "$(dirname "$path")"
+              git show "$sha:$path" > "$path"
+              test "$(git hash-object "$path")" = "$(git rev-parse "$sha:$path")"
+            done < /tmp/atlas-prior-src
+            git show "$sha:tests/all-nets.tsx" > tests/all-nets.tsx
+            test "$(git hash-object tests/all-nets.tsx)" = "$(git rev-parse "$sha:tests/all-nets.tsx")"
+            git hash-object src/model.ts | diff -u /tmp/atlas-model -
+            while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+            ATLAS_STRAUBING_VARIANT="$variant" pnpm exec playwright test straubing-name.spec --project=Mobil --workers=1 --reporter=list
+          done
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
