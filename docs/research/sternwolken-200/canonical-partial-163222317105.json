@@ -1,0 +1,23 @@
+{
+  "job": 163222317105,
+  "run_id": 52737539679,
+  "source": "d39a0612cdb6b47114a2ce99ce7d1ef08de804e6",
+  "listed": [
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 16",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 17",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 18",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 19",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 20",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 21"
+  ],
+  "pass": [
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 16",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 17",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 18",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 19",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 20",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 21"
+  ],
+  "red": [],
+  "missing": []
+}

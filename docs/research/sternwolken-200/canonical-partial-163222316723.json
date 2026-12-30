@@ -1,0 +1,15 @@
+{
+  "job": 163222316723,
+  "run_id": 52737539679,
+  "source": "d39a0612cdb6b47114a2ce99ce7d1ef08de804e6",
+  "listed": [
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 22",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 23"
+  ],
+  "pass": [
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 22",
+    "[Desktop] › tests/all-nets.spec.ts:70:5 › Jede Auswahl ist lesbar und zu bedienen: Einfluss, Teil 23"
+  ],
+  "red": [],
+  "missing": []
+}
