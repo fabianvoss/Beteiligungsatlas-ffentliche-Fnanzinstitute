@@ -1,0 +1,1161 @@
+{
+  "job": 163129904430,
+  "proofs": [
+    {
+      "kind": "GATE_SVBW",
+      "project": "Desktop",
+      "count": 514,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svbw",
+          "at": {
+            "x": 632,
+            "y": 242.60983606557377,
+            "degree": 513,
+            "name": {
+              "left": 613,
+              "top": 273.60983606557375,
+              "right": 651,
+              "bottom": 287.60983606557375,
+              "lines": [
+                "SVBW"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "zv-sparkasse-pforzheim-calw",
+          "at": {
+            "x": 182.5,
+            "y": 23.609836065573745,
+            "degree": 5,
+            "name": {
+              "left": 108,
+              "top": 43.609836065573745,
+              "right": 257,
+              "bottom": 99.60983606557375,
+              "lines": [
+                "Zweckverband",
+                "STADT+KREISSPARKASSE",
+                "PFORZHEIM ENZKREIS",
+                "CALW"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "zv-sparkasse-ulm",
+          "at": {
+            "x": 56,
+            "y": 23.609836065573745,
+            "degree": 4,
+            "name": {
+              "left": 12,
+              "top": 43.609836065573745,
+              "right": 100,
+              "bottom": 71.60983606557375,
+              "lines": [
+                "Zweckverband",
+                "Sparkasse Ulm"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVBW",
+          "x": 632,
+          "y": 280.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "LBS Süd",
+          "x": 559.8333333333334,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "51,19 %",
+          "x": 559.8333333333334,
+          "y": 362.10983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "LBBW",
+          "x": 616.3333333333334,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "40,53 %",
+          "x": 616.3333333333334,
+          "y": 362.10983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 477.16666666666674,
+          "y": 50.609836065573745,
+          "alpha": 1
+        },
+        {
+          "text": "Pforzheim Calw",
+          "x": 477.16666666666674,
+          "y": 64.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "6,55 %",
+          "x": 477.16666666666674,
+          "y": 78.10983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 56,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 56,
+          "y": 362.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 773.1666666666667,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "SV",
+          "x": 1097,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "Lebensversicherung",
+          "x": 1097,
+          "y": 362.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV ö. K.",
+          "x": 840.6666666666667,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "SV Gebäude-",
+          "x": 992.5,
+          "y": 348.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "versicherung",
+          "x": 992.5,
+          "y": 362.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 182.5,
+          "y": 50.609836065573745,
+          "alpha": 1
+        },
+        {
+          "text": "STADT+KREISSPARKASSE",
+          "x": 182.5,
+          "y": 64.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "PFORZHEIM ENZKREIS",
+          "x": 182.5,
+          "y": 78.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "CALW",
+          "x": 182.5,
+          "y": 92.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 56,
+          "y": 50.609836065573745,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Ulm",
+          "x": 56,
+          "y": 64.60983606557375,
+          "alpha": 1
+        },
+        {
+          "text": "32 Kreise",
+          "x": 370.3333333333333,
+          "y": 13.609836065573774,
+          "alpha": 1
+        },
+        {
+          "text": "49 Sparkassen",
+          "x": 736.6666666666667,
+          "y": 99.60983606557377,
+          "alpha": 1
+        },
+        {
+          "text": "126 Städte",
+          "x": 1155.3333333333335,
+          "y": 13.609836065573774,
+          "alpha": 1
+        },
+        {
+          "text": "287 Weitere Kommunen",
+          "x": 632,
+          "y": 137.60983606557377,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 1264,
+        "height": 418,
+        "foot": 0,
+        "narrow": false
+      }
+    },
+    {
+      "kind": "GATE_SVWL",
+      "project": "Desktop",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 632,
+            "y": 209,
+            "degree": 92,
+            "name": {
+              "left": 663,
+              "top": 202,
+              "right": 699,
+              "bottom": 216,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "left"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 665,
+          "y": 209,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 591.9931322108455,
+          "y": 377.49612893441304,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 591.9931322108455,
+          "y": 390.99612893441304,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Paderborn-",
+          "x": 650.8755452941872,
+          "y": 10.340725292291012,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 650.8755452941872,
+          "y": 24.340725292291012,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 650.8755452941872,
+          "y": 37.84072529229101,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Witten",
+          "x": 735.4435014770565,
+          "y": 38.08442279859773,
+          "alpha": 1
+        },
+        {
+          "text": "1,51 %",
+          "x": 735.4435014770565,
+          "y": 51.58442279859773,
+          "alpha": 1
+        },
+        {
+          "text": "Stadtsparkasse Rheine",
+          "x": 820.3564316199108,
+          "y": 86.91910214150604,
+          "alpha": 1
+        },
+        {
+          "text": "0,76 %",
+          "x": 820.3564316199108,
+          "y": 100.41910214150604,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 662.8187744287969,
+          "y": 344.99971732752863,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 565.533251788198,
+          "y": 15.484503966182842,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Paderborn-",
+          "x": 565.533251788198,
+          "y": 29.484503966182842,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 565.533251788198,
+          "y": 43.48450396618284,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassenstützungsfonds",
+          "x": 684.4594389819156,
+          "y": 376.58590703007746,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 565.7308263737441,
+          "y": 288.8452893428589,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband Sparkasse",
+          "x": 352.2315931232869,
+          "y": 150.82083392131074,
+          "alpha": 1
+        },
+        {
+          "text": "an Volme und Ruhr",
+          "x": 352.2315931232869,
+          "y": 164.82083392131074,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 334.6458078873012,
+          "y": 190.28311555349222,
+          "alpha": 1
+        },
+        {
+          "text": "Kreissparkasse",
+          "x": 334.6458078873012,
+          "y": 204.28311555349222,
+          "alpha": 1
+        },
+        {
+          "text": "Halle-Wiedenbrück",
+          "x": 334.6458078873012,
+          "y": 218.28311555349222,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband Sparkasse",
+          "x": 388.2429578731829,
+          "y": 115.96054459934507,
+          "alpha": 1
+        },
+        {
+          "text": "Burbach-Neunkirchen",
+          "x": 388.2429578731829,
+          "y": 129.96054459934507,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse an der Lippe",
+          "x": 853.298655759767,
+          "y": 115.95497757635863,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 903.9211405777255,
+          "y": 140.98441801955505,
+          "alpha": 1
+        },
+        {
+          "text": "Bergkamen-Bönen",
+          "x": 903.9211405777255,
+          "y": 154.98441801955505,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Gütersloh-",
+          "x": 927.56368303982,
+          "y": 184.83886596860611,
+          "alpha": 1
+        },
+        {
+          "text": "Rietberg-Versmold",
+          "x": 927.56368303982,
+          "y": 198.83886596860611,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Iserlohn",
+          "x": 922.6688033311566,
+          "y": 241.08940124386177,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 892.8915511720214,
+          "y": 274.2244055608768,
+          "alpha": 1
+        },
+        {
+          "text": "Minden-Lübbecke",
+          "x": 892.8915511720214,
+          "y": 288.2244055608768,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Vest",
+          "x": 814.7155182882705,
+          "y": 336.97697802399756,
+          "alpha": 1
+        },
+        {
+          "text": "Recklinghausen",
+          "x": 814.7155182882705,
+          "y": 350.97697802399756,
+          "alpha": 1
+        },
+        {
+          "text": "Stadt Bielefeld",
+          "x": 492.34487379696304,
+          "y": 360.9894130976133,
+          "alpha": 1
+        },
+        {
+          "text": "Stadt Gelsenkirchen",
+          "x": 423.4828213180714,
+          "y": 315.7157563213568,
+          "alpha": 1
+        },
+        {
+          "text": "Stadt Hattingen",
+          "x": 380.6951150527942,
+          "y": 289.3722636163892,
+          "alpha": 1
+        },
+        {
+          "text": "Stadt Rahden",
+          "x": 347.0613926747286,
+          "y": 252.28459827879877,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 1264,
+        "height": 418,
+        "foot": 0,
+        "narrow": false
+      }
+    },
+    {
+      "kind": "GATE_SVN",
+      "project": "Desktop",
+      "count": 65,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svn",
+          "at": {
+            "x": 632,
+            "y": 209,
+            "degree": 64,
+            "name": {
+              "left": 663,
+              "top": 202,
+              "right": 691,
+              "bottom": 216,
+              "lines": [
+                "SVN"
+              ],
+              "rows": [],
+              "align": "left"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVN",
+          "x": 665,
+          "y": 209,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 575.2856666731126,
+          "y": 377.8943214066294,
+          "alpha": 1
+        },
+        {
+          "text": "14,43 %",
+          "x": 575.2856666731126,
+          "y": 391.3943214066294,
+          "alpha": 1
+        },
+        {
+          "text": "Kreissparkasse Diepholz",
+          "x": 481.1927414396973,
+          "y": 74.3240689853886,
+          "alpha": 1
+        },
+        {
+          "text": "3,72 %",
+          "x": 481.1927414396973,
+          "y": 87.8240689853886,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Hameln-",
+          "x": 581.963960836889,
+          "y": 12.411499237053391,
+          "alpha": 1
+        },
+        {
+          "text": "Weserbergland",
+          "x": 581.963960836889,
+          "y": 26.41149923705339,
+          "alpha": 1
+        },
+        {
+          "text": "2,77 %",
+          "x": 581.963960836889,
+          "y": 39.91149923705339,
+          "alpha": 1
+        },
+        {
+          "text": "Weser-Elbe Sparkasse",
+          "x": 647.0514193053887,
+          "y": 24.86521178463923,
+          "alpha": 1
+        },
+        {
+          "text": "1,81 %",
+          "x": 647.0514193053887,
+          "y": 38.36521178463923,
+          "alpha": 1
+        },
+        {
+          "text": "Kreissparkasse Walsrode",
+          "x": 839.1507731149906,
+          "y": 95.12713990739687,
+          "alpha": 1
+        },
+        {
+          "text": "1,10 %",
+          "x": 839.1507731149906,
+          "y": 108.62713990739687,
+          "alpha": 1
+        },
+        {
+          "text": "Stadtsparkasse",
+          "x": 903.9211405777255,
+          "y": 134.48441801955505,
+          "alpha": 1
+        },
+        {
+          "text": "Barsinghausen",
+          "x": 903.9211405777255,
+          "y": 148.48441801955505,
+          "alpha": 1
+        },
+        {
+          "text": "0,35 %",
+          "x": 903.9211405777255,
+          "y": 161.98441801955505,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 675.1028933284342,
+          "y": 343.83968426903834,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband Nienburg",
+          "x": 438.39606878695065,
+          "y": 191.47930071028742,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassenstützungsfonds",
+          "x": 689.8209977945269,
+          "y": 375.84295929082714,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 571.6560416761597,
+          "y": 325.2806490610286,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 394.29242594993457,
+          "y": 292.19906040477684,
+          "alpha": 1
+        },
+        {
+          "text": "Hameln-Weserbergland",
+          "x": 394.29242594993457,
+          "y": 306.19906040477684,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 419.09109933073375,
+          "y": 103.9183617371808,
+          "alpha": 1
+        },
+        {
+          "text": "Weser-Elbe",
+          "x": 419.09109933073375,
+          "y": 117.9183617371808,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 466.78810474895306,
+          "y": 325.86951746476524,
+          "alpha": 1
+        },
+        {
+          "text": "Aurich-Norden",
+          "x": 466.78810474895306,
+          "y": 339.86951746476524,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband Lüneburg",
+          "x": 341.1474055871225,
+          "y": 240.6601258235774,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 348.0908061606394,
+          "y": 157.01978218006107,
+          "alpha": 1
+        },
+        {
+          "text": "Rotenburg Osterholz",
+          "x": 348.0908061606394,
+          "y": 171.01978218006107,
+          "alpha": 1
+        },
+        {
+          "text": "Kreissparkasse Soltau",
+          "x": 853.0509873179141,
+          "y": 184.81503445684638,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Duderstadt",
+          "x": 928.4788568592755,
+          "y": 221.47276409248352,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Emden",
+          "x": 821.3279717537871,
+          "y": 260.06169562591856,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Lüneburg",
+          "x": 885.8466155674835,
+          "y": 287.3263236582224,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Wilhelmshaven",
+          "x": 816.121946360901,
+          "y": 326.23585209358487,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 1264,
+        "height": 418,
+        "foot": 0,
+        "narrow": false
+      }
+    },
+    {
+      "kind": "NEAR_OPEN",
+      "project": "Desktop",
+      "bad": [],
+      "missing": [],
+      "actual": 513,
+      "strokes": 513,
+      "targets": [
+        {
+          "id": "svbw-lbbw",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "sparkasse-pforzheim-calw-mitglied-svbw",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-lbs-sued",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-mitglied-dsgv-ev",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-mitglied-dsgv-oek",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-sv-gebaeude",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-sv-leben",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "zv-sparkasse-pforzheim-calw-mitglied-svbw",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "svbw-sparkassenstuetzungsfonds",
+          "robust": true,
+          "along": true
+        },
+        {
+          "id": "zv-sparkasse-ulm-mitglied-svbw",
+          "robust": true,
+          "along": true
+        }
+      ],
+      "quotes": 10,
+      "starCount": 503
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "gemeinde-weisweil",
+      "relationId": "gemeinde-weisweil-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "audit": {
+        "oldExact": 15,
+        "oldRobust": 2,
+        "moved": 0,
+        "movedRobust": 0,
+        "allowedWeak": [],
+        "missing": [],
+        "degraded": [],
+        "newlyWholeHidden": []
+      },
+      "centerHit": true,
+      "box": {
+        "left": 521.5,
+        "right": 598.5,
+        "top": 242.9999999999991,
+        "bottom": 256.9999999999991,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "gemeinde-weisweil-mitglied-svbw",
+          "source": "gemeinde-weisweil",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Gemeinde Weisweil → SVBW · Mitgliedschaft",
+          "recorded": "gemeinde-weisweil-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "gemeinde-ittlingen",
+      "relationId": "gemeinde-ittlingen-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "audit": {
+        "oldExact": 47,
+        "oldRobust": 29,
+        "moved": 0,
+        "movedRobust": 0,
+        "allowedWeak": [],
+        "missing": [],
+        "degraded": [],
+        "newlyWholeHidden": []
+      },
+      "centerHit": true,
+      "box": {
+        "left": 955,
+        "top": 295,
+        "right": 957,
+        "bottom": 297
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "kreissparkasse-esslingen-nuertingen",
+      "relationId": "kreissparkasse-esslingen-nuertingen-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 433,
+        "top": 316,
+        "right": 435,
+        "bottom": 318
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-radolfzell-am-bodensee",
+      "relationId": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "audit": {
+        "oldExact": 56,
+        "oldRobust": 11,
+        "moved": 0,
+        "movedRobust": 0,
+        "allowedWeak": [],
+        "missing": [],
+        "degraded": [],
+        "newlyWholeHidden": []
+      },
+      "centerHit": true,
+      "box": {
+        "left": 680.5000000000018,
+        "right": 757.5000000000018,
+        "top": 236,
+        "bottom": 250,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+          "source": "stadt-radolfzell-am-bodensee",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt Radolfzell am Bodensee → SVBW · Mitgliedschaft",
+          "recorded": "stadt-radolfzell-am-bodensee-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "zv-sparkasse-pforzheim-calw",
+      "relationId": "zv-sparkasse-pforzheim-calw-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 851,
+        "top": 315,
+        "right": 853,
+        "bottom": 317
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "zv-sparkasse-ulm",
+      "relationId": "zv-sparkasse-ulm-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 910,
+        "top": 314,
+        "right": 912,
+        "bottom": 316
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-mannheim",
+      "relationId": "stadt-mannheim-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 307,
+        "top": 302,
+        "right": 309,
+        "bottom": 304
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "lbbw",
+      "relationId": "svbw-lbbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 608,
+        "top": 242.99999999999977,
+        "right": 656,
+        "bottom": 255.99999999999977,
+        "lines": [
+          "LBBW"
+        ],
+        "rows": [
+          {
+            "text": "40,53 %",
+            "line": {
+              "id": "svbw-lbbw",
+              "source": "svbw",
+              "target": "lbbw",
+              "kind": "Kapitalbeteiligung",
+              "style": "recorded",
+              "value": "40,53 %",
+              "name": "SVBW → LBBW · Trägerschaft und Kapitalbeteiligung · 40,53 %",
+              "recorded": "svbw-lbbw",
+              "share": 40.53
+            }
+          }
+        ],
+        "align": "center"
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-st-blasien",
+      "relationId": "stadt-st-blasien-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "marker": "Mitgliedschaft",
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "audit": {
+        "oldExact": 54,
+        "oldRobust": 24,
+        "moved": 0,
+        "movedRobust": 0,
+        "allowedWeak": [],
+        "missing": [],
+        "degraded": [],
+        "newlyWholeHidden": []
+      },
+      "centerHit": true,
+      "box": {
+        "left": 593.5,
+        "right": 670.5,
+        "top": 246,
+        "bottom": 260,
+        "text": "Mitgliedschaft",
+        "line": {
+          "id": "stadt-st-blasien-mitglied-svbw",
+          "source": "stadt-st-blasien",
+          "target": "svbw",
+          "kind": "Mitgliedschaft",
+          "style": "recorded",
+          "name": "Stadt St. Blasien → SVBW · Mitgliedschaft",
+          "recorded": "stadt-st-blasien-mitglied-svbw",
+          "share": null
+        },
+        "marker": true
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-schopfheim",
+      "relationId": "stadt-schopfheim-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "centerHit": true,
+      "box": {
+        "left": 307,
+        "top": 296,
+        "right": 309,
+        "bottom": 298
+      },
+      "zoom": 88.94255820020673
+    },
+    {
+      "kind": "NEAR_FINAL",
+      "project": "Desktop",
+      "phase": "center-max",
+      "accepted": true,
+      "id": "stadt-staufen-im-breisgau",
+      "relationId": "stadt-staufen-im-breisgau-mitglied-svbw",
+      "robust": true,
+      "along": true,
+      "markerPaint": true,
+      "symbol": true,
+      "name": true,
+      "audit": {
+        "oldExact": 44,
+        "oldRobust": 15,
+        "moved": 0,
+        "movedRobust": 0,
+        "allowedWeak": [],
+        "missing": [],
+        "degraded": [],
+        "newlyWholeHidden": []
+      },
+      "centerHit": true,
+      "box": {
+        "left": 307,
+        "top": 309,
+        "right": 309,
+        "bottom": 311
+      },
+      "zoom": 88.94255820020673
+    }
+  ],
+  "errors": [
+    "2026-12-30T08:17:07.8120010Z   2 skipped",
+    "2026-12-30T08:17:07.8120384Z   3 passed (16.6s)",
+    "2026-12-30T08:17:14.9909801Z   1 passed (6.5s)",
+    "2026-12-30T08:17:22.3634911Z   ✘   1 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: gemeinde-weisweil (5.4s)",
+    "2026-12-30T08:17:28.4557629Z   ✘   2 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: gemeinde-ittlingen (5.4s)",
+    "2026-12-30T08:17:34.5806657Z   ✘   3 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: kreissparkasse-esslingen-nuertingen (5.4s)",
+    "2026-12-30T08:17:40.6862018Z   ✘   4 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: stadt-radolfzell-am-bodensee (5.4s)",
+    "2026-12-30T08:17:46.9265448Z   ✘   5 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: zv-sparkasse-pforzheim-calw (5.5s)",
+    "2026-12-30T08:17:53.0423037Z   ✘   6 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: zv-sparkasse-ulm (5.4s)",
+    "2026-12-30T08:17:59.1884183Z   ✘   7 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: stadt-mannheim (5.4s)",
+    "2026-12-30T08:18:05.1905425Z   ✘   8 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: lbbw (5.3s)",
+    "2026-12-30T08:18:11.4211498Z   ✘   9 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: stadt-st-blasien (5.5s)",
+    "2026-12-30T08:18:17.5831363Z   ✘  10 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: stadt-schopfheim (5.4s)",
+    "2026-12-30T08:18:23.7884376Z   ✘  11 [Desktop] › tests/cloud-near-final.spec.ts:143:3 › Sternwolken tatsächlicher Nah-Griff: stadt-staufen-im-breisgau (5.5s)",
+    "2026-12-30T08:18:23.8066974Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8075545Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8081105Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8085861Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8093506Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8098459Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8103305Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8107738Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8112319Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8117524Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8123048Z     Error: touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.",
+    "2026-12-30T08:18:23.8128388Z   11 failed"
+  ]
+}

@@ -320,7 +320,9 @@ for (const id of [
       }
     }
     expect(accepted).toBeTruthy();
-    await page.touchscreen.tap(accepted!.x, accepted!.y);
+    if (test.info().project.name === "Desktop")
+      await page.mouse.click(accepted!.x, accepted!.y);
+    else await page.touchscreen.tap(accepted!.x, accepted!.y);
     const dialog = page.getByRole("dialog");
     await expect(dialog).toContainText(relation.kind);
     await expect(dialog).toContainText(
