@@ -9,7 +9,7 @@ import {
 } from "./tests/representative-seal.ts";
 import { representativeManifest } from "./tests/representative-manifest.ts";
 
-// The full old corpus remains available without changing its assertions or list.
+// The full corpus remains available for diagnostics; historical lists are archived.
 // A single deterministic manifest is prepared before representative test discovery.
 const representative = process.env.ATLAS_REPRESENTATIVE === "1";
 if (representative && process.env.ATLAS_ALL_NETS === "1")
