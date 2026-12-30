@@ -1,0 +1,85 @@
+name: QA 216 einzige native Saarbrücken Punktdiagnose
+on:
+  push:
+    branches: [dot/qa-216-saar-dissolve-diagnostic]
+permissions:
+  contents: read
+env:
+  ATLAS_REST_ONLY: "1"
+  ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+jobs:
+  mobil:
+    name: Saarbrücken Mobil Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check tests/all-nets.tsx tests/saar-dissolve-diagnostic.spec.ts
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Exakten Kartenstand und unveränderten Vollbestand ec99 verifizieren
+        run: |
+          git fetch --depth=1 origin 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          git diff --exit-code 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK)process.exit(1)'
+      - run: pnpm typecheck
+      - name: Nur zwei tatsächliche Schrittweiten, kein Retry
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/saar-results.json
+        run: pnpm exec playwright test saar-dissolve-diagnostic.spec --project=Mobil --workers=1 --retries=0 --reporter=list,json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: saar-native-mobil
+          path: |
+            ${{ runner.temp }}/saar-results.json
+            test-results/
+          if-no-files-found: warn
+  iphone:
+    name: Saarbrücken iPhone WebKit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check tests/all-nets.tsx tests/saar-dissolve-diagnostic.spec.ts
+      - run: node scripts/check-playwright-image.ts
+      - name: Exakten Kartenstand und unveränderten Vollbestand ec99 verifizieren
+        run: |
+          git fetch --depth=1 origin 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          git diff --exit-code 1a56eaed5ecd8679e56e8c0a0492ac47002e50e9 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK)process.exit(1)'
+      - run: pnpm typecheck
+      - name: Nur zwei tatsächliche Schrittweiten, kein Retry
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/saar-results.json
+        run: pnpm exec playwright test saar-dissolve-diagnostic.spec --project=iPhone --workers=1 --retries=0 --reporter=list,json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: saar-native-iphone
+          path: |
+            ${{ runner.temp }}/saar-results.json
+            test-results/
+          if-no-files-found: warn

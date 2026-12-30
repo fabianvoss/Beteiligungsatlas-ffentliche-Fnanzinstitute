@@ -2104,6 +2104,246 @@ async function open({ width, height, count, graphDigest }: Survey) {
       zoomed = () => {};
       return { wrong, apart };
     },
+    /** Isolated native evidence for the known empty-raster Saarbrücken
+     * focus, using exactly the original dissolve/reopen sequence. */
+    dissolvedSaarProof(step: number) {
+      const id = "sparkasse-saarbruecken",
+        target = "buergschaftsbank-saarland",
+        foot = 103;
+      if (
+        width !== 393 ||
+        height !== 538 ||
+        count !== undefined ||
+        graphDigest !==
+          "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" ||
+        (step !== 1.05 && step !== 1.5)
+      )
+        throw Error("not the exact measured Saar mobile case");
+      const { net } = sightNets(id, [])!.assets;
+      const { steps } = net.lines.find(
+        (line) => line.source === id && line.target === target,
+      )!;
+      if (
+        !steps ||
+        !same(
+          steps.map((s) => s.id),
+          [
+            "sparkasse-saarbruecken-svsaar",
+            "svsaar-buergschaftsbank-saarland",
+            "svsaar-saarlb",
+            "saarlb-sikb",
+            "sikb-buergschaftsbank-saarland",
+            "svsaar-sparkassen-srv",
+            "sparkassen-srv-srv-beteiligungs-gmbh",
+            "srv-beteiligungs-gmbh-srv-kg",
+            "srv-kg-saarlb",
+          ],
+        )
+      )
+        throw Error("Saar route differs from exact ordered manifest");
+      const own = calculatedLines(net);
+      const way = { lines: stepLines(steps), foot };
+      const members = [...new Set(steps.flatMap((s) => [s.from, s.to]))];
+      const chosen = { recorded, focus: id, own, calculated: true, way };
+      let focus: string | undefined = id;
+      zoomed = (next) => {
+        focus = next;
+        picture.show(next ? chosen : { recorded, own: [] }, "here");
+      };
+      const middle = { x: width / 2, y: height / 2 };
+      const top = above.getContext("2d")!;
+      const clear = top.clearRect,
+        draw = top.drawImage;
+      const tiles = new Map<
+        CanvasImageSource,
+        { kind: string; symbol: boolean }
+      >();
+      for (const [kind, img] of sprites.stars)
+        tiles.set(img, { kind, symbol: false });
+      for (const [kind, img] of sprites.symbols)
+        tiles.set(img, { kind, symbol: true });
+      type Tile = {
+        kind: string;
+        symbol: boolean;
+        x: number;
+        y: number;
+        diameter: number;
+        alpha: number;
+      };
+      let draws: Tile[] = [];
+      const witness = (action: () => void) => {
+        draws = [];
+        top.clearRect = function (...args: [number, number, number, number]) {
+          draws = [];
+          Reflect.apply(clear, this, args);
+        };
+        top.drawImage = function (
+          this: CanvasRenderingContext2D,
+          ...args: unknown[]
+        ) {
+          const tile = tiles.get(args[0] as CanvasImageSource);
+          if (tile && args.length === 5) {
+            const [, x, y, w, h] = args as [
+              CanvasImageSource,
+              number,
+              number,
+              number,
+              number,
+            ];
+            draws.push({
+              ...tile,
+              x: x + w / 2,
+              y: y + h / 2,
+              diameter: w,
+              alpha: this.globalAlpha,
+            });
+          }
+          Reflect.apply(draw, this, args);
+        } as typeof top.drawImage;
+        try {
+          action();
+        } finally {
+          Object.assign(top, { clearRect: clear, drawImage: draw });
+        }
+      };
+      const identify = (h: ReturnType<Picture["hit"]>) =>
+        !h ? null : "institution" in h ? h.institution : "line:" + h.line.id;
+      const cases: unknown[] = [];
+      const wrong: string[] = [];
+      let apart = 0;
+      try {
+        for (const member of members) {
+          rest(() => picture.show(chosen, "home"));
+          focus = id;
+          let outSteps = 0;
+          witness(() => {
+            for (; outSteps < 30 && focus; outSteps++)
+              rest(() => picture.move(0.8, middle));
+          });
+          if (focus) {
+            wrong.push("löst sich nicht auf");
+            break;
+          }
+          const star = starOf(member);
+          const selection = starOf(id);
+          const f = (picture as unknown as { last: Frame }).last;
+          const p = picture.look(id)!;
+          const raw = { x: p.x, y: p.y };
+          const rounded = { x: Math.round(p.x), y: Math.round(p.y) };
+          const item = f.items.find((n) => n.id === id);
+          const kind = f.institutions.get(id)!.kind;
+          const tile = draws.find(
+            (d) =>
+              d.kind === kind &&
+              !d.symbol &&
+              d.alpha > 0.3 &&
+              gap(d, raw) < 1e-6,
+          );
+          const inBounds =
+            rounded.x >= 0 &&
+            rounded.x < width &&
+            rounded.y >= 0 &&
+            rounded.y < height - f.screen.foot;
+          const pixel = inBounds
+            ? [...top.getImageData(rounded.x, rounded.y, 1, 1).data]
+            : [];
+          const hits = [
+            identify(picture.hit(raw)),
+            identify(picture.hit(rounded)),
+            identify(hitReference(f, raw)),
+            identify(hitReference(f, rounded)),
+          ];
+          const measured =
+            !!item &&
+            !f.symbols.has(item) &&
+            !!tile &&
+            inBounds &&
+            pixel[3] > 0 &&
+            f.active === false &&
+            f.shown.focus === undefined &&
+            f.selection?.id === id &&
+            hits.every((h) => h === id);
+          const gridBefore = {
+            member: star.length,
+            selection: selection.length,
+          };
+          const legacyWrong =
+            !star.length || !selection.length
+              ? short.get(member)! + " ist unsichtbar"
+              : undefined;
+          // No other raster points, member choices, or closeness thresholds change.
+          const fallback = member === id && !star.length && measured;
+          const focusFallback = !selection.length && measured;
+          const memberPoints = fallback ? [rounded] : star;
+          const selectionPoints = focusFallback ? [rounded] : selection;
+          const evidence = {
+            member,
+            outSteps,
+            zoom: picture.place().zoom,
+            gridBefore,
+            legacyWrong,
+            raw,
+            rounded,
+            kind,
+            tile,
+            pixel,
+            hits,
+            inBounds,
+            measured,
+            active: f.active,
+            shownFocus: f.shown.focus ?? null,
+            retainedFocus: f.selection?.id ?? null,
+            memberFallback: fallback,
+            focusFallback,
+          };
+          if (!memberPoints.length || !selectionPoints.length) {
+            wrong.push(short.get(member)! + " ist unsichtbar");
+            cases.push({ ...evidence, unreached: true });
+            continue;
+          }
+          const close = memberPoints.some((a) =>
+            selectionPoints.some((b) => gap(a, b) < 30),
+          );
+          if (member !== id && close) {
+            cases.push({ ...evidence, close });
+            continue;
+          }
+          apart++;
+          const whole = () => {
+            const shown = new Map(scene.institutions.map((n) => [n.id, n]));
+            return (
+              !!focus && members.every((m) => shown.get(m)?.pale === false)
+            );
+          };
+          let turns = 0;
+          for (; turns < 60 && !whole(); turns++)
+            rest(() => picture.move(step, memberPoints[0]));
+          const failed = member === id ? !whole() : !!focus;
+          if (failed) wrong.push(short.get(member)!);
+          cases.push({
+            ...evidence,
+            close,
+            probe: memberPoints[0],
+            turns,
+            focusAfter: focus ?? null,
+            whole: whole(),
+            failed,
+          });
+        }
+      } finally {
+        zoomed = () => {};
+      }
+      return {
+        id,
+        target,
+        step,
+        members,
+        ordered: steps.map((s) => s.id),
+        wrong,
+        apart,
+        cases,
+      };
+    },
     /**
      * Opens the first way of each of these institutions, or its net, comes
      * closer and goes to another net. Tells where coming back shows anything
