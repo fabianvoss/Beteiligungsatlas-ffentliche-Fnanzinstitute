@@ -4,6 +4,7 @@
 // zooming nor moving the picture rearranges anything.
 import type { Graph, Institution } from "./atlas.ts";
 import {
+  detail,
   isUpright,
   Journey,
   middleOf,
@@ -61,7 +62,9 @@ import {
   type Ground,
   type Memory,
   type Want,
+  type WayOpening,
 } from "./texts.ts";
+import { acceptOpening, provesDeferredName } from "./way-opening.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -78,7 +81,29 @@ export type Place = Point & {
 /** Of what selection, for around another one they stand elsewhere. */
 type Texts = Memory & { of: string };
 /** What a picture is put together from that differs from one to the next. */
+type FrameContext = Pick<
+  Frame,
+  "shown" | "selection" | "lanes" | "screen" | "sky"
+>;
+type Composed = {
+  frame: Frame;
+  memory: Memory;
+  textBlockedOwn?: ReadonlySet<string>;
+  deferrableOwn?: ReadonlySet<string>;
+};
+type AcceptedOpening = {
+  camera: Camera;
+  mode: Extract<WayOpening, { kind: "symbols-first" }>;
+  memory: Memory;
+};
+type PreparedWay = {
+  selection: Selection;
+  lanes: Frame["lanes"];
+  accepted?: AcceptedOpening;
+};
 type View = {
+  context?: FrameContext;
+  wayOpening?: WayOpening;
   camera: Readonly<Camera>;
   /** Whether that is anywhere but where it opened. */
   away: boolean;
@@ -110,7 +135,12 @@ type Report = {
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** What is selected, with all lines that are its own. */
 const contentOf = (active?: Selection) =>
-  [active?.id, wording(active?.own), wording(active?.way?.lines)].join(" ");
+  [
+    active?.id,
+    wording(active?.own),
+    wording(active?.way?.lines),
+    ...(active?.way?.destination ? [active.way.destination] : []),
+  ].join(" ");
 /** Before any text has stood anywhere. */
 const nowhere: Memory = { sides: new Map(), slots: new Map() };
 
@@ -135,6 +165,7 @@ export class Picture {
   private lanes: Frame["lanes"] = new Map();
   private aim: Aim = "home";
   private selection?: Selection;
+  private acceptedWayOpening?: AcceptedOpening;
   /** Where the texts stand in the last picture. */
   private memory: Memory = nowhere;
   private last?: Frame;
@@ -209,6 +240,7 @@ export class Picture {
   private remeasure = () => {
     if (this.gone) return;
     if (this.text.remeasure()) {
+      this.acceptedWayOpening = undefined;
       this.skies.forget();
       this.nets.forget();
       if (this.width) {
@@ -238,8 +270,11 @@ export class Picture {
     top = this.top,
   ) {
     if (!width || !height) return;
-    if (width !== this.width || height !== this.height)
-      this.viewOpening = undefined;
+    if (width !== this.width || height !== this.height || foot !== this.foot) {
+      this.acceptedWayOpening = undefined;
+      if (width !== this.width || height !== this.height)
+        this.viewOpening = undefined;
+    }
     const raised = this.top - top;
     this.top = top;
     const before = this.width ? this.terrain : undefined;
@@ -362,7 +397,22 @@ export class Picture {
       shown.recorded === this.shown.recorded &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
-          wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
+          wording(shown.way?.lines) === wording(this.selection!.way?.lines) &&
+          shown.way?.destination === this.selection!.way?.destination));
+    const prepared =
+      !known &&
+      aim === "opening" &&
+      this.width &&
+      !this.held &&
+      shown.focus &&
+      shown.way?.destination
+        ? this.prepareWayOpening(shown, {
+            ...this.screen,
+            foot: shown.way.foot,
+          })
+        : undefined;
+    if (!known || (shown.way && shown.way.foot !== this.foot))
+      this.acceptedWayOpening = prepared?.accepted;
     this.shown = shown;
     this.aim = aim;
     const { screen } = this;
@@ -401,7 +451,7 @@ export class Picture {
     if (left && aim === "home") return this.flyHome();
     if (shown.focus) this.journey.choose();
     else if (left) this.journey.giveUp();
-    this.rebuild();
+    this.rebuild(undefined, prepared);
     if (aim === "home" && !shown.focus) {
       this.tween = undefined;
       this.flyHome();
@@ -421,6 +471,80 @@ export class Picture {
     if (this.tween) this.tween.start = performance.now();
     this.draw();
   }
+  /** A true user opening: the candidate context and camera stay local until
+   * the original Board and (only if needed) one alternative have been tested. */
+  private prepareWayOpening(shown: Shown, screen: Screen): PreparedWay {
+    const { focus: id, way, own, recorded, foot = 0 } = shown;
+    const selection = this.nets.around(
+      { id: id!, own, foot, way: way!.lines, wayDestination: way!.destination },
+      recorded,
+      this.sky,
+      screen,
+    );
+    const lanes = lanesOf(recorded, selection.lines);
+    const prepared: PreparedWay = { selection, lanes };
+    const destination = selection.way?.destination;
+    if (
+      !destination ||
+      destination === id ||
+      !selection.way?.sides.has(destination)
+    )
+      return prepared;
+    const context: FrameContext = {
+      shown,
+      selection,
+      lanes,
+      screen,
+      sky: this.sky,
+    };
+    const camera = detail({ ...this.terrain, net: selection, screen });
+    const view: View = {
+      context,
+      camera,
+      active: selection,
+      away: false,
+      focusing: 1,
+      memory: nowhere,
+    };
+    const baseline = this.compose({
+      ...view,
+      wayOpening: { kind: "inspect", destination },
+    });
+    if (!baseline.textBlockedOwn?.size) return prepared;
+    const mode: AcceptedOpening["mode"] = {
+      kind: "symbols-first",
+      destination,
+      priorNamed: new Set(
+        [...baseline.frame.labels.keys()].map((item) => item.id),
+      ),
+    };
+    const alternative = this.compose({ ...view, wayOpening: mode });
+    const deferred = acceptOpening(baseline, alternative, destination);
+    if (!deferred) return prepared;
+    if (deferred.length) {
+      // Only a single demonstrably geometry-blocked name can be deferred by
+      // this bounded correction. The actual pan center is part of the net's
+      // extent, and zoom 2*k0 is within the existing Journey limit (>=2.4*k0).
+      if (deferred.length !== 1) return prepared;
+      const at = selection.net.get(deferred[0])!;
+      const origin = this.sky.places.get(selection.id)!;
+      const near = {
+        x: origin.x + at.x / selection.k0,
+        y: origin.y + at.y / selection.k0,
+        k: selection.k0 * 2,
+      };
+      const close = this.compose({
+        ...view,
+        camera: near,
+        away: true,
+        memory: alternative.memory,
+      });
+      if (!provesDeferredName(baseline.frame, close.frame, deferred[0]))
+        return prepared;
+    }
+    prepared.accepted = { camera, mode, memory: nowhere };
+    return prepared;
+  }
   private glide() {
     if (!still() && this.last)
       this.tween = { from: this.last.positions, start: performance.now() };
@@ -434,7 +558,13 @@ export class Picture {
     }
     return this.journey.reopenCloud(before, this.terrain, at);
   }
-  private rebuild(retainOrdinary?: Selection) {
+  private rebuild(retainOrdinary?: Selection, prepared?: PreparedWay) {
+    if (prepared) {
+      this.selection = prepared.selection;
+      this.memory = { ...this.memory, slots: new Map() };
+      this.lanes = prepared.lanes;
+      return;
+    }
     this.select(retainOrdinary);
     if (retainOrdinary && this.selection === retainOrdinary) return;
     this.memory = { ...this.memory, slots: new Map() };
@@ -454,7 +584,14 @@ export class Picture {
     const { own, way } = shown.focus ? shown : selection!;
     const left = !shown.focus;
     this.selection = this.nets.around(
-      { id, own, foot, way: way?.lines, left },
+      {
+        id,
+        own,
+        foot,
+        way: way?.lines,
+        wayDestination: way?.destination,
+        left,
+      },
       recorded,
       this.sky,
       this.screen,
@@ -462,8 +599,12 @@ export class Picture {
     );
   }
 
-  private rowsAt(id: string, lines: readonly Line[] = []): Row[] {
-    return !lines.length && this.lone(id)
+  private rowsAt(
+    id: string,
+    lines: readonly Line[] = [],
+    context?: FrameContext,
+  ): Row[] {
+    return !lines.length && (context ? lone(id, context) : this.lone(id))
       ? loneNote.map((text) => ({ text }))
       : lines.flatMap(rowsOf);
   }
@@ -479,6 +620,7 @@ export class Picture {
     if (!this.width) return;
     this.delayedCloud = undefined;
     this.viewOpening = undefined;
+    this.acceptedWayOpening = undefined;
     this.tell(this.journey.zoom(this.terrain, factor, from, to));
     this.draw();
   }
@@ -487,6 +629,7 @@ export class Picture {
     if (!this.width) return;
     this.delayedCloud = undefined;
     this.viewOpening = undefined;
+    this.acceptedWayOpening = undefined;
     const now = performance.now();
     this.tell(this.journey.glide(this.terrain, factor, on, now));
     this.draw();
@@ -617,14 +760,24 @@ export class Picture {
         this.settleTexts(texts);
       }
     }
+    const accepted = this.acceptedWayOpening;
+    const atOpening =
+      accepted &&
+      !glide &&
+      !moving &&
+      this.active?.way?.destination === accepted.mode.destination &&
+      journey.view.x === accepted.camera.x &&
+      journey.view.y === accepted.camera.y &&
+      journey.view.k === accepted.camera.k;
     const next = this.compose({
+      ...(atOpening && { wayOpening: accepted.mode }),
       camera: journey.view,
       away: journey.away(terrain),
       active: this.active,
       focusing: journey.focusing,
       glide,
       compactSky: !moving && !this.held && !glide,
-      memory: this.memory,
+      memory: atOpening ? accepted.memory : this.memory,
       goal: {
         sides: this.coming?.sides,
         slots: this.tween?.texts?.slots,
@@ -646,9 +799,18 @@ export class Picture {
    * Where everything stands in a picture, and what gets symbol and name. It only
    * looks: the map stays as it is, also when nobody will see that picture.
    */
-  private compose(view: View): { frame: Frame; memory: Memory } {
+  private compose(view: View): Composed {
     const { camera, active, focusing, glide, memory, goal } = view;
-    const { width, height, mid, screen, sky } = this;
+    const context: FrameContext = view.context ?? {
+      shown: this.shown,
+      selection: this.selection,
+      lanes: this.lanes,
+      screen: this.screen,
+      sky: this.sky,
+    };
+    const { screen, sky, shown, selection } = context;
+    const { width, height, narrow } = screen;
+    const mid = middleOf(screen);
     const small = Math.min(width, height);
 
     const standings = standing({ sky, screen, net: active }, camera);
@@ -727,8 +889,8 @@ export class Picture {
         id === netNames?.id
           ? 1e9
           : netNames && member !== undefined
-            ? 2e6 + member * 1000 + this.sky.degree(id)
-            : this.sky.degree(id) + (netNames ? told : 1) * 1000;
+            ? 2e6 + member * 1000 + sky.degree(id)
+            : sky.degree(id) + (netNames ? told : 1) * 1000;
       items.push({ id, alpha, rank, clear: told, size: 0, ...p });
     }
 
@@ -740,13 +902,13 @@ export class Picture {
       for (const item of items) {
         const d = Math.hypot(item.x - mid.x, item.y - mid.y);
         if (active.way?.sides.has(item.id)) continue;
-        if (item.id !== active.id && d < best && this.sky.degree(item.id) > 1)
+        if (item.id !== active.id && d < best && sky.degree(item.id) > 1)
           [hub, best] = [item, d];
       }
     }
     const shares = new Map<string, Line>();
     if (hub) {
-      for (const line of this.shown.recorded) {
+      for (const line of shown.recorded) {
         const { source, target, value } = line;
         if (source !== hub.id && target !== hub.id) continue;
         const other = source === hub.id ? target : source;
@@ -756,19 +918,26 @@ export class Picture {
       }
       for (const item of items)
         if (item === hub) item.rank = Math.max(item.rank, 9e5);
-        else if (shares.has(item.id))
-          item.rank = 8e5 + this.sky.degree(item.id);
+        else if (shares.has(item.id)) item.rank = 8e5 + sky.degree(item.id);
     }
     // Those of the same rank stay in the order of their ids.
     items.sort((a, b) => b.rank - a.rank);
 
     const cloudPart = morph * (glide?.part ?? 1);
-    const lanes = cloudLanes(active, this.lanes, cloudPart);
-    const open = this.openLines(active, camera, positions, clear, morph, lanes);
-    const grown = this.sky.at(camera.k / this.sky.fit);
+    const lanes = cloudLanes(active, context.lanes, cloudPart);
+    const open = this.openLines(
+      active,
+      camera,
+      positions,
+      clear,
+      morph,
+      lanes,
+      context,
+    );
+    const grown = sky.at(camera.k / sky.fit);
     const wants = netNames
-      ? this.netWants(netNames, items, camera, standings, shares, hub)
-      : this.skyWants(items, camera, grown);
+      ? this.netWants(netNames, items, camera, standings, shares, context, hub)
+      : this.skyWants(items, camera, grown, context);
     const unfolding =
       netNames && !sky.sparse && morph < 1
         ? {
@@ -780,6 +949,7 @@ export class Picture {
               ),
               camera,
               grown,
+              context,
             ),
             part: morph,
           }
@@ -787,11 +957,11 @@ export class Picture {
     const placed = placeTexts(
       wants,
       {
-        screen: this.screen,
-        zoom: camera.k / this.sky.fit,
+        screen,
+        zoom: camera.k / sky.fit,
         nearSky: !active && !glide && camera.k / sky.fit >= sky.near * 0.999,
         compactSky: view.compactSky && !active && !glide,
-        sparse: this.sky.sparse,
+        sparse: sky.sparse,
         open,
         headings:
           active &&
@@ -802,17 +972,18 @@ export class Picture {
             z,
             cloudPart,
             this.text,
-            this.narrow,
+            narrow,
           ),
         net: netNames && { way: !!netNames.way, figures: explore >= 0.5 },
         unfolding,
         goal,
+        wayOpening: view.wayOpening,
       },
       memory,
       this.text,
     );
     const byItem = new Map(items.map((item) => [item.id, item]));
-    const { large, small: usual } = symbolSizes(this.narrow);
+    const { large, small: usual } = symbolSizes(narrow);
     for (const item of items) {
       const { id } = item;
       const { size } = grown.get(id)!;
@@ -827,9 +998,9 @@ export class Picture {
               : // On the way back into the sky they shrink to what they are there.
                 mix(size, usual, morph);
     }
-    const { byId, shown, selection } = this;
+    const { byId } = this;
     const frame: Frame = {
-      screen: this.screen,
+      screen,
       sky,
       institutions: byId,
       shown,
@@ -884,7 +1055,12 @@ export class Picture {
         },
         memory: placed.memory,
       };
-    return { frame, memory: placed.memory };
+    return {
+      frame,
+      memory: placed.memory,
+      ...(placed.textBlockedOwn && { textBlockedOwn: placed.textBlockedOwn }),
+      ...(placed.deferrableOwn && { deferrableOwn: placed.deferrableOwn }),
+    };
   }
 
   /** Who asks for symbol and name in the open sky. */
@@ -892,8 +1068,9 @@ export class Picture {
     items: Item[],
     camera: Camera,
     grown: ReadonlyMap<string, Grown>,
+    context: FrameContext,
   ): Want[] {
-    const { sky, selection } = this;
+    const { sky, selection } = context;
     const zoom = camera.k / sky.fit;
     // The last selection keeps its name while the sky still remembers sides.
     const left =
@@ -911,7 +1088,7 @@ export class Picture {
         degree: sky.degree(id),
         role: id === left ? "left" : undefined,
         name: true,
-        rows: this.rowsAt(id),
+        rows: this.rowsAt(id, [], context),
         promised: side,
         sides: [sky.sides.get(id) ?? 2, ...sides],
       };
@@ -924,9 +1101,13 @@ export class Picture {
     camera: Camera,
     { morph, z, focus }: Standing,
     shares: ReadonlyMap<string, Line>,
+    context: FrameContext,
     hub?: Item,
   ): Want[] {
-    const { sky, narrow } = this;
+    const {
+      sky,
+      screen: { narrow },
+    } = context;
     const { small, large } = symbolSizes(narrow);
     // From afar the sky is stars alone.
     const stars = !sky.sparse && camera.k < sky.fit * 1.3;
@@ -979,6 +1160,7 @@ export class Picture {
                 active.members.has(id)
                   ? active.figures.get(id)
                   : share && [share],
+                context,
               ),
         first:
           beside ??
@@ -986,7 +1168,7 @@ export class Picture {
             ? 2
             : undefined),
         promised: certain ? (beside ?? 2) : undefined,
-        sides: this.sidesFor(active, item, focus!, morph),
+        sides: this.sidesFor(active, item, focus!, morph, narrow),
       };
     });
   }
@@ -997,11 +1179,12 @@ export class Picture {
     { id, x, y }: Item,
     focus: Point,
     morph: number,
+    narrow: boolean,
   ) {
     if (morph > 0.5 && !active.way?.sides.has(id)) {
       if (id === active.id) return active.sides;
       if (active.members.has(id)) {
-        return outwardSides(x - focus.x, y - focus.y, this.narrow);
+        return outwardSides(x - focus.x, y - focus.y, narrow);
       }
     }
     return [0, 1, 2, 3, 4, 5, 6, 7];
@@ -1015,8 +1198,9 @@ export class Picture {
     clear: Map<string, number>,
     morph: number,
     lanes: ReadonlyMap<Line, number>,
+    context: FrameContext,
   ): Open[] {
-    const { screen } = this;
+    const { screen, shown, sky } = context;
     const found: Open[] = [];
     const add = (line: Line, own: boolean) => {
       const [from, to] = ends(line, { positions, lanes });
@@ -1025,20 +1209,20 @@ export class Picture {
     if (active) {
       if (morph > 0.5) for (const line of active.lines) add(line, true);
       if (morph > 0.9)
-        for (const line of this.shown.recorded) {
+        for (const line of shown.recorded) {
           const { source, target } = line;
           if (isOwn(line, active)) continue;
           if (
             Math.max(clear.get(source)!, clear.get(target)!) > 0.5 ||
             // Between two neighbors a line can be opened from the start.
-            (!this.shown.calculated &&
+            (!shown.calculated &&
               active.members.has(source) &&
               active.members.has(target))
           )
             add(line, false);
         }
-    } else if (this.sky.sparse || camera.k >= this.sky.fit * tellsLines)
-      for (const line of this.shown.recorded) add(line, true);
+    } else if (sky.sparse || camera.k >= sky.fit * tellsLines)
+      for (const line of shown.recorded) add(line, true);
     return found;
   }
 }
