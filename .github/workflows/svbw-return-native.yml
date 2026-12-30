@@ -37,7 +37,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm exec prettier --check src/camera.ts tests/camera.test.ts tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts
       - run: pnpm build
-      - run: pnpm exec playwright test svbw-return-trace.spec way.spec views.spec movement.spec phone.spec --project=Mobil --grep 'Zurück: direct, Bewegung false, 2: svb,svbw,svn|Zurück führt zum unveränderten Netz|Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg|Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam|Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt|Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm' --workers=1 --retries=0 --reporter=list
+      - run: |
+          pnpm exec playwright test svbw-return-trace.spec way.spec views.spec movement.spec phone.spec --project=Mobil --grep 'Zurück: direct, Bewegung false, 2: svb,svbw,svn|Zurück führt zum unveränderten Netz|Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg|Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam|Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt|Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm' --workers=1 --retries=0 --reporter=list
       - name: Camera domain (the exact two ulp witnesses and existing resize/gesture/flight controls)
         if: always()
         run: node --test tests/camera.test.ts
@@ -86,7 +87,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm exec prettier --check src/camera.ts tests/camera.test.ts tests/all-nets.tsx tests/svbw-return-trace.ts tests/svbw-return-trace.spec.ts
       - run: pnpm build
-      - run: pnpm exec playwright test svbw-return-trace.spec way.spec views.spec movement.spec phone.spec --project=iPhone --grep 'Zurück: direct, Bewegung false, 2: svb,svbw,svn|Zurück führt zum unveränderten Netz|Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg|Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam|Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt|Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm' --workers=1 --retries=0 --reporter=list
+      - run: |
+          pnpm exec playwright test svbw-return-trace.spec way.spec views.spec movement.spec phone.spec --project=iPhone --grep 'Zurück: direct, Bewegung false, 2: svb,svbw,svn|Zurück führt zum unveränderten Netz|Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg|Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam|Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt|Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm' --workers=1 --retries=0 --reporter=list
       - name: Reconfirm exact integrated source and immutable stock
         if: always()
         run: |
