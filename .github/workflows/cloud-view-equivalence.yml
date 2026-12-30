@@ -1,0 +1,125 @@
+name: Cloud native exact all82 measured opening state A/B old and new camera (never merge) (never merge)
+on:
+  push:
+    branches: [dot/verify-200-view-equivalence]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - project: Desktop
+            part: 0
+            cells: '[{"focus":"svbw","view":"direct","screen":{"width":1264,"height":418,"foot":0,"narrow":false},"viewport":{"width":1264,"height":585},"total":513},{"focus":"svb","view":"direct","screen":{"width":1264,"height":418,"foot":0,"narrow":false},"viewport":{"width":1264,"height":585},"total":134},{"focus":"vbg","view":"influence","screen":{"width":1264,"height":418,"foot":0,"narrow":false},"viewport":{"width":1264,"height":585},"total":103},{"focus":"vbg","view":"assets","screen":{"width":1264,"height":418,"foot":0,"narrow":false},"viewport":{"width":1264,"height":585},"total":348},{"focus":"svbw","view":"direct","screen":{"width":585,"height":1146,"foot":0,"narrow":true},"viewport":{"width":585,"height":1264},"total":513},{"focus":"vbg","view":"assets","screen":{"width":585,"height":1146,"foot":28,"narrow":true},"viewport":{"width":585,"height":1264},"total":348}]'
+          - project: Mobil
+            part: 0
+            cells: '[{"focus":"svbw","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":513},{"focus":"svbw","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":99},{"focus":"svwl","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":92},{"focus":"svwl","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":99},{"focus":"svb","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":134},{"focus":"vbg","view":"influence","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":103},{"focus":"vbg","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":348},{"focus":"sv-holding-dresden","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":78}]'
+          - project: Mobil
+            part: 1
+            cells: '[{"focus":"sv-sachsen-allgemeine","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":71},{"focus":"bsoe","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":77},{"focus":"sv-holding-stuttgart","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":79},{"focus":"deutsche-assistance-versicherung","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":73},{"focus":"bav-beteiligung-oeffentliche-versicherer","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":65},{"focus":"deutsche-assistance-service","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":68},{"focus":"svn","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":64},{"focus":"svbw","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":513}]'
+          - project: Mobil
+            part: 2
+            cells: '[{"focus":"svbw","view":"influence","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":66},{"focus":"svbw","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":99},{"focus":"svbw","view":"direct","screen":{"width":393,"height":566,"foot":0,"narrow":true},"viewport":{"width":393,"height":684},"total":513},{"focus":"svbw","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":99},{"focus":"sgvht","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":63},{"focus":"rsgv","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":83},{"focus":"svwl","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":92},{"focus":"svwl","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":99}]'
+          - project: Mobil
+            part: 3
+            cells: '[{"focus":"svwl","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":99},{"focus":"svb","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":134},{"focus":"svb","view":"direct","screen":{"width":393,"height":566,"foot":0,"narrow":true},"viewport":{"width":393,"height":684},"total":134},{"focus":"vbg","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":82},{"focus":"vbg","view":"influence","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":103},{"focus":"vbg","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":348},{"focus":"vbg","view":"influence","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":103},{"focus":"vbg","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":348}]'
+          - project: Mobil
+            part: 4
+            cells: '[{"focus":"svrp","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":77},{"focus":"oerag","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":75},{"focus":"deutsche-rueck","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":68},{"focus":"sv-leben","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":69},{"focus":"sv-bw-beteiligungen","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":78},{"focus":"consal","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":70}]'
+          - project: iPhone
+            part: 0
+            cells: '[{"focus":"svbw","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":513},{"focus":"svbw","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":99},{"focus":"svwl","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":92},{"focus":"svwl","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":99},{"focus":"svb","view":"direct","screen":{"width":393,"height":545,"foot":0,"narrow":true},"viewport":{"width":393,"height":663},"total":134},{"focus":"vbg","view":"influence","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":103},{"focus":"vbg","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":348},{"focus":"svn","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":64}]'
+          - project: iPhone
+            part: 1
+            cells: '[{"focus":"svbw","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":513},{"focus":"svbw","view":"influence","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":66},{"focus":"svbw","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":99},{"focus":"svbw","view":"direct","screen":{"width":393,"height":566,"foot":0,"narrow":true},"viewport":{"width":393,"height":684},"total":513},{"focus":"svbw","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":99},{"focus":"sgvht","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":63},{"focus":"rsgv","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":83},{"focus":"svwl","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":92}]'
+          - project: iPhone
+            part: 2
+            cells: '[{"focus":"svwl","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":99},{"focus":"svwl","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":99},{"focus":"svb","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":134},{"focus":"svb","view":"direct","screen":{"width":393,"height":566,"foot":0,"narrow":true},"viewport":{"width":393,"height":684},"total":134},{"focus":"vbg","view":"direct","screen":{"width":663,"height":320,"foot":0,"narrow":true},"viewport":{"width":663,"height":393},"total":82},{"focus":"vbg","view":"influence","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":103},{"focus":"vbg","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":348},{"focus":"vbg","view":"influence","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":103}]'
+          - project: iPhone
+            part: 3
+            cells: '[{"focus":"vbg","view":"assets","screen":{"width":393,"height":566,"foot":28,"narrow":true},"viewport":{"width":393,"height":684},"total":348},{"focus":"svrp","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":77},{"focus":"oerag","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":75},{"focus":"deutsche-rueck","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":68},{"focus":"sv-leben","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":69},{"focus":"sv-bw-beteiligungen","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":78},{"focus":"consal","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":70},{"focus":"sv-holding-dresden","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":78}]'
+          - project: iPhone
+            part: 4
+            cells: '[{"focus":"sv-sachsen-allgemeine","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":71},{"focus":"bsoe","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":77},{"focus":"sv-holding-stuttgart","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":79},{"focus":"deutsche-assistance-versicherung","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":73},{"focus":"bav-beteiligung-oeffentliche-versicherer","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":65},{"focus":"deutsche-assistance-service","view":"assets","screen":{"width":663,"height":320,"foot":28,"narrow":true},"viewport":{"width":663,"height":393},"total":68}]'
+    env:
+      WEBKIT: "1"
+      ATLAS_OPENING_CELLS: ${{ matrix.cells }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=ac5305a74db02211bebe47f827f57f1224a21834
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 7b789dd3a14b9bfe402359aec8909bec153e5310
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: cp tests/cloud-view-opening-equivalence.full.ts tests/cloud-view-opening-equivalence.spec.ts
+      - name: Same pinned native runner exact ef2 and final db90 whole-opening A/B
+        shell: bash
+        run: |
+          set -euxo pipefail
+          BASE=ef2a77c143e13936c2ee639bfbfd9d4961f01e74
+          git fetch --depth=1 origin "$BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = e50d5bc7abda6a507bfa305cc6aac3032d922a68
+          for file in camera picture; do
+            git show "$BASE:src/$file.ts" > "/tmp/$file-baseline.ts"
+            cp "src/$file.ts" "/tmp/$file-candidate.ts"
+          done
+          test "$(git hash-object /tmp/camera-baseline.ts)" = 4c1b60caba362e1f07ca2031fa4ae616ea920c69
+          test "$(git hash-object /tmp/picture-baseline.ts)" = 28862803745f540d88d717a3972ab2bcf6d7660b
+          test "$(git hash-object /tmp/camera-candidate.ts)" = 2e63999138b2e4a4fd6c7420242014ac4699c1d1
+          test "$(git hash-object /tmp/picture-candidate.ts)" = 4df17b780d613938d647ece5a7ddfb6d52e43348
+          status=0
+          for variant in baseline candidate; do
+            for file in camera picture; do
+              cp "/tmp/$file-$variant.ts" "src/$file.ts"
+            done
+            pnpm build
+            ATLAS_OPENING_VARIANT="$variant" pnpm exec playwright test cloud-view-opening-equivalence.spec --project=${{ matrix.project }} --workers=1 --reporter=list || status=1
+          done
+          test "$(git hash-object src/camera.ts)" = 2e63999138b2e4a4fd6c7420242014ac4699c1d1
+          test "$(git hash-object src/picture.ts)" = 4df17b780d613938d647ece5a7ddfb6d52e43348
+          exit "$status"
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}-${{ matrix.part }}
+          path: test-results/
+          if-no-files-found: ignore
