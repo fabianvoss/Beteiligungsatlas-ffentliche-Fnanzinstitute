@@ -1,5 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import nordlbSource from "../data/atlas-2025-12-31.json" with { type: "json" };
+import lbsSource from "../data/nordlb-beteiligungen-2025-12-31.json" with { type: "json" };
+import svnSource from "../data/sparkassen-niedersachsen-2025-12-31.json" with { type: "json" };
 import { atlas, reference } from "../src/model.ts";
 import { loadAtlas } from "../src/atlas.ts";
 import { snapshotOf, evidence } from "./example.ts";
@@ -215,6 +219,7 @@ const exampleStock = loadAtlas(
       ["Bank", "Enkel", "100"],
       ["Verband", "Holding", "20"],
       ["Holding", "Versicherer", "50"],
+      ["Verband", "Versicherer", "20"],
       ["Sparkasse", "Eigene Tochter", "30"],
     ],
     {
@@ -272,7 +277,36 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
   );
   assert.deepEqual(exampleTargets("Sparkasse"), exampleHoldings);
   // The value counts every way behind the SVN, also over the NORD/LB.
-  assert.equal(net["sparkasse-hannover > lbs-nordwest"], 262);
+  // Independent source arithmetic: Sparkasse -> SVN -> LBS and
+  // Sparkasse -> SVN -> NORD/LB -> LBS. Keep the NORD/LB amount ratio
+  // unrounded until the final sum, not the rounded displayed 8.88 %.
+  const spar = svnSource.relationships.find(
+    (r) => r.id === "sparkasse-hannover-svn",
+  )!.quote!.value!;
+  const amount = Number(
+    nordlbSource.relationships.find((r) => r.id === "svn-nordlb")!.capital!
+      .value,
+  );
+  const base = Number(
+    nordlbSource.institutions.find((i) => i.id === "nordlb")!.capital!.value,
+  );
+  const lbs = (id: string) =>
+    lbsSource.relationships.find((r) => r.id === id + "-lbs-nordwest")!.quote!
+      .value!;
+  const expected = Math.round(
+    (spar / 10000) * (lbs("svn") + (amount / base) * lbs("nordlb")),
+  );
+  assert.equal(net["sparkasse-hannover > lbs-nordwest"], expected);
+  // Two independently worked contributions: 10% * 20% = 2% and
+  // 10% * 20% * 50% = 1%. Both paths must count despite the hidden Holding.
+  assert.equal(
+    exampleStock
+      .capitalNet("Sparkasse")
+      .stakes.find(
+        (r) => r.source === "Sparkasse" && r.target === "Versicherer",
+      )?.share.total.bp,
+    300,
+  );
 });
 
 test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
@@ -299,17 +333,46 @@ test("Was das Netz hinter dem SVN auslässt, nennen Profil und Berechnung", () =
     assert.ok(listed.includes(id), id);
     assert.ok(targets("svn").includes(id), id);
   }
-  // The uncalled VöV nominal amounts may be recorded only as membership.
-  // Follow the documented role, not the mere existence of a nominal amount.
-  const voev = atlas.graph.relationships.find(
-    (r) =>
-      r.source === "provinzial-leben-hannover" && r.target === "voev-rueck",
-  )!;
-  assert.ok(voev);
-  const hasCapital = voev.kinds.includes("Kapitalbeteiligung");
+  // PR #163's source package revised the classification of the formerly
+  // recorded capital amounts. The 2025 VöV report (p. 50) identifies uncalled
+  // nominal capital; SFCR pp. 12–13 records SV Leben 10.06% and Feuersozietät
+  // 1.92%. Those are not evidenced economic shares. Do not select the
+  // expectation from the actual relation or its note.
+  const nominalOnly = existsSync(
+    new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+  );
+  const voev = link("provinzial-leben-hannover", "voev-rueck");
+  assert.deepEqual(voev.kinds, [
+    nominalOnly ? "Mitgliedschaft" : "Kapitalbeteiligung",
+  ]);
+  if (nominalOnly) {
+    assert.match(
+      link("sv-leben", "voev-rueck").note?.value ?? "",
+      /10,06 % nominales, nicht eingefordertes Stammkapital/,
+    );
+    assert.match(
+      link("feuersozietaet-bb", "voev-rueck").note?.value ?? "",
+      /1,92 % nominales, nicht eingefordertes Stammkapital/,
+    );
+    for (const id of [
+      "provinzial-leben-hannover",
+      "sv-leben",
+      "feuersozietaet-bb",
+    ]) {
+      assert.deepEqual(link(id, "voev-rueck").kinds, ["Mitgliedschaft"], id);
+      assert.equal(
+        atlas.capitalShare(id, "voev-rueck").direct.state,
+        "nicht erfasst",
+        id,
+      );
+    }
+  } else {
+    assert.equal(voev.capital?.value, 8800000n);
+    assert.equal(link("feuersozietaet-bb", "voev-rueck").quote?.value, 192);
+  }
   assert.ok(!targets("sparkasse-hannover").includes("voev-rueck"));
-  assert.equal(listed.includes("voev-rueck"), hasCapital);
-  assert.equal(targets("svn").includes("voev-rueck"), hasCapital);
+  assert.equal(listed.includes("voev-rueck"), !nominalOnly);
+  assert.equal(targets("svn").includes("voev-rueck"), !nominalOnly);
   assert.deepEqual(
     exampleTargets("Verband"),
     ["Bank", "Enkel", "Versicherer"].sort(),
