@@ -51,7 +51,7 @@ test("ordinary combined quote stays open, never forwarded as an invented 20 perc
   }
   assert.throws(
     () => loadAtlas(data, acyclic).influenceNet("A"),
-    /Zusammenfassung oder Zurechnung/,
+    /Zurechnung im Einflussweg/,
   );
 });
 

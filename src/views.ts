@@ -139,6 +139,8 @@ export function netViews(core: ShareCore) {
     share: Share;
     proven: boolean;
     combined: boolean;
+    /** Any published quote of uncertain/attributed extent, not only attribution. */
+    complex?: boolean;
     kind: RelationshipKind;
     trustee?: string;
     noVotingMajority?: boolean;
@@ -165,6 +167,7 @@ export function netViews(core: ShareCore) {
         share: reason ? unsettled : share,
         proven: reason !== "Beteiligung nicht belegt",
         combined: combined === "zugerechnete Anteile",
+        complex: !!combined,
         kind: basisKinds[basis],
         noVotingMajority: r.noVotingMajority?.value === true,
       };
@@ -212,8 +215,38 @@ export function netViews(core: ShareCore) {
           if (
             !own.some((h) => h.noVotingMajority) &&
             majority(own.map((h) => h.share))
-          )
+          ) {
+            if (core.associationEndpoints) {
+              // Do not turn an attributed or ambiguously combined quote into
+              // proof of voting control. The existing strict majority must
+              // already be supported by ordinary individual rows alone.
+              if (
+                own.some((h) => h.complex) &&
+                !majority(own.filter((h) => !h.complex).map((h) => h.share))
+              )
+                throw Error(
+                  "#190: Zurechnung als Einflussmehrheit nicht freigegeben",
+                );
+              const groups = profile(at).structure.groups;
+              if (
+                groups.some((g) =>
+                  own.some(
+                    (h) =>
+                      g.members.some((r) => r.source === h.source) &&
+                      h.source !== who &&
+                      (principalOf(h.source) ||
+                        [...ancestors(h.source)].some(
+                          (a) => held.has(a) && core.isRegional(a),
+                        )),
+                  ),
+                )
+              )
+                throw Error(
+                  "#190: Zusammenfassung bei neuem Verbands- oder Treuhand-Einfluss nicht freigegeben",
+                );
+            }
             held.add(at);
+          }
         }
       return held;
     });
@@ -295,6 +328,54 @@ export function netViews(core: ShareCore) {
         ),
       );
       const open = openWays(source, end);
+      if (core.associationEndpoints) {
+        // A disjoint ordinary published direct combined quote can retain its
+        // old display semantics. It must not be forwarded through a controller
+        // or treated as a legally/economically owned Verband share. Check the
+        // existing exact path/overlap calculation, not an inferred split.
+        const complexParts = parts.filter((p) => p.row.complex);
+        const paths = core.calculate(source, end);
+        const combinedPaths = paths.paths.filter((p) =>
+          p.steps.some((s) => s.combined),
+        );
+        if (
+          links.some((h) => h.complex) ||
+          combinedPaths.length ||
+          complexParts.length
+        ) {
+          const direct =
+            complexParts.length === 1 &&
+            parts.length === 1 &&
+            complexParts[0].row.source === source &&
+            !through.length &&
+            !via.length &&
+            !core.isRegional(source) &&
+            profile(source).kind !== "Verband" &&
+            paths.paths.length === 1 &&
+            combinedPaths.length === 1 &&
+            combinedPaths[0].steps.length === 1 &&
+            combinedPaths[0].counted &&
+            !combinedPaths[0].contained &&
+            !combinedPaths[0].replaced;
+          if (!direct)
+            throw Error("#190: Zurechnung im Einflussweg nicht freigegeben");
+        }
+        if (
+          profile(end).structure.groups.some((g) =>
+            parts.some(
+              (p) =>
+                g.members.some((r) => r.source === p.holder) &&
+                (p.through.some(core.isRegional) ||
+                  p.through.some((at) => !!principalOf(at)) ||
+                  !!p.row.trustee ||
+                  !!principalOf(p.holder)),
+            ),
+          )
+        )
+          throw Error(
+            "#190: Zusammenfassung bei neuem Verbands- oder Treuhand-Einfluss nicht freigegeben",
+          );
+      }
       const held = controls(source);
       const stepOf = (h: Holder, to: string): WayStep => ({
         from: h.source,

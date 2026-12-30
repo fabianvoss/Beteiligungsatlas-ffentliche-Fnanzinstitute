@@ -910,7 +910,7 @@ export function capitalShares(
     );
   }
   /** Staged opt-in: do not claim new answers for unsupported paths. */
-  function requireSupportedNet(id: string, influence = false) {
+  function requireSupportedNet(id: string) {
     if (!endpointMode) return;
     if (hidden.length) throw Error("#190: Filter nicht freigegeben");
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
@@ -965,7 +965,7 @@ export function capitalShares(
     if (
       [...scope].some(
         (at) =>
-          (influence || profile(at).kind === "Verband") &&
+          profile(at).kind === "Verband" &&
           (profile(at).structure.groups.length ||
             holdings(at).some((r) => combined(r))),
       )
@@ -1464,7 +1464,7 @@ export function capitalShares(
         // only acyclic control. Do not equate their current opt-in scopes.
         if (endpointMode.cycles)
           throw Error("#190: Einfluss bei Kreis-Opt-in nicht freigegeben");
-        requireSupportedNet(id, true);
+        requireSupportedNet(id);
       },
       associationResidual(id: string) {
         const residual = partitionOf(id)?.residual;
