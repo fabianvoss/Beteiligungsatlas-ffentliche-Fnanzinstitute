@@ -28,6 +28,8 @@ export type Survey = {
   height: number;
   /** So many institutions, by copies of the recorded ones. */
   count?: number;
+  /** Actual immutable stock SHA-256 from the native test runner. */
+  graphDigest?: string;
 };
 
 const overlap = (a: Rect, b: Rect) =>
@@ -57,7 +59,7 @@ function rest(act: () => void) {
   window.setTimeout = later;
 }
 
-async function open({ width, height, count }: Survey) {
+async function open({ width, height, count, graphDigest }: Survey) {
   await document.fonts.load("500 12px Plex");
   await document.fonts.load("400 11px Plex");
   const full = count ? grown(plain(atlas.graph), count) : atlas.graph;
@@ -319,6 +321,8 @@ async function open({ width, height, count }: Survey) {
           height === 566 &&
           foot === 28 &&
           count === undefined &&
+          graphDigest ===
+            "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" &&
           last.active &&
           !last.selection?.clouds &&
           !last.selection?.way

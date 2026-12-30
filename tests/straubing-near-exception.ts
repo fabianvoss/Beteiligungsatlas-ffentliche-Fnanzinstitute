@@ -180,6 +180,63 @@ export function straubingNearProof(
       text: "offen",
     },
   ];
+  const openingItems = [
+    "zv-sparkasse-niederbayern-mitte",
+    "sparkasse-niederbayern-mitte",
+    "landkreis-dingolfing-landau",
+    "landkreis-straubing-bogen",
+    "stadt-straubing",
+    "stadt-dingolfing",
+    "stadt-landau-a-d-isar",
+    "stadt-bogen",
+    "vkb",
+    "deutsche-rueck",
+    "oerag",
+    "deutsche-assistance-versicherung",
+    "oev-online-dienste",
+    "bayern-versicherung-leben",
+    "bgg-bayern",
+    "feuersozietaet-bb",
+    "mbg-sachsen",
+    "sv-sachsen-allgemeine",
+    "sv-sachsen-leben",
+    "bayerischer-versicherungsverband",
+    "deutsche-rueck-schweiz",
+    "mbg-berlin-brandenburg",
+    "union-krankenversicherung",
+    "bayerische-beamtenkrankenkasse",
+    "bayerische-landesbrandversicherung",
+    "s-markt-mehrwert",
+    "s-markt-mehrwert-geschaeftsfuehrung",
+    "s-vm",
+    "saarland-feuerversicherung",
+    "assistance-partner-verwaltung",
+    "bavariadirekt",
+    "cyco-cyber-competence",
+    "da-shared-service",
+    "oevx",
+    "reha-assist",
+    "sparkassen-pensionskasse",
+    "sv-pojistovna",
+    "union-reiseversicherung",
+    "vkb-konzern-rueck",
+    "vkb-pensionskasse",
+    "idf",
+    "sparkassen-pensionsfonds",
+    "sparkasse-hegau-bodensee",
+    "sv-holding-stuttgart",
+    "zv-sparkasse-herford",
+    "sparkasse-hanauerland",
+    "zv-sparkasse-schweinfurt-hassberge",
+    "sparkasse-dortmund",
+    "kreissparkasse-duesseldorf",
+    "sparkasse-siegen",
+    "stadt-engen",
+    "gemeinde-otzberg",
+    "stadt-bad-sachsa",
+    "stadt-duderstadt",
+    "stadt-freising",
+  ];
   const state = picture as unknown as { last: Frame; painter: Painter };
   const exact = (a: string[], b: string[]) =>
     JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
@@ -293,8 +350,9 @@ export function straubingNearProof(
         ?.rows.some((r) => r.id === a.line && r.text === a.text && r.valid),
     );
     const allOpeningCenters =
-      scene.institutions.length === 55 &&
-      scene.institutions.every((item) =>
+      JSON.stringify(f.items.map((item) => item.id)) ===
+        JSON.stringify(openingItems) &&
+      f.items.every((item) =>
         [item, round(item)].every((p) => {
           const h = picture.hit(p);
           return !!h && "institution" in h && h.institution === item.id;
@@ -302,6 +360,19 @@ export function straubingNearProof(
       );
     return {
       valid,
+      frameItems: f.items.length,
+      sceneItems: scene.institutions.length,
+      exactScene: sceneExact.length,
+      unmatchedRows: openingRows
+        .filter(
+          (a) =>
+            !labels
+              .get(a.id)
+              ?.rows.some(
+                (r) => r.id === a.line && r.text === a.text && r.valid,
+              ),
+        )
+        .map((a) => a.id),
       chosen: labels.get(id)?.name === true,
       rows,
       allOpeningRows,
@@ -310,6 +381,13 @@ export function straubingNearProof(
     };
   }
   const opening = snapshot();
+  console.info(
+    "ATLAS_STRAUBING_PROOF " +
+      JSON.stringify({
+        opening,
+        exactOriginalIds: exact(expected, openingOwn),
+      }),
+  );
   if (
     !exact(expected, openingOwn) ||
     !opening.valid ||
@@ -328,6 +406,7 @@ export function straubingNearProof(
     if (!focus) return false;
     rest(() => picture.move(ratio / previous, { x: focus.x, y: focus.y }));
     const near = snapshot();
+    console.info("ATLAS_STRAUBING_PROOF " + JSON.stringify({ ratio, near }));
     if (!near.valid || Math.abs(near.zoom / opening.zoom - ratio) > 1e-6)
       return false;
     if (ratio === 1.2) first = near.chosen;

@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: 35a5ff719864f99ecf0cd44190f9840712618f3c
-          REFERENCE_TREE: 8a5ac421e043922adaae507e9be07a7317070ce5
+          REFERENCE: f94912a455d31f43723484c246879cac6ab007b8
+          REFERENCE_TREE: c673d24065ab31ec60a3b74f8f6bddb8cc34d96f
           PRODUCTION: ef2a77c143e13936c2ee639bfbfd9d4961f01e74
           PRODUCTION_TREE: e50d5bc7abda6a507bfa305cc6aac3032d922a68
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
           test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
           test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
-          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ndocs/karte-und-profile.md\ndocs/research/159-straubing-near-exception.md\ntests/all-nets.tsx\ntests/straubing-acceptance.full.ts\ntests/straubing-near-exception.ts'
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ndocs/research/159-straubing-near-exception.md\ntests/all-nets.spec.ts\ntests/all-nets.tsx\ntests/straubing-acceptance.full.ts\ntests/straubing-near-exception.ts'
           echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
           echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
           echo "ATLAS_EXACT_FIXTURE $FIXTURE"
@@ -46,7 +46,7 @@ jobs:
             git show "$PRODUCTION:$path" > "$path"
             test "$(git hash-object "$path")" = "$(git rev-parse "$PRODUCTION:$path")"
           done < <(git ls-tree -r --name-only "$PRODUCTION" src tests scripts)
-          for path in tests/all-nets.tsx tests/straubing-acceptance.full.ts tests/straubing-near-exception.ts; do
+          for path in tests/all-nets.spec.ts tests/all-nets.tsx tests/straubing-acceptance.full.ts tests/straubing-near-exception.ts; do
             git show "$GITHUB_SHA:$path" > "$path"
             test "$(git hash-object "$path")" = "$(git rev-parse "$GITHUB_SHA:$path")"
           done

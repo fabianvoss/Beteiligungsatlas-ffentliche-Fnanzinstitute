@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import type { Part, View } from "./all-nets.tsx";
@@ -27,8 +28,17 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** The room the map has in the browser on the owner's phone and laptop. */
-const screen = (page: Page) =>
-  phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 };
+const graphDigest = createHash("sha256")
+  .update(
+    JSON.stringify(atlas.graph, (_, v) =>
+      typeof v === "bigint" ? v + "n" : v,
+    ),
+  )
+  .digest("hex");
+const screen = (page: Page) => ({
+  ...(phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 }),
+  graphDigest,
+});
 
 /**
  * Deals out every so many-th institution to tests of about so many each. With
