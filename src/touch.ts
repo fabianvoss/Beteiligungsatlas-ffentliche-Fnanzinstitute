@@ -89,8 +89,103 @@ export type Scene = {
 
 type Hit = { institution: string } | { line: Line };
 
+// For a dense cloud the same immutable frame is queried hundreds of times
+// while its real near targets are measured. Exclude only geometry that is
+// provably too far from the whole queried cell. The original oracle then
+// keeps its exact priority, ordering, ties, thresholds and pale-line fallback.
+const hitCellSize = 32;
+const cloudHitCells = new WeakMap<Tappable, Map<string, Tappable>>();
+function hitCell(frame: Tappable, p: Point) {
+  let cells = cloudHitCells.get(frame);
+  if (!cells) {
+    cells = new Map();
+    cloudHitCells.set(frame, cells);
+  }
+  const x = Math.floor(p.x / hitCellSize) * hitCellSize,
+    y = Math.floor(p.y / hitCellSize) * hitCellSize,
+    key = x + "/" + y;
+  const known = cells.get(key);
+  if (known) return known;
+  const cell = {
+    left: x,
+    top: y,
+    right: x + hitCellSize,
+    bottom: y + hitCellSize,
+  };
+  // Inclusive boundaries: the original holds() includes the edge.
+  const meets = (r: Rect, margin = 0) =>
+    !(
+      r.right < cell.left - margin ||
+      r.left > cell.right + margin ||
+      r.bottom < cell.top - margin ||
+      r.top > cell.bottom + margin
+    );
+  const mid = center(cell);
+  const halfDiagonal = (Math.SQRT2 * hitCellSize) / 2;
+  const candidate = ({ from, to }: Open) => {
+    // At extreme coordinates retain the exact reference rather than relying
+    // on a numerical bound. The actual atlas camera is far inside this range.
+    if (
+      [from.x, from.y, to.x, to.y].some(
+        (n) => !Number.isFinite(n) || Math.abs(n) > 1e8,
+      )
+    )
+      return true;
+    if (
+      !meets(
+        {
+          left: Math.min(from.x, to.x),
+          right: Math.max(from.x, to.x),
+          top: Math.min(from.y, to.y),
+          bottom: Math.max(from.y, to.y),
+        },
+        14.000001,
+      )
+    )
+      return false;
+    // Distance to a closed segment is 1-Lipschitz. If its distance from
+    // the cell center exceeds 14 + the half diagonal, no point in the
+    // cell can pass the original strict <14 test (even for an own line).
+    return off(mid, from, to) <= 14 + halfDiagonal + 0.000001;
+  };
+  const labels = new Map(
+    [...frame.labels].filter(
+      ([, label]) =>
+        meets(label) ||
+        label.rows.some(({ line }, i) => !!line && meets(rowBox(label, i))),
+    ),
+  );
+  const narrowed = {
+    ...frame,
+    items: frame.items.filter((item) => meets(square(item, 20))),
+    labels,
+    figures: frame.figures.filter((f) => meets(f)),
+    headings: frame.headings?.filter((h) => meets(h)),
+    open: frame.open.filter(candidate),
+  };
+  cells.set(key, narrowed);
+  return narrowed;
+}
+
 /** What a tap at a point of the picture means. */
 export function hit(frame: Tappable, p: Point): Hit | undefined {
+  const active = chosen(frame);
+  if (
+    active?.clouds &&
+    !active.way &&
+    Number.isFinite(p.x) &&
+    Number.isFinite(p.y) &&
+    p.x >= 0 &&
+    p.x <= frame.screen.width &&
+    p.y >= 0 &&
+    p.y <= frame.screen.height
+  )
+    return hitReference(hitCell(frame, p), p);
+  return hitReference(frame, p);
+}
+
+/** Unchanged ordered oracle; also the exact independent equivalence witness. */
+export function hitReference(frame: Tappable, p: Point): Hit | undefined {
   for (const label of frame.labels.values()) {
     const i = label.rows.findIndex(
       ({ line }, i) => line && holds(rowBox(label, i), p),

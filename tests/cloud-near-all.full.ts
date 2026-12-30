@@ -53,7 +53,8 @@ test.beforeAll(async ({ browser }) => {
         f = p.frame()!;
       const bad = ids.filter((id) => {
         const a = p.look(id),
-          h = a && p.hit(a);
+          h = a && p.hit(a),
+          r = a && p.referenceHit(a);
         return (
           !a ||
           a.x < 0 ||
@@ -62,7 +63,10 @@ test.beforeAll(async ({ browser }) => {
           a.y > f.screen.height - f.screen.foot ||
           !h ||
           !("institution" in h) ||
-          h.institution !== id
+          h.institution !== id ||
+          !r ||
+          !("institution" in r) ||
+          r.institution !== id
         );
       });
       const visible = f.open.filter((o) => o.own).map((o) => o.line.id),
@@ -103,13 +107,11 @@ test.afterAll(async () => {
 
 const size = 6;
 for (let start = 0; start < partition.length; start += size) {
-  const batch = partition
-    .slice(start, start + size)
-    .map((l) => ({
-      id: l.id,
-      other: l.source === focus ? l.target : l.source,
-      name: l.name,
-    }));
+  const batch = partition.slice(start, start + size).map((l) => ({
+    id: l.id,
+    other: l.source === focus ? l.target : l.source,
+    name: l.name,
+  }));
   test(
     "Alle echten Nahziele SVBW " +
       (from + start) +
@@ -223,6 +225,7 @@ for (let start = 0; start < partition.length; start += size) {
               ].filter((b) => b.getAttribute("aria-label") === target.name);
               const at = observer.look(target.other),
                 found = at && observer.hit(at),
+                reference = at && observer.referenceHit(at),
                 symbol = scene.institutions.find(
                   (i) => i.id === target.other,
                 )?.symbol;
@@ -231,6 +234,9 @@ for (let start = 0; start < partition.length; start += size) {
                 !!found &&
                 "institution" in found &&
                 found.institution === target.other &&
+                !!reference &&
+                "institution" in reference &&
+                reference.institution === target.other &&
                 at.x >= 0 &&
                 at.x <= f.screen.width &&
                 at.y >= 0 &&
@@ -248,7 +254,8 @@ for (let start = 0; start < partition.length; start += size) {
                       x: (px - where.x) / scale,
                       y: (py - where.y) / scale,
                     },
-                    h = observer.hit(a);
+                    h = observer.hit(a),
+                    ref = observer.referenceHit(a);
                   return (
                     a.x >= 0 &&
                     a.x <= f.screen.width &&
@@ -256,7 +263,10 @@ for (let start = 0; start < partition.length; start += size) {
                     a.y <= f.screen.height - f.screen.foot &&
                     !!h &&
                     "line" in h &&
-                    h.line.id === target.id
+                    h.line.id === target.id &&
+                    !!ref &&
+                    "line" in ref &&
+                    ref.line.id === target.id
                   );
                 };
                 robust = true;

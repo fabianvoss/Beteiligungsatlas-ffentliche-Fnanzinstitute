@@ -12,6 +12,7 @@ import {
   cloudRelationFigures,
   hintAt,
   hit,
+  hitReference,
   sceneOf,
   type Tappable,
 } from "../src/touch.ts";
@@ -610,4 +611,90 @@ test("Mehrere echte Ausstanzungen dürfen zusammen keinen ganzen vorher sichtbar
     Math.abs(visibleStrokeLength(edge, view, [name, second]) - 40) < 1e-6,
   );
   assert.ok(visibleStrokeLength(edge, view, [name, first, second]) < 1e-6);
+});
+
+test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt dieselbe geordnete Antwort", () => {
+  const edges = [
+    line("focus", "a"),
+    line("focus", "b", "5,0 %"),
+    line("focus", "c"),
+    line("d", "e"),
+    line("e", "f"),
+    line("focus", "a", "2,0 %"),
+  ];
+  const own = edges.filter((l) => touches(l, "focus"));
+  const selection = {
+    ...chosenOf("focus", { own }),
+    clouds: {
+      at: new Map([
+        ["a", { x: 2, y: 100 }],
+        ["b", { x: 100, y: 2 }],
+        ["c", { x: 300, y: -100 }],
+      ]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map(["a", "b", "c"].map((id) => [id, { sign: 1, name: 1 }])),
+    },
+  };
+  const baseline = frame(
+    {
+      focus: [200, 300],
+      a: [64, 96],
+      b: [96, 64],
+      c: [350, 500],
+      d: [-100, 480],
+      e: [500, 480],
+      f: [500, 520],
+    },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      screen: { width, height, foot: 28, narrow: true },
+      open: edges.map((l) => ({ line: l, own: own.includes(l) })),
+      shown: { recorded: edges, own },
+      labels: { a: label(44, 110, [edges[5]]), b: label(75, 84, [edges[1]]) },
+      figures: [
+        {
+          ...label(180, 340),
+          text: "Mitgliedschaft",
+          line: edges[2],
+          marker: true,
+        },
+      ],
+      headings: [
+        {
+          left: 135,
+          right: 260,
+          top: 200,
+          bottom: 214,
+          text: "3 Gemeinden",
+          alpha: 1,
+        },
+      ],
+    },
+  );
+  // Dense fractional and boundary samples, including all cell borders,
+  // overlapping institution radii, equal competing rays, labels and rows,
+  // visible figures/headings and the unindexed fallback beyond the screen.
+  for (let y = -2; y <= height + 2; y += 2)
+    for (let x = -2; x <= width + 2; x += 2) {
+      for (const delta of [0, 0.5]) {
+        const p = { x: x + delta, y: y + delta };
+        assert.deepEqual(
+          hit(baseline, p),
+          hitReference(baseline, p),
+          JSON.stringify(p),
+        );
+      }
+    }
+  for (const p of [
+    { x: 64, y: 128 },
+    { x: 96, y: 64 },
+    { x: 200, y: 300 },
+    { x: 320, y: 480 },
+    { x: 400, y: 600 },
+    { x: 1e10, y: 1e10 },
+  ])
+    assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
 });

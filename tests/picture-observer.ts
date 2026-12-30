@@ -3,7 +3,13 @@ import type { Point } from "../src/point.ts";
 import { ends, isOwn, type Frame } from "../src/frame.ts";
 import { center, passage } from "../src/point.ts";
 import { visibleStrokeLength } from "../src/texts.ts";
-import { hit, sceneOf, type Drawn, type Scene } from "../src/touch.ts";
+import {
+  hit,
+  hitReference,
+  sceneOf,
+  type Drawn,
+  type Scene,
+} from "../src/touch.ts";
 
 // Capture the Picture the application actually uses, not another simulation.
 let live: Picture | undefined;
@@ -21,6 +27,7 @@ Picture.prototype.show = function (...args) {
 export type PictureObserver = {
   look: (id: string) => ReturnType<Picture["look"]>;
   hit: (p: Point) => ReturnType<Picture["hit"]>;
+  referenceHit: (p: Point) => ReturnType<typeof hitReference>;
   zoom: () => number | undefined;
   screen: () => Frame["screen"] | undefined;
   note: (foot: number) => void;
@@ -43,7 +50,12 @@ function auditMarkers(f: Frame | undefined) {
   const old = sceneOf(before).lines,
     after = new Map(sceneOf(f).lines.map((t) => [t.line.id, t]));
   const exact = (frame: Frame, t: Drawn, p: Point) => {
-    const h = hit(frame, p);
+    const h = hit(frame, p),
+      reference = hitReference(frame, p);
+    const id = (h: ReturnType<typeof hit>) =>
+      h && ("line" in h ? "line:" + h.line.id : "institution:" + h.institution);
+    if (id(h) !== id(reference))
+      throw new Error("Cloud candidate changed exact marker audit hit");
     return !!h && "line" in h && h.line === t.line;
   };
   const robust = (frame: Frame, t: Drawn) => {
@@ -146,6 +158,10 @@ function auditMarkers(f: Frame | undefined) {
 window.atlasPicture = {
   look: (id) => live?.look(id),
   hit: (p) => live?.hit(p),
+  referenceHit: (p) => {
+    const f = (live as unknown as { last?: Frame } | undefined)?.last;
+    return f && hitReference(f, p);
+  },
   zoom: () => live?.place().zoom,
   screen: () => (live as unknown as { last?: Frame } | undefined)?.last?.screen,
   note: (foot) => {
