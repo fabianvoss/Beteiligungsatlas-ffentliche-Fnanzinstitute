@@ -46,6 +46,9 @@ jobs:
             view: assets
             part: 2
             cell: '{"focus":"vbg","view":"assets","screen":{"width":393,"height":545,"foot":28,"narrow":true},"viewport":{"width":393,"height":663},"total":348,"part":2,"from":232,"until":348}'
+    env:
+      WEBKIT: "1"
+      ATLAS_NEAR_CELL: ${{ matrix.cell }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
