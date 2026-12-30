@@ -150,6 +150,9 @@ export class Picture {
   private resting = 0;
   private quiet = true;
   private held = false;
+  // A raw pointer-down may precede the Journey's first grip. Defer only a
+  // formerly exact cloud opening, then discard it at the very first move.
+  private delayedCloud?: { before: Terrain; at: Camera };
   private text: Lettering;
   private report: Report;
 
@@ -207,7 +210,7 @@ export class Picture {
         const before = this.terrain;
         this.sky = this.skies.for(this.screen);
         this.rebuild();
-        this.journey.reopenCloud(before, this.terrain);
+        this.reframeCloud(before);
       }
     }
     // The letters may look different even where they are as wide as before.
@@ -233,6 +236,7 @@ export class Picture {
     const raised = this.top - top;
     this.top = top;
     const before = this.width ? this.terrain : undefined;
+    const cameraBefore = { ...this.journey.view };
     this.foot = foot;
     this.width = width;
     this.height = height;
@@ -240,8 +244,14 @@ export class Picture {
     this.sky = this.skies.for(this.screen);
     const { slots } = this.memory;
     this.rebuild();
+    if (
+      before &&
+      this.held &&
+      this.journey.canReopenCloud(before, this.terrain, cameraBefore)
+    )
+      this.delayedCloud ??= { before, at: cameraBefore };
     if (!before) this.go(this.aim);
-    else if (this.journey.resized(before, this.terrain, raised)) {
+    else if (this.journey.resized(before, this.terrain, raised, !this.held)) {
       // The figures stay where they stand, too.
       this.memory = { ...this.memory, slots };
       if (this.journey.flying) this.landing = this.textsAtHome();
@@ -312,14 +322,14 @@ export class Picture {
     const left = !shown.focus && this.active;
     const before = this.width && this.active ? this.terrain : undefined;
     const cameraBefore = { ...this.journey.view };
+    if (aim !== "here" || shown.focus !== this.active?.id)
+      this.delayedCloud = undefined;
     // Left or found again by zooming, it already shows that.
     const known =
       aim === "here" &&
       !this.journey.leaving &&
       shown.focus === this.active?.id &&
       shown.recorded === this.shown.recorded &&
-      (!this.active?.clouds ||
-        (shown.way?.foot ?? shown.foot ?? 0) === this.foot) &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
           wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
@@ -336,7 +346,17 @@ export class Picture {
     if (!this.width) return;
     // What stands still doesn't move when less or more below it is covered.
     if (aim === "here") this.journey.covered(screen, this.screen);
-    if (known) return this.draw();
+    if (known) {
+      // The note alone may cross the measured density boundary. Compute a
+      // prospective arrangement, retaining the exact former ordinary circle
+      // and its cache if the new one still has no clouds.
+      if (before?.net && !before.net.way && screen.foot !== this.foot) {
+        this.rebuild(before.net);
+        if (this.selection !== before.net)
+          this.reframeCloud(before, cameraBefore);
+      }
+      return this.draw();
+    }
     this.settleTexts();
     this.glide();
     // The net folds back into the sky on the way out.
@@ -350,7 +370,7 @@ export class Picture {
     } else if (!(
       aim === "here" &&
       before &&
-      this.journey.reopenCloud(before, this.terrain, cameraBefore)
+      this.reframeCloud(before, cameraBefore)
     ))
       this.go(shorter ? "opening" : aim);
     // However long all of this took, the movement is seen from its beginning.
@@ -362,13 +382,22 @@ export class Picture {
       this.tween = { from: this.last.positions, start: performance.now() };
   }
 
-  private rebuild() {
-    this.select();
+  private reframeCloud(before: Terrain, at = this.journey.view) {
+    if (!this.journey.canReopenCloud(before, this.terrain, at)) return false;
+    if (this.held) {
+      this.delayedCloud ??= { before, at: { ...at } };
+      return false;
+    }
+    return this.journey.reopenCloud(before, this.terrain, at);
+  }
+  private rebuild(retainOrdinary?: Selection) {
+    this.select(retainOrdinary);
+    if (retainOrdinary && this.selection === retainOrdinary) return;
     this.memory = { ...this.memory, slots: new Map() };
     const { shown, selection } = this;
     this.lanes = lanesOf(shown.recorded, selection?.lines);
   }
-  private select() {
+  private select(retainOrdinary?: Selection) {
     const { shown, selection } = this;
     const id = shown.focus ?? selection?.id;
     if (!id || !this.byId.has(id)) {
@@ -385,6 +414,7 @@ export class Picture {
       recorded,
       this.sky,
       this.screen,
+      retainOrdinary,
     );
   }
 
@@ -403,12 +433,14 @@ export class Picture {
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
     if (!this.width) return;
+    this.delayedCloud = undefined;
     this.tell(this.journey.zoom(this.terrain, factor, from, to));
     this.draw();
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
   zoomBy(factor: number, on = this.mid) {
     if (!this.width) return;
+    this.delayedCloud = undefined;
     const now = performance.now();
     this.tell(this.journey.glide(this.terrain, factor, on, now));
     this.draw();
@@ -502,7 +534,12 @@ export class Picture {
   hold(held: boolean) {
     if (held === this.held) return;
     this.held = held;
-    if (!held) this.draw();
+    if (!held) {
+      const delayed = this.delayedCloud;
+      this.delayedCloud = undefined;
+      if (delayed) this.reframeCloud(delayed.before, delayed.at);
+      this.draw();
+    }
   }
   private rest = () => {
     if (this.held) return;

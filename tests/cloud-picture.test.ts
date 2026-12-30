@@ -104,3 +104,105 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
 
   assert.deepEqual(picture.hit(near), { institution: star.id });
 });
+
+test("Gleiche Auswahl wechselt bei Fußnotenhöhe auch ohne Resize und wartet auf die unverschobene Hand", (t) => {
+  let queue: (() => void)[] = [];
+  let now = performance.now();
+  t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
+    queue.push(f);
+    return 1;
+  }) as typeof setTimeout);
+  t.mock.method(globalThis, "clearTimeout", noop);
+  Object.assign(globalThis, {
+    document: {
+      createElement: surface,
+      fonts: Object.assign(new EventTarget(), {
+        check: () => true,
+        load: () => Promise.resolve([]),
+      }),
+    },
+    window: globalThis,
+    matchMedia: () => ({ matches: true }),
+    requestAnimationFrame: (f: FrameRequestCallback) => {
+      queue.push(() => f((now += 100)));
+      return 1;
+    },
+    cancelAnimationFrame: noop,
+    Path2D: class {
+      moveTo = noop;
+      lineTo = noop;
+      arc = noop;
+      closePath = noop;
+      rect = noop;
+    },
+  });
+  const flush = () => {
+    for (let i = 0; queue.length; i++) {
+      assert.ok(i < 100);
+      queue.shift()!();
+    }
+  };
+  const focus = "Verband",
+    members = Array.from(
+      { length: 81 },
+      (_, i) => "Kommune mit einem langen Namen " + i,
+    );
+  const stock = graph(
+    [focus, ...members],
+    members.map((id) => [id, focus]),
+  );
+  const recorded = recordedLines(stock);
+  let scene!: Scene;
+  const picture = new Picture(surface(), surface(), stock, {
+    moving: noop,
+    rest: (s) => (scene = s),
+    focused: noop,
+  });
+  t.after(() => picture.destroy());
+  const shown = { recorded, own: recorded, focus, foot: 0 };
+  picture.show(shown, "opening");
+  picture.resize(393, 550, 1);
+  flush();
+  assert.ok(!scene.headings?.length);
+  const at0 = picture.look(focus)!;
+  // No actual ResizeObserver call: the note alone crosses measured capacity.
+  picture.show({ ...shown, foot: 28 }, "here");
+  flush();
+  assert.ok(
+    scene.headings?.length,
+    "Fußnotenhöhe muss tatsächliche Wolken auslösen",
+  );
+  assert.ok(picture.look(focus)!.y > at0.y);
+  for (const id of [focus, ...members]) {
+    const p = picture.look(id)!;
+    assert.ok(p.x >= 0 && p.x <= 393 && p.y >= 0 && p.y <= 522, id);
+    assert.deepEqual(picture.hit(p), { institution: id });
+  }
+  picture.show(shown, "here");
+  flush();
+  assert.ok(!scene.headings?.length);
+  assert.ok(Math.abs(picture.look(focus)!.y - at0.y) < 1e-6);
+  // Raw pointer-down without a camera move: no re-center until release.
+  picture.hold(true);
+  picture.show({ ...shown, foot: 28 }, "here");
+  flush();
+  assert.ok(Math.abs(picture.look(focus)!.y - at0.y) < 1e-6);
+  picture.hold(false);
+  flush();
+  assert.ok(scene.headings?.length);
+  assert.ok(picture.look(focus)!.y > at0.y);
+  // A real drag during another pending reflow cancels any delayed re-center.
+  picture.show(shown, "here");
+  flush();
+  picture.hold(true);
+  picture.show({ ...shown, foot: 28 }, "here");
+  flush();
+  const holdAt = picture.look(focus)!;
+  picture.move(1, holdAt, { x: holdAt.x + 9, y: holdAt.y - 5 });
+  flush();
+  const moved = picture.look(focus)!;
+  picture.hold(false);
+  flush();
+  const after = picture.look(focus)!;
+  assert.ok(Math.hypot(moved.x - after.x, moved.y - after.y) < 1e-6);
+});

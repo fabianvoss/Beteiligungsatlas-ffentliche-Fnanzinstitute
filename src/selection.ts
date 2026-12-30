@@ -122,7 +122,11 @@ export class Nets {
     /** The sky on this screen. */
     sky: OpenSky,
     screen: Screen,
+    /** Same-focus note-only reflow: a former ordinary circle need not move
+     * unless the newly measured arrangement really needs clouds. */
+    retainOrdinary?: Selection,
   ): Selection {
+    const previousCache = this.last;
     const { id, own, way: steps } = chosen;
     const members = membersOf(this.graph, id, own);
     const {
@@ -134,6 +138,10 @@ export class Nets {
     const found = steps && this.wayFrom(id, steps, around, recorded, screen);
     const net = found?.net ?? around;
     const clouds = steps ? undefined : arrangement;
+    if (retainOrdinary && !retainOrdinary.clouds && !clouds && !steps) {
+      this.last = previousCache;
+      return retainOrdinary;
+    }
     const k0 = opens / (found?.zoom ?? 1);
     const at = sky.places.get(id)!;
     const extent = { ...sky.spread };

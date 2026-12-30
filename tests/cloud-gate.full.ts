@@ -205,3 +205,78 @@ test("SVWL echte Reflow-Wechsel und Rückkehr behalten ein sichtbares Öffnungsb
   await settled(page);
   await check("back", true);
 });
+
+test("SVWL Fußnotenwechsel ohne Resize und echte Picture-Hand bleiben korrekt", async ({
+  page,
+}) => {
+  test.skip(
+    test.info().project.name === "Desktop",
+    "Nur mobile Fußnotenhöhe kreuzt hier die gemessene Kapazität.",
+  );
+  await start(page);
+  await page.setViewportSize({ width: 393, height: 668 });
+  await settled(page);
+  await choose(page, "SVWL");
+  const check = async (stage: string, cloud: boolean) => {
+    const p = await proof(page, "svwl", ["svwl", "lbs-nordwest"]);
+    console.log(
+      "ATLAS_GATE_FOOT " +
+        JSON.stringify({ project: test.info().project.name, stage, ...p }),
+    );
+    expect(p.count).toBe(93);
+    expect(p.missing).toEqual([]);
+    expect(p.outside).toEqual([]);
+    expect(p.wanted.every((w) => !!w.at?.name)).toBeTruthy();
+    expect(p.texts.some((t) => t.text === "28 Zweckverbände")).toBe(cloud);
+    expect(p.texts.some((t) => t.text === "15 Städte")).toBe(cloud);
+    return p;
+  };
+  const old = await check("ordinary", false);
+  expect(old.screen.foot).toBe(0);
+  const oldY = old.wanted[0].at!.y;
+  // Signal the note using the actual public Picture of the page, without
+  // changing viewport or fake hit/geometry; exactly the known-shortcut case.
+  await page.evaluate(() => window.atlasPicture!.note(28));
+  const noted = await check("foot28", true);
+  expect(noted.screen.foot).toBe(28);
+  expect(noted.screen.height).toBe(old.screen.height);
+  await page.evaluate(() => window.atlasPicture!.note(0));
+  const returned = await check("foot0", false);
+  expect(returned.wanted[0].at!.y).toBeCloseTo(oldY, 6);
+  const held = await page.evaluate(async () => {
+    const p = window.atlasPicture!;
+    p.hold(true);
+    p.note(28);
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const y = p.look("svwl")!.y;
+    p.hold(false);
+    return y;
+  });
+  expect(held).toBeCloseTo(oldY, 6);
+  await check("stationary-release", true);
+  await page.evaluate(() => window.atlasPicture!.note(0));
+  await check("before-move", false);
+  const moved = await page.evaluate(async () => {
+    const p = window.atlasPicture!;
+    p.hold(true);
+    p.note(28);
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const at = p.look("svwl")!;
+    p.move(1, at, { x: at.x + 9, y: at.y - 5 });
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    const moved = p.look("svwl")!;
+    p.hold(false);
+    return moved;
+  });
+  await settled(page);
+  const after = await page.evaluate(() => window.atlasPicture!.look("svwl"));
+  expect(after!.x).toBeCloseTo(moved.x, 6);
+  expect(after!.y).toBeCloseTo(moved.y, 6);
+  console.log(
+    "ATLAS_GATE_FOOT_HELD " +
+      JSON.stringify({ project: test.info().project.name, moved, after }),
+  );
+});

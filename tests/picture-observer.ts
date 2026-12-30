@@ -20,6 +20,9 @@ export type PictureObserver = {
   hit: (p: Point) => ReturnType<Picture["hit"]>;
   zoom: () => number | undefined;
   screen: () => Frame["screen"] | undefined;
+  note: (foot: number) => void;
+  hold: (held: boolean) => void;
+  move: (factor: number, from: Point, to?: Point) => void;
 };
 
 declare global {
@@ -32,4 +35,10 @@ window.atlasPicture = {
   hit: (p) => live?.hit(p),
   zoom: () => live?.place().zoom,
   screen: () => (live as unknown as { last?: Frame } | undefined)?.last?.screen,
+  note: (foot) => {
+    const frame = (live as unknown as { last: Frame }).last;
+    live!.show({ ...frame.shown, foot }, "here");
+  },
+  hold: (held) => live!.hold(held),
+  move: (factor, from, to) => live!.move(factor, from, to),
 };
