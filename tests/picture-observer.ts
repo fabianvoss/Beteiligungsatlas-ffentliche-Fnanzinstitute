@@ -12,7 +12,8 @@ import { arrange as beforeRim } from "./star-arrangement-before-rim.ts";
 import type { Measure, Screen } from "../src/open-sky.ts";
 import type { Point } from "../src/point.ts";
 import { ends, isOwn, type Frame } from "../src/frame.ts";
-import { center, passage } from "../src/point.ts";
+import { center, passage, gap, square, overlaps } from "../src/point.ts";
+import { within } from "../src/way-layout.ts";
 import { visibleStrokeLength } from "../src/texts.ts";
 import {
   hit,
@@ -48,6 +49,9 @@ export type PictureObserver = {
   scene: () => Scene | undefined;
   opening: () => void;
   markerAudit: () => ReturnType<typeof auditMarkers>;
+  lbbwAudit: typeof lbbwAudit;
+  lbbwShift: typeof lbbwShift;
+  lbbwNear: typeof lbbwNear;
   surveyClouds: typeof surveyClouds;
   openingVisibility: (
     strokes: readonly { from: Point; to: Point; alpha: number }[],
@@ -391,7 +395,113 @@ function openingVisibility(
     });
 }
 
+
+function lbbwAudit() {
+  const f=(live as unknown as {last:Frame}).last;
+  const sel=f.selection;
+  if(!f.active || sel?.id!=="lbbw" || !sel.way) throw Error("Not the actual LBBW way");
+  const route=sel.way.lines;
+  const ids=new Set(route.flatMap(l=>[l.source,l.target]));
+  if(route.length!==14||ids.size!==9||!ids.has("mbg-baden-wuerttemberg"))
+    throw Error("Actual route identity changed");
+  const sc=sceneOf(f);
+  const members=sc.institutions.filter(n=>ids.has(n.id));
+  const lines=sc.lines.filter(l=>l.own);
+  const found=members.map(n=>({id:n.id,x:n.x,y:n.y,radius:n.size/2,symbol:n.symbol,pale:n.pale,name:!!n.name,nameBox:n.name}));
+  const byId=new Map(found.map(n=>[n.id,n]));
+  const hitId=(p:Point)=>{
+    const h=live!.hit(p), ref=hitReference(f,p);
+    const id=(x:typeof h)=>x&&("line" in x?"line:"+x.line.id:"institution:"+x.institution);
+    if(id(h)!==id(ref))throw Error("Exact/reference hit disagreement");
+    return id(h);
+  };
+  const chord=(a:Point,b:Point,n:typeof found[number])=>
+    within(a,b,square(n,n.radius),1)>0;
+  const chords=lines.flatMap(l=>found.filter(n=>n.id!==l.line.source&&n.id!==l.line.target&&chord(l.from,l.to,n)).map(n=>({line:l.line.id,station:n.id})));
+  const crossing=(a:Point,b:Point,c:Point,d:Point)=>{
+    const turn=(a:Point,b:Point,c:Point)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+    const s=(a:Point,b:Point,c:Point)=>Math.abs(turn(a,b,c))<=1e-10*gap(a,b)*gap(a,c)?0:Math.sign(turn(a,b,c));
+    return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0;
+  };
+  const crossingPairs=lines.flatMap((l,i)=>lines.slice(i+1).filter(o=>new Set([l.line.source,l.line.target,o.line.source,o.line.target]).size===4&&crossing(l.from,l.to,o.from,o.to)).map(o=>[l.line.id,o.line.id].sort().join(" / "))).sort();
+  const floor=f.screen.height-f.screen.foot-20;
+  const rim=found.filter(n=>n.x-n.radius<3||n.x+n.radius>f.screen.width-3||n.y-n.radius<3||n.y+n.radius>floor-3).map(n=>n.id);
+  const overlapsOwn=found.flatMap((n,i)=>found.slice(i+1).filter(o=>overlaps(square(n,n.radius),square(o,o.radius))).map(o=>n.id+"/"+o.id));
+  const short=lines.filter(l=>gap(l.from,l.to)-byId.get(l.line.source)!.radius-byId.get(l.line.target)!.radius<26||l.from.y>=l.to.y).map(l=>l.line.id);
+  const lineAudit=lines.map(l=>{
+    let run=0,best=0;
+    if(!l.figure){
+      const len=gap(l.from,l.to);
+      for(let d=0;d<=len;d++){
+        const t=d/len;
+        const p={x:l.from.x+(l.to.x-l.from.x)*t,y:l.from.y+(l.to.y-l.from.y)*t};
+        if(hitId(p)==="line:"+l.line.id)best=Math.max(best,++run);else run=0;
+      }
+    }
+    return {id:l.line.id,source:l.line.source,target:l.line.target,from:l.from,to:l.to,figure:l.figure,box:l.box,centerHit:hitId(center(l.box)),bareInterval:l.figure?null:best-1};
+  });
+  const allText=[...members.flatMap(n=>n.name?[{id:n.id,box:n.name}]:[]),...lines.flatMap(l=>l.figure?[{id:l.line.id,box:l.box}]:[])];
+  const textOverlap=allText.flatMap((t,i)=>allText.slice(i+1).filter(o=>overlaps(t.box,o.box)).map(o=>t.id+"/"+o.id));
+  const textChords=lines.flatMap(l=>allText.filter(t=>t.id!==l.line.source&&t.id!==l.line.target&&t.id!==l.line.id&&within(l.from,l.to,t.box)>0).map(t=>l.line.id+" / "+t.id));
+  return {screen:f.screen,camera:f.camera,morph:f.morph,z:f.camera.k/sel.k0,route:route.map(l=>l.id),members:found.map(n=>({...n,centerHit:hitId(n)})),lineAudit,chords,crossingPairs,rim,overlapsOwn,short,textOverlap,textChords};
+}
+function lbbwShift() {
+  const a=lbbwAudit();
+  if(!a.chords.length) return {status:"no-chord",before:a};
+  if(a.chords.length!==1||a.chords[0].line!=="step lbbw kgg-allgemein-baden-wuerttemberg"||a.chords[0].station!=="kgg-gartenbau-baden-wuerttemberg")
+    return {status:"different-blocker",before:a};
+  const station=a.members.find(n=>n.id===a.chords[0].station)!;
+  // Exact forbidden x intervals at this station's unchanged horizontal rank.
+  const intervals:[number,number][]=[];
+  const r=station.radius+1;
+  for(const l of a.lineAudit){
+    if(l.source===station.id||l.target===station.id)continue;
+    const lo=Math.max(Math.min(l.from.y,l.to.y),station.y-r);
+    const hi=Math.min(Math.max(l.from.y,l.to.y),station.y+r);
+    if(lo>hi)continue;
+    const x=(y:number)=>l.from.x+(l.to.x-l.from.x)*(y-l.from.y)/(l.to.y-l.from.y);
+    const [x0,x1]=l.from.y===l.to.y?[l.from.x,l.to.x]:[x(lo),x(hi)];
+    intervals.push([Math.min(x0,x1)-r,Math.max(x0,x1)+r]);
+  }
+  for(const n of a.members){
+    if(n.id!==station.id&&Math.abs(n.y-station.y)<n.radius+station.radius)
+      intervals.push([n.x-n.radius-station.radius,n.x+n.radius+station.radius]);
+  }
+  intervals.sort((x,y)=>x[0]-y[0]);
+  const joined:[number,number][]=[];
+  for(const x of intervals){
+    const last=joined.at(-1);
+    if(last&&x[0]<=last[1])last[1]=Math.max(last[1],x[1]);
+    else joined.push([...x]);
+  }
+  const block=joined.find(x=>x[0]<=station.x&&station.x<=x[1]);
+  if(!block)return {status:"no-boundary",before:a};
+  const candidates=[block[0]-1e-6,block[1]+1e-6].filter(x=>x>=station.radius+3&&x<=a.screen.width-3-station.radius).sort((x,y)=>Math.abs(x-station.x)-Math.abs(y-station.x));
+  if(!candidates.length)return {status:"no-boundary",before:a};
+  const dx=candidates[0]-station.x;
+  const frame=(live as unknown as {last:Frame}).last;
+  const net=frame.selection!.net as Map<string,Point>;
+  const old=net.get(station.id)!;
+  const scale=frame.morph*frame.camera.k/frame.selection!.k0;
+  if(!(scale>0))throw Error("Way is not standing");
+  // Diagnostic-only mutation of the actual live Picture selection, never production code.
+  net.set(station.id,{...old,x:old.x+dx/scale});
+  live!.draw();
+  return {status:"shifted",before:a,dx,block};
+}
+function lbbwNear() {
+  const f=(live as unknown as {last:Frame}).last;
+  const ids=new Set(f.selection!.way!.lines.flatMap(l=>[l.source,l.target]));
+  const sc=sceneOf(f);
+  const names=sc.institutions.filter(n=>ids.has(n.id)&&n.symbol&&n.name&&"institution" in (live!.hit(n)??{})&&(live!.hit(n) as {institution:string}).institution===n.id).map(n=>n.id);
+  const figures=sc.lines.filter(l=>l.own&&l.figure&&"line" in (live!.hit(center(l.box))??{})&&(live!.hit(center(l.box)) as {line:Line}).line===l.line).map(l=>l.line.id);
+  return {names,figures};
+}
+
 window.atlasPicture = {
+  lbbwAudit,
+  lbbwShift,
+  lbbwNear,
   look: (id) => live?.look(id),
   hit: (p) => live?.hit(p),
   referenceHit: (p) => {
