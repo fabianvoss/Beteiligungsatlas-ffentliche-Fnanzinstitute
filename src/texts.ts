@@ -181,6 +181,68 @@ export function placeTexts(
   memory: Memory,
   measure: Measure,
 ): Placed {
+  const lineStars = ground.net?.lineStars;
+  if (!ground.net?.way || !lineStars?.size)
+    return placeOnBoard(wants, ground, memory, measure);
+
+  // The unchanged Board is the preservation oracle, not the set of geometric
+  // candidates. A named or already-star station is never intentionally deferred.
+  const baseline = placeOnBoard(
+    wants,
+    { ...ground, net: { ...ground.net, lineStars: undefined } },
+    memory,
+    measure,
+  );
+  const eligible = new Set(
+    [...lineStars].filter(
+      (id) => baseline.symbols.has(id) && !baseline.labels.has(id),
+    ),
+  );
+  if (!eligible.size) return baseline;
+  const candidate = placeOnBoard(
+    wants,
+    { ...ground, net: { ...ground.net, lineStars: eligible } },
+    memory,
+    measure,
+  );
+  if (!candidate.lineStarReservations?.size) return baseline;
+  const sameBox = (a: Rect, b: Rect) =>
+    a.left === b.left &&
+    a.right === b.right &&
+    a.top === b.top &&
+    a.bottom === b.bottom;
+  for (const [id, old] of baseline.labels) {
+    const next = candidate.labels.get(id);
+    if (
+      !next ||
+      !sameBox(old, next) ||
+      old.align !== next.align ||
+      old.lines.length !== next.lines.length ||
+      old.lines.some((line, i) => line !== next.lines[i]) ||
+      old.rows.length !== next.rows.length ||
+      old.rows.some(
+        (row, i) =>
+          row.text !== next.rows[i].text || row.line !== next.rows[i].line,
+      )
+    )
+      return baseline;
+  }
+  for (const old of baseline.figures) {
+    const next = candidate.figures.find(({ line }) => line === old.line);
+    if (!next || !sameBox(old, next) || old.text !== next.text) return baseline;
+  }
+  for (const id of baseline.symbols)
+    if (!candidate.symbols.has(id) && !candidate.lineStarReservations.has(id))
+      return baseline;
+  return candidate;
+}
+
+function placeOnBoard(
+  wants: readonly Want[],
+  ground: Ground,
+  memory: Memory,
+  measure: Measure,
+): Placed {
   const board = new Board(ground, memory, measure);
   const given = ground.unfolding
     ? unfolding(wants, board)
@@ -1089,7 +1151,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
   const lineStars = ground.net!.way && ground.net!.lineStars;
-  const deferred = lineStars && new Set<Want>();
+  const deferred = lineStars ? new Set<Want>() : undefined;
   // Where some go without a name, a line below says so.
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
@@ -1167,7 +1229,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   /** Places the name where it covers nothing. */
   const label = (want: Want, leave: () => Rect[] = () => []) => {
     const { id, role, first, promised } = want;
-    if (!want.name || labels.has(id)) return;
+    if (!want.name || labels.has(id) || deferred?.has(want)) return;
     const own = isOwn(want);
     const symbol = symbols.has(want);
     /** Beside its symbol, room was made for its name. */
@@ -1249,7 +1311,9 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   // Neighbors before the rest: nothing pale stands on their names.
   for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
-  const missing = own.filter(({ id, name }) => name && !labels.has(id));
+  const missing = own.filter(
+    (want) => want.name && !labels.has(want.id) && !deferred?.has(want),
+  );
   if (missing.length <= 8)
     for (const want of missing)
       board.trade(want, own, (want) => {
@@ -1257,8 +1321,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         return labels.has(want.id);
       });
   // The actual point must stay visible and tappable when figures take room.
-  // Its own name has already been placed beside the usual star; other names
-  // already left the existing point room. Never keep a phantom full glyph.
+  // Its previously absent optional name waits until a full glyph can stand;
+  // other names already left existing point room. Never reserve a full glyph.
   if (deferred)
     for (const want of deferred) board.take([square(want, pointRoom)]);
   const steps = stepFigures(way, board);
