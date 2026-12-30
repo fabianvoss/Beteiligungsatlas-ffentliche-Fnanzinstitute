@@ -100,6 +100,50 @@ for (const r of manifest.routes) {
     expect(resultFound.found).toEqual([]);
   });
 }
+// Two explicitly observed desktop physical regressions are mandatory in
+// addition to the ordinary all-device route cases. The older semantic
+// assertions did not expose the foreign station chord / omitted opening
+// quantities. Reuse the exact measured physical proof, without an exception.
+for (const r of manifest.routes.filter(
+  (route) =>
+    route.view === "assets" &&
+    route.source === route.focus &&
+    route.target === "oev-online-dienste" &&
+    ["sparkasse-vorderpfalz", "zv-sparkasse-vorderpfalz"].includes(route.focus),
+)) {
+  test(`Physischer Weg: ${r.focus}/${r.target}`, async ({ page }, info) => {
+    test.skip(
+      info.project.name !== "Desktop",
+      "Exact measured desktop chord/figure regression; ordinary route remains required on this device",
+    );
+    info.annotations.push({
+      type: "risk",
+      description:
+        "Actual native foreign station chord and omitted opening quantities; no waiver",
+    });
+    const proof = await page.evaluate(
+      async ({ r, size }) => {
+        const map = await window.openMap(size);
+        return map.denseWayPhysicalRegression(r.focus, r.target, r.steps);
+      },
+      { r, size: screen(page) },
+    );
+    await info.attach("physical-way", {
+      body: JSON.stringify(proof),
+      contentType: "application/json",
+    });
+    expect.soft(proof.memberCount).toBe(r.members.length);
+    expect
+      .soft(proof.ordered)
+      .toEqual(r.steps.map(({ from, to }) => "step " + from + " " + to));
+    expect
+      .soft(proof.nearNames)
+      .toEqual([...new Set(r.steps.flatMap(({ from, to }) => [from, to]))]);
+    expect.soft(proof.nearFigures).toEqual(proof.ordered);
+    expect.soft(proof.stable).toBe(true);
+    expect.soft(proof.opening.errors).toEqual([]);
+  });
+}
 for (const n of manifest.nets) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });

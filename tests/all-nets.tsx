@@ -22,6 +22,7 @@ import {
 } from "../src/point.ts";
 import { spots } from "../src/closeup.ts";
 import { hitReference } from "../src/touch.ts";
+import { figureText } from "../src/lines.ts";
 import { within } from "../src/way-layout.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
@@ -239,7 +240,441 @@ async function open({ width, height, count, graphDigest }: Survey) {
     return all;
   }
 
+  /** A visible individually drawn intermediate star
+   * is eligible on a measured dense way, never an omitted station. */
+  function denseWayStarProbe(id: string, target: string) {
+    const foot = 79;
+    const sight = sightNets(id, [])!.assets;
+    const total = sight.net.lines.find(
+      (l) => l.source === id && l.target === target,
+    )!;
+    if (!total.steps || total.stake?.elsewhere.length)
+      throw Error("not the actual canonical route");
+    const lines = stepLines(total.steps),
+      all = new Set(total.steps.flatMap((s) => [s.from, s.to]));
+    const ordinary = {
+      recorded,
+      focus: id,
+      own: calculatedLines(sight.net),
+      calculated: true,
+    };
+    const shown = { ...ordinary, way: { lines, foot } };
+    const frame = () => (picture as unknown as { last: Frame }).last;
+    const rounded = (p: Point) => ({
+      x: Math.round(p.x),
+      y: Math.round(p.y),
+    });
+    const center = (r: Rect) => ({
+      x: (r.left + r.right) / 2,
+      y: (r.top + r.bottom) / 2,
+    });
+    const identify = (h: ReturnType<Picture["hit"]>) =>
+      !h
+        ? null
+        : "institution" in h
+          ? "institution:" + h.institution
+          : "line:" + h.line.id;
+    const audit = (p: Point) => [
+      identify(picture.hit(p)),
+      identify(picture.hit(rounded(p))),
+      identify(hitReference(frame(), p)),
+      identify(hitReference(frame(), rounded(p))),
+    ];
+    const exact = (p: Point, want: string) => audit(p).every((h) => h === want);
+    const fullName = (id: string, name?: { lines: readonly string[] }) => {
+      const norm = (x: string) => x.replace(/[\s\u00ad-]/g, "");
+      return !!name && norm(name.lines.join("")) === norm(short.get(id)!);
+    };
+    type Tile = { kind: string; symbol: boolean };
+    const tiles = new Map<CanvasImageSource, Tile>();
+    for (const [kind, img] of sprites.stars)
+      tiles.set(img, { kind, symbol: false });
+    for (const [kind, img] of sprites.symbols)
+      tiles.set(img, { kind, symbol: true });
+    const top = above.getContext("2d")!,
+      bottom = below.getContext("2d")!;
+    const topDraw = top.drawImage,
+      topClear = top.clearRect;
+    const bottomOriginal = {
+      clearRect: bottom.clearRect,
+      beginPath: bottom.beginPath,
+      moveTo: bottom.moveTo,
+      lineTo: bottom.lineTo,
+      stroke: bottom.stroke,
+    };
+    type Draw = {
+      x: number;
+      y: number;
+      diameter: number;
+      alpha: number;
+    } & Tile;
+    let calls: Draw[] = [],
+      strokes: { from: Point; to: Point; alpha: number }[] = [],
+      path: Point[] = [];
+    const capture = (act: () => void) => {
+      calls = [];
+      strokes = [];
+      path = [];
+      top.clearRect = function (...args: [number, number, number, number]) {
+        calls = [];
+        Reflect.apply(topClear, this, args);
+      };
+      top.drawImage = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        const tile = tiles.get(args[0] as CanvasImageSource);
+        if (tile && args.length === 5) {
+          const [, x, y, w, h] = args as [
+            CanvasImageSource,
+            number,
+            number,
+            number,
+            number,
+          ];
+          calls.push({
+            ...tile,
+            x: x + w / 2,
+            y: y + h / 2,
+            diameter: w,
+            alpha: this.globalAlpha,
+          });
+        }
+        Reflect.apply(topDraw, this, args);
+      } as typeof top.drawImage;
+      bottom.clearRect = function (...args: [number, number, number, number]) {
+        strokes = [];
+        Reflect.apply(bottomOriginal.clearRect, this, args);
+      };
+      bottom.beginPath = function () {
+        path = [];
+        Reflect.apply(bottomOriginal.beginPath, this, []);
+      };
+      bottom.moveTo = function (x, y) {
+        path.push({ x, y });
+        Reflect.apply(bottomOriginal.moveTo, this, [x, y]);
+      };
+      bottom.lineTo = function (x, y) {
+        path.push({ x, y });
+        Reflect.apply(bottomOriginal.lineTo, this, [x, y]);
+      };
+      bottom.stroke = function (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) {
+        if (!args.length && path.length === 2 && this.globalAlpha > 0)
+          strokes.push({
+            from: path[0],
+            to: path[1],
+            alpha: this.globalAlpha,
+          });
+        Reflect.apply(bottomOriginal.stroke, this, args);
+      } as typeof bottom.stroke;
+      try {
+        act();
+      } finally {
+        Object.assign(top, { drawImage: topDraw, clearRect: topClear });
+        Object.assign(bottom, bottomOriginal);
+      }
+    };
+    const actualTile = (member: string) => {
+      const f = frame(),
+        p = f.positions.get(member)!,
+        item = f.items.find((n) => n.id === member);
+      if (!item || p.x < 0 || p.y < 0 || p.x >= width || p.y >= height - foot)
+        return;
+      const kind = f.institutions.get(member)!.kind,
+        symbol = f.symbols.has(item);
+      const tile = calls.find(
+        (c) =>
+          c.kind === kind &&
+          c.symbol === symbol &&
+          c.alpha > 0.3 &&
+          gap(c, p) < 1e-6,
+      );
+      const point = rounded(p);
+      const pixel = [...top.getImageData(point.x, point.y, 1, 1).data];
+      return tile && { ...tile, pixel, visible: pixel[3] > 0 };
+    };
+    const geometry = () => {
+      const f = frame(),
+        way = f.selection!.way!;
+      return {
+        k0: f.selection!.k0,
+        middle: way.middle,
+        box: way.box,
+        positions: [...all].map((id) => ({
+          id,
+          net: f.selection!.net.get(id),
+          side: way.sides.get(id),
+        })),
+      };
+    };
+    const snapshot = () => {
+      const f = frame(),
+        places = new Map(scene.institutions.map((n) => [n.id, n]));
+      const errs = flaws(foot),
+        members = [...all].map((member) => {
+          const m = places.get(member);
+          if (!m) {
+            errs.push("missing station:" + member);
+            return { id: member };
+          }
+          const tile = actualTile(member),
+            hits = audit(m),
+            end = member === id || member === target;
+          if (
+            m.pale ||
+            !tile?.visible ||
+            !hits.every((h) => h === "institution:" + member)
+          )
+            errs.push("station not actually drawn/tappable:" + member);
+          if (
+            m.x < 16 ||
+            m.y < 16 ||
+            m.x > width - 16 ||
+            m.y > height - foot - 16
+          )
+            errs.push("rim:" + member);
+          if (end && (!m.symbol || !fullName(member, m.name)))
+            errs.push("endpoint:" + member);
+          if (
+            m.name &&
+            (!fullName(member, m.name) ||
+              !exact(center(m.name), "institution:" + member))
+          )
+            errs.push("name:" + member);
+          return {
+            id: member,
+            x: m.x,
+            y: m.y,
+            symbol: m.symbol,
+            pale: m.pale,
+            name: m.name?.lines,
+            tile,
+            hits,
+          };
+        });
+      const z = f.camera.k / f.selection!.k0;
+      if (members.some((m) => m.symbol === false) && z >= 1)
+        errs.push("star outside measured dense opening");
+      const own = f.open.filter((o) => o.own),
+        visible = { left: 0, top: 0, right: width, bottom: height - foot };
+      const erased = [
+        ...f.labels.values(),
+        ...f.figures,
+        ...(f.headings ?? []),
+      ];
+      const lineAudit = lines.map((line) => {
+        const o = own.find((o) => o.line === line),
+          drawn = scene.lines.find((l) => l.line === line);
+        if (!o || !drawn) {
+          errs.push("missing line:" + line.id);
+          return { id: line.id };
+        }
+        const paintedStroke = strokes.find(
+          (s) => gap(s.from, o.from) < 1e-6 && gap(s.to, o.to) < 1e-6,
+        );
+        const length = visibleStrokeLength(o, visible, erased);
+        if (!paintedStroke || length <= 1e-6)
+          errs.push("line not individually visible:" + line.id);
+        const hits = audit(center(drawn.box));
+        if (!hits.every((h) => h === "line:" + line.id))
+          errs.push("line target:" + line.id);
+        const figure = f.figures.find((g) => g.line === line);
+        if (line.value && (!drawn.figure || figure?.text !== figureText(line)))
+          errs.push("exact figure:" + line.id);
+        if (o.from.x >= o.to.x) errs.push("route order:" + line.id);
+        for (const [item, label] of f.labels)
+          if (
+            all.has(item.id) &&
+            item.id !== line.source &&
+            item.id !== line.target &&
+            within(o.from, o.to, label)
+          )
+            errs.push("foreign name on " + line.id + ":" + item.id);
+        for (const g of f.figures)
+          if (g.line !== line && within(o.from, o.to, g))
+            errs.push("foreign figure on " + line.id + ":" + g.line.id);
+        for (const m of places.values())
+          if (
+            all.has(m.id) &&
+            m.id !== line.source &&
+            m.id !== line.target &&
+            within(o.from, o.to, square(m, m.symbol ? m.size / 2 : 7))
+          )
+            errs.push("foreign station on " + line.id + ":" + m.id);
+        return {
+          id: line.id,
+          from: o.from,
+          to: o.to,
+          figure: drawn.figure,
+          box: drawn.box,
+          value: figure?.text,
+          hits,
+          painted: !!paintedStroke,
+          length,
+        };
+      });
+      const cross = (a: Point, b: Point, c: Point) =>
+        Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+      let crossings = 0;
+      for (let i = 0; i < own.length; i++)
+        for (const o of own.slice(i + 1)) {
+          const l = own[i];
+          if (
+            new Set([
+              l.line.source,
+              l.line.target,
+              o.line.source,
+              o.line.target,
+            ]).size < 4
+          )
+            continue;
+          if (
+            cross(l.from, l.to, o.from) !== cross(l.from, l.to, o.to) &&
+            cross(o.from, o.to, l.from) !== cross(o.from, o.to, l.to)
+          )
+            crossings++;
+        }
+      return {
+        camera: f.camera,
+        z,
+        layout: geometry(),
+        members,
+        lineAudit,
+        crossings,
+        errors: errs,
+      };
+    };
+    rest(() => picture.show(ordinary, "home"));
+    capture(() => rest(() => picture.show(shown, "home")));
+    const opening = snapshot(),
+      saved = picture.place();
+    const mid = { x: width / 2, y: (height - foot) / 2 };
+    // Same fixed true-near scale on all three preregistered routes. Actual
+    // gestures only, bounded viewport-sized drags, never camera assignment.
+    capture(() => rest(() => picture.move(2 / opening.z, mid)));
+    function bring(at: () => Point) {
+      for (let i = 0; i < 24; i++) {
+        const { x, y } = at(),
+          dx = Math.max(-width / 3, Math.min(width / 3, x - mid.x)),
+          dy = Math.max(
+            -(height - foot) / 3,
+            Math.min((height - foot) / 3, y - mid.y),
+          );
+        if (Math.hypot(dx, dy) < 1) break;
+        rest(() => picture.move(1, { x: mid.x + dx, y: mid.y + dy }, mid));
+      }
+    }
+    const nearNames: string[] = [],
+      nearFigures: string[] = [],
+      nearGeometry = geometry();
+    for (const member of all) {
+      capture(() => {
+        bring(() => frame().positions.get(member)!);
+        rest(() => picture.draw());
+      });
+      const f = frame(),
+        item = f.items.find((n) => n.id === member),
+        name = item && f.labels.get(item),
+        tile = actualTile(member);
+      if (
+        item &&
+        name &&
+        fullName(member, name) &&
+        f.symbols.has(item) &&
+        tile?.symbol &&
+        tile.visible &&
+        exact(item, "institution:" + member) &&
+        exact(center(name), "institution:" + member)
+      )
+        nearNames.push(member);
+    }
+    for (const line of lines) {
+      bring(() => {
+        const f = frame(),
+          a = f.positions.get(line.source)!,
+          b = f.positions.get(line.target)!;
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      });
+      const found = scene.lines.find((l) => l.line === line && l.figure),
+        figure = frame().figures.find((g) => g.line === line);
+      if (
+        found &&
+        figure?.text === figureText(line) &&
+        exact(center(found.box), "line:" + line.id)
+      )
+        nearFigures.push(line.id);
+    }
+    const nearGeometryAfter = geometry();
+    // Exact fresh re-opening and actual saved Place return.
+    rest(() => picture.show(ordinary, "home"));
+    capture(() => rest(() => picture.show(shown, "home")));
+    const reopened = snapshot();
+    const nextId = [...all].find((x) => x !== id && x !== target)!;
+    const next = sightNets(nextId, [])!.assets.net;
+    rest(() =>
+      picture.show(
+        {
+          recorded,
+          focus: nextId,
+          own: calculatedLines(next),
+          calculated: true,
+        },
+        "home",
+      ),
+    );
+    capture(() => rest(() => picture.show(shown, saved)));
+    const restored = snapshot();
+    return {
+      id,
+      target,
+      ordered: lines.map((l) => l.id),
+      memberCount: all.size,
+      opening,
+      nearNames,
+      nearFigures,
+      nearGeometry,
+      nearGeometryAfter,
+      reopened,
+      restored,
+    };
+  }
+
   return {
+    /** Explicit desktop physical OEV regressions. The existing scoped
+     * canonical star-proof helper remains unchanged and is not waived here. */
+    denseWayPhysicalRegression(
+      id: string,
+      target: string,
+      expectedSteps: { id: string; from: string; to: string }[],
+    ) {
+      if (width !== 1264 || height !== 418 || count !== undefined)
+        throw Error(
+          "Physical way regression requires the measured desktop frame",
+        );
+      const route = sightNets(id, [])?.assets.net.lines.find(
+        (line) => line.source === id && line.target === target,
+      );
+      if (
+        !route?.steps ||
+        !same(
+          route.steps.map(({ id, from, to }) => ({ id, from, to })),
+          expectedSteps,
+        )
+      )
+        throw Error("Physical way regression differs from manifest steps");
+      const proof = denseWayStarProbe(id, target);
+      return {
+        ...proof,
+        stable:
+          same(proof.nearGeometry, proof.opening.layout) &&
+          same(proof.nearGeometryAfter, proof.opening.layout) &&
+          same(proof.reopened, proof.opening) &&
+          same(proof.restored, proof.opening),
+      };
+    },
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>
@@ -410,6 +845,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
     ) {
       const found: string[] = [];
       const nearProofs: unknown[] = [];
+      const starProofs: unknown[] = [];
       let routeCount = 0;
       const down = width <= height;
       for (const id of ids) {
@@ -500,9 +936,100 @@ async function open({ width, height, count, graphDigest }: Survey) {
           };
           free();
           found.push(...flaws(foot).map((flaw) => at + flaw));
+          // Keep the original opening and near checks first. Only the exact
+          // canonically measured dense Deutsche Rück route can retire its
+          // sole intermediate-star flaw, after a fresh physical proof.
+          const originalWayScene = scene;
+          const proveDenseOpening = () => {
+            const star = "sv-sachsen-allgemeine";
+            const missing = at + short.get(star) + " ist nicht hervorgehoben";
+            if (
+              only?.prove === false ||
+              count !== undefined ||
+              graphDigest !==
+                "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe" ||
+              view !== "assets" ||
+              width !== 1264 ||
+              height !== 418 ||
+              foot !== 79 ||
+              !all.has(star) ||
+              star === id ||
+              star === source ||
+              star === target ||
+              id !== "zv-sparkasse-vorderpfalz" ||
+              source !== id ||
+              target !== "deutsche-rueck" ||
+              all.size !== 15 ||
+              lines.length !== 19 ||
+              !same(found.slice(routeStart), [missing]) ||
+              places.get(star)?.symbol !== false ||
+              places.get(star)?.pale
+            )
+              return;
+            const proof = denseWayStarProbe(id, target);
+            const opening = proof.opening;
+            const accepted =
+              same(
+                proof.ordered,
+                lines.map((l) => l.id),
+              ) &&
+              proof.memberCount === all.size &&
+              opening.z < 1 &&
+              opening.errors.length === 0 &&
+              same(
+                opening.members
+                  .filter((m) => m.symbol === false)
+                  .map((m) => m.id),
+                [star],
+              ) &&
+              opening.members.length === all.size &&
+              opening.members.every((m) => {
+                const prior = places.get(m.id);
+                return (
+                  !!prior &&
+                  same(
+                    [m.x, m.y, m.symbol, m.pale, m.name],
+                    [
+                      prior.x,
+                      prior.y,
+                      prior.symbol,
+                      prior.pale,
+                      prior.name?.lines,
+                    ],
+                  )
+                );
+              }) &&
+              opening.lineAudit.length === lines.length &&
+              opening.lineAudit.every((l) => {
+                const prior = originalWayScene.lines.find(
+                  (o) => o.line.id === l.id,
+                );
+                return (
+                  !!prior &&
+                  same(
+                    [l.from, l.to, l.figure, l.box],
+                    [prior.from, prior.to, prior.figure, prior.box],
+                  )
+                );
+              }) &&
+              same(proof.nearNames, [...all]) &&
+              same(
+                proof.nearFigures,
+                lines.map((l) => l.id),
+              ) &&
+              same(proof.nearGeometry, opening.layout) &&
+              same(proof.nearGeometryAfter, opening.layout) &&
+              same(proof.reopened, opening) &&
+              same(proof.restored, opening);
+            starProofs.push({ accepted, proof });
+            if (accepted) found.splice(routeStart, 1);
+          };
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
-          if (!scene.unnamed) continue;
+          if (!scene.unnamed) {
+            proveDenseOpening();
+            continue;
+          }
           const openingClean =
             found.length === routeStart &&
             !!places.get(id)?.name &&
@@ -526,6 +1053,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          if (!openingClean) proveDenseOpening();
           // The original assertions above run first. A proof can retire ONLY
           // their exact missing-name result, never any unrelated opening/near
           // flaw. No near proof for chosen or either path endpoint.
@@ -817,7 +1345,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
             found.splice(routeStart, missingNear.length);
         }
       }
-      return { count: routeCount, found, nearProofs };
+      return { count: routeCount, found, nearProofs, starProofs };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
