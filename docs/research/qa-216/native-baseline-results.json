@@ -1,0 +1,2767 @@
+{
+  "run": 52789848362,
+  "testedCommit": "2e37797e817aa79abca6c3aa2c1f5214096ee502",
+  "diagnosticCommit": "83c63032fc2a540ef36a946174fc0a6cbcbef167",
+  "production": "db90efb5562eab028196e4a85b3ae98a609ada38",
+  "stock": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "graph": {
+    "institutions": 2197,
+    "relationships": 3350,
+    "digest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe"
+  },
+  "listOnlyRun": 52789424750,
+  "priorOriginalCorpus": {
+    "titles": 1383,
+    "nativeExecuted": 0,
+    "note": "Preserved as opt-in; no statuses inferred from this representative baseline."
+  },
+  "counts": {
+    "listed": 381,
+    "unique": 381,
+    "pass": 342,
+    "redAssertion": 33,
+    "redTimeout": 2,
+    "notApplicable": 4,
+    "unexecuted": 0
+  },
+  "jobs": [
+    {
+      "id": 163399929647,
+      "name": "native (iPhone, 2)",
+      "conclusion": "failure",
+      "listed": 63,
+      "passed": 60,
+      "red": 3,
+      "timeout": 2,
+      "notApplicable": 0,
+      "unexecuted": 0
+    },
+    {
+      "id": 163399930284,
+      "name": "native (Mobil, 1)",
+      "conclusion": "failure",
+      "listed": 64,
+      "passed": 50,
+      "red": 12,
+      "timeout": 0,
+      "notApplicable": 2,
+      "unexecuted": 0
+    },
+    {
+      "id": 163399930394,
+      "name": "native (Desktop, 1)",
+      "conclusion": "failure",
+      "listed": 64,
+      "passed": 59,
+      "red": 5,
+      "timeout": 0,
+      "notApplicable": 0,
+      "unexecuted": 0
+    },
+    {
+      "id": 163399930437,
+      "name": "native (iPhone, 1)",
+      "conclusion": "failure",
+      "listed": 64,
+      "passed": 48,
+      "red": 14,
+      "timeout": 0,
+      "notApplicable": 2,
+      "unexecuted": 0
+    },
+    {
+      "id": 163399930530,
+      "name": "native (Desktop, 2)",
+      "conclusion": "success",
+      "listed": 63,
+      "passed": 63,
+      "red": 0,
+      "timeout": 0,
+      "notApplicable": 0,
+      "unexecuted": 0
+    },
+    {
+      "id": 163399930602,
+      "name": "native (Mobil, 2)",
+      "conclusion": "failure",
+      "listed": 63,
+      "passed": 62,
+      "red": 1,
+      "timeout": 0,
+      "notApplicable": 0,
+      "unexecuted": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/alb-donau-kreis/alb-donau-kreis/mbg-baden-wuerttemberg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/cyco-cyber-competence/alb-donau-kreis/cyco-cyber-competence",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/kreissparkasse-freudenstadt/kreissparkasse-freudenstadt/mbg-baden-wuerttemberg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-aschaffenburg/landkreis-aschaffenburg/lbs-sued",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/assistance-partner-verwaltung",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "7.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/oev-online-dienste",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "7.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/union-reiseversicherung",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/assistance-partner-verwaltung",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "7.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/oev-online-dienste",
+      "job": 163399930394,
+      "status": "red-assertion",
+      "duration": "8.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: S.V. Holding Dresden ist nicht hervorgehoben\","
+      ]
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/ni/ni/nordlb",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/nordlb/sparkassenstuetzungsfonds/nordlb",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/ilb",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "4.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/nrw-bank",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "4.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-saarbruecken/sparkasse-saarbruecken/buergschaftsbank-saarland",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930394,
+      "status": "red-assertion",
+      "duration": "7.0s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: SV Gebäudeversicherung ist nicht hervorgehoben\","
+      ]
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionsfonds",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionskasse",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-landstuhl/stadt-landstuhl/sparkassen-pensionskasse",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-velbert/stadt-velbert/siz-service",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/cyco-cyber-competence",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/da-shared-service",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/deutsche-rueck",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "7.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930394,
+      "status": "red-assertion",
+      "duration": "7.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Bayern-Versicherung Leben ist nicht hervorgehoben\","
+      ]
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/reha-assist",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert-geschaeftsfuehrung",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "6.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/assistance-partner/provinzial-holding/assistance-partner",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "4.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/bgg-bayern/svb/bgg-bayern",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/by/by/bgg-bayern",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/lbbw/lbbw/mbg-baden-wuerttemberg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/svb/svb/bgg-bayern",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:84:3 › Weg: influence/vbg/zv-sparkasse-hochfranken/vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:114:3 › Physischer Weg: sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930394,
+      "status": "red-assertion",
+      "duration": "8.9s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"exact figure:step provinzial-rheinland-holding provinzial-holding\",",
+        "+   \"exact figure:step sv-holding-stuttgart sv-leben\",",
+        "+   \"exact figure:step sv-holding-stuttgart bsoe\",",
+        "+   \"foreign station on step sv-holding-stuttgart bsoe:sv-leben\",",
+        "+   \"exact figure:step bsoe sv-holding-dresden\",",
+        "+   \"exact figure:step provinzial-holding provinzial-next\",",
+        "+   \"exact figure:step bayern-versicherung-leben bsoe\","
+      ]
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:114:3 › Physischer Weg: zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930394,
+      "status": "red-assertion",
+      "duration": "8.7s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"exact figure:step vbg vkb\",",
+        "+   \"exact figure:step sv-gebaeude oev-online-dienste\",",
+        "+   \"foreign station on step sv-gebaeude oev-online-dienste:provinzial-versicherung\",",
+        "+   \"exact figure:step sv-holding-stuttgart sv-leben\",",
+        "+   \"exact figure:step provinzial-versicherung oev-online-dienste\",",
+        "+   \"exact figure:step sv-holding-stuttgart bsoe\",",
+        "+   \"exact figure:step bayern-versicherung-leben bsoe\","
+      ]
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/bsoe",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/mbg-sachsen",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/rsgv",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/sgvht",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-freiburg-noerdlicher-breisgau",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-iserlohn",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "4.9s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/sv-holding-stuttgart",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/svbw",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/svwl",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-kulmbach-kronach",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "7.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-niederbayern-mitte",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/gemeinde-hardheim",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/helaba",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/sparkasse-neckartal-odenwald",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/svb",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/svbw",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/svn",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/svwl",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: direct/vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: influence/kreissparkasse-bautzen",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "4.9s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: influence/svbw",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: influence/vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:148:3 › Netz: influence/vc-mittelrhein",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 1: gemeinde-hardheim,helaba,sparkasse-neckartal-odenwald",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "11.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 2: svb,svbw,svn",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "15.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 3: svwl,vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "9.9s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 1: kreissparkasse-bautzen,svbw,vbg",
+      "job": 163399930394,
+      "status": "pass",
+      "duration": "13.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 2: vc-mittelrhein",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:194:1 › Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei drei Tempi",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "21.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.05",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "16.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.5",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "10.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:221:1 › Nach dem Verschieben zählt beim Heranzoomen die Mitte",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "16.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken,ni,eifelkreis-bitburg-pruem",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 2: helaba,hsgv,nordlb,aka",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 3: gemeinde-bestwig,kreis-euskirchen,landkreis-berchtesgadener-land,landkreis-osnabrueck",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 4: mbg-berlin-brandenburg,skp-verbund-kg,sparkasse-koelnbonn,sparkasse-vorpommern",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "6.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 2: ni,stadt-heppenheim",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 2: ni,stadt-heppenheim",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 4: hsgv,oesa-leben",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 4: hsgv,oesa-leben",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 5: nordlb,gemeinde-brigachtal",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "10.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 5: nordlb,gemeinde-brigachtal",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "12.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "9.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 9: svbw,svb",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "7.9s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 9: svbw,svb",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 10: svwl,vbg",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "8.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 10: svwl,vbg",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:265:1 › VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "12.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:303:1 › Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "26.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:325:1 › Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "14.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "5.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 1",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 2",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 3",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 4",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen, auch wenn es 2747 sind",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "7.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 1",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 2",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 3",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 4",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 1",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "19.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 2",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "19.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 3",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "20.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 1",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "19.8s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 2",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "22.0s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 3",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "18.6s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 4",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "19.3s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 5",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "19.5s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:401:1 › Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:412:1 › Auch eine blasse Linie im Umfeld lässt sich öffnen, wo sie allein liegt",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "4.7s"
+    },
+    {
+      "id": "[Desktop] › tests/representative.spec.ts:424:1 › Weitab von der letzten Auswahl fehlt keine ihrer Linien",
+      "job": 163399930530,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/alb-donau-kreis/alb-donau-kreis/mbg-baden-wuerttemberg",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "6.2s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: Alb-Donau-Kreis steht am Rand\",",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: MBG Baden-Württemberg steht am Rand\",",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: KGG Handwerk BW fehlt\",",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: KGG Industrie, Verkehr, Gastgewerbe BW fehlt\",",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: KGG Freie Berufe BW fehlt\",",
+        "+   \"Alb-Donau-Kreis, assets, Alb-Donau-Kreis → MBG Baden-Württemberg: KGG allgemein BW steht am Rand\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/cyco-cyber-competence/alb-donau-kreis/cyco-cyber-competence",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/kreissparkasse-freudenstadt/kreissparkasse-freudenstadt/mbg-baden-wuerttemberg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-aschaffenburg/landkreis-aschaffenburg/lbs-sued",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/assistance-partner-verwaltung",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "7.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/oev-online-dienste",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "8.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Landkreis Germersheim fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Zweckverband Sparkasse Südpfalz fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: VBG steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: OEV fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SVRP steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Lebensversicherung steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: ÖRAG steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Versicherung AG fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Nord Brandkasse fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Next fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkassen-Versicherung Sachsen Allgemeine steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Landkreis Germersheim → Zweckverband Sparkasse Südpfalz · Mitgliedschaft · Anteil am Zweckverband 24,80 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Zweckverband Sparkasse Südpfalz → Sparkasse Südpfalz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz → VBG · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz → SVRP · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart → SV Gebäudeversicherung · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Gebäudeversicherung → OEV · Kapitalbeteiligung · 15,54 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SVRP → Provinzial Rheinland Holding · Kapitalbeteiligung · 33,33 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: ÖRAG → OEV · Kapitalbeteiligung · 1,93 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Versicherung AG → OEV · Kapitalbeteiligung · 9,81 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Nord Brandkasse · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Nord Brandkasse → OEV · Kapitalbeteiligung · 7,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Next · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/union-reiseversicherung",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "6.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/assistance-partner-verwaltung",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "7.9s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Kreissparkasse Mayen fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SVRP steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Holding Stuttgart fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Lebensversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: ÖRAG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Deutsche Assistance fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Deutsche Assistance Service fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: assistance partner fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: assistance partner Verwaltung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: VBG fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Versicherungskammer Bayern fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: VKB Rechtsschutz Service fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Zweckverband Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkassen-Versicherung Sachsen Allgemeine fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz → Kreissparkasse Mayen · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Kreissparkasse Mayen → SVRP · Kapitalbeteiligung · 2,90 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Deutsche Assistance → Deutsche Assistance Service · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Deutsche Assistance Service → assistance partner · Kapitalbeteiligung · 12,50 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: assistance partner → assistance partner Verwaltung · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Kreissparkasse Mayen → VBG · Kapitalbeteiligung · 0,30 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: VBG → Versicherungskammer Bayern · Kapitalbeteiligung · 83,92 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Versicherungskammer Bayern → VKB Rechtsschutz Service · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SVRP → Versicherungskammer Bayern · Kapitalbeteiligung · 1,58 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz → Zweckverband Sparkasse Koblenz · Mitgliedschaft · Anteil am Zweckverband 50,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Zweckverband Sparkasse Koblenz → Sparkasse Koblenz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkasse Koblenz → SVRP · Kapitalbeteiligung · 7,30 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkasse Koblenz → VBG · Kapitalbeteiligung · 0,70 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/oev-online-dienste",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "9.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Kreissparkasse Mayen fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: VBG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: OEV fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SVRP steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Zweckverband Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Lebensversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: ÖRAG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Versicherung AG fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Nord Brandkasse fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Next fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Sparkassen-Versicherung Sachsen Allgemeine steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz → Kreissparkasse Mayen · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Kreissparkasse Mayen → VBG · Kapitalbeteiligung · 0,30 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Kreissparkasse Mayen → SVRP · Kapitalbeteiligung · 2,90 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz → Zweckverband Sparkasse Koblenz · Mitgliedschaft · Anteil am Zweckverband 50,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Zweckverband Sparkasse Koblenz → Sparkasse Koblenz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Sparkasse Koblenz → VBG · Kapitalbeteiligung · 0,70 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Sparkasse Koblenz → SVRP · Kapitalbeteiligung · 7,30 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart → SV Gebäudeversicherung · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Gebäudeversicherung → OEV · Kapitalbeteiligung · 15,54 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG → OEV · Kapitalbeteiligung · 9,66 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: ÖRAG → OEV · Kapitalbeteiligung · 1,93 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Versicherung AG → OEV · Kapitalbeteiligung · 9,81 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG → Provinzial Nord Brandkasse · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Nord Brandkasse → OEV · Kapitalbeteiligung · 7,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG → Provinzial Next · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/ni/ni/nordlb",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/nordlb/sparkassenstuetzungsfonds/nordlb",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/ilb",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "4.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/nrw-bank",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "4.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-saarbruecken/sparkasse-saarbruecken/buergschaftsbank-saarland",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "7.3s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: VKB Rechtsschutz Service → ÖRAG · Kapitalbeteiligung · 25,10 % fehlt\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: Bayern-Versicherung Leben → BSÖ Beteiligungsgesellschaft · Kapitalbeteiligung · 45,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionsfonds",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "6.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionskasse",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "6.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-landstuhl/stadt-landstuhl/sparkassen-pensionskasse",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "7.3s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sickingenstadt Landstuhl, assets, Sickingenstadt Landstuhl → Sparkassen Pensionskasse: Sickingenstadt Landstuhl steht am Rand\",",
+        "+   \"Sickingenstadt Landstuhl, assets, Sickingenstadt Landstuhl → Sparkassen Pensionskasse: Provinzial Holding AG steht am Rand\",",
+        "+   \"Sickingenstadt Landstuhl, assets, Sickingenstadt Landstuhl → Sparkassen Pensionskasse: Sparkassen Pensionskasse steht am Rand\",",
+        "+   \"Sickingenstadt Landstuhl, assets, Sickingenstadt Landstuhl → Sparkassen Pensionskasse: Provinzial Lebensversicherung steht am Rand\",",
+        "+   \"Sickingenstadt Landstuhl, assets, Sickingenstadt Landstuhl → Sparkassen Pensionskasse: Provinzial Holding AG → Provinzial Lebensversicherung · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-velbert/stadt-velbert/siz-service",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/cyco-cyber-competence",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "7.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/da-shared-service",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "6.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/deutsche-rueck",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "6.2s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → Deutsche Rück: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → Deutsche Rück: Bayern-Versicherung Leben → BSÖ Beteiligungsgesellschaft · Kapitalbeteiligung · 45,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "7.8s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Zweckverband Sparkasse Vorderpfalz fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: VBG steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: OEV fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SVRP steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Rheinland Holding steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Lebensversicherung steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: ÖRAG steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Versicherung AG fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Nord Brandkasse steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Next steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Zweckverband Sparkasse Vorderpfalz → Sparkasse Vorderpfalz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz → VBG · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz → SVRP · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Versicherung AG → OEV · Kapitalbeteiligung · 9,81 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Nord Brandkasse → OEV · Kapitalbeteiligung · 7,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG → Provinzial Next · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/reha-assist",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "7.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "7.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert-geschaeftsfuehrung",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "6.8s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → S-MM Geschäftsführung: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/assistance-partner/provinzial-holding/assistance-partner",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/bgg-bayern/svb/bgg-bayern",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "6.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/by/by/bgg-bayern",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/lbbw/lbbw/mbg-baden-wuerttemberg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/svb/svb/bgg-bayern",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "6.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"SVB, influence, SVB → BGG Bayern: SVB steht am Rand\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: BGG Bayern steht am Rand\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: BayBG fehlt\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: Versicherungskammer Bayern steht am Rand\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: Bayern-Versicherung Leben fehlt\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: Versicherungskammer Bayern → Bayern-Versicherung Leben · Kapitalbeteiligung · 75,00 % fehlt\",",
+        "+   \"SVB, influence, SVB → BGG Bayern: Bayern-Versicherung Leben → BayBG · Kapitalbeteiligung · 6,80 % fehlt\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:84:3 › Weg: influence/vbg/zv-sparkasse-hochfranken/vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:114:3 › Physischer Weg: sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930284,
+      "status": "not-applicable",
+      "reason": "Measured desktop physical OEV diagnostic only; ordinary route remains mandatory on this project."
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:114:3 › Physischer Weg: zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930284,
+      "status": "not-applicable",
+      "reason": "Measured desktop physical OEV diagnostic only; ordinary route remains mandatory on this project."
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/bsoe",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/mbg-sachsen",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/rsgv",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/sgvht",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-freiburg-noerdlicher-breisgau",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-iserlohn",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/sv-holding-stuttgart",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/svbw",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/svwl",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "6.0s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim, assets: ohne eigenen Namen\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-kulmbach-kronach",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-niederbayern-mitte",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "7.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/gemeinde-hardheim",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/helaba",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/sparkasse-neckartal-odenwald",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/svb",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/svbw",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/svn",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/svwl",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: direct/vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: influence/kreissparkasse-bautzen",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: influence/svbw",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: influence/vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:148:3 › Netz: influence/vc-mittelrhein",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "5.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 1: gemeinde-hardheim,helaba,sparkasse-neckartal-odenwald",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "11.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 2: svb,svbw,svn",
+      "job": 163399930284,
+      "status": "red-assertion",
+      "duration": "14.8s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"SVBW\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 3: svwl,vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "10.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 1: kreissparkasse-bautzen,svbw,vbg",
+      "job": 163399930284,
+      "status": "pass",
+      "duration": "12.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 2: vc-mittelrhein",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "8.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "7.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "7.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "9.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:194:1 › Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei drei Tempi",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "17.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.05",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "11.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.5",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "7.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:221:1 › Nach dem Verschieben zählt beim Heranzoomen die Mitte",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "11.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken,ni,eifelkreis-bitburg-pruem",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 2: helaba,hsgv,nordlb,aka",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 3: gemeinde-bestwig,kreis-euskirchen,landkreis-berchtesgadener-land,landkreis-osnabrueck",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 4: mbg-berlin-brandenburg,skp-verbund-kg,sparkasse-koelnbonn,sparkasse-vorpommern",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 2: ni,stadt-heppenheim",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 2: ni,stadt-heppenheim",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 4: hsgv,oesa-leben",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 4: hsgv,oesa-leben",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 5: nordlb,gemeinde-brigachtal",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "8.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 5: nordlb,gemeinde-brigachtal",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "8.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 9: svbw,svb",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 9: svbw,svb",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 10: svwl,vbg",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 10: svwl,vbg",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:265:1 › VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "11.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:303:1 › Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück",
+      "job": 163399930602,
+      "status": "red-assertion",
+      "duration": "3.3s",
+      "assertionMessages": [
+        "Error: Sparkasse Saarbrücken → BBS Saarland, 1.05",
+        "+   \"Sparkasse Saarbrücken ist unsichtbar\","
+      ]
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:325:1 › Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "10.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "6.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 1",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 2",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 3",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 4",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "2.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen, auch wenn es 2747 sind",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "8.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 1",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 2",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "4.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 3",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 4",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 1",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "13.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 2",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "12.5s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 3",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "14.0s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 1",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "13.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 2",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "15.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 3",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "13.2s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 4",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "13.6s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 5",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "14.8s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:401:1 › Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "2.9s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:412:1 › Auch eine blasse Linie im Umfeld lässt sich öffnen, wo sie allein liegt",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[Mobil] › tests/representative.spec.ts:424:1 › Weitab von der letzten Auswahl fehlt keine ihrer Linien",
+      "job": 163399930602,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/alb-donau-kreis/alb-donau-kreis/mbg-baden-wuerttemberg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/cyco-cyber-competence/alb-donau-kreis/cyco-cyber-competence",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/kreissparkasse-freudenstadt/kreissparkasse-freudenstadt/mbg-baden-wuerttemberg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-aschaffenburg/landkreis-aschaffenburg/lbs-sued",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/assistance-partner-verwaltung",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "4.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/oev-online-dienste",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.3s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Landkreis Germersheim fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Zweckverband Sparkasse Südpfalz fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: VBG steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: OEV fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SVRP steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Lebensversicherung fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: ÖRAG steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Versicherung AG fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Nord Brandkasse fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Next fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkassen-Versicherung Sachsen Allgemeine steht am Rand\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Landkreis Germersheim → Zweckverband Sparkasse Südpfalz · Mitgliedschaft · Anteil am Zweckverband 24,80 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Zweckverband Sparkasse Südpfalz → Sparkasse Südpfalz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz → VBG · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Sparkasse Südpfalz → SVRP · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart → SV Gebäudeversicherung · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Gebäudeversicherung → OEV · Kapitalbeteiligung · 15,54 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SVRP → Provinzial Rheinland Holding · Kapitalbeteiligung · 33,33 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: ÖRAG → OEV · Kapitalbeteiligung · 1,93 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Versicherung AG → OEV · Kapitalbeteiligung · 9,81 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Nord Brandkasse · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Nord Brandkasse → OEV · Kapitalbeteiligung · 7,00 % fehlt\",",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → OEV: Provinzial Holding AG → Provinzial Next · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-germersheim/landkreis-germersheim/union-reiseversicherung",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "3.8s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Germersheim, assets, Landkreis Germersheim → URV: Provinzial Holding AG steht am Rand\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/assistance-partner-verwaltung",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.5s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Kreissparkasse Mayen steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Holding Stuttgart steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Lebensversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Deutsche Assistance Service steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: assistance partner steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: assistance partner Verwaltung steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Versicherungskammer Bayern fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: VKB Rechtsschutz Service fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Zweckverband Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkasse Koblenz steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Sparkassen-Versicherung Sachsen Allgemeine steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz → Kreissparkasse Mayen · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Versicherungskammer Bayern → VKB Rechtsschutz Service · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Landkreis Mayen-Koblenz → Zweckverband Sparkasse Koblenz · Mitgliedschaft · Anteil am Zweckverband 50,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → assistance partner Verwaltung: Zweckverband Sparkasse Koblenz → Sparkasse Koblenz · Trägerschaft · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/landkreis-mayen-koblenz/landkreis-mayen-koblenz/oev-online-dienste",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.8s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Kreissparkasse Mayen fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: VBG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: OEV steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Zweckverband Sparkasse Koblenz fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Sparkasse Koblenz steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Rheinland Holding steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Lebensversicherung fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: ÖRAG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Versicherung AG steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Nord Brandkasse steht am Rand\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz → Kreissparkasse Mayen · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Kreissparkasse Mayen → VBG · Kapitalbeteiligung · 0,30 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Landkreis Mayen-Koblenz → Zweckverband Sparkasse Koblenz · Mitgliedschaft · Anteil am Zweckverband 50,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Zweckverband Sparkasse Koblenz → Sparkasse Koblenz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart → SV Gebäudeversicherung · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Landkreis Mayen-Koblenz, assets, Landkreis Mayen-Koblenz → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/ni/ni/nordlb",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/nordlb/sparkassenstuetzungsfonds/nordlb",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/ilb",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/nw/nw/nrw-bank",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-saarbruecken/sparkasse-saarbruecken/buergschaftsbank-saarland",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.2s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: Sparkassen-Versicherung Sachsen Allgemeine ist nicht hervorgehoben\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: VBG → Versicherungskammer Bayern · Kapitalbeteiligung · 83,92 % fehlt\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: BSÖ Beteiligungsgesellschaft → S.V. Holding Dresden · Kapitalbeteiligung · 49,00 % fehlt\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: Bayern-Versicherung Leben → BSÖ Beteiligungsgesellschaft · Kapitalbeteiligung · 45,00 % fehlt\",",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → OEV: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionsfonds",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.0s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → Sparkassen Pensionsfonds: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/sparkasse-vorderpfalz/sparkasse-vorderpfalz/sparkassen-pensionskasse",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "3.9s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Vorderpfalz, assets, Sparkasse Vorderpfalz → Sparkassen Pensionskasse: BSÖ Beteiligungsgesellschaft ist nicht hervorgehoben\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-landstuhl/stadt-landstuhl/sparkassen-pensionskasse",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "4.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/stadt-velbert/stadt-velbert/siz-service",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/cyco-cyber-competence",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → CYCO: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/da-shared-service",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/deutsche-rueck",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.2s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Zweckverband Sparkasse Vorderpfalz fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: VBG fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Versicherungskammer Bayern steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: OEV fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SVRP fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Holding Stuttgart fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Gebäudeversicherung fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Rheinland Holding fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Lebensversicherung fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: ÖRAG steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Versicherung AG fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Nord Brandkasse fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Next steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkassen-Versicherung Sachsen Allgemeine steht am Rand\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Zweckverband Sparkasse Vorderpfalz → Sparkasse Vorderpfalz · Trägerschaft · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz → VBG · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: VBG → Versicherungskammer Bayern · Kapitalbeteiligung · 83,92 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Sparkasse Vorderpfalz → SVRP · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SVRP → Versicherungskammer Bayern · Kapitalbeteiligung · 1,58 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Holding Stuttgart → SV Gebäudeversicherung · Kapitalbeteiligung · offen fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Gebäudeversicherung → OEV · Kapitalbeteiligung · 15,54 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Rheinland Holding → Provinzial Holding AG · Kapitalbeteiligung · 44,50 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: SV Holding Stuttgart → SV Lebensversicherung · Kapitalbeteiligung · 99,99 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG → Provinzial Versicherung AG · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Versicherung AG → OEV · Kapitalbeteiligung · 9,81 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG → Provinzial Nord Brandkasse · Kapitalbeteiligung · 100,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Nord Brandkasse → OEV · Kapitalbeteiligung · 7,00 % fehlt\",",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → OEV: Provinzial Holding AG → Provinzial Next · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/reha-assist",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → Reha Assist: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "4.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/s-markt-mehrwert-geschaeftsfuehrung",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "3.9s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband Sparkasse Vorderpfalz, assets, Zweckverband Sparkasse Vorderpfalz → S-MM Geschäftsführung: S.V. Holding Dresden → Sparkassen-Versicherung Sachsen Allgemeine · Kapitalbeteiligung · 100,00 % fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/assistance-partner/provinzial-holding/assistance-partner",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/bgg-bayern/svb/bgg-bayern",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/by/by/bgg-bayern",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/lbbw/lbbw/mbg-baden-wuerttemberg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/svb/svb/bgg-bayern",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:84:3 › Weg: influence/vbg/zv-sparkasse-hochfranken/vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:114:3 › Physischer Weg: sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930437,
+      "status": "not-applicable",
+      "reason": "Measured desktop physical OEV diagnostic only; ordinary route remains mandatory on this project."
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:114:3 › Physischer Weg: zv-sparkasse-vorderpfalz/oev-online-dienste",
+      "job": 163399930437,
+      "status": "not-applicable",
+      "reason": "Measured desktop physical OEV diagnostic only; ordinary route remains mandatory on this project."
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/bsoe",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/mbg-sachsen",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/rsgv",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/sgvht",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-freiburg-noerdlicher-breisgau",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/sparkasse-iserlohn",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/sv-holding-stuttgart",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/svbw",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/svwl",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-eschenbach-neustadt-vohenstrauss",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "4.1s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Zweckverband der Vereinigten Sparkassen im Landkreis Neustadt a.d. Aisch-Bad Windsheim, assets: ohne eigenen Namen\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-kulmbach-kronach",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: assets/zv-sparkasse-niederbayern-mitte",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/gemeinde-hardheim",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/helaba",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/sparkasse-neckartal-odenwald",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "3.2s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"Sparkasse Neckartal-Odenwald, direct: Stadt Osterburken → Sparkasse Neckartal-Odenwald · Trägerschaft fehlt\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/svb",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/svbw",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/svn",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/svwl",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: direct/vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: influence/kreissparkasse-bautzen",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: influence/svbw",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: influence/vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:148:3 › Netz: influence/vc-mittelrhein",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "3.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 1: gemeinde-hardheim,helaba,sparkasse-neckartal-odenwald",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 2: svb,svbw,svn",
+      "job": 163399930437,
+      "status": "red-assertion",
+      "duration": "9.3s",
+      "assertionMessages": [
+        "Error: expect(received).toEqual(expected) // deep equality",
+        "+   \"SVBW\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: direct, Bewegung false, 3: svwl,vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "6.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 1: kreissparkasse-bautzen,svbw,vbg",
+      "job": 163399930437,
+      "status": "pass",
+      "duration": "7.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: influence, Bewegung false, 2: vc-mittelrhein",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "7.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "10.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "16.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung false, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "10.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 1: bsoe,mbg-sachsen,rsgv",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 2: sgvht,sparkasse-freiburg-noerdlicher-breisgau,sparkasse-iserlohn",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 3: sv-holding-stuttgart,svbw,svwl",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 4: vbg,zv-sparkasse-eschenbach-neustadt-vohenstrauss,zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "16.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:174:7 › Zurück: assets, Bewegung true, 5: zv-sparkasse-kulmbach-kronach,zv-sparkasse-niederbayern-mitte",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "10.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:194:1 › Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei drei Tempi",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "24.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.05",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "19.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:206:3 › Wiederöffnung echter Treffer bei Schritt 1.5",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "13.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:221:1 › Nach dem Verschieben zählt beim Heranzoomen die Mitte",
+      "job": 163399929647,
+      "status": "red-timeout",
+      "duration": "35.0s",
+      "assertionMessages": [
+        "Test timeout of 30000ms exceeded.",
+        "Error: page.evaluate: Test timeout of 30000ms exceeded."
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken,ni,eifelkreis-bitburg-pruem",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "8.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 2: helaba,hsgv,nordlb,aka",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "8.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 3: gemeinde-bestwig,kreis-euskirchen,landkreis-berchtesgadener-land,landkreis-osnabrueck",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "8.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:234:3 › Ansichtswechsel und Zurück 4: mbg-berlin-brandenburg,skp-verbund-kg,sparkasse-koelnbonn,sparkasse-vorpommern",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "8.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 2: ni,stadt-heppenheim",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 2: ni,stadt-heppenheim",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 3: eifelkreis-bitburg-pruem,helaba",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 4: hsgv,oesa-leben",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 4: hsgv,oesa-leben",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 5: nordlb,gemeinde-brigachtal",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "12.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 5: nordlb,gemeinde-brigachtal",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "13.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 6: stadt-schriesheim,zv-darmstadt-dieburg",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "9.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 7: zv-sparkasse-muensterland-ost,zv-sparkasse-an-volme-und-ruhr",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "11.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 8: niederrheinische-sparkasse-rheinlippe,vereinigte-sparkasse-im-maerkischen-kreis",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 9: svbw,svb",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "9.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 9: svbw,svb",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "7.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:246:3 › Beim Heranzoomen kein Symbol zum Stern 10: svwl,vbg",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "8.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:255:3 › Nach dem Aufheben weiterhin Namen 10: svwl,vbg",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:265:1 › VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "20.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:303:1 › Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück",
+      "job": 163399929647,
+      "status": "red-assertion",
+      "duration": "5.6s",
+      "assertionMessages": [
+        "Error: Sparkasse Saarbrücken → BBS Saarland, 1.05",
+        "+   \"Sparkasse Saarbrücken ist unsichtbar\","
+      ]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:325:1 › Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "13.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "12.1s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 1",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 2",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.3s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 3",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, Punkt 4",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "4.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:341:3 › Ganz nah hat jede Institution Zeichen und Namen, auch wenn es 2747 sind",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "17.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 1",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.2s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 2",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.5s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 3",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "6.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:362:5 › Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort, auch wenn es 2747 sind, Punkt 4",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.9s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 1",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "22.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 2",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "23.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 2197 Institutionen, Teil 3",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "27.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 1",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "24.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 2",
+      "job": 163399929647,
+      "status": "red-timeout",
+      "duration": "31.3s",
+      "assertionMessages": ["Test timeout of 30000ms exceeded."]
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 3",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "22.0s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 4",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "23.4s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:388:5 › Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen, 3296 Institutionen, Teil 5",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "23.7s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:401:1 › Der Himmel zeigt beim Öffnen jede Institution, auch unter den Namen",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "4.8s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:412:1 › Auch eine blasse Linie im Umfeld lässt sich öffnen, wo sie allein liegt",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.6s"
+    },
+    {
+      "id": "[iPhone] › tests/representative.spec.ts:424:1 › Weitab von der letzten Auswahl fehlt keine ihrer Linien",
+      "job": 163399929647,
+      "status": "pass",
+      "duration": "5.2s"
+    }
+  ]
+}
