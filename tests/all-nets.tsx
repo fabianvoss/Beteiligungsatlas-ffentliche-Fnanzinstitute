@@ -9,6 +9,8 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
+import type { Frame } from "../src/frame.ts";
+import { visibleStrokeLength } from "../src/texts.ts";
 import { hubDegree } from "../src/sizes.ts";
 import { gap, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
@@ -97,6 +99,60 @@ async function open({ width, height, count }: Survey) {
     // What is drawn later does not count.
     Object.assign(context, { drawImage: draw, clearRect: clear });
     return found;
+  }
+
+  /** Actual individually drawn direct Canvas strokes in the last frame.
+   * Ordinary nets do not need a different definition of a selectable line.
+   * For measured star clouds the owner explicitly approved visible overview
+   * strokes and independently reachable near targets, rather than one
+   * keyboard/touch affordance per line already at the opening. */
+  function openedWithStrokes(act: () => void) {
+    const context = below.getContext("2d")!;
+    const original = {
+      clearRect: context.clearRect,
+      beginPath: context.beginPath,
+      moveTo: context.moveTo,
+      lineTo: context.lineTo,
+      stroke: context.stroke,
+    };
+    let path: Point[] = [];
+    let strokes: { from: Point; to: Point; alpha: number }[] = [];
+    const currentCloud = () => {
+      const f = (picture as unknown as { last?: Frame }).last;
+      return !!f?.active && !!f.selection?.clouds && !f.selection.way;
+    };
+    context.clearRect = function (...args) {
+      strokes = [];
+      Reflect.apply(original.clearRect, this, args);
+    };
+    context.beginPath = function () {
+      path = [];
+      Reflect.apply(original.beginPath, this, []);
+    };
+    context.moveTo = function (x, y) {
+      if (currentCloud()) path.push({ x, y });
+      Reflect.apply(original.moveTo, this, [x, y]);
+    };
+    context.lineTo = function (x, y) {
+      if (currentCloud()) path.push({ x, y });
+      Reflect.apply(original.lineTo, this, [x, y]);
+    };
+    context.stroke = function (this: typeof context, ...args: unknown[]) {
+      if (
+        args.length === 0 &&
+        path.length === 2 &&
+        this.globalAlpha > 0 &&
+        currentCloud()
+      )
+        strokes.push({ from: path[0], to: path[1], alpha: this.globalAlpha });
+      Reflect.apply(original.stroke, this, args);
+    } as typeof context.stroke;
+    try {
+      rest(act);
+      return strokes;
+    } finally {
+      Object.assign(context, original);
+    }
   }
 
   /** What covers something else, is cut off or cannot be opened. */
@@ -189,7 +245,7 @@ async function open({ width, height, count }: Survey) {
         const foot = sight && width <= 760 ? 28 : 0;
         const calculated = !!sight;
         const shown = { recorded, focus: id, own, calculated, foot };
-        rest(() => picture.show(shown, "home"));
+        const strokes = openedWithStrokes(() => picture.show(shown, "home"));
         const at = `${short.get(id)}, ${view}: `;
         found.push(...flaws(foot).map((flaw) => at + flaw));
         const places = new Map(scene.institutions.map((n) => [n.id, n]));
@@ -214,9 +270,41 @@ async function open({ width, height, count }: Survey) {
         // With more, a line below says that some names are missing.
         if (without && members.size <= 9)
           found.push(at + without + " von " + members.size + " ohne Namen");
-        const open = new Set(scene.lines.map((l) => l.line));
-        for (const line of own)
-          if (!open.has(line)) found.push(at + line.name + " fehlt");
+        const last = (picture as unknown as { last: Frame }).last;
+        if (last.active && last.selection?.clouds && !last.selection.way) {
+          const physical = last.open.filter((o) => o.own);
+          const view = { left: 0, top: 0, right: width, bottom: height - foot };
+          const erased = [
+            ...last.labels.values(),
+            ...last.figures,
+            ...(last.headings ?? []),
+          ];
+          const remaining = [...strokes];
+          for (const line of own) {
+            const segment = physical.find((o) => o.line === line);
+            if (!segment) {
+              found.push(at + line.name + " fehlt als eigener Strich");
+              continue;
+            }
+            const i = remaining.findIndex(
+              (s) =>
+                gap(s.from, segment.from) < 1e-6 &&
+                gap(s.to, segment.to) < 1e-6,
+            );
+            if (i < 0)
+              found.push(at + line.name + " wurde nicht einzeln gemalt");
+            else remaining.splice(i, 1);
+            if (visibleStrokeLength(segment, view, erased) <= 1e-6)
+              found.push(at + line.name + " ist vollständig verdeckt");
+          }
+          // flaws() above retains the exact hit of every offered own line.
+          // The independent native near matrix tests all actual 513 SVBW
+          // relationship IDs and exact DOM/pointer reach under real grips.
+        } else {
+          const open = new Set(scene.lines.map((l) => l.line));
+          for (const line of own)
+            if (!open.has(line)) found.push(at + line.name + " fehlt");
+        }
       }
       return found;
     },
