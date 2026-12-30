@@ -1,0 +1,38 @@
+{"width":393,"stage":"opening","headings":[{"text":"2 Zweckverbände","alpha":1},{"text":"32 Kreise","alpha":1},{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1},{"text":"9 Gesellschaften","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":5,"newZoom":5,"lostNames":[]}
+{"width":393,"stage":1.1,"headings":[{"text":"32 Kreise","alpha":1},{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":5.5,"newZoom":5.5,"lostNames":[]}
+{"width":393,"stage":1.25,"headings":[{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":6.249999999999999,"newZoom":6.249999999999999,"lostNames":[]}
+{"width":393,"stage":1.5,"headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":7.5,"newZoom":7.5,"lostNames":[]}
+{"width":393,"stage":2,"headings":[],"old":500,"new":500,"lost":[],"gained":[],"oldZoom":9.999999999999998,"newZoom":9.999999999999998,"lostNames":[]}
+{"width":393,"stage":3,"headings":[],"old":146,"new":146,"lost":[],"gained":[],"oldZoom":14.999999999999996,"newZoom":14.999999999999996,"lostNames":[]}
+{"width":393,"stage":5,"headings":[],"old":115,"new":115,"lost":[],"gained":[],"oldZoom":24.999999999999996,"newZoom":24.999999999999996,"lostNames":[]}
+{"width":393,"stage":8,"headings":[],"old":44,"new":44,"lost":[],"gained":[],"oldZoom":39.99999999999999,"newZoom":39.99999999999999,"lostNames":[]}
+{"width":393,"stage":12,"headings":[],"old":22,"new":22,"lost":[],"gained":[],"oldZoom":59.999999999999986,"newZoom":59.999999999999986,"lostNames":[]}
+{"width":393,"stage":20,"headings":[],"old":9,"new":9,"lost":[],"gained":[],"oldZoom":99.99999999999999,"newZoom":99.99999999999999,"lostNames":[]}
+{"width":393,"stage":"out12","headings":[],"old":40,"new":40,"lost":[],"gained":[],"oldZoom":59.999999999999986,"newZoom":59.999999999999986,"lostNames":[]}
+{"width":393,"stage":"out8","headings":[],"old":108,"new":108,"lost":[],"gained":[],"oldZoom":39.999999999999986,"newZoom":39.999999999999986,"lostNames":[]}
+{"width":393,"stage":"out5","headings":[],"old":280,"new":280,"lost":[],"gained":[],"oldZoom":24.999999999999993,"newZoom":24.999999999999993,"lostNames":[]}
+{"width":393,"stage":"out3","headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":14.999999999999993,"newZoom":14.999999999999993,"lostNames":[]}
+{"width":393,"stage":"out2","headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":9.999999999999995,"newZoom":9.999999999999995,"lostNames":[]}
+{"width":393,"stage":"out1.5","headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":7.4999999999999964,"newZoom":7.4999999999999964,"lostNames":[]}
+{"width":393,"stage":"out1.25","headings":[{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":6.249999999999997,"newZoom":6.249999999999997,"lostNames":[]}
+{"width":393,"stage":"out1.1","headings":[{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":5.499999999999998,"newZoom":5.499999999999998,"lostNames":[]}
+{"width":393,"stage":"out1","headings":[{"text":"2 Zweckverbände","alpha":1},{"text":"32 Kreise","alpha":1},{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1},{"text":"9 Gesellschaften","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":4.999999999999998,"newZoom":4.999999999999998,"lostNames":[]}
+{"width":1264,"stage":"opening","headings":[{"text":"32 Kreise","alpha":1},{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":512,"new":513,"lost":[],"gained":["gemeinde-weisweil-mitglied-svbw"],"oldZoom":4.999999999999999,"newZoom":4.999999999999999,"lostNames":[]}
+{"width":1264,"stage":1.1,"headings":[{"text":"49 Sparkassen","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":512,"new":513,"lost":[],"gained":["gemeinde-seckach-mitglied-svbw"],"oldZoom":5.5,"newZoom":5.5,"lostNames":[]}
+{"width":1264,"stage":1.25,"headings":[{"text":"49 Sparkassen","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":6.25,"newZoom":6.25,"lostNames":[]}
+{"width":1264,"stage":1.5,"headings":[{"text":"49 Sparkassen","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":7.499999999999999,"newZoom":7.499999999999999,"lostNames":[]}
+{"width":1264,"stage":2,"headings":[{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":9.999999999999998,"newZoom":9.999999999999998,"lostNames":[]}
+{"width":1264,"stage":3,"headings":[{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":14.999999999999998,"newZoom":14.999999999999998,"lostNames":[]}
+{"width":1264,"stage":5,"headings":[],"old":323,"new":323,"lost":[],"gained":[],"oldZoom":25,"newZoom":25,"lostNames":[]}
+{"width":1264,"stage":8,"headings":[],"old":280,"new":280,"lost":[],"gained":[],"oldZoom":40.00000000000001,"newZoom":40.00000000000001,"lostNames":[]}
+{"width":1264,"stage":12,"headings":[],"old":248,"new":248,"lost":[],"gained":[],"oldZoom":53.79580874314817,"newZoom":53.79580874314817,"lostNames":[]}
+{"width":1264,"stage":20,"headings":[],"old":248,"new":248,"lost":[],"gained":[],"oldZoom":53.79580874314817,"newZoom":53.79580874314817,"lostNames":[]}
+{"width":1264,"stage":"out12","headings":[],"old":304,"new":304,"lost":[],"gained":[],"oldZoom":32.277485245888904,"newZoom":32.277485245888904,"lostNames":[]}
+{"width":1264,"stage":"out8","headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":21.518323497259267,"newZoom":21.518323497259267,"lostNames":[]}
+{"width":1264,"stage":"out5","headings":[],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":13.448952185787043,"newZoom":13.448952185787043,"lostNames":[]}
+{"width":1264,"stage":"out3","headings":[{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":8.069371311472226,"newZoom":8.069371311472226,"lostNames":[]}
+{"width":1264,"stage":"out2","headings":[{"text":"49 Sparkassen","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":5.379580874314817,"newZoom":5.379580874314817,"lostNames":[]}
+{"width":1264,"stage":"out1.5","headings":[{"text":"32 Kreise","alpha":1},{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":4.034685655736113,"newZoom":4.034685655736113,"lostNames":[]}
+{"width":1264,"stage":"out1.25","headings":[{"text":"32 Kreise","alpha":1},{"text":"49 Sparkassen","alpha":1},{"text":"126 Städte","alpha":1},{"text":"287 Weitere Kommunen","alpha":1}],"old":513,"new":513,"lost":[],"gained":[],"oldZoom":3.3622380464467607,"newZoom":3.3622380464467607,"lostNames":[]}
+{"width":1264,"stage":"out1.1","headings":[],"old":504,"new":504,"lost":[],"gained":[],"oldZoom":2.9587694808731495,"newZoom":2.9587694808731495,"lostNames":[]}
+{"width":1264,"stage":"out1","headings":[{"text":"32 Kreise","alpha":0.8672145961217467},{"text":"49 Sparkassen","alpha":0.8672145961217467},{"text":"126 Städte","alpha":0.8672145961217467}],"old":18,"new":18,"lost":[],"gained":[],"oldZoom":2.6897904371574084,"newZoom":2.6897904371574084,"lostNames":[]}
