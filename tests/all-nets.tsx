@@ -21,6 +21,7 @@ import {
   type WayIdentity,
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
+import type { GestureObservation } from "./representative-gestures.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -508,14 +509,25 @@ async function open({ width, height, count }: Survey) {
       view: Exclude<View, "direct">,
       foot: number,
       step: number,
+      selected = false,
     ) {
+      const observations: GestureObservation[] = [];
       const lost: string[] = [];
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) continue;
+        if (!net || !steps) {
+          if (selected)
+            observations.push({
+              id,
+              gesture: "regained",
+              status: "skipped",
+              reason: "no opening way",
+            });
+          continue;
+        }
         const way = { lines: stepLines(steps), foot };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
@@ -532,26 +544,52 @@ async function open({ width, height, count }: Survey) {
         };
         out();
         const spots = starOf(id, 9);
+        let exercised = false;
+        let reason = "no exact hit after zooming out";
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
           if (on !== spots[0]) out();
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
+          if (selected) {
+            const hit = picture.hit(on);
+            const problem = focus
+              ? "way did not dissolve"
+              : !hit || !("institution" in hit) || hit.institution !== id
+                ? "edge no longer hits selected focus"
+                : picture.place().zoom >= 3
+                  ? "already at zoom limit"
+                  : undefined;
+            if (problem) {
+              reason = problem;
+              // Another edge may be executable, but this failed attempt must remain red.
+              lost.push(`${id}: ${problem}`);
+              continue;
+            }
+            exercised = true;
+          }
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
             rest(() => picture.move(step, on));
           if (!focus) lost.push(short.get(id)!);
         }
+        if (selected)
+          observations.push(
+            exercised
+              ? { id, gesture: "regained", status: "exercised" }
+              : { id, gesture: "regained", status: "skipped", reason },
+          );
       }
       zoomed = () => {};
-      return { count, lost };
+      return { count, lost, ...(selected ? { observations } : {}) };
     },
     /**
      * Leaves the first way of each of these institutions, zooms in a little in
      * the middle, drags another institution there and zooms on. Tells where it
      * did not count what then stood in the middle.
      */
-    dragged(ids: string[], view: Exclude<View, "direct">) {
+    dragged(ids: string[], view: Exclude<View, "direct">, selected = false) {
+      const observations: GestureObservation[] = [];
       const wrong: string[] = [];
       const count = { back: 0, away: 0 };
       const middle = { x: width / 2, y: height / 2 };
@@ -559,7 +597,17 @@ async function open({ width, height, count }: Survey) {
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
         const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) continue;
+        if (!net || !steps) {
+          if (selected)
+            for (const gesture of ["back", "away"] as const)
+              observations.push({
+                id,
+                gesture,
+                status: "skipped",
+                reason: "no opening way",
+              });
+          continue;
+        }
         const way = { lines: stepLines(steps), foot: 0 };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
@@ -578,26 +626,73 @@ async function open({ width, height, count }: Survey) {
           focus = id;
           for (let i = 0; i < 30 && focus; i++)
             rest(() => picture.move(0.8, middle));
+          if (selected && focus) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "way did not dissolve",
+            });
+            continue;
+          }
           // First what is aimed at then, and at last what is dragged there.
           const bring = (id: string) =>
             rest(() => picture.move(1, star(id), middle));
-          bring(to === "back" ? others()[0] : id);
+          const first = to === "back" ? others()[0] : id;
+          if (selected && !first) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "no distinct initial drag target",
+            });
+            continue;
+          }
+          bring(first);
           rest(() => picture.move(1.1, middle));
           const last = to === "back" ? id : others()[0];
+          if (selected && !last) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "no distinct final drag target",
+            });
+            continue;
+          }
           bring(last);
           const hit = picture.hit(middle);
           // In a crowd another one is hit.
-          if (!hit || !("institution" in hit) || hit.institution !== last)
+          if (!hit || !("institution" in hit) || hit.institution !== last) {
+            if (selected)
+              observations.push({
+                id,
+                gesture: to,
+                status: "skipped",
+                reason: `centre expected ${last}; hit ${!hit ? "nothing" : "institution" in hit ? hit.institution : "a line"}`,
+              });
             continue;
+          }
+          if (selected && picture.place().zoom >= 3) {
+            observations.push({
+              id,
+              gesture: to,
+              status: "skipped",
+              reason: "already at zoom limit",
+            });
+            continue;
+          }
           count[to]++;
           for (let i = 0; i < 40 && picture.place().zoom < 3; i++)
             rest(() => picture.move(1.1, middle));
           if ((to === "back") !== !!focus)
             wrong.push(`${short.get(id)}, ${to}`);
+          if (selected)
+            observations.push({ id, gesture: to, status: "exercised" });
         }
       }
       zoomed = () => {};
-      return { count, wrong };
+      return { count, wrong, ...(selected ? { observations } : {}) };
     },
     /**
      * Comes back to a place of one view in the other. Tells where the texts

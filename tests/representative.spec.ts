@@ -11,6 +11,7 @@ import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
 import { returnVisits } from "./representative-identity.ts";
+import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { waySurvey } from "./representative-survey.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -168,10 +169,12 @@ test("Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei drei Tempi", async
   expect(found).toEqual([]);
 });
 for (const step of [1.05, 1.5]) {
-  test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({ page }) => {
+  test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
+    page,
+  }, info) => {
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
-        (await window.openMap(size)).regained(ids, "assets", foot, step),
+        (await window.openMap(size)).regained(ids, "assets", foot, step, true),
       {
         size: { ...wayScreen(page), graphDigest },
         step,
@@ -179,18 +182,44 @@ for (const step of [1.05, 1.5]) {
         ids: manifest.gestureIds,
       },
     );
+    await info.attach("gesture coverage", {
+      body: JSON.stringify(got.observations, null, 2),
+      contentType: "application/json",
+    });
+    expect
+      .soft(
+        gestureCoverageErrors(
+          manifest.gestureIds,
+          ["regained"],
+          got.observations ?? [],
+        ),
+      )
+      .toEqual([]);
     expect(got.count).toBeGreaterThan(8);
     expect(got.lost).toEqual([]);
   });
 }
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
-}) => {
+}, info) => {
   const got = await page.evaluate(
     async ({ size, ids }) =>
-      (await window.openMap(size)).dragged(ids, "assets"),
+      (await window.openMap(size)).dragged(ids, "assets", true),
     { size: screen(page), ids: manifest.gestureIds },
   );
+  await info.attach("gesture coverage", {
+    body: JSON.stringify(got.observations, null, 2),
+    contentType: "application/json",
+  });
+  expect
+    .soft(
+      gestureCoverageErrors(
+        manifest.gestureIds,
+        ["back", "away"],
+        got.observations ?? [],
+      ),
+    )
+    .toEqual([]);
   expect(got.wrong).toEqual([]);
   expect(got.count.back).toBeGreaterThan(5);
   expect(got.count.away).toBeGreaterThan(5);
