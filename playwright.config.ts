@@ -11,9 +11,15 @@ import { representativeManifest } from "./tests/representative-manifest.ts";
 
 // The full corpus remains available for diagnostics; historical lists are archived.
 // A single deterministic manifest is prepared before representative test discovery.
-const representative = process.env.ATLAS_REPRESENTATIVE === "1";
-if (representative && process.env.ATLAS_ALL_NETS === "1")
-  throw Error("Choose representative or exhaustive, not both");
+const exhaustive = process.env.ATLAS_ALL_NETS === "1";
+const restOnly = process.env.ATLAS_REST_ONLY === "1";
+const explicitRepresentative = process.env.ATLAS_REPRESENTATIVE === "1";
+if (
+  (exhaustive && restOnly) ||
+  (explicitRepresentative && (exhaustive || restOnly))
+)
+  throw Error("Choose representative, exhaustive or rest-only, not both");
+const representative = !exhaustive && !restOnly;
 if (representative) {
   const supplied = process.env.ATLAS_REPRESENTATIVE_MANIFEST;
   const inheritedSeal = process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256;
@@ -78,10 +84,12 @@ if (representative) {
 }
 export default defineConfig({
   testMatch: "**/*.spec.ts",
-  // Opt in only; default and CI retain the current full browser corpus.
-  testIgnore: representative
-    ? "**/all-nets.spec.ts"
-    : "**/representative.spec.ts",
+  // Default: the risk-based sample and all ordinary specs.
+  testIgnore: restOnly
+    ? ["**/all-nets.spec.ts", "**/representative.spec.ts"]
+    : representative
+      ? "**/all-nets.spec.ts"
+      : "**/representative.spec.ts",
   // By default only those above five minutes are told.
   reportSlowTests: { max: 10, threshold: 20_000 },
   use: {

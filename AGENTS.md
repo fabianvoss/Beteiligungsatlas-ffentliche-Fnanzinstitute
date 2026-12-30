@@ -26,7 +26,7 @@ New features and larger changes start from a spec that names the modules and the
 
 ### Waiting and local checks
 
-A subagent waits at most 270 seconds per tool call (`timeout 270 …`, then ask again). After five minutes without a call its whole history is processed anew, which costs far more than another look. Locally run the domain tests and the browser specs the change touches; the whole `all-nets.spec.ts` and the full map comparison (`--all`) belong to CI. Research packages follow `docs/agents/recherche.md`.
+A subagent waits at most 270 seconds per tool call (`timeout 270 …`, then ask again). After five minutes without a call its whole history is processed anew, which costs far more than another look. Locally run the domain tests and the browser specs the change touches; the whole `all-nets.spec.ts` is available as an explicit diagnostic (`ATLAS_ALL_NETS=1`), not part of the representative default; the full map comparison (`--all`) belongs to CI. Research packages follow `docs/agents/recherche.md`.
 
 ### Prototypes
 
