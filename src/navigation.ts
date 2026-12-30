@@ -50,7 +50,7 @@ export function useNavigation() {
   /** Opens a way in the net around the focus. */
   function openWay({ source, target }: Way) {
     setHistory([...history, stop(view, standing.current?.place)]);
-    visit({ focus: view.focus, way: { source, target }, aim: "home" });
+    visit({ focus: view.focus, way: { source, target }, aim: "opening" });
   }
   function back() {
     const last = history.at(-1);
