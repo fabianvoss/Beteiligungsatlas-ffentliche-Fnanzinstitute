@@ -1,0 +1,74 @@
+name: Exact precloud same-stock original Desktop assets way part1 causal attribution (never merge) (never merge)
+on:
+  push:
+    branches: [dot/verify-200-way-part1-precloud]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - project: Desktop
+            part: 0
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=ec5d58accb2d48b3e5ca87a7fcb22f5c9a031493
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 2b40e522e0f9fc7c4a4ec4422726977d8dd4594b
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - run: pnpm build
+      - name: Exact actual original path-count oracle, no test change
+        run: |
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {waySurvey} from "./tests/stock.ts"; const parts=Math.ceil(atlas.graph.institutions.length/25),ids=atlas.graph.institutions.filter((_,i)=>i%parts===0).map(n=>n.id),survey=waySurvey(atlas),counts=ids.map(id=>({id,paths:survey(id).assets}));console.log("ATLAS_WAY_PART1 "+JSON.stringify({institutions:atlas.graph.institutions.length,parts,ids:counts,total:counts.reduce((s,x)=>s+x.paths,0)}))'
+      - name: Exact original Desktop way part1 same stock, original 30s
+        run: |
+          pnpm exec playwright test all-nets.spec --project=Desktop --workers=1 --grep 'Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 1$' --list | tee /tmp/way-list
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const lines=readFileSync("/tmp/way-list","utf8").split("\n").map(x=>x.trim()).filter(x=>x.startsWith("[Desktop] › tests/all-nets.spec.ts:"));assert.equal(lines.length,1);assert.ok(lines[0].endsWith("Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 1"))'
+          pnpm exec playwright test all-nets.spec --project=Desktop --workers=1 --grep 'Jeder Weg steht vollständig und lesbar in der Karte: Vermögen, Teil 1$' --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}-${{ matrix.part }}
+          path: test-results/
+          if-no-files-found: ignore
