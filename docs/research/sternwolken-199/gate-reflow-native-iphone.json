@@ -1,0 +1,1965 @@
+{
+  "job": 163106120108,
+  "proofs": [
+    {
+      "focus": "SVBW",
+      "project": "iPhone",
+      "count": 514,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svbw",
+          "at": {
+            "x": 196.5,
+            "y": 300.6487695749441,
+            "degree": 513,
+            "name": {
+              "left": 177.71768951416016,
+              "top": 327.6487695749441,
+              "right": 215.28231048583984,
+              "bottom": 341.6487695749441,
+              "lines": [
+                "SVBW"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "zv-sparkasse-pforzheim-calw",
+          "at": {
+            "x": 180.57686614990234,
+            "y": 32.648769574944026,
+            "degree": 5,
+            "name": {
+              "left": 106.10107421875,
+              "top": 49.648769574944026,
+              "right": 255.0526580810547,
+              "bottom": 105.64876957494403,
+              "lines": [
+                "Zweckverband",
+                "STADT+KREISSPARKASSE",
+                "PFORZHEIM ENZKREIS",
+                "CALW"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "zv-sparkasse-ulm",
+          "at": {
+            "x": 55.050537109375,
+            "y": 32.648769574944026,
+            "degree": 4,
+            "name": {
+              "left": 12,
+              "top": 49.648769574944026,
+              "right": 98.10107421875,
+              "bottom": 77.64876957494403,
+              "lines": [
+                "Zweckverband",
+                "Sparkasse Ulm"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVBW",
+          "x": 196.5,
+          "y": 334.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "LBS Süd",
+          "x": 293.33481852213544,
+          "y": 389.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "51,19 %",
+          "x": 293.33481852213544,
+          "y": 403.1487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "LBBW",
+          "x": 349.0953013102214,
+          "y": 389.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "40,53 %",
+          "x": 349.0953013102214,
+          "y": 403.1487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 57.05287170410156,
+          "y": 159.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "Pforzheim Calw",
+          "x": 57.05287170410156,
+          "y": 173.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "6,55 %",
+          "x": 57.05287170410156,
+          "y": 187.14876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 56.212867736816406,
+          "y": 389.64876957494414,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 56.212867736816406,
+          "y": 403.64876957494414,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 40.686561584472656,
+          "y": 464.648769574944,
+          "alpha": 1
+        },
+        {
+          "text": "SV",
+          "x": 313.4918772379557,
+          "y": 464.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "Lebensversicherung",
+          "x": 313.4918772379557,
+          "y": 478.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV ö. K.",
+          "x": 108.49569702148438,
+          "y": 464.648769574944,
+          "alpha": 1
+        },
+        {
+          "text": "SV Gebäude-",
+          "x": 210.3767878214518,
+          "y": 464.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "versicherung",
+          "x": 210.3767878214518,
+          "y": 478.6487695749441,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 180.57686614990234,
+          "y": 56.648769574944026,
+          "alpha": 1
+        },
+        {
+          "text": "STADT+KREISSPARKASSE",
+          "x": 180.57686614990234,
+          "y": 70.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "PFORZHEIM ENZKREIS",
+          "x": 180.57686614990234,
+          "y": 84.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "CALW",
+          "x": 180.57686614990234,
+          "y": 98.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 55.050537109375,
+          "y": 56.648769574944026,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse Ulm",
+          "x": 55.050537109375,
+          "y": 70.64876957494403,
+          "alpha": 1
+        },
+        {
+          "text": "32 Kreise",
+          "x": 356.91666666666663,
+          "y": 25.648769574944083,
+          "alpha": 1
+        },
+        {
+          "text": "49 Sparkassen",
+          "x": 68.16666666666669,
+          "y": 208.64876957494408,
+          "alpha": 1
+        },
+        {
+          "text": "126 Städte",
+          "x": 180.45833333333334,
+          "y": 128.64876957494408,
+          "alpha": 1
+        },
+        {
+          "text": "287 Weitere Kommunen",
+          "x": 308.7916666666667,
+          "y": 128.64876957494408,
+          "alpha": 1
+        },
+        {
+          "text": "9 Gesellschaften",
+          "x": 196.5,
+          "y": 508.648769574944,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "SVWL",
+      "project": "iPhone",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 325.3939393939394,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 352.3939393939394,
+              "right": 214.46885681152344,
+              "bottom": 366.3939393939394,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 53.397216796875,
+            "y": 478.3939393939394,
+            "degree": 8,
+            "name": {
+              "left": 12,
+              "top": 495.3939393939394,
+              "right": 94.79443359375,
+              "bottom": 522.3939393939394,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "sparkasse-muensterland-ost",
+          "at": {
+            "x": 219.80787150065103,
+            "y": 66.39393939393938,
+            "degree": 2,
+            "name": {
+              "left": 172.41666666666666,
+              "top": 83.39393939393938,
+              "right": 267.1990763346354,
+              "bottom": 124.39393939393938,
+              "lines": [
+                "Sparkasse",
+                "Münsterland Ost"
+              ],
+              "rows": [
+                {
+                  "text": "8,05 %",
+                  "line": {
+                    "id": "sparkasse-muensterland-ost-svwl",
+                    "source": "sparkasse-muensterland-ost",
+                    "target": "svwl",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "8,05 %",
+                    "name": "Sparkasse Münsterland Ost → SVWL · Mitgliedschaft und Kapitalbeteiligung · 8,05 %",
+                    "recorded": "sparkasse-muensterland-ost-svwl",
+                    "share": 8.05
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "sparkasse-paderborn-detmold-hoexter",
+          "at": {
+            "x": 321.6911493937174,
+            "y": 66.39393939393938,
+            "degree": 2,
+            "name": {
+              "left": 275.1990763346354,
+              "top": 83.39393939393938,
+              "right": 368.18322245279944,
+              "bottom": 138.39393939393938,
+              "lines": [
+                "Sparkasse",
+                "Paderborn-",
+                "Detmold-Höxter"
+              ],
+              "rows": [
+                {
+                  "text": "7,31 %",
+                  "line": {
+                    "id": "sparkasse-paderborn-detmold-hoexter-svwl",
+                    "source": "sparkasse-paderborn-detmold-hoexter",
+                    "target": "svwl",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "7,31 %",
+                    "name": "Sparkasse Paderborn-Detmold-Höxter → SVWL · Mitgliedschaft und Kapitalbeteiligung · 7,31 %",
+                    "recorded": "sparkasse-paderborn-detmold-hoexter-svwl",
+                    "share": 7.31
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "sparkasse-dortmund",
+          "at": {
+            "x": 202.9391123453776,
+            "y": 160.39393939393938,
+            "degree": 3,
+            "name": {
+              "left": 172.41666666666666,
+              "top": 177.39393939393938,
+              "right": 233.46155802408853,
+              "bottom": 218.39393939393938,
+              "lines": [
+                "Sparkasse",
+                "Dortmund"
+              ],
+              "rows": [
+                {
+                  "text": "6,68 %",
+                  "line": {
+                    "id": "sparkasse-dortmund-svwl",
+                    "source": "sparkasse-dortmund",
+                    "target": "svwl",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "6,68 %",
+                    "name": "Sparkasse Dortmund → SVWL · Mitgliedschaft und Kapitalbeteiligung · 6,68 %",
+                    "recorded": "sparkasse-dortmund-svwl",
+                    "share": 6.68
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "sparkasse-westmuensterland",
+          "at": {
+            "x": 292.3431727091471,
+            "y": 160.39393939393938,
+            "degree": 2,
+            "name": {
+              "left": 241.4615580240885,
+              "top": 177.39393939393938,
+              "right": 343.2247873942057,
+              "bottom": 218.39393939393938,
+              "lines": [
+                "Sparkasse",
+                "Westmünsterland"
+              ],
+              "rows": [
+                {
+                  "text": "5,55 %",
+                  "line": {
+                    "id": "sparkasse-westmuensterland-svwl",
+                    "source": "sparkasse-westmuensterland",
+                    "target": "svwl",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "5,55 %",
+                    "name": "Sparkasse Westmünsterland → SVWL · Mitgliedschaft und Kapitalbeteiligung · 5,55 %",
+                    "recorded": "sparkasse-westmuensterland-svwl",
+                    "share": 5.55
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "provinzial-holding",
+          "at": {
+            "x": 333.44378662109375,
+            "y": 390.3939393939394,
+            "degree": 15,
+            "name": {
+              "left": 300.75,
+              "top": 407.3939393939394,
+              "right": 366.1375732421875,
+              "bottom": 448.3939393939394,
+              "lines": [
+                "Provinzial",
+                "Holding AG"
+              ],
+              "rows": [
+                {
+                  "text": "22,20 %",
+                  "line": {
+                    "id": "svwl-provinzial-holding",
+                    "source": "svwl",
+                    "target": "provinzial-holding",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "22,20 %",
+                    "name": "SVWL → Provinzial Holding AG · Kapitalbeteiligung · 22,20 %",
+                    "recorded": "svwl-provinzial-holding",
+                    "share": 22.2
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 359.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 53.397216796875,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 53.397216796875,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Provinzial",
+          "x": 333.44378662109375,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Holding AG",
+          "x": 333.44378662109375,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "22,20 %",
+          "x": 333.44378662109375,
+          "y": 441.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 219.807871500651,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Münsterland Ost",
+          "x": 219.807871500651,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "8,05 %",
+          "x": 219.807871500651,
+          "y": 117.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 321.6911493937174,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 321.6911493937174,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 321.6911493937174,
+          "y": 118.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 321.6911493937174,
+          "y": 131.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 202.9391123453776,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Dortmund",
+          "x": 202.9391123453776,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "6,68 %",
+          "x": 202.9391123453776,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 292.3431727091471,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Westmünsterland",
+          "x": 292.3431727091471,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "5,55 %",
+          "x": 292.3431727091471,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Helaba",
+          "x": 124.2585678100586,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "4,11 %",
+          "x": 124.2585678100586,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 26,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 120.37953440348315,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 120.37953440348315,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 233.18656158447266,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "15 Städte",
+          "x": 196.5,
+          "y": 17.393939393939377,
+          "alpha": 1
+        },
+        {
+          "text": "28 Zweckverbände",
+          "x": 84.20833333333331,
+          "y": 59.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "39 Sparkassen",
+          "x": 276.7083333333333,
+          "y": 233.39393939393938,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "SVN",
+      "project": "iPhone",
+      "count": 65,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svn",
+          "at": {
+            "x": 196.5,
+            "y": 272.5,
+            "degree": 64,
+            "name": {
+              "left": 182.90604400634766,
+              "top": 299.5,
+              "right": 210.09395599365234,
+              "bottom": 313.5,
+              "lines": [
+                "SVN"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVN",
+          "x": 196.5,
+          "y": 306.5,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 131.22153291615905,
+          "y": 471.0964224482227,
+          "alpha": 1
+        },
+        {
+          "text": "14,43 %",
+          "x": 131.22153291615905,
+          "y": 484.5964224482227,
+          "alpha": 1
+        },
+        {
+          "text": "Kreissparkasse",
+          "x": 115.1252401532215,
+          "y": 56.27265834605927,
+          "alpha": 1
+        },
+        {
+          "text": "Diepholz",
+          "x": 115.1252401532215,
+          "y": 70.27265834605927,
+          "alpha": 1
+        },
+        {
+          "text": "3,72 %",
+          "x": 115.1252401532215,
+          "y": 83.77265834605927,
+          "alpha": 1
+        },
+        {
+          "text": "Weser-Elbe",
+          "x": 240.66613383767492,
+          "y": 45.80869354328681,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 240.66613383767492,
+          "y": 59.80869354328681,
+          "alpha": 1
+        },
+        {
+          "text": "1,81 %",
+          "x": 240.66613383767492,
+          "y": 73.30869354328681,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 297.7359972618626,
+          "y": 87.47999471653782,
+          "alpha": 1
+        },
+        {
+          "text": "Osterode",
+          "x": 297.7359972618626,
+          "y": 101.47999471653782,
+          "alpha": 1
+        },
+        {
+          "text": "am Harz",
+          "x": 297.7359972618626,
+          "y": 115.47999471653782,
+          "alpha": 1
+        },
+        {
+          "text": "1,38 %",
+          "x": 297.7359972618626,
+          "y": 128.97999471653782,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 250.6716349837193,
+          "y": 428.3732810606492,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 273.65525360392854,
+          "y": 463.69237689677817,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 273.65525360392854,
+          "y": 477.69237689677817,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 70.50673187397612,
+          "y": 128.49334014327087,
+          "alpha": 1
+        },
+        {
+          "text": "Weser-Elbe",
+          "x": 70.50673187397612,
+          "y": 142.49334014327087,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 331.3774112362753,
+          "y": 374.18401455573144,
+          "alpha": 1
+        },
+        {
+          "text": "Lüneburg",
+          "x": 331.3774112362753,
+          "y": 388.18401455573144,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "REFLOW",
+      "project": "iPhone",
+      "stage": "opening",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 325.3939393939394,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 352.3939393939394,
+              "right": 214.46885681152344,
+              "bottom": 366.3939393939394,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 53.397216796875,
+            "y": 478.3939393939394,
+            "degree": 8,
+            "name": {
+              "left": 12,
+              "top": 495.3939393939394,
+              "right": 94.79443359375,
+              "bottom": 522.3939393939394,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 359.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 53.397216796875,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 53.397216796875,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Provinzial",
+          "x": 333.44378662109375,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Holding AG",
+          "x": 333.44378662109375,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "22,20 %",
+          "x": 333.44378662109375,
+          "y": 441.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 219.807871500651,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Münsterland Ost",
+          "x": 219.807871500651,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "8,05 %",
+          "x": 219.807871500651,
+          "y": 117.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 321.6911493937174,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 321.6911493937174,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 321.6911493937174,
+          "y": 118.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 321.6911493937174,
+          "y": 131.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 202.9391123453776,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Dortmund",
+          "x": 202.9391123453776,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "6,68 %",
+          "x": 202.9391123453776,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 292.3431727091471,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Westmünsterland",
+          "x": 292.3431727091471,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "5,55 %",
+          "x": 292.3431727091471,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Helaba",
+          "x": 124.2585678100586,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "4,11 %",
+          "x": 124.2585678100586,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 26,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 120.37953440348315,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 120.37953440348315,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 233.18656158447266,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "15 Städte",
+          "x": 196.5,
+          "y": 17.393939393939377,
+          "alpha": 1
+        },
+        {
+          "text": "28 Zweckverbände",
+          "x": 84.20833333333331,
+          "y": 59.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "39 Sparkassen",
+          "x": 276.7083333333333,
+          "y": 233.39393939393938,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "REFLOW",
+      "project": "iPhone",
+      "stage": "more-height",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 275,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 302,
+              "right": 214.46885681152344,
+              "bottom": 316,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 162.6056649275792,
+            "y": 487.8901082601999,
+            "degree": 8,
+            "name": {
+              "left": 62.8112313338292,
+              "top": 474.3901082601999,
+              "right": 145.6056649275792,
+              "bottom": 501.3901082601999,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "right"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 309,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 143.6056649275792,
+          "y": 481.3901082601999,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 143.6056649275792,
+          "y": 494.8901082601999,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 240.22965934891943,
+          "y": 21.942760568994345,
+          "alpha": 1
+        },
+        {
+          "text": "Gelsenkirchen",
+          "x": 240.22965934891943,
+          "y": 35.942760568994345,
+          "alpha": 1
+        },
+        {
+          "text": "3,16 %",
+          "x": 240.22965934891943,
+          "y": 49.442760568994345,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 303.38611342067213,
+          "y": 87.6627515227571,
+          "alpha": 1
+        },
+        {
+          "text": "Witten",
+          "x": 303.38611342067213,
+          "y": 101.6627515227571,
+          "alpha": 1
+        },
+        {
+          "text": "1,51 %",
+          "x": 303.38611342067213,
+          "y": 115.1627515227571,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 222.2596946550397,
+          "y": 460.796482277752,
+          "alpha": 1
+        },
+        {
+          "text": "Zweckverband",
+          "x": 143.9547554886728,
+          "y": 13.062048302787531,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 143.9547554886728,
+          "y": 27.06204830278753,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 143.9547554886728,
+          "y": 41.06204830278753,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 143.9547554886728,
+          "y": 55.06204830278753,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 251.09271235984772,
+          "y": 501.7689243583052,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 251.09271235984772,
+          "y": 515.7689243583052,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 155.00953860651566,
+          "y": 453.1043825123119,
+          "alpha": 1
+        },
+        {
+          "text": "Stadt Bielefeld",
+          "x": 109.12265405040539,
+          "y": 457.98615853625427,
+          "alpha": 1
+        },
+        {
+          "text": "Stadtsparkasse",
+          "x": 289.77368999970713,
+          "y": 449.0162623332198,
+          "alpha": 1
+        },
+        {
+          "text": "Rahden",
+          "x": 289.77368999970713,
+          "y": 463.0162623332198,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 550,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "REFLOW",
+      "project": "iPhone",
+      "stage": "less-height",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 325.3939393939394,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 352.3939393939394,
+              "right": 214.46885681152344,
+              "bottom": 366.3939393939394,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 53.397216796875,
+            "y": 478.3939393939394,
+            "degree": 8,
+            "name": {
+              "left": 12,
+              "top": 495.3939393939394,
+              "right": 94.79443359375,
+              "bottom": 522.3939393939394,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 359.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 53.397216796875,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 53.397216796875,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Provinzial",
+          "x": 333.44378662109375,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Holding AG",
+          "x": 333.44378662109375,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "22,20 %",
+          "x": 333.44378662109375,
+          "y": 441.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 219.807871500651,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Münsterland Ost",
+          "x": 219.807871500651,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "8,05 %",
+          "x": 219.807871500651,
+          "y": 117.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 321.6911493937174,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 321.6911493937174,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 321.6911493937174,
+          "y": 118.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 321.6911493937174,
+          "y": 131.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 202.9391123453776,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Dortmund",
+          "x": 202.9391123453776,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "6,68 %",
+          "x": 202.9391123453776,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 292.3431727091471,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Westmünsterland",
+          "x": 292.3431727091471,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "5,55 %",
+          "x": 292.3431727091471,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Helaba",
+          "x": 124.2585678100586,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "4,11 %",
+          "x": 124.2585678100586,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 26,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 120.37953440348315,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 120.37953440348315,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 233.18656158447266,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "15 Städte",
+          "x": 196.5,
+          "y": 17.393939393939377,
+          "alpha": 1
+        },
+        {
+          "text": "28 Zweckverbände",
+          "x": 84.20833333333331,
+          "y": 59.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "39 Sparkassen",
+          "x": 276.7083333333333,
+          "y": 233.39393939393938,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "REFLOW",
+      "project": "iPhone",
+      "stage": "rotation-return",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 325.3939393939394,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 352.3939393939394,
+              "right": 214.46885681152344,
+              "bottom": 366.3939393939394,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 53.397216796875,
+            "y": 478.3939393939394,
+            "degree": 8,
+            "name": {
+              "left": 12,
+              "top": 495.3939393939394,
+              "right": 94.79443359375,
+              "bottom": 522.3939393939394,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 359.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 53.397216796875,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 53.397216796875,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Provinzial",
+          "x": 333.44378662109375,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Holding AG",
+          "x": 333.44378662109375,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "22,20 %",
+          "x": 333.44378662109375,
+          "y": 441.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 219.807871500651,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Münsterland Ost",
+          "x": 219.807871500651,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "8,05 %",
+          "x": 219.807871500651,
+          "y": 117.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 321.6911493937174,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 321.6911493937174,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 321.6911493937174,
+          "y": 118.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 321.6911493937174,
+          "y": 131.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 202.9391123453776,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Dortmund",
+          "x": 202.9391123453776,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "6,68 %",
+          "x": 202.9391123453776,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 292.3431727091471,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Westmünsterland",
+          "x": 292.3431727091471,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "5,55 %",
+          "x": 292.3431727091471,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Helaba",
+          "x": 124.2585678100586,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "4,11 %",
+          "x": 124.2585678100586,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 26,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 120.37953440348315,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 120.37953440348315,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 233.18656158447266,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "15 Städte",
+          "x": 196.5,
+          "y": 17.393939393939377,
+          "alpha": 1
+        },
+        {
+          "text": "28 Zweckverbände",
+          "x": 84.20833333333331,
+          "y": 59.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "39 Sparkassen",
+          "x": 276.7083333333333,
+          "y": 233.39393939393938,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    },
+    {
+      "focus": "REFLOW",
+      "project": "iPhone",
+      "stage": "back",
+      "count": 93,
+      "missing": [],
+      "outside": [],
+      "wanted": [
+        {
+          "id": "svwl",
+          "at": {
+            "x": 196.5,
+            "y": 325.3939393939394,
+            "degree": 92,
+            "name": {
+              "left": 178.53114318847656,
+              "top": 352.3939393939394,
+              "right": 214.46885681152344,
+              "bottom": 366.3939393939394,
+              "lines": [
+                "SVWL"
+              ],
+              "rows": [],
+              "align": "center"
+            }
+          }
+        },
+        {
+          "id": "lbs-nordwest",
+          "at": {
+            "x": 53.397216796875,
+            "y": 478.3939393939394,
+            "degree": 8,
+            "name": {
+              "left": 12,
+              "top": 495.3939393939394,
+              "right": 94.79443359375,
+              "bottom": 522.3939393939394,
+              "lines": [
+                "LBS NordWest"
+              ],
+              "rows": [
+                {
+                  "text": "33,60 %",
+                  "line": {
+                    "id": "svwl-lbs-nordwest",
+                    "source": "svwl",
+                    "target": "lbs-nordwest",
+                    "kind": "Kapitalbeteiligung",
+                    "style": "recorded",
+                    "value": "33,60 %",
+                    "name": "SVWL → LBS NordWest · Trägerschaft und Kapitalbeteiligung · 33,60 %",
+                    "recorded": "svwl-lbs-nordwest",
+                    "share": 33.6
+                  }
+                }
+              ],
+              "align": "center"
+            }
+          }
+        }
+      ],
+      "texts": [
+        {
+          "text": "SVWL",
+          "x": 196.5,
+          "y": 359.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "LBS NordWest",
+          "x": 53.397216796875,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "33,60 %",
+          "x": 53.397216796875,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Provinzial",
+          "x": 333.44378662109375,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Holding AG",
+          "x": 333.44378662109375,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "22,20 %",
+          "x": 333.44378662109375,
+          "y": 441.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 219.807871500651,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Münsterland Ost",
+          "x": 219.807871500651,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "8,05 %",
+          "x": 219.807871500651,
+          "y": 117.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 321.6911493937174,
+          "y": 90.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Paderborn-",
+          "x": 321.6911493937174,
+          "y": 104.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Detmold-Höxter",
+          "x": 321.6911493937174,
+          "y": 118.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "7,31 %",
+          "x": 321.6911493937174,
+          "y": 131.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 202.9391123453776,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Dortmund",
+          "x": 202.9391123453776,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "6,68 %",
+          "x": 202.9391123453776,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkasse",
+          "x": 292.3431727091471,
+          "y": 184.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Westmünsterland",
+          "x": 292.3431727091471,
+          "y": 198.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "5,55 %",
+          "x": 292.3431727091471,
+          "y": 211.89393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "Helaba",
+          "x": 124.2585678100586,
+          "y": 502.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "4,11 %",
+          "x": 124.2585678100586,
+          "y": 515.8939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "SIZ",
+          "x": 26,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "Sparkassen-",
+          "x": 120.37953440348315,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "stützungsfonds",
+          "x": 120.37953440348315,
+          "y": 428.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "DSGV e.V.",
+          "x": 233.18656158447266,
+          "y": 414.3939393939394,
+          "alpha": 1
+        },
+        {
+          "text": "15 Städte",
+          "x": 196.5,
+          "y": 17.393939393939377,
+          "alpha": 1
+        },
+        {
+          "text": "28 Zweckverbände",
+          "x": 84.20833333333331,
+          "y": 59.39393939393938,
+          "alpha": 1
+        },
+        {
+          "text": "39 Sparkassen",
+          "x": 276.7083333333333,
+          "y": 233.39393939393938,
+          "alpha": 1
+        }
+      ],
+      "screen": {
+        "width": 393,
+        "height": 545,
+        "foot": 0,
+        "narrow": true
+      }
+    }
+  ],
+  "errors": [
+    "2026-12-30T07:26:48.8132473Z   4 passed (34.7s)"
+  ]
+}
