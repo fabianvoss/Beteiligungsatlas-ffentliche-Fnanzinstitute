@@ -26,7 +26,7 @@ type Internals = {
 };
 type Entry = readonly [string, unknown];
 type Entries = readonly Entry[];
-const entries = <T,>(map: ReadonlyMap<string, T>): Entries => [...map];
+const entries = <T>(map: ReadonlyMap<string, T>): Entries => [...map];
 const lines = (all: readonly { id: string }[]) => all.map(({ id }) => id);
 const same = (a: unknown, b: unknown, exact = false): boolean =>
   typeof a === "number" && typeof b === "number"
