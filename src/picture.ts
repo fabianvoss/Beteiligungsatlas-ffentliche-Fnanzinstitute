@@ -64,7 +64,13 @@ import {
   type Want,
   type WayOpening,
 } from "./texts.ts";
-import { acceptOpening, provesDeferredName } from "./way-opening.ts";
+import {
+  acceptOpening,
+  provesDeferredName,
+  SavedWayOpenings,
+  type AcceptedOpening,
+  type OpeningIdentity,
+} from "./way-opening.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -88,13 +94,8 @@ type FrameContext = Pick<
 type Composed = {
   frame: Frame;
   memory: Memory;
-  textBlockedOwn?: ReadonlySet<string>;
+  textBlockedOwn?: ReadonlyMap<string, ReadonlySet<string>>;
   deferrableOwn?: ReadonlySet<string>;
-};
-type AcceptedOpening = {
-  camera: Camera;
-  mode: Extract<WayOpening, { kind: "symbols-first" }>;
-  memory: Memory;
 };
 type PreparedWay = {
   selection: Selection;
@@ -166,6 +167,9 @@ export class Picture {
   private aim: Aim = "home";
   private selection?: Selection;
   private acceptedWayOpening?: AcceptedOpening;
+  private lastAcceptedWay?: AcceptedOpening;
+  private readonly savedWayOpenings = new SavedWayOpenings();
+  private measureGeneration = 0;
   /** Where the texts stand in the last picture. */
   private memory: Memory = nowhere;
   private last?: Frame;
@@ -240,6 +244,7 @@ export class Picture {
   private remeasure = () => {
     if (this.gone) return;
     if (this.text.remeasure()) {
+      this.measureGeneration++;
       this.acceptedWayOpening = undefined;
       this.skies.forget();
       this.nets.forget();
@@ -331,7 +336,13 @@ export class Picture {
     if (aim === "here" && journey.view.k) return;
     if (typeof aim !== "object" || aim.upright !== isUpright(this.screen))
       return journey.open(terrain);
-    journey.open(terrain, aim);
+    const identity = !this.held && this.openingIdentity;
+    const replay =
+      identity && this.savedWayOpenings.replay(aim, identity, detail(terrain));
+    // A verified saved opening is its original canonical camera, not a fresh
+    // choice of mode. All ordinary saved Places follow the unchanged path.
+    journey.open(terrain, replay ? undefined : aim);
+    if (replay) this.acceptedWayOpening = replay;
     const texts =
       aim.texts?.of === contentOf(this.active) ? aim.texts : undefined;
     this.settleTexts(texts);
@@ -341,12 +352,34 @@ export class Picture {
   /** Where the camera and the texts stand, to come back to it. */
   place(): Place {
     const { x, y, k } = this.journey.view;
-    return {
+    const place: Place = {
       x,
       y,
       zoom: k / this.sky.fit,
       upright: isUpright(this.screen),
       texts: { of: contentOf(this.active), ...this.memory },
+    };
+    const accepted = this.acceptedWayOpening;
+    const identity =
+      this.quiet &&
+      !this.held &&
+      accepted &&
+      this.lastAcceptedWay === accepted &&
+      this.openingIdentity;
+    if (accepted && identity)
+      this.savedWayOpenings.remember(place, accepted, identity);
+    return place;
+  }
+  private get openingIdentity(): OpeningIdentity | undefined {
+    const selection = this.active;
+    if (!selection?.way?.destination) return;
+    return {
+      selection,
+      screen: this.screen,
+      recorded: this.shown.recorded,
+      fit: this.sky.fit,
+      measure: this.measureGeneration,
+      content: contentOf(selection),
     };
   }
   /** Lets the names look for their sides anew, or all texts stand as told. */
@@ -785,6 +818,7 @@ export class Picture {
     });
     const { frame } = next;
     this.last = frame;
+    this.lastAcceptedWay = atOpening ? accepted : undefined;
     if (this.painter.paint(frame, step)) moving = true;
     // Once a name has faded out, it may come back on another side.
     const kept = new Map(next.memory.sides);
