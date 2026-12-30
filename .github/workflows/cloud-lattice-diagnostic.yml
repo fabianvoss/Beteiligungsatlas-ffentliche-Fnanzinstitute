@@ -1,0 +1,124 @@
+name: Cloud actual pointer lattice diagnostic (never merge)
+on:
+  push:
+    branches: [dot/verify-199-cloud-lattice]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=833895dd44c7da1b0fdbff980b61f7228f0b78a2
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 0f79ab292217aac08cb7078bff419f9789dc8b99
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Read-only actual Frame and discrete pointer lattice diagnostic
+        shell: bash
+        run: |
+          cat >> tests/picture-observer.ts <<'EOF'
+          import {sceneOf} from "../src/touch.ts";
+          import type {Frame} from "../src/frame.ts";
+          declare global {interface Window { atlasCloudScene?:()=>ReturnType<typeof sceneOf>; }}
+          window.atlasCloudScene=()=>sceneOf((live as unknown as {last:Frame}).last);
+          EOF
+          cat > tests/cloud-lattice.spec.ts <<'EOF'
+          import {test,expect} from "@playwright/test";
+          import {observedUrl} from "./observed-url.ts";
+          import {choose,net,settled} from "./controls.ts";
+          import {atlas} from "../src/model.ts";
+          import {recordedLines} from "../src/surroundings.ts";
+          test("Cloud lattice read-only exact native quote geometry",async({page})=>{
+            await page.setViewportSize(test.info().project.name==="Desktop"?{width:1264,height:585}:{width:393,height:663});
+            await page.emulateMedia({reducedMotion:"reduce"});await page.goto(await observedUrl());await page.evaluate(()=>document.fonts.ready);
+            await choose(page,"SVBW");await settled(page);
+            const where=(await net(page).boundingBox())!;
+            const own=recordedLines(atlas.graph).filter(l=>l.source==="svbw"||l.target==="svbw");
+            const dom=await net(page).locator("button.quote:not(.beyond)").evaluateAll(all=>all.map(el=>{const b=el.getBoundingClientRect(),s=(el as HTMLElement).style;return{name:el.getAttribute("aria-label"),x:b.x+b.width/2,y:b.y+b.height/2,style:[s.left,s.top,s.width,s.height].map(parseFloat)};}));
+            const proof=await page.evaluate(({where,own,dom})=>{
+              const observer=window.atlasPicture!,scene=window.atlasCloudScene!();
+              const byName=new Map(own.map(l=>[l.name,l.id]));
+              const drawn=new Map(scene.lines.filter(l=>l.own).map(l=>[l.line.id,l]));
+              const exact=(id:string,x:number,y:number)=>{const h=observer.hit({x,y});return !!h&&"line" in h&&h.line.id===id;};
+              const lattice=(p:{x:number;y:number})=>({x:Math.round(p.x+where.x)-where.x,y:Math.round(p.y+where.y)-where.y});
+              const around=(id:string,p:{x:number;y:number})=>{let count=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(exact(id,p.x+dx,p.y+dy))count++;return count;};
+              return dom.map(q=>{
+                const id=byName.get(q.name!)!, line=drawn.get(id)!;
+                const f={x:(line.box.left+line.box.right)/2,y:(line.box.top+line.box.bottom)/2};
+                const d={x:q.x-where.x,y:q.y-where.y};
+                const style={x:q.style[0]+q.style[2]/2,y:q.style[1]+q.style[3]/2};
+                const click=lattice(d);
+                const frame=exact(id,f.x,f.y), domHit=exact(id,d.x,d.y), styleHit=exact(id,style.x,style.y), pointer=exact(id,click.x,click.y);
+                const neighborhood=around(id,click);
+                let candidate:undefined|{x:number;y:number},point:undefined|{x:number;y:number},best=0;
+                // Read-only actual truth: for a wrong native center, examine
+                // the same real line segment on an actual integer pointer grid.
+                if(!domHit||!pointer){
+                  const len=Math.hypot(line.to.x-line.from.x,line.to.y-line.from.y);
+                  for(let t=0.07;t<=0.93;t+=1/Math.max(151,len)){
+                    const p=lattice({x:line.from.x+(line.to.x-line.from.x)*t,y:line.from.y+(line.to.y-line.from.y)*t});
+                    if(p.x<1||p.y<1||p.x>where.width-1||p.y>where.height-scene.foot-1||!exact(id,p.x,p.y))continue;
+                    point??=p;const score=around(id,p);
+                    if(score>best){best=score;candidate=p;}
+                    if(score===9)break;
+                  }
+                }
+                return {id,figure:line.figure,frame,domHit,styleHit,pointer,neighborhood,delta:{x:d.x-f.x,y:d.y-f.y},candidate,point,best};
+              });
+            },{where,own,dom});
+            console.log("ATLAS_CLOUD_LATTICE "+JSON.stringify({project:test.info().project.name,proof}));
+            expect(dom).toHaveLength(513);
+            // Diagnostic deliberately retains actual old red center condition.
+            expect(proof.filter(x=>!x.domHit)).toEqual([]);
+          });
+          EOF
+      - run: pnpm build
+      - name: Native Frame versus DOM pointer lattice (keep actual red)
+        run: pnpm exec playwright test cloud-lattice.spec --project=${{ matrix.project }} --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
