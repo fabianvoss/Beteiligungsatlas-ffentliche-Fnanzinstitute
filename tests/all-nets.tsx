@@ -354,9 +354,14 @@ async function open({ width, height, count, graphDigest }: Survey) {
       let count = 0;
       const down = width <= height;
       for (const id of ids) {
+        const sightStart = Date.now();
         const sight = sightNets(id, [])?.[view];
-        if (!sight) continue;
+        if (!sight) {
+          console.log("ATLAS_WAY_FOCUS "+JSON.stringify({id,view,sightMs:Date.now()-sightStart,paths:0}));
+          continue;
+        }
         const own = calculatedLines(sight.net);
+        console.log("ATLAS_WAY_FOCUS "+JSON.stringify({id,view,sightMs:Date.now()-sightStart,paths:sight.net.lines.filter(l=>!!l.steps).length,own:own.length}));
         for (const { source, target, steps, stake } of sight.net.lines) {
           if (!steps) continue;
           count++;
@@ -366,7 +371,11 @@ async function open({ width, height, count, graphDigest }: Survey) {
           const lines = stepLines(steps);
           const all = new Set(steps.flatMap((s) => [s.from, s.to]));
           const shown = { recorded, focus: id, own, calculated: true };
+          const cache = () => (picture as unknown as {nets:{ways:Map<string,unknown>}}).nets.ways.size;
+          const beforeCache=cache(),routeStart=Date.now(),beforeFound=found.length;
+          console.log("ATLAS_WAY_ROUTE_START "+JSON.stringify({index:count,id,view,source,target,edges:lines.length,members:all.size,foot,steps:steps.map(s=>({from:s.from,to:s.to,id:s.id})),cache:beforeCache}));
           rest(() => picture.show({ ...shown, way: { lines, foot } }, "home"));
+          const openingMs=Date.now()-routeStart,afterCache=cache();
           const places = new Map(scene.institutions.map((n) => [n.id, n]));
           for (const member of all) {
             const place = places.get(member);
@@ -428,10 +437,22 @@ async function open({ width, height, count, graphDigest }: Survey) {
           found.push(...flaws(foot).map((flaw) => at + flaw));
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
-          if (!scene.unnamed) continue;
+          const openingChecksMs=Date.now()-routeStart-openingMs;
+          const openingOwn=scene.lines.filter(l=>l.own).length;
+          const openingMembers=scene.institutions.filter(n=>all.has(n.id)).length;
+          const done=(nearMoves:number,nearDrawingMs:number,nearChecksMs:number)=>console.log("ATLAS_WAY_ROUTE_DONE "+JSON.stringify({index:count,id,view,source,target,edges:lines.length,members:all.size,openingOwn,openingMembers,openingMs,openingChecksMs,nearMoves,nearDrawingMs,nearChecksMs,totalMs:Date.now()-routeStart,cacheHit:beforeCache===afterCache,beforeCache,afterCache,found:found.length-beforeFound,nearOwn:scene.lines.filter(l=>l.own).length,nearMembers:scene.institutions.filter(n=>all.has(n.id)).length}));
+          if (!scene.unnamed) {
+            done(0,0,0);
+            continue;
+          }
+          const nearStart=Date.now();
+          let nearMoves=0;
           const middle = { x: width / 2, y: (height - foot) / 2 };
-          for (let i = 0; i < 20 && scene.unnamed; i++)
+          for (let i = 0; i < 20 && scene.unnamed; i++) {
             rest(() => picture.move(1.1, middle));
+            nearMoves++;
+          }
+          const nearDrawingMs=Date.now()-nearStart;
           // Names at the edge would be cut off, and a figure stands anywhere on
           // its line.
           const near = ({ x, y }: Point) =>
@@ -444,6 +465,7 @@ async function open({ width, height, count, graphDigest }: Survey) {
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          done(nearMoves,nearDrawingMs,Date.now()-nearStart-nearDrawingMs);
         }
       }
       return { count, found };

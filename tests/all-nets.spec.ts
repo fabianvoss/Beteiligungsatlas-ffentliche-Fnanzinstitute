@@ -19,6 +19,7 @@ const bundle = build({
 });
 
 test.beforeEach(async ({ page }) => {
+  page.on("console", (m) => { if (m.text().startsWith("ATLAS_WAY_")) console.log(m.text()); });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setContent("<!doctype html><div id=root></div>");
   for (const { path, text } of (await bundle).outputFiles)
