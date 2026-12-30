@@ -117,6 +117,9 @@ function detail({ sky, net }: Terrain, k = net!.opens): Camera {
   return { x: x + middle.x * w, y: y + middle.y * w, k };
 }
 
+/** Pure camera for a prospective opening: no Journey state is changed. */
+export const openingCamera = (t: Terrain): Camera => detail(t);
+
 function limit(k: number, { sky, net }: Terrain) {
   return clamp(
     k,
