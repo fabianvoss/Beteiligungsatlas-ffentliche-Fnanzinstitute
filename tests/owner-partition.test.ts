@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   ownerPartition,
+  partitionEndpoint,
   scaleBand,
   type Band,
 } from "../src/owner-partition.ts";
@@ -241,4 +242,155 @@ test("The local seam accepts an exact proved share from the public atlas calcula
     atlas.assetsNet("V").stakes.find((s) => s.target === "T")?.known.bp,
     5000,
   );
+});
+
+test("A quote-complete capital-basis Verband has no unknown residual even without a capital amount", () => {
+  const atlas = loadAtlas(
+    snapshotOf(
+      [
+        ["A", "V", "50"],
+        ["B", "V", "50"],
+      ],
+      {
+        structure: { V: "vollständig" },
+        institution: { V: { kind: "Verband" } },
+      },
+    ),
+  );
+  const profile = atlas.profile("V");
+  assert.equal(profile.stakes.basis, "Kapitalquote");
+  assert.equal(profile.structure.complete, false);
+  assert.equal(profile.structure.quoteTotal, 10000);
+  const actual = partitionEndpoint(profile, (r) => ({
+    share: atlas.capitalShare(r.source, r.target).direct,
+    proven: true,
+  }));
+  assert.equal(actual.status, "partitioned");
+  assert.equal(actual.terminal, null);
+  assert.deepEqual(
+    actual.forward.map((r) => [r.id, r.share.value]),
+    [
+      ["A-V", r(1n, 2n)],
+      ["B-V", r(1n, 2n)],
+    ],
+  );
+});
+
+test("A sole legally documented holder is complete; an ordinary partial company is not divided", () => {
+  const atlas = loadAtlas(
+    snapshotOf([["A", "G", "2/5"]], {
+      relationships: [
+        {
+          id: "A-V",
+          source: "A",
+          target: "V",
+          role: { value: "Trägerschaft", evidence },
+          soleHolder: true,
+        },
+      ],
+      institution: { V: { kind: "Verband" } },
+    }),
+  );
+  const actual = partitionEndpoint(atlas.profile("V"), (row) => ({
+    share: atlas.capitalShare(row.source, row.target).direct,
+    proven: true,
+  }));
+  assert.equal(actual.status, "partitioned");
+  assert.equal(actual.terminal, null);
+  assert.deepEqual(
+    actual.forward.map((row) => [row.id, row.share.value]),
+    [["A-V", r(1n)]],
+  );
+  assert.deepEqual(
+    partitionEndpoint(atlas.profile("G"), () => {
+      throw Error("a company endpoint must not be evaluated");
+    }),
+    {
+      status: "partitioned",
+      forward: [],
+      terminal: { kind: "ordinary", factor: exact(1n) },
+    },
+  );
+});
+
+test("A profile with missing, ambiguous or duplicate holding basis cannot be allocated", () => {
+  const atlas = loadAtlas(
+    snapshotOf([["A", "V", "2/5"]], {
+      institution: { V: { kind: "Verband" } },
+    }),
+  );
+  const p = atlas.profile("V"),
+    measured = () => ({ share: row("A", exact(2n, 5n)).share, proven: true });
+  assert.throws(
+    () =>
+      partitionEndpoint(
+        { ...p, stakes: { basis: "Verbandsanteil", rows: p.stakes.rows } },
+        measured,
+      ),
+    /Anteilsgrundlage/,
+  );
+  assert.throws(
+    () =>
+      partitionEndpoint(
+        { ...p, association: { complete: false, rows: p.stakes.rows } },
+        measured,
+      ),
+    /Mehrere Anteilsgrundlagen/,
+  );
+  assert.throws(
+    () =>
+      partitionEndpoint(
+        {
+          ...p,
+          stakes: {
+            basis: "Kapitalquote",
+            rows: [...p.stakes.rows, ...p.stakes.rows],
+          },
+        },
+        measured,
+      ),
+    /Halterliste/,
+  );
+  assert.throws(
+    () =>
+      partitionEndpoint(
+        { ...p, stakes: { basis: "Kapitalquote", rows: [] } },
+        measured,
+      ),
+    /Halterliste/,
+  );
+  const noKnown = partitionEndpoint(p, () => ({
+    share: unsettled,
+    proven: false,
+  }));
+  assert.deepEqual(noKnown, {
+    status: "partitioned",
+    forward: [],
+    terminal: { kind: "unknown-holders", factor: exact(1n) },
+  });
+});
+
+test("Invalid duplicate rows or nonnegative ordered ratio violations cannot reach the partition", () => {
+  const a = row("A", exact(2n, 5n));
+  assert.throws(
+    () => ownerPartition({ kind: "Verband", complete: false, rows: [a, a] }),
+    /Doppelte Halterzeile/,
+  );
+  for (const band of [
+    exact(-1n, 5n),
+    exact(1n, 0n),
+    { value: r(1n, 2n), min: r(3n, 4n), max: r(1n) },
+    exact(6n, 5n),
+  ]) {
+    assert.throws(
+      () =>
+        ownerPartition({
+          kind: "Verband",
+          complete: false,
+          rows: [{ ...a, share: { ...a.share, ...band } }],
+        }),
+      /Anteilsbereich/,
+    );
+  }
+  assert.throws(() => scaleBand(exact(1n), exact(6n, 5n)), /Anteilsbereich/);
 });

@@ -1,4 +1,12 @@
-import { add, greater, reduce, whole, type Share } from "./shares.ts";
+import {
+  add,
+  basisKinds,
+  greater,
+  reduce,
+  whole,
+  type Share,
+} from "./shares.ts";
+import type { Connection, ProfileData } from "./atlas.ts";
 
 type Calculated = Extract<Share, { state: "berechnet" }>;
 /** Unrounded ratio and its uncertainty; converted to Share by the calculation. */
@@ -21,7 +29,7 @@ const one: Band = { value: whole, min: whole, max: whole };
  * The known holders and the distinct terminal remainder of an existing endpoint.
  * Rows come from the validated holding basis, and proven excludes contradictions
  * and any share that cannot safely pass through. complete is the validated
- * association completion flag, not the institution's research status.
+ * holding-basis completion flag, not an inferred proportion.
  * This decides local allocation only, not paths, circles or Treuhand.
  */
 export function ownerPartition(
@@ -33,6 +41,10 @@ export function ownerPartition(
       forward: [],
       terminal: { kind: "ordinary", factor: one },
     };
+  if (new Set(input.rows.map((row) => row.id)).size !== input.rows.length)
+    throw Error("Doppelte Halterzeile");
+  for (const { share } of input.rows)
+    if (share.state === "berechnet") checkBand(share, true);
   const forward = input.rows.filter(
     (row): row is Known =>
       row.proven &&
@@ -69,10 +81,89 @@ export function ownerPartition(
 
 /** Apply a fractional endpoint factor to an already calculated nonnegative path. */
 export function scaleBand(path: Band, factor: Band): Band {
+  checkBand(path, false);
+  checkBand(factor, true);
   const product = (part: keyof Band) =>
     reduce(
       path[part].numerator * factor[part].numerator,
       path[part].denominator * factor[part].denominator,
     );
   return { value: product("value"), min: product("min"), max: product("max") };
+}
+
+/** A direct holding and a terminal factor lie in [0,1]; a path's conservative upper bound may exceed one. */
+function checkBand(band: Band, bounded: boolean) {
+  if (
+    [band.value, band.min, band.max].some(
+      (r) => r.denominator <= 0n || r.numerator < 0n,
+    ) ||
+    greater(band.min, band.value) ||
+    greater(band.value, band.max) ||
+    (bounded && greater(band.max, whole))
+  )
+    throw Error("Ungültiger Anteilsbereich");
+}
+
+type EndpointProfile = Pick<
+  ProfileData,
+  "id" | "kind" | "stakes" | "structure" | "association" | "holders"
+>;
+/**
+ * Adapter at the validated profile seam. For an ordinary endpoint the existing
+ * solver decides whether to stop there; this only divides a Verband. The caller
+ * still supplies the path-safe proof decision, never a reconstructed quotient.
+ */
+export function partitionEndpoint(
+  profile: EndpointProfile,
+  measure: (row: Connection) => Omit<Row, "id">,
+) {
+  if (profile.kind !== "Verband")
+    return ownerPartition({ kind: "ordinary-endpoint" });
+  const { basis, rows } = profile.stakes;
+  const capital = profile.structure.rows;
+  const association = profile.association;
+  const sole = profile.holders.filter((r) => r.soleHolder);
+  if (capital.length && association) throw Error("Mehrere Anteilsgrundlagen");
+  const actualBasis = capital.length
+    ? "Kapitalquote"
+    : association
+      ? "Verbandsanteil"
+      : "Alleinige Trägerschaft";
+  if (basis !== actualBasis)
+    throw Error("Fehlende oder widersprüchliche Anteilsgrundlage");
+  const expected = capital.length
+    ? capital
+    : association
+      ? association.rows
+      : sole;
+  if (
+    rows.length !== expected.length ||
+    new Set(rows.map((r) => r.id)).size !== rows.length ||
+    new Set(rows.map((r) => r.source)).size !== rows.length ||
+    rows.some((r) => r.target !== profile.id || !expected.includes(r))
+  )
+    throw Error("Ungültige Halterliste der Anteilsgrundlage");
+  const complete =
+    basis === "Kapitalquote"
+      ? profile.structure.status === "vollständig"
+      : basis === "Verbandsanteil"
+        ? !!association?.complete
+        : rows.length > 0;
+  return ownerPartition({
+    kind: "Verband",
+    complete,
+    rows: rows.map((r) => {
+      const measured = measure(r);
+      // The local measured proof is necessary but never enough to cure an ambiguous or unproven relationship.
+      const proven =
+        measured.proven &&
+        r.kinds.includes(basisKinds[basis]) &&
+        !r.combined &&
+        !r.associationShare?.conflict &&
+        !r.capital?.conflict &&
+        !r.quote?.conflict &&
+        !r.capitalParticipation?.conflict;
+      return { id: r.id, share: measured.share, proven };
+    }),
+  });
 }
