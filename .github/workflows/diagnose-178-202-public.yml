@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [iPhone]
+        project: [Desktop]
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       options: --user 1001
@@ -27,10 +27,7 @@ jobs:
           node-version: 24
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - run: pnpm install --frozen-lockfile
-      - if: matrix.project != 'iPhone'
-        run: pnpm exec playwright install --with-deps chromium
-      - if: matrix.project == 'iPhone'
-        run: node scripts/check-playwright-image.ts
+      - run: node scripts/check-playwright-image.ts
       - run: pnpm build
       - run: |
           cat > tests/diagnose-178-202.spec.ts <<'EOF'
