@@ -1,0 +1,111 @@
+name: "#193: erste Holdings-Prüfungen (isolierter Nachweis)"
+on:
+  push:
+    branches: [dot/193-holdings-frontier-proof]
+permissions:
+  contents: read
+jobs:
+  holdings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = feaf4071373139c0fffbfc937f828c2183353235
+          git diff --exit-code feaf4071373139c0fffbfc937f828c2183353235 HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Gezielte Abnahme beider Bestände, keine Wiederholung
+        run: |
+          mkdir -p "$RUNNER_TEMP/holdings-evidence"
+          out="$RUNNER_TEMP/holdings-evidence"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          grep='Eine bekannte Beteiligungskette|Vermögen blendet die Holding|Unmittelbare und mittelbare Anteile zählen|Ein Sparkassenzweckverband tritt|Eine Stiftung als Mitträgerin'
+          test "$(digest)" = 8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4
+          pnpm typecheck
+          node --test tests/stock.test.ts
+          pnpm build
+          set +e
+          pnpm exec playwright test tests/holdings.spec.ts --project=Desktop --project=Mobil --grep "$grep" --workers=2 --retries=0 --reporter=list > "$out/main.log" 2>&1
+          main=$?
+          set -e
+          cat "$out/main.log"
+          echo "MAIN_STATUS=$main"
+          test "$(digest)" = 8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4
+          mutation=0
+          if test "$main" = 0; then
+            set +e
+            python3 - "$out" <<'PY'
+          import pathlib, subprocess, sys
+          path = pathlib.Path("tests/holdings.spec.ts")
+          baseline = path.read_text()
+          out = pathlib.Path(sys.argv[1])
+          cases = [
+              ("Eine bekannte Beteiligungskette", "  await renderAtlas(page, example);",
+               '  await renderAtlas(page, { ...example, relationships: example.relationships.map((r, i) => i === 0 ? { ...r, source: "Verband" } : r) });',
+               'toHaveText("100 %")'),
+              ("Vermögen blendet die Holding", '  await expect(figures).toHaveCount(assets("BayernLB").figures);',
+               '  await figures.first().evaluate((el) => el.remove());', 'toHaveCount(assets("BayernLB").figures)'),
+              ("Unmittelbare und mittelbare Anteile zählen", "  const shares = await whole.evaluateAll",
+               '  await whole.first().evaluate((el) => el.setAttribute("aria-label", el.getAttribute("aria-label")!.replace(/[\\d,]+ %|offen/, "99,99 %")));',
+               "expect(shares.sort()).toEqual"),
+              ("Ein Sparkassenzweckverband tritt", '  await expect(figures).toHaveCount(assets("Landkreis Osnabrück").figures);',
+               '  await figures.first().evaluate((el) => el.remove());', 'toHaveCount(assets("Landkreis Osnabrück").figures)'),
+              ("Eine Stiftung als Mitträgerin", '  await expect(figures).toHaveCount(assets("Weser-Elbe Sparkasse").figures);',
+               '  await figures.first().evaluate((el) => el.remove());', 'toHaveCount(assets("Weser-Elbe Sparkasse").figures)'),
+          ]
+          failure = False
+          try:
+              for i, (title, anchor, alteration, assertion) in enumerate(cases):
+                  assert baseline.count(anchor) == 1, title
+                  modified = baseline.replace(anchor, alteration if i == 0 else alteration + "\n" + anchor, 1)
+                  path.write_text(modified)
+                  run = subprocess.run(["pnpm", "exec", "playwright", "test", str(path), "--project=Desktop", "--grep", title, "--workers=1", "--retries=0", "--reporter=list"], capture_output=True, text=True)
+                  log = run.stdout + run.stderr
+                  (out / f"mutant-{i}.log").write_text(log)
+                  matched = run.returncode != 0 and assertion in log and "1 failed" in log
+                  print("MUTANT", i, title, "REJECTED" if matched else "UNPROVEN", flush=True)
+                  print(log, flush=True)
+                  failure |= not matched
+          finally:
+              path.write_text(baseline)
+          sys.exit(int(failure))
+          PY
+            mutation=$?
+            set -e
+          else
+            mutation=1
+            echo "Mutationsnachweis nicht ausgeführt: main-Ausgangslauf rot."
+          fi
+          git diff --exit-code feaf4071373139c0fffbfc937f828c2183353235 -- tests
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          test "$(digest)" = 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+          pnpm typecheck
+          pnpm build
+          set +e
+          pnpm exec playwright test tests/holdings.spec.ts --project=Desktop --project=Mobil --grep "$grep" --workers=2 --retries=0 --reporter=list > "$out/candidate.log" 2>&1
+          candidate=$?
+          set -e
+          cat "$out/candidate.log"
+          echo "CANDIDATE_STATUS=$candidate MUTATION_STATUS=$mutation"
+          test "$(digest)" = 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          git restore --source=feaf4071373139c0fffbfc937f828c2183353235 --staged --worktree data src/model.ts
+          git diff --exit-code feaf4071373139c0fffbfc937f828c2183353235 -- src data tests
+          test "$main" = 0 && test "$mutation" = 0 && test "$candidate" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: holdings-193-frontier
+          path: ${{ runner.temp }}/holdings-evidence
+          if-no-files-found: warn
