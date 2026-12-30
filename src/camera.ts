@@ -348,7 +348,17 @@ export class Journey {
     // Before the first frame, the flight may still start at this camera.
     // Keep that start intact until it is scaled separately below.
     const previous = this.camera;
-    const camera = (this.camera = { ...previous, k: previous.k * by });
+    // A saved place measures its zoom from the whole sky. Recover that
+    // normalized zoom before applying the new fit, just as open() does.
+    // Multiplying by the ratio first can lose one bit on a return to the
+    // same fit, exchanging a measured cloud marker for a different target.
+    // A flight still scales its current camera and its start together.
+    const k = this.flight
+      ? previous.k * by
+      : before.sky.fit === after.sky.fit
+        ? previous.k
+        : (previous.k / before.sky.fit) * after.sky.fit;
+    const camera = (this.camera = { ...previous, k });
     const home = wholeSky(after.sky);
     if (this.flight) {
       const { from } = this.flight;
