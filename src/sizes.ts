@@ -10,6 +10,10 @@ export const hubDegree = 8;
 /** Growing beyond this size a star turns into a symbol, and here it is one. */
 export const symbolFrom = 9;
 export const symbolFull = 17;
+/** The existing clearance around a way station's visible point. */
+export const pointRoom = 9;
+/** The existing way stroke at its full opening. */
+export const wayStrokeWidth = 1.6;
 
 /** The diameters of a symbol, and of that of the selection. */
 export const symbolSizes = (narrow: boolean) =>

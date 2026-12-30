@@ -27,8 +27,9 @@ import {
   type Rect,
 } from "./point.ts";
 import { figureText, touches, type Line } from "./lines.ts";
-import { halfSymbol } from "./sizes.ts";
-import { reserveCloudFigures } from "./texts.ts";
+import { halfSymbol, pointRoom, wayStrokeWidth } from "./sizes.ts";
+import { reserveCloudFigures, visibleStrokeLength } from "./texts.ts";
+import { within } from "./way-layout.ts";
 
 /** All that touching needs to know of a frame. */
 export type Tappable = Pick<
@@ -404,6 +405,174 @@ export function sceneOf(frame: Tappable): Scene {
   };
   if (cloud) cloudScenes.set(frame, scene);
   return scene;
+}
+
+/** Final fail-closed guard for a proposed tangent-star Board. Both frames were
+ * composed at the same actual positions, with unchanged camera and lines. */
+export function tangentFrameKeepsTargets(before: Tappable, after: Tappable) {
+  const active = chosen(after);
+  if (!active?.way || after.morph !== 1) return false;
+  const { screen } = after;
+  const picture = {
+    left: 0,
+    top: 0,
+    right: screen.width,
+    bottom: screen.height - screen.foot,
+  };
+  const own = (id: string) => id === active.id || active.members.has(id);
+  const old = sceneOf(before);
+  const next = sceneOf(after);
+  const same = (expected: Hit, actual: Hit | undefined) =>
+    !!actual &&
+    ("institution" in expected
+      ? "institution" in actual && expected.institution === actual.institution
+      : "line" in actual && expected.line === actual.line);
+  const points = (p: Point) => [p, { x: Math.round(p.x), y: Math.round(p.y) }];
+  const exact = (frame: Tappable, p: Point, expected: Hit) =>
+    same(expected, hit(frame, p)) && same(expected, hitReference(frame, p));
+  const targets = (scene: Scene) => [
+    ...scene.institutions
+      .filter((item) => own(item.id))
+      .flatMap((item) => [
+        ...(holds(picture, item)
+          ? [{ p: item, expected: { institution: item.id } }]
+          : []),
+        ...(item.name
+          ? [{ p: center(item.name), expected: { institution: item.id } }]
+          : []),
+      ]),
+    ...scene.lines
+      .filter((line) => line.own)
+      .map((line) => ({ p: center(line.box), expected: { line: line.line } })),
+  ];
+  for (const { p, expected } of targets(old))
+    for (const point of points(p))
+      if (exact(before, point, expected) && !exact(after, point, expected))
+        return false;
+  for (const { p, expected } of targets(next))
+    if (points(p).some((point) => !exact(after, point, expected))) return false;
+
+  const oldSymbols = new Set([...before.symbols].map(({ id }) => id));
+  const oldNames = new Set([...before.labels.keys()].map(({ id }) => id));
+  const oldFigures = new Set(before.figures.map(({ line }) => line));
+  const route = active.lines.map((line) => {
+    const [from, to] = ends(line, after);
+    return { line, from, to, own: true };
+  });
+  const atOpening = !after.away && after.camera.k <= active.opens + 1e-6;
+  if (atOpening) {
+    const destination = after.shown.way?.destination;
+    if (!destination) return false;
+    for (const id of [active.id, destination]) {
+      const item = next.institutions.find((item) => item.id === id);
+      if (!item?.symbol || !item.name) return false;
+    }
+    for (const id of active.net.keys()) {
+      if (!own(id)) continue;
+      const item = next.institutions.find((item) => item.id === id);
+      if (
+        !item ||
+        item.pale ||
+        item.x < 16 ||
+        item.y < 16 ||
+        item.x > picture.right - 16 ||
+        item.y > picture.bottom - 16
+      )
+        return false;
+    }
+  }
+  for (const o of route) {
+    const { line, from, to } = o;
+    if (
+      atOpening &&
+      !next.lines.some((drawn) => drawn.own && drawn.line === line)
+    )
+      return false;
+    for (const item of after.items) {
+      const symbol = after.symbols.has(item);
+      if (
+        item.alpha < 0.2 ||
+        (!own(item.id) && !(symbol && !oldSymbols.has(item.id))) ||
+        touches(line, item.id)
+      )
+        continue;
+      if (
+        within(
+          from,
+          to,
+          square(item, symbol ? item.size / 2 : pointRoom),
+          wayStrokeWidth / 2,
+        )
+      )
+        return false;
+    }
+    for (const [item, label] of after.labels)
+      if (
+        (own(item.id) || !oldNames.has(item.id)) &&
+        !touches(line, item.id) &&
+        within(from, to, label)
+      )
+        return false;
+    for (const figure of after.figures)
+      if (
+        figure.line !== line &&
+        (route.some((o) => o.line === figure.line) ||
+          !oldFigures.has(figure.line)) &&
+        within(from, to, figure)
+      )
+        return false;
+  }
+  for (const heading of before.headings ?? [])
+    if (
+      !after.headings?.some(
+        (next) =>
+          next.text === heading.text &&
+          next.alpha === heading.alpha &&
+          next.left === heading.left &&
+          next.right === heading.right &&
+          next.top === heading.top &&
+          next.bottom === heading.bottom,
+      )
+    )
+      return false;
+
+  // Check actual visible segments, including the Painter's unadvertised pale
+  // recorded strokes, only where a new erasure can change their visibility.
+  const erasures = (frame: Tappable): Rect[] => [
+    ...frame.labels.values(),
+    ...frame.figures,
+    ...(frame.headings ?? []),
+    ...frame.items.flatMap((item) =>
+      item.alpha < 0.2
+        ? []
+        : frame.symbols.has(item)
+          ? [square(item, item.size / 2)]
+          : own(item.id)
+            ? [square(item, 7)]
+            : [],
+    ),
+  ];
+  const previous = erasures(before);
+  const current = erasures(after);
+  const key = ({ left, top, right, bottom }: Rect) =>
+    [left, top, right, bottom].join("/");
+  const previousKeys = new Set(previous.map(key));
+  const added = current.filter((box) => !previousKeys.has(key(box)));
+  if (!added.length) return true;
+  const drawn = [...route];
+  for (const line of after.shown.recorded) {
+    if (isOwn(line, active)) continue;
+    const [from, to] = ends(line, after);
+    if (visible(from, to, screen)) drawn.push({ line, from, to, own: false });
+  }
+  for (const o of drawn)
+    if (
+      added.some((box) => within(o.from, o.to, box)) &&
+      visibleStrokeLength(o, picture, previous) > 1e-6 &&
+      visibleStrokeLength(o, picture, current) <= 1e-6
+    )
+      return false;
+  return true;
 }
 
 /** Accept a rare late label only where the actual existing targets survive.

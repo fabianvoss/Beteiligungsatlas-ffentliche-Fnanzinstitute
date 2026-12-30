@@ -35,6 +35,7 @@ import {
 import {
   halfSymbol,
   hubDegree,
+  pointRoom,
   roomUnder,
   symbolFrom,
   symbolFull,
@@ -111,6 +112,8 @@ export type Ground = Readonly<{
   net?: Readonly<{
     /** The own lines are a way. No name stands on them. */
     way: boolean;
+    /** Measured dense-way intermediate stars, clear of unrelated strokes. */
+    lineStars?: ReadonlySet<string>;
     /** Other lines tell their figures as well. */
     figures: boolean;
   }>;
@@ -132,8 +135,12 @@ export type Memory = Readonly<{
 export type CompactCandidate = Readonly<{ id: string; label: Label }>;
 
 export type Placed = Readonly<{
+  /** Original Board for the final actual-frame guard, only on a tangent proposal. */
+  tangentBaseline?: Placed;
   /** Who has its symbol. */
   symbols: ReadonlySet<string>;
+  /** Intermediate stars whose point room is reserved for a foreign stroke. */
+  lineStarReservations?: ReadonlySet<string>;
   /** How large the symbols still are that make room for a name, here and `also`. */
   shrunk: ReadonlyMap<string, readonly number[]>;
   /** Actual diameters in the unfolding picture, between the two plans. */
@@ -171,6 +178,68 @@ export const keepsSides = 1.1;
  * first. The same input always gives the same picture.
  */
 export function placeTexts(
+  wants: readonly Want[],
+  ground: Ground,
+  memory: Memory,
+  measure: Measure,
+): Placed {
+  const lineStars = ground.net?.lineStars;
+  if (!ground.net?.way || !lineStars?.size)
+    return placeOnBoard(wants, ground, memory, measure);
+
+  // The unchanged Board is the preservation oracle, not the set of geometric
+  // candidates. A named or already-star station is never intentionally deferred.
+  const baseline = placeOnBoard(
+    wants,
+    { ...ground, net: { ...ground.net, lineStars: undefined } },
+    memory,
+    measure,
+  );
+  const eligible = new Set(
+    [...lineStars].filter(
+      (id) => baseline.symbols.has(id) && !baseline.labels.has(id),
+    ),
+  );
+  if (!eligible.size) return baseline;
+  const candidate = placeOnBoard(
+    wants,
+    { ...ground, net: { ...ground.net, lineStars: eligible } },
+    memory,
+    measure,
+  );
+  if (!candidate.lineStarReservations?.size) return baseline;
+  const sameBox = (a: Rect, b: Rect) =>
+    a.left === b.left &&
+    a.right === b.right &&
+    a.top === b.top &&
+    a.bottom === b.bottom;
+  for (const [id, old] of baseline.labels) {
+    const next = candidate.labels.get(id);
+    if (
+      !next ||
+      !sameBox(old, next) ||
+      old.align !== next.align ||
+      old.lines.length !== next.lines.length ||
+      old.lines.some((line, i) => line !== next.lines[i]) ||
+      old.rows.length !== next.rows.length ||
+      old.rows.some(
+        (row, i) =>
+          row.text !== next.rows[i].text || row.line !== next.rows[i].line,
+      )
+    )
+      return baseline;
+  }
+  for (const old of baseline.figures) {
+    const next = candidate.figures.find(({ line }) => line === old.line);
+    if (!next || !sameBox(old, next) || old.text !== next.text) return baseline;
+  }
+  for (const id of baseline.symbols)
+    if (!candidate.symbols.has(id) && !candidate.lineStarReservations.has(id))
+      return baseline;
+  return { ...candidate, tangentBaseline: baseline };
+}
+
+function placeOnBoard(
   wants: readonly Want[],
   ground: Ground,
   memory: Memory,
@@ -447,6 +516,7 @@ function lateCompactNames(
 
 type Given = {
   symbols: Set<string>;
+  lineStarReservations?: Set<string>;
   shrunk: Map<string, number[]>;
   unfoldingSizes?: Map<string, number>;
   /** The figures of a way. */
@@ -1082,6 +1152,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
+  const lineStars = ground.net!.way && ground.net!.lineStars;
+  const deferred = lineStars ? new Set<Want>() : undefined;
   // Where some go without a name, a line below says so.
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
@@ -1121,6 +1193,10 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       )
     )
       return false;
+    if (lineStars && deferred && lineStars.has(want.id)) {
+      deferred.add(want);
+      return false;
+    }
     symbols.add(want);
     board.take([box]);
     return true;
@@ -1155,7 +1231,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   /** Places the name where it covers nothing. */
   const label = (want: Want, leave: () => Rect[] = () => []) => {
     const { id, role, first, promised } = want;
-    if (!want.name || labels.has(id)) return;
+    if (!want.name || labels.has(id) || deferred?.has(want)) return;
     const own = isOwn(want);
     const symbol = symbols.has(want);
     /** Beside its symbol, room was made for its name. */
@@ -1225,7 +1301,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     sure ? own.length : Math.round((width * height) / 20000),
   );
   if (sure) for (const want of own) symbol(want);
-  const points = own.map((want) => ({ want, box: square(want, 9) }));
+  const points = own.map((want) => ({ want, box: square(want, pointRoom) }));
   const labelOwn = (own: Want) =>
     label(own, () =>
       points.flatMap(({ want, box }) => (want === own ? [] : [box])),
@@ -1237,19 +1313,30 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   // Neighbors before the rest: nothing pale stands on their names.
   for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
-  const missing = own.filter(({ id, name }) => name && !labels.has(id));
+  const missing = own.filter(
+    (want) => want.name && !labels.has(want.id) && !deferred?.has(want),
+  );
   if (missing.length <= 8)
     for (const want of missing)
       board.trade(want, own, (want) => {
         labelOwn(want);
         return labels.has(want.id);
       });
+  // The actual point must stay visible and tappable when figures take room.
+  // Its previously absent optional name waits until a full glyph can stand;
+  // other names already left existing point room. Never reserve a full glyph.
+  if (deferred)
+    for (const want of deferred) board.take([square(want, pointRoom)]);
   const steps = stepFigures(way, board);
   for (const want of others)
     if (symbol(want) && want.promised !== undefined) label(want);
   for (const want of others) label(want);
   return {
     symbols: new Set([...symbols].map(({ id }) => id)),
+    ...(deferred &&
+      deferred.size && {
+        lineStarReservations: new Set([...deferred].map(({ id }) => id)),
+      }),
     shrunk: new Map(),
     steps,
   };

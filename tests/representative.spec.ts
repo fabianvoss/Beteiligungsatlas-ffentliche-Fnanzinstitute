@@ -141,7 +141,38 @@ for (const r of manifest.routes.filter(
       .toEqual([...new Set(r.steps.flatMap(({ from, to }) => [from, to]))]);
     expect.soft(proof.nearFigures).toEqual(proof.ordered);
     expect.soft(proof.stable).toBe(true);
-    expect.soft(proof.opening.errors).toEqual([]);
+    if (proof.quoteDeferralAccepted) {
+      expect.soft(r.focus).toBe("sparkasse-vorderpfalz");
+      const expected = [
+        ["step provinzial-rheinland-holding provinzial-holding", "44,50 %"],
+        ["step sv-holding-stuttgart sv-leben", "99,99 %"],
+        ["step bsoe sv-holding-dresden", "49,00 %"],
+        ["step provinzial-holding provinzial-next", "100,00 %"],
+        ["step bayern-versicherung-leben bsoe", "45,00 %"],
+      ];
+      expect
+        .soft(proof.deferredQuotes.map(({ id, value }) => [id, value]))
+        .toEqual(expected);
+      expect
+        .soft(proof.opening.errors)
+        .toEqual(expected.map(([id]) => "exact figure:" + id));
+      for (const quote of proof.deferredQuotes) {
+        expect.soft(quote.width).toBeGreaterThan(0);
+        expect
+          .soft(quote.slots.map(({ t }) => t))
+          .toEqual([0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7]);
+        expect.soft(quote.freeSlots).toEqual([]);
+        expect.soft(quote.slots.every((s) => s.blockers.length > 0)).toBe(true);
+        expect.soft(quote.near.id).toBe(quote.id);
+        expect.soft(quote.near.value).toBe(quote.value);
+        expect.soft(quote.near.hits).toEqual(Array(4).fill("line:" + quote.id));
+      }
+    } else {
+      expect.soft(proof.deferredQuotes).toEqual([]);
+      expect.soft(proof.unresolvedOpeningErrors).toEqual(proof.opening.errors);
+      expect.soft(proof.opening.errors).toEqual([]);
+    }
+    expect.soft(proof.unresolvedOpeningErrors).toEqual([]);
   });
 }
 for (const n of manifest.nets) {
