@@ -1,4 +1,4 @@
-name: Straubing native test-only verification
+name: Straubing native test-only near verification
 on:
   push:
     branches: [dot/159-straubing-native-verification]
@@ -24,8 +24,8 @@ jobs:
         shell: bash
         env:
           FIXTURE: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
-          REFERENCE: baa68bece8cb5af43fb8b7144fa390ec34c1adbb
-          REFERENCE_TREE: 5752a1901873c33547a7751715a6dc8b6fc6b408
+          REFERENCE: 9ac85514423b0f4840394c9b5557bab64faeb632
+          REFERENCE_TREE: 9a3f875506cfaa7c9c608e7d86f99bce0e8d0aeb
           PRODUCTION: ef2a77c143e13936c2ee639bfbfd9d4961f01e74
           PRODUCTION_TREE: e50d5bc7abda6a507bfa305cc6aac3032d922a68
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse "$REFERENCE^{tree}")" = "$REFERENCE_TREE"
           test "$(git rev-parse "$PRODUCTION^{tree}")" = "$PRODUCTION_TREE"
           test "$(git cat-file -p "$GITHUB_SHA" | sed -n 's/^parent //p')" = "$REFERENCE"
-          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/straubing-candidate-probe.ts\ntests/straubing-candidate.full.ts'
+          test "$(git diff --name-only "$REFERENCE" "$GITHUB_SHA")" = $'.github/workflows/pages.yml\ntests/straubing-near-harness.tsx\ntests/straubing-near-probe.ts\ntests/straubing-near.full.ts'
           echo "ATLAS_EXACT_REFERENCE $REFERENCE $REFERENCE_TREE"
           echo "ATLAS_EXACT_PRODUCTION $PRODUCTION $PRODUCTION_TREE"
           echo "ATLAS_EXACT_FIXTURE $FIXTURE"
@@ -46,13 +46,13 @@ jobs:
             git show "$PRODUCTION:$path" > "$path"
             test "$(git hash-object "$path")" = "$(git rev-parse "$PRODUCTION:$path")"
           done < <(git ls-tree -r --name-only "$PRODUCTION" src tests scripts)
-          for path in tests/straubing-candidate-probe.ts tests/straubing-candidate.full.ts; do
+          for path in tests/straubing-near-harness.tsx tests/straubing-near-probe.ts tests/straubing-near.full.ts; do
             git show "$GITHUB_SHA:$path" > "$path"
             test "$(git hash-object "$path")" = "$(git rev-parse "$GITHUB_SHA:$path")"
           done
           git diff --exit-code "$FIXTURE" -- data src/model.ts
           node scripts/check-playwright-image.ts
           node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
-          cp tests/straubing-candidate.full.ts tests/straubing-candidate.spec.ts
+          cp tests/straubing-near.full.ts tests/straubing-near.spec.ts
       - name: One native mobile verification
-        run: pnpm exec playwright test straubing-candidate.spec --project=Mobil --workers=1 --reporter=list
+        run: pnpm exec playwright test straubing-near.spec --project=Mobil --workers=1 --reporter=list
