@@ -1,37 +1,72 @@
 import { defineConfig, devices } from "@playwright/test";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { deepStrictEqual } from "node:assert";
+import { createHash } from "node:crypto";
 import { representativeManifest } from "./tests/representative-manifest.ts";
 
 // The full old corpus remains available without changing its assertions or list.
 // A single deterministic manifest is prepared before representative test discovery.
 const exhaustive = process.env.ATLAS_ALL_NETS === "1";
 const restOnly = process.env.ATLAS_REST_ONLY === "1";
-if (!exhaustive && !restOnly && !process.env.ATLAS_REPRESENTATIVE_MANIFEST) {
-  const manifest = representativeManifest();
-  if (manifest.exact)
-    deepStrictEqual(
-      JSON.parse(JSON.stringify(manifest)),
-      JSON.parse(
-        readFileSync("docs/research/qa-216/representative-ec99.json", "utf8"),
-      ),
+if (!exhaustive && !restOnly) {
+  const supplied = process.env.ATLAS_REPRESENTATIVE_MANIFEST;
+  const inheritedSeal = process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256;
+  // Only an actual Playwright worker subprocess may reuse its already-verified
+  // parent input. A user-supplied path at the CLI is never a trust signal.
+  const worker =
+    !!process.send &&
+    process.env.TEST_WORKER_INDEX !== undefined &&
+    basename(process.argv[1] ?? "") === "workerProcessEntry.js";
+  const checksum = (contents: string) =>
+    createHash("sha256").update(contents).digest("hex");
+  if (worker) {
+    if (
+      !supplied ||
+      !inheritedSeal ||
+      checksum(readFileSync(supplied, "utf8")) !== inheritedSeal
+    )
+      throw Error(
+        "Representative worker manifest differs from verified parent input",
+      );
+  } else {
+    const manifest = representativeManifest();
+    const normalized = JSON.parse(JSON.stringify(manifest));
+    if (manifest.exact)
+      deepStrictEqual(
+        normalized,
+        JSON.parse(
+          readFileSync("docs/research/qa-216/representative-ec99.json", "utf8"),
+        ),
+      );
+    const dir = mkdtempSync(join(tmpdir(), "atlas-representative-"));
+    const file =
+      supplied ||
+      process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT ||
+      join(dir, "manifest.json");
+    if (supplied)
+      deepStrictEqual(
+        JSON.parse(readFileSync(supplied, "utf8")),
+        normalized,
+        "External representative manifest differs from fresh deterministic generation",
+      );
+    else writeFileSync(file, JSON.stringify(manifest, null, 2));
+    process.env.ATLAS_REPRESENTATIVE_MANIFEST = file;
+    process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256 = checksum(
+      readFileSync(file, "utf8"),
     );
-  const dir = mkdtempSync(join(tmpdir(), "atlas-representative-"));
-  const file =
-    process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT || join(dir, "manifest.json");
-  writeFileSync(file, JSON.stringify(manifest, null, 2));
-  process.env.ATLAS_REPRESENTATIVE_MANIFEST = file;
-  console.log(
-    "ATLAS_MANIFEST",
-    JSON.stringify({
-      file,
-      digest: manifest.digest,
-      counts: manifest.counts,
-      missing: manifest.missing,
-    }),
-  );
+    console.log(
+      "ATLAS_MANIFEST",
+      JSON.stringify({
+        file,
+        digest: manifest.digest,
+        counts: manifest.counts,
+        missing: manifest.missing,
+        namedCoverage: manifest.namedCoverage,
+      }),
+    );
+  }
 }
 export default defineConfig({
   testMatch: "**/*.spec.ts",

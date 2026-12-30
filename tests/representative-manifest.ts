@@ -428,24 +428,61 @@ export function representativeManifest() {
   ]
     .filter(Boolean)
     .slice(0, 16);
-  const skyIds = [
-    ...new Set(
-      [
-        ...knownGesture,
-        "gemeinde-brigachtal",
-        "stadt-schriesheim",
-        "zv-darmstadt-dieburg",
-        "zv-sparkasse-muensterland-ost",
-        "zv-sparkasse-an-volme-und-ruhr",
-        "niederrheinische-sparkasse-rheinlippe",
-        "vereinigte-sparkasse-im-maerkischen-kreis",
-        "svbw",
-        "svb",
-        "svwl",
-        "vbg",
-      ].filter((id) => byId.has(id)),
-    ),
+  const knownSky = [
+    ...knownGesture,
+    "gemeinde-brigachtal",
+    "stadt-schriesheim",
+    "zv-darmstadt-dieburg",
+    "zv-sparkasse-muensterland-ost",
+    "zv-sparkasse-an-volme-und-ruhr",
+    "niederrheinische-sparkasse-rheinlippe",
+    "vereinigte-sparkasse-im-maerkischen-kreis",
+    "svbw",
+    "svb",
+    "svwl",
+    "vbg",
   ];
+  const skyIds = [...new Set(knownSky.filter((id) => byId.has(id)))];
+  // Every historically named probe remains visible in the manifest, even
+  // if the current data version cannot exercise its former gesture.
+  const namedCoverage = knownSky.map((id) => {
+    const namedGesture = knownGesture.includes(id);
+    const exists = byId.has(id);
+    const eligibleGesture = exists && eligible(id, "assets");
+    if (namedGesture && eligibleGesture && !gestureIds.includes(id))
+      throw Error("Named eligible gesture lost from sample: " + id);
+    if (!exists) {
+      missing.push("sky/" + id + " (historical institution not in this stock)");
+      return {
+        id,
+        sky: {
+          status: "unavailable",
+          reason: "institution absent from this stock",
+        },
+        gesture: {
+          status: "unavailable",
+          reason: "institution absent from this stock",
+        },
+      };
+    }
+    return {
+      id,
+      sky: { status: "selected", reason: "named historical sky risk" },
+      gesture: gestureIds.includes(id)
+        ? {
+            status: "selected",
+            reason: namedGesture
+              ? "named eligible historical focus"
+              : "deterministic eligible sample",
+          }
+        : {
+            status: "sky-only",
+            reason: namedGesture
+              ? "no opening assets way in this stock; historical anchor identity not an exercised focus gesture"
+              : "historical sky risk, not a required way-gesture focus",
+          },
+    };
+  });
   const routeCounts = Object.fromEntries(
     ["assets", "influence"].map((v) => [
       v,
@@ -474,6 +511,7 @@ export function representativeManifest() {
     routeCounts,
     gestureIds,
     skyIds,
+    namedCoverage,
     routes: sorted,
     nets: [...netSelection.values()].sort((a, b) =>
       cmp(a.view + "/" + a.focus, b.view + "/" + b.focus),

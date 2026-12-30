@@ -53,9 +53,13 @@ const result = (page: Page) =>
 const path = process.env.ATLAS_REPRESENTATIVE_MANIFEST;
 if (!path)
   throw Error("Representative manifest not prepared by playwright.config");
-const manifest = JSON.parse(
-  readFileSync(path, "utf8"),
-) as RepresentativeManifest;
+const contents = readFileSync(path, "utf8");
+const manifestSeal = createHash("sha256").update(contents).digest("hex");
+if (manifestSeal !== process.env.ATLAS_REPRESENTATIVE_MANIFEST_SHA256)
+  throw Error(
+    "Representative manifest changed after deterministic verification",
+  );
+const manifest = JSON.parse(contents) as RepresentativeManifest;
 if (manifest.digest !== graphDigest)
   throw Error(
     "Representative graph digest differs: " +

@@ -49,6 +49,168 @@
     "svwl",
     "vbg"
   ],
+  "namedCoverage": [
+    {
+      "id": "landschaftliche-brandkasse-hannover",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "sparkasse-saarbruecken",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "ni",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "stadt-heppenheim",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "no opening assets way in this stock; historical anchor identity not an exercised focus gesture"
+      }
+    },
+    {
+      "id": "eifelkreis-bitburg-pruem",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "helaba",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "hsgv",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "oesa-leben",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "no opening assets way in this stock; historical anchor identity not an exercised focus gesture"
+      }
+    },
+    {
+      "id": "nordlb",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "selected",
+        "reason": "named eligible historical focus"
+      }
+    },
+    {
+      "id": "gemeinde-brigachtal",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "stadt-schriesheim",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "zv-darmstadt-dieburg",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "zv-sparkasse-muensterland-ost",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "zv-sparkasse-an-volme-und-ruhr",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "niederrheinische-sparkasse-rheinlippe",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "vereinigte-sparkasse-im-maerkischen-kreis",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "svbw",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "svb",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "svwl",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    },
+    {
+      "id": "vbg",
+      "sky": { "status": "selected", "reason": "named historical sky risk" },
+      "gesture": {
+        "status": "sky-only",
+        "reason": "historical sky risk, not a required way-gesture focus"
+      }
+    }
+  ],
   "routes": [
     {
       "focus": "alb-donau-kreis",
