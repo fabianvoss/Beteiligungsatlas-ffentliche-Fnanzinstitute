@@ -19,11 +19,12 @@ import {
 import { places } from "./map.ts";
 import { atlas } from "../src/model.ts";
 import { institutionId } from "./stock.ts";
+import { direction, separate, sky } from "../src/sky.ts";
 
 // Fokus und Weg lösen sich beim Herauszoomen nach derselben Regel (#133).
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-// Its star is large enough to be a button in the whole sky as well.
+// Its star may lose its button in the growing whole sky.
 const chosen = "Brandkasse Hannover";
 
 // Keep the familiar way while it still has at least eight distinct stations.
@@ -144,13 +145,97 @@ async function isWhole(page: Page, names: string[]) {
     return at && at.x > x && at.x < x + width && at.y > y && at.y < y + height;
   });
 }
-/** Where the star of the selection stands. */
-const selection = async (page: Page, source: string) =>
-  (await places(page)).get(source)!;
+/** A projection only locates the search; the visible map must identify the star. */
+async function skyStar(page: Page, source: string): Promise<Point> {
+  const view = net(page);
+  const { x, y, width, height } = (await view.boundingBox())!;
+  // The screens in this spec use scale 1, as in the sky measurement in atlas.spec.
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
+    direction(atlas.landsOf(id)),
+  );
+  const { left, right, top, bottom } = map.box;
+  const fit = Math.min(
+    (width - 28) / (right - left),
+    (height - 28) / (bottom - top),
+  );
+  const p = separate(map.positions).get(institutionId(atlas, source))!;
+  const seed = {
+    x: x + width / 2 + (p.x - (left + right) / 2) * fit,
+    y: y + height / 2 + (p.y - (top + bottom) / 2) * fit,
+  };
+  const tooltip = view.locator(".map-tooltip");
+  const legal = (at: Point) =>
+    view.evaluate((el, at) => {
+      const target = document.elementFromPoint(at.x, at.y);
+      return !!target && el.contains(target);
+    }, at);
+  async function hint(at: Point) {
+    await page.mouse.move(at.x, at.y);
+    // Let React display the result of the real pointer event.
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    if ((await tooltip.count()) !== 1) return;
+    return tooltip.evaluate((el) => {
+      const style = (el as HTMLElement).style;
+      return {
+        text: el.textContent,
+        left: parseFloat(style.left),
+        top: parseFloat(style.top),
+      };
+    });
+  }
+  // Start without any hint left by the preceding actions.
+  await page.mouse.move(0, 0);
+  await expect(tooltip).toHaveCount(0);
+  const increments = [-24, -18, -12, -6, 0, 6, 12, 18, 24];
+  const offsets = increments
+    .flatMap((dx) => increments.map((dy) => ({ x: dx, y: dy })))
+    .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+  const margin = Math.min(width / 2, 128);
+  let nearest: unknown;
+  let matching: unknown;
+  for (const offset of offsets) {
+    const probe = { x: seed.x + offset.x, y: seed.y + offset.y };
+    if (!(await legal(probe))) continue;
+    const shown = await hint(probe);
+    nearest ??= shown;
+    if (!shown || shown.text !== source) continue;
+    matching = shown;
+    // The tooltip is centered on the star but clamped horizontally at the
+    // edges. A clamped coordinate cannot establish the star's center.
+    if (shown.left <= margin || shown.left >= width - margin) continue;
+    const at = { x: x + shown.left, y: y + shown.top };
+    if (gap(at, seed) > 24 || !(await legal(at))) continue;
+    // Re-hit the measured center itself, not just a point in its hit radius.
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveCount(0);
+    const confirmed = await hint(at);
+    if (
+      confirmed?.text === source &&
+      confirmed.left === shown.left &&
+      confirmed.top === shown.top
+    ) {
+      await page.mouse.move(0, 0);
+      console.log("Release star", source, { seed, at });
+      return at;
+    }
+  }
+  throw new Error(
+    `No verified visible release star: ${source} near (${seed.x}, ${seed.y}); ` +
+      `nearest: ${JSON.stringify(nearest)}, matching: ${JSON.stringify(matching)}`,
+  );
+}
+
+/** Where the star of the selection stands. Never zoom at the default center. */
+async function selection(page: Page, source: string, fullSky = false) {
+  const at = (await places(page)).get(source);
+  if (at) return at;
+  if (fullSky) return skyStar(page, source);
+  throw new Error("Missing release point: " + source);
+}
 /** An institution in the picture, as far from the selection as there is one. */
-async function faraway(page: Page, source: string) {
+async function faraway(page: Page, source: string, fullSky = false) {
   const all = await places(page);
-  const from = all.get(source)!;
+  const from = all.get(source) ?? (await selection(page, source, fullSky));
   const { x, y, width, height } = (await net(page).boundingBox())!;
   const result = (await wayResult(page).count())
     ? await wayResult(page).boundingBox()
@@ -210,7 +295,7 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         await steps(page, "out", out);
         if (far === "Halb") await isStillChosen(page, source());
         else await isLeft(page);
-        const { name, place } = await faraway(page, source());
+        const { name, place } = await faraway(page, source(), far === "Ganz");
         const before = await places(page);
         const seen: number[] = [];
         let moved = false;
@@ -245,7 +330,7 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         await open(page);
         const before = await lit();
         await steps(page, "out", out);
-        const place = await selection(page, source());
+        const place = await selection(page, source(), far === "Ganz");
         // About as far as it was at first.
         await steps(page, "in", 4, place);
         for (let i = 4; i < out && !(await isWhole(page, before)); i++)
