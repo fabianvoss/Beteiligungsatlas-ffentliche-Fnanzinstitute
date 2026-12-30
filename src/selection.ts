@@ -29,12 +29,21 @@ export type Chosen = Readonly<{
   foot: number;
   /** The steps of a way between it and one of its neighbors. */
   way?: readonly Line[];
+  destination?: string;
   /** It was left: only its light remains in the sky. */
   left?: boolean;
 }>;
 
 /** A way as it stands around the selection, in pixels at zoom 1. */
+export type DenseWay = Readonly<{
+  destination: string;
+  protectedFigures: ReadonlySet<string>;
+  detailAt: number;
+  deferred?: readonly string[];
+}>;
 export type Way = Readonly<{
+  destination?: string;
+  dense?: DenseWay;
   lines: readonly Line[];
   /** The recorded lines between the same two: drawn once, as part of it. */
   told: ReadonlySet<Line>;
@@ -125,6 +134,7 @@ export class Nets {
     /** Same-focus note-only reflow: a former ordinary circle need not move
      * unless the newly measured arrangement really needs clouds. */
     retainOrdinary?: Selection,
+    dense?: ReadonlySet<string>,
   ): Selection {
     const previousCache = this.last;
     const { id, own, way: steps } = chosen;
@@ -135,7 +145,17 @@ export class Nets {
       clouds: arrangement,
     } = this.netOf(chosen, recorded, sky, screen);
     const opens = sky.fit * sky.zooms.opens;
-    const found = steps && this.wayFrom(id, steps, around, recorded, screen);
+    const found =
+      steps &&
+      this.wayFrom(
+        id,
+        steps,
+        around,
+        recorded,
+        screen,
+        chosen.destination,
+        dense,
+      );
     const net = found?.net ?? around;
     const clouds = steps ? undefined : arrangement;
     if (retainOrdinary && !retainOrdinary.clouds && !clouds && !steps) {
@@ -166,7 +186,7 @@ export class Nets {
       k0,
       opens,
       roomy: steps
-        ? 1
+        ? (found?.way.dense?.detailAt ?? 1)
         : clouds
           ? Math.max(
               this.roomFor(id, circle, figures, screen),
@@ -251,6 +271,8 @@ export class Nets {
     net: Places,
     recorded: readonly Line[],
     { width, height, foot, narrow }: Screen,
+    destination?: string,
+    dense?: ReadonlySet<string>,
   ) {
     const ids = [...new Set(lines.flatMap((l) => [l.source, l.target]))];
     const nodes = ids.map((id) => {
@@ -269,8 +291,21 @@ export class Nets {
       down: width <= height,
     };
     // A deep way takes a while. Coming back to it, it is known.
-    const key = JSON.stringify([nodes, edges, area]);
-    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
+    const profile =
+      dense && destination && destination !== focus && ids.includes(destination)
+        ? {
+            focus,
+            destination,
+            protectedEdges: lines.flatMap((line, i) =>
+              dense.has(line.id) ? [i] : [],
+            ),
+            hint: hintHeight,
+          }
+        : undefined;
+    const key = JSON.stringify(
+      profile ? [nodes, edges, area, profile] : [nodes, edges, area],
+    );
+    const known = this.ways.get(key) ?? layoutWay(nodes, edges, area, profile);
     this.ways.set(key, known);
     const { places, box, zoom, middle } = known;
     const { x, y } = places.get(focus)!;
@@ -303,6 +338,14 @@ export class Nets {
     );
     const way: Way = {
       lines,
+      ...(destination && { destination }),
+      ...(profile && {
+        dense: {
+          destination: profile.destination,
+          protectedFigures: dense!,
+          detailAt: 2,
+        },
+      }),
       told: new Set(
         recorded.filter(({ source, target }) =>
           lines.some((l) => l.source === source && l.target === target),
