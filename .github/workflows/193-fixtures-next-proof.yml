@@ -1,0 +1,114 @@
+name: "#193: remaining Holdings and Views (isolated exact proof)"
+on:
+  push:
+    branches: [dot/193-fixtures-next-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [main, candidate]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD^)" = b19d2ac2c426cb1c20dbce2f3d1ac3a9bcb9ec3f
+          git diff --exit-code b19d2ac2c426cb1c20dbce2f3d1ac3a9bcb9ec3f HEAD -- src data tests
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Native targeted run and independent controls
+        env:
+          STOCK: ${{ matrix.stock }}
+        run: |
+          set -e
+          out="$RUNNER_TEMP/fixture-evidence"
+          mkdir -p "$out"
+          digest() {
+            node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))'
+          }
+          if test "$STOCK" = candidate; then
+            git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+            git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+            expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+          else
+            expected=8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4
+          fi
+          test "$(digest)" = "$expected"
+          pnpm typecheck
+          pnpm build
+          set +e
+          pnpm test:domain > "$out/domain.log" 2>&1
+          domain=$?
+          tail -10 "$out/domain.log"
+          pnpm exec playwright test tests/holdings.spec.ts tests/views.spec.ts --project=Desktop --project=Mobil --grep 'Hinter dem SVN|Um einen Versicherer|Kein Name verdeckt|Ohne Glied zum Ausblenden|Der Knopf fehlt|In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar|Auf dem Handy ist der Knopf ein Zeichen|Ein nur teilweise erfasster Halter|Auf einem niedrigen Handy nennen dichte Netze' --workers=2 --retries=0 --reporter=list > "$out/native.log" 2>&1
+          native=$?
+          set -e
+          cat "$out/native.log"
+          echo "NATIVE_STATUS=$native DOMAIN_STATUS=$domain"
+          test "$(digest)" = "$expected"
+          mutation=0
+          if test "$native" = 0; then
+            set +e
+            python3 - "$out" "$STOCK" <<'PY'
+          import json, pathlib, re, subprocess, sys
+          cases = json.loads("[{\"id\":\"members\",\"title\":\"Hinter dem SVN\",\"anchor\":\"  await expect\\n    .poll(async () =>\",\"mutation\":\"await network.locator(\\\".planet:not(.fade)\\\").first().evaluate(el => el.remove());\",\"marker\":\"toEqual(assets\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"profile-count\",\"title\":\"Hinter dem SVN\",\"anchor\":\"  await expect(rows).toHaveCount(expected.length);\",\"mutation\":\"await rows.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(expected.length)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"profile-name\",\"title\":\"Hinter dem SVN\",\"anchor\":\"  for (const label of new Set(expected)) {\",\"mutation\":\"await rows.first().evaluate(el => el.setAttribute(\\\"aria-label\\\", \\\"Fehlerhafter Wert 99,99 %\\\"));\",\"marker\":\"expected.filter((other)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"voev-visible\",\"title\":\"Hinter dem SVN\",\"anchor\":\"  if (expected.includes(\\\"VöV Rück\\\"))\",\"mutation\":\"await voevRow.first().evaluate(el => el.remove());\",\"marker\":\"toBeVisible\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"voev-spurious\",\"title\":\"Hinter dem SVN\",\"anchor\":\"  if (expected.includes(\\\"VöV Rück\\\"))\",\"mutation\":\"await indirect.evaluate(el => { const b = document.createElement(\\\"button\\\"); b.setAttribute(\\\"aria-label\\\", \\\"VöV Rück 0,43 %\\\"); el.append(b); });\",\"marker\":\"toHaveCount(0)\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"insurer-description\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  await expect(toggle).toHaveAccessibleDescription(\",\"mutation\":\"await toggle.evaluate(el => el.removeAttribute(\\\"aria-describedby\\\"));\",\"marker\":\"toHaveAccessibleDescription\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"insurer-count\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  await expect(lines).toHaveCount(assets(\\\"Brandkasse Hannover\\\").lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"consal-wrong\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  if (consal === undefined)\",\"mutation\":\"await figure(\\\"Brandkasse Hannover\\\", \\\"Consal\\\").evaluate(el => el.setAttribute(\\\"aria-label\\\",\\\"Brandkasse Hannover → Consal · Gesamtanteil 99,99 %\\\"));\",\"marker\":\"toHaveAccessibleName\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"consal-spurious\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  if (consal === undefined)\",\"mutation\":\"await lines.first().locator('..').evaluate(el => { const b = document.createElement(\\\"button\\\"); b.setAttribute(\\\"aria-label\\\", \\\"Brandkasse Hannover → Consal · Gesamtanteil 0,07 %\\\"); el.append(b); });\",\"marker\":\"toHaveCount(0)\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"alte-share\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  // A genuine intermediate remains\",\"mutation\":\"await figure(\\\"Brandkasse Hannover\\\", \\\"ALTE OLDENBURGER Kranken\\\").evaluate(el => el.setAttribute(\\\"aria-label\\\",\\\"Brandkasse Hannover → ALTE OLDENBURGER Kranken · Gesamtanteil 99,99 %\\\"));\",\"marker\":\"toHaveAccessibleName\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"oldenburg-desc\",\"title\":\"Um einen Versicherer\",\"anchor\":\"  await choose(\\\"Öffentliche Leben Oldenburg\\\");\",\"mutation\":\"await choose(\\\"Öffentliche Leben Oldenburg\\\"); await toggle.evaluate(el => el.removeAttribute(\\\"aria-describedby\\\"));\",\"marker\":\"toHaveAccessibleDescription\",\"stock\":\"main\",\"file\":\"holdings\",\"replace\":true},{\"id\":\"open-holder\",\"title\":\"Kein Name verdeckt\",\"anchor\":\"  await expect(\\n    network.locator(\",\"mutation\":\"await network.locator('.quote:not(.beyond)[aria-label*=\\\"Trägerschaft\\\"]:not([aria-label*=\\\"%\\\"])').first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(openHolders.length)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"open-holder-assets\",\"title\":\"Kein Name verdeckt\",\"anchor\":\"  await expect(lines).toHaveCount(assets(\\\"Brandkasse Hannover\\\").lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"sh-count\",\"title\":\"Ohne Glied zum Ausblenden\",\"anchor\":\"  await expect(figures).toHaveCount(directFigures(\\\"Land Schleswig-Holstein\\\"));\",\"mutation\":\"await figures.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(directFigures\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"svn-description\",\"title\":\"Ohne Glied zum Ausblenden\",\"anchor\":\"  await expect(toggle).toHaveAccessibleDescription(assets(\\\"SVN\\\").description);\",\"mutation\":\"await toggle.evaluate(el => el.removeAttribute(\\\"aria-describedby\\\"));\",\"marker\":\"toHaveAccessibleDescription\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"svn-count\",\"title\":\"Ohne Glied zum Ausblenden\",\"anchor\":\"  await expect(lines).toHaveCount(assets(\\\"SVN\\\").lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"svn-voev-wrong\",\"title\":\"Ohne Glied zum Ausblenden\",\"anchor\":\"  if (voev === undefined)\",\"mutation\":\"await figure(\\\"SVN\\\", \\\"VöV Rück\\\").evaluate(el => el.setAttribute(\\\"aria-label\\\",\\\"SVN → VöV Rück · Gesamtanteil 99,99 %\\\"));\",\"marker\":\"toHaveAccessibleName\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"svn-voev-spurious\",\"title\":\"Ohne Glied zum Ausblenden\",\"anchor\":\"  if (voev === undefined)\",\"mutation\":\"await lines.first().locator('..').evaluate(el => { const b = document.createElement(\\\"button\\\"); b.setAttribute(\\\"aria-label\\\", \\\"SVN → VöV Rück · Gesamtanteil 0,43 %\\\"); el.append(b); });\",\"marker\":\"toHaveCount(0)\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"kusel-spurious\",\"title\":\"Der Knopf fehlt\",\"anchor\":\"  await expect(toggle).toHaveCount(Number(differs));\",\"mutation\":\"await page.evaluate(() => {const b = document.createElement(\\\"button\\\"); b.setAttribute(\\\"aria-label\\\",\\\"Ansicht: Vermögen\\\"); document.body.append(b);});\",\"marker\":\"toHaveCount(Number(differs))\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"kusel-missing\",\"title\":\"Der Knopf fehlt\",\"anchor\":\"  await expect(toggle).toHaveCount(Number(differs));\",\"mutation\":\"await toggle.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(Number(differs))\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"kusel-name\",\"title\":\"Der Knopf fehlt\",\"anchor\":\"    await expect(toggle).toHaveAccessibleName(\\\"Ansicht: Vermögen\\\");\",\"mutation\":\"await toggle.evaluate(el=>el.setAttribute(\\\"aria-label\\\",\\\"Ansicht: Einfluss\\\"));\",\"marker\":\"toHaveAccessibleName\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"kusel-quote\",\"title\":\"Der Knopf fehlt\",\"anchor\":\"    await expect(figure(\\\"Kreissparkasse Kusel\\\", \\\"SVRP\\\")).toHaveAccessibleName(\",\"mutation\":\"await figure(\\\"Kreissparkasse Kusel\\\", \\\"SVRP\\\").evaluate(el => el.setAttribute(\\\"aria-label\\\", \\\"Kreissparkasse Kusel → SVRP · Gesamtanteil 99,99 %\\\"));\",\"marker\":\"toHaveAccessibleName\",\"stock\":\"candidate\",\"file\":\"holdings\"},{\"id\":\"dense-NORD/LB\",\"title\":\"In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: NORD/LB\",\"anchor\":\"    await expect(lines).toHaveCount(assets(name).lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets(name).lines)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"dense-Land Baden-Württemberg\",\"title\":\"In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: Land Baden-Württemberg\",\"anchor\":\"    await expect(lines).toHaveCount(assets(name).lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets(name).lines)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"dense-L-Bank\",\"title\":\"In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: L-Bank\",\"anchor\":\"    await expect(lines).toHaveCount(assets(name).lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets(name).lines)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"dense-Austria Beteiligung\",\"title\":\"In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: Austria Beteiligung\",\"anchor\":\"    await expect(lines).toHaveCount(assets(name).lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets(name).lines)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"dense-Landessparkasse zu Oldenburg\",\"title\":\"In dichten Netzen bleiben alle Zahlen und Institutionen erreichbar: Landessparkasse zu Oldenburg\",\"anchor\":\"    await expect(lines).toHaveCount(assets(name).lines);\",\"mutation\":\"await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets(name).lines)\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"note\",\"title\":\"Auf dem Handy ist der Knopf ein Zeichen\",\"anchor\":\"    const note = (await page\",\"mutation\":\"await page.getByText(assets(\\\"Deutsche Rück\\\").without,{exact:true}).evaluate(el=>el.textContent=\\\"Falscher Hinweis\\\");\",\"marker\":\"getByText\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"austria-description\",\"title\":\"Ein nur teilweise erfasster Halter\",\"anchor\":\"  await expect(toggle).toHaveAccessibleDescription(\",\"mutation\":\"await toggle.evaluate(el => el.removeAttribute(\\\"aria-describedby\\\"));\",\"marker\":\"toHaveAccessibleDescription\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"austria-figures\",\"title\":\"Ein nur teilweise erfasster Halter\",\"anchor\":\"  await expect(figures).toHaveCount(assets(\\\"Austria Beteiligung\\\").figures);\",\"mutation\":\"await figures.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount(assets\",\"stock\":\"main\",\"file\":\"holdings\"},{\"id\":\"views-Einfluss\",\"title\":\"Auf einem niedrigen Handy nennen dichte Netze\",\"anchor\":\"    await expect(lines, sight).toHaveCount(\",\"mutation\":\"if (sight === \\\"Einfluss\\\") await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount\",\"stock\":\"main\",\"file\":\"views\"},{\"id\":\"views-Vermögen\",\"title\":\"Auf einem niedrigen Handy nennen dichte Netze\",\"anchor\":\"    await expect(lines, sight).toHaveCount(\",\"mutation\":\"if (sight === \\\"Vermögen\\\") await lines.first().evaluate(el => el.remove());\",\"marker\":\"toHaveCount\",\"stock\":\"main\",\"file\":\"views\"}]")
+          out = pathlib.Path(sys.argv[1])
+          stock = sys.argv[2]
+          failed = False
+          for case in cases:
+              if case["stock"] != stock: continue
+              path = pathlib.Path("tests") / (case["file"] + ".spec.ts")
+              baseline = path.read_text()
+              prefix = case["title"].split(": ")[0]
+              start = baseline.find(prefix)
+              assert start >= 0, case
+              anchor = case["anchor"]
+              at = baseline.index(anchor, start)
+              end = baseline.find('\ntest("',start)
+              assert end < 0 or at < end, case
+              addition = case["mutation"] + "\n"
+              modified = baseline[:at] + addition + baseline[at + (len(anchor) if case.get("replace") else 0):]
+              try:
+                  path.write_text(modified)
+                  run = subprocess.run(["pnpm","exec","playwright","test",str(path),"--project=Desktop","--grep",re.escape(case["title"]),"--workers=1","--retries=0","--reporter=list"], capture_output=True,text=True)
+                  log = run.stdout + run.stderr
+                  (out / ("mutant-" + re.sub(r"[^a-zA-Z0-9_-]", "_",case["id"]) + ".log")).write_text(log)
+                  matched = run.returncode != 0 and "1 failed" in log and case["marker"] in log
+                  print("MUTANT",case["id"],"REJECTED" if matched else "UNPROVEN",flush=True)
+                  if not matched: print(log,flush=True)
+                  failed |= not matched
+              finally:
+                  path.write_text(baseline)
+          sys.exit(int(failed))
+          PY
+            mutation=$?
+            set -e
+          else
+            mutation=1
+            echo "Native clean baseline failed; mutations not executed."
+          fi
+          git diff --exit-code b19d2ac2c426cb1c20dbce2f3d1ac3a9bcb9ec3f -- tests
+          test "$(digest)" = "$expected"
+          if test "$STOCK" = candidate; then
+            git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+            git restore --source=b19d2ac2c426cb1c20dbce2f3d1ac3a9bcb9ec3f --staged --worktree data src/model.ts
+          fi
+          git diff --exit-code b19d2ac2c426cb1c20dbce2f3d1ac3a9bcb9ec3f -- src data tests
+          echo "NATIVE_STATUS=$native DOMAIN_STATUS=$domain MUTATION_STATUS=$mutation"
+          test "$native" = 0 && test "$domain" = 0 && test "$mutation" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: fixture-193-${{ matrix.stock }}
+          path: ${{ runner.temp }}/fixture-evidence
+          if-no-files-found: warn
