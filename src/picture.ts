@@ -204,8 +204,10 @@ export class Picture {
       this.skies.forget();
       this.nets.forget();
       if (this.width) {
+        const before = this.terrain;
         this.sky = this.skies.for(this.screen);
         this.rebuild();
+        this.journey.reopenCloud(before, this.terrain);
       }
     }
     // The letters may look different even where they are as wide as before.
@@ -308,12 +310,16 @@ export class Picture {
   /** Shows something else: everything glides to its new place. */
   show(shown: Shown, aim: Aim) {
     const left = !shown.focus && this.active;
+    const before = this.width && this.active ? this.terrain : undefined;
+    const cameraBefore = { ...this.journey.view };
     // Left or found again by zooming, it already shows that.
     const known =
       aim === "here" &&
       !this.journey.leaving &&
       shown.focus === this.active?.id &&
       shown.recorded === this.shown.recorded &&
+      (!this.active?.clouds ||
+        (shown.way?.foot ?? shown.foot ?? 0) === this.foot) &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
           wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
@@ -341,7 +347,12 @@ export class Picture {
     if (aim === "home" && !shown.focus) {
       this.tween = undefined;
       this.flyHome();
-    } else this.go(shorter ? "opening" : aim);
+    } else if (!(
+      aim === "here" &&
+      before &&
+      this.journey.reopenCloud(before, this.terrain, cameraBefore)
+    ))
+      this.go(shorter ? "opening" : aim);
     // However long all of this took, the movement is seen from its beginning.
     if (this.tween) this.tween.start = performance.now();
     this.draw();

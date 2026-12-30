@@ -1,0 +1,447 @@
+{
+  "trace": [
+    {
+      "method": "show",
+      "when": "before",
+      "args": [
+        "svwl",
+        "home"
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "rebuild",
+      "when": "before",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "select",
+      "when": "before",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "select",
+      "when": "after",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": true
+      }
+    },
+    {
+      "method": "rebuild",
+      "when": "after",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": true
+      }
+    },
+    {
+      "method": "go",
+      "when": "before",
+      "args": [
+        "home"
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -15.715428161708843,
+          "y": -32.3211252598183,
+          "k": 0.5628978026283887
+        },
+        "away": true
+      }
+    },
+    {
+      "method": "go",
+      "when": "after",
+      "args": [
+        "home"
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "show",
+      "when": "after",
+      "args": [
+        "svwl",
+        "home"
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "resize",
+      "when": "before",
+      "args": [
+        393,
+        545,
+        1,
+        null,
+        61
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 550,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "rebuild",
+      "when": "before",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "select",
+      "when": "before",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": false
+      }
+    },
+    {
+      "method": "select",
+      "when": "after",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "middle": {
+          "x": 0,
+          "y": -52.89393939393938
+        },
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": true
+      }
+    },
+    {
+      "method": "rebuild",
+      "when": "after",
+      "args": [],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "middle": {
+          "x": 0,
+          "y": -52.89393939393938
+        },
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.8144890131419436
+        },
+        "away": true
+      }
+    },
+    {
+      "method": "resize",
+      "when": "after",
+      "args": [
+        393,
+        545,
+        1,
+        null,
+        61
+      ],
+      "state": {
+        "screen": {
+          "width": 393,
+          "height": 545,
+          "foot": 0,
+          "narrow": true
+        },
+        "shown": "svwl",
+        "selection": "svwl",
+        "middle": {
+          "x": 0,
+          "y": -52.89393939393938
+        },
+        "way": false,
+        "camera": {
+          "x": -204.75614133202149,
+          "y": -49.363671085838504,
+          "k": 2.787530306119511
+        },
+        "away": true
+      }
+    }
+  ],
+  "middle": {
+    "x": 0,
+    "y": -52.89393939393938
+  },
+  "screen": {
+    "width": 393,
+    "height": 545,
+    "foot": 0,
+    "narrow": true
+  },
+  "focus": {
+    "x": 196.5,
+    "y": 272.5
+  },
+  "z": 0.9999999999999999,
+  "morph": 1,
+  "clouds": [
+    {
+      "heading": {
+        "text": "15 Städte",
+        "at": {
+          "x": 0,
+          "y": -308
+        }
+      },
+      "count": 15
+    },
+    {
+      "heading": {
+        "text": "28 Zweckverbände",
+        "at": {
+          "x": -112.29166666666667,
+          "y": -266
+        }
+      },
+      "count": 28
+    },
+    {
+      "heading": {
+        "text": "39 Sparkassen",
+        "at": {
+          "x": 80.20833333333333,
+          "y": -92
+        }
+      },
+      "count": 39
+    }
+  ],
+  "shown": [
+    {
+      "text": "39 Sparkassen",
+      "alpha": 1,
+      "left": 238.20833333333331,
+      "right": 315.2083333333333,
+      "top": 173.5,
+      "bottom": 187.5
+    }
+  ],
+  "head": [
+    {
+      "h": {
+        "text": "15 Städte",
+        "alpha": 1,
+        "left": 170,
+        "right": 223,
+        "top": -42.49999999999994,
+        "bottom": -28.499999999999943
+      },
+      "inside": false,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    },
+    {
+      "h": {
+        "text": "28 Zweckverbände",
+        "alpha": 1,
+        "left": 35.20833333333334,
+        "right": 133.20833333333334,
+        "top": -0.49999999999994316,
+        "bottom": 13.500000000000057
+      },
+      "inside": false,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    },
+    {
+      "h": {
+        "text": "39 Sparkassen",
+        "alpha": 1,
+        "left": 238.20833333333331,
+        "right": 315.2083333333333,
+        "top": 173.5,
+        "bottom": 187.5
+      },
+      "inside": true,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    }
+  ]
+}

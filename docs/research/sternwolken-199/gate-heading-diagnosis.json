@@ -1,0 +1,103 @@
+{
+  "screen": {
+    "width": 393,
+    "height": 545,
+    "foot": 0,
+    "narrow": true
+  },
+  "focus": {
+    "x": 196.5,
+    "y": 272.5
+  },
+  "z": 0.9999999999999999,
+  "morph": 1,
+  "clouds": [
+    {
+      "heading": {
+        "text": "15 Städte",
+        "at": {
+          "x": 0,
+          "y": -308
+        }
+      },
+      "count": 15
+    },
+    {
+      "heading": {
+        "text": "28 Zweckverbände",
+        "at": {
+          "x": -112.29166666666667,
+          "y": -266
+        }
+      },
+      "count": 28
+    },
+    {
+      "heading": {
+        "text": "39 Sparkassen",
+        "at": {
+          "x": 80.20833333333333,
+          "y": -92
+        }
+      },
+      "count": 39
+    }
+  ],
+  "shown": [
+    {
+      "text": "39 Sparkassen",
+      "alpha": 1,
+      "left": 238.20833333333331,
+      "right": 315.2083333333333,
+      "top": 173.5,
+      "bottom": 187.5
+    }
+  ],
+  "head": [
+    {
+      "h": {
+        "text": "15 Städte",
+        "alpha": 1,
+        "left": 170,
+        "right": 223,
+        "top": -42.49999999999994,
+        "bottom": -28.499999999999943
+      },
+      "inside": false,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    },
+    {
+      "h": {
+        "text": "28 Zweckverbände",
+        "alpha": 1,
+        "left": 35.20833333333334,
+        "right": 133.20833333333334,
+        "top": -0.49999999999994316,
+        "bottom": 13.500000000000057
+      },
+      "inside": false,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    },
+    {
+      "h": {
+        "text": "39 Sparkassen",
+        "alpha": 1,
+        "left": 238.20833333333331,
+        "right": 315.2083333333333,
+        "top": 173.5,
+        "bottom": 187.5
+      },
+      "inside": true,
+      "labels": [],
+      "figures": [],
+      "symbols": [],
+      "wants": []
+    }
+  ]
+}

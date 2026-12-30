@@ -128,3 +128,41 @@ test("Tatsächlicher Mittelpunkt im Nachbarsymbol und zu wenig Textfläche erlau
     undefined,
   );
 });
+
+test("Ein durch fünf Pixel engeres Bild öffnet seine gemessene Wolkenmitte, nicht die alte Kreismitte", () => {
+  const { net, t, members } = mapOf(300, screen);
+  assert.ok(net.clouds);
+  // Same chosen institution, the old ordinary opening before a UI preview
+  // takes a few pixels of canvas height. Its opening was the circle center.
+  const before = {
+    ...t,
+    screen: { ...screen, height: screen.height + 5 },
+    net: { ...net, clouds: undefined },
+  };
+  const journey = new Journey();
+  journey.open(before);
+  assert.equal(journey.resized(before, t), false);
+  assert.equal(journey.away(t), false);
+  const reopened = standing(t, journey.view);
+  for (const id of members) {
+    const p = reopened.stand(id);
+    assert.ok(
+      p.x >= 0 &&
+        p.x <= screen.width &&
+        p.y >= 0 &&
+        p.y <= screen.height - screen.foot,
+      id,
+    );
+  }
+  assert.equal(journey.resized(t, before), false);
+  assert.equal(journey.away(before), false);
+  assert.equal(journey.resized(before, t), false);
+  assert.equal(journey.away(t), false);
+  // An actually moved or zoomed selection stays where the reader left it,
+  // rather than being reset just because the same screen is reported again.
+  const target = reopened.stand(members[0]);
+  journey.zoom(t, 2, target);
+  const moved = { ...journey.view };
+  assert.equal(journey.resized(t, t), true);
+  assert.deepEqual(journey.view, moved);
+});

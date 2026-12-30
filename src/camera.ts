@@ -272,11 +272,43 @@ export class Journey {
     if (camera.k)
       camera.y += (middleOf(after).y - middleOf(before).y) / camera.k;
   }
+  /** The measured opening may change between an ordinary circle and clouds
+   * after the preview takes just a few pixels. Re-open only a still-exact
+   * opening of this same institution, never someone's moved/held camera or
+   * an open way. An explicit saved return place is not such a reflow. */
+  reopenCloud(before: Terrain, after: Terrain, at = this.camera) {
+    const old = this.chosen(before),
+      next = this.chosen(after);
+    if (
+      !old ||
+      !next ||
+      old.id !== next.id ||
+      old.way ||
+      next.way ||
+      (!old.clouds && !next.clouds) ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    const was = detail(before),
+      now = detail(after);
+    if (was.x === now.x && was.y === now.y && was.k === now.k) return false;
+    if (
+      Math.abs(Math.log(at.k / was.k)) > 1e-8 ||
+      Math.hypot(at.x - was.x, at.y - was.y) * at.k > 1e-6
+    )
+      return false;
+    this.open(after);
+    return true;
+  }
   /**
    * The screen has another size, and its upper edge is so much higher on the
    * page. Tells whether one still looks at the same, or all opened anew.
    */
   resized(before: Terrain, after: Terrain, raised = 0) {
+    if (this.reopenCloud(before, after)) return false;
     // A way is arranged anew for the screen, so it opens anew as well.
     const anew =
       !!this.chosen(before)?.way && !this.flying && !this.away(before);
