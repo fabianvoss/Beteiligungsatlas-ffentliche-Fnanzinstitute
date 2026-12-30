@@ -1,0 +1,109 @@
+name: QA 216 einzige native repräsentative Baseline
+on:
+  push:
+    branches: [dot/qa-216-native-baseline]
+permissions:
+  contents: read
+env:
+  ATLAS_EXPECT_STOCK: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+jobs:
+  browser:
+    name: native (${{ matrix.project }}, ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        project: [Desktop, Mobil]
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Exakten Kartenstand db90 und unveränderten Vollbestand ec99 verifizieren
+        run: |
+          git fetch --depth=1 origin db90efb5562eab028196e4a85b3ae98a609ada38
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          git diff --exit-code db90efb5562eab028196e4a85b3ae98a609ada38 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK)process.exit(1)'
+      - run: pnpm build
+      - name: Shard-Manifest vorab listen
+        env:
+          ATLAS_REPRESENTATIVE_MANIFEST_OUT: ${{ runner.temp }}/representative-manifest.json
+        run: |
+          pnpm exec playwright test representative.spec --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2 --list | tee "$RUNNER_TEMP/native-listed.txt"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const m=JSON.parse(readFileSync(process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT,"utf8"));if(!m.exact||m.missing.length||m.counts.selectedRoutes!==32||m.counts.selectedNets!==26)process.exit(1)'
+      - name: Einziger nativer repräsentativer Testlauf (kein Retry)
+        env:
+          ATLAS_REPRESENTATIVE_MANIFEST: ${{ runner.temp }}/representative-manifest.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/representative-results.json
+        run: pnpm exec playwright test representative.spec --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2 --workers=1 --retries=0 --reporter=list,json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qa216-native-${{ matrix.project }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/representative-manifest.json
+            ${{ runner.temp }}/native-listed.txt
+            ${{ runner.temp }}/representative-results.json
+            test-results/
+          if-no-files-found: warn
+  iphone:
+    name: native (iPhone, ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exakten Kartenstand db90 und unveränderten Vollbestand ec99 verifizieren
+        run: |
+          git fetch --depth=1 origin db90efb5562eab028196e4a85b3ae98a609ada38
+          git fetch --depth=1 origin ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+          git checkout ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          git diff --exit-code db90efb5562eab028196e4a85b3ae98a609ada38 -- src ':(exclude)src/model.ts'
+          git diff --exit-code ec99cf9f9a9f80bc35bf6a6f8681275d14517560 -- data src/model.ts
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("STOCK",atlas.graph.institutions.length,atlas.graph.relationships.length,d);if(d!==process.env.ATLAS_EXPECT_STOCK)process.exit(1)'
+      - run: pnpm build
+      - name: Shard-Manifest vorab listen
+        env:
+          ATLAS_REPRESENTATIVE_MANIFEST_OUT: ${{ runner.temp }}/representative-manifest.json
+        run: |
+          pnpm exec playwright test representative.spec --project=iPhone --shard=${{ matrix.shard }}/2 --list | tee "$RUNNER_TEMP/native-listed.txt"
+          node --input-type=module -e 'import {readFileSync} from "node:fs";const m=JSON.parse(readFileSync(process.env.ATLAS_REPRESENTATIVE_MANIFEST_OUT,"utf8"));if(!m.exact||m.missing.length||m.counts.selectedRoutes!==32||m.counts.selectedNets!==26)process.exit(1)'
+      - name: Einziger nativer repräsentativer Testlauf (kein Retry)
+        env:
+          ATLAS_REPRESENTATIVE_MANIFEST: ${{ runner.temp }}/representative-manifest.json
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/representative-results.json
+        run: pnpm exec playwright test representative.spec --project=iPhone --shard=${{ matrix.shard }}/2 --workers=1 --retries=0 --reporter=list,json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qa216-native-iPhone-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/representative-manifest.json
+            ${{ runner.temp }}/native-listed.txt
+            ${{ runner.temp }}/representative-results.json
+            test-results/
+          if-no-files-found: warn
