@@ -254,6 +254,13 @@ export function Network({
             : 0,
         way: steps && {
           lines: steps,
+          destination:
+            way &&
+            (way.source === focus
+              ? way.target
+              : way.target === focus
+                ? way.source
+                : undefined),
           foot: covered(result?.current, viewport.current!) ?? 0,
         },
       },
