@@ -1,9 +1,14 @@
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
 import { add, greater, whole } from "../src/shares.ts";
 import { evidence, snapshotOf } from "./example.ts";
 import { atlas, reference } from "../src/model.ts";
+// Select the researched source package, independently of the model under test.
+const expanded = existsSync(
+  new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
 
 const trust = (source: string, target: string) => ({
   id: source + "-" + target,
@@ -56,23 +61,40 @@ test("Das Netz um eine Institution endet bei den Eigentümern am Ende der Kette 
 });
 
 test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
-  const { capitalNet } = loadAtlas(
+  const { capitalNet, assetsNet } = loadAtlas(
     snapshotOf([
       ["A", "B", "50/100"],
       ["C", "B", "10/100"],
+      ["D", "E", "447/10000"],
     ]),
   );
   const none = { above: [], below: [] };
   assert.deepEqual(capitalNet("B").skipped, none);
   assert.deepEqual(reference.capitalNet("nordlb").skipped, none);
-  // Kusel has no through-chain but holds 4.47% of S-International Saar Pfalz.
+  // A standalone direct holding has no through-chain regardless of stock.
+  const direct = capitalNet("D");
+  assert.deepEqual(totals(direct), { "D > E": 447 });
+  assert.deepEqual(direct.skipped, none);
+  assert.deepEqual(assetsNet("D").supported, []);
+  assert.equal(direct.differs, false);
   const kusel = atlas.capitalNet("ksk-kusel");
-  assert.deepEqual(totals(kusel), {
-    "ksk-kusel > s-international-saar-pfalz": 447,
-  });
-  assert.deepEqual(kusel.skipped, none);
+  assert.equal(totals(kusel)["ksk-kusel > s-international-saar-pfalz"], 447);
   assert.deepEqual(atlas.assetsNet("ksk-kusel").supported, []);
-  assert.equal(kusel.differs, false);
+  if (expanded) {
+    // Kusel GB 2025 PDF-S.15 and SVRP Satzung §6 Abs.2.
+    assert.equal(totals(kusel)["ksk-kusel > svrp"], 286);
+    assert.equal(totals(kusel)["ksk-kusel > vkb"], 28);
+    assert.equal(totals(kusel)["landkreis-kusel > ksk-kusel"], 10000);
+    assert.ok(kusel.skipped.below.includes("vbg"));
+    assert.deepEqual(kusel.skipped.above, []);
+    assert.equal(kusel.differs, true);
+  } else {
+    assert.deepEqual(totals(kusel), {
+      "ksk-kusel > s-international-saar-pfalz": 447,
+    });
+    assert.deepEqual(kusel.skipped, none);
+    assert.equal(kusel.differs, false);
+  }
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
@@ -462,6 +484,9 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     below: [
       "ao-beteiligungsgesellschaft",
       "norddeutsche-gesellschaft-vermoegensanlagen",
+      ...(expanded
+        ? ["consal", "deutsche-assistance-service", "assistance-partner"]
+        : []),
     ],
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
@@ -471,22 +496,68 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
     ni: 1900,
     svn: 900,
   });
-  assert.deepEqual(owners("deutsche-rueck"), {
+  const dr = owners("deutsche-rueck");
+  const original = {
     [brandkasse]: 2029,
     "ostfriesische-landschaft": 58,
     "sv-gebaeude": 2000,
     svn: 29,
-  });
-  assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  };
+  if (expanded) {
+    for (const [id, bp] of Object.entries(original))
+      assert.equal(dr[id], bp, id);
+    // Deutsche Rück GB 2025: new direct BGV and further traced association paths.
+    assert.equal(dr.bgv, 250);
+    assert.equal(dr.svwl, 557);
+    assert.equal(dr.sgvsh, 258);
+    assert.deepEqual(atlas.capitalNet("svn").skipped, {
+      above: [],
+      below: [
+        "siz",
+        "consal",
+        "deutsche-assistance-service",
+        "assistance-partner",
+      ],
+    });
+  } else {
+    assert.deepEqual(dr, original);
+    assert.deepEqual(atlas.capitalNet("svn").skipped, { above: [], below: [] });
+  }
 });
 
-test("Jeder Versicherer ist als solcher gekennzeichnet, keine Holding", () => {
+test("Jeder Versicherer ist als solcher gekennzeichnet, auch eine tatsächlich rückversichernde Holding", () => {
+  // Provinzial Holding GB 2025 PDF-S.13; SV Konzern GB 2025 PDF-S.4:
+  // both actively undertake reinsurance business (Glossar: Versicherer).
+  const active = new Set(
+    expanded
+      ? [
+          "provinzial-holding",
+          "sv-holding-stuttgart",
+          "bgv-versicherung",
+          "badische-rechtsschutzversicherung",
+          "andsafe",
+          "skp-re",
+        ]
+      : [],
+  );
+  for (const id of active)
+    assert.equal(atlas.profile(id).kind, "Versicherer", id);
+  if (!expanded) {
+    for (const id of ["provinzial-holding", "sv-holding-stuttgart"])
+      assert.equal(atlas.profile(id).kind, "Gesellschaft", id);
+  }
   for (const { id } of atlas.graph.institutions) {
     const { kind, name } = atlas.profile(id);
     assert.equal(
       kind === "Versicherer",
-      /versicherung|brandkasse|pensionskasse|pojišťovna/i.test(name ?? "") &&
-        !/gesellschaft|holding/i.test(name ?? ""),
+      active.has(id) ||
+        (id !== "s-vm" &&
+          /versicherung|brandkasse|pensionskasse|krankenkasse|pojišťovna/i.test(
+            name ?? "",
+          ) &&
+          !/gesellschaft|holding|vertriebs- und service|beteiligungs-gmbh/i.test(
+            name ?? "",
+          )),
       id,
     );
   }

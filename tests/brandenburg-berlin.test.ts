@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas, reference, regionalOverview } from "../src/model.ts";
@@ -7,6 +8,10 @@ import universe from "../data/universe/sparkassen-brandenburg-2025-12-31.json" w
 import mecklenburg from "../data/universe/sparkassen-mecklenburg-vorpommern-2025-12-31.json" with { type: "json" };
 import sachsenAnhalt from "../data/universe/sparkassen-sachsen-anhalt-2025-12-31.json" with { type: "json" };
 import sachsen from "../data/universe/sparkassen-sachsen-2025-12-31.json" with { type: "json" };
+// Select the researched source package, independently of the model under test.
+const expanded = existsSync(
+  new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+);
 
 const area = {
   association: "osv",
@@ -117,17 +122,43 @@ test("Feuersozietät, neue leben und die Gesellschafterlisten sind verknüpft", 
     ["bsk1818", "deutsche-factoring-bank", 1200],
     ["bg-sparkassen-brandenburg", "mbg-berlin-brandenburg", null],
     ["feuersozietaet-bb", "mbg-berlin-brandenburg", 89],
-    ["feuersozietaet-bb", "voev-rueck", 192],
-    ["vkb", "voev-rueck", 1782],
   ] as const) {
     const r = link(source, target);
     assert.equal(r.bp, bp, r.id);
     assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
   }
-  assert.equal(
-    link("vkb", "voev-rueck").combined?.value,
-    "zugerechnete Anteile",
-  );
+  if (expanded) {
+    // VöV SFCR 2025, PDF-S.13 and GB 2025, PDF-S.50:
+    // nominal, uncalled capital is not a proven surplus/liquidation share.
+    for (const id of ["feuersozietaet-bb", "vkb"]) {
+      const r = link(id, "voev-rueck");
+      assert.deepEqual(r.kinds, ["Mitgliedschaft"], r.id);
+      assert.equal(r.bp, null, r.id);
+      assert.equal(r.combined, undefined, r.id);
+      assert.match(r.note?.value ?? "", /nicht eingefordertes Stammkapital/);
+    }
+    assert.match(
+      link("feuersozietaet-bb", "voev-rueck").note?.value ?? "",
+      /1,92 % nominales/,
+    );
+    assert.match(
+      link("vkb", "voev-rueck").note?.value ?? "",
+      /0,25 % unmittelbar; 17,82 % für die Gruppe/,
+    );
+  } else {
+    for (const [id, bp] of [
+      ["feuersozietaet-bb", 192],
+      ["vkb", 1782],
+    ] as const) {
+      const r = link(id, "voev-rueck");
+      assert.equal(r.bp, bp, r.id);
+      assert.ok(r.kinds.includes("Kapitalbeteiligung"), r.id);
+    }
+    assert.equal(
+      link("vkb", "voev-rueck").combined?.value,
+      "zugerechnete Anteile",
+    );
+  }
 });
 
 test("Brandenburg ist nur im aktuellen Stand und als teilweise erfasst geführt", () => {
