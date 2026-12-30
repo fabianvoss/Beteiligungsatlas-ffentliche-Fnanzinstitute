@@ -254,9 +254,61 @@ export function layoutWay(
     const points: Point[] = ids.map(() => ({ x: 0, y: 0 }));
     const symbols: Rect[] = [],
       names: Rect[] = [];
+    // Only the measured large routes benefit from retaining within scalars.
+    // On smaller routes the original calculation and allocations stay intact.
+    const cache =
+      n >= 17 && links.length >= 21
+        ? {
+            committedName: new Float64Array(links.length * n),
+            committedSign: new Float64Array(links.length * n),
+            candidateName: new Float64Array(links.length * n),
+            candidateSign: new Float64Array(links.length * n),
+            committedAcross: state.across.slice(),
+            committedSides: state.sides.slice(),
+            dirty: new Uint8Array(n),
+            cached: false,
+          }
+        : undefined;
+    /** Commit only a fully evaluated, strictly accepted finite state. A
+     * rejected (possibly truncated) trial cannot replace cached scalars. */
+    const commit = () => {
+      if (!cache) return;
+      const {
+        dirty,
+        committedName,
+        committedSign,
+        candidateName,
+        candidateSign,
+        committedAcross,
+        committedSides,
+      } = cache;
+      for (let e = 0; e < links.length; e++) {
+        const [f, t] = links[e];
+        const changed = dirty[f] || dirty[t];
+        for (let i = 0; i < n; i++) {
+          if (!changed && !dirty[i]) continue;
+          const cell = e * n + i;
+          committedName[cell] = candidateName[cell];
+          if (i !== f && i !== t) committedSign[cell] = candidateSign[cell];
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        committedAcross[i] = state.across[i];
+        committedSides[i] = state.sides[i];
+      }
+      cache.cached = true;
+    };
     /** Gives up as soon as it is no better than `most`. */
     const cost = ({ across, sides }: State, most = Infinity) => {
       let sum = 0;
+      if (cache)
+        for (let i = 0; i < n; i++)
+          cache.dirty[i] =
+            !cache.cached ||
+            !Object.is(across[i], cache.committedAcross[i]) ||
+            !Object.is(sides[i], cache.committedSides[i])
+              ? 1
+              : 0;
       for (let i = 0; i < n; i++) {
         const p = points[i];
         const { radius, width, height } = nodes[i];
@@ -300,16 +352,46 @@ export function layoutWay(
         const seen =
           Math.hypot(a.x - b.x, a.y - b.y) - nodes[f].radius - nodes[t].radius;
         if (seen < visible) sum += (visible - seen) * 12;
-        for (let i = 0; i < n; i++) {
-          if (i === f || i === t) {
-            const inside = within(a, b, names[i], 1);
-            if (inside) sum += 130 + 300 * inside;
-            continue;
+        if (cache) {
+          const {
+            dirty,
+            committedName,
+            committedSign,
+            candidateName,
+            candidateSign,
+          } = cache;
+          const changed = dirty[f] || dirty[t];
+          for (let i = 0; i < n; i++) {
+            const cell = e * n + i;
+            const recompute = changed || dirty[i];
+            if (i === f || i === t) {
+              const inside = recompute
+                ? (candidateName[cell] = within(a, b, names[i], 1))
+                : committedName[cell];
+              if (inside) sum += 130 + 300 * inside;
+              continue;
+            }
+            const name = recompute
+              ? (candidateName[cell] = within(a, b, names[i], 4))
+              : committedName[cell];
+            if (name) sum += 400 + 900 * name;
+            const sign = recompute
+              ? (candidateSign[cell] = within(a, b, symbols[i], 9))
+              : committedSign[cell];
+            if (sign) sum += 400 + 900 * sign;
           }
-          const name = within(a, b, names[i], 4);
-          if (name) sum += 400 + 900 * name;
-          const sign = within(a, b, symbols[i], 9);
-          if (sign) sum += 400 + 900 * sign;
+        } else {
+          for (let i = 0; i < n; i++) {
+            if (i === f || i === t) {
+              const inside = within(a, b, names[i], 1);
+              if (inside) sum += 130 + 300 * inside;
+              continue;
+            }
+            const name = within(a, b, names[i], 4);
+            if (name) sum += 400 + 900 * name;
+            const sign = within(a, b, symbols[i], 9);
+            if (sign) sum += 400 + 900 * sign;
+          }
         }
         for (let o = e + 1; o < links.length; o++) {
           const [g, u] = links[o];
@@ -336,11 +418,16 @@ export function layoutWay(
     };
 
     let best = cost(state);
+    if (cache && Number.isFinite(best)) commit();
     const attempt = (change: () => void, undo: () => void) => {
       change();
       const next = cost(state, best);
       if (next < best - 1e-6) {
         best = next;
+        if (cache) {
+          if (Number.isFinite(best)) commit();
+          else cache.cached = false;
+        }
         return true;
       }
       undo();
