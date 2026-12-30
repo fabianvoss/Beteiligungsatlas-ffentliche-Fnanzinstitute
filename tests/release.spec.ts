@@ -145,6 +145,74 @@ async function isWhole(page: Page, names: string[]) {
     return at && at.x > x && at.x < x + width && at.y > y && at.y < y + height;
   });
 }
+/**
+ * The upper canvas paints stars with a white center fading into a colored
+ * halo (the lower canvas carries clouds). On the tooltip's measured y,
+ * find bounded, distinct bright cores, measuring their pixel-run midpoints.
+ * Read backing pixels, then convert their centers to viewport CSS coordinates.
+ */
+async function edgeStarCores(
+  page: Page,
+  seed: Point,
+  starY: number,
+  leftEdge: boolean,
+): Promise<Point[]> {
+  return net(page)
+    .locator("canvas")
+    .nth(1)
+    .evaluate(
+      (canvas: HTMLCanvasElement, { seed, starY, leftEdge }) => {
+        const rect = canvas.getBoundingClientRect();
+        const sx = canvas.width / rect.width;
+        const sy = canvas.height / rect.height;
+        const row = Math.floor((starY - rect.top) * sy);
+        const margin = Math.min(rect.width / 2, 128);
+        const edge = leftEdge ? rect.left + margin : rect.right - margin;
+        const start = Math.max(
+          0,
+          Math.floor(
+            (Math.max(seed.x - 24, leftEdge ? rect.left : edge) - rect.left) *
+              sx,
+          ),
+        );
+        const end = Math.min(
+          canvas.width,
+          Math.ceil(
+            (Math.min(seed.x + 24, leftEdge ? edge : rect.right) - rect.left) *
+              sx,
+          ),
+        );
+        if (row < 0 || row >= canvas.height || end - start < 3) return [];
+        const rgba = canvas
+          .getContext("2d")!
+          .getImageData(start, row, end - start, 1).data;
+        // The sprite's center is white and opaque before the star's paint
+        // alpha is applied. Require both brightness and opacity, not just RGB.
+        const core = (i: number) =>
+          Math.min(rgba[4 * i], rgba[4 * i + 1], rgba[4 * i + 2]) >= 240 &&
+          rgba[4 * i + 3] >= 128;
+        const centers: Point[] = [];
+        for (let i = 0; i < end - start;) {
+          if (!core(i)) {
+            i++;
+            continue;
+          }
+          const first = i++;
+          while (i < end - start && core(i)) i++;
+          // A core truncated by the image or search bounds has no measured
+          // midpoint. Do not invent a center from its visible half.
+          if (first === 0 || i === end - start) continue;
+          centers.push({
+            x: rect.left + (start + (first + i) / 2) / sx,
+            y: starY,
+          });
+        }
+        return centers;
+      },
+      { seed, starY, leftEdge },
+    );
+}
+
 /** A projection only locates the search; the visible map must identify the star. */
 async function skyStar(page: Page, source: string): Promise<Point> {
   const view = net(page);
@@ -200,9 +268,45 @@ async function skyStar(page: Page, source: string): Promise<Point> {
     nearest ??= shown;
     if (!shown || shown.text !== source) continue;
     matching = shown;
-    // The tooltip is centered on the star but clamped horizontally at the
-    // edges. A clamped coordinate cannot establish the star's center.
-    if (shown.left <= margin || shown.left >= width - margin) continue;
+    // The tooltip gives the star's y even when its x is clamped. Read the
+    // visible upper canvas in that case, not the projected x or tooltip edge.
+    const clamped = shown.left <= margin || shown.left >= width - margin;
+    if (clamped) {
+      const candidates = await edgeStarCores(
+        page,
+        seed,
+        y + shown.top,
+        shown.left <= margin,
+      );
+      const confirmedCenters: Point[] = [];
+      const confirms = async (point: Point) => {
+        if (!(await legal(point))) return false;
+        await page.mouse.move(0, 0);
+        await expect(tooltip).toHaveCount(0);
+        const confirmed = await hint(point);
+        return (
+          confirmed?.text === source &&
+          confirmed.left === shown.left &&
+          confirmed.top === shown.top
+        );
+      };
+      for (const at of candidates) {
+        if (gap(at, seed) > 24 || !(await confirms(at))) continue;
+        if (!(await confirms({ x: Math.round(at.x), y: Math.round(at.y) })))
+          continue;
+        confirmedCenters.push(at);
+      }
+      if (confirmedCenters.length !== 1)
+        throw new Error(
+          `No unique visible edge-star center: ${source}; seed ${JSON.stringify(seed)}, ` +
+            `tooltip ${JSON.stringify(shown)}, pixel centers ${JSON.stringify(candidates)}, ` +
+            `re-hit ${JSON.stringify(confirmedCenters)}`,
+        );
+      const [at] = confirmedCenters;
+      await page.mouse.move(0, 0);
+      console.log("Release edge star", source, { seed, shown, candidates, at });
+      return at;
+    }
     const at = { x: x + shown.left, y: y + shown.top };
     if (gap(at, seed) > 24 || !(await legal(at))) continue;
     // Re-hit the measured center itself, not just a point in its hit radius.
