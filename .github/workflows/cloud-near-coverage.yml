@@ -1,0 +1,165 @@
+name: Cloud actual bounded near robust hit coverage (never merge)
+on:
+  push:
+    branches: [dot/verify-199-near-coverage]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    env:
+      WEBKIT: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Confirm immutable data and activation; overlay only exact code and tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "ec99cf9f9a9f80bc35bf6a6f8681275d14517560"
+          git ls-tree -r HEAD data | awk '{ print $3 " " $4 }' | sort > /tmp/atlas-actual-data
+          sort tests/fullstock-diagnostic-manifest.txt > /tmp/atlas-expected-data
+          diff -u /tmp/atlas-expected-data /tmp/atlas-actual-data
+          git hash-object src/model.ts > /tmp/atlas-model
+          CANDIDATE=833895dd44c7da1b0fdbff980b61f7228f0b78a2
+          git fetch --depth=1 origin "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = 0f79ab292217aac08cb7078bff419f9789dc8b99
+          git ls-tree -r --name-only "$CANDIDATE" src tests scripts | while IFS= read -r path; do
+            test "$path" = "src/model.ts" && continue
+            mkdir -p "$(dirname "$path")"
+            git show "$CANDIDATE:$path" > "$path"
+            test "$(git hash-object "$path")" = "$(git rev-parse "$CANDIDATE:$path")"
+          done
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+          node --input-type=module -e 'import {atlas} from "./src/model.ts"; import {createHash} from "node:crypto"; const g=atlas.graph; const hash=createHash("sha256").update(JSON.stringify(g,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"); console.log("ATLAS_GRAPH",g.institutions.length,g.relationships.length,hash); if(g.institutions.length!==2197||g.relationships.length!==3350||hash!=="0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe")process.exit(1)'
+      - name: Read-only actual permitted near coverage observation
+        shell: bash
+        run: |
+          cat >> tests/picture-observer.ts <<'EOF'
+          import {sceneOf} from "../src/touch.ts";
+          import type {Frame} from "../src/frame.ts";
+          declare global {interface Window {
+            atlasCloudFrame?:()=>Frame;
+            atlasCloudScene?:()=>ReturnType<typeof sceneOf>;
+            atlasCloudMove?:(factor:number,from:Point,to?:Point)=>void;
+            atlasCloudReopen?:()=>void;
+          }}
+          window.atlasCloudFrame=()=>(live as unknown as {last:Frame}).last;
+          window.atlasCloudScene=()=>sceneOf(window.atlasCloudFrame!());
+          window.atlasCloudMove=(factor,from,to)=>live!.move(factor,from,to);
+          window.atlasCloudReopen=()=>live!.show(window.atlasCloudFrame!().shown,"opening");
+          EOF
+          cat > tests/cloud-near-coverage.spec.ts <<'EOF'
+          import {test,expect} from "@playwright/test";
+          import {observedUrl} from "./observed-url.ts";
+          import {choose,net,settled} from "./controls.ts";
+          import {atlas} from "../src/model.ts";
+          import {recordedLines} from "../src/surroundings.ts";
+          test("Cloud near actual robust independent line region (bounded exact union)",async({page})=>{
+            const beginning=Date.now();
+            await page.setViewportSize(test.info().project.name==="Desktop"?{width:1264,height:585}:{width:393,height:663});
+            await page.emulateMedia({reducedMotion:"reduce"});await page.goto(await observedUrl());await page.evaluate(()=>document.fonts.ready);
+            await choose(page,"SVBW");await settled(page);
+            const where=(await net(page).boundingBox())!;
+            const own=recordedLines(atlas.graph).filter(l=>l.source==="svbw"||l.target==="svbw");
+            const endpoints=own.map(l=>({line:l.id,id:l.source==="svbw"?l.target:l.source}));
+            const opening=await page.evaluate(endpoints=>{
+              const p=window.atlasPicture!,frame=window.atlasCloudFrame!();
+              const points=endpoints.map(x=>({...x,at:p.look(x.id)!}));
+              const misses=points.filter(x=>{const h=p.hit(x.at);return !h||!("institution" in h)||h.institution!==x.id;}).map(x=>x.id);
+              return {points,misses,zoom:p.zoom(),screen:frame.screen};
+            },endpoints);
+            expect(opening.points).toHaveLength(513);expect(opening.misses).toEqual([]);
+            const covered=new Set<string>(),visible=new Set<string>(),used=new Set<string>();
+            const visited:{x:number;y:number}[]=[];
+            let steps=0;
+            while(steps<12 && covered.size<513 && Date.now()-beginning<21000){
+              // Pick an uncovered endpoint furthest from already sampled opening
+              // points, using measured positions, not a fabricated world position.
+              const options=opening.points.filter(x=>!used.has(x.id)&&!covered.has(x.line));
+              if(!options.length)break;
+              const priority=(p:{x:number;y:number})=>visited.length?Math.min(...visited.map(q=>Math.hypot(p.x-q.x,p.y-q.y))):-Math.hypot(p.x-opening.screen.width/2,p.y-opening.screen.height/2);
+              options.sort((a,b)=>priority(b.at)-priority(a.at));
+              const target=options[0];
+              used.add(target.id);visited.push(target.at);
+              const started=await page.evaluate(id=>{
+                const p=window.atlasPicture!,a=p.look(id)!,f=window.atlasCloudFrame!(),h=p.hit(a);
+                const visible=a.x>=0&&a.x<=f.screen.width&&a.y>=0&&a.y<=f.screen.height-f.screen.foot&&h&&"institution" in h&&h.institution===id;
+                if(visible)window.atlasCloudMove!(1e6,a,{x:f.screen.width/2,y:(f.screen.height-f.screen.foot)/2});
+                return !!visible;
+              },target.id);
+              expect(started).toBe(true);
+              await settled(page);
+              const result=await page.evaluate(where=>{
+                const p=window.atlasPicture!,frame=window.atlasCloudFrame!(),scene=window.atlasCloudScene!();
+                const w=frame.screen.width,h=frame.screen.height-frame.screen.foot;
+                const actual=frame.open.filter(o=>o.own);
+                const drawn=new Map(scene.lines.filter(l=>l.own).map(l=>[l.line.id,l]));
+                const exact=(id:string,q:{x:number;y:number})=>{if(q.x<0||q.y<0||q.x>w||q.y>h)return false;const hit=p.hit(q);return !!hit&&"line" in hit&&hit.line.id===id;};
+                const pixel=(q:{x:number;y:number})=>({x:Math.round(q.x+where.x)-where.x,y:Math.round(q.y+where.y)-where.y});
+                const robust=(id:string,q:{x:number;y:number})=>{for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)if(!exact(id,{x:q.x+x,y:q.y+y}))return false;return true;};
+                const good:string[]=[];
+                for(const o of actual) {
+                  const id=o.line.id, line=drawn.get(id);
+                  const dx=o.to.x-o.from.x,dy=o.to.y-o.from.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+                  const practical=(q:{x:number;y:number},figure=false)=>{
+                    const a=pixel(q);
+                    if(!robust(id,a))return false;
+                    if(figure)return true;
+                    for(let d=-7;d<=7;d++)if(!exact(id,pixel({x:a.x+ux*d,y:a.y+uy*d})))return false;
+                    return true;
+                  };
+                  if(line&&practical({x:(line.box.left+line.box.right)/2,y:(line.box.top+line.box.bottom)/2},line.figure)){good.push(id);continue;}
+                  // Sample the visible portion of the actual line, not of its
+                  // nominal unshifted endpoints; bounded search, not an
+                  // impossibility claim if no candidate is found.
+                  let lo=0.07,hi=.93;
+                  for(const [a,d,max] of [[o.from.x,dx,w],[o.from.y,dy,h]]) {
+                    if(!d){if(a<0||a>max){lo=1;hi=0;}continue;}
+                    const t=(1-a)/d,u=(max-1-a)/d;lo=Math.max(lo,Math.min(t,u));hi=Math.min(hi,Math.max(t,u));
+                  }
+                  if(hi<lo)continue;
+                  for(let j=0;j<=8;j++){const t=lo+(hi-lo)*j/8;if(practical({x:o.from.x+dx*t,y:o.from.y+dy*t})){good.push(id);break;}}
+                }
+                return {zoom:p.zoom(),visible:actual.map(l=>l.line.id),good};
+              },where);
+              for(const id of result.visible)visible.add(id);for(const id of result.good)covered.add(id);
+              steps++;
+              console.log("ATLAS_NEAR_COVERAGE_STEP "+JSON.stringify({project:test.info().project.name,step:steps,target:target.id,zoom:result.zoom,visible:result.visible,good:result.good,unionVisible:visible.size,unionGood:covered.size}));
+              await page.evaluate(()=>window.atlasCloudReopen!());await settled(page);
+            }
+            console.log("ATLAS_NEAR_COVERAGE_RESULT "+JSON.stringify({project:test.info().project.name,steps,visible:[...visible],covered:[...covered],notYetCovered:own.filter(l=>!covered.has(l.id)).map(l=>l.id),elapsed:Date.now()-beginning}));
+            expect(covered.size).toBe(513);
+          });
+          EOF
+      - run: pnpm build
+      - name: Native bounded reachable near line union, keep strict full target
+        run: pnpm exec playwright test cloud-near-coverage.spec --project=${{ matrix.project }} --workers=1 --reporter=list
+      - name: Reconfirm original immutable data/model
+        if: always()
+        run: |
+          git hash-object src/model.ts | diff -u /tmp/atlas-model -
+          while read -r blob path; do test "$(git hash-object "$path")" = "$blob"; done < /tmp/atlas-expected-data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-${{ matrix.project }}
+          path: test-results/
+          if-no-files-found: ignore
