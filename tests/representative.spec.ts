@@ -252,6 +252,40 @@ async function visibleFullHeader(
   ).toBe(true);
 }
 
+type CloudProof = NonNullable<
+  ReturnType<Awaited<ReturnType<Window["openMap"]>>["cloudNetReachability"]>
+>;
+
+async function assertCloudReachability(
+  page: Page,
+  focus: string,
+  name: string,
+  view: "direct" | "influence" | "assets",
+  cloud: CloudProof,
+) {
+  const { openingErrors, selectedNameProof } = cloud;
+  if (
+    openingErrors.includes("selected name") &&
+    selectedNameProof &&
+    qualifiedSelectedName(focus, name, selectedNameProof)
+  ) {
+    const app = await page.context().newPage();
+    try {
+      await visibleFullHeader(app, name, view);
+    } finally {
+      await app.close();
+    }
+    // Only the independently established selected-name shortage qualifies.
+    expect
+      .soft(openingErrors.filter((error) => error !== "selected name"))
+      .toEqual([]);
+  } else {
+    expect.soft(openingErrors).toEqual([]);
+  }
+  expect.soft(cloud.pendingMembers).toEqual([]);
+  expect.soft(cloud.pendingLines).toEqual([]);
+}
+
 // A known direct-net regression, separate from the archived representative
 // manifest (whose stock and exact identifiers stay sealed).
 const directHolding = atlas.graph.relationships.filter(
@@ -311,9 +345,13 @@ for (const n of netCases) {
             contentType: "application/json",
           },
         );
-        expect.soft(result.cloud.openingErrors).toEqual([]);
-        expect.soft(result.cloud.pendingMembers).toEqual([]);
-        expect.soft(result.cloud.pendingLines).toEqual([]);
+        await assertCloudReachability(
+          page,
+          n.focus,
+          named.short,
+          n.view,
+          result.cloud,
+        );
       } else {
         const { found, nameProof } = result;
         if (!found) throw Error("Missing ordinary net audit");
@@ -372,9 +410,16 @@ for (const n of netCases) {
       contentType: "application/json",
     });
     if (got.cloud) {
-      expect.soft(got.cloud.openingErrors).toEqual([]);
-      expect.soft(got.cloud.pendingMembers).toEqual([]);
-      expect.soft(got.cloud.pendingLines).toEqual([]);
+      const named = atlas.graph.institutions.find(
+        (inst) => inst.id === n.focus,
+      )!;
+      await assertCloudReachability(
+        page,
+        n.focus,
+        named.short,
+        n.view,
+        got.cloud,
+      );
     } else {
       expect.soft(got.ordinary.openingErrors).toEqual([]);
       expect.soft(got.ordinary.opening).toEqual([]);
@@ -470,7 +515,10 @@ for (const pace of [16, 90, 400]) {
     const part = parts.length > 1 ? `, Teil ${i + 1}` : "";
     test(`Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei ${pace} ms${part}`, async ({
       page,
-    }) => {
+    }, info) => {
+      // The 16 and 90 ms sweeps of the larger stock exceed 30 s on Mobil CI.
+      if (info.project.name === "Mobil" && (pace === 16 || pace === 90))
+        test.setTimeout(90_000);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const found = await page.evaluate(
         async ({ size, ids, pace }) =>
@@ -516,6 +564,8 @@ for (const step of [1.05, 1.5]) {
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
 }, info) => {
+  // The aggregate physical gesture proof exceeded 30 s on Mobil CI.
+  if (info.project.name === "Mobil") test.setTimeout(90_000);
   const got = await page.evaluate(
     async ({ size, ids }) =>
       (await window.openMap(size)).dragged(ids, "assets", true),
@@ -617,6 +667,8 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
 test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
 }, info) => {
+  // All four route/step comparisons exceeded 30 s together on Mobil CI.
+  if (info.project.name === "Mobil") test.setTimeout(90_000);
   let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],

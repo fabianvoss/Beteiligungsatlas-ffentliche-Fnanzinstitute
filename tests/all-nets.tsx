@@ -571,6 +571,10 @@ async function open({ width, height, count }: Survey) {
         .filter((l) => !scene.lines.some((s) => s.own && s.line === l))
         .map((l) => l.id);
       const witnesses = cloudWitnesses(wanted);
+      // Measure selected-name shortage on this very opening, and retain only
+      // the selected identity's observations for its independent near proof.
+      const selectedNameObservations: NetObservation[] = [];
+      let selectedNameSpace: ReturnType<typeof openingSpace> | undefined;
       const idSet = new Set(ids);
       const capture = (pose: string) => {
         if (scene.focus !== id || !frame().selection?.clouds)
@@ -583,6 +587,21 @@ async function open({ width, height, count }: Survey) {
           visibleSet.has(l.source === id ? l.target : l.source),
         );
         const obs = observeNet(picture, scene, paint, relations, visible, pose);
+        if (!selected?.name) {
+          const selectedObservation = {
+            ...obs,
+            members: obs.members.filter((member) => member.id === id),
+          };
+          if (!selectedNameObservations.length)
+            selectedNameSpace = openingSpace(
+              picture,
+              scene,
+              selectedObservation,
+              own,
+              ids,
+            );
+          selectedNameObservations.push(selectedObservation);
+        }
         witnesses.add(obs, (id, at) => {
           const good = (p: Point) => {
             for (let dx = -1; dx <= 1; dx++)
@@ -685,6 +704,11 @@ async function open({ width, height, count }: Survey) {
         }),
         rawMissingControls,
         poses,
+        selectedNameProof: selectedNameSpace && {
+          space: selectedNameSpace.evidence,
+          openingErrors: [...errors, ...selectedNameSpace.errors],
+          observations: selectedNameObservations,
+        },
         evidence: witnesses.evidence(),
       };
     },
