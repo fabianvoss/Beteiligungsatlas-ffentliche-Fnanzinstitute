@@ -6,7 +6,7 @@ import { atlas } from "../src/model.ts";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
-import { phone, choose, show, settled, zoom } from "./controls.ts";
+import { phone, choose, net, show, settled, zoom } from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
@@ -14,6 +14,11 @@ import { returnVisits } from "./representative-identity.ts";
 import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
+import {
+  completeMapName,
+  selectedNameCase,
+  selectedNameIssues,
+} from "./selected-name.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -138,18 +143,160 @@ for (const focus of physicalFocuses) {
     expect(measured.errors).toEqual([]);
   });
 }
+async function visibleFullHeader(page: Page, name: string) {
+  // Build dist from the same verified candidate; a deployed URL may use other data.
+  await page.goto(pathToFileURL("dist/index.html").href);
+  await choose(page, name);
+  await show(page, "Vermögen");
+  await expect(
+    net(page).getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const title = page
+    .getByRole("region", { name: "Kurzvorschau" })
+    .getByRole("heading", { level: 1 });
+  await expect(title).toBeVisible();
+  expect(
+    (await title.innerText())
+      .replaceAll("\u00ad", "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  ).toBe(name);
+  expect(
+    await title.evaluate((heading) => {
+      const range = document.createRange();
+      range.selectNodeContents(heading);
+      const lines = [...range.getClientRects()].filter(
+        (r) => r.width && r.height,
+      );
+      return (
+        lines.length > 0 &&
+        lines.every((line) => {
+          if (
+            line.left < -0.5 ||
+            line.right > innerWidth + 0.5 ||
+            line.top < -0.5 ||
+            line.bottom > innerHeight + 0.5
+          )
+            return false;
+          for (
+            let ancestor: Element | null = heading;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const { overflowX, overflowY } = getComputedStyle(ancestor);
+            const box = ancestor.getBoundingClientRect();
+            if (
+              overflowX !== "visible" &&
+              (line.left < box.left - 0.5 || line.right > box.right + 0.5)
+            )
+              return false;
+            if (
+              overflowY !== "visible" &&
+              (line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)
+            )
+              return false;
+          }
+          return true;
+        })
+      );
+    }),
+  ).toBe(true);
+}
+
 for (const n of manifest.nets) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
-    const found = await page.evaluate(
-      async ({ size, n }) =>
-        (await window.openMap(size)).nets([n.focus], n.view, {
+    const size = screen(page);
+    const named = selectedNameCase(graphDigest, n.focus, n.view, size)
+      ? atlas.graph.institutions.find((inst) => inst.id === n.focus)
+      : undefined;
+    const missing = named && `${named.short}, ${n.view}: ohne eigenen Namen`;
+    const { found, near } = await page.evaluate(
+      async ({ size, n, missing }) => {
+        const map = await window.openMap(size);
+        const found = map.nets([n.focus], n.view, {
           lineIds: n.lineIds,
           memberIds: n.memberIds,
-        }),
+        });
+        return {
+          found,
+          near:
+            missing && found.includes(missing)
+              ? map.selectedNameNear(n.focus)
+              : undefined,
+        };
+      },
+      { size, n, missing },
+    );
+    if (!named || !missing || !near) {
+      expect(found).toEqual([]);
+      return;
+    }
+    await info.attach(
+      "Originale Öffnung und offene Treffer-/Quotenbeobachtung",
+      {
+        body: JSON.stringify({ found, near }, null, 2),
+        contentType: "application/json",
+      },
+    );
+    info.annotations.push({
+      type: "unresolved",
+      description:
+        "Nah-Treffer und sichtbare Quoten sind eine getrennte Beobachtung, keine Abnahme (#191).",
+    });
+    const mapName = near.some(
+      ({ factor, name }) =>
+        factor >= 1.49 && factor <= 2.01 && completeMapName(name, named.short),
+    );
+    const app = await page.context().newPage();
+    let fullHeader = false;
+    try {
+      await visibleFullHeader(app, named.short);
+      fullHeader = true;
+    } finally {
+      await app.close();
+      expect
+        .soft(selectedNameIssues(found, missing, fullHeader, mapName))
+        .toEqual([]);
+    }
+  });
+  // The optional old full corpus still reports the raw opening-name finding.
+  if (
+    !selectedNameCase(graphDigest, n.focus, n.view, { width: 393, height: 566 })
+  )
+    continue;
+  // This is a separate, strict anchor check, not part of the name exception.
+  // A red result here does not say the target is unreachable after panning.
+  test(`Nah-Treffer und Quoten am ausgewählten Anker: ${n.view}/${n.focus}`, async ({
+    page,
+  }, info) => {
+    const near = await page.evaluate(
+      async ({ size, n }) => {
+        const map = await window.openMap(size);
+        map.nets([n.focus], n.view, {
+          lineIds: n.lineIds,
+          memberIds: n.memberIds,
+        });
+        return map.selectedNameNear(n.focus);
+      },
       { size: screen(page), n },
     );
-    expect(found).toEqual([]);
+    await info.attach(
+      "Exakte fehlende Treffer und ursprünglich sichtbare Quoten am Anker",
+      {
+        body: JSON.stringify(near, null, 2),
+        contentType: "application/json",
+      },
+    );
+    expect(
+      near.some(
+        ({ factor, missingRoundedHits, missingVisibleFigures }) =>
+          factor >= 1.49 &&
+          factor <= 2.01 &&
+          !missingRoundedHits.length &&
+          !missingVisibleFigures.length,
+      ),
+    ).toBe(true);
   });
 }
 for (const view of ["direct", "influence", "assets"] as const) {

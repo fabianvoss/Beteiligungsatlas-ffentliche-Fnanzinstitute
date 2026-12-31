@@ -243,6 +243,55 @@ async function open({ width, height, count }: Survey) {
       }
       return found;
     },
+    /** A separate observation after all opening checks have completed. */
+    selectedNameNear(id: string) {
+      const shown = () =>
+        scene.focus === id && scene.institutions.find((n) => n.id === id);
+      const opening = shown();
+      if (!opening) throw Error("Missing selected net at opening");
+      const zoom = picture.place().zoom;
+      const visible = (p: Point) =>
+        p.x >= 0 && p.y >= 0 && p.x < width && p.y < height - scene.foot;
+      const lines = () => scene.lines.filter((l) => l.own);
+      const openingLines = lines();
+      const figures = new Set(
+        openingLines.filter((l) => l.figure && visible(center(l.box))),
+      );
+      const observation = () => {
+        const focus = shown();
+        const name = focus ? focus.name : undefined;
+        const visibleName =
+          name &&
+          visible({ x: name.left, y: name.top }) &&
+          visible({ x: name.right, y: name.bottom });
+        const near = lines();
+        return {
+          factor: picture.place().zoom / zoom,
+          name: visibleName ? name.lines : [],
+          missingRoundedHits: openingLines.flatMap(({ line }) => {
+            const target = near.find((l) => l.line === line);
+            if (!target) return [line.id];
+            const { x, y } = center(target.box);
+            const p = { x: Math.round(x), y: Math.round(y) };
+            const hit = visible(p) && picture.hit(p);
+            return hit && "line" in hit && hit.line === line ? [] : [line.id];
+          }),
+          missingVisibleFigures: [...figures].flatMap(({ line }) =>
+            near.some(
+              (l) => l.line === line && l.figure && visible(center(l.box)),
+            )
+              ? []
+              : [line.id],
+          ),
+        };
+      };
+      rest(() => picture.move(1.5, opening));
+      const first = observation();
+      const nearer = shown();
+      if (!nearer) return [first];
+      rest(() => picture.move(2 / 1.5, nearer));
+      return [first, observation()];
+    },
     /** Strict opening geometry of the two historical Desktop OEV cases. */
     physicalWay(id: string, target: string, expected: WayIdentity) {
       if (width !== 1264 || height !== 418 || count !== undefined)
