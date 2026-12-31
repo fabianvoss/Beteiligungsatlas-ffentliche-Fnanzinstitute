@@ -19,6 +19,7 @@ import { atlas, date, historical, hyphenated, sightNames } from "./model.ts";
 import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
+import { nameFont, figureFont } from "./lettering.ts";
 
 const { graph } = atlas;
 function Header({
@@ -337,4 +338,18 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+// The embedded Plex face can be decoded before the map measures its names.
+// A slow or failed font must never prevent the page from opening; Picture still
+// remeasures if a font arrives later.
+const root = createRoot(document.getElementById("root")!);
+let opened = false;
+const open = () => {
+  if (opened) return;
+  opened = true;
+  clearTimeout(deadline);
+  root.render(<App />);
+};
+const deadline = window.setTimeout(open, 150);
+Promise.all(
+  [nameFont, figureFont].map((font) => document.fonts.load(font)),
+).then(open, open);
