@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
 import { hubDegree, symbolFrom, symbolFull } from "../src/sizes.ts";
-import { byWeight, growing } from "../src/stars.ts";
+import { byWeight, growing, traceEvents } from "./stars-traced.ts";
 import { stressGraph } from "./graphs.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -81,6 +81,7 @@ for (const [stock, net] of [
         return all.reduce((sum, s) => sum + s.size, 0) / all.length;
       };
       grow(1.8);
+      if(mean(true)<=10)console.log("GROW_TRACE",JSON.stringify(traceEvents));
       assert.ok(mean(true) > 10);
       assert.ok(mean(false) < 1);
     });
