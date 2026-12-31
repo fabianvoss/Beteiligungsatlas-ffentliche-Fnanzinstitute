@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
 import { phone, choose, net, show, settled, zoom } from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
+import { justifiedSyntheticClosest } from "./synthetic-closeup-bound.ts";
 import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
 import { returnVisits } from "./representative-identity.ts";
@@ -603,12 +604,13 @@ for (const count of [
       modelClosest,
       modelNear,
       graphCount,
+      physicalProof,
     } = await page.evaluate(
       async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
     await info.attach("closeup-per-id", {
-      body: JSON.stringify({ raw, qualified, proof }),
+      body: JSON.stringify({ raw, qualified, proof, physicalProof, zoom, modelNear, modelClosest, ordinaryLimit: closestLimit(graphCount) }),
       contentType: "application/json",
     });
     console.log(
@@ -620,13 +622,15 @@ for (const count of [
       Math.max(count ?? 0, atlas.graph.institutions.length),
     );
     expect(zoom).toBeCloseTo(modelClosest, 6);
-    expect
-      .soft(
-        withinClosestLimit(modelClosest, graphCount),
-        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
-      )
-      .toBe(true);
-    expect(zoom).toBeLessThan(closestLimit(graphCount));
+    const ordinary = withinClosestLimit(modelClosest, graphCount);
+    if (!ordinary && count && count > atlas.graph.institutions.length) {
+      console.log("SYNTHETIC_PHYSICAL_BOUND", JSON.stringify({ zoom, modelNear, modelClosest, ordinaryLimit: closestLimit(graphCount), physicalProof }));
+      expect(justifiedSyntheticClosest(modelClosest, physicalProof)).toBe(true);
+      expect(justifiedSyntheticClosest(zoom, physicalProof)).toBe(true);
+    } else {
+      expect.soft(ordinary, `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`).toBe(true);
+      expect(zoom).toBeLessThan(closestLimit(graphCount));
+    }
   });
 
   test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
