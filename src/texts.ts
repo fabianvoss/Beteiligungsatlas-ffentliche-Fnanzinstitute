@@ -659,6 +659,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       const at = labelAt(want, radius, measure.block(id, want.rows, wrap));
       for (const side of order) {
         const box = at(side);
+        if (id === 'kgg-gartenbau-bayern') console.log('KGG_SLOT', JSON.stringify({side,box,inside:board.inside(box),free:board.free(box),avoid:avoid.some(t=>overlaps(box,t)),kept:kept.some(({want:other,room})=>other!==want&&!labels.has(other.id)&&overlaps(box,room)),passed:way.some(({line,from,to})=>(side!==first||!touches(line,id))&&crosses(from,to,box)),blockers:[...labels].filter(([,l])=>overlaps(box,l)).map(([id])=>id),symbols:[...symbols].filter(o=>overlaps(box,symbolRoom(o))).map(o=>o.id)}));
         if (!board.inside(box) || !board.free(box)) continue;
         if (avoid.some((t) => overlaps(box, t))) continue;
         // On the way a name belongs where nothing passes it.
