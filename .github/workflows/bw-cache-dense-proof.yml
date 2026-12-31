@@ -1,0 +1,48 @@
+name: BW exact font-cache and dense selected proof
+on:
+  push:
+    branches: [dot/bw-cache-dense-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [cache,desktop,iphone]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: |
+          test "$(git rev-parse HEAD^)" = "f6ef927f7cebe443765cd6946621db6944ec5a3e"
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          if [ "${{ matrix.test }}" = cache ]; then
+            node --test --test-name-pattern='Ist die Schrift da' tests/open-sky.test.ts
+            pnpm exec prettier --check tests/open-sky.test.ts tests/dense-network.spec.ts
+          else
+            node scripts/check-playwright-image.ts
+            pnpm build
+            if [ "${{ matrix.test }}" = desktop ]; then
+              ATLAS_REST_ONLY=1 pnpm exec playwright test tests/dense-network.spec.ts --project=Desktop --grep 'Auch dichte Nachbarschaften sind im großen Fenster' --workers=1 --retries=0 --reporter=list
+            else
+              WEBKIT=1 ATLAS_REST_ONLY=1 pnpm exec playwright test tests/dense-network.spec.ts --project=iPhone --grep 'Auch dichte Nachbarschaften sind im (großen|kleinen) Fenster' --workers=1 --retries=0 --reporter=list
+            fi
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: bw-cache-dense-${{ matrix.test }}
+          path: test-results/
+          if-no-files-found: ignore
