@@ -182,7 +182,8 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
           (m) => m.id === shortage?.member,
         );
         if (
-          found?.quote === line.quote &&
+          found &&
+          found.quote === line.quote &&
           found.hit &&
           member?.name &&
           member.symbol &&

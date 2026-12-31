@@ -3,13 +3,13 @@ type Room = {
   id: string;
   member: string;
   value: string;
-  block: { lines: string[] };
+  block: { lines: readonly string[] };
   slots: { index: number; outside: boolean; blockers: string[] }[];
 };
 type Witness = { id: string; quote?: string; painted: boolean; hit: boolean };
 type Member = {
   id: string;
-  name?: string[];
+  name?: readonly string[];
   painted: boolean;
   symbol: boolean;
   hit: boolean;
