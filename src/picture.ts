@@ -16,6 +16,7 @@ import {
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
 import { cloudHeadings, cloudLanes } from "./cloud-render.ts";
+import { CloudFrameMemo } from "./cloud-frame.ts";
 import {
   compactWayFits,
   legacyWayNeedsCompact,
@@ -141,6 +142,7 @@ export class Picture {
   /** Where the texts stand in the last picture. */
   private memory: Memory = nowhere;
   private last?: Frame;
+  private cloudFrame = new CloudFrameMemo();
   private tween?: {
     from: ReadonlyMap<string, Point>;
     start: number;
@@ -202,6 +204,7 @@ export class Picture {
   private remeasure = () => {
     if (this.gone) return;
     if (this.text.remeasure()) {
+      this.cloudFrame.clear();
       this.skies.forget();
       this.nets.forget();
       if (this.width) {
@@ -886,21 +889,23 @@ export class Picture {
       clear,
       morph,
     };
-    // Resting, actually painted relation markers are generated from the
-    // real finished Board and the same tap oracle as every other line.
-    const markers =
-      view.restingCloud && active?.clouds
-        ? cloudRelationFigures(frame, this.text)
-        : [];
-    if (markers.length)
-      return {
-        frame: {
-          ...frame,
-          figures: [...frame.figures, ...markers],
-          names: [...frame.names, ...markers],
-        },
-        memory: placed.memory,
-      };
+    // A genuine stationary cloud frame may be repeated while the painter
+    // finishes fading names. Reuse only its completely identical immutable
+    // geometry and exact finished marker/scene identity; never a moved frame.
+    if (view.restingCloud && active?.clouds) {
+      const completed = this.cloudFrame.complete(frame, (base) => {
+        const markers = cloudRelationFigures(base, this.text);
+        return markers.length
+          ? {
+              ...base,
+              figures: [...base.figures, ...markers],
+              names: [...base.names, ...markers],
+            }
+          : base;
+      });
+      return { frame: completed, memory: placed.memory };
+    }
+    this.cloudFrame.clear();
     return { frame, memory: placed.memory };
   }
 
