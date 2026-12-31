@@ -35,7 +35,7 @@ import {
   symbolFull,
   wayPointRoom,
 } from "./sizes.ts";
-import { figurePlace, within } from "./way-layout.ts";
+import { figurePlace, stepCrossesStation, within } from "./way-layout.ts";
 
 /** An institution in the picture that may get a symbol and a name. */
 export type Want = Readonly<
@@ -736,14 +736,17 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     const clearOfLines = (want: Want) =>
       way.every(
         ({ line, from, to }) =>
-          touches(line, want.id) || off(want, from, to) >= want.size / 2 + 1,
+          touches(line, want.id) ||
+          !stepCrossesStation(from, to, want, want.size / 2),
       );
     for (const want of intermediate) {
       const room = reserved.get(want)!;
+      const box = square(want, want.size / 2);
       taken.remove(room);
       if (
+        !board.inside(box) ||
         !clearOfLines(want) ||
-        !board.free(square(want, want.size / 2)) ||
+        !board.free(box) ||
         !symbol(want)
       )
         board.take(room);

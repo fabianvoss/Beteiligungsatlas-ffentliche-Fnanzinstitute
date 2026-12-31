@@ -8,7 +8,6 @@ import {
   center,
   gap,
   holds,
-  off,
   overlaps,
   passage,
   square,
@@ -17,7 +16,7 @@ import {
 } from "./point.ts";
 import { symbolSizes, wayPointRoom } from "./sizes.ts";
 import { hit, sceneOf, type Tappable } from "./touch.ts";
-import { figurePlace, within } from "./way-layout.ts";
+import { figurePlace, stepCrossesStation, within } from "./way-layout.ts";
 
 const rounded = (p: Point) => ({ x: Math.round(p.x), y: Math.round(p.y) });
 const exact = (frame: Tappable, p: Point, expected: string | Line) =>
@@ -81,7 +80,7 @@ function wrongStation(frame: Tappable, line: Open, members: readonly Item[]) {
     (item) =>
       item.id !== line.line.source &&
       item.id !== line.line.target &&
-      off(item, line.from, line.to) < radius(frame, item),
+      stepCrossesStation(line.from, line.to, item, radius(frame, item)),
   );
 }
 

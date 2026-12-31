@@ -13,7 +13,7 @@ import { hubDegree } from "../src/sizes.ts";
 import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import type { Frame } from "../src/frame.ts";
-import { figureText, wayDestination } from "../src/lines.ts";
+import { figureText, wayDestination, type Line } from "../src/lines.ts";
 import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
@@ -603,6 +603,15 @@ async function open({ width, height, count }: Survey) {
         Object.assign(top, topOriginal);
       }
       const frame = (picture as unknown as { last: Frame }).last;
+      const places = scene.institutions.filter((station) =>
+        members.has(station.id),
+      );
+      const strokeOf = ({ from, to }: Pick<Stroke, "from" | "to">) =>
+        strokes.find((s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6);
+      const foreignStationErrors = (stroke: Stroke, line: Line) =>
+        foreignStations(stroke, line.source, line.target, places).map(
+          (id) => "foreign station on " + line.id + ":" + id,
+        );
       const auditPath = () =>
         strictWayAudit(openPath, () => picture.show(shown, "home"), {
           focus: id,
@@ -611,12 +620,17 @@ async function open({ width, height, count }: Survey) {
           lines: lines.map((l) => l.id),
         });
       if (compactOpening(frame)) {
+        // Keep the historical painted-stroke clearance check on compact ways.
+        const crossings = frame.open.flatMap((step) => {
+          const stroke = step.own && strokeOf(step);
+          return stroke ? foreignStationErrors(stroke, step.line) : [];
+        });
         if (namedAudit) {
           const audit = await auditPath();
           return {
             members: audit.before.opening.observation.members.length,
             lines: audit.before.opening.observation.lines.length,
-            errors: audit.errors,
+            errors: [...audit.errors, ...crossings],
             evidence: audit,
           };
         }
@@ -652,6 +666,7 @@ async function open({ width, height, count }: Survey) {
           lines: opening.observation.lines.length,
           errors: [
             ...opening.errors,
+            ...crossings,
             ...(!identity ? ["route identity"] : []),
             ...(!same(geometry, near.geometry)
               ? ["route rearranged near"]
@@ -681,9 +696,6 @@ async function open({ width, height, count }: Survey) {
       const exact = (p: Point, want: string) =>
         [hitId(p), hitId(rounded(p))].every((h) => h === want);
       const normalizeName = (name: string) => name.replace(/[\s\u00ad-]/g, "");
-      const places = scene.institutions.filter((station) =>
-        members.has(station.id),
-      );
       for (const member of members) {
         const place = places.find((p) => p.id === member);
         if (!place) {
@@ -739,9 +751,7 @@ async function open({ width, height, count }: Survey) {
           errors.push("missing line:" + line.id);
           continue;
         }
-        const stroke = strokes.find(
-          (s) => gap(s.from, open.from) < 1e-6 && gap(s.to, open.to) < 1e-6,
-        );
+        const stroke = strokeOf(open);
         if (!stroke || visibleLength(stroke, visible, masked) <= 1e-6)
           errors.push("line not individually visible:" + line.id);
         const drawn = scene.lines.find((l) => l.own && l.line === line);
@@ -751,14 +761,7 @@ async function open({ width, height, count }: Survey) {
         if (line.value && (!drawn?.figure || figure?.text !== figureText(line)))
           errors.push("exact figure:" + line.id);
         if (open.from.x >= open.to.x) errors.push("route order:" + line.id);
-        if (stroke)
-          for (const foreign of foreignStations(
-            stroke,
-            line.source,
-            line.target,
-            places,
-          ))
-            errors.push("foreign station on " + line.id + ":" + foreign);
+        if (stroke) errors.push(...foreignStationErrors(stroke, line));
         for (const [member, name] of frame.labels)
           if (
             members.has(member.id) &&
