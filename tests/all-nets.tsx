@@ -1873,6 +1873,7 @@ async function open({ width, height, count }: Survey) {
       const slipped: string[] = [];
       const rawSlipped: string[] = [];
       const qualified: AnchorQualification[] = [];
+      const diagnostics: unknown[] = [];
       const actualHit = (p: Point) => {
         const h = picture.hit(p);
         return h && "institution" in h ? h.institution : undefined;
@@ -1948,6 +1949,8 @@ async function open({ width, height, count }: Survey) {
         const { on, paint, identity } = openAt(beside);
         const before = gap(star(beside), on);
         const other = actualHit(on);
+        const trace = { intended: beside, name: short.get(beside), on, center: star(beside), other, focus, camera: picture.place(), before, initial: anchorFrame(beside, on, paint), frames: [] as unknown[], alternate: undefined as unknown };
+        diagnostics.push(trace);
         const interpreted: AnchorWitness | undefined =
           other && other !== beside
             ? {
@@ -1960,10 +1963,9 @@ async function open({ width, height, count }: Survey) {
         let away = 0;
         for (let i = 1; i <= 8; i++) {
           const act = () => rest(() => picture.move(1.25, on));
-          if (interpreted && other) {
-            const actualPaint = watchNet(below, above, sprites, act);
-            interpreted.frames.push(anchorFrame(other, on, actualPaint));
-          } else act();
+          const actualPaint = watchNet(below, above, sprites, act);
+          trace.frames.push({ ...anchorFrame(beside, on, actualPaint), at: star(beside), camera: picture.place(), focus, anchorPoint: on, other: other ? anchorFrame(other,on,actualPaint):undefined });
+          if (interpreted && other) interpreted.frames.push(anchorFrame(other, on, actualPaint));
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
@@ -1972,6 +1974,28 @@ async function open({ width, height, count }: Survey) {
         count++;
         if (away <= before + 8) continue;
         rawSlipped.push(short.get(beside)!);
+        const actualAgain = openAt(beside);
+        const exactAt = star(beside);
+        const f = (picture as unknown as { last: Frame }).last;
+        const key = [exactAt.x,exactAt.y].map(n=>n.toFixed(3)).join();
+        const marks = actualAgain.paint.marks.get(key)?.filter(m=>m.kind===f.institutions.get(beside)?.kind)??[];
+        const radius = Math.max(0,...marks.map(m=>(m.diameter??0)/2));
+        const pixels: Point[] = [];
+        for(let x=Math.ceil(exactAt.x-radius);x<=Math.floor(exactAt.x+radius);x++)
+          for(let y=Math.ceil(exactAt.y-radius);y<=Math.floor(exactAt.y+radius);y++)
+            if(gap({x,y},exactAt)<=radius && x>=0 && x<width && y>=0 && y<height && actualHit({x,y})===beside) pixels.push({x,y});
+        pixels.sort((a,b)=>gap(a,exactAt)-gap(b,exactAt));
+        const integer = pixels[0];
+        const alternate = { replayed: same(identity, actualAgain.identity), pixels, radius, exactAt, at:integer, initial: integer?anchorFrame(beside,integer,actualAgain.paint):undefined, interpretedInitial: other?anchorFrame(other,on,actualAgain.paint):undefined, frames: [] as unknown[], released: false };
+        trace.alternate = alternate;
+        if(integer) {
+          focus = id;
+          for (let i=1;i<=8;i++) {
+            const paint = watchNet(below,above,sprites,()=>rest(()=>picture.move(1.25,integer)));
+            alternate.frames.push({...anchorFrame(beside,integer,paint), at:star(beside), camera:picture.place(), focus });
+          }
+          alternate.released = !focus;
+        }
         if (interpreted) {
           interpreted.released = true;
           // The old point opened a different actual institution. Reopen
@@ -2007,7 +2031,7 @@ async function open({ width, height, count }: Survey) {
         slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped, rawSlipped, qualified };
+      return { count, slipped, rawSlipped, qualified, diagnostics };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,

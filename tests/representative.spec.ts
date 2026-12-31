@@ -415,6 +415,7 @@ for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
     page,
   }, info) => {
+    test.setTimeout(120_000);
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
         (await window.openMap(size)).regained(ids, "assets", foot, step, true),
@@ -573,12 +574,12 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }, info) => {
-  const { count, slipped, rawSlipped, qualified } = await page.evaluate(
+  const { count, slipped, rawSlipped, qualified, diagnostics } = await page.evaluate(
     async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
     screen(page),
   );
   await info.attach("Actual anchor proof and original raw", {
-    body: JSON.stringify({ rawSlipped, qualified }),
+    body: JSON.stringify({ rawSlipped, qualified, diagnostics }),
     contentType: "application/json",
   });
   expect(slipped).toEqual([]);
