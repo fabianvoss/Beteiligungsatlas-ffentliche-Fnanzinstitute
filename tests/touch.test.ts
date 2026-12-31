@@ -698,3 +698,45 @@ test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt di
   ])
     assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
 });
+
+test("Sternwolke: benachbarte Linien behalten über den Zellrand hinweg ihre genauen Tippflächen", () => {
+  const edges = [line("a", "b"), line("c", "d")];
+  const selection = chosenOf("focus");
+  const ordinary = frame(
+    {
+      focus: [200, 200],
+      a: [100, 319],
+      b: [140, 319],
+      c: [100, 327],
+      d: [140, 327],
+    },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      open: edges.map((line) => ({ line, own: false })),
+    },
+  );
+  const cloud = {
+    ...ordinary,
+    selection: {
+      ...selection,
+      clouds: {
+        at: new Map(),
+        middle: { x: 200, y: 200 },
+        clouds: [],
+        opens: new Map(),
+      },
+    },
+  };
+  // Only the midpoint is exactly 20 px from both ends. The other
+  // line lies 8 px away, leaving a half-width of 6 rather than 12.
+  const actual = sceneOf(cloud).lines;
+  assert.deepEqual(actual, sceneOf(ordinary).lines);
+  assert.deepEqual(
+    actual.map(({ box }) => box.right - box.left),
+    [12, 12],
+  );
+  for (const target of actual)
+    assert.equal(told(hitReference(cloud, center(target.box))), target.line);
+});

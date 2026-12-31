@@ -169,6 +169,10 @@ function hitCell(frame: Tappable, p: Point) {
 
 /** What a tap at a point of the picture means. */
 export function hit(frame: Tappable, p: Point): Hit | undefined {
+  return hitReference(candidatesAt(frame, p), p);
+}
+
+function candidatesAt(frame: Tappable, p: Point) {
   const active = chosen(frame);
   if (
     active?.clouds &&
@@ -180,8 +184,8 @@ export function hit(frame: Tappable, p: Point): Hit | undefined {
     p.y >= 0 &&
     p.y <= frame.screen.height
   )
-    return hitReference(hitCell(frame, p), p);
-  return hitReference(frame, p);
+    return hitCell(frame, p);
+  return frame;
 }
 
 /** Unchanged ordered oracle; also the exact independent equivalence witness. */
@@ -322,7 +326,7 @@ export function sceneOf(frame: Tappable): Scene {
       figureOf.set(line, { ...box, top: known?.top ?? box.top });
     });
   const lines: Drawn[] = [];
-  const set: Point[] = [];
+  const set = tapPlaces(cloud && !active?.way);
   for (const { line, own, from, to } of open) {
     const box = figureOf.get(line);
     if (!box) continue;
@@ -360,7 +364,7 @@ export function sceneOf(frame: Tappable): Scene {
     .flatMap((o) => {
       const at = o.cloud ? cloudTapping(frame, o, set) : tapping(frame, o, set);
       // Where others lie this close, there is room once one comes closer.
-      if (!at || (!(active && o.own) && distance(at, set) < 3)) return [];
+      if (!at || (!(active && o.own) && set.distance(at) < 3)) return [];
       set.push(at);
       const { part: _, ...open } = o;
       return [{ ...open, at }];
@@ -370,7 +374,7 @@ export function sceneOf(frame: Tappable): Scene {
   for (const { at, cloud, ...o } of bare) {
     // At a cloud stroke only advertise the actual measured small robust
     // pointer region, not a larger invisible rectangle over nearby rays.
-    const half = cloud ? 1 : Math.max(1, Math.min(12, distance(at, set) - 2));
+    const half = cloud ? 1 : Math.max(1, Math.min(12, set.distance(at) - 2));
     lines.push({ ...o, box: square(at, half), figure: false });
   }
   const scene: Scene = {
@@ -683,7 +687,7 @@ function robustCloudTap(frame: Tappable, o: Open, p: Point) {
 function cloudTapping(
   frame: Tappable,
   o: Open & { part: ReturnType<typeof physicalPart> },
-  set: Point[],
+  set: ReturnType<typeof tapPlaces>,
 ) {
   const { start, end, length } = o.part;
   if (length < 14) return;
@@ -708,7 +712,7 @@ function cloudTapping(
     const key = p.x + "/" + p.y;
     if (tried.has(key)) continue;
     tried.add(key);
-    if (distance(p, set) < 3) continue;
+    if (set.distance(p) < 3) continue;
     if (robustCloudTap(frame, o, p)) return p;
   }
 }
@@ -734,7 +738,7 @@ function inside({ from, to }: Open, { width, height }: Screen) {
 function tapping(
   frame: Tappable,
   { line, from, to, part }: Open & { part: { start: number; end: number } },
-  set: Point[],
+  set: ReturnType<typeof tapPlaces>,
 ) {
   const { start, end } = part;
   if (start > end) return;
@@ -750,13 +754,67 @@ function tapping(
       const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
       const t = mix(start, end, way);
       const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
-      const room = distance(p, set);
+      const room = set.distance(p);
       if (room <= best) continue;
-      const opened = hit(frame, p);
+      const candidates = candidatesAt(frame, p);
+      // A bare line has neither a row nor a figure. In a cloud without
+      // a way any institution within reach already rules out that line.
+      // No need to decide which of many overlapping stars would win.
+      if (candidates !== frame && coveredByStar(candidates, p)) continue;
+      const opened = hitReference(candidates, p);
       if (opened && "line" in opened && opened.line === line)
         [best, found] = [room, p];
     }
   return found;
+}
+
+function coveredByStar(frame: Tappable, p: Point) {
+  for (const item of frame.items)
+    if (
+      item.alpha >= 0.2 &&
+      (item.x - p.x) ** 2 + (item.y - p.y) ** 2 < 20 ** 2
+    )
+      return true;
+  return false;
+}
+
+// A target farther than 14 px cannot affect the result. The search stops
+// above 13, the exclusion radius is 3, and the final half-width is capped
+// at 12 after subtracting 2. Register each center in every cell within
+// that reach, including the edges. Keep exact distances inside the cell.
+function tapPlaces(indexed: boolean) {
+  const all: Point[] = [];
+  if (!indexed)
+    return {
+      push: (p: Point) => all.push(p),
+      distance: (p: Point) => distance(p, all),
+    };
+  const rows = new Map<number, Map<number, Point[]>>();
+  // A 28 px interval spans at most two 32 px cells.
+  const cells = (v: number) =>
+    new Set([
+      Math.floor((v - 14) / hitCellSize),
+      Math.floor((v + 14) / hitCellSize),
+    ]);
+  return {
+    push(p: Point) {
+      for (const y of cells(p.y)) {
+        let row = rows.get(y);
+        if (!row) rows.set(y, (row = new Map()));
+        for (const x of cells(p.x)) {
+          const points = row.get(x);
+          if (points) points.push(p);
+          else row.set(x, [p]);
+        }
+      }
+    },
+    distance(p: Point) {
+      const points = rows
+        .get(Math.floor(p.y / hitCellSize))
+        ?.get(Math.floor(p.x / hitCellSize));
+      return points ? distance(p, points) : Infinity;
+    },
+  };
 }
 
 /** How far the nearest other point is, by the longer of both directions. */
