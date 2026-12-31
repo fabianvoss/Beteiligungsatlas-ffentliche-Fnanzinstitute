@@ -101,6 +101,12 @@ test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Bo
   const above = plan.clouds.find((cloud) => cloud.above);
   assert.ok(above);
   assert.ok(above.heading.at.y + top - 7 >= 2);
+  const below = plan.clouds.find((cloud) => !cloud.above)!;
+  const rows = new Set(below.members.map((id) => plan.at.get(id)!.y));
+  assert.ok(
+    rows.size > below.members.length / 2,
+    "keine sichtbaren Rasterzeilen in der Platzreserve",
+  );
 });
 
 test("Sternwolken bilden runde Umrisse ohne waagerechtes oder senkrechtes Karomuster", () => {

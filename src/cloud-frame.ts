@@ -103,7 +103,11 @@ export function sameCloudFrame(a: Frame, b: Frame) {
         : list(
             a.headings,
             b.headings,
-            (x, y) => box(x, y) && x.text === y.text && same(x.alpha, y.alpha),
+            (x, y) =>
+              box(x, y) &&
+              x.text === y.text &&
+              x.color === y.color &&
+              same(x.alpha, y.alpha),
           ),
     open: list(
       a.open,

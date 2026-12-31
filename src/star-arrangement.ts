@@ -1,7 +1,7 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
 import { sorts, type Member, type Sort } from "./circle.ts";
-import { cloudCaption, shapeClouds } from "./cloud-shape.ts";
+import { bendReserve, cloudCaption, shapeClouds } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
 import type { Point, Rect } from "./point.ts";
@@ -326,15 +326,18 @@ export function arrange(
     const sideClouds = clouds
       .filter((cloud) => cloud.above === above)
       .sort((a, b) => sorts.indexOf(a.sort) - sorts.indexOf(b.sort));
-    const shape = shapeClouds(
-      sideClouds,
-      screen.width,
-      above ? top : height - top,
-      above,
-      [...fixed, ...captions],
-      fixedPoints.filter(({ y }) => y < 0 === above),
-    );
-    if (shape) for (const [id, point] of shape) at.set(id, point);
+    const depth = above ? top : height - top;
+    const blocked = [...fixed, ...captions];
+    const shape =
+      shapeClouds(
+        sideClouds,
+        screen.width,
+        depth,
+        above,
+        blocked,
+        fixedPoints.filter(({ y }) => y < 0 === above),
+      ) ?? bendReserve(sideClouds, at, depth, screen.width, above, blocked);
+    for (const [id, point] of shape) at.set(id, point);
   }
   // The opening camera may use spare room on the other side of a cloud.
   // Keep the established 12px institution-center rim without changing any

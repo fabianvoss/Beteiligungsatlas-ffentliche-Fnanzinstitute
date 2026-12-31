@@ -271,6 +271,10 @@ test("every observable geometry, state, order and identity change invalidates th
       (f) => ({ ...f, headings: [{ ...f.headings![0], alpha: 0.9 }] }),
     ],
     [
+      "heading color",
+      (f) => ({ ...f, headings: [{ ...f.headings![0], color: "#9ccdff" }] }),
+    ],
+    [
       "heading text",
       (f) => ({ ...f, headings: [{ ...f.headings![0], text: "3 Banken" }] }),
     ],

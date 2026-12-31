@@ -13,8 +13,12 @@ function chance(seed: number) {
 }
 
 const separation = 8;
-const clear = (p: Point, blocked: readonly Rect[]) =>
-  blocked.every((box) => !overlaps(square(p, 4), box));
+// The soft outer glow may overlap. The bright core has kept space.
+const starCore = 4;
+const clear = (p: Point, blocked: readonly Rect[]) => {
+  const core = square(p, starCore);
+  return blocked.every((box) => !overlaps(core, box));
+};
 
 /** Sample the free rounded area in angular order, so equal numbers of stars
  * receive equal room even when symbols reserve part of the board. */
@@ -215,6 +219,8 @@ export function cloudCaption(
     { x: 0, y: 0 },
   );
   const radius = 7;
+  const ownCores = stars.map((star) => square(star, starCore));
+  const otherCores = other.map((star) => square(star, starCore));
   const distance = (point: Point, star: Point) =>
     Math.hypot(
       Math.max(0, Math.abs(point.x - star.x) - half),
@@ -235,8 +241,8 @@ export function cloudCaption(
       if (fromMiddle * 0.22 >= cost || blocked.some((b) => overlaps(box, b)))
         continue;
       if (
-        stars.some((star) => overlaps(box, square(star, 4))) ||
-        other.some((star) => overlaps(box, square(star, 4)))
+        ownCores.some((core) => overlaps(box, core)) ||
+        otherCores.some((core) => overlaps(box, core))
       )
         continue;
       const own = Math.min(...stars.map((star) => distance(point, star)));
@@ -248,4 +254,49 @@ export function cloudCaption(
       cost = score;
     }
   return best;
+}
+
+/** Bend the measured reserve without taking room from any star. */
+export function bendReserve(
+  clouds: readonly Cloud[],
+  positions: ReadonlyMap<string, Point>,
+  depth: number,
+  width: number,
+  above: boolean,
+  blocked: readonly Rect[],
+): Map<string, Point> {
+  const points = new Map(
+    clouds.flatMap(({ members }) =>
+      members.map((id) => [id, positions.get(id)!] as const),
+    ),
+  );
+  let seed = 0;
+  for (const [id, point] of points) {
+    const dx = (chance(++seed) - 0.5) * 3;
+    const dy = 7 * Math.sin(point.x / 31) + (chance(seed + 496) - 0.5) * 3;
+    for (const scale of [1, 0.55, 0.22]) {
+      const p = { x: point.x + dx * scale, y: point.y + dy * scale };
+      if (
+        Math.abs(p.x) > width / 2 - 12 ||
+        Math.abs(p.y) > depth - 12 ||
+        (above ? p.y >= -8 : p.y <= 8) ||
+        blocked.some((box) => overlaps(square(p, 3), box))
+      )
+        continue;
+      let free = true;
+      for (const [other, q] of points) {
+        if (
+          other === id ||
+          Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) >= 7.2
+        )
+          continue;
+        free = false;
+        break;
+      }
+      if (!free) continue;
+      points.set(id, p);
+      break;
+    }
+  }
+  return points;
 }

@@ -48,9 +48,10 @@ export function denseArrangement(
     });
     return sum + diameter * diameter + Math.min(...areas);
   }, diameter * diameter);
-  // Additional empty area on the other side of the focus does not
-  // repair substantial overlap between circles on the crowded side.
-  // Only switch if the measured arrangement actually has hidden names.
+  // The old near-limit check is for circles whose opening symbols only
+  // overlap at their edges. A full-third overlap is a shortage on this
+  // side of the selection, even if summed label areas fit the board.
+  // The measured arrangement still has to omit a name before it switches.
   const crowdedSymbols = gap < (2 * diameter) / 3;
   if (
     !crowdedSymbols &&
