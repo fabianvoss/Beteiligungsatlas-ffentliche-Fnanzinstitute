@@ -3,6 +3,12 @@ import { Picture } from "../src/picture.ts";
 import type { Frame } from "../src/frame.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
+import { spots } from "../src/closeup.ts";
+import { rowsOf } from "../src/lines.ts";
+import { nameWidth } from "../src/lettering.ts";
+import { halfSymbol } from "../src/sizes.ts";
+import { overlaps, square } from "../src/point.ts";
+import type { Measure } from "../src/open-sky.ts";
 import { watchNet, observeNet } from "./net-observation.ts";
 import "../src/app.tsx";
 let live: Picture | undefined;
@@ -92,7 +98,72 @@ function observed() {
   const zone = document
     .querySelector(".viewport canvas")!
     .getBoundingClientRect();
+  // Conservative room proof for a direct, narrow, non-way net. Every
+  // possible full name+quote slot must be blocked by the edge or an actual
+  // painted own symbol. This remains true independently of label trades.
+  const room = own.flatMap(({ line }) => {
+    if (
+      !frame.screen.narrow ||
+      frame.shown.calculated ||
+      frame.selection?.way ||
+      !line.recorded ||
+      !line.value
+    )
+      return [];
+    const id = line.source === frame.selection?.id ? line.target : line.source;
+    const place = scene.institutions.find((p) => p.id === id);
+    const actualSymbol = (p: NonNullable<typeof place>) =>
+      p.symbol &&
+      !!paint.marks
+        .get([p.x, p.y].map((n) => n.toFixed(3)).join())
+        ?.some(
+          (m) => m.symbol && m.kind === frame.institutions.get(p.id)?.kind,
+        );
+    if (!place || !actualSymbol(place)) return [];
+    const rows = rowsOf(line);
+    const measure = (live as unknown as { text: Measure }).text;
+    const block = measure.block(id, rows, nameWidth);
+    const protectedSymbols = scene.institutions.filter(
+      (p) => members.includes(p.id) && actualSymbol(p),
+    );
+    const slots = spots(
+      place,
+      halfSymbol(false, true),
+      block.width,
+      block.height,
+    ).map(([left, top], index) => {
+      const box = {
+        left,
+        top,
+        right: left + block.width,
+        bottom: top + block.height,
+      };
+      const { width, height, foot } = frame.screen;
+      return {
+        index,
+        box,
+        outside:
+          left < 2 ||
+          top < 2 ||
+          box.right > width - 2 ||
+          box.bottom > height - foot - 2,
+        blockers: protectedSymbols
+          .filter((p) => overlaps(box, square(p, p.size / 2)))
+          .map((p) => p.id),
+      };
+    });
+    return [
+      {
+        id: line.id,
+        member: id,
+        value: line.value,
+        block: { width: block.width, height: block.height, lines: block.lines },
+        slots,
+      },
+    ];
+  });
   return {
+    room,
     screen: frame.screen,
     camera: frame.camera,
     zone: { x: zone.x, y: zone.y },
