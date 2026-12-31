@@ -103,16 +103,17 @@ for (const [stock, net] of [
             const s=ranked.find(s=>s.id===id)!,target=ideal.get(id)!,radius=target/2;
             const higher=ranked.slice(0,ranked.indexOf(s));
             const symbolBlock=higher.filter(t=>Math.hypot(s.point.x-t.point.x,s.point.y-t.point.y)<radius+Math.max(t.size/2,4)+1).map(t=>t.id);
+            const symbolLabelBlock=higher.filter(t=>{if(t.side===undefined)return false;const r=labelRect(t,t.side,Math.max(5,t.size/2));const dx=Math.max(r.left-s.point.x,0,s.point.x-r.right),dy=Math.max(r.top-s.point.y,0,s.point.y-r.bottom);return Math.hypot(dx,dy)<radius;}).map(t=>t.id);
             const slots=Array.from({length:8},(_,side)=>{
               const rect=labelRect(s,side,Math.max(5,radius));
               return hubs.filter(t=>t.id!==id&&(overlaps(rect,square(t.point,Math.max(5,t.size/2)))||t.side!==undefined&&overlaps(rect,labelRect(t,t.side,Math.max(5,t.size/2))))).map(t=>t.id);
             });
-            return {id,sized:s.size,target,symbolBlock,slotBlock:slots.map(x=>x.length)};
+            return {id,sized:s.size,target,symbolBlock,symbolLabelBlock,slotBlock:slots.map(x=>x.length)};
           })};
         });
         const pairs=lowIds.map((id,i)=>{
           const a=frames[0].witness[i],b=frames[1].witness[i];
-          return {id,a,b,blocked:!!(a.symbolBlock.length||b.symbolBlock.length)||a.slotBlock.every((n,j)=>n||b.slotBlock[j])};
+          return {id,a,b,blocked:!!(a.symbolBlock.length||b.symbolBlock.length||a.symbolLabelBlock.length||b.symbolLabelBlock.length)||a.slotBlock.every((n,j)=>n||b.slotBlock[j])};
         });
         roomy(1.8); grow(1.8);
         const sizes=new Map(spacious.map(s=>[s.id,s.size]));
