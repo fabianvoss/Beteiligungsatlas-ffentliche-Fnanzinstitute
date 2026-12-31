@@ -1,0 +1,133 @@
+# Temporary #159 actual candidate acceptance; never merge/publish.
+name: Atlas159 actual RLP and BY representative
+on:
+  push:
+    branches: [dot/159-candidate-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/159-candidate-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [RLP, BY]
+        project: [Desktop, Mobil, iPhone]
+    env:
+      STOCK: ${{ matrix.stock }}
+      PROJECT: ${{ matrix.project }}
+      MAIN: 9dc11eeb15e6df4bbffa1fda9b029ed5abe791f4
+      RLP: b7a4c7d96faa72cd71736be997756a484785cba4
+      BY: 1bd9f9d5bfd008fe49fcfb296c39a9ad30243f8e
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.stock == 'RLP' && 'b7a4c7d96faa72cd71736be997756a484785cba4' || '1bd9f9d5bfd008fe49fcfb296c39a9ad30243f8e' }}
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact candidate graph and representative risk acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas159-candidate-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          case "$STOCK" in
+            RLP)
+              CHECKPOINT="$RLP"
+              TREE=a8ea55a6bb552cd02744119d8498577d0e25f236
+              DATA=1f4b723b544d7cd91fd02487fd466b13530de8ef
+              MODEL=6c4a9f5b991f885c761a8a2cc73523c791076716
+              EXPECT=cb8199786106e278bb3a87c40145226f5c384dc18ec5e01a0c997f33d7253f75
+              COUNTS=1178/1532
+              ;;
+            BY)
+              CHECKPOINT="$BY"
+              TREE=4147fda4d395b759b6c948950792d159ad9fa4c2
+              DATA=4e8b61708b12f420148d495b68b4fedc23ff10f6
+              MODEL=4ac2efb5c98289a7371a1035451d11fdb820cb63
+              EXPECT=f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd
+              COUNTS=1578/2094
+              ;;
+            *) exit 2 ;;
+          esac
+          git fetch --depth=1 origin "$MAIN"
+          test "$(git rev-parse FETCH_HEAD)" = "$MAIN"
+          verify() {
+            test "$(git rev-parse HEAD)" = "$CHECKPOINT"
+            test "$(git rev-parse HEAD^{tree})" = "$TREE"
+            test "$(git rev-parse HEAD:data)" = "$DATA"
+            test "$(git hash-object src/model.ts)" = "$MODEL"
+            git diff --exit-code "$MAIN" -- src ':(exclude)src/model.ts'
+            git diff --exit-code HEAD -- data src tests docs package.json pnpm-lock.yaml playwright.config.ts build.ts
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$COUNTS $EXPECT"
+          }
+          verify
+          git ls-tree -r HEAD:data > "$out/data-manifest.txt"
+          git diff "$MAIN" -- src/model.ts > "$out/activation.diff"
+          pnpm build
+          sha256sum dist/index.html > "$out/dist.sha256"
+          export ATLAS_EXPECT_STOCK="$EXPECT" ATLAS_NAMED_PATH_AUDIT=1
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/manifest.json"
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          if test "$PROJECT" = iPhone; then export WEBKIT=1; fi
+          set +e
+          pnpm exec playwright test tests/representative.spec.ts --project="$PROJECT" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const report = JSON.parse(readFileSync(out + "/results.json", "utf8"));
+          const manifest = JSON.parse(readFileSync(out + "/manifest.json", "utf8"));
+          const seen = [];
+          function visit(suite) {
+            for (const spec of suite.specs ?? []) for (const test of spec.tests) {
+              seen.push({title:spec.title, project:test.projectName, expectedStatus:test.expectedStatus,status:test.status,attempts:test.results.map(r=>({retry:r.retry,status:r.status,duration:r.duration,error:r.error,attachments:r.attachments?.map(a=>a.name)}))});
+            }
+            for (const nested of suite.suites ?? []) visit(nested);
+          }
+          for(const suite of report.suites ?? [])visit(suite);
+          const map=new Map(seen.map(t=>[t.title,t]));
+          assert.equal(map.size,seen.length,"No duplicate titles");
+          assert.ok(seen.length>30,"Actual representative suite not empty or truncated");
+          const routes=manifest.routes.map(r=>"Weg: "+[r.view,r.focus,r.source,r.target].join("/"));
+          const nets=manifest.nets.map(n=>"Netz: "+n.view+"/"+n.focus);
+          for(const title of [...routes,...nets,"Netz: influence/vc-mittelrhein"])assert.ok(map.has(title),"Required present title absent: "+title);
+          if(process.env.STOCK==="BY")for(const title of ["Weg: influence/by/by/bgg-bayern","Weg: influence/svb/svb/bgg-bayern"])assert.ok(map.has(title),"Bavaria risk absent: "+title);
+          for(const t of seen){
+            assert.equal(t.project,process.env.PROJECT);
+            assert.equal(t.attempts.length,1,t.title);
+            assert.equal(t.attempts[0].retry,0,t.title);
+            if(t.attempts[0].status==="skipped")assert.ok(t.title.startsWith("Physische OEV-Öffnung:")&&t.expectedStatus==="skipped",t.title);
+            else assert.ok(["passed","failed","timedOut"].includes(t.attempts[0].status),t.title);
+          }
+          assert.equal(report.errors?.length??0,0,"Runner errors");
+          writeFileSync(out + "/coverage.json",JSON.stringify({stock:manifest.digest,counts:manifest.counts,unavailable:manifest.missing,seen},null,2));
+          console.log("NATIVE_COVERAGE",JSON.stringify({total:seen.length,passed:seen.filter(x=>x.attempts[0].status==="passed").length,failed:seen.filter(x=>!["passed","skipped"].includes(x.attempts[0].status)).map(x=>x.title),skipped:seen.filter(x=>x.attempts[0].status==="skipped").map(x=>x.title),unavailable:manifest.missing}));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas159-${{ matrix.stock }}-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas159-candidate-evidence/
+          if-no-files-found: warn
