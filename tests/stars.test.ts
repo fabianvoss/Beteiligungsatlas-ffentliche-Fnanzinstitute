@@ -91,7 +91,8 @@ for (const [stock, net] of [
         const spacious=byWeight(separate(positions),(id)=>neighbors.get(id)!.size);
         const roomy=growing(spacious,{fit:roomyFit,small,end:zooms.at(-1)!,name:()=>({width:80,height:30}),home:()=>2});
         const low=1.05**Math.floor(Math.log(1.8)/Math.log(1.05)),high=low*1.05;
-        const frames=[low,high].map(z=>{
+        const startIndex=8, selectedIndex=Math.floor(Math.log(1.8)/Math.log(1.05));
+        const frames=Array.from({length:24},(_,j)=>1.05**(startIndex+j)).map(z=>{
           grow(z);roomy(z);
           const ranked=stars.map(s=>({...s,point:{x:s.x*fit*z,y:s.y*fit*z}}));
           const hubs=ranked.filter(s=>s.degree>=hubDegree);
@@ -112,8 +113,16 @@ for (const [stock, net] of [
           })};
         });
         const pairs=lowIds.map((id,i)=>{
-          const a=frames[0].witness[i],b=frames[1].witness[i];
-          return {id,a,b,blocked:!!(a.symbolBlock.length||b.symbolBlock.length||a.symbolLabelBlock.length||b.symbolLabelBlock.length)||a.slotBlock.every((n,j)=>n||b.slotBlock[j])};
+          const witnesses=[];
+          for(let j=0;j+1<frames.length;j++){
+            const ix=startIndex+j,a=frames[j].witness[i],b=frames[j+1].witness[i];
+            const blocked=!!(a.symbolBlock.length||b.symbolBlock.length||a.symbolLabelBlock.length||b.symbolLabelBlock.length)||a.slotBlock.every((n,j)=>n||b.slotBlock[j]);
+            const current=ix===selectedIndex;
+            const future=ix>selectedIndex&&a.sized<10;
+            const earlier=ix<selectedIndex&&(a.sized+5.5*(selectedIndex-ix)<=10||b.sized+5.5*(selectedIndex-ix-1)<=10);
+            if(blocked&&(current||future||earlier))witnesses.push({ix,z:frames[j].z,a,b,current,future,earlier});
+          }
+          return {id,blocked:witnesses.length>0,witnesses:witnesses.slice(0,2),timeline:witnesses.length?undefined:frames.map(f=>({z:f.z,...f.witness[i]}))};
         });
         roomy(1.8); grow(1.8);
         const sizes=new Map(spacious.map(s=>[s.id,s.size]));
