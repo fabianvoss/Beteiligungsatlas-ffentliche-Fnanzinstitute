@@ -132,6 +132,9 @@ export function surroundingNet(
       y[a] -= dy * push;
     }
   };
+  // Skip the extra linear storage for small selections: even if all
+  // held points coincide there are fewer than n/2 pairs to skip.
+  const indexed = (members.size + 1) ** 2 > points.length;
   const rounds = 90;
   for (let round = 0; round < rounds; round++) {
     const heat = 1 - round / rounds;
@@ -142,7 +145,7 @@ export function surroundingNet(
       x[i] += (x[up] - x[i]) * pull;
       y[i] += (y[up] - y[i]) * pull;
     }
-    closePairs(spots, spacing, pushApart);
+    closePairs(spots, spacing, pushApart, indexed ? held : undefined);
     keepAll({ x, y, held }, clear);
   }
   // Every one has room for its name. Around the neighbors more, theirs stand
