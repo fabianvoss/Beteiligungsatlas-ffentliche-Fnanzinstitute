@@ -2368,8 +2368,75 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "DSGV · 95.870.000,00 · 50",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Deka-Erwerbs KG · 95.870.000,00 · 50",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 2 Abs. 2 · PDF-S. 2",
+          "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 5 · PDF-S. 3",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-beteiligungsvertrag-2021",
+          "location": "§ 6 · PDF-S. 4",
+          "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
+          "extract": "Abzüglich zurückerworbener eigener Anteile · 95 · 95 · 95",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "S. 447 (PDF-S. 447) · Aufsichtsrechtliche Eigenmittel (Mio. €)",
+          "extract": "Gezeichnetes Kapital · 286 · 286 · 286",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Anteilseigner der DekaBank (Stand: 1. März 2025) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / Landesbank Berlin · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2024",
+          "location": "PDF-S. 582 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2025-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Anteilseigner der DekaBank (Stand: 1. März 2026) · Deka Erwerbsgesellschaft mbH & Co. KG",
+          "extract": "Sparkassenverband Bayern · 8,40 % · Sparkassenverband Baden-Württemberg · 8,14 % · Ostdeutscher Sparkassenverband · 8,00 % · Rheinischer Sparkassen- und Giroverband · 7,66 % · Sparkassen- und Giroverband Hessen-Thüringen · 5,47 % · Sparkassenverband Westfalen-Lippe · 3,68 % · Sparkassenverband Niedersachsen · 2,04 % · Sparkassenverband Rheinland-Pfalz · 1,87 % · Sparkassenverband Berlin / BSK 1818 AG · 1,56 % · Sparkassen- und Giroverband für Schleswig-Holstein · 1,48 % · Hanseatischer Sparkassen- und Giroverband · 1,26 % · Sparkassenverband Saar · 0,43 %",
+          "asOf": "2026-03-01"
+        },
+        {
+          "source": "verbund-deka-gruppe-gb-2025",
+          "location": "PDF-S. 478 · Fußnote 1",
+          "extract": "in Bezug auf den Stimmrechtsanteil (vorbehaltlich Rundungsdifferenzen)",
+          "asOf": "2026-03-01"
+        }
+      ],
+      "structure": "vollständig",
       "form": {
         "value": "Anstalt des öffentlichen Rechts",
         "evidence": [
@@ -2388,6 +2455,58 @@
             "source": "versicherer-deka-konzern-gb-2025",
             "location": "PDF-S. 343 · Grundlagen der Rechnungslegung",
             "extract": "Die DekaBank ist eine bundesunmittelbare Anstalt des öffentlichen Rechts mit Sitz in Frankfurt am Main und Berlin (Deutschland)",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "19174000000",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "DSGV · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka-Erwerbs KG · 95.870.000,00 · 50",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Dividendenberechtigte Anteile am Stammkapital (ohne ruhende Eigenanteile)",
+        "evidence": [
+          {
+            "source": "dekabank-jahresabschluss-2025",
+            "location": "S. 314 (PDF-S. 315) · 48 Vorschlag für die Verwendung des Ergebnisses",
+            "extract": "31. Dezember 2025 bestehenden dividendenberechtigten Anteile am Stammkapital der Bank (191.740.000,00 Euro).",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 2 Abs. 2 · PDF-S. 2",
+            "extract": "Deka Treuhand Erwerbsgesellschaft · 94.594.112,90 · 0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 5 · PDF-S. 3",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft hat kein Gewinnbezugsrecht, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "§ 6 · PDF-S. 4",
+            "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
             "asOf": "2025-12-31"
           }
         ]
