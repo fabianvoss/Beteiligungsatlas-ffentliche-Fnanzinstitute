@@ -29,11 +29,14 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-// One test per window, so that each stays within the time of a single test.
+// One test per window; each still checks every named institution and sight.
 for (const [index, window] of ["großen", "kleinen"].entries())
   test(`Auch dichte Nachbarschaften sind im ${window} Fenster auf einen Blick lesbar`, async ({
     page,
   }, info) => {
+    // The full BW round of every institution and sight takes 35–39 s on
+    // Chromium and WebKit. Give only these two all-neighborhood tests headroom.
+    test.setTimeout(90_000);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     const toggle = sightButton(page);
