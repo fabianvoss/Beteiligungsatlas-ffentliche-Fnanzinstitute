@@ -232,10 +232,43 @@ async function skyStar(page: Page, source: string): Promise<Point> {
   );
 }
 
+async function gestureOnMap(page: Page, at: Point) {
+  return net(page).evaluate((el, at) => {
+    const room = Math.min(at.x, innerWidth - at.x) - 2;
+    const start = Math.min(100, room / 1.25);
+    return [0, -start, start, -start * 1.25, start * 1.25].every((dx) =>
+      el.contains(document.elementFromPoint(at.x + dx, at.y)),
+    );
+  }, at);
+}
+
 /** Where the star of the selection stands. Never zoom at the default center. */
 async function selection(page: Page, source: string, fullSky = false) {
   const at = (await places(page)).get(source);
   if (at) return at;
+  if (!process.env.ATLAS_URL) {
+    const id = institutionId(atlas, source);
+    const evidence = () => page.evaluate((id) => window.releasePoint(id), id);
+    await expect.poll(async () => (await evidence())?.step).toBe(1);
+    const point = await evidence();
+    const ready = releasePointState(point, id);
+    await test.info().attach("release-visible-star", {
+      body: JSON.stringify({
+        raw: "Missing release point: " + source,
+        fullSky,
+        id,
+        point,
+        ready,
+      }),
+      contentType: "application/json",
+    });
+    expect(ready, "Actual painted remembered star and exact hit").toBe("ready");
+    expect(
+      await gestureOnMap(page, point!.at),
+      "Actual return gesture lies on map",
+    ).toBe(true);
+    return point!.at;
+  }
   if (fullSky) return skyStar(page, source);
   throw new Error("Missing release point: " + source);
 }
@@ -286,7 +319,11 @@ test.beforeEach(async ({ page }, info) => {
   await page.goto(
     !process.env.ATLAS_URL &&
       (info.title.includes("herausgezoomt und anderswo heran") ||
-        info.title.includes("Anderswo heran, wieder heraus"))
+        info.title.includes("Anderswo heran, wieder heraus") ||
+        info.title.includes(
+          "herausgezoomt und an der ausgewählten Institution",
+        ) ||
+        info.title.includes("Auch nach der Gesamtansicht"))
       ? await releaseNativeUrl()
       : url,
   );
@@ -421,13 +458,7 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         expect(observed!.name).toBe(source());
         const there = observed!.at;
         expect(
-          await net(page).evaluate((el, at) => {
-            const room = Math.min(at.x, innerWidth - at.x) - 2;
-            const start = Math.min(100, room / 1.25);
-            return [0, -start, start, -start * 1.25, start * 1.25].every((dx) =>
-              el.contains(document.elementFromPoint(at.x + dx, at.y)),
-            );
-          }, there),
+          await gestureOnMap(page, there),
           "Actual return gesture lies on map",
         ).toBe(true);
         for (let i = 0; i < 6 + out.length - 1; i++) {
@@ -535,7 +566,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
   await installClock(page);
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await way.open(page);
   await steps(page, "out", 9);
@@ -556,7 +587,7 @@ test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen
   page,
 }) => {
   await installClock(page);
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await focus.open(page);
   await freeze(page);
