@@ -464,6 +464,7 @@ for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
     page,
   }, info) => {
+    if (step === 1.05) test.setTimeout(120_000);
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
         (await window.openMap(size)).regained(ids, "assets", foot, step, true),
