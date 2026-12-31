@@ -117,12 +117,14 @@ test("isolated comparison prefers old degree six, never substitutes a dimmed sin
   );
 });
 
-
 test("brightness fixture preserves the old rank and finds a comparable area before reading pixels", () => {
   const star = (degree: number, x = 100) => ({ degree, apart: 30, x, y: 100 });
   const capped = star(51), moderate = star(14), lower = star(2);
-  const choose = (stars: ReturnType<typeof star>[], largest: number, fallback = true) =>
-    isolatedSkyComparison(stars, largest, 1264, 418, fallback);
+  const choose = (
+    stars: ReturnType<typeof star>[],
+    largest: number,
+    fallback = true,
+  ) => isolatedSkyComparison(stars, largest, 1264, 418, fallback);
   assert.equal(choose([capped, moderate, lower], 511).chosen, capped);
   assert.equal(choose([capped, moderate, lower], 511).contrast, moderate);
   assert.equal(choose([moderate, lower], 511).contrast, moderate);

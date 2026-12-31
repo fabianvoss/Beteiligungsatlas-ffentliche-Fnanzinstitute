@@ -136,6 +136,7 @@ export function isolatedSkyComparison<
   return {
     old,
     chosen,
-    contrast: comparable ?? (allowFallback ? eligible.find(enoughContrast) : undefined),
+    contrast:
+      comparable ?? (allowFallback ? eligible.find(enoughContrast) : undefined),
   };
 }

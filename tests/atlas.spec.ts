@@ -495,7 +495,10 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   expect(lone.degree).toBeLessThan(largest.degree);
   expect(apart(lone)).toBeGreaterThan(28);
   const contrast = comparison.contrast;
-  expect(contrast, "A degree-selected star with comparable nominal area contrast").toBeDefined();
+  expect(
+    contrast,
+    "A degree-selected star with comparable nominal area contrast",
+  ).toBeDefined();
   if (!contrast) throw Error("No comparable isolated contrast star");
   expect(contrast.degree).toBeLessThan(largest.degree);
   expect(apart(contrast)).toBeGreaterThan(28);
@@ -515,9 +518,10 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
         );
       return {
         integrated: data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0),
-        center: canvas.getContext("2d")!.getImageData(
-          Math.round(at.x * ratio), Math.round(at.y * ratio), 1, 1,
-        ).data[3],
+        center: canvas
+          .getContext("2d")!
+          .getImageData(Math.round(at.x * ratio), Math.round(at.y * ratio), 1, 1)
+          .data[3],
       };
     }, at);
   const faint = await light(lone);
