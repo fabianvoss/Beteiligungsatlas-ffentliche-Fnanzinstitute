@@ -18,7 +18,7 @@ test("Die Grenze lässt gemessene Kameranähen zu, aber keine Überschreitung", 
     [2099, 87.714],
     [2129, 95.612],
     [2197, 97.0390437382],
-    [2747, 93.029],
+    [2747, 110.53350394442406],
     [3296, 94.039],
   ] as const)
     assert.ok(withinClosestLimit(zoom, count), `${count}: ${zoom}-fach`);
@@ -29,8 +29,11 @@ test("Die Grenze lässt gemessene Kameranähen zu, aber keine Überschreitung", 
   assert.equal(closestLimit(2099).toFixed(3), "93.905");
   assert.ok(withinClosestLimit(99.99, 2129));
   assert.ok(!withinClosestLimit(100, 2129));
-  assert.ok(!withinClosestLimit(100.01, 2197));
-  assert.ok(!withinClosestLimit(120, 4000));
+  assert.ok(!withinClosestLimit(102, 2197));
+  assert.equal(closestLimit(2747).toFixed(3), "113.590");
+  assert.ok(!withinClosestLimit(closestLimit(2747), 2747));
+  assert.ok(!withinClosestLimit(114, 2747));
+  assert.ok(!withinClosestLimit(138, 4000));
   for (const zoom of [0, -1, NaN, Infinity, -Infinity])
     assert.ok(!withinClosestLimit(zoom, 2197));
 });
