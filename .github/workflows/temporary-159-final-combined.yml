@@ -1,0 +1,107 @@
+# Isolated actual corrected candidate proofs. Never merge/publish.
+name: Atlas159 final integrated candidate proof
+on:
+  push:
+    branches: [dot/159-final-combined-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/159-final-combined-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { candidate: RLP, project: Desktop }
+          - { candidate: BY, project: Desktop }
+          - { candidate: BY, project: Mobil }
+          - { candidate: BY, project: iPhone }
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 5
+      - name: Check exact immutable candidate
+        shell: bash
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f137f97cccfe8cef319311afad0692d094ad11a4
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/temporary-159-final-combined.yml"
+          case "$CANDIDATE" in
+            RLP) base=c42535bd6b21a6c734868f18122cfcc47761db30; tree=81d3ca3d8efb0f5bb15e0c42c80477cdfc76870e; data=1f4b723b544d7cd91fd02487fd466b13530de8ef; model=6c4a9f5b991f885c761a8a2cc73523c791076716 ;;
+            BY) base=f137f97cccfe8cef319311afad0692d094ad11a4; tree=3ef51bcf890d15587a650dfbef77b0768791fbc0; data=4e8b61708b12f420148d495b68b4fedc23ff10f6; model=4ac2efb5c98289a7371a1035451d11fdb820cb63 ;;
+            *) exit 1 ;;
+          esac
+          git checkout --detach "$base"
+          test "$(git rev-parse HEAD^{tree})" = "$tree"
+          test "$(git rev-parse HEAD:data)" = "$data"
+          test "$(git hash-object src/model.ts)" = "$model"
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Actual corrected titles only; no retries
+        shell: bash
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas159-final"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          export WEBKIT=1
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/manifest.json"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {createHash} from "node:crypto";
+          import {writeFileSync} from "node:fs";
+          import {atlas} from "./src/model.ts";
+          const a="Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort",
+          r="Nach dem Aufheben weiterhin Namen 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken",
+          d="Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück",
+          n="Ganz nah hat jede Institution Zeichen und Namen",
+          grown=n+", auch wenn es 1973 sind";
+          const candidate=process.env.CANDIDATE, project=process.env.PROJECT, out=process.argv[2];
+          const expect=candidate==="RLP"?[a]:project==="Desktop"?[a,r,d,n,grown]:[d,n,grown];
+          const digest=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");
+          assert.equal(digest,candidate==="RLP"?"cb8199786106e278bb3a87c40145226f5c384dc18ec5e01a0c997f33d7253f75":"f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd");
+          writeFileSync(out+"/expected.json",JSON.stringify(expect));
+          writeFileSync(out+"/grep.txt",expect.map(s=>s+"$").join("|"));
+          console.log("STOCK",candidate,project,digest,atlas.graph.institutions.length,JSON.stringify(expect));
+          JS
+          set +e
+          pnpm exec playwright test tests/representative.spec.ts --project="$PROJECT" --grep="$(cat "$out/grep.txt")" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          git diff --exit-code HEAD -- src data tests
+          test "$(git rev-parse HEAD)" = "$BASE"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync} from "node:fs";
+          const out=process.argv[2],result=JSON.parse(readFileSync(out+"/results.json","utf8")), found=[];
+          function walk(s){for(const x of s.specs??[])for(const t of x.tests)found.push({title:x.title,project:t.projectName,attempts:t.results});for(const n of s.suites??[])walk(n);}
+          for(const s of result.suites)walk(s);
+          assert.deepEqual(found.map(t=>t.title).sort(),JSON.parse(readFileSync(out+"/expected.json","utf8")).sort());
+          for(const t of found){assert.equal(t.project,process.env.PROJECT);assert.equal(t.attempts.length,1);assert.equal(t.attempts[0].retry,0);assert.notEqual(t.attempts[0].status,"skipped");}
+          const evidence=found.map(t=>({title:t.title,status:t.attempts[0].status,attachments:t.attempts[0].attachments.map(a=>({name:a.name,body:a.body?Buffer.from(a.body,"base64").toString("utf8"):null}))}));
+          writeFileSync(out+"/native-evidence.json",JSON.stringify(evidence,null,2));
+          console.log("NATIVE_FINAL",JSON.stringify(evidence.map(x=>({title:x.title,status:x.status,attachments:x.attachments.map(a=>a.name)}))));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas159-final-${{ matrix.candidate }}-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas159-final/
+          if-no-files-found: warn
