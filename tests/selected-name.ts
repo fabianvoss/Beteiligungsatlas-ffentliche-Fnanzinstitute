@@ -31,3 +31,59 @@ export function completeMapName(lines: readonly string[], name: string) {
   }
   return positions.includes(full.length);
 }
+
+type SelectedNameProof = {
+  space: readonly {
+    id: string;
+    kind: string;
+    blocked: readonly { by: readonly string[] }[];
+  }[];
+  observations: readonly {
+    members: readonly {
+      id: string;
+      painted: boolean;
+      symbol: boolean;
+      hit: boolean;
+      name?: readonly string[];
+    }[];
+  }[];
+  openingErrors: readonly string[];
+};
+
+/** A missing selected map label is acceptable only on actual measured shortage,
+ * with that exact painted institution individually readable and hittable near.
+ * The caller separately verifies the full, visible selected header and retains
+ * every other opening check.
+ */
+export function qualifiedSelectedName(
+  id: string,
+  full: string,
+  proof: SelectedNameProof,
+) {
+  const opening = proof.observations[0]?.members.find((p) => p.id === id);
+  if (
+    !opening?.painted ||
+    !opening.hit ||
+    opening.name ||
+    proof.openingErrors.some((error) => error.endsWith(":" + id))
+  )
+    return false;
+  const slots =
+    proof.space.find((p) => p.id === id && p.kind === "name-and-quotes") ??
+    proof.space.find((p) => p.id === id && p.kind === "name-only");
+  if (!slots?.blocked.length || slots.blocked.some((p) => !p.by.length))
+    return false;
+  return proof.observations
+    .slice(1)
+    .some((p) =>
+      p.members.some(
+        (m) =>
+          m.id === id &&
+          m.painted &&
+          m.symbol &&
+          m.hit &&
+          !!m.name &&
+          completeMapName(m.name, full),
+      ),
+    );
+}

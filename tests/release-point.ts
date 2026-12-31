@@ -8,6 +8,7 @@ export type ReleasePoint = {
   screen: { width: number; height: number; foot: number };
   k: number;
   step: number;
+  rested?: boolean;
   kind: string;
   tiles: readonly { kind: string; symbol: boolean; diameter?: number }[];
   exact?: string;
@@ -16,12 +17,19 @@ export type ReleasePoint = {
 };
 
 /** A missing DOM button may result from the remembered point being off screen. */
-export function releasePointState(point: ReleasePoint | undefined, id: string) {
+export function releasePointState(
+  point: ReleasePoint | undefined,
+  id: string,
+  normalMotion = false,
+) {
   if (
     !point ||
     point.id !== id ||
     point.selected !== id ||
-    point.step !== 1 ||
+    (normalMotion ? point.rested !== true : point.step !== 1) ||
+    !Number.isFinite(point.step) ||
+    point.step <= 0 ||
+    point.step > 1 ||
     ![point.at.x, point.at.y, point.local.x, point.local.y, point.k].every(
       Number.isFinite,
     )
@@ -52,5 +60,21 @@ export function reopenedReleasePoint(
     point.tiles.some(
       (t) => t.kind === point.kind && t.symbol && (t.diameter ?? 0) > 0,
     )
+  );
+}
+
+/** The exact visible star may have no name until the user gets closer. */
+export function releaseOpeningStar(
+  point: ReleasePoint | undefined,
+  id: string,
+  name: string,
+) {
+  return (
+    releasePointState(point, id) === "ready" &&
+    (point?.name === name ||
+      (point?.name === undefined &&
+        point?.tiles.some(
+          (t) => t.kind === point.kind && !t.symbol && (t.diameter ?? 0) > 0,
+        ) === true))
   );
 }

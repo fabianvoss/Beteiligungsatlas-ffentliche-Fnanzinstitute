@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   anchorQualification,
+  integerAnchorQualification,
+  type IntegerAnchorQualification,
   type AnchorQualification,
   type AnchorWitness,
 } from "./anchor-proof.ts";
@@ -95,5 +97,105 @@ test("Nur zwei echte, vollständig erhaltene Griffe qualifizieren den falschen t
     const a = make();
     defect(a);
     assert.ok(!anchorQualification(a), defect.toString());
+  }
+});
+
+test("Ein ganzzahliger Griff auf demselben gemalten Stern beweist nur einen echten Rundungsüberlapp", () => {
+  const makeInteger = (): IntegerAnchorQualification => {
+    const original = make();
+    original.actual.initial.roundedCenterHit = "actual-other";
+    original.actual.initial.roundedAnchorHit = "actual-other";
+    const actual = trial("intended", 0.7);
+    actual.initial.roundedCenterHit = "actual-other";
+    return {
+      original,
+      replayed: true,
+      anchor: { x: 10, y: 20 },
+      center: { x: 10.7, y: 20 },
+      radius: 8,
+      actual,
+    };
+  };
+  const exact = makeInteger();
+  assert.ok(!anchorQualification(exact.original));
+  assert.ok(integerAnchorQualification(exact));
+  const defects: Array<(a: IntegerAnchorQualification) => void> = [
+    (a) => {
+      a.replayed = false;
+    },
+    (a) => {
+      a.original.replayed = false;
+    },
+    (a) => {
+      a.original.interpreted.initial.roundedAnchorHit = "intended";
+    },
+    (a) => {
+      a.original.interpreted.frames[0].painted = false;
+    },
+    (a) => {
+      a.original.actual.initial.roundedCenterHit = "intended";
+    },
+    (a) => {
+      a.original.actual.initial.roundedAnchorHit = "third";
+    },
+    (a) => {
+      a.original.actual.initial.centerHit = "actual-other";
+    },
+    (a) => {
+      a.original.actual.frames[0].gap = 100;
+    },
+    (a) => {
+      a.anchor.x += 0.1;
+    },
+    (a) => {
+      a.center.x += 0.1;
+    },
+    (a) => {
+      a.radius = 0.6;
+    },
+    (a) => {
+      a.radius = Infinity;
+    },
+    (a) => {
+      a.actual.initial.painted = false;
+    },
+    (a) => {
+      a.actual.initial.centerHit = "actual-other";
+    },
+    (a) => {
+      a.actual.initial.roundedCenterHit = "third";
+    },
+    (a) => {
+      a.actual.initial.anchorHit = "actual-other";
+    },
+    (a) => {
+      a.actual.initial.roundedAnchorHit = "actual-other";
+    },
+    (a) => {
+      a.actual.frames[0].painted = false;
+    },
+    (a) => {
+      a.actual.frames[0].roundedCenterHit = "actual-other";
+    },
+    (a) => {
+      a.actual.frames[0].anchorHit = "actual-other";
+    },
+    (a) => {
+      a.actual.frames[0].roundedAnchorHit = "actual-other";
+    },
+    (a) => {
+      a.actual.frames[0].gap = 100;
+    },
+    (a) => {
+      a.actual.frames.pop();
+    },
+    (a) => {
+      a.actual.released = false;
+    },
+  ];
+  for (const defect of defects) {
+    const a = makeInteger();
+    defect(a);
+    assert.ok(!integerAnchorQualification(a), defect.toString());
   }
 });

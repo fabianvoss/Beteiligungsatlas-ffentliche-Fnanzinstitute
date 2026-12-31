@@ -124,5 +124,19 @@ export function isolatedSkyComparison<
     )
     .sort((a, b) => b.degree - a.degree);
   const old = eligible.find((s) => s.degree >= 6);
-  return { old, chosen: old ?? (allowFallback ? eligible[0] : undefined) };
+  const chosen = old ?? (allowFallback ? eligible[0] : undefined);
+  // The production star radius saturates, so even a much higher degree need
+  // not yield 1.4 times the *area* of another large hub. Choose a comparable
+  // fixture before inspecting the painted pixels. This is only test selection,
+  // never a computed substitute for actual brightness.
+  const radius = (degree: number) => Math.min(14, 3 + 1.3 * Math.sqrt(degree));
+  const enoughContrast = (s: T) =>
+    (radius(largestDegree) / radius(s.degree)) ** 2 >= 1.4;
+  const comparable = eligible.find((s) => s.degree >= 6 && enoughContrast(s));
+  return {
+    old,
+    chosen,
+    contrast:
+      comparable ?? (allowFallback ? eligible.find(enoughContrast) : undefined),
+  };
 }
