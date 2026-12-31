@@ -2,7 +2,7 @@ import { hubDegree } from "../src/sizes.ts";
 import type { Star } from "../src/stars.ts";
 
 const mean = (stars: readonly Star[], hub: boolean) => {
-  const members = stars.filter((s) => (s.degree >= hubDegree) === hub);
+  const members = stars.filter((s) => s.degree >= hubDegree === hub);
   return members.reduce((sum, s) => sum + s.size, 0) / members.length;
 };
 
@@ -24,12 +24,15 @@ export function crowdedEarlyGrowth(
     constrained: s.size,
     roomy: roomyById.get(s.id)?.size,
   }));
-  const same = actual.length === roomier.length &&
+  const same =
+    actual.length === roomier.length &&
     roomyById.size === actual.length &&
     new Set(actual.map((s) => s.id)).size === actual.length &&
     actual.every((s, i) => {
       const t = roomier[i];
-      return s.id === t?.id && s.degree === t.degree && s.x === t.x && s.y === t.y;
+      return (
+        s.id === t?.id && s.degree === t.degree && s.x === t.x && s.y === t.y
+      );
     });
   const constrainedHub = mean(actual, true);
   const constrainedOther = mean(actual, false);
@@ -39,14 +42,19 @@ export function crowdedEarlyGrowth(
     qualifies:
       actual.length > actualStock &&
       same &&
-      Number.isFinite(fit) && Number.isFinite(roomyFit) && fit > 0 && roomyFit > fit &&
+      Number.isFinite(fit) &&
+      Number.isFinite(roomyFit) &&
+      fit > 0 &&
+      roomyFit > fit &&
       low.length > 0 &&
       actual.some((s) => s.degree >= hubDegree && s.size > 10) &&
       constrainedHub > constrainedOther &&
       constrainedOther < 1 &&
       roomyHub > 10 &&
       roomyOther < 1 &&
-      recovered.every((p) => p.roomy !== undefined && p.roomy > 10 && p.roomy > p.constrained),
+      recovered.every(
+        (p) => p.roomy !== undefined && p.roomy > 10 && p.roomy > p.constrained,
+      ),
     constrainedHub,
     constrainedOther,
     roomyHub,
