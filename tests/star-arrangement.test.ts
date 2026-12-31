@@ -102,3 +102,21 @@ test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Bo
   assert.ok(above);
   assert.ok(above.heading.at.y + top - 7 >= 2);
 });
+
+test("In der Sternwolke bleibt der Bund getrennt von den 16 Ländern", () => {
+  const owners = [
+    one("Bund", true, "Bund", 80),
+    ...Array.from({ length: 16 }, (_, i) =>
+      one("Land-" + i, true, "Länder", 1.25),
+    ),
+    ...members.filter((m) => !m.owner),
+  ];
+  const narrow: Screen = { ...screen, height: 300 };
+  const layout = check(owners, narrow, measure);
+  assert.equal(layout.opens.get("Bund")?.name, 1);
+  assert.equal(layout.at.size, owners.length);
+  const countries = layout.clouds.find((cloud) => cloud.sort === "Länder");
+  assert.ok(countries);
+  assert.ok(countries.members.every((id) => id.startsWith("Land-")));
+  assert.deepEqual(layout, arrange(owners.reverse(), narrow, measure));
+});

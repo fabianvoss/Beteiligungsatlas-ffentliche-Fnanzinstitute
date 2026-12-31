@@ -63,6 +63,18 @@ export function partialExample() {
   return data;
 }
 
+export function bundExample() {
+  const data = structuredClone(example);
+  data.institutions.push({
+    ...institution("bund", "Bund"),
+    short: "Bund",
+    name: "Bundesrepublik Deutschland",
+  });
+  const holding = data.relationships.find((r) => r.id === "Holding-Bank A")!;
+  Object.assign(holding, stake("bund", "Bank A", "30000"));
+  return data;
+}
+
 /** Percentages with two decimals become published quotes, "a/b" becomes an exact amount of b. */
 export type Stake = [source: string, target: string, share: string | null];
 export function snapshotOf(
