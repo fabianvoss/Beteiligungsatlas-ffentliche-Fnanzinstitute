@@ -102,3 +102,39 @@ test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Bo
   assert.ok(above);
   assert.ok(above.heading.at.y + top - 7 >= 2);
 });
+
+test("Sternwolken bilden runde Umrisse ohne waagerechtes oder senkrechtes Karomuster", () => {
+  for (const size of screens) {
+    const plan = arrange(members, size, measure);
+    const cloud = plan.clouds.find(({ sort }) => sort === "Weitere Kommunen")!;
+    const stars = cloud.members.map((id) => plan.at.get(id)!);
+    const left = Math.min(...stars.map(({ x }) => x));
+    const right = Math.max(...stars.map(({ x }) => x));
+    const top = Math.min(...stars.map(({ y }) => y));
+    const bottom = Math.max(...stars.map(({ y }) => y));
+    const corners = stars.filter(
+      ({ x, y }) =>
+        Math.abs((x - left) / (right - left) - 0.5) > 0.34 &&
+        Math.abs((y - top) / (bottom - top) - 0.5) > 0.34,
+    );
+    assert.ok(corners.length < stars.length * 0.07, "abgerundeter Wolkenrand");
+    const aligned = stars.filter((point) => {
+      const nearest = stars
+        .filter((other) => other !== point)
+        .reduce((a, b) =>
+          Math.hypot(a.x - point.x, a.y - point.y) <
+          Math.hypot(b.x - point.x, b.y - point.y)
+            ? a
+            : b,
+        );
+      return (
+        Math.min(Math.abs(point.x - nearest.x), Math.abs(point.y - nearest.y)) <
+        1
+      );
+    });
+    assert.ok(
+      aligned.length < stars.length * 0.35,
+      "keine regelmäßigen Zeilen oder Spalten",
+    );
+  }
+});

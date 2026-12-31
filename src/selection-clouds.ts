@@ -48,13 +48,14 @@ export function denseArrangement(
     });
     return sum + diameter * diameter + Math.min(...areas);
   }, diameter * diameter);
+  // Additional empty area on the other side of the focus does not
+  // repair substantial overlap between circles on the crowded side.
+  // Only switch if the measured arrangement actually has hidden names.
+  const crowdedSymbols = gap < (2 * diameter) / 3;
   if (
-    minimumArea <= screen.width * (screen.height - screen.foot) ||
-    // A center inside another own symbol's radius is a harder opening
-    // capacity failure than an overlap of their outer margins. In that case
-    // a name repair at the old near zoom cannot make both opening symbols
-    // simultaneously usable. Otherwise retain the established near-cap gate.
-    (gap >= diameter / 2 && !oldNearExhausted())
+    !crowdedSymbols &&
+    (minimumArea <= screen.width * (screen.height - screen.foot) ||
+      !oldNearExhausted())
   )
     return;
   try {

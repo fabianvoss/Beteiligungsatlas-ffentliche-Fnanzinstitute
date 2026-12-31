@@ -1,9 +1,10 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
-import type { Member, Sort } from "./circle.ts";
+import { sorts, type Member, type Sort } from "./circle.ts";
+import { shapeClouds } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
-import type { Point } from "./point.ts";
+import type { Point, Rect } from "./point.ts";
 import { halfSymbol } from "./sizes.ts";
 
 export type Arrangement = Readonly<{
@@ -250,19 +251,18 @@ export function arrange(
       add([item]);
     for (const g of priority.filter((g) => g.items.length > 3)) add(g.items);
   }
-  // Give the clouds more air whenever that needs no demotion of an opening name.
-  if (shown.size < all.length)
-    for (const pitch of [10, 12, 14, 16, 18, 20]) {
-      const larger = attempt(pitch);
-      if (!larger) break;
-      planned = larger;
-    }
   const { up, down } = planned;
   const spare = height - topFocus - bottomFocus - up.height - down.height;
+  const starCount = (plan: Plan) =>
+    plan.rows.flat().reduce((n, group) => n + group.stars.length, 0);
+  const upperStars = starCount(up);
+  const lowerStars = starCount(down);
   const extra =
-    up.height + down.height
-      ? (spare * up.height) / (up.height + down.height)
-      : spare / 2;
+    upperStars + lowerStars
+      ? (spare * upperStars) / (upperStars + lowerStars)
+      : up.height + down.height
+        ? (spare * up.height) / (up.height + down.height)
+        : spare / 2;
   let top = topFocus + up.height + extra;
   const at = new Map<string, Point>();
   const clouds: Arrangement["clouds"][number][] = [];
@@ -294,6 +294,41 @@ export function arrange(
   };
   put(up, -topFocus - up.height, true);
   put(down, bottomFocus, false);
+  const fixed: Rect[] = [];
+  for (const item of all) {
+    if (!shown.has(item.member.id)) continue;
+    const point = at.get(item.member.id)!;
+    fixed.push({
+      left: point.x - item.width / 2 + padding,
+      right: point.x + item.width / 2 - padding,
+      top: point.y - radius,
+      bottom: point.y + item.height - radius - 2 * padding,
+    });
+  }
+  for (const {
+    heading: { text, at: point },
+  } of clouds) {
+    const half = measure.row({ text }) / 2 + 2;
+    fixed.push({
+      left: point.x - half,
+      right: point.x + half,
+      top: point.y - 7,
+      bottom: point.y + 7,
+    });
+  }
+  for (const above of [true, false]) {
+    const sideClouds = clouds
+      .filter((cloud) => cloud.above === above)
+      .sort((a, b) => sorts.indexOf(a.sort) - sorts.indexOf(b.sort));
+    const shape = shapeClouds(
+      sideClouds,
+      screen.width,
+      above ? top : height - top,
+      above,
+      fixed,
+    );
+    if (shape) for (const [id, point] of shape) at.set(id, point);
+  }
   // The opening camera may use spare room on the other side of a cloud.
   // Keep the established 12px institution-center rim without changing any
   // relative member/heading position or the measured reveal thresholds.

@@ -9,7 +9,7 @@ import {
   type Frame,
   type Item,
 } from "./frame.ts";
-import { cloudStarRadius } from "./cloud-render.ts";
+import { cloudGlows, cloudStarRadius } from "./cloud-render.ts";
 import { figureFont, lineHeight, nameFont, rowBox } from "./lettering.ts";
 import type { Line } from "./lines.ts";
 import {
@@ -160,6 +160,7 @@ export class Painter {
       return fading;
     }
     this.haze(frame, sprites);
+    this.cloudHaze(frame, sprites);
     // The net fades out at the top and bottom, as it goes on beyond.
     below.globalCompositeOperation = "destination-out";
     below.globalAlpha = 1;
@@ -203,6 +204,40 @@ export class Painter {
       const r = cloud.r * camera.k;
       below.globalAlpha = cloud.alpha * haze;
       below.drawImage(clouds[cloud.warm ? 1 : 0], x - r, y - r, 2 * r, 2 * r);
+    }
+  }
+
+  /** The colored outline follows the cloud and fades into the near map. */
+  private cloudHaze(frame: Frame, sprites: Sprites) {
+    const active = chosen(frame);
+    if (!active?.clouds) return;
+    const { below } = this;
+    const { camera, morph, positions, institutions, screen } = frame;
+    const zoom = camera.k / active.k0;
+    const alpha = morph * morph * (1 - smooth((zoom - 1.4) / 2.6));
+    if (alpha <= 0.01) return;
+    const focus = positions.get(active.id)!;
+    below.globalCompositeOperation = "destination-over";
+    below.globalAlpha = alpha;
+    for (const { id, at, rx, ry } of cloudGlows(active.clouds)) {
+      const x = focus.x + at.x * zoom;
+      const y = focus.y + at.y * zoom;
+      const w = rx * zoom;
+      const h = ry * zoom;
+      if (
+        x + w < 0 ||
+        x - w > screen.width ||
+        y + h < 0 ||
+        y - h > screen.height
+      )
+        continue;
+      below.drawImage(
+        sprites.glows.get(institutions.get(id)!.kind)!,
+        x - w,
+        y - h,
+        2 * w,
+        2 * h,
+      );
     }
   }
 
@@ -251,7 +286,7 @@ export class Painter {
     for (const heading of headings ?? []) {
       const { x, y } = center(heading);
       ctx.globalAlpha = heading.alpha;
-      write(heading.text, x, y, "#c5d0ed");
+      write(heading.text, x, y, heading.color ?? "#c5d0ed");
     }
     if (headings?.length) ctx.globalAlpha = 1;
   }
@@ -290,7 +325,11 @@ export class Painter {
         (1 + 0.5 * lit);
       const r =
         own && !isFocus
-          ? mix(star, active.clouds?.opens.has(id) ? cloudStarRadius : 7, morph)
+          ? mix(
+              star,
+              active.clouds?.opens.has(id) ? cloudStarRadius(id) : 7,
+              morph,
+            )
           : star;
       const light = sprites.stars.get(kind)!;
       // The less connected shine less from afar.
@@ -395,8 +434,11 @@ export class Painter {
     }
     if (among > 12) alphas.among = 0.2;
     ctx.lineWidth = 1;
+    const cloud = active?.clouds
+      ? morph * (1 - smooth((camera.k / active.k0 - 1) / 2))
+      : 0;
     for (const { role, line, path } of paths.values()) {
-      ctx.globalAlpha = alphas[role];
+      ctx.globalAlpha = alphas[role] * mix(1, 0.1, cloud);
       ctx.strokeStyle = relationshipColors[line.kind];
       ctx.stroke(path);
     }
@@ -458,7 +500,7 @@ export class Painter {
             ? large / 2 + 5
             : cloudOther
               ? Math.max(
-                  cloudStarRadius,
+                  cloudStarRadius(line.target),
                   (this.seen.get(line.target)?.size ?? 0) / 2,
                 )
               : small / 2) + 2,

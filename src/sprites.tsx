@@ -12,6 +12,7 @@ const middle = size / 2;
 export type Sprites = {
   symbols: Map<Kind, HTMLCanvasElement>;
   stars: Map<Kind, HTMLCanvasElement>;
+  glows: Map<Kind, HTMLCanvasElement>;
   /** A cool one and a warm one. */
   clouds: HTMLCanvasElement[];
 };
@@ -44,6 +45,13 @@ const star = (color: string) =>
     [0.2, "white"],
     [0.36, color + "c0"],
     [0.62, color + "30"],
+    [1, color + "00"],
+  ])[0];
+
+const groupGlow = (color: string) =>
+  light([
+    [0, color + "38"],
+    [0.5, color + "16"],
     [1, color + "00"],
   ])[0];
 
@@ -96,6 +104,9 @@ export const loadSprites = () =>
     (symbols) => ({
       symbols: new Map(kinds.map((kind, i) => [kind, symbols[i]])),
       stars: new Map(kinds.map((kind) => [kind, star(categories[kind].color)])),
+      glows: new Map(
+        kinds.map((kind) => [kind, groupGlow(categories[kind].color)]),
+      ),
       clouds: ["122, 146, 255", "255, 208, 160"].map(cloud),
     }),
   ));
