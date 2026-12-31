@@ -280,7 +280,7 @@ test.beforeEach(async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
     !process.env.ATLAS_URL &&
-      info.title.includes("herausgezoomt und anderswo heran")
+      (info.title.includes("herausgezoomt und anderswo heran") || info.title.includes("Anderswo heran, wieder heraus"))
       ? await releaseNativeUrl()
       : url,
   );
@@ -381,8 +381,38 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
       await steps(page, "in", 1, place);
       await isLeft(page);
       await steps(page, "out", 2);
-      const there = await selection(page, source());
-      await steps(page, "in", 6, there);
+      const id = institutionId(atlas, source());
+      const evidence = async () => page.evaluate((id) => window.releasePoint(id), id) as Promise<{id:string; at:Point; exact?:{institution?:string}; rounded?:{institution?:string}; tiles:{kind:string;symbol:boolean}[]; kind:string; visible:boolean; k:number}>;
+      const raw = (await places(page)).get(source());
+      let observed = await evidence();
+      console.log("RELEASE_MISSING_RAW", JSON.stringify({source:source(), raw, observed}));
+      const ready = (p: Awaited<ReturnType<typeof evidence>>) => p.visible && p.tiles.some(tile => tile.kind === p.kind) && p.exact?.institution === id && p.rounded?.institution === id;
+      const journey = [observed];
+      for(let i=0;!ready(observed)&&i<7;i++){
+        await steps(page,"out",1);
+        await isLeft(page);
+        observed=await evidence();
+        journey.push(observed);
+      }
+      console.log("RELEASE_VISIBILITY_JOURNEY",JSON.stringify(journey));
+      const there = observed.at;
+      if (!raw) {
+        expect(observed.visible).toBe(true);
+        expect(observed.tiles.some(tile => tile.kind === observed.kind)).toBe(true);
+        expect(observed.exact?.institution).toBe(id);
+        expect(observed.rounded?.institution).toBe(id);
+      }
+      expect(await net(page).evaluate((el,at) => {
+        const room = Math.min(at.x,innerWidth-at.x)-2;
+        const start = Math.min(100,room/1.25);
+        return [0,-start,start,-start*1.25,start*1.25].every(dx => el.contains(document.elementFromPoint(at.x+dx,at.y)));
+      },there)).toBe(true);
+      const trace = [];
+      for(let i=0;i<6+journey.length-1;i++) {
+        await steps(page, "in", 1, there);
+        trace.push(await evidence());
+      }
+      console.log("RELEASE_RETURN_TRACE", JSON.stringify(trace));
       await isOpen(page);
     });
 
