@@ -16,6 +16,8 @@ import { crosses, square, type Point, type Rect } from "./point.ts";
 import { neighborsOf } from "./sky.ts";
 import { halfSymbol, roomUnder, symbolSizes, wayPointRoom } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
+import { denseArrangement } from "./selection-clouds.ts";
+import type { Arrangement } from "./star-arrangement.ts";
 import {
   layoutCompactWay,
   layoutWay,
@@ -68,6 +70,8 @@ export type Selection = Readonly<{
   /** The lines that shine: those of the way, or else its own. */
   lines: readonly Line[];
   way?: Way;
+  /** The measured opening of a dense group, never of a way. */
+  clouds?: Arrangement;
   /** The lines to each neighbor that carry a figure. */
   figures: ReadonlyMap<string, readonly Line[]>;
   /** Where each institution stands around it, in pixels at zoom 1. */
@@ -87,6 +91,16 @@ export type Selection = Readonly<{
 type Places = Map<string, Point>;
 type Figures = Selection["figures"];
 
+function figuresOf(id: string, lines: readonly Line[]): Figures {
+  const figures = new Map<string, Line[]>();
+  for (const line of lines) {
+    if (!line.value) continue;
+    const other = line.source === id ? line.target : line.source;
+    figures.set(other, [...(figures.get(other) ?? []), line]);
+  }
+  return figures;
+}
+
 /** Arranges the net around whatever is chosen. */
 export class Nets {
   private graph: Graph;
@@ -99,6 +113,7 @@ export class Nets {
     /** The neighbors alone. */
     circle: Places;
     net: Places;
+    clouds?: Arrangement;
   };
   /** Every way that was arranged, by all that its arrangement depends on. */
   private ways = new Map<string, WayLayout>();
@@ -124,15 +139,28 @@ export class Nets {
     sky: OpenSky,
     screen: Screen,
     compact?: ReadonlySet<string>,
+    /** Same-focus note-only reflow: a former ordinary circle need not move
+     * unless the newly measured arrangement really needs clouds. */
+    retainOrdinary?: Selection,
   ): Selection {
+    const previousCache = this.last;
     const { id, own, way: steps, destination } = chosen;
     const members = membersOf(this.graph, id, own);
-    const { circle, net: around } = this.netOf(chosen, recorded, sky, screen);
+    const {
+      circle,
+      net: around,
+      clouds: arrangement,
+    } = this.netOf(chosen, recorded, sky, screen);
     const opens = sky.fit * sky.zooms.opens;
     const found =
       steps &&
       this.wayFrom(id, steps, around, recorded, screen, destination, compact);
     const net = found?.net ?? around;
+    const clouds = steps ? undefined : arrangement;
+    if (retainOrdinary && !retainOrdinary.clouds && !clouds && !steps) {
+      this.last = previousCache;
+      return retainOrdinary;
+    }
     const k0 = opens / (found?.zoom ?? 1);
     const at = sky.places.get(id)!;
     const extent = { ...sky.spread };
@@ -142,17 +170,13 @@ export class Nets {
       extent.top = Math.min(extent.top, at.y + p.y / k0);
       extent.bottom = Math.max(extent.bottom, at.y + p.y / k0);
     }
-    const figures = new Map<string, Line[]>();
-    for (const line of steps ? [] : own) {
-      if (!line.value) continue;
-      const other = line.source === id ? line.target : line.source;
-      figures.set(other, [...(figures.get(other) ?? []), line]);
-    }
+    const figures = figuresOf(id, steps ? [] : own);
     return {
       id,
       own,
       lines: steps ?? own,
       way: found?.way,
+      ...(clouds && { clouds }),
       members:
         found?.members ?? new Map(members.map((m) => [m.id, m.share ?? -1])),
       figures,
@@ -162,7 +186,12 @@ export class Nets {
       opens,
       roomy: steps
         ? (found?.way.compact?.detailAt ?? 1)
-        : this.roomFor(id, circle, figures, screen),
+        : clouds
+          ? Math.max(
+              this.roomFor(id, circle, figures, screen),
+              ...[...clouds.opens.values()].map(({ name }) => name),
+            )
+          : this.roomFor(id, circle, figures, screen),
       sides: this.freeSides(id, circle, screen),
     };
   }
@@ -172,29 +201,65 @@ export class Nets {
     { id, own, foot, way, left }: Chosen,
     recorded: readonly Line[],
     sky: OpenSky,
-    { width, height }: Screen,
+    screen: Screen,
   ) {
+    const { width, height } = screen;
     const key = [width, height, id, wording(own)].join(" ");
     // An open way stands in the same net that it was opened from, even if that
     // had more or less room above its note. So the key doesn't tell the note.
     // A net laid out after leaving did not have that note, however.
-    if (way && !left && this.last?.key === key && !this.last.left)
+    if (
+      way &&
+      !left &&
+      this.last?.key === key &&
+      !this.last.left &&
+      !this.last.clouds
+    )
       if (this.last.recorded === recorded) return this.last;
     const { institutions } = this.graph;
     const members = membersOf(this.graph, id, own);
     const space = room(width, height - foot, members.length);
-    const circle = split(members, space);
+    const old = split(members, space);
+    const clouds = !way
+      ? denseArrangement(
+          id,
+          members,
+          own,
+          old,
+          { ...screen, foot },
+          this.measure,
+          () => this.roomFor(id, old, figuresOf(id, own), screen) >= 12,
+        )
+      : undefined;
+    const circle = clouds ? new Map(clouds.at) : old;
+    // The surrounding sky must stand outside the whole measured cloud, not
+    // only outside the old ellipse. The chosen neighbors themselves stay pinned.
+    const outside = clouds
+      ? {
+          ...space,
+          a:
+            Math.max(
+              space.a,
+              ...[...circle.values()].map((p) => Math.abs(p.x)),
+            ) * Math.SQRT2,
+          b:
+            Math.max(
+              space.b,
+              ...[...circle.values()].map((p) => Math.abs(p.y)),
+            ) * Math.SQRT2,
+        }
+      : space;
     const net = surroundingNet(
       institutions.map((n) => n.id),
       // Who leads to whom now, filters considered.
       neighborsOf({ institutions, relationships: recorded }),
       id,
       circle,
-      space,
+      outside,
       sky.origins,
       (id) => extentOf(id, sky, this.measure),
     );
-    return (this.last = { key, recorded, left: !!left, circle, net });
+    return (this.last = { key, recorded, left: !!left, circle, net, clouds });
   }
 
   /** The way in its order. Who stands where it leads makes room for it. */

@@ -13,7 +13,19 @@ import { atlas } from "../src/model.ts";
 import { center, holds, type Point } from "../src/point.ts";
 import { boxOf, direction, separate, sky } from "../src/sky.ts";
 import { recordedLines, touches, type Line } from "../src/surroundings.ts";
-import { hintAt, hit, sceneOf, type Tappable } from "../src/touch.ts";
+import {
+  cloudRelationFigures,
+  cloudRelationFiguresReference,
+  CloudTapProbes,
+  sceneReference,
+  hintAt,
+  hit,
+  hitReference,
+  sceneOf,
+  type Tappable,
+} from "../src/touch.ts";
+
+import { visibleStrokeLength } from "../src/texts.ts";
 
 const width = 400,
   height = 600;
@@ -507,5 +519,459 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
   assert.equal(
     compactWayFits(example([80, 300], true, line("a", "c", "50 %")), measure),
     false,
+  );
+});
+
+test("Sternwolken: eine lange Linie hat erst am eröffneten Stern einen echten robusten Nah-Treffraum", () => {
+  const edge = line("focus", "n");
+  const ordinary = chosenOf("focus", { own: [edge] });
+  const clouds = {
+    at: new Map([["n", { x: 300, y: -100 }]]),
+    middle: { x: 0, y: 0 },
+    clouds: [],
+    opens: new Map([["n", { sign: 4, name: 5 }]]),
+  };
+  const selection = { ...ordinary, clouds };
+  const base = frame(
+    { focus: [-6000, 300], n: [300, 300] },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      screen: { width, height, foot: 28, narrow: true },
+      open: [{ line: edge, own: true }],
+      shown: { recorded: [edge], own: [edge] },
+    },
+  );
+  const point = base.items.find((i) => i.id === "n")!;
+  assert.equal(sceneOf(base).lines.length, 0);
+  // A real physical stroke remains hit-tested; withholding the invisible
+  // keyboard/touch affordance does not silently remove competing geometry.
+  assert.equal(told(hit(base, { x: 200, y: 300 })), edge);
+  const close = {
+    ...base,
+    camera: { x: 0, y: 0, k: 25 },
+    symbols: new Set([point]),
+  };
+  const target = sceneOf(close).lines.find((l) => l.line === edge);
+  assert.ok(
+    target,
+    "Die sichtbaren letzten Pixel sind nicht die letzten sieben Prozent der langen Linie",
+  );
+  const p = center(target.box);
+  assert.equal(told(hit(close, p)), edge);
+  for (let x = -1; x <= 1; x++)
+    for (let y = -1; y <= 1; y++)
+      assert.equal(told(hit(close, { x: p.x + x, y: p.y + y })), edge);
+  for (let dx = -7; dx <= 7; dx++)
+    assert.equal(told(hit(close, { x: p.x + dx, y: p.y })), edge);
+  assert.equal(
+    sceneOf({ ...close, selection: ordinary }).lines.length,
+    0,
+    "Gewöhnliche Wege/Netze bleiben unverändert",
+  );
+});
+
+test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn erst ohne eigenen robusten Strich", () => {
+  const long = line("focus", "b"),
+    short = line("focus", "a"),
+    own = [long, short];
+  const normal = chosenOf("focus", { own });
+  const selection = {
+    ...normal,
+    clouds: {
+      at: new Map([
+        ["a", { x: 200, y: 300 }],
+        ["b", { x: 300, y: 300 }],
+      ]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map([
+        ["a", { sign: 4, name: 5 }],
+        ["b", { sign: 4, name: 5 }],
+      ]),
+    },
+  };
+  const base = frame(
+    { focus: [-6000, 300], a: [200, 300], b: [300, 300] },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      camera: { x: 0, y: 0, k: 25 },
+      open: own.map((line) => ({ line, own: true })),
+      shown: { recorded: own, own },
+      labels: { a: label(160, 318), b: label(260, 318) },
+    },
+  );
+  const close = {
+    ...base,
+    symbols: new Set(base.items.filter((i) => i.id !== "focus")),
+  };
+  assert.ok(sceneOf(close).lines.some((l) => l.line === long));
+  assert.ok(!sceneOf(close).lines.some((l) => l.line === short));
+  const measure = {
+    block: () => ({ lines: ["Name"], rows: [], width: 80, height: 14 }),
+    row: ({ text }: { text: string }) => text.length * 6,
+  };
+  const figures = cloudRelationFigures(close, measure);
+  assert.deepEqual(figures, cloudRelationFiguresReference(close, measure));
+  assert.deepEqual(
+    figures.map((f) => [f.line.id, f.text, f.marker]),
+    [[short.id, short.kind, true]],
+  );
+  const after = { ...close, figures };
+  const marker = sceneOf(after).lines.find((l) => l.line === short)!;
+  assert.equal(marker.marker, short.kind);
+  for (const p of [
+    { x: 200, y: 300 },
+    { x: 300, y: 300 },
+  ])
+    assert.deepEqual(hit(after, p), hit(close, p));
+  assert.equal(told(hit(after, center(marker.box))), short);
+  assert.ok(sceneOf(after).lines.some((l) => l.line === long));
+  assert.deepEqual(cloudRelationFigures(after, measure), []);
+  assert.deepEqual(
+    cloudRelationFigures({ ...close, selection: normal }, measure),
+    [],
+  );
+});
+
+test("Mehrere echte Ausstanzungen dürfen zusammen keinen ganzen vorher sichtbaren Strich verdecken", () => {
+  const edge = {
+    line: line("a", "b"),
+    own: true,
+    from: { x: -10, y: 100 },
+    to: { x: 110, y: 100 },
+  };
+  const view = { left: 0, right: 100, top: 0, bottom: 200 };
+  const name = { left: 40, right: 60, top: 90, bottom: 110 };
+  const first = { left: -5, right: 40, top: 90, bottom: 110 },
+    second = { left: 60, right: 105, top: 90, bottom: 110 };
+  assert.ok(Math.abs(visibleStrokeLength(edge, view, [name]) - 80) < 1e-6);
+  assert.ok(
+    Math.abs(visibleStrokeLength(edge, view, [name, first]) - 40) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(visibleStrokeLength(edge, view, [name, second]) - 40) < 1e-6,
+  );
+  assert.ok(visibleStrokeLength(edge, view, [name, first, second]) < 1e-6);
+});
+
+test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt dieselbe geordnete Antwort", () => {
+  const edges = [
+    line("focus", "a"),
+    line("focus", "b", "5,0 %"),
+    line("focus", "c"),
+    line("d", "e"),
+    line("e", "f"),
+    line("focus", "a", "2,0 %"),
+  ];
+  const own = edges.filter((l) => touches(l, "focus"));
+  const selection = {
+    ...chosenOf("focus", { own }),
+    clouds: {
+      at: new Map([
+        ["a", { x: 2, y: 100 }],
+        ["b", { x: 100, y: 2 }],
+        ["c", { x: 300, y: -100 }],
+      ]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map(["a", "b", "c"].map((id) => [id, { sign: 1, name: 1 }])),
+    },
+  };
+  const baseline = frame(
+    {
+      focus: [200, 300],
+      a: [64, 96],
+      b: [96, 64],
+      c: [350, 500],
+      d: [-100, 480],
+      e: [500, 480],
+      f: [500, 520],
+    },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      screen: { width, height, foot: 28, narrow: true },
+      open: edges.map((l) => ({ line: l, own: own.includes(l) })),
+      shown: { recorded: edges, own },
+      labels: { a: label(44, 110, [edges[5]]), b: label(75, 84, [edges[1]]) },
+      figures: [
+        {
+          ...label(180, 340),
+          text: "Mitgliedschaft",
+          line: edges[2],
+          marker: true,
+        },
+      ],
+      headings: [
+        {
+          left: 135,
+          right: 260,
+          top: 200,
+          bottom: 214,
+          text: "3 Gemeinden",
+          alpha: 1,
+        },
+      ],
+    },
+  );
+  // Dense fractional and boundary samples, including all cell borders,
+  // overlapping institution radii, equal competing rays, labels and rows,
+  // visible figures/headings and the unindexed fallback beyond the screen.
+  for (let y = -2; y <= height + 2; y += 2)
+    for (let x = -2; x <= width + 2; x += 2) {
+      for (const delta of [0, 0.5]) {
+        const p = { x: x + delta, y: y + delta };
+        assert.deepEqual(
+          hit(baseline, p),
+          hitReference(baseline, p),
+          JSON.stringify(p),
+        );
+      }
+    }
+  for (const p of [
+    { x: 64, y: 128 },
+    { x: 96, y: 64 },
+    { x: 200, y: 300 },
+    { x: 320, y: 480 },
+    { x: 400, y: 600 },
+    { x: 1e10, y: 1e10 },
+  ])
+    assert.deepEqual(hit(baseline, p), hitReference(baseline, p));
+});
+
+test("Sternwolke: benachbarte Linien behalten über den Zellrand hinweg ihre genauen Tippflächen", () => {
+  const edges = [line("a", "b"), line("c", "d")];
+  const selection = chosenOf("focus");
+  const ordinary = frame(
+    {
+      focus: [200, 200],
+      a: [100, 319],
+      b: [140, 319],
+      c: [100, 327],
+      d: [140, 327],
+    },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      open: edges.map((line) => ({ line, own: false })),
+    },
+  );
+  const cloud = {
+    ...ordinary,
+    selection: {
+      ...selection,
+      clouds: {
+        at: new Map(),
+        middle: { x: 200, y: 200 },
+        clouds: [],
+        opens: new Map(),
+      },
+    },
+  };
+  // Only the midpoint is exactly 20 px from both ends. The other
+  // line lies 8 px away, leaving a half-width of 6 rather than 12.
+  const actual = sceneOf(cloud).lines;
+  assert.deepEqual(actual, sceneOf(ordinary).lines);
+  assert.deepEqual(
+    actual.map(({ box }) => box.right - box.left),
+    [12, 12],
+  );
+  for (const target of actual)
+    assert.equal(told(hitReference(cloud, center(target.box))), target.line);
+});
+
+test("Exakte Wolken-Stichproben: jede neue echte Markerfläche lässt die ungecachte Szene unverändert maßgeblich", () => {
+  // A deterministic dense collection of crossing background rays and a
+  // named cloud endpoint. Compare complete scenes, not just target counts.
+  let seed = 12027;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  const measure = {
+    block: () => ({ lines: ["Name"], rows: [], width: 80, height: 14 }),
+    row: ({ text }: { text: string }) => text.length * 6,
+  };
+  for (let turn = 0; turn < 20; turn++) {
+    const own = [line("focus", "a"), line("focus", "b")];
+    const background: Line[] = [
+      line("c", "d"),
+      { ...line("e", "f"), style: "computed" },
+      { ...line("c", "f"), style: "unproven" },
+      line("d", "e"),
+      line("f", "b"),
+    ];
+    const all = [...own, ...background];
+    const selection = {
+      ...chosenOf("focus", { own }),
+      clouds: {
+        at: new Map([
+          ["a", { x: 100, y: 100 }],
+          ["b", { x: 250, y: 200 }],
+        ]),
+        middle: { x: 0, y: 0 },
+        clouds: [],
+        opens: new Map([
+          ["a", { sign: 1, name: 1 }],
+          ["b", { sign: 1, name: 1 }],
+        ]),
+      },
+    };
+    const noise = () => Math.round(random() * 24) - 12 + 0.125;
+    const original = frame(
+      {
+        focus: [200, 150],
+        a: [100, 100],
+        b: [260, 180],
+        c: [-100, 300 + noise()],
+        d: [500, 300 + noise()],
+        e: [70, 500 + noise()],
+        f: [390, 200 + noise()],
+      },
+      {
+        active: true,
+        morph: 1,
+        selection,
+        camera: { x: 0, y: 0, k: 25 },
+        open: all.map((l) => ({ line: l, own: own.includes(l) })),
+        shown: { recorded: all, own },
+        labels: { a: label(70, 120), b: label(220, 200) },
+      },
+    );
+    const base = {
+      ...original,
+      symbols: new Set(
+        original.items.filter(
+          (i) => i.id === "a" || i.id === "b" || i.id === "focus",
+        ),
+      ),
+    };
+    const originalScene = sceneReference(base);
+    // Cold and repeat real marker allocator, with independent no-sample path.
+    assert.deepEqual(
+      cloudRelationFigures(base, measure),
+      cloudRelationFiguresReference(base, measure),
+    );
+    const memo = new CloudTapProbes(base);
+    assert.deepEqual(sceneOf(base), originalScene);
+    const chosen = originalScene.lines.find((t) => !t.own && !t.figure);
+    assert.ok(chosen, "background target needed");
+    const p = center(chosen.box);
+    const mask = {
+      left: p.x,
+      right: p.x + 24,
+      top: p.y - 5,
+      bottom: p.y + 5,
+      text: "right at a sample boundary",
+      line: own[0],
+      marker: true as const,
+    };
+    const initial = hitReference(base, p);
+    assert.equal(told(initial), chosen.line);
+    const edgeVariant = memo.variant([mask]);
+    assert.equal(told(hitReference(edgeVariant, p)), mask.line);
+    assert.deepEqual(sceneOf(edgeVariant), sceneReference(edgeVariant));
+    // Both randomized overlap/marker choices and a return to the exact base
+    // must recheck the ordered distance to all selected target centers.
+    for (let n = 0; n < 6; n++) {
+      const proposed = Array.from({ length: n % 3 }, (_, i) => {
+        const x = 60 + random() * 260,
+          y = 140 + random() * 350;
+        return {
+          left: x,
+          right: x + 15 + random() * 70,
+          top: y,
+          bottom: y + 14,
+          text: "Marker " + i,
+          line: all[(n + i) % all.length],
+          marker: true as const,
+        };
+      });
+      if (n === 4) proposed.push(mask);
+      const variant = memo.variant(proposed);
+      const actual = sceneOf(variant);
+      assert.deepEqual(actual, sceneReference(variant), `${turn}/${n}`);
+      for (const t of actual.lines) {
+        const c = center(t.box);
+        for (const q of [
+          c,
+          { x: Math.round(c.x), y: Math.round(c.y) },
+          { x: c.x - 1, y: c.y + 1 },
+          { x: c.x + 1, y: c.y - 1 },
+        ])
+          assert.deepEqual(hit(variant, q), hitReference(variant, q));
+      }
+    }
+    // A changed pose is a different immutable frame, never a variant
+    // merely because endpoints/line IDs happened to be similar.
+    const shifted = {
+      ...base,
+      camera: { ...base.camera, x: base.camera.x + 1 },
+      open: base.open.map((o) => ({
+        ...o,
+        to: { x: o.to.x + 0.25, y: o.to.y },
+      })),
+    };
+    assert.deepEqual(sceneOf(shifted), sceneReference(shifted));
+    // Mutating just a caller's array must not mutate the actual registered
+    // frame's added rectangles or the memo's guard.
+    const mutable = [mask];
+    const saved = memo.variant(mutable);
+    mutable.length = 0;
+    assert.deepEqual(sceneOf(saved), sceneReference(saved));
+  }
+});
+
+test("Stichproben werden nicht zwischen anderen Netzen, Linienobjekten, Lagen oder Intervallen übertragen", () => {
+  const edge = line("a", "b");
+  const selection = {
+    ...chosenOf("focus", { own: [] }),
+    clouds: {
+      at: new Map(),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map(),
+    },
+  };
+  const base = frame(
+    { focus: [200, 100], a: [30, 200], b: [350, 200] },
+    { active: true, morph: 1, selection, open: [{ line: edge, own: false }] },
+  );
+  const memo = new CloudTapProbes(base);
+  const search = { ...base.open[0], part: { start: 0.07, end: 0.93 } };
+  const first = memo.for(search);
+  first[0] = 2;
+  assert.equal(first.length, 177);
+  assert.equal(memo.for({ ...search, part: { ...search.part } }), first);
+  assert.notEqual(new CloudTapProbes(base).for(search), first);
+  for (const changed of [
+    { ...search, line: { ...edge } },
+    { ...search, from: { ...search.from, x: search.from.x + 0.00001 } },
+    { ...search, to: { ...search.to, y: search.to.y + 0.00001 } },
+    { ...search, own: true },
+    { ...search, part: { start: 0.071, end: 0.93 } },
+    { ...search, part: { start: 0.07, end: 0.929 } },
+  ]) {
+    const prior = new CloudTapProbes(base);
+    const old = prior.for(search);
+    old[0] = 2;
+    const next = prior.for(changed);
+    assert.notEqual(next, old);
+    assert.equal(next[0], 0);
+  }
+  assert.throws(
+    () => new CloudTapProbes({ ...base, selection: chosenOf("focus") }),
+    /dieselbe Wolke/,
+  );
+  const way = chosenOf("focus", { way: [edge] }).way!;
+  assert.throws(
+    () => new CloudTapProbes({ ...base, selection: { ...selection, way } }),
+    /dieselbe Wolke/,
   );
 });
