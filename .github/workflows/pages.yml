@@ -83,8 +83,9 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
       # The runner's user, who owns the checkout and the home directory.
       options: --user 1001
-    # Usually 3 to 8 minutes.
-    timeout-minutes: 15
+    # Rest shard 1 exhausted 15 minutes on the larger stock without test errors.
+    # Keep one WebKit worker and all tests; bound only the rest jobs at 25 minutes.
+    timeout-minutes: ${{ matrix.files == 'rest' && 25 || 15 }}
     strategy:
       fail-fast: false
       matrix:

@@ -515,10 +515,9 @@ for (const pace of [16, 90, 400]) {
     const part = parts.length > 1 ? `, Teil ${i + 1}` : "";
     test(`Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei ${pace} ms${part}`, async ({
       page,
-    }, info) => {
-      // The 16 and 90 ms sweeps of the larger stock exceed 30 s on Mobil CI.
-      if (info.project.name === "Mobil" && (pace === 16 || pace === 90))
-        test.setTimeout(90_000);
+    }) => {
+      // The full multi-focus sweeps exceed 30 s on Desktop and Mobil CI.
+      test.setTimeout(90_000);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const found = await page.evaluate(
         async ({ size, ids, pace }) =>
@@ -564,8 +563,8 @@ for (const step of [1.05, 1.5]) {
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
 }, info) => {
-  // The aggregate physical gesture proof exceeded 30 s on Mobil CI.
-  if (info.project.name === "Mobil") test.setTimeout(90_000);
+  // The aggregate physical gesture proof exceeds 30 s on Desktop and Mobil CI.
+  test.setTimeout(90_000);
   const got = await page.evaluate(
     async ({ size, ids }) =>
       (await window.openMap(size)).dragged(ids, "assets", true),
@@ -667,8 +666,8 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
 test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
 }, info) => {
-  // All four route/step comparisons exceeded 30 s together on Mobil CI.
-  if (info.project.name === "Mobil") test.setTimeout(90_000);
+  // The four route/step comparisons exceed 30 s across browser CI engines.
+  test.setTimeout(90_000);
   let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],
@@ -815,6 +814,9 @@ for (const count of [
     test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
       page,
     }) => {
+      // Real-stock parts cover up to 1093 institutions (synthetic parts: 667).
+      // Both real-stock parts exceeded 30 s on Desktop CI.
+      if (!count) test.setTimeout(90_000);
       const { count: symbols, nameless } = await page.evaluate(
         async ([size, part, parts]) =>
           (await window.openMap(size)).hubs(part, parts),
