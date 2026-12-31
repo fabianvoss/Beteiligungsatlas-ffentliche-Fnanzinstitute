@@ -66,4 +66,9 @@ test("Nur belegte Sperre aller sechzehn Plätze und echte individuelle Nähe", (
     !!exactQuoteShortage(line, room, witness, { ...member, symbol: false }),
     false,
   );
+  assert.equal(
+    exactQuoteShortage(line, room, { ...witness, quote: "9,00 %" }, member),
+    false,
+  );
+  assert.equal(exactQuoteShortage(line, room, undefined, member), false);
 });

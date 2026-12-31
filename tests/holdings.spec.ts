@@ -64,6 +64,62 @@ const directFigures = (name: string) => {
   ).length;
 };
 
+type Opening = ReturnType<Window["holdingsObserved"]>;
+async function proveQuoteRoom(
+  page: Page,
+  opening: Opening,
+  line: Opening["lines"][number],
+  raw: object,
+) {
+  const shortage = opening.room.find((r) => r.id === line.id);
+  const initialLine = opening.evidence.lines.find((l) => l.id === line.id);
+  const initialMember = opening.evidence.members.find(
+    (m) => m.id === shortage?.member,
+  );
+  expect(initialLine?.painted && initialLine.hit && !initialLine.quote).toBe(
+    true,
+  );
+  expect(initialMember?.painted && initialMember.hit).toBe(true);
+  // Do not qualify any new missing quote unless all opening slots were
+  // blocked independently of label order by actual protected symbols.
+  expect(shortage).toBeDefined();
+  const poses = [];
+  let near = opening;
+  for (let i = 0; i < 5; i++) {
+    const current = near.lines.find((l) => l.id === line.id)!;
+    const x = near.zone.x + Math.round((current.from.x + current.to.x) / 2),
+      y = near.zone.y + Math.round((current.from.y + current.to.y) / 2);
+    await zoom(page, "in", { x, y });
+    await settled(page);
+    near = await page.evaluate(() => window.holdingsObserved());
+    poses.push(near);
+    const found = near.evidence.lines.find((l) => l.id === line.id);
+    const member = near.evidence.members.find((m) => m.id === shortage?.member);
+    if (
+      found &&
+      found.quote === line.quote &&
+      found.hit &&
+      member?.name &&
+      member.symbol &&
+      member.hit
+    )
+      break;
+  }
+  const witness = near.evidence.lines.find((l) => l.id === line.id);
+  const member = near.evidence.members.find((m) => m.id === shortage?.member);
+  await test.info().attach("opening-quote-shortage", {
+    body: JSON.stringify({
+      raw,
+      line,
+      opening,
+      shortage,
+      poses,
+    }),
+    contentType: "application/json",
+  });
+  expect(exactQuoteShortage(line, shortage, witness, member)).toBe(true);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
@@ -163,49 +219,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
     expect(opening.evidence.lines.every((l) => l.painted && l.hit)).toBe(true);
     expect(missing.length).toBe(expected - count);
     for (const line of missing) {
-      const shortage = opening.room.find((r) => r.id === line.id);
-      // Do not qualify any new missing quote unless all opening slots were
-      // blocked independently of label order by actual protected symbols.
-      expect(shortage).toBeDefined();
-      const poses = [];
-      let near = opening;
-      for (let i = 0; i < 5; i++) {
-        const current = near.lines.find((l) => l.id === line.id)!;
-        const x = near.zone.x + Math.round((current.from.x + current.to.x) / 2),
-          y = near.zone.y + Math.round((current.from.y + current.to.y) / 2);
-        await zoom(page, "in", { x, y });
-        await settled(page);
-        near = await page.evaluate(() => window.holdingsObserved());
-        poses.push(near);
-        const found = near.evidence.lines.find((l) => l.id === line.id);
-        const member = near.evidence.members.find(
-          (m) => m.id === shortage?.member,
-        );
-        if (
-          found &&
-          found.quote === line.quote &&
-          found.hit &&
-          member?.name &&
-          member.symbol &&
-          member.hit
-        )
-          break;
-      }
-      const witness = near.evidence.lines.find((l) => l.id === line.id);
-      const member = near.evidence.members.find(
-        (m) => m.id === shortage?.member,
-      );
-      await test.info().attach("opening-quote-shortage", {
-        body: JSON.stringify({
-          raw: { expected, count },
-          line,
-          opening,
-          shortage,
-          poses,
-        }),
-        contentType: "application/json",
-      });
-      expect(exactQuoteShortage(line, shortage, witness, member)).toBe(true);
+      await proveQuoteRoom(page, opening, line, { expected, count });
     }
   }
   await wholeNet(page);
@@ -406,9 +420,35 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     expect(lines).toHaveLength(1);
     expect(exactComputedStroke(line, evidence)).toBe(true);
   }
-  await expect(
-    figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
-  ).toHaveText("90,00 %");
+  const life = figure("Brandkasse Hannover", "Provinzial Leben Hannover");
+  await expect(life).toHaveAccessibleName(
+    /Gesamtanteil 90,00 %, nur unmittelbar/,
+  );
+  await settled(page);
+  const oldText = await life.textContent();
+  if (process.env.ATLAS_URL || oldText === "90,00 %")
+    await expect(life).toHaveText("90,00 %");
+  else {
+    expect(oldText).toBe("");
+    await settled(page);
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    const source = institutionId(atlas, "Brandkasse Hannover");
+    const target = institutionId(atlas, "Provinzial Leben Hannover");
+    const ownLines = opening.lines.filter(
+      (l) => l.source === source && l.target === target,
+    );
+    expect(ownLines).toHaveLength(1);
+    const line = ownLines[0];
+    expect(line.quote).toBe("90,00 %");
+    expect(line.name).toContain("Gesamtanteil 90,00 %, nur unmittelbar");
+    expect(line.strokes).toHaveLength(1);
+    expect(line.strokes[0].dash).toEqual([]);
+    await proveQuoteRoom(page, opening, line, { expected: "90,00 %", oldText });
+    // The following unrelated checks are about the original opening.
+    await page.goto(await holdingsNativeUrl());
+    await choose("Brandkasse Hannover");
+    await show(page, "Vermögen");
+  }
   await expect(
     figure("Brandkasse Hannover", "Provinzial Kranken Hannover"),
   ).toHaveAccessibleName(/60,00 %/);

@@ -98,15 +98,14 @@ function observed() {
   const zone = document
     .querySelector(".viewport canvas")!
     .getBoundingClientRect();
-  // Conservative room proof for a direct, narrow, non-way net. Every
+  // Conservative room proof for a direct stake in a narrow, non-way net. Every
   // possible full name+quote slot must be blocked by the edge or an actual
   // painted own symbol. This remains true independently of label trades.
   const room = own.flatMap(({ line }) => {
     if (
       !frame.screen.narrow ||
-      frame.shown.calculated ||
       frame.selection?.way ||
-      !line.recorded ||
+      line.style !== "recorded" ||
       !line.value
     )
       return [];
@@ -119,7 +118,21 @@ function observed() {
         ?.some(
           (m) => m.symbol && m.kind === frame.institutions.get(p.id)?.kind,
         );
-    if (!place || !actualSymbol(place)) return [];
+    const member = evidence.members.find((m) => m.id === id);
+    if (
+      !place ||
+      !member?.painted ||
+      !member.hit ||
+      place.symbol !== member.symbol ||
+      (place.symbol && !actualSymbol(place))
+    )
+      return [];
+    // With multiple incident rows the single-line block is not sufficient.
+    if (
+      own.filter(({ line }) => line.source === id || line.target === id)
+        .length !== 1
+    )
+      return [];
     const rows = rowsOf(line);
     const measure = (live as unknown as { text: Measure }).text;
     const block = measure.block(id, rows, nameWidth);
@@ -128,7 +141,7 @@ function observed() {
     );
     const slots = spots(
       place,
-      halfSymbol(false, true),
+      place.symbol ? halfSymbol(false, true) : 5,
       block.width,
       block.height,
     ).map(([left, top], index) => {
