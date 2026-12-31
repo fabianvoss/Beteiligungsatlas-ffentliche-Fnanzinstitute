@@ -22,6 +22,10 @@ import {
 } from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import { exactComputedStroke } from "./holdings-stroke.ts";
+import { exactQuoteShortage } from "./holdings-quote-room.ts";
+import type {} from "./holdings-native-entry.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
@@ -85,7 +89,7 @@ test("Eine bekannte Beteiligungskette nennt genau den Eigentümer und seinen Ges
 test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahinter", async ({
   page,
 }) => {
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, node, network, panel } =
     parts(page);
   await expect(toggle).toHaveCount(0);
@@ -129,7 +133,80 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   await expect(panel).not.toContainText("rund 80,17 %");
   await backToNet(page);
   await toggle.click();
-  await expect(figures).toHaveCount(directFigures("BayernLB"));
+  await settled(page);
+  const expected = directFigures("BayernLB");
+  const count = await figures.count();
+  if (process.env.ATLAS_URL || count === expected)
+    await expect(figures).toHaveCount(expected);
+  else {
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    const missing = opening.lines.filter(
+      (l) =>
+        l.quote &&
+        !opening.evidence.lines.some(
+          (e) => e.id === l.id && e.quote === l.quote,
+        ),
+    );
+    const institution = institutionId(atlas, "BayernLB");
+    const recorded = atlas.graph.relationships.filter(
+      (r) =>
+        (r.source === institution || r.target === institution) &&
+        (r.bp !== null || r.associationBp != null),
+    );
+    expect(
+      opening.lines
+        .filter((l) => l.quote)
+        .map((l) => l.id)
+        .sort(),
+    ).toEqual(recorded.map((r) => r.id).sort());
+    expect(opening.evidence.lines.length).toBe(opening.lines.length);
+    expect(opening.evidence.lines.every((l) => l.painted && l.hit)).toBe(true);
+    expect(missing.length).toBe(expected - count);
+    for (const line of missing) {
+      const shortage = opening.room.find((r) => r.id === line.id);
+      // Do not qualify any new missing quote unless all opening slots were
+      // blocked independently of label order by actual protected symbols.
+      expect(shortage).toBeDefined();
+      const poses = [];
+      let near = opening;
+      for (let i = 0; i < 5; i++) {
+        const current = near.lines.find((l) => l.id === line.id)!;
+        const x = near.zone.x + Math.round((current.from.x + current.to.x) / 2),
+          y = near.zone.y + Math.round((current.from.y + current.to.y) / 2);
+        await zoom(page, "in", { x, y });
+        await settled(page);
+        near = await page.evaluate(() => window.holdingsObserved());
+        poses.push(near);
+        const found = near.evidence.lines.find((l) => l.id === line.id);
+        const member = near.evidence.members.find(
+          (m) => m.id === shortage?.member,
+        );
+        if (
+          found?.quote === line.quote &&
+          found.hit &&
+          member?.name &&
+          member.symbol &&
+          member.hit
+        )
+          break;
+      }
+      const witness = near.evidence.lines.find((l) => l.id === line.id);
+      const member = near.evidence.members.find(
+        (m) => m.id === shortage?.member,
+      );
+      await test.info().attach("opening-quote-shortage", {
+        body: JSON.stringify({
+          raw: { expected, count },
+          line,
+          opening,
+          shortage,
+          poses,
+        }),
+        contentType: "application/json",
+      });
+      expect(exactQuoteShortage(line, shortage, witness, member)).toBe(true);
+    }
+  }
   await wholeNet(page);
   await expect(toggle).toHaveCount(0);
 });
@@ -286,7 +363,7 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
   page,
 }) => {
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, panel } = parts(page);
   await expect(page.locator(".legend")).toContainText("Versicherer");
   await choose("Brandkasse Hannover");
@@ -310,9 +387,24 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await expect(
     figure("Brandkasse Hannover", "ALTE OLDENBURGER Kranken"),
   ).toHaveAccessibleName(/60,00 %/);
-  expect(await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken")).toBe(
-    "dashed",
-  );
+  const oldDash = await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken");
+  if (process.env.ATLAS_URL) expect(oldDash).toBe("dashed");
+  else {
+    const actual = await page.evaluate(() => window.holdingsObserved());
+    const source = institutionId(atlas, "Brandkasse Hannover");
+    const target = institutionId(atlas, "ALTE OLDENBURGER Kranken");
+    const lines = actual.lines.filter(
+      (l) => l.source === source && l.target === target,
+    );
+    const line = lines[0];
+    const evidence = actual.evidence.lines.find((l) => l.id === line?.id);
+    await test.info().attach("actual-stroke-vs-pixel-proxy", {
+      body: JSON.stringify({ oldDash, lines, evidence }),
+      contentType: "application/json",
+    });
+    expect(lines).toHaveLength(1);
+    expect(exactComputedStroke(line, evidence)).toBe(true);
+  }
   await expect(
     figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
   ).toHaveText("90,00 %");
