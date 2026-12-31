@@ -125,7 +125,8 @@
 }
 @media (min-width: 761px) and (max-width: 1050px) {
   .institution-filter {
-    bottom: 2px;
+    /* 44px button plus its two border pixels fit exactly below the note. */
+    bottom: 0;
   }
   .institution-filter-summary {
     min-height: 44px;
