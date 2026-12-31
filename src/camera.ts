@@ -108,12 +108,13 @@ export function standing(
 
 /** From where one sees a selection as it opens, or from another zoom. */
 function detail({ sky, net }: Terrain, k = net!.opens): Camera {
-  const { id, k0, way } = net!;
+  const { id, k0, way, clouds } = net!;
   const { x, y } = sky.places.get(id)!;
-  if (!way) return { x, y, k };
+  const middle = way?.middle ?? clouds?.middle;
+  if (!middle) return { x, y, k };
   // While it folds into the sky, its middle comes to the selection.
   const w = morphAt(k, sky) / k0;
-  return { x: x + way.middle.x * w, y: y + way.middle.y * w, k };
+  return { x: x + middle.x * w, y: y + middle.y * w, k };
 }
 
 /** The same prospective camera as the real opening. */
@@ -274,11 +275,69 @@ export class Journey {
     if (camera.k)
       camera.y += (middleOf(after).y - middleOf(before).y) / camera.k;
   }
+  /** Exact, untouched ordinary opening before a calculated view covers room.
+   * Never infer this from a near-enough camera after somebody moved it. */
+  ordinaryOpeningAt(t: Terrain, at = this.camera) {
+    const net = this.chosen(t);
+    if (
+      !net ||
+      net.clouds ||
+      net.way ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    return this.atOpening(detail(t), at);
+  }
+  private atOpening(was: Camera, at: Camera) {
+    return !(
+      Math.abs(Math.log(at.k / was.k)) > 1e-8 ||
+      Math.hypot(at.x - was.x, at.y - was.y) * at.k > 1e-6
+    );
+  }
+  /** The measured opening may change between an ordinary circle and clouds
+   * after the preview takes just a few pixels. Re-open only a still-exact
+   * opening of this same institution, never someone's moved/held camera or
+   * an open way. An explicit saved return place is not such a reflow. */
+  canReopenCloud(before: Terrain, after: Terrain, at = this.camera) {
+    const old = this.chosen(before),
+      next = this.chosen(after);
+    if (
+      !old ||
+      !next ||
+      old.id !== next.id ||
+      old.way ||
+      next.way ||
+      (!old.clouds && !next.clouds) ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    const was = detail(before),
+      now = detail(after);
+    if (was.x === now.x && was.y === now.y && was.k === now.k) return false;
+    return this.atOpening(was, at);
+  }
+  reopenCloud(before: Terrain, after: Terrain, at = this.camera) {
+    if (!this.canReopenCloud(before, after, at)) return false;
+    this.open(after);
+    return true;
+  }
   /**
    * The screen has another size, and its upper edge is so much higher on the
    * page. Tells whether one still looks at the same, or all opened anew.
    */
-  resized(before: Terrain, after: Terrain, raised = 0) {
+  resized(
+    before: Terrain,
+    after: Terrain,
+    raised = 0,
+    allowCloudReopen = true,
+  ) {
+    if (allowCloudReopen && this.reopenCloud(before, after)) return false;
     // A way is arranged anew for the screen, so it opens anew as well.
     const anew =
       !!this.chosen(before)?.way && !this.flying && !this.away(before);
@@ -291,7 +350,18 @@ export class Journey {
     const by = after.sky.fit / before.sky.fit;
     // Before the first frame, the flight may still start at this camera.
     // Keep that start intact until it is scaled separately below.
-    const camera = (this.camera = { ...this.camera, k: this.camera.k * by });
+    const previous = this.camera;
+    // A saved place measures its zoom from the whole sky. Recover that
+    // normalized zoom before applying the new fit, just as open() does.
+    // Multiplying by the ratio first can lose one bit on a return to the
+    // same fit, exchanging a measured cloud marker for a different target.
+    // A flight still scales its current camera and its start together.
+    const k = this.flight
+      ? previous.k * by
+      : before.sky.fit === after.sky.fit
+        ? previous.k
+        : (previous.k / before.sky.fit) * after.sky.fit;
+    const camera = (this.camera = { ...previous, k });
     const home = wholeSky(after.sky);
     if (this.flight) {
       const { from } = this.flight;
@@ -478,7 +548,7 @@ export class Journey {
     }
     this.camera = { x, y, k };
     if (!now) return told;
-    const { opens, way, extent } = now;
+    const { opens, way, clouds, extent } = now;
     const pull = (target: Point, t: number) => {
       x = mix(x, target.x, clamp(t));
       y = mix(y, target.y, clamp(t));
@@ -488,7 +558,8 @@ export class Journey {
       Math.log(k / start) / (Math.log(end / start) || 1);
     if (k < camera.k) {
       // Zooming out first ends with the whole way in the middle.
-      if (way && k >= opens) pull(detail(t, k), part(camera.k, opens));
+      if ((way || clouds) && k >= opens)
+        pull(detail(t, k), part(camera.k, opens));
       else {
         // Then with the whole sky, but not before the net folds back into it.
         const start = Math.min(camera.k, sky.fit * sky.zooms.net);

@@ -9,6 +9,7 @@ import {
   type Frame,
   type Item,
 } from "./frame.ts";
+import { cloudStarRadius } from "./cloud-render.ts";
 import { figureFont, lineHeight, nameFont, rowBox } from "./lettering.ts";
 import type { Line } from "./lines.ts";
 import {
@@ -153,6 +154,7 @@ export class Painter {
     for (const [item, box] of labels)
       erase(box, item.alpha * this.seen.get(item.id)!.name);
     for (const box of figures) erase(box, 1);
+    for (const box of frame.headings ?? []) erase(box, box.alpha);
     if (!sprites) {
       below.globalCompositeOperation = "source-over";
       return fading;
@@ -205,7 +207,7 @@ export class Painter {
   }
 
   /** Names and figures. */
-  private texts({ labels, figures }: Frame) {
+  private texts({ labels, figures, headings }: Frame) {
     const { above: ctx } = this;
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
@@ -246,6 +248,12 @@ export class Painter {
       const { x, y } = center(figure);
       write(figure.text, x, y, figureColors[figure.line.kind]);
     }
+    for (const heading of headings ?? []) {
+      const { x, y } = center(heading);
+      ctx.globalAlpha = heading.alpha;
+      write(heading.text, x, y, "#c5d0ed");
+    }
+    if (headings?.length) ctx.globalAlpha = 1;
   }
 
   private star(item: Item, frame: Frame, sprites: Sprites, swell: number) {
@@ -280,7 +288,10 @@ export class Painter {
         clamp(width / 500, 0.95, 1.15) *
         (institutions.size > 900 ? 0.8 : 1) *
         (1 + 0.5 * lit);
-      const r = own && !isFocus ? mix(star, 7, morph) : star;
+      const r =
+        own && !isFocus
+          ? mix(star, active.clouds?.opens.has(id) ? cloudStarRadius : 7, morph)
+          : star;
       const light = sprites.stars.get(kind)!;
       // The less connected shine less from afar.
       ctx.globalAlpha = alpha * dot * (degree <= 1 && !own ? 0.75 : 1);
@@ -403,6 +414,27 @@ export class Painter {
     for (const line of selection.lines) {
       const [from, to] = ends(line, frame);
       if (!visible(from, to, screen)) continue;
+      const cloudOther =
+        active &&
+        selection.clouds &&
+        selection.clouds.opens.has(
+          line.source === selection.id ? line.target : line.source,
+        );
+      if (cloudOther) {
+        const other = line.source === selection.id ? line.target : line.source;
+        const size = this.seen.get(other)?.size ?? 0;
+        ctx.globalAlpha =
+          alpha *
+          mix(
+            1,
+            mix(
+              0.18,
+              1,
+              smooth((size - symbolFrom) / (symbolFull - symbolFrom)),
+            ),
+            morph,
+          );
+      } else if (active && selection.clouds) ctx.globalAlpha = alpha;
       ctx.strokeStyle = relationshipColors[line.kind];
       ctx.setLineDash(
         line.style === "computed"
@@ -422,7 +454,14 @@ export class Painter {
           head,
           from,
           to,
-          (line.target === selection.id ? large / 2 + 5 : small / 2) + 2,
+          (line.target === selection.id
+            ? large / 2 + 5
+            : cloudOther
+              ? Math.max(
+                  cloudStarRadius,
+                  (this.seen.get(line.target)?.size ?? 0) / 2,
+                )
+              : small / 2) + 2,
           names.get(line.target),
           selection.way && 40,
         );

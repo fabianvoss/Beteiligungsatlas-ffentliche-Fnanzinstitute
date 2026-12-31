@@ -6,7 +6,11 @@
 import { nameGap, spots } from "./closeup.ts";
 import {
   hintHeight,
+  ends,
+  isOwn,
   type Figure,
+  type Frame,
+  type Heading,
   type Label,
   type Open,
   type Row,
@@ -16,6 +20,7 @@ import { figureText, figureWidth, touches, type Line } from "./lines.ts";
 import type { Block, Measure, Screen } from "./open-sky.ts";
 import {
   byLength,
+  center,
   crosses,
   gap,
   holds,
@@ -103,6 +108,7 @@ export type Ground = Readonly<{
   sparse: boolean;
   /** The lines that tell what they are. */
   open: readonly Open[];
+  headings?: readonly Heading[];
   /** If something is chosen: how the net around it stands. */
   net?: Readonly<{
     /** The own lines are a way. No name stands on them. */
@@ -135,6 +141,7 @@ export type Placed = Readonly<{
   /** The names by institution. */
   labels: ReadonlyMap<string, Label>;
   figures: readonly Figure[];
+  headings?: readonly Heading[];
   /** Names and figures that no star may shine through. */
   names: readonly Rect[];
   memory: Memory;
@@ -169,9 +176,40 @@ export function placeTexts(
   const given = (ground.net ? aroundSelection : inSky)(wants, board);
   const { labels, sides, slots } = board;
   const { steps, ...stars } = given;
-  const names = [...labels.values(), ...steps];
   const figures = [...steps, ...looseFigures(board)];
-  return { ...stars, labels, figures, names, memory: { sides, slots } };
+  // A decoration never takes priority from an actual institution, number
+  // or relationship target. It receives a measured room from the same Board.
+  const headings: Heading[] = [];
+  for (const heading of ground.headings ?? []) {
+    if (!board.inside(heading) || !board.free(heading)) continue;
+    if (
+      wants.some((w) =>
+        overlaps(
+          heading,
+          square(
+            w,
+            w.role === "chosen"
+              ? halfSymbol(true, ground.screen?.narrow ?? false)
+              : w.size
+                ? w.size / 2
+                : 3,
+          ),
+        ),
+      )
+    )
+      continue;
+    board.take([heading], true);
+    headings.push(heading);
+  }
+  const names = [...labels.values(), ...steps, ...headings];
+  return {
+    ...stars,
+    labels,
+    figures,
+    names,
+    ...(headings.length && { headings }),
+    memory: { sides, slots },
+  };
 }
 
 type Given = {
@@ -958,4 +996,200 @@ function looseFigures(board: Board) {
     if (!sparse && found.length >= 10) break;
   }
   return found;
+}
+
+/** Actual visible segment left after the union of the measured erasure
+ * rectangles, rather than considering each rectangle in isolation. */
+export function visibleStrokeLength(
+  o: Open,
+  visible: Rect,
+  boxes: readonly Rect[],
+) {
+  const seen = passage(o.from, o.to, visible);
+  if (!seen) return 0;
+  const parts = boxes
+    .flatMap((box) => {
+      const hit = passage(o.from, o.to, box);
+      if (!hit) return [];
+      const a = Math.max(hit[0], seen[0]),
+        b = Math.min(hit[1], seen[1]);
+      return a < b ? [[a, b] as const] : [];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  let end = seen[0],
+    kept = 0;
+  for (const [a, b] of parts) {
+    if (a > end) kept += a - end;
+    end = Math.max(end, b);
+  }
+  return (
+    (kept + Math.max(0, seen[1] - end)) *
+    Math.hypot(o.to.x - o.from.x, o.to.y - o.from.y)
+  );
+}
+
+/** An otherwise untappable own ray may receive an actual measured
+ * relationship-kind row beside its named, opened neighbor. Re-use the
+ * ordinary Board's room oracle with the real finished frame's reservations;
+ * a marker takes no symbol/name, existing figure or verified target. */
+export function reserveCloudFigures(
+  frame: Pick<
+    Frame,
+    | "screen"
+    | "selection"
+    | "active"
+    | "shown"
+    | "positions"
+    | "lanes"
+    | "items"
+    | "symbols"
+    | "labels"
+    | "figures"
+    | "headings"
+    | "open"
+  >,
+  measure: Measure,
+  requests: readonly { line: Line; label: Label; text: string }[],
+  protectedTargets: readonly Point[],
+  keepsTargets: (
+    figures: readonly Figure[],
+    allowWeakBackground: boolean,
+  ) => boolean,
+): Figure[] {
+  const board = new Board(
+    {
+      screen: frame.screen,
+      zoom: 1,
+      sparse: false,
+      open: frame.open,
+      net: { way: false, figures: true },
+    },
+    { sides: new Map(), slots: new Map() },
+    measure,
+  );
+  // Cloud names can still be deferred; preserve the real Board's bottom
+  // hint clearance even if the current viewport happens not to need it.
+  board.hint = hintHeight;
+  for (const label of frame.labels.values()) board.take([label], true);
+  for (const figure of frame.figures) board.take([figure], true);
+  for (const heading of frame.headings ?? []) board.take([heading], true);
+  for (const item of frame.items) {
+    if (item.alpha < 0.2) continue;
+    const own =
+      item.id === frame.selection?.id || frame.selection?.members.has(item.id);
+    const radius = frame.symbols.has(item)
+      ? Math.max(
+          item.size / 2,
+          own
+            ? halfSymbol(item.id === frame.selection?.id, frame.screen.narrow)
+            : 0,
+        )
+      : 0;
+    board.take([square(item, Math.max(radius, own ? 9 : 3))]);
+  }
+  const visible = {
+    left: 0,
+    top: 0,
+    right: frame.screen.width,
+    bottom: frame.screen.height - frame.screen.foot,
+  };
+  // Every recorded stroke the Painter can actually draw, also the pale
+  // background strokes that don't have an advertised target in this frame.
+  const drawn = [...frame.open];
+  const known = new Set(drawn.map((o) => o.line));
+  for (const line of frame.shown.recorded) {
+    if (
+      known.has(line) ||
+      (frame.active && frame.selection && isOwn(line, frame.selection))
+    )
+      continue;
+    const [from, to] = ends(line, frame);
+    if (passage(from, to, visible)) drawn.push({ line, from, to, own: false });
+  }
+  const erased: Rect[] = [
+    ...frame.labels.values(),
+    ...frame.figures,
+    ...(frame.headings ?? []),
+  ];
+  const figures: Figure[] = [];
+  for (const { line, label, text } of requests) {
+    const w = measure.row({ text }) + 6,
+      h = 14,
+      mid = center(label),
+      space = 3;
+    const at = (x: number, y: number): Rect => ({
+      left: x - w / 2,
+      right: x + w / 2,
+      top: y - h / 2,
+      bottom: y + h / 2,
+    });
+    const options = [
+      at(mid.x, label.bottom + space + h / 2),
+      at(mid.x, label.top - space - h / 2),
+      at(label.right + space + w / 2, mid.y),
+      at(label.left - space - w / 2, mid.y),
+      // Just as with a row above/below, use the actual first/last visual
+      // name row on either side. Centering alone can cover an existing
+      // neighboring line target in the middle of a multi-row name.
+      at(label.right + space + w / 2, label.top + h / 2),
+      at(label.right + space + w / 2, label.bottom - h / 2),
+      at(label.left - space - w / 2, label.top + h / 2),
+      at(label.left - space - w / 2, label.bottom - h / 2),
+      at(label.left + w / 2, label.bottom + space + h / 2),
+      at(label.right - w / 2, label.bottom + space + h / 2),
+      at(label.left + w / 2, label.top - space - h / 2),
+      at(label.right - w / 2, label.top - space - h / 2),
+    ];
+    const possible: { box: Rect; affected: number; crossings: number }[] = [];
+    for (const box of options) {
+      if (!board.inside(box) || !board.free(box)) continue;
+      let count = 0;
+      for (const o of drawn) {
+        if (!passage(o.from, o.to, box)) continue;
+        // Consider the union of actual existing erasures and ALL proposed
+        // markers. Never newly erase the entire visible part of an own or
+        // background stroke, even if each marker alone would leave a sliver.
+        if (
+          visibleStrokeLength(o, visible, erased) > 1e-6 &&
+          visibleStrokeLength(o, visible, [...erased, ...figures, box]) <= 1e-6
+        ) {
+          count = Infinity;
+          break;
+        }
+        count++;
+      }
+      if (Number.isFinite(count))
+        possible.push({
+          box,
+          affected: protectedTargets.filter((p) => overlaps(box, square(p, 2)))
+            .length,
+          crossings: count,
+        });
+    }
+    // A formerly verified transparent bare affordance is not painted text.
+    // Prefer not touching its existing center; otherwise only accept a real
+    // tentative marker if the caller actually remeasures all protected IDs
+    // with the same hit oracle. Never take away a previously valid target.
+    possible.sort(
+      (a, b) => a.affected - b.affected || a.crossings - b.crossings,
+    );
+    // First keep every existing real target as before, including the
+    // formerly fragile background points. Only if none of these placements
+    // works may a still-exact previously fragile unrelated bare target move.
+    let chosen: Figure | undefined;
+    for (const allowWeakBackground of [false, true]) {
+      for (const { box } of possible) {
+        const figure: Figure = { ...box, text, line, marker: true };
+        if (!keepsTargets([...figures, figure], allowWeakBackground)) continue;
+        chosen = figure;
+        break;
+      }
+      if (chosen) break;
+    }
+    if (chosen) {
+      board.take([chosen], true);
+      figures.push(chosen);
+    }
+  }
+  return figures;
 }
