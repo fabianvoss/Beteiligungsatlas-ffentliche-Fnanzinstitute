@@ -520,8 +520,12 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
         integrated: data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0),
         center: canvas
           .getContext("2d")!
-          .getImageData(Math.round(at.x * ratio), Math.round(at.y * ratio), 1, 1)
-          .data[3],
+          .getImageData(
+            Math.round(at.x * ratio),
+            Math.round(at.y * ratio),
+            1,
+            1,
+          ).data[3],
       };
     }, at);
   const faint = await light(lone);
