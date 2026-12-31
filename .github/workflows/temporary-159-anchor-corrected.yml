@@ -1,0 +1,96 @@
+# Isolated actual corrected anchor proof; never publish.
+name: Atlas159 corrected native anchors
+on:
+  push:
+    branches: [dot/159-anchor-corrected-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/159-anchor-corrected-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - stock: RLP
+            sha: 35793315ed69acc79e3fff4994de8f0cc3bf940d
+            tree: 7571a57a9bbdb40fa6afbbd6706a318c665678ce
+            base: b7a4c7d96faa72cd71736be997756a484785cba4
+            digest: cb8199786106e278bb3a87c40145226f5c384dc18ec5e01a0c997f33d7253f75
+            target: ostfriesische-brandkasse
+            raw: Ostfriesische Brandkasse
+          - stock: BY
+            sha: 87c47f4902b6e24fc85c5b1d47e115fabdf2d35c
+            tree: 0a609850732a365c45ca9835e7ae39ccf53eb85e
+            base: 1bd9f9d5bfd008fe49fcfb296c39a9ad30243f8e
+            digest: f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd
+            target: oesa-leben
+            raw: ÖSA Leben
+    env:
+      STOCK: ${{ matrix.stock }}
+      CHECKPOINT: ${{ matrix.sha }}
+      TREE: ${{ matrix.tree }}
+      BASE: ${{ matrix.base }}
+      ATLAS_EXPECT_STOCK: ${{ matrix.digest }}
+      TARGET: ${{ matrix.target }}
+      RAW: ${{ matrix.raw }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact candidate, corrected real anchor and old raw
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas159-corrected-anchor"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD)" = "$CHECKPOINT"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git diff --name-only "$BASE" HEAD | sort)" = "$(printf '%s\n' tests/all-nets.tsx tests/all-nets.spec.ts tests/representative.spec.ts tests/anchor-proof.ts tests/anchor-proof.test.ts | sort)"
+          git diff --exit-code "$BASE" HEAD -- src data
+          node --test tests/anchor-proof.test.ts
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          set +e
+          pnpm exec playwright test tests/representative.spec.ts --project=Desktop --grep 'Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort$' --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          git diff --exit-code HEAD -- src data tests
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync,writeFileSync } from "node:fs";
+          import {anchorQualification} from "./tests/anchor-proof.ts";
+          const out=process.argv[2],r=JSON.parse(readFileSync(out+"/results.json","utf8")), found=[];
+          function walk(s){for(const x of s.specs??[])for(const t of x.tests)found.push({title:x.title,project:t.projectName,attempts:t.results});for(const n of s.suites??[])walk(n);}
+          for(const s of r.suites)walk(s);
+          assert.equal(found.length,1);const t=found[0];assert.equal(t.project,"Desktop");assert.equal(t.attempts.length,1);assert.equal(t.attempts[0].retry,0);
+          const trace=t.attempts[0].attachments.find(a=>a.name==="Actual anchor proof and original raw");
+          assert.ok(trace?.body);
+          const payload=JSON.parse(Buffer.from(trace.body,"base64").toString("utf8"));
+          writeFileSync(out+"/anchor-proof.json",JSON.stringify(payload,null,2));
+          console.log("ANCHOR_RESULT",JSON.stringify({raw:payload.rawSlipped,qualified:payload.qualified.map(x=>({intended:x.intended,oldBefore:x.before,oldAway:x.away,interpreted:x.interpreted.initial.id,realAway:Math.max(...x.actual.frames.map((f,i)=>f.gap/1.25**(i+1)))}))}));
+          assert.deepEqual(payload.rawSlipped,[process.env.RAW]);
+          assert.equal(payload.qualified.length,1);
+          assert.equal(payload.qualified[0].intended,process.env.TARGET);
+          assert.ok(anchorQualification(payload.qualified[0]));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas159-anchor-corrected-${{ matrix.stock }}
+          path: ${{ runner.temp }}/atlas159-corrected-anchor/
+          if-no-files-found: warn
