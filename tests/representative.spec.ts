@@ -14,7 +14,10 @@ import { returnVisits } from "./representative-identity.ts";
 import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
-import { historicalSelectedName } from "./selected-name.ts";
+import {
+  historicalSelectedName,
+  qualifiedSelectedName,
+} from "./selected-name.ts";
 import { namedWayTitles } from "./named-way-risks.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -183,11 +186,16 @@ for (const focus of physicalFocuses) {
     expect(measured.errors).toEqual([]);
   });
 }
-async function visibleFullHeader(page: Page, name: string) {
+async function visibleFullHeader(
+  page: Page,
+  name: string,
+  view: "direct" | "influence" | "assets" = "assets",
+) {
   // Build dist from the same verified candidate; a deployed URL may use other data.
   await page.goto(pathToFileURL("dist/index.html").href);
   await choose(page, name);
-  await show(page, "Vermögen");
+  if (view !== "direct")
+    await show(page, view === "assets" ? "Vermögen" : "Einfluss");
   await expect(
     net(page).getByRole("button", { name, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -268,17 +276,28 @@ const netCases = manifest.nets.some(
 for (const n of netCases) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
+    // Measured native all-ID audits of the largest cloud need up to 88 seconds.
+    if (n.memberIds.length > 400) test.setTimeout(120_000);
     const size = screen(page);
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
     if (!selected && !direct) {
+      const named = atlas.graph.institutions.find(
+        (inst) => inst.id === n.focus,
+      )!;
+      const missingName = `${named.short}, ${n.view}: ohne eigenen Namen`;
       const result = await page.evaluate(
-        async ({ size, n }) => {
+        async ({ size, n, missingName }) => {
           const map = await window.openMap(size);
           const cloud = map.cloudNetReachability(n.focus, n.view, n);
-          return cloud ? { cloud } : { found: map.nets([n.focus], n.view, n) };
+          if (cloud) return { cloud };
+          const found = map.nets([n.focus], n.view, n);
+          const nameProof = found.includes(missingName)
+            ? map.netReachability(n.focus, n.view, n)
+            : undefined;
+          return { found, nameProof };
         },
-        { size, n },
+        { size, n, missingName },
       );
       if (result.cloud) {
         await info.attach(
@@ -291,7 +310,37 @@ for (const n of netCases) {
         expect.soft(result.cloud.openingErrors).toEqual([]);
         expect.soft(result.cloud.pendingMembers).toEqual([]);
         expect.soft(result.cloud.pendingLines).toEqual([]);
-      } else expect(result.found).toEqual([]);
+      } else {
+        const { found, nameProof } = result;
+        if (!found) throw Error("Missing ordinary net audit");
+        if (
+          nameProof &&
+          qualifiedSelectedName(n.focus, named.short, nameProof)
+        ) {
+          await info.attach(
+            "Namensmangel der Auswahl: Rohbefund, belegter Platzmangel und erreichbarer Name",
+            {
+              body: JSON.stringify({ found, nameProof }, null, 2),
+              contentType: "application/json",
+            },
+          );
+          const app = await page.context().newPage();
+          try {
+            await visibleFullHeader(app, named.short, n.view);
+          } finally {
+            await app.close();
+          }
+          // No other earlier condition is relaxed.
+          expect(found.filter((f) => f !== missingName)).toEqual([]);
+        } else {
+          if (nameProof)
+            await info.attach("Nicht belegter Namensmangel der Auswahl", {
+              body: JSON.stringify(nameProof, null, 2),
+              contentType: "application/json",
+            });
+          expect(found).toEqual([]);
+        }
+      }
       return;
     }
     if (direct) {
