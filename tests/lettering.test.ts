@@ -146,3 +146,29 @@ test("Zweckverbandsnamen brechen nur an den Wortfugen", () => {
   ]);
   assert.deepEqual(text.block("Zweckverband").lines, ["Zweckverband"]);
 });
+
+test("Ein langer Zweckverbandsname passt an seinen vorhandenen Trennstellen", () => {
+  const text = lettering();
+  const name =
+    "Zweckverband Sparkasse Kulmbach-Kronach-Ludwigsstadt mit Märkten Thurnau, Wirsberg und Marktschorgast";
+  assert.deepEqual(text.block(name, [], 100).lines, [
+    "Zweckverband",
+    "Sparkasse",
+    "Kulmbach-",
+    "Kronach-",
+    "Ludwigsstadt",
+    "mit Märkten",
+    "Thurnau,",
+    "Wirsberg und",
+    "Marktschorgast",
+  ]);
+  assert.deepEqual(text.block("Bank Land Stadt", [], 40).lines, [
+    "Bank",
+    "Land",
+    "Stadt",
+  ]);
+  assert.deepEqual(text.block("Marktschorgast Bank Land", [], 50).lines, [
+    "Marktschorgast",
+    "Bank Land",
+  ]);
+});
