@@ -2299,6 +2299,23 @@
             "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
             "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 83,92 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 83,92 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 83,92 %",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2314,6 +2331,23 @@
           {
             "source": "sl-sf-sfcr-2025",
             "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
+            "extract": "Sparkassenverband Saar · 0,28 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Sparkassenverband Saar · 0,28 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
             "extract": "Sparkassenverband Saar · 0,28 %",
             "asOf": "2025-12-31"
           }
@@ -2333,6 +2367,12 @@
             "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
             "extract": "Sparkassenverband Bayern · 14,22 %",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Sparkassenverband Bayern · 14,22 %",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -2343,6 +2383,17 @@
             "source": "sl-sf-sfcr-2025",
             "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
             "extract": "Sparkassenverband Bayern · Körperschaft des öffentlichen Rechts · Gewährträger",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Sparkassenverband Bayern · 14,22 %",
             "asOf": "2025-12-31"
           }
         ]
@@ -2359,6 +2410,23 @@
           {
             "source": "sl-sf-sfcr-2025",
             "location": "S. 4 (PDF-S. 7) · Gruppenstruktur (Transkription)",
+            "extract": "Sparkassenverband Rheinland-Pfalz · 1,58 %",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Sparkassenverband Rheinland-Pfalz · 1,58 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
             "extract": "Sparkassenverband Rheinland-Pfalz · 1,58 %",
             "asOf": "2025-12-31"
           }

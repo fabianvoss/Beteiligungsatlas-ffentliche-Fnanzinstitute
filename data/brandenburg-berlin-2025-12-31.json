@@ -1599,8 +1599,15 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "nicht erfasst",
+      "context": [
+        {
+          "source": "by-vkb-konzern-2025",
+          "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+          "extract": "Sparkassenverband Bayern · 14,22 %",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
       "form": {
         "value": "Anstalt des öffentlichen Rechts",
         "evidence": [
@@ -1619,6 +1626,28 @@
             "source": "feuersozietaet-gb-2025",
             "location": "Anhang · PDF-S. 55",
             "extract": "Die alleinige Aktionärin, die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "145489815900",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 44 · Bilanz",
+            "extract": "Grundkapital · 1.454.898.159",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "PDF-S. 44 · Bilanz",
+            "extract": "Grundkapital · 1.454.898.159",
             "asOf": "2025-12-31"
           }
         ]
