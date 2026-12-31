@@ -1,0 +1,50 @@
+name: BW exact physical synthetic closeup proof
+on:
+  push:
+    branches: [dot/bw-synthetic-bound-complete-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: |
+          test "$(git rev-parse HEAD^)" = "74ef8231f555a9f3cfe68cea36f58880b220738f"
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
+      - run: pnpm install --frozen-lockfile
+      - run: node --test tests/synthetic-closeup-bound.test.ts
+      - run: |
+          pnpm exec prettier --write tests/synthetic-closeup-bound.ts tests/synthetic-closeup-bound.test.ts tests/all-nets.tsx tests/representative.spec.ts docs/wiki/dichte-netze.md
+          git hash-object tests/synthetic-closeup-bound.ts tests/synthetic-closeup-bound.test.ts tests/all-nets.tsx tests/representative.spec.ts docs/wiki/dichte-netze.md
+          pnpm typecheck
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - run: WEBKIT=1 pnpm exec playwright test tests/representative.spec.ts --project=iPhone --grep 'Ganz nah hat jede Institution Zeichen und Namen, auch wenn es 2624 sind' --workers=1 --retries=0 --reporter=list
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: bw-synthetic-bound-proof
+          path: test-results/
+          if-no-files-found: ignore
+      - run: |
+          mkdir -p /tmp/bw-formatted
+          for p in tests/synthetic-closeup-bound.ts tests/synthetic-closeup-bound.test.ts tests/all-nets.tsx tests/representative.spec.ts docs/wiki/dichte-netze.md; do
+            pnpm exec prettier "$p" > "/tmp/bw-formatted/$(basename "$p")"
+          done
+        if: always()
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: bw-synthetic-bound-formatted
+          path: /tmp/bw-formatted/
