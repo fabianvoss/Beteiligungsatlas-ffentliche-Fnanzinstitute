@@ -19,6 +19,11 @@ import {
 import { places } from "./map.ts";
 import { releaseNativeUrl, actuallyEnlarged } from "./release-native.ts";
 import type {} from "./release-native-entry.ts";
+import {
+  releasePointState,
+  reopenedReleasePoint,
+  type ReleasePoint,
+} from "./release-point.ts";
 import { atlas } from "../src/model.ts";
 import { institutionId } from "./stock.ts";
 import { direction, separate, sky } from "../src/sky.ts";
@@ -280,7 +285,8 @@ test.beforeEach(async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
     !process.env.ATLAS_URL &&
-      info.title.includes("herausgezoomt und anderswo heran")
+      (info.title.includes("herausgezoomt und anderswo heran") ||
+        info.title.includes("Anderswo heran, wieder heraus"))
       ? await releaseNativeUrl()
       : url,
   );
@@ -374,16 +380,77 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
 
     test("Anderswo heran, wieder heraus und an der ausgewählten Institution heran: wieder geöffnet", async ({
       page,
-    }) => {
+    }, info) => {
       await open(page);
       await steps(page, "out", 4);
       const { place } = await faraway(page, source());
       await steps(page, "in", 1, place);
       await isLeft(page);
       await steps(page, "out", 2);
-      const there = await selection(page, source());
-      await steps(page, "in", 6, there);
-      await isOpen(page);
+      const raw = (await places(page)).get(source());
+      if (raw || process.env.ATLAS_URL) {
+        const there = raw ?? (await selection(page, source()));
+        await steps(page, "in", 6, there);
+        await isOpen(page);
+        return;
+      }
+      const id = institutionId(atlas, source());
+      const evidence = () => page.evaluate((id) => window.releasePoint(id), id);
+      let observed = await evidence();
+      const out: (ReleasePoint | undefined)[] = [observed];
+      const near: (ReleasePoint | undefined)[] = [];
+      try {
+        expect(
+          releasePointState(observed, id),
+          "Missing release point must be geometrically offscreen",
+        ).toBe("outside");
+        for (
+          let i = 0;
+          releasePointState(observed, id) === "outside" && i < 7;
+          i++
+        ) {
+          await steps(page, "out", 1);
+          await isLeft(page);
+          observed = await evidence();
+          out.push(observed);
+        }
+        expect(
+          releasePointState(observed, id),
+          "Real visible star and exact hit after further normal zoom out",
+        ).toBe("ready");
+        expect(observed!.name).toBe(source());
+        const there = observed!.at;
+        expect(
+          await net(page).evaluate((el, at) => {
+            const room = Math.min(at.x, innerWidth - at.x) - 2;
+            const start = Math.min(100, room / 1.25);
+            return [0, -start, start, -start * 1.25, start * 1.25].every((dx) =>
+              el.contains(document.elementFromPoint(at.x + dx, at.y)),
+            );
+          }, there),
+          "Actual return gesture lies on map",
+        ).toBe(true);
+        for (let i = 0; i < 6 + out.length - 1; i++) {
+          await steps(page, "in", 1, there);
+          near.push(await evidence());
+        }
+        expect(
+          near.some((p) => reopenedReleasePoint(p, id, source())),
+          "Complete actual name, symbol and exact hit upon reopening",
+        ).toBe(true);
+        await isOpen(page);
+        await isStillChosen(page, source());
+      } finally {
+        await info.attach("release-point-qualification", {
+          body: JSON.stringify({
+            raw: "Missing release point: " + source(),
+            id,
+            out,
+            near,
+          }),
+          contentType: "application/json",
+        });
+      }
     });
 
     test("Ein wenig heraus und wieder heran löst nichts, wo auch immer", async ({
