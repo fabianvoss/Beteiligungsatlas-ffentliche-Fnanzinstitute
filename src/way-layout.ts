@@ -4,7 +4,18 @@
 //
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
-import type { Point, Rect } from "./point.ts";
+import { crosses, square, type Point, type Rect } from "./point.ts";
+import { wayStrokeWidth } from "./sizes.ts";
+
+/** Whether a painted step enters the reserved square of a station, in screen pixels. */
+export function stepCrossesStation(
+  from: Point,
+  to: Point,
+  station: Point,
+  halfRoom: number,
+) {
+  return crosses(from, to, square(station, halfRoom + wayStrokeWidth / 2));
+}
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {

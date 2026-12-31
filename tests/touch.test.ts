@@ -493,7 +493,10 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
   };
   assert.equal(legacyWayNeedsCompact(example([80, 300], false)), false);
   assert.equal(legacyWayNeedsCompact(example([80, 620], false)), true);
+  // The straight stroke cuts the point's reserved space beside its center.
+  assert.equal(legacyWayNeedsCompact(example([211, 300], false)), true);
   assert.equal(compactWayFits(example([80, 300], true), measure), true);
+  assert.equal(compactWayFits(example([211, 300], true), measure), false);
   assert.equal(compactWayFits(example([200, 300], true), measure), false);
   // An exact figure may not be omitted if its actual permitted slot is free.
   assert.equal(
