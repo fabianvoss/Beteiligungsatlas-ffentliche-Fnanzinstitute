@@ -1,5 +1,4 @@
 import { test, expect, type Locator } from "@playwright/test";
-import { toggleFilters } from "./controls.ts";
 import { drawn } from "./map.ts";
 import countries from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import { pathToFileURL } from "node:url";
@@ -77,7 +76,7 @@ for (const [width, height] of [
     await expect(sources.getByRole("link").first()).toBeVisible();
   });
 
-test("Die länderübergreifende Identität, Auswahl und Filter bleiben beim Blick in den Datenstand erhalten", async ({
+test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den Datenstand erhalten", async ({
   page,
 }) => {
   await page.goto(url);
@@ -105,13 +104,6 @@ test("Die länderübergreifende Identität, Auswahl und Filter bleiben beim Blic
   ).toHaveAttribute("href", /#page=129$/);
   await panel.getByRole("button", { name: "Schließen" }).click();
 
-  await toggleFilters(page);
-  const membership = page.getByRole("checkbox", {
-    name: "Mitgliedschaft",
-    exact: true,
-  });
-  await membership.uncheck();
-  await toggleFilters(page);
   // A phone leads to the record from the profile, not while one is chosen.
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await panel.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
@@ -130,11 +122,9 @@ test("Die länderübergreifende Identität, Auswahl und Filter bleiben beim Blic
   await expect(panel).toHaveCount(0);
   await expect(helaba).toHaveCount(1);
   await expect(helaba).toHaveAttribute("aria-pressed", "true");
-  await toggleFilters(page);
-  await expect(membership).not.toBeChecked();
 });
 
-test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig im Netz", async ({
+test("Trägerschaft und Kapitalbeteiligung bleiben gemeinsam im Netz und Nachweis", async ({
   page,
 }) => {
   await page.goto(
@@ -145,37 +135,17 @@ test("Trägerschaft und Kapitalbeteiligung filtern Beschriftungen unabhängig im
   await search.fill("Helaba");
   await search.press("Enter");
   const color = async () => (await drawn(page, "Land Hessen", "Helaba")).color;
-  const capitalColor = await color();
+  expect(await color()).toBeDefined();
   await expect(
     network.getByRole("button", { name: /^Land Hessen → Helaba · / }),
   ).toHaveAccessibleName(
     /^Land Hessen → Helaba · Trägerschaft und Kapitalbeteiligung · .* %/,
   );
-  await toggleFilters(page);
-  const capital = page.getByRole("checkbox", {
-    name: "Kapitalbeteiligung",
-    exact: true,
-  });
-  const holder = page.getByRole("checkbox", {
-    name: "Trägerschaft",
-    exact: true,
-  });
-  await capital.uncheck();
-  await toggleFilters(page);
-  const edge = network.getByRole("button", {
-    name: "Land Hessen → Helaba · Trägerschaft",
-    exact: true,
-  });
-  await expect(edge).toBeVisible();
-  await expect(edge).toBeEmpty();
-  expect(await color()).not.toEqual(capitalColor);
-  await toggleFilters(page);
-  await capital.check();
-  await holder.uncheck();
-  await toggleFilters(page);
   const shared = network.getByRole("button", { name: /^Land Hessen → Helaba/ });
   await expect(shared).toHaveAccessibleName(/%/);
-  await expect(shared).not.toHaveAccessibleName(/Trägerschaft/);
+  await expect(shared).toHaveAccessibleName(
+    /Trägerschaft und Kapitalbeteiligung/,
+  );
   await shared.click();
   const panel = page.getByRole("dialog");
   await expect(

@@ -364,7 +364,7 @@ async function open({ width, height, count }: Survey) {
         throw Error("Expected one selected net");
       const found: string[] = [];
       for (const id of ids) {
-        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        const sight = view === "direct" ? undefined : sightNets(id)?.[view];
         if (view !== "direct" && !sight) {
           if (expected) found.push(`Missing selected net: ${view}/${id}`);
           continue;
@@ -417,7 +417,7 @@ async function open({ width, height, count }: Survey) {
     },
     /** A star cloud advertises details individually, not every control at opening. */
     cloudNetReachability(id: string, view: View, expected: NetIdentity) {
-      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      const sight = view === "direct" ? undefined : sightNets(id)?.[view];
       if (view !== "direct" && !sight) return undefined;
       const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
         touches(l, id),
@@ -660,7 +660,7 @@ async function open({ width, height, count }: Survey) {
     },
     /** One risk net. Every detail is observed in an actual reachable picture. */
     netReachability(id: string, view: View, expected: NetIdentity) {
-      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      const sight = view === "direct" ? undefined : sightNets(id)?.[view];
       if (view !== "direct" && !sight)
         throw Error(`Missing selected net: ${view}/${id}`);
       const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
@@ -870,7 +870,7 @@ async function open({ width, height, count }: Survey) {
     ) {
       if (width !== 1264 || height !== 418 || count !== undefined)
         throw Error("Physical way requires the actual Desktop frame");
-      const sight = sightNets(id, [])?.assets;
+      const sight = sightNets(id)?.assets;
       const route = sight?.net.lines.find(
         (line) => line.source === id && line.target === target,
       );
@@ -1179,7 +1179,7 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       const down = width <= height;
       for (const id of ids) {
-        const sight = sightNets(id, [])?.[view];
+        const sight = sightNets(id)?.[view];
         if (!sight) continue;
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
@@ -1414,7 +1414,7 @@ async function open({ width, height, count }: Survey) {
       step: number,
     ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
-      const { net } = sightNets(id, [])![view]!;
+      const { net } = sightNets(id)![view]!;
       const route = net.lines.find((l) => short.get(l.target) === to)!;
       const { steps } = route;
       const own = calculatedLines(net);
@@ -1535,7 +1535,7 @@ async function open({ width, height, count }: Survey) {
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
-        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        const sight = view === "direct" ? undefined : sightNets(id)?.[view];
         const route = sight?.net.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (view !== "direct" && !steps) continue;
@@ -1630,7 +1630,7 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
-        const net = sightNets(id, [])?.[view]?.net;
+        const net = sightNets(id)?.[view]?.net;
         const route = net?.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (!net || !route || !steps) {
@@ -1719,7 +1719,7 @@ async function open({ width, height, count }: Survey) {
       const middle = { x: width / 2, y: height / 2 };
       const star = (id: string) => picture.look(id)!;
       for (const id of ids) {
-        const net = sightNets(id, [])?.[view]?.net;
+        const net = sightNets(id)?.[view]?.net;
         const route = net?.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (!net || !route || !steps) {
@@ -1831,7 +1831,7 @@ async function open({ width, height, count }: Survey) {
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
-        const sight = sightNets(id, [])?.assets;
+        const sight = sightNets(id)?.assets;
         if (!sight) continue;
         count++;
         const direct = {

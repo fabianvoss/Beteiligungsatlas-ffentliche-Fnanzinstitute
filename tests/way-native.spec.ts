@@ -74,9 +74,7 @@ async function enter(page: Page, from: string, to: string) {
 }
 function route(source: string, destination: string) {
   if (!atlas.graph.institutions.some((i) => i.id === source)) return;
-  return atlas
-    .assetsNet(source, [])
-    .stakes.find((s) => s.target === destination);
+  return atlas.assetsNet(source).stakes.find((s) => s.target === destination);
 }
 const expectedOf = (stake: NonNullable<ReturnType<typeof route>>) => ({
   ids: [...new Set(stake.steps.flatMap((s) => [s.from, s.to]))].sort(),

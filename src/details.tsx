@@ -9,7 +9,6 @@ import {
   Info,
   MapPin,
   MoveRight,
-  SlidersHorizontal,
   Vote,
   X,
   ChevronRight,
@@ -449,9 +448,6 @@ function Help() {
           </li>
           <li>
             <Info size={18} /> Profil öffnen
-          </li>
-          <li>
-            <SlidersHorizontal size={18} /> Beziehungen filtern
           </li>
           <li>
             <Database size={18} /> Datenstand

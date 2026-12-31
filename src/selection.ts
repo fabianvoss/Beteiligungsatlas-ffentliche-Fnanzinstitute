@@ -133,7 +133,7 @@ export class Nets {
 
   around(
     chosen: Chosen,
-    /** All recorded lines that no filter hides. */
+    /** All recorded lines. */
     recorded: readonly Line[],
     /** The sky on this screen. */
     sky: OpenSky,
@@ -251,7 +251,7 @@ export class Nets {
       : space;
     const net = surroundingNet(
       institutions.map((n) => n.id),
-      // Who leads to whom now, filters considered.
+      // Who leads to whom now.
       neighborsOf({ institutions, relationships: recorded }),
       id,
       circle,

@@ -71,8 +71,8 @@ for (const s of screens)
     for (const { id } of graph.institutions)
       for (const own of [
         lines,
-        viewLines(atlas.influenceNet(id, [])),
-        viewLines(atlas.assetsNet(id, [])),
+        viewLines(atlas.influenceNet(id)),
+        viewLines(atlas.assetsNet(id)),
       ]) {
         const list = withRows(membersOf(graph, id, own), id, own),
           a = check(list, s, measured);

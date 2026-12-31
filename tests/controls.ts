@@ -95,9 +95,6 @@ export async function wholeNet(page: Page) {
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
 }
 
-export const toggleFilters = (page: Page) =>
-  page.getByTitle("Beziehungen filtern").click();
-
 /**
  * Puts the time of the page into the test's hands, which has to happen before it
  * loads. Until `freeze` it passes as usual.

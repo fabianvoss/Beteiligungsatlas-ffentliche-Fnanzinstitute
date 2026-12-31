@@ -532,13 +532,11 @@ test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellsch
     });
 });
 
-test("Ausgeblendete Treuhand zählt nicht, auch der Treuhänder gilt dann nicht als solcher", () => {
-  const held = (hidden: string[]) =>
-    atlas
-      .influenceNet("gamma", hidden)
-      .stakes.find((s) => s.target === "nordlb")!.principals;
-  assert.deepEqual(held([]), ["sparkassenstuetzungsfonds"]);
-  assert.deepEqual(held(["Treuhand"]), []);
+test("Treuhand zählt vollständig und der Treugeber bleibt benannt", () => {
+  const held = atlas
+    .influenceNet("gamma")
+    .stakes.find((s) => s.target === "nordlb")!;
+  assert.deepEqual(held.principals, ["sparkassenstuetzungsfonds"]);
 });
 
 test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 100 %", () => {

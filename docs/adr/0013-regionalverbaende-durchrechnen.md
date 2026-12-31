@@ -18,3 +18,5 @@ Dasselbe gilt für kommunale Zweckverbände: Ist dort kein Anteil bekannt, steht
 - Bei wechselseitigen Beteiligungen bleiben Netzverteilung, rechtliche Beteiligungsquote und unbekannter Halterrest unterschiedliche Größen. Nur die belegte oder ausdrücklich qualifizierte Quote darf in den jeweils freigegebenen Rechenweg eingehen.
 
 Bis zur geprüften Aktivierung auf dem vollständigen aktuellen Bestand bleiben die bisherigen Berechnungen und Darstellungen unverändert. „Besondere Quoten“ öffnet nach der Aktivierung ein Blatt mit den gesonderten Angaben; ein Rechenweg zeigt gegebenenfalls den Halterrest, die rechtliche Beteiligung und die zugrunde liegenden Belege getrennt.
+
+Die Berechnung setzt den vollständigen Beziehungsbestand voraus. Der frühere Beziehungsartenfilter wird mit [#181](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/181) spätestens vor der Aktivierung entfernt; der neue Institutionsfilter ändert nur die Darstellung, nicht die Berechnung.

@@ -11,7 +11,6 @@ import {
   settled,
   show,
   sightButton,
-  toggleFilters,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -440,7 +439,7 @@ test("Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam", async 
   await expect(share).toBeFocused();
 });
 
-test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", async ({
+test("Zurück führt vom vollständigen Weg über das Netz zur vorigen Institution", async ({
   page,
 }) => {
   await open(page, "Helaba");
@@ -448,12 +447,9 @@ test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", asyn
   await show(page, "Vermögen");
   await link(page, "Land Niedersachsen", "NORD/LB").click();
   await expect(wayResult(page)).toBeVisible();
-  await toggleFilters(page);
-  await page
-    .getByRole("checkbox", { name: "Kapitalbeteiligung", exact: true })
-    .uncheck();
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(wayResult(page)).toHaveCount(0);
-  await toggleFilters(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("NORD/LB");
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helaba");
 });

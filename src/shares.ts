@@ -280,7 +280,7 @@ export const hasOwn = ({ share }: OwnPart) =>
 /**
  * The same answer again without working it out twice. Only for use within one
  * calculation, never at the top of a module: The answers depend on its snapshot,
- * its hidden kinds and its ends, and are to go with them.
+ * its ends, and are to go with them.
  */
 export function remember<T>(find: (id: string) => T) {
   const known = new Map<string, T>();
@@ -324,8 +324,6 @@ export function capitalShares(
     | "stakes"
     | "collective"
   >,
-  /** Kinds of relationships that do not count. */
-  hidden: string[] = [],
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
   /** Deliberately opt-in; production uses the existing net until #190 is accepted. */
@@ -604,12 +602,8 @@ export function capitalShares(
     );
   }
   function holdings(id: string) {
-    const { basis, rows } = profile(id).stakes;
-    return ends.has(id) || hidden.includes(basisKinds[basis])
-      ? []
-      : rowAllowed
-        ? rows.filter(rowAllowed)
-        : rows;
+    const { rows } = profile(id).stakes;
+    return ends.has(id) ? [] : rowAllowed ? rows.filter(rowAllowed) : rows;
   }
   function chains(
     source: string,
@@ -695,9 +689,7 @@ export function capitalShares(
     (incoming.get(id) ?? []).map((r) => r.source);
   /** From where proven relationships of any kind lead to an institution. */
   const leadingTo = remember((id): ReadonlySet<string> => reach(id, previous));
-  const trustees = hidden.includes("Treuhand")
-    ? []
-    : proven.filter((r) => r.kinds.includes("Treuhand"));
+  const trustees = proven.filter((r) => r.kinds.includes("Treuhand"));
   // Sole named source-supported correction, without changing profile/graph
   // or adding the other issuer shareholders. Reject an outdated/changed row;
   // no generic "combined is direct" rule, no change to the quote or its band.
@@ -1323,7 +1315,6 @@ export function capitalShares(
   /** Staged opt-in: do not claim new answers for unsupported paths. */
   function requireSupportedNet(id: string, influenceCycle = false) {
     if (!endpointMode) return;
-    if (hidden.length) throw Error("#190: Filter nicht freigegeben");
     const scope = new Set([...reach(id, above), ...reach(id, below)]);
     // Ownership-only cycles outside the influence target's ancestor cone do
     // not participate in its Control/openWays proof. The actual voting cone
@@ -1611,7 +1602,6 @@ export function capitalShares(
     const upwards = capitalShares(
       connections,
       profile,
-      hidden,
       partition?.hard ?? last,
       undefined,
       allowed,
@@ -1643,7 +1633,6 @@ export function capitalShares(
       ? capitalShares(
           connections,
           profile,
-          hidden,
           new Set(),
           undefined,
           allowed,
@@ -1658,7 +1647,6 @@ export function capitalShares(
       capitalShares(
         connections,
         profile,
-        hidden,
         hard,
         undefined,
         excludedAttributions.size ? economicRow : undefined,
@@ -1963,9 +1951,7 @@ export function capitalShares(
       },
     }),
     wholeShare: wholly,
-    sponsorships: connections.filter((r) =>
-      r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
-    ),
+    sponsorships: connections.filter((r) => r.kinds.includes("Trägerschaft")),
     /** One step from a holder to its target. */
     step(r: Connection) {
       const reason = openReason(r, false);

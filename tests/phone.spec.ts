@@ -1,14 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import {
-  choose,
-  fingers,
-  settled,
-  show,
-  toggleFilters,
-  wholeNet,
-  zoom,
-} from "./controls.ts";
+import { choose, fingers, settled, show, wholeNet, zoom } from "./controls.ts";
 import { collisions } from "./map.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -167,18 +159,21 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
   }
 });
 
-test("Der Filter behält seinen Namen, wenn eine Art abgewählt ist", async ({
+test("Kein Beziehungsartenfilter in Kopf oder Hilfe bei drei Breiten", async ({
   page,
 }) => {
   await page.goto(atlas);
-  const filter = page.locator(".relationship-filters summary");
-  await toggleFilters(page);
-  await page.getByRole("checkbox").first().uncheck();
-  for (const width of [393, 900, 1264]) {
+  for (const width of [393, 820, 1264]) {
     await page.setViewportSize({ width, height: 663 });
-    await expect(filter).toHaveAccessibleName(
-      /^Beziehungen filtern, \d+ von \d+ Arten$/,
+    await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
+    await expect(page.locator(".relationship-filters")).toHaveCount(0);
+    await page.getByRole("button", { name: "Hilfe" }).click();
+    const panel = page.getByRole("dialog");
+    await expect(panel).not.toContainText("Beziehungen filtern");
+    await expect(panel).toContainText(
+      "Die Pfeilfarben kennzeichnen die Beziehungsarten",
     );
+    await panel.getByRole("button", { name: "Schließen" }).click();
   }
 });
 

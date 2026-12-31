@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { toggleFilters } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 
 test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfunktion auffindbar", async ({
@@ -35,24 +34,6 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
   await show("Sparkasse Leipzig");
   await expect(membership).toBeVisible();
   await expect(centralBank).toBeVisible();
-  await toggleFilters(page);
-  const membershipFilter = page.getByRole("checkbox", {
-    name: "Mitgliedschaft",
-    exact: true,
-  });
-  const centralFilter = page.getByRole("checkbox", {
-    name: "Zentralbankfunktion",
-    exact: true,
-  });
-  await membershipFilter.uncheck();
-  await expect(membership).toHaveCount(0);
-  await expect(centralBank).toBeVisible();
-  await membershipFilter.check();
-  await centralFilter.uncheck();
-  await expect(centralBank).toHaveCount(0);
-  await expect(membership).toBeVisible();
-  await centralFilter.check();
-  await toggleFilters(page);
   const dialog = page.getByRole("dialog");
   for (const [edge, source, kind] of [
     [membership, "Die Mitgliedssparkassen des OSV", "Mitgliedschaft"],

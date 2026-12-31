@@ -11,7 +11,6 @@ import {
   show,
   sightButton,
   title,
-  toggleFilters,
   zoom,
   wayResult as way,
 } from "./controls.ts";
@@ -336,7 +335,7 @@ test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
   await expect(way(page)).toBeVisible();
 });
 
-test("Nimmt ein Filter dem Weg einige Schritte, steht der Rest wieder ganz im Bild", async ({
+test("Nach Zurück und erneutem Öffnen steht der vollständige lange Weg wieder ganz im Bild", async ({
   page,
 }) => {
   await openWay(
@@ -348,14 +347,15 @@ test("Nimmt ein Filter dem Weg einige Schritte, steht der Rest wieder ganz im Bi
   const steps = net(page).locator("button.quote:not(.beyond)");
   await expect(steps).toHaveCount(10);
   for (let i = 0; i < 5; i++) await zoom(page, "in");
-  await toggleFilters(page);
-  await page
-    .getByRole("checkbox", { name: "Mitgliedschaft", exact: true })
-    .uncheck();
-  await toggleFilters(page);
+  await back(page).click();
+  await net(page)
+    .getByRole("button", {
+      name: /^Landkreis Vorpommern-Greifswald → Bürgschaftsbank MV/,
+    })
+    .click();
   await settled(page);
   await expect(way(page)).toBeVisible();
-  await expect(steps).toHaveCount(6);
+  await expect(steps).toHaveCount(10);
   for (const one of await onWay(page).all())
     await expect(one).toBeInViewport({ ratio: 1 });
 });

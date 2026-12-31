@@ -76,7 +76,7 @@ test("Ein Kreis im einen Bestand ist keiner im anderen", () => {
   }
 });
 
-test("Ausgeblendete Beziehungsarten gelten nur für die eine Abfrage", () => {
+test("Treuhand und Kapitalbeteiligungen bleiben bei wiederholten Abfragen vollständig", () => {
   const trust = (source: string, target: string) => ({
     id: source + "-" + target,
     source,
@@ -102,23 +102,14 @@ test("Ausgeblendete Beziehungsarten gelten nur für die eine Abfrage", () => {
         Geber: 6000,
         Land: 4000,
       });
-      assert.deepEqual(owners(view("Bank", ["Treuhand"]), "Bank"), {
-        Treuhaender: 6000,
-        Land: 4000,
-      });
-      // Without shares nobody owns anything.
-      assert.deepEqual(
-        owners(view("Bank", ["Kapitalbeteiligung"]), "Bank"),
-        {},
-      );
     }
   assert.deepEqual(owners(net.influenceNet("Tochter"), "Tochter"), {
     Geber: 10000,
   });
-  assert.deepEqual(
-    owners(net.influenceNet("Tochter", ["Treuhand"]), "Tochter"),
-    { Treuhaender: 10000 },
-  );
+  assert.deepEqual(owners(net.assetsNet("Tochter"), "Tochter"), {
+    Geber: 6000,
+    Land: 4000,
+  });
 });
 
 test("Was am Regionalverband selbst zählt, gilt hinter ihm nicht, wer auch zuerst gefragt wird", () => {

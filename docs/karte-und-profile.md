@@ -16,7 +16,7 @@ Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
@@ -25,7 +25,7 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Filter, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
+- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
 - Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
@@ -61,7 +61,7 @@ Die Anordnung von Netz und Weg, der Platzgeber, das Einzelbild und der Berührun
 
 ### Himmel
 
-Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen, auch wenn ein Filter sie ausblendet: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Wer keinen belegten Sitz hat, etwa ein Zweckverband, folgt dem Land der Institutionen, mit denen er verbunden ist. Derselbe Bestand ergibt immer dasselbe Bild.
+Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Wer keinen belegten Sitz hat, etwa ein Zweckverband, folgt dem Land der Institutionen, mit denen er verbunden ist. Derselbe Bestand ergibt immer dasselbe Bild.
 
 Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 
@@ -112,7 +112,7 @@ Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den ber
 - **Treuhand.** Der Anteil steht beim Treugeber, auch wenn dieser ein Sammelknoten ist wie der Sparkassenstützungsfonds. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil bei ihm. An der Zahl steht kein Vermerk, die Linie behält Farbe und Strichart der Treuhand. Weg, Rechenweg und der zugängliche Name der Linie nennen den Treuhänder.
 - **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
-- **Filter.** Ausgeblendete Beziehungsarten zählen nicht mit. Würden sie das Ergebnis ändern, steht beim Hinweis „Ohne Mitgliedschaften gerechnet.“
+- **Vollständiger Bestand.** Alle erfassten Beziehungsarten zählen in den berechneten Ansichten; die Art einer Beziehung bleibt an ihrer Farbe und im Nachweis erkennbar.
 
 Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Nur wenn „Zurück“ zu einem Weg führt, steht wieder die Ansicht, aus der er stammt. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
 
@@ -131,7 +131,7 @@ Die Browser-Abnahme nach [#216](https://github.com/fabianvoss/Beteiligungsatlas-
 
 „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Bei einem Eigentümer im Kreis nennt der Rechenweg zuerst die Zahl im Netz und warum sie unter seiner Quote liegt. Mit der Aktivierung von ADR-0013 unterscheidet der Rechenweg zudem den im Netz ausgewiesenen unbekannten Halterrest von der vollen rechtlichen Beteiligung des Verbandes. Bei Einfluss nennt er belegte gesetzliche Stimmrechte, ausdrücklich qualifizierte Gruppenquoten und enthaltene bzw. möglicherweise überlappende Einzelquoten getrennt. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 
-Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg. Nimmt ein Filter dem Weg einige Schritte, stellt sich der Rest neu auf. Nimmt er den Weg ganz aus dem Netz, schließt dieser sich, und „Zurück“ führt gleich zum vorigen Schritt.
+Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg.
 
 ## Datenstand und Abdeckung
 

@@ -250,10 +250,11 @@ test("Unsupported modes and relationships fail explicitly, without changing the 
   assert.doesNotThrow(() => loadAtlas(combined).assetsNet("T"));
   // An independent ordinary combined quote keeps its own old semantics.
   assert.doesNotThrow(() => loadAtlas(combined, optIn).assetsNet("T"));
-  assert.throws(
-    () => loadAtlas(partial, optIn).assetsNet("T", ["Mitgliedschaft"]),
-    /Filter nicht freigegeben/,
-  );
+  assert.deepEqual(owners(loadAtlas(partial, optIn).assetsNet("T"), "T"), {
+    A: r(1n, 5n),
+    V: r(3n, 10n),
+    B: r(1n, 2n),
+  });
   assert.throws(
     () => loadAtlas(loop, optIn).influenceNet("G"),
     /Kreis nicht freigegeben/,
