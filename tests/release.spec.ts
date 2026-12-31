@@ -280,7 +280,7 @@ test.beforeEach(async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
     !process.env.ATLAS_URL &&
-      info.title.includes("herausgezoomt und anderswo heran")
+      (info.title.includes("herausgezoomt und anderswo heran") || info.title.includes("Anderswo heran, wieder heraus"))
       ? await releaseNativeUrl()
       : url,
   );
@@ -381,8 +381,24 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
       await steps(page, "in", 1, place);
       await isLeft(page);
       await steps(page, "out", 2);
-      const there = await selection(page, source());
-      await steps(page, "in", 6, there);
+      const id = institutionId(atlas, source());
+      const evidence = async () => page.evaluate((id) => window.releasePoint(id), id) as Promise<{id:string; at:Point; exact?:{institution?:string}; rounded?:{institution?:string}; tiles:{kind:string;symbol:boolean}[]; kind:string; visible:boolean; k:number}>;
+      const raw = (await places(page)).get(source());
+      const observed = await evidence();
+      console.log("RELEASE_MISSING_RAW", JSON.stringify({source:source(), raw, observed}));
+      const there = raw ?? observed.at;
+      if (!raw) {
+        expect(observed.visible).toBe(true);
+        expect(observed.tiles.some(tile => tile.kind === observed.kind)).toBe(true);
+        expect(observed.exact?.institution).toBe(id);
+        expect(observed.rounded?.institution).toBe(id);
+      }
+      const trace = [];
+      for(let i=0;i<6;i++) {
+        await steps(page, "in", 1, there);
+        trace.push(await evidence());
+      }
+      console.log("RELEASE_RETURN_TRACE", JSON.stringify(trace));
       await isOpen(page);
     });
 
