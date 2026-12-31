@@ -17,6 +17,8 @@ import {
   zoom,
 } from "./controls.ts";
 import { places } from "./map.ts";
+import { releaseNativeUrl, actuallyEnlarged } from "./release-native.ts";
+import type {} from "./release-native-entry.ts";
 import { atlas } from "../src/model.ts";
 import { institutionId } from "./stock.ts";
 import { direction, separate, sky } from "../src/sky.ts";
@@ -270,13 +272,18 @@ async function faraway(page: Page, source: string, fullSky = false) {
   expect(gap(place, from)).toBeGreaterThan(150);
   return { name, place };
 }
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
   // The screens the atlas is looked at most.
   await page.setViewportSize(
     phone(page) ? { width: 393, height: 663 } : { width: 1264, height: 585 },
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(
+    !process.env.ATLAS_URL &&
+      info.title.includes("herausgezoomt und anderswo heran")
+      ? await releaseNativeUrl()
+      : url,
+  );
 });
 
 for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
@@ -297,17 +304,29 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         else await isLeft(page);
         const { name, place } = await faraway(page, source(), far === "Ganz");
         const before = await places(page);
+        const observed = !process.env.ATLAS_URL;
+        let previous = observed
+          ? await page.evaluate(() => window.releaseZoom())
+          : undefined;
         const seen: number[] = [];
         let moved = false;
         for (let i = 0; i < 6; i++) {
           await steps(page, "in", 1, place);
           const now = await places(page);
-          moved ||= [...now].some(
-            ([other, at]) =>
-              other !== name &&
-              before.has(other) &&
-              gap(at, before.get(other)!) > 5,
-          );
+          if (previous) {
+            // A star still paints even when it loses its accessible button.
+            const next = await page.evaluate(() => window.releaseZoom());
+            moved ||= actuallyEnlarged(previous, next, name);
+            previous = next;
+          } else {
+            // A published page has no local test observer.
+            moved ||= [...now].some(
+              ([other, at]) =>
+                other !== name &&
+                before.has(other) &&
+                gap(at, before.get(other)!) > 5,
+            );
+          }
           // Where many stand close, its star is no button for a while.
           const there = now.get(name);
           if (there) seen.push(Math.round(gap(there, place)));
