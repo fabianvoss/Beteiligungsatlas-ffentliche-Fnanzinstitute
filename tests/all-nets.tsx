@@ -1676,8 +1676,11 @@ async function open({ width, height, count }: Survey) {
         if (scene.institutions.find((n) => n.id === id)?.name) continue;
         const raw = short.get(id)!;
         wrong.push(raw);
-        const frame = (picture as unknown as { last: Frame }).last;
+        const original = (picture as unknown as { last: Frame }).last;
         const actual = picture as unknown as {
+          last: Frame;
+          memory: { sides: ReadonlyMap<string, number> };
+          coming?: { sides: ReadonlyMap<string, number> };
           text: Measure;
           skyWants(
             items: Item[],
@@ -1685,6 +1688,23 @@ async function open({ width, height, count }: Survey) {
             grown: ReadonlyMap<string, Grown>,
           ): Want[];
         };
+        // Capture the very allocator memory and goal used for a fresh settled
+        // paint, and ensure the original missing-name picture was unchanged.
+        const kept = actual.memory.sides.get(id);
+        const goal = actual.coming?.sides.get(id);
+        paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const frame = actual.last;
+        if (
+          !same(original.camera, frame.camera) ||
+          !same([...original.positions], [...frame.positions]) ||
+          !same(
+            [...original.labels].map(([i, l]) => [i.id, l]),
+            [...frame.labels].map(([i, l]) => [i.id, l]),
+          )
+        )
+          continue;
         const want = actual
           .skyWants(
             [...frame.items],
@@ -1704,9 +1724,14 @@ async function open({ width, height, count }: Survey) {
           continue;
         const order = [
           ...new Set(
-            [want.first, want.promised, ...want.sides, ...skyNameSides].filter(
-              (s): s is number => s !== undefined,
-            ),
+            [
+              want.first,
+              want.promised,
+              kept,
+              goal,
+              ...want.sides,
+              ...skyNameSides,
+            ].filter((s): s is number => s !== undefined),
           ),
         ];
         if (
