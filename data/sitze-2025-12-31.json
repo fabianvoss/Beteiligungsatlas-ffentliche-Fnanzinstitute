@@ -126,6 +126,28 @@
       ]
     },
     {
+      "id": "Altenkirchen (Westerwald)",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4568, Satzart 40",
+          "extract": "07132 · Altenkirchen (Westerwald) · Altenkirchen (Ww)"
+        }
+      ]
+    },
+    {
+      "id": "Alzey",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6295, Satzart 60",
+          "extract": "07331003 · Alzey, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Annaberg-Buchholz",
       "land": "sn",
       "evidence": [
@@ -247,6 +269,17 @@
       ]
     },
     {
+      "id": "Bad Dürkheim",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6372, Satzart 60",
+          "extract": "07332002 · Bad Dürkheim, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Ems",
       "land": "rp",
       "evidence": [
@@ -302,6 +335,17 @@
       ]
     },
     {
+      "id": "Bad Kreuznach",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4705, Satzart 60",
+          "extract": "07133006 · Bad Kreuznach, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bad Laasphe",
       "land": "nw",
       "evidence": [
@@ -320,6 +364,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1520",
           "extract": "03 · 1 · 59 · 0003 · 003 · Bad Lauterberg im Harz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Marienberg",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5560, Satzart 60",
+          "extract": "07143206 · Bad Marienberg (Westerwald), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Neuenahr-Ahrweiler",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4500, Satzart 60",
+          "extract": "07131007 · Bad Neuenahr-Ahrweiler, Stadt"
         }
       ]
     },
@@ -588,6 +654,17 @@
       ]
     },
     {
+      "id": "Bernkastel-Kues",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5689, Satzart 60",
+          "extract": "07231008 · Bernkastel-Kues, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bersenbrück",
       "land": "ni",
       "evidence": [
@@ -606,6 +683,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3464",
           "extract": "05 · 9 · 58 · 0008 · 008 · Bestwig"
+        }
+      ]
+    },
+    {
+      "id": "Biblis",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3638, Satzart 60",
+          "extract": "06431003 · Biblis"
         }
       ]
     },
@@ -654,6 +742,17 @@
       ]
     },
     {
+      "id": "Birkenfeld",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4832, Satzart 60",
+          "extract": "07134010 · Birkenfeld, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Bischoffen",
       "land": "he",
       "evidence": [
@@ -661,6 +760,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4034",
           "extract": "06 · 5 · 32 · 0002 · 002 · Bischoffen"
+        }
+      ]
+    },
+    {
+      "id": "Bitburg",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5814, Satzart 60",
+          "extract": "07232018 · Bitburg, Stadt"
         }
       ]
     },
@@ -1017,6 +1127,17 @@
       ]
     },
     {
+      "id": "Bürstadt",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3640, Satzart 60",
+          "extract": "06431005 · Bürstadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Castrop-Rauxel",
       "land": "nw",
       "evidence": [
@@ -1057,6 +1178,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2417",
           "extract": "03 · 4 · 53 · 0004 · 004 · Cloppenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Cochem",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4942, Satzart 60",
+          "extract": "07135020 · Cochem, Stadt"
         }
       ]
     },
@@ -1123,6 +1255,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3184",
           "extract": "05 · 5 · 62 · 0008 · 008 · Datteln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Daun",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6142, Satzart 60",
+          "extract": "07233501 · Daun, Stadt"
         }
       ]
     },
@@ -1398,6 +1541,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12633",
           "extract": "12 · 0 · 60 · 0052 · 052 · Eberswalde, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Edenkoben",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6728, Satzart 60",
+          "extract": "07337020 · Edenkoben, Stadt"
         }
       ]
     },
@@ -1776,6 +1930,17 @@
       ]
     },
     {
+      "id": "Frankenthal (Pfalz)",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6257, Satzart 60",
+          "extract": "07311000 · Frankenthal (Pfalz), Stadt"
+        }
+      ]
+    },
+    {
       "id": "Frankfurt (Oder)",
       "land": "bb",
       "evidence": [
@@ -1915,6 +2080,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15196",
           "extract": "16 · 0 · 52 · 0000 · 000 · Gera, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Germersheim",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6506, Satzart 40",
+          "extract": "07334 · Germersheim · Germersheim"
         }
       ]
     },
@@ -2146,6 +2322,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3724",
           "extract": "06 · 4 · 33 · 0006 · 006 · Groß-Gerau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Groß-Rohrheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3645, Satzart 60",
+          "extract": "06431010 · Groß-Rohrheim"
         }
       ]
     },
@@ -2964,6 +3151,17 @@
       ]
     },
     {
+      "id": "Ingelheim am Rhein",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6860, Satzart 60",
+          "extract": "07339030 · Ingelheim am Rhein, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Iserlohn",
       "land": "nw",
       "evidence": [
@@ -3074,6 +3272,17 @@
       ]
     },
     {
+      "id": "Kandel",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6525, Satzart 60",
+          "extract": "07334013 · Kandel, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Karlsruhe",
       "land": "bw",
       "evidence": [
@@ -3129,6 +3338,17 @@
       ]
     },
     {
+      "id": "Kirchheimbolanden",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6460, Satzart 60",
+          "extract": "07333039 · Kirchheimbolanden, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Kirchhundem",
       "land": "nw",
       "evidence": [
@@ -3147,6 +3367,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2803",
           "extract": "05 · 1 · 54 · 0036 · 036 · Kleve, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Koblenz",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 4484, Satzart 60",
+          "extract": "07111000 · Koblenz, Stadt"
         }
       ]
     },
@@ -3272,6 +3503,28 @@
       ]
     },
     {
+      "id": "Lampertheim",
+      "land": "he",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 3648, Satzart 60",
+          "extract": "06431013 · Lampertheim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Landau in der Pfalz",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6263, Satzart 60",
+          "extract": "07313000 · Landau in der Pfalz, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Landesbergen",
       "land": "ni",
       "evidence": [
@@ -3279,6 +3532,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1825",
           "extract": "03 · 2 · 56 · 5410 · 017 · Landesbergen"
+        }
+      ]
+    },
+    {
+      "id": "Landstuhl",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6572, Satzart 60",
+          "extract": "07335022 · Landstuhl, Sickingenstadt, Stadt"
         }
       ]
     },
@@ -3624,6 +3888,17 @@
       ]
     },
     {
+      "id": "Ludwigshafen am Rhein",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6788, Satzart 40",
+          "extract": "07338 · Rhein-Pfalz-Kreis · Ludwigshafen am Rhein"
+        }
+      ]
+    },
+    {
       "id": "Lutherstadt Eisleben",
       "land": "st",
       "evidence": [
@@ -3796,6 +4071,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3472",
           "extract": "05 · 9 · 58 · 0024 · 024 · Marsberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Mayen",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5054, Satzart 60",
+          "extract": "07137068 · Mayen, Stadt"
         }
       ]
     },
@@ -4328,6 +4614,17 @@
       ]
     },
     {
+      "id": "Neustadt an der Weinstraße",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6272, Satzart 60",
+          "extract": "07316000 · Neustadt an der Weinstraße, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Neustrelitz",
       "land": "mv",
       "evidence": [
@@ -4335,6 +4632,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13259",
           "extract": "13 · 0 · 71 · 0110 · 110 · Neustrelitz, Residenzstadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuwied",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5151, Satzart 60",
+          "extract": "07138045 · Neuwied, Stadt"
         }
       ]
     },
@@ -4742,6 +5050,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3395",
           "extract": "05 · 7 · 70 · 0028 · 028 · Petershagen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pirmasens",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6898, Satzart 40",
+          "extract": "07340 · Südwestpfalz · Pirmasens"
         }
       ]
     },
@@ -5307,6 +5626,17 @@
       ]
     },
     {
+      "id": "Schifferstadt",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6822, Satzart 60",
+          "extract": "07338025 · Schifferstadt, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Schleiz",
       "land": "th",
       "evidence": [
@@ -5505,6 +5835,17 @@
       ]
     },
     {
+      "id": "Simmern",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5298, Satzart 60",
+          "extract": "07140144 · Simmern/ Hunsrück, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Sinn",
       "land": "he",
       "evidence": [
@@ -5578,6 +5919,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15686",
           "extract": "16 · 0 · 72 · 0018 · 018 · Sonneberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Speyer",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6278, Satzart 60",
+          "extract": "07318000 · Speyer, Stadt"
         }
       ]
     },
@@ -5864,6 +6216,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14831",
           "extract": "14 · 7 · 30 · 5311 · 310 · Torgau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Trier",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6143, Satzart 40",
+          "extract": "07235 · Trier-Saarburg · Trier"
         }
       ]
     },
@@ -6506,6 +6869,17 @@
       ]
     },
     {
+      "id": "Wittlich",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 5780, Satzart 60",
+          "extract": "07231134 · Wittlich, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Wittmund",
       "land": "ni",
       "evidence": [
@@ -6524,6 +6898,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1314",
           "extract": "03 · 1 · 03 · 0000 · 000 · Wolfsburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Worms",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6281, Satzart 60",
+          "extract": "07319000 · Worms, Stadt"
         }
       ]
     },
@@ -6568,6 +6953,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14552",
           "extract": "14 · 6 · 26 · 0610 · 610 · Zittau, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Zweibrücken",
+      "land": "rp",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 6284, Satzart 60",
+          "extract": "07320000 · Zweibrücken, Stadt"
         }
       ]
     },
