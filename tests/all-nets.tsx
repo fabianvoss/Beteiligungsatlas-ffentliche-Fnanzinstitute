@@ -1767,6 +1767,110 @@ async function open({ width, height, count }: Survey) {
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
+    /** Temporary native opening hub telemetry. */
+    hubOpeningTrace(id: string) {
+      const paint = watchNet(below, above, sprites, () =>
+        rest(() => picture.show({ recorded, own: [] }, "home")),
+      );
+      const actual = picture as unknown as {
+        last: Frame;
+        text: Measure;
+        skyWants(
+          items: Item[],
+          camera: Camera,
+          grown: ReadonlyMap<string, Grown>,
+        ): Want[];
+      };
+      const f = actual.last;
+      const zoom = f.camera.k / f.sky.fit;
+      const grown = f.sky.at(zoom);
+      const wants = actual.skyWants([...f.items], f.camera, grown);
+      const want = wants.find((w) => w.id === id)!;
+      const block = actual.text.block(id, want.rows);
+      const marked = (item: Point & { id: string }) =>
+        paint.marks
+          .get([item.x, item.y].map((n) => n.toFixed(3)).join())
+          ?.filter((m) => m.kind === f.institutions.get(item.id)?.kind) ?? [];
+      const leaders = wants
+        .slice()
+        .sort((a, b) => b.degree - a.degree || a.id.localeCompare(b.id))
+        .slice(0, 12)
+        .map((w) => ({
+          id: w.id,
+          degree: w.degree,
+          x: w.x,
+          y: w.y,
+          size: w.size,
+          promised: w.promised,
+          label: picture.look(w.id)?.name,
+          marks: marked(w),
+          hit: picture.hit(w),
+          rounded: picture.hit({ x: Math.round(w.x), y: Math.round(w.y) }),
+        }));
+      const hubs = wants
+        .filter((w) => w.id !== id && w.degree >= hubDegree && marked(w).length)
+        .map((w) => ({ id: w.id, box: square(w, Math.max(5, w.size / 2)) }));
+      const labels = [...f.labels].map(([i, box]) => ({
+        id: i.id,
+        degree: f.sky.degree(i.id),
+        box,
+      }));
+      const rooms = spots(
+        want,
+        Math.max(5, want.size / 2),
+        block.width,
+        block.height,
+      )
+        .slice(0, 8)
+        .map(([left, top], side) => ({
+          side,
+          left,
+          top,
+          right: left + block.width,
+          bottom: top + block.height,
+        }));
+      const slots = rooms.map((room) => ({
+        room,
+        edge:
+          room.left < 2 ||
+          room.top < 2 ||
+          room.right > width - 2 ||
+          room.bottom > height - scene.foot - 2,
+        hubs: protectedNameSlots([room], hubs)[0],
+        labels: protectedNameSlots([room], labels)[0].map((l) => ({
+          id: l.id,
+          degree: f.sky.degree(l.id),
+          box: l.box,
+        })),
+      }));
+      const floor = height - scene.foot;
+      const context = above.getContext("2d")!;
+      const pixel = (w: Point) =>
+        Array.from(
+          context.getImageData(Math.round(w.x), Math.round(w.y), 1, 1).data,
+        );
+      const home = {
+        screen: f.screen,
+        camera: f.camera,
+        zoom,
+        block,
+        point: { x: want.x, y: want.y },
+        degree: want.degree,
+        size: want.size,
+        side: want.promised,
+        marks: marked(want),
+        label: picture.look(id)?.name,
+        hit: picture.hit(want),
+        rounded: picture.hit({ x: Math.round(want.x), y: Math.round(want.y) }),
+        visible: want.x >= 0 && want.x < width && want.y >= 0 && want.y < floor,
+        rgba: pixel(want),
+        leaders,
+        slots,
+        labels: labels.map((l) => ({ id: l.id, degree: l.degree })),
+      };
+      const near = namedClosest([id]);
+      return { home, near };
+    },
     /** Exact hit at every actually painted star center, not a coarse grid. */
     starCenters() {
       const paint = watchNet(below, above, sprites, () =>

@@ -1,0 +1,70 @@
+# Isolated actual BY VBG evidence; never merge/publish.
+name: Atlas159 BY VBG opening diagnosis
+on:
+  push:
+    branches: [dot/159-by-vbg-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/159-by-vbg-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - name: Trace public actual opening and matching Picture
+        shell: bash
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas159-vbg"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = f137f97cccfe8cef319311afad0692d094ad11a4
+          test "$(git rev-parse HEAD^:data)" = 4e8b61708b12f420148d495b68b4fedc23ff10f6
+          test "$(git hash-object src/model.ts)" = 4ac2efb5c98289a7371a1035451d11fdb820cb63
+          git diff --exit-code HEAD^ HEAD -- src data
+          export WEBKIT=1
+          export ATLAS_REST_ONLY=1
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          set +e
+          pnpm exec playwright test tests/by-hub-diagnostic.spec.ts --project="$PROJECT" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          git diff --exit-code HEAD -- src data tests
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync} from "node:fs";
+          const out=process.argv[2],r=JSON.parse(readFileSync(out+"/results.json","utf8")), found=[];
+          function walk(s){for(const x of s.specs??[])for(const t of x.tests)found.push({title:x.title,project:t.projectName,attempts:t.results});for(const n of s.suites??[])walk(n);}
+          for(const s of r.suites)walk(s);
+          assert.deepEqual(found.map(t=>t.title),["Actual BY VBG opening hub trace"]);
+          const t=found[0];assert.equal(t.project,process.env.PROJECT);assert.equal(t.attempts.length,1);assert.equal(t.attempts[0].retry,0);
+          const a=t.attempts[0].attachments.find(a=>a.name==="BY VBG native rank room and exact near");assert.ok(a?.body);
+          const e=JSON.parse(Buffer.from(a.body,"base64").toString("utf8"));writeFileSync(out+"/vbg-evidence.json",JSON.stringify(e,null,2));
+          console.log("VBG_SUMMARY",JSON.stringify({project:t.project,status:t.attempts[0].status,publicSize:[e.publicOpening.width,e.publicOpening.height],publicNames:e.publicOpening.names.map(n=>n.label),pixel:e.pixel,home:e.trace.home,near:e.trace.near.passes}));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas159-vbg-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas159-vbg/
+          if-no-files-found: warn
