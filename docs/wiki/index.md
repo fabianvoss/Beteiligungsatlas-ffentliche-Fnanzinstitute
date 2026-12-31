@@ -53,4 +53,5 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [NORD/LB und HanBG](../research/nordlb-hanbg.md): erfasste und ausgelassene Beteiligungen und die Auslegung des ersten Aufnahmekriteriums für #50
 - [Bremen und Hamburg](../research/bremen-hamburg.md): freie Sparkassen, Förderbanken, Zweifelsfälle und offene Punkte für #51
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
+- [Versicherer und Landesbausparkassen](../research/versicherer-lbs.md): acht Versicherergruppen, fünf LBS, gemeinsame Versicherer und VBG (#26)
 - [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte und offene Sitze (#102, #124)
