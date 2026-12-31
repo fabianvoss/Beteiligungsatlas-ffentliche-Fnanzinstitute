@@ -3753,6 +3753,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 55",
             "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft München 71,40",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Consal Beteiligungsgesellschaft AG · 71,40 %",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3764,16 +3770,11 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 55",
             "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft München 71,40",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "combined": {
-        "value": "zugerechnete Anteile",
-        "evidence": [
+          },
           {
-            "source": "vkb-aoer-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
-            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Consal Beteiligungsgesellschaft AG · 71,40 %",
             "asOf": "2025-12-31"
           }
         ]
