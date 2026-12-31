@@ -1,0 +1,45 @@
+name: BY named closeup proof
+on:
+  push:
+    branches: [dot/by-named-closeup-proof-guarded]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - run: |
+          test "$(git rev-parse HEAD^)" = 1bd9f9d5bfd008fe49fcfb296c39a9ad30243f8e
+          test "$(git rev-parse HEAD^{tree}:data)" = 4e8b61708b12f420148d495b68b4fedc23ff10f6
+          git diff --stat HEAD^ HEAD
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 3
+          git diff --quiet HEAD^ HEAD -- src data
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.project == 'iPhone' && 'webkit' || 'chromium' }}
+      - run: pnpm typecheck
+      - run: |
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log(atlas.graph.institutions.length, atlas.graph.relationships.length,d);if(d!=="f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd")process.exit(1)'
+      - run: |
+          set +e
+          mkdir -p proof
+          PLAYWRIGHT_JSON_OUTPUT_FILE=proof/report.json WEBKIT=1 pnpm exec playwright test tests/representative.spec.ts --project="${{ matrix.project }}" --grep 'Named BY closeup actual pan (actual|1973)$' --workers=1 --retries=0 --reporter=list,json --output=proof/results 2>&1 | tee proof/browser.log
+          status=${PIPESTATUS[0]}
+          echo "BROWSER_EXIT=$status"
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("proof/report.json","utf8"));const gather=s=>[...(s.specs??[]),...(s.suites??[]).flatMap(gather)];const specs=r.suites.flatMap(gather);const expected=["Named BY closeup actual pan actual","Named BY closeup actual pan 1973"];if(specs.length!==2||expected.some(x=>!specs.some(s=>s.title===x))||specs.some(s=>s.tests.length!==1||s.tests[0].results.length!==1||s.tests[0].results[0].retry!==0||!["passed","failed"].includes(s.tests[0].results[0].status)))throw Error("Coverage mismatch");console.log("NATIVE_COVERAGE",JSON.stringify(specs.map(s=>({title:s.title,status:s.tests[0].results[0].status,retry:s.tests[0].results[0].retry}))))' || exit 1
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: by-named-closeup-${{ matrix.project }}
+          path: proof

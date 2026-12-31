@@ -685,3 +685,15 @@ test("Exakte Mitte jedes tatsächlich gemalten Sterns im ganzen Himmel", async (
   expect(found.missing).toEqual([]);
   expect(found.wrong).toEqual([]);
 });
+
+// Diagnostic only. Existing common-anchor failures remain in their original test.
+for (const count of [undefined, stressCount(atlas.graph.institutions.length,1500)]) {
+  test("Named BY closeup actual pan " + (count ?? "actual"), async ({page},info) => {
+    const ids=["zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim","zv-sparkasse-eschenbach-neustadt-vohenstrauss","zv-sparkasse-kulmbach-kronach"];
+    const result = await page.evaluate(async ({size,ids}) => (await window.openMap(size)).namedClosest(ids), {size:{...screen(page),count},ids});
+    await info.attach("named-by-closeup", {body:JSON.stringify(result),contentType:"application/json"});
+    console.log("NAMED_BY_CLOSEUP",JSON.stringify({graphCount:result.graphCount,passes:result.passes}));
+    expect(result.graphCount).toBe(count ?? atlas.graph.institutions.length);
+    expect(result.passes).toEqual(ids);
+  });
+}
