@@ -563,13 +563,29 @@ for (const count of [
   const many = count ? `, auch wenn es ${count} sind` : "";
   test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
-  }) => {
+  }, info) => {
     test.slow(!!count, "Doppelt so viele Bildschirme");
-    const { found, zoom, modelClosest, modelNear, graphCount } =
-      await page.evaluate(
-        async (size) => (await window.openMap(size)).closest(),
-        { ...screen(page), count },
-      );
+    const {
+      found,
+      raw,
+      qualified,
+      proof,
+      zoom,
+      modelClosest,
+      modelNear,
+      graphCount,
+    } = await page.evaluate(
+      async (size) => (await window.openMap(size)).closest(),
+      { ...screen(page), count },
+    );
+    await info.attach("closeup-per-id", {
+      body: JSON.stringify({ raw, qualified, proof }),
+      contentType: "application/json",
+    });
+    console.log(
+      "CLOSEUP_UNION",
+      JSON.stringify({ graphCount, raw, qualified, passes: proof.passes }),
+    );
     expect(found).toEqual([]);
     expect(graphCount).toBe(
       Math.max(count ?? 0, atlas.graph.institutions.length),

@@ -24,6 +24,8 @@ import {
   type WayIdentity,
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
+import { completeMapName } from "./selected-name.ts";
+import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
@@ -217,6 +219,120 @@ async function open({ width, height, count }: Survey) {
           all.push({ x, y });
       }
     return all;
+  }
+
+  /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
+  function namedClosest(ids: string[]) {
+    const poses: Record<string, CloseupWitness[]> = {};
+    const passes: string[] = [];
+    const sky = { recorded, own: [] };
+    const mid = { x: width / 2, y: height / 2 };
+    for (const id of ids) {
+      const records: CloseupWitness[] = [];
+      poses[id] = records;
+      rest(() => picture.show(sky, "home"));
+      const frame = () => (picture as unknown as { last: Frame }).last;
+      const initial = [...frame().sky.places].map(([key, p]) => [
+        key,
+        { ...p },
+      ]);
+      const start = picture.look(id);
+      if (!start) throw Error("missing diagnostic target " + id);
+      // Actual opening position supplies the pinch anchor.
+      for (let i = 0; i < 20; i++) {
+        const p = picture.look(id)!;
+        const before = picture.place().zoom;
+        rest(() =>
+          picture.move(2, {
+            x: Math.max(12, Math.min(width - 12, p.x)),
+            y: Math.max(12, Math.min(height - 12, p.y)),
+          }),
+        );
+        if (picture.place().zoom === before) break;
+      }
+      const observe = (label: string) => {
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const observed = observeNet(picture, scene, paint, [], [id], label);
+        const member = observed.members[0];
+        const place = scene.institutions.find((n) => n.id === id);
+        const p = picture.look(id);
+        const fullName =
+          !!member?.name && completeMapName(member.name, short.get(id)!);
+        const f = frame();
+        const world = f.sky.places.get(id)!;
+        const projected = {
+          x: (world.x - f.camera.x) * f.camera.k + mid.x,
+          y: (world.y - f.camera.y) * f.camera.k + mid.y,
+        };
+        const stable =
+          !f.active &&
+          f.morph === 0 &&
+          !!p &&
+          gap(p, projected) < 1e-6 &&
+          same(initial, [...f.sky.places]);
+        records.push({
+          label,
+          stable,
+          camera: picture.place(),
+          p,
+          member,
+          fullName,
+          place,
+          nearby: p
+            ? scene.institutions
+                .filter((n) => n.id !== id && gap(p, n) < 160)
+                .map((n) => ({
+                  id: n.id,
+                  x: n.x,
+                  y: n.y,
+                  name: n.name,
+                  symbol: n.symbol,
+                  size: n.size,
+                }))
+            : [],
+        });
+        return closeupWitnesses(id, short.get(id)!, records);
+      };
+      let success = observe("max zoom around original position");
+      for (const [ox, oy] of [
+        [0, 0],
+        [-60, 0],
+        [60, 0],
+        [0, -60],
+        [0, 60],
+        [-90, -65],
+        [90, 65],
+        [-90, 65],
+        [90, -65],
+      ]) {
+        if (success) break;
+        for (let i = 0; i < 12; i++) {
+          const p = picture.look(id);
+          if (!p) throw Error("position lost " + id);
+          const dx = Math.max(
+            24 - width,
+            Math.min(width - 24, mid.x + ox - p.x),
+          );
+          const dy = Math.max(
+            24 - height,
+            Math.min(height - 24, mid.y + oy - p.y),
+          );
+          if (Math.hypot(dx, dy) < 1) break;
+          rest(() =>
+            picture.move(
+              1,
+              { x: mid.x - dx / 2, y: mid.y - dy / 2 },
+              { x: mid.x + dx / 2, y: mid.y + dy / 2 },
+            ),
+          );
+        }
+        success = observe("bounded pan " + ox + "," + oy);
+      }
+      if (success) passes.push(id);
+    }
+    return { graphCount: full.institutions.length, passes, poses };
   }
 
   return {
@@ -1703,6 +1819,7 @@ async function open({ width, height, count }: Survey) {
     /** Around every institution, as close as one gets. */
     closest() {
       const found: string[] = [];
+      const omissions: { id: string; index: number }[] = [];
       const seen = new Map<string, Point>();
       const sky = { recorded, own: [] };
       const middle = { x: width / 2, y: height / 2 };
@@ -1731,14 +1848,24 @@ async function open({ width, height, count }: Survey) {
           // At the edge a name would be cut off.
           if (x < 140 || y < 80 || x > width - 140 || y > height - 80) continue;
           seen.set(id, inSky({ x, y }));
-          if (!symbol || !name)
+          if (!symbol || !name) {
+            omissions.push({ id, index: found.length });
             found.push(short.get(id) + " ohne Zeichen oder Namen");
+          }
         }
       }
       const missing = full.institutions.filter((n) => !seen.has(n.id));
       found.push(...missing.map((n) => n.short + " nie zu sehen"));
+      const raw = [...found];
+      const proof = namedClosest([...new Set(omissions.map((o) => o.id))]);
+      const qualified = omissions.filter((o) => proof.passes.includes(o.id));
       return {
-        found,
+        raw,
+        qualified,
+        proof,
+        found: found.filter(
+          (_, index) => !qualified.some((o) => o.index === index),
+        ),
         zoom: zoom / home.zoom,
         ...measureClosest(full, width, height),
         graphCount: full.institutions.length,
