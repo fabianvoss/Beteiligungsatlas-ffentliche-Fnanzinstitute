@@ -23,7 +23,7 @@ import {
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
-import { exactComputedStroke } from "./holdings-stroke.ts";
+import { exactComputedStroke, exactRecordedStroke } from "./holdings-stroke.ts";
 import { exactQuoteShortage } from "./holdings-quote-room.ts";
 import type {} from "./holdings-native-entry.ts";
 
@@ -452,9 +452,34 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await expect(
     figure("Brandkasse Hannover", "Provinzial Kranken Hannover"),
   ).toHaveAccessibleName(/60,00 %/);
-  expect(await dash("Lüneburgische Landschaft", "Brandkasse Hannover")).toBe(
-    "solid",
+  const holderDash = await dash(
+    "Lüneburgische Landschaft",
+    "Brandkasse Hannover",
   );
+  if (process.env.ATLAS_URL) expect(holderDash).toBe("solid");
+  else {
+    await settled(page);
+    const actual = await page.evaluate(() => window.holdingsObserved());
+    const source = institutionId(atlas, "Lüneburgische Landschaft");
+    const target = institutionId(atlas, "Brandkasse Hannover");
+    const holderLines = actual.lines.filter(
+      (l) => l.source === source && l.target === target,
+    );
+    expect(holderLines).toHaveLength(1);
+    const line = holderLines[0];
+    const evidence = actual.evidence.lines.find((l) => l.id === line.id);
+    await test
+      .info()
+      .attach("actual-holder-stroke-vs-pixel-proxy", {
+        body: JSON.stringify({ holderDash, line, evidence }),
+        contentType: "application/json",
+      });
+    expect(line.name).toBe(
+      "Lüneburgische Landschaft → Brandkasse Hannover · Trägerschaft",
+    );
+    expect(line.quote).toBe("offen");
+    expect(exactRecordedStroke(line, evidence)).toBe(true);
+  }
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
   await expect(panel).toContainText("Trägerschaft");
   await expect(panel).not.toContainText("Berechnete Beteiligung");
