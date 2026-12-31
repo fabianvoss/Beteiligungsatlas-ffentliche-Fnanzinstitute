@@ -1,0 +1,175 @@
+# Diagnostic-only bounded exact before/after; never merge or publish.
+name: Atlas 200 exact marker probe proof
+on:
+  push:
+    branches: [dot/200-probe-proof-v2]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/200-probe-proof-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Mobil, iPhone]
+    env:
+      CHECKPOINT: 51c4b904a1d27c04bebb2bc34e304bedf3d90697
+      TREE: e90acbb86386f9bd95337d57118c0f1c6306de5c
+      BASE: cdf68fea0977ac2b64fc1819443ad15b6e8cabc6
+      BASE_TREE: 76eea889b26b59996d177a5f0f8af105bc7555e3
+      STOCK: candidate
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact stock, unit and same-run native comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas200-probe-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse HEAD^^)" = "$BASE"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD | tr '\n' ' ')" = ".github/workflows/temporary-200-probe-proof.yml tests/cloud-integrated-entry.ts tests/cloud-integrated.spec.ts tests/cloud-tempo.spec.ts tests/cloud-union-entry.ts tests/cloud-union.spec.ts "
+          test "$(git diff --name-only "$BASE" "$CHECKPOINT" | tr '\n' ' ')" = "src/picture.ts src/touch.ts tests/touch.test.ts "
+          test "$(git hash-object src/model.ts)" = 10855ccdfdca16e135f762b89a722cee9f79f80c
+
+          # Existing immutable public research refs only. No commit/upload of
+          # data, no production or test edits. All changes are runner-local.
+          case "$STOCK" in
+            candidate)
+              DATA_REF=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+              expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+              counts=2197/3350
+              model_sha=83823ed2bf9e38889e9db4712506ecc5573d515e
+              ;;
+            *) exit 2 ;;
+          esac
+          git show "$CHECKPOINT:src/model.ts" > "$out/current-model.ts"
+          if test "$STOCK" != published; then
+            git fetch --depth=1 origin "$DATA_REF"
+            test "$(git rev-parse FETCH_HEAD)" = "$DATA_REF"
+            git restore --source="$DATA_REF" --staged --worktree -- data
+          fi
+          git show "$DATA_REF:src/model.ts" > "$out/stock-model.ts"
+          test "$(git hash-object "$out/stock-model.ts")" = "$model_sha"
+          # The historical activation prefix is immutable; retain the exact
+          # current suffix (including the current word-break helper).
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const split = path => {
+            const full = readFileSync(path, "utf8");
+            const marker = "export const date =";
+            const parts = full.split(marker);
+            assert.equal(parts.length, 2);
+            return [parts[0], marker + parts[1]];
+          };
+          const [currentPrefix, currentSuffix] = split(out + "/current-model.ts");
+          const [stockPrefix, stockSuffix] = split(out + "/stock-model.ts");
+          assert.equal(readFileSync("src/model.ts", "utf8"), currentPrefix + currentSuffix);
+          if (process.env.STOCK === "candidate") assert.equal(stockSuffix, currentSuffix);
+          writeFileSync("src/model.ts", stockPrefix + currentSuffix);
+          JS
+          model="$(git hash-object src/model.ts)"
+          test "$model" = "$model_sha"
+          if test "$STOCK" = candidate; then
+            git show "$DATA_REF:tests/fullstock-diagnostic-manifest.txt" > "$out/data-manifest.txt"
+            test "$(git hash-object "$out/data-manifest.txt")" = 456e822250b076a11f66d987f94fef8b8e3c7d66
+            while read -r sha path; do test "$(git hash-object "$path")" = "$sha"; done < "$out/data-manifest.txt"
+            test "$(wc -l < "$out/data-manifest.txt")" = 47
+          fi
+          verify() {
+            local source=$1
+            git diff --exit-code "$DATA_REF" -- data
+            diff <(git ls-tree -r --name-only "$DATA_REF" -- data | sort) <(git ls-files -- data | sort)
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            git diff --exit-code "$source" -- src ':(exclude)src/model.ts'
+            test "$(git hash-object src/model.ts)" = "$model"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$counts $expected"
+          }
+          echo "CHECKPOINT=$CHECKPOINT DATA_REF=$DATA_REF DATA_TREE=$(git rev-parse "$DATA_REF:data") MODEL=$model"
+          verify "$CHECKPOINT"
+          git restore --source="$CHECKPOINT" --worktree -- tests/cloud-tempo.spec.ts tests/cloud-union-entry.ts tests/cloud-union.spec.ts tests/cloud-integrated-entry.ts tests/cloud-integrated.spec.ts
+          pnpm typecheck
+          git restore --source=HEAD --worktree -- tests/cloud-tempo.spec.ts tests/cloud-union-entry.ts tests/cloud-union.spec.ts tests/cloud-integrated-entry.ts tests/cloud-integrated.spec.ts
+          pnpm exec prettier --check src/picture.ts src/touch.ts tests/touch.test.ts
+          node --test tests/cloud-frame.test.ts tests/cloud-picture.test.ts
+          node --test --test-name-pattern='Exakte Wolken-Stichproben|Stichproben werden|Eine echte sichtbare Beziehungsart|Sternwolken: räumliche Vorwahl' tests/touch.test.ts
+          if test "$PROJECT" = iPhone; then export WEBKIT=1; fi
+          export ATLAS_REQUIRE_FULL_STOCK=1 ATLAS_EXPECT_STOCK="$expected"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/representative.json"
+          bench='(Benchmark: echtes Öffnen, Stern-Auswahl, Zurück und Wiederöffnen|Benchmark: reale Finger oder Maus schieben, heran und zurück [01])$'
+          run_tests() {
+            local variant=$1
+            shift
+            export ATLAS_TEMPO_VARIANT="$variant"
+            export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/$variant.json"
+            pnpm exec playwright test "$@" --project="$PROJECT" --workers=1 --retries=0 --reporter=list,json --output="$out/$variant-tests" 2>&1 | tee "$out/$variant.log"
+          }
+          # The same immutable data and exact current suffix, no warm reuse
+          # from the other browser processes. Compare both in this one job.
+          git restore --source="$BASE" --worktree -- src ':(exclude)src/model.ts'
+          verify "$BASE"
+          pnpm build
+          sha256sum dist/index.html > "$out/baseline.sha256"
+          run_tests baseline tests/cloud-tempo.spec.ts --grep "$bench"
+          verify "$BASE"
+          git restore --source="$CHECKPOINT" --worktree -- src ':(exclude)src/model.ts'
+          verify "$CHECKPOINT"
+          pnpm build
+          sha256sum dist/index.html > "$out/current.sha256"
+          run_tests current tests/cloud-tempo.spec.ts --grep "$bench"
+          run_tests identity tests/cloud-union.spec.ts tests/cloud-integrated.spec.ts
+          verify "$CHECKPOINT"
+          sha256sum -c "$out/current.sha256"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const out=process.argv[2];
+          for (const [variant,titles] of [
+            ["baseline",["Benchmark: echtes Öffnen, Stern-Auswahl, Zurück und Wiederöffnen","Benchmark: reale Finger oder Maus schieben, heran und zurück 0","Benchmark: reale Finger oder Maus schieben, heran und zurück 1"]],
+            ["current",["Benchmark: echtes Öffnen, Stern-Auswahl, Zurück und Wiederöffnen","Benchmark: reale Finger oder Maus schieben, heran und zurück 0","Benchmark: reale Finger oder Maus schieben, heran und zurück 1"]],
+            ["identity",["Native SVBW 514 stations, 513 straight lines, exact hits, near quote and Back","SVBW actual union all 514 station details and 513 individual relations"]],
+          ]) {
+            const report=JSON.parse(readFileSync(out+"/"+variant+".json","utf8")), found=[];
+            function visit(suite) {
+              for(const spec of suite.specs??[]) for(const t of spec.tests) {
+                assert.equal(t.projectName,process.env.PROJECT);
+                assert.equal(t.expectedStatus,"passed"); assert.equal(t.results.length,1);
+                assert.equal(t.results[0].retry,0); assert.equal(t.results[0].status,"passed");
+                found.push(spec.title);
+              }
+              for(const child of suite.suites??[]) visit(child);
+            }
+            for(const suite of report.suites??[]) visit(suite);
+            assert.deepEqual(found.sort(),titles.sort());
+            assert.equal(report.errors?.length??0,0);
+            console.log("NATIVE_PROOF",variant,JSON.stringify(found));
+          }
+          JS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas200-probe-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas200-probe-evidence/
+          if-no-files-found: warn
