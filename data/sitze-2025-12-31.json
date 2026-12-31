@@ -71,6 +71,17 @@
       ]
     },
     {
+      "id": "Aichach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11965, Satzart 60",
+          "extract": "09771113 · Aichach, St"
+        }
+      ]
+    },
+    {
       "id": "Allendorf (Eder)",
       "land": "he",
       "evidence": [
@@ -137,6 +148,28 @@
       ]
     },
     {
+      "id": "Altomünster",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8764, Satzart 60",
+          "extract": "09174111 · Altomünster, M"
+        }
+      ]
+    },
+    {
+      "id": "Altötting",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8627, Satzart 40",
+          "extract": "09171 · Altötting · Altötting"
+        }
+      ]
+    },
+    {
       "id": "Alzey",
       "land": "rp",
       "evidence": [
@@ -144,6 +177,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6295, Satzart 60",
           "extract": "07331003 · Alzey, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Amberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10062, Satzart 40",
+          "extract": "09371 · Amberg-Sulzbach · Amberg"
+        }
+      ]
+    },
+    {
+      "id": "Ammerndorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11104, Satzart 60",
+          "extract": "09573111 · Ammerndorf, M"
         }
       ]
     },
@@ -166,6 +221,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3556",
           "extract": "05 · 9 · 74 · 0004 · 004 · Anröchte"
+        }
+      ]
+    },
+    {
+      "id": "Ansbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10933, Satzart 40",
+          "extract": "09571 · Ansbach · Ansbach"
         }
       ]
     },
@@ -203,6 +269,28 @@
       ]
     },
     {
+      "id": "Arzberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10896, Satzart 60",
+          "extract": "09479112 · Arzberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Aschaffenburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11347, Satzart 40",
+          "extract": "09671 · Aschaffenburg · Aschaffenburg"
+        }
+      ]
+    },
+    {
       "id": "Attendorn",
       "land": "nw",
       "evidence": [
@@ -210,6 +298,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3518",
           "extract": "05 · 9 · 66 · 0004 · 004 · Attendorn, Hansestadt"
+        }
+      ]
+    },
+    {
+      "id": "Auerbach i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10087, Satzart 60",
+          "extract": "09371113 · Auerbach i.d.OPf., St"
+        }
+      ]
+    },
+    {
+      "id": "Augsburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11987, Satzart 40",
+          "extract": "09772 · Augsburg · Augsburg"
         }
       ]
     },
@@ -335,6 +445,17 @@
       ]
     },
     {
+      "id": "Bad Kissingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11419, Satzart 40",
+          "extract": "09672 · Bad Kissingen · Bad Kissingen"
+        }
+      ]
+    },
+    {
       "id": "Bad Kreuznach",
       "land": "rp",
       "evidence": [
@@ -390,6 +511,17 @@
       ]
     },
     {
+      "id": "Bad Neustadt an der Saale",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11487, Satzart 40",
+          "extract": "09673 · Rhön-Grabfeld · Bad Neustadt a.d.Saale"
+        }
+      ]
+    },
+    {
       "id": "Bad Oeynhausen",
       "land": "nw",
       "evidence": [
@@ -419,6 +551,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1686",
           "extract": "03 · 2 · 52 · 0003 · 003 · Bad Pyrmont, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Reichenhall",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8688, Satzart 60",
+          "extract": "09172114 · Bad Reichenhall, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Bad Rodach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10664, Satzart 60",
+          "extract": "09473158 · Bad Rodach, St"
         }
       ]
     },
@@ -489,6 +643,50 @@
       ]
     },
     {
+      "id": "Bad Staffelstein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10873, Satzart 60",
+          "extract": "09478165 · Bad Staffelstein, St"
+        }
+      ]
+    },
+    {
+      "id": "Bad Tölz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8724, Satzart 60",
+          "extract": "09173112 · Bad Tölz, St"
+        }
+      ]
+    },
+    {
+      "id": "Bad Weißenstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10910, Satzart 60",
+          "extract": "09479166 · Bad Weißenstadt, St"
+        }
+      ]
+    },
+    {
+      "id": "Bad Windsheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11213, Satzart 60",
+          "extract": "09575112 · Bad Windsheim, St"
+        }
+      ]
+    },
+    {
       "id": "Balve",
       "land": "nw",
       "evidence": [
@@ -496,6 +694,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3489",
           "extract": "05 · 9 · 62 · 0008 · 008 · Balve, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Bamberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10465, Satzart 60",
+          "extract": "09461000 · Bamberg"
         }
       ]
     },
@@ -544,6 +753,17 @@
       ]
     },
     {
+      "id": "Bayreuth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10468, Satzart 60",
+          "extract": "09462000 · Bayreuth"
+        }
+      ]
+    },
+    {
       "id": "Beckum",
       "land": "nw",
       "evidence": [
@@ -573,6 +793,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12942",
           "extract": "12 · 0 · 67 · 0036 · 036 · Beeskow, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Benediktbeuern",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8725, Satzart 60",
+          "extract": "09173113 · Benediktbeuern"
         }
       ]
     },
@@ -830,6 +1061,28 @@
       ]
     },
     {
+      "id": "Bodenwöhr",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10384, Satzart 60",
+          "extract": "09376116 · Bodenwöhr"
+        }
+      ]
+    },
+    {
+      "id": "Bogen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9989, Satzart 60",
+          "extract": "09278118 · Bogen, St"
+        }
+      ]
+    },
+    {
       "id": "Bonn",
       "land": "nw",
       "evidence": [
@@ -1028,6 +1281,17 @@
       ]
     },
     {
+      "id": "Bruck i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10385, Satzart 60",
+          "extract": "09376117 · Bruck i.d.OPf., M"
+        }
+      ]
+    },
+    {
       "id": "Burbach",
       "land": "nw",
       "evidence": [
@@ -1050,6 +1314,17 @@
       ]
     },
     {
+      "id": "Burgbernheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11215, Satzart 60",
+          "extract": "09575115 · Burgbernheim, St"
+        }
+      ]
+    },
+    {
       "id": "Burgdorf",
       "land": "ni",
       "evidence": [
@@ -1057,6 +1332,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1582",
           "extract": "03 · 2 · 41 · 0003 · 003 · Burgdorf, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Burgkunstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10865, Satzart 60",
+          "extract": "09478116 · Burgkunstadt, St"
         }
       ]
     },
@@ -1138,6 +1424,17 @@
       ]
     },
     {
+      "id": "Cadolzburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11105, Satzart 60",
+          "extract": "09573114 · Cadolzburg, M"
+        }
+      ]
+    },
+    {
       "id": "Castrop-Rauxel",
       "land": "nw",
       "evidence": [
@@ -1160,6 +1457,17 @@
       ]
     },
     {
+      "id": "Cham",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10150, Satzart 60",
+          "extract": "09372116 · Cham, St"
+        }
+      ]
+    },
+    {
       "id": "Chemnitz",
       "land": "sn",
       "evidence": [
@@ -1178,6 +1486,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2417",
           "extract": "03 · 4 · 53 · 0004 · 004 · Cloppenburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Coburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10471, Satzart 60",
+          "extract": "09463000 · Coburg"
         }
       ]
     },
@@ -1237,6 +1556,17 @@
       ]
     },
     {
+      "id": "Dachau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8766, Satzart 60",
+          "extract": "09174115 · Dachau, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Darmstadt",
       "land": "he",
       "evidence": [
@@ -1266,6 +1596,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6142, Satzart 60",
           "extract": "07233501 · Daun, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Deggendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9593, Satzart 60",
+          "extract": "09271119 · Deggendorf, GKSt"
         }
       ]
     },
@@ -1369,6 +1710,17 @@
       ]
     },
     {
+      "id": "Dießen am Ammersee",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9063, Satzart 60",
+          "extract": "09181114 · Dießen am Ammersee, M"
+        }
+      ]
+    },
+    {
       "id": "Dillenburg",
       "land": "he",
       "evidence": [
@@ -1380,6 +1732,39 @@
       ]
     },
     {
+      "id": "Dillingen a.d.Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12083, Satzart 60",
+          "extract": "09773125 · Dillingen a.d.Donau, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Dingolfing",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10022, Satzart 40",
+          "extract": "09279 · Dingolfing-Landau · Dingolfing"
+        }
+      ]
+    },
+    {
+      "id": "Dinkelsbühl",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10981, Satzart 60",
+          "extract": "09571136 · Dinkelsbühl, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Dinslaken",
       "land": "nw",
       "evidence": [
@@ -1387,6 +1772,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2879",
           "extract": "05 · 1 · 70 · 0008 · 008 · Dinslaken, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Donauwörth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12370, Satzart 40",
+          "extract": "09779 · Donau-Ries · Donauwörth"
+        }
+      ]
+    },
+    {
+      "id": "Dorfen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8900, Satzart 60",
+          "extract": "09177115 · Dorfen, St"
         }
       ]
     },
@@ -1534,6 +1941,17 @@
       ]
     },
     {
+      "id": "Ebersberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8781, Satzart 40",
+          "extract": "09175 · Ebersberg · Ebersberg"
+        }
+      ]
+    },
+    {
       "id": "Eberswalde",
       "land": "bb",
       "evidence": [
@@ -1567,6 +1985,17 @@
       ]
     },
     {
+      "id": "Eggenfelden",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9935, Satzart 60",
+          "extract": "09277116 · Eggenfelden, St"
+        }
+      ]
+    },
+    {
       "id": "Ehringshausen",
       "land": "he",
       "evidence": [
@@ -1574,6 +2003,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4046",
           "extract": "06 · 5 · 32 · 0008 · 008 · Ehringshausen"
+        }
+      ]
+    },
+    {
+      "id": "Eichstätt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8823, Satzart 40",
+          "extract": "09176 · Eichstätt · Eichstätt"
         }
       ]
     },
@@ -1618,6 +2058,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15818",
           "extract": "16 · 0 · 74 · 5052 · 018 · Eisenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ellingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11316, Satzart 60",
+          "extract": "09577125 · Ellingen, St"
         }
       ]
     },
@@ -1677,6 +2128,17 @@
       ]
     },
     {
+      "id": "Emskirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11220, Satzart 60",
+          "extract": "09575121 · Emskirchen, M"
+        }
+      ]
+    },
+    {
       "id": "Ennepetal",
       "land": "nw",
       "evidence": [
@@ -1732,6 +2194,28 @@
       ]
     },
     {
+      "id": "Erbendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10439, Satzart 60",
+          "extract": "09377116 · Erbendorf, St"
+        }
+      ]
+    },
+    {
+      "id": "Erding",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8879, Satzart 40",
+          "extract": "09177 · Erding · Erding"
+        }
+      ]
+    },
+    {
       "id": "Erfurt",
       "land": "th",
       "evidence": [
@@ -1750,6 +2234,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3010",
           "extract": "05 · 3 · 70 · 0004 · 004 · Erkelenz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Erlangen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10923, Satzart 60",
+          "extract": "09562000 · Erlangen"
         }
       ]
     },
@@ -1776,6 +2271,17 @@
       ]
     },
     {
+      "id": "Eschenbach i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10248, Satzart 60",
+          "extract": "09374117 · Eschenbach i.d.OPf., St"
+        }
+      ]
+    },
+    {
       "id": "Eschenburg",
       "land": "he",
       "evidence": [
@@ -1794,6 +2300,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4455",
           "extract": "06 · 6 · 36 · 0003 · 003 · Eschwege, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Eslarn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10249, Satzart 60",
+          "extract": "09374118 · Eslarn, M"
         }
       ]
     },
@@ -1864,6 +2381,17 @@
       ]
     },
     {
+      "id": "Feuchtwangen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10985, Satzart 60",
+          "extract": "09571145 · Feuchtwangen, St"
+        }
+      ]
+    },
+    {
       "id": "Finnentrop",
       "land": "nw",
       "evidence": [
@@ -1915,6 +2443,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 10",
           "extract": "01 · 0 · 01 · 0000 · 000 · Flensburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Floß",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10251, Satzart 60",
+          "extract": "09374121 · Floß, M"
+        }
+      ]
+    },
+    {
+      "id": "Forchheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10698, Satzart 60",
+          "extract": "09474126 · Forchheim, GKSt"
         }
       ]
     },
@@ -1974,6 +2524,28 @@
       ]
     },
     {
+      "id": "Freilassing",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8692, Satzart 60",
+          "extract": "09172118 · Freilassing, St"
+        }
+      ]
+    },
+    {
+      "id": "Freising",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8923, Satzart 40",
+          "extract": "09178 · Freising · Freising"
+        }
+      ]
+    },
+    {
       "id": "Freudenberg",
       "land": "nw",
       "evidence": [
@@ -1985,6 +2557,17 @@
       ]
     },
     {
+      "id": "Freyung",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9646, Satzart 60",
+          "extract": "09272118 · Freyung, St"
+        }
+      ]
+    },
+    {
       "id": "Friedberg",
       "land": "he",
       "evidence": [
@@ -1992,6 +2575,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3957",
           "extract": "06 · 4 · 40 · 0008 · 008 · Friedberg (Hessen), Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Friedberg (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11969, Satzart 60",
+          "extract": "09771130 · Friedberg, St"
         }
       ]
     },
@@ -2040,6 +2634,28 @@
       ]
     },
     {
+      "id": "Furth im Wald",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10154, Satzart 60",
+          "extract": "09372126 · Furth im Wald, St"
+        }
+      ]
+    },
+    {
+      "id": "Fürstenfeldbruck",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8986, Satzart 60",
+          "extract": "09179121 · Fürstenfeldbruck, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Fürth",
       "land": "he",
       "evidence": [
@@ -2047,6 +2663,61 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3632",
           "extract": "06 · 4 · 31 · 0007 · 007 · Fürth"
+        }
+      ]
+    },
+    {
+      "id": "Fürth (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10926, Satzart 60",
+          "extract": "09563000 · Fürth"
+        }
+      ]
+    },
+    {
+      "id": "Füssen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12259, Satzart 60",
+          "extract": "09777129 · Füssen, St"
+        }
+      ]
+    },
+    {
+      "id": "Garmisch-Partenkirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9003, Satzart 40",
+          "extract": "09180 · Garmisch-Partenkirchen · Garmisch-Partenkirchen"
+        }
+      ]
+    },
+    {
+      "id": "Gauting",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9423, Satzart 60",
+          "extract": "09188120 · Gauting"
+        }
+      ]
+    },
+    {
+      "id": "Geisenfeld",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9296, Satzart 60",
+          "extract": "09186122 · Geisenfeld, St"
         }
       ]
     },
@@ -2216,6 +2887,28 @@
       ]
     },
     {
+      "id": "Grafenau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9648, Satzart 60",
+          "extract": "09272120 · Grafenau, St"
+        }
+      ]
+    },
+    {
+      "id": "Grafenwöhr",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10254, Satzart 60",
+          "extract": "09374124 · Grafenwöhr, St"
+        }
+      ]
+    },
+    {
       "id": "Grasellenbach",
       "land": "he",
       "evidence": [
@@ -2359,6 +3052,17 @@
       ]
     },
     {
+      "id": "Großhabersdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11106, Satzart 60",
+          "extract": "09573115 · Großhabersdorf"
+        }
+      ]
+    },
+    {
       "id": "Grünberg",
       "land": "he",
       "evidence": [
@@ -2403,6 +3107,28 @@
       ]
     },
     {
+      "id": "Gundelfingen a.d.Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12085, Satzart 60",
+          "extract": "09773136 · Gundelfingen a.d.Donau, St"
+        }
+      ]
+    },
+    {
+      "id": "Gunzenhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11319, Satzart 60",
+          "extract": "09577136 · Gunzenhausen, St"
+        }
+      ]
+    },
+    {
       "id": "Gyhum",
       "land": "ni",
       "evidence": [
@@ -2432,6 +3158,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1532",
           "extract": "03 · 1 · 59 · 0016 · 016 · Göttingen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Günzburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12103, Satzart 40",
+          "extract": "09774 · Günzburg · Günzburg"
         }
       ]
     },
@@ -2645,6 +3382,17 @@
       ]
     },
     {
+      "id": "Harburg (Schwaben)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12406, Satzart 60",
+          "extract": "09779155 · Harburg (Schwaben), St"
+        }
+      ]
+    },
+    {
       "id": "Hattingen",
       "land": "nw",
       "evidence": [
@@ -2678,6 +3426,17 @@
       ]
     },
     {
+      "id": "Haßfurt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11553, Satzart 40",
+          "extract": "09674 · Haßberge · Haßfurt"
+        }
+      ]
+    },
+    {
       "id": "Heide",
       "land": "sh",
       "evidence": [
@@ -2685,6 +3444,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 24",
           "extract": "01 · 0 · 51 · 0044 · 044 · Heide, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Heidenheim (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11321, Satzart 60",
+          "extract": "09577140 · Heidenheim, M"
         }
       ]
     },
@@ -2711,6 +3481,17 @@
       ]
     },
     {
+      "id": "Heilsbronn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10990, Satzart 60",
+          "extract": "09571165 · Heilsbronn, St"
+        }
+      ]
+    },
+    {
       "id": "Heinsberg",
       "land": "nw",
       "evidence": [
@@ -2718,6 +3499,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3016",
           "extract": "05 · 3 · 70 · 0016 · 016 · Heinsberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Helmbrechts",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10753, Satzart 60",
+          "extract": "09475136 · Helmbrechts, St"
         }
       ]
     },
@@ -2751,6 +3543,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2140",
           "extract": "03 · 3 · 57 · 5401 · 025 · Hemslingen"
+        }
+      ]
+    },
+    {
+      "id": "Hengersberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9596, Satzart 60",
+          "extract": "09271125 · Hengersberg, M"
         }
       ]
     },
@@ -2821,6 +3624,17 @@
       ]
     },
     {
+      "id": "Hersbruck",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11163, Satzart 60",
+          "extract": "09574132 · Hersbruck, St"
+        }
+      ]
+    },
+    {
       "id": "Herscheid",
       "land": "nw",
       "evidence": [
@@ -2850,6 +3664,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12725",
           "extract": "12 · 0 · 62 · 0224 · 224 · Herzberg (Elster), Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Herzogenaurach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11066, Satzart 60",
+          "extract": "09572132 · Herzogenaurach, St"
         }
       ]
     },
@@ -2942,6 +3767,17 @@
       ]
     },
     {
+      "id": "Hof",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10474, Satzart 60",
+          "extract": "09464000 · Hof"
+        }
+      ]
+    },
+    {
       "id": "Hofheim a. T.",
       "land": "he",
       "evidence": [
@@ -2960,6 +3796,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4056",
           "extract": "06 · 5 · 32 · 0013 · 013 · Hohenahr"
+        }
+      ]
+    },
+    {
+      "id": "Hohenberg a.d.Eger",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10898, Satzart 60",
+          "extract": "09479127 · Hohenberg a.d.Eger, St"
         }
       ]
     },
@@ -3074,6 +3921,17 @@
       ]
     },
     {
+      "id": "Höchstädt a.d.Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12087, Satzart 60",
+          "extract": "09773139 · Höchstädt a.d.Donau, St"
+        }
+      ]
+    },
+    {
       "id": "Hörstel",
       "land": "nw",
       "evidence": [
@@ -3140,6 +3998,17 @@
       ]
     },
     {
+      "id": "Illertissen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12180, Satzart 60",
+          "extract": "09775129 · Illertissen, St"
+        }
+      ]
+    },
+    {
       "id": "Ilmenau",
       "land": "th",
       "evidence": [
@@ -3151,6 +4020,17 @@
       ]
     },
     {
+      "id": "Immenstadt im Allgäu",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12474, Satzart 60",
+          "extract": "09780124 · Immenstadt i.Allgäu, St"
+        }
+      ]
+    },
+    {
       "id": "Ingelheim am Rhein",
       "land": "rp",
       "evidence": [
@@ -3158,6 +4038,28 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6860, Satzart 60",
           "extract": "07339030 · Ingelheim am Rhein, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ingolstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8620, Satzart 60",
+          "extract": "09161000 · Ingolstadt"
+        }
+      ]
+    },
+    {
+      "id": "Iphofen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11615, Satzart 60",
+          "extract": "09675139 · Iphofen, St"
         }
       ]
     },
@@ -3294,6 +4196,17 @@
       ]
     },
     {
+      "id": "Karlstadt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11701, Satzart 40",
+          "extract": "09677 · Main-Spessart · Karlstadt"
+        }
+      ]
+    },
+    {
       "id": "Kassel",
       "land": "he",
       "evidence": [
@@ -3301,6 +4214,50 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4203",
           "extract": "06 · 6 · 11 · 0000 · 000 · Kassel, documenta-Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kaufbeuren",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11941, Satzart 60",
+          "extract": "09762000 · Kaufbeuren"
+        }
+      ]
+    },
+    {
+      "id": "Kelheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9681, Satzart 40",
+          "extract": "09273 · Kelheim · Kelheim"
+        }
+      ]
+    },
+    {
+      "id": "Kemnath",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10445, Satzart 60",
+          "extract": "09377129 · Kemnath, St"
+        }
+      ]
+    },
+    {
+      "id": "Kempten (Allgäu)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11944, Satzart 60",
+          "extract": "09763000 · Kempten (Allgäu)"
         }
       ]
     },
@@ -3338,6 +4295,17 @@
       ]
     },
     {
+      "id": "Kirchenlamitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10899, Satzart 60",
+          "extract": "09479129 · Kirchenlamitz, St"
+        }
+      ]
+    },
+    {
       "id": "Kirchheimbolanden",
       "land": "rp",
       "evidence": [
@@ -3360,6 +4328,17 @@
       ]
     },
     {
+      "id": "Kitzingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11594, Satzart 40",
+          "extract": "09675 · Kitzingen · Kitzingen"
+        }
+      ]
+    },
+    {
       "id": "Kleve",
       "land": "nw",
       "evidence": [
@@ -3378,6 +4357,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 4484, Satzart 60",
           "extract": "07111000 · Koblenz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Kochel am See",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8735, Satzart 60",
+          "extract": "09173133 · Kochel a.See"
         }
       ]
     },
@@ -3426,6 +4416,39 @@
       ]
     },
     {
+      "id": "Kronach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10777, Satzart 40",
+          "extract": "09476 · Kronach · Kronach"
+        }
+      ]
+    },
+    {
+      "id": "Krumbach (Schwaben)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12142, Satzart 60",
+          "extract": "09774150 · Krumbach (Schwaben), St"
+        }
+      ]
+    },
+    {
+      "id": "Kulmbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10836, Satzart 60",
+          "extract": "09477128 · Kulmbach, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Kusel",
       "land": "rp",
       "evidence": [
@@ -3444,6 +4467,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2908",
           "extract": "05 · 3 · 15 · 0000 · 000 · Köln, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Königsberg i.Bay.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11582, Satzart 60",
+          "extract": "09674164 · Königsberg i.Bay., St"
         }
       ]
     },
@@ -3514,6 +4548,17 @@
       ]
     },
     {
+      "id": "Landau a.d.Isar",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10041, Satzart 60",
+          "extract": "09279122 · Landau a.d.Isar, St"
+        }
+      ]
+    },
+    {
       "id": "Landau in der Pfalz",
       "land": "rp",
       "evidence": [
@@ -3532,6 +4577,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1825",
           "extract": "03 · 2 · 56 · 5410 · 017 · Landesbergen"
+        }
+      ]
+    },
+    {
+      "id": "Landsberg am Lech",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9076, Satzart 60",
+          "extract": "09181130 · Landsberg am Lech, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Landshut",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9561, Satzart 60",
+          "extract": "09261000 · Landshut"
         }
       ]
     },
@@ -3580,6 +4647,17 @@
       ]
     },
     {
+      "id": "Langenzenn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11107, Satzart 60",
+          "extract": "09573120 · Langenzenn, St"
+        }
+      ]
+    },
+    {
       "id": "Langgöns",
       "land": "he",
       "evidence": [
@@ -3587,6 +4665,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4011",
           "extract": "06 · 5 · 31 · 0009 · 009 · Langgöns"
+        }
+      ]
+    },
+    {
+      "id": "Langquaid",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9709, Satzart 60",
+          "extract": "09273141 · Langquaid, M"
         }
       ]
     },
@@ -3609,6 +4698,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2146",
           "extract": "03 · 3 · 57 · 5402 · 033 · Lauenbrück"
+        }
+      ]
+    },
+    {
+      "id": "Lauf a.d.Pegnitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11118, Satzart 40",
+          "extract": "09574 · Nürnberger Land · Lauf a.d.Pegnitz"
+        }
+      ]
+    },
+    {
+      "id": "Laufen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8693, Satzart 60",
+          "extract": "09172122 · Laufen, St"
+        }
+      ]
+    },
+    {
+      "id": "Lauingen (Donau)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12090, Satzart 60",
+          "extract": "09773144 · Lauingen (Donau), St"
         }
       ]
     },
@@ -3690,6 +4812,17 @@
       ]
     },
     {
+      "id": "Leipheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12144, Satzart 60",
+          "extract": "09774155 · Leipheim, St"
+        }
+      ]
+    },
+    {
       "id": "Leipzig",
       "land": "sn",
       "evidence": [
@@ -3719,6 +4852,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3221",
           "extract": "05 · 5 · 66 · 0040 · 040 · Lengerich, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lenggries",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8737, Satzart 60",
+          "extract": "09173135 · Lenggries"
         }
       ]
     },
@@ -3767,6 +4911,28 @@
       ]
     },
     {
+      "id": "Lichtenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10758, Satzart 60",
+          "extract": "09475146 · Lichtenberg, St"
+        }
+      ]
+    },
+    {
+      "id": "Lichtenfels",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10868, Satzart 60",
+          "extract": "09478139 · Lichtenfels, St"
+        }
+      ]
+    },
+    {
       "id": "Lienen",
       "land": "nw",
       "evidence": [
@@ -3796,6 +4962,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4095",
           "extract": "06 · 5 · 33 · 0009 · 009 · Limburg a. d. Lahn, Kreisstadt"
+        }
+      ]
+    },
+    {
+      "id": "Lindau (Bodensee)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12216, Satzart 60",
+          "extract": "09776116 · Lindau (Bodensee), GKSt"
         }
       ]
     },
@@ -3840,6 +5017,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3568",
           "extract": "05 · 9 · 74 · 0028 · 028 · Lippstadt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Lohr a.Main",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11749, Satzart 60",
+          "extract": "09677155 · Lohr a.Main, St"
         }
       ]
     },
@@ -3895,6 +5083,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6788, Satzart 40",
           "extract": "07338 · Rhein-Pfalz-Kreis · Ludwigshafen am Rhein"
+        }
+      ]
+    },
+    {
+      "id": "Lupburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10213, Satzart 60",
+          "extract": "09373143 · Lupburg, M"
         }
       ]
     },
@@ -4053,6 +5252,61 @@
       ]
     },
     {
+      "id": "Markt Indersdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8771, Satzart 60",
+          "extract": "09174131 · Markt Indersdorf, M"
+        }
+      ]
+    },
+    {
+      "id": "Marktleuthen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10900, Satzart 60",
+          "extract": "09479135 · Marktleuthen, St"
+        }
+      ]
+    },
+    {
+      "id": "Marktoberdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12230, Satzart 40",
+          "extract": "09777 · Ostallgäu · Marktoberdorf"
+        }
+      ]
+    },
+    {
+      "id": "Marktredwitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10901, Satzart 60",
+          "extract": "09479136 · Marktredwitz, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Marktschorgast",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10841, Satzart 60",
+          "extract": "09477139 · Marktschorgast, M"
+        }
+      ]
+    },
+    {
       "id": "Marl",
       "land": "nw",
       "evidence": [
@@ -4152,6 +5406,17 @@
       ]
     },
     {
+      "id": "Memmingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11947, Satzart 60",
+          "extract": "09764000 · Memmingen"
+        }
+      ]
+    },
+    {
       "id": "Menden (Sauerland)",
       "land": "nw",
       "evidence": [
@@ -4170,6 +5435,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2448",
           "extract": "03 · 4 · 54 · 0035 · 035 · Meppen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Merkendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10997, Satzart 60",
+          "extract": "09571177 · Merkendorf, St"
         }
       ]
     },
@@ -4251,6 +5527,39 @@
       ]
     },
     {
+      "id": "Miesbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9093, Satzart 40",
+          "extract": "09182 · Miesbach · Miesbach"
+        }
+      ]
+    },
+    {
+      "id": "Miltenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11638, Satzart 40",
+          "extract": "09676 · Miltenberg · Miltenberg"
+        }
+      ]
+    },
+    {
+      "id": "Mindelheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12296, Satzart 40",
+          "extract": "09778 · Unterallgäu · Mindelheim"
+        }
+      ]
+    },
+    {
       "id": "Minden",
       "land": "nw",
       "evidence": [
@@ -4284,6 +5593,17 @@
       ]
     },
     {
+      "id": "Mitterteich",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10451, Satzart 60",
+          "extract": "09377141 · Mitterteich, St"
+        }
+      ]
+    },
+    {
       "id": "Moers",
       "land": "nw",
       "evidence": [
@@ -4295,6 +5615,17 @@
       ]
     },
     {
+      "id": "Monheim (Bayern)",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12418, Satzart 60",
+          "extract": "09779186 · Monheim, St"
+        }
+      ]
+    },
+    {
       "id": "Montabaur",
       "land": "rp",
       "evidence": [
@@ -4302,6 +5633,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 5548",
           "extract": "07 · 1 · 43 · 5004 · 048 · Montabaur, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Moosburg a.d.Isar",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8958, Satzart 60",
+          "extract": "09178143 · Moosburg a.d.Isar, St"
+        }
+      ]
+    },
+    {
+      "id": "Murnau a.Staffelsee",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9030, Satzart 60",
+          "extract": "09180124 · Murnau a.Staffelsee, M"
         }
       ]
     },
@@ -4350,6 +5703,17 @@
       ]
     },
     {
+      "id": "Mühldorf am Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9128, Satzart 40",
+          "extract": "09183 · Mühldorf a.Inn · Mühldorf a.Inn"
+        }
+      ]
+    },
+    {
       "id": "Mühlhausen",
       "land": "th",
       "evidence": [
@@ -4390,6 +5754,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2772",
           "extract": "05 · 1 · 17 · 0000 · 000 · Mülheim an der Ruhr, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Münchberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10759, Satzart 60",
+          "extract": "09475154 · Münchberg, St"
         }
       ]
     },
@@ -4449,6 +5824,17 @@
       ]
     },
     {
+      "id": "Naila",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10760, Satzart 60",
+          "extract": "09475156 · Naila, St"
+        }
+      ]
+    },
+    {
       "id": "Naumburg (Saale)",
       "land": "st",
       "evidence": [
@@ -4493,6 +5879,17 @@
       ]
     },
     {
+      "id": "Neu-Ulm",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12183, Satzart 60",
+          "extract": "09775135 · Neu-Ulm, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Neubrandenburg",
       "land": "mv",
       "evidence": [
@@ -4500,6 +5897,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13257",
           "extract": "13 · 0 · 71 · 0107 · 107 · Neubrandenburg, Vier-Tore-Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neuburg an der Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9269, Satzart 60",
+          "extract": "09185149 · Neuburg a.d.Donau, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Neuendettelsau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11000, Satzart 60",
+          "extract": "09571180 · Neuendettelsau"
         }
       ]
     },
@@ -4559,6 +5978,17 @@
       ]
     },
     {
+      "id": "Neumarkt i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10215, Satzart 60",
+          "extract": "09373147 · Neumarkt i.d.OPf., GKSt"
+        }
+      ]
+    },
+    {
       "id": "Neumünster",
       "land": "sh",
       "evidence": [
@@ -4566,6 +5996,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 19",
           "extract": "01 · 0 · 04 · 0000 · 000 · Neumünster, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neunburg vorm Wald",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10394, Satzart 60",
+          "extract": "09376147 · Neunburg vorm Wald, St"
         }
       ]
     },
@@ -4614,6 +6055,28 @@
       ]
     },
     {
+      "id": "Neustadt a.d.Aisch",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11239, Satzart 60",
+          "extract": "09575153 · Neustadt a.d.Aisch, St"
+        }
+      ]
+    },
+    {
+      "id": "Neustadt a.d.Waldnaab",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10263, Satzart 60",
+          "extract": "09374139 · Neustadt a.d.Waldnaab, St"
+        }
+      ]
+    },
+    {
       "id": "Neustadt an der Weinstraße",
       "land": "rp",
       "evidence": [
@@ -4621,6 +6084,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 6272, Satzart 60",
           "extract": "07316000 · Neustadt an der Weinstraße, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Neustadt bei Coburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10662, Satzart 60",
+          "extract": "09473151 · Neustadt b.Coburg, GKSt"
         }
       ]
     },
@@ -4724,6 +6198,17 @@
       ]
     },
     {
+      "id": "Nördlingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12422, Satzart 60",
+          "extract": "09779194 · Nördlingen, GKSt"
+        }
+      ]
+    },
+    {
       "id": "Nümbrecht",
       "land": "nw",
       "evidence": [
@@ -4735,6 +6220,17 @@
       ]
     },
     {
+      "id": "Nürnberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10929, Satzart 60",
+          "extract": "09564000 · Nürnberg"
+        }
+      ]
+    },
+    {
       "id": "Oberhausen",
       "land": "nw",
       "evidence": [
@@ -4742,6 +6238,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2775",
           "extract": "05 · 1 · 19 · 0000 · 000 · Oberhausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oberkotzau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10761, Satzart 60",
+          "extract": "09475158 · Oberkotzau, M"
         }
       ]
     },
@@ -4764,6 +6271,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3899",
           "extract": "06 · 4 · 38 · 0010 · 010 · Obertshausen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ochsenfurt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11910, Satzart 60",
+          "extract": "09679170 · Ochsenfurt, St"
         }
       ]
     },
@@ -4797,6 +6315,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3196",
           "extract": "05 · 5 · 62 · 0028 · 028 · Oer-Erkenschwick, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Oettingen i.Bay.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12424, Satzart 60",
+          "extract": "09779197 · Oettingen i.Bay., St"
         }
       ]
     },
@@ -4922,6 +6451,17 @@
       ]
     },
     {
+      "id": "Osterhofen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9606, Satzart 60",
+          "extract": "09271141 · Osterhofen, St"
+        }
+      ]
+    },
+    {
       "id": "Osterholz-Scharmbeck",
       "land": "ni",
       "evidence": [
@@ -4940,6 +6480,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1538",
           "extract": "03 · 1 · 59 · 0026 · 026 · Osterode am Harz, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ostheim vor der Rhön",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11528, Satzart 60",
+          "extract": "09673153 · Ostheim v.d.Rhön, St"
         }
       ]
     },
@@ -4988,6 +6539,17 @@
       ]
     },
     {
+      "id": "Pappenheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11327, Satzart 60",
+          "extract": "09577158 · Pappenheim, St"
+        }
+      ]
+    },
+    {
       "id": "Parchim",
       "land": "mv",
       "evidence": [
@@ -4995,6 +6557,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13938",
           "extract": "13 · 0 · 76 · 0108 · 108 · Parchim, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Parsberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10216, Satzart 60",
+          "extract": "09373151 · Parsberg, St"
         }
       ]
     },
@@ -5010,6 +6583,28 @@
       ]
     },
     {
+      "id": "Passau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9564, Satzart 60",
+          "extract": "09262000 · Passau"
+        }
+      ]
+    },
+    {
+      "id": "Pegnitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10614, Satzart 60",
+          "extract": "09472175 · Pegnitz, St"
+        }
+      ]
+    },
+    {
       "id": "Peine",
       "land": "ni",
       "evidence": [
@@ -5021,6 +6616,17 @@
       ]
     },
     {
+      "id": "Peißenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9541, Satzart 60",
+          "extract": "09190139 · Peißenberg, M"
+        }
+      ]
+    },
+    {
       "id": "Pennigsehl",
       "land": "ni",
       "evidence": [
@@ -5028,6 +6634,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1833",
           "extract": "03 · 2 · 56 · 5411 · 023 · Pennigsehl"
+        }
+      ]
+    },
+    {
+      "id": "Penzberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9543, Satzart 60",
+          "extract": "09190141 · Penzberg, St"
         }
       ]
     },
@@ -5054,6 +6671,50 @@
       ]
     },
     {
+      "id": "Pfaffenhofen a.d.Ilm",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9277, Satzart 40",
+          "extract": "09186 · Pfaffenhofen a.d.Ilm · Pfaffenhofen a.d.Ilm"
+        }
+      ]
+    },
+    {
+      "id": "Pfarrkirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9905, Satzart 40",
+          "extract": "09277 · Rottal-Inn · Pfarrkirchen"
+        }
+      ]
+    },
+    {
+      "id": "Pfeffenhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9772, Satzart 60",
+          "extract": "09274172 · Pfeffenhausen, M"
+        }
+      ]
+    },
+    {
+      "id": "Pfreimd",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10399, Satzart 60",
+          "extract": "09376153 · Pfreimd, St"
+        }
+      ]
+    },
+    {
       "id": "Pirmasens",
       "land": "rp",
       "evidence": [
@@ -5076,6 +6737,17 @@
       ]
     },
     {
+      "id": "Plattling",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9608, Satzart 60",
+          "extract": "09271146 · Plattling, St"
+        }
+      ]
+    },
+    {
       "id": "Plauen",
       "land": "sn",
       "evidence": [
@@ -5094,6 +6766,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3511",
           "extract": "05 · 9 · 62 · 0052 · 052 · Plettenberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pleystein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10267, Satzart 60",
+          "extract": "09374147 · Pleystein, St"
         }
       ]
     },
@@ -5164,6 +6847,17 @@
       ]
     },
     {
+      "id": "Pressath",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10269, Satzart 60",
+          "extract": "09374149 · Pressath, St"
+        }
+      ]
+    },
+    {
       "id": "Pritzwalk",
       "land": "bb",
       "evidence": [
@@ -5171,6 +6865,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13099",
           "extract": "12 · 0 · 70 · 0316 · 316 · Pritzwalk, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Pöttmes",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11978, Satzart 60",
+          "extract": "09771156 · Pöttmes, M"
         }
       ]
     },
@@ -5204,6 +6909,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3401",
           "extract": "05 · 7 · 70 · 0040 · 040 · Rahden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Rain",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12426, Satzart 60",
+          "extract": "09779201 · Rain, St"
         }
       ]
     },
@@ -5270,6 +6986,39 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2807",
           "extract": "05 · 1 · 54 · 0044 · 044 · Rees, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Regen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9898, Satzart 60",
+          "extract": "09276138 · Regen, St"
+        }
+      ]
+    },
+    {
+      "id": "Regensburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10058, Satzart 60",
+          "extract": "09362000 · Regensburg"
+        }
+      ]
+    },
+    {
+      "id": "Rehau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10763, Satzart 60",
+          "extract": "09475162 · Rehau, St"
         }
       ]
     },
@@ -5428,6 +7177,28 @@
       ]
     },
     {
+      "id": "Roding",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10168, Satzart 60",
+          "extract": "09372153 · Roding, St"
+        }
+      ]
+    },
+    {
+      "id": "Rosenheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9313, Satzart 40",
+          "extract": "09187 · Rosenheim · Rosenheim"
+        }
+      ]
+    },
+    {
       "id": "Rostock",
       "land": "mv",
       "evidence": [
@@ -5461,6 +7232,39 @@
       ]
     },
     {
+      "id": "Roth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11286, Satzart 60",
+          "extract": "09576143 · Roth, St"
+        }
+      ]
+    },
+    {
+      "id": "Rothenburg ob der Tauber",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11007, Satzart 60",
+          "extract": "09571193 · Rothenburg ob der Tauber, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Rottenburg a.d.Laaber",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9774, Satzart 60",
+          "extract": "09274176 · Rottenburg a.d.Laaber, St"
+        }
+      ]
+    },
+    {
       "id": "Roßdorf",
       "land": "he",
       "evidence": [
@@ -5472,6 +7276,17 @@
       ]
     },
     {
+      "id": "Roßtal",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11111, Satzart 60",
+          "extract": "09573125 · Roßtal, M"
+        }
+      ]
+    },
+    {
       "id": "Rödermark",
       "land": "he",
       "evidence": [
@@ -5479,6 +7294,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3903",
           "extract": "06 · 4 · 38 · 0012 · 012 · Rödermark, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Röthenbach a.d.Pegnitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11173, Satzart 60",
+          "extract": "09574152 · Röthenbach a.d.Pegnitz, St"
         }
       ]
     },
@@ -5615,6 +7441,17 @@
       ]
     },
     {
+      "id": "Scheinfeld",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11243, Satzart 60",
+          "extract": "09575161 · Scheinfeld, St"
+        }
+      ]
+    },
+    {
       "id": "Schermbeck",
       "land": "nw",
       "evidence": [
@@ -5681,6 +7518,50 @@
       ]
     },
     {
+      "id": "Schnaittach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11175, Satzart 60",
+          "extract": "09574155 · Schnaittach, M"
+        }
+      ]
+    },
+    {
+      "id": "Schrobenhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9273, Satzart 60",
+          "extract": "09185158 · Schrobenhausen, St"
+        }
+      ]
+    },
+    {
+      "id": "Schwabach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10932, Satzart 60",
+          "extract": "09565000 · Schwabach"
+        }
+      ]
+    },
+    {
+      "id": "Schwabmünchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12054, Satzart 60",
+          "extract": "09772200 · Schwabmünchen, St"
+        }
+      ]
+    },
+    {
       "id": "Schwalmstadt",
       "land": "he",
       "evidence": [
@@ -5692,6 +7573,28 @@
       ]
     },
     {
+      "id": "Schwandorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10402, Satzart 60",
+          "extract": "09376161 · Schwandorf, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Schwarzenbach a.d.Saale",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10765, Satzart 60",
+          "extract": "09475168 · Schwarzenbach a.d.Saale, St"
+        }
+      ]
+    },
+    {
       "id": "Schwedt/Oder",
       "land": "bb",
       "evidence": [
@@ -5699,6 +7602,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 13213",
           "extract": "12 · 0 · 73 · 5051 · 532 · Schwedt/Oder, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Schweinfurt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11343, Satzart 60",
+          "extract": "09662000 · Schweinfurt"
         }
       ]
     },
@@ -5747,6 +7661,17 @@
       ]
     },
     {
+      "id": "Schönwald",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10905, Satzart 60",
+          "extract": "09479150 · Schönwald, St"
+        }
+      ]
+    },
+    {
       "id": "Seelow",
       "land": "bb",
       "evidence": [
@@ -5754,6 +7679,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 12824",
           "extract": "12 · 0 · 64 · 0448 · 448 · Seelow, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Selb",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10906, Satzart 60",
+          "extract": "09479152 · Selb, GKSt"
+        }
+      ]
+    },
+    {
+      "id": "Selbitz",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10767, Satzart 60",
+          "extract": "09475171 · Selbitz, St"
         }
       ]
     },
@@ -5802,6 +7749,17 @@
       ]
     },
     {
+      "id": "Seukendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11112, Satzart 60",
+          "extract": "09573126 · Seukendorf"
+        }
+      ]
+    },
+    {
       "id": "Siegbach",
       "land": "he",
       "evidence": [
@@ -5831,6 +7789,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3551",
           "extract": "05 · 9 · 70 · 0040 · 040 · Siegen, Universitätsstadt"
+        }
+      ]
+    },
+    {
+      "id": "Simbach a.Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9954, Satzart 60",
+          "extract": "09277145 · Simbach a.Inn, St"
         }
       ]
     },
@@ -5923,6 +7892,28 @@
       ]
     },
     {
+      "id": "Sonthofen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12437, Satzart 40",
+          "extract": "09780 · Oberallgäu · Sonthofen"
+        }
+      ]
+    },
+    {
+      "id": "Spalt",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11287, Satzart 60",
+          "extract": "09576147 · Spalt, St"
+        }
+      ]
+    },
+    {
       "id": "Speyer",
       "land": "rp",
       "evidence": [
@@ -5989,6 +7980,17 @@
       ]
     },
     {
+      "id": "Starnberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9404, Satzart 40",
+          "extract": "09188 · Starnberg · Starnberg"
+        }
+      ]
+    },
+    {
       "id": "Staufenberg",
       "land": "he",
       "evidence": [
@@ -6007,6 +8009,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15123",
           "extract": "15 · 0 · 89 · 0310 · 310 · Staßfurt, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Stein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11113, Satzart 60",
+          "extract": "09573127 · Stein, St"
         }
       ]
     },
@@ -6099,6 +8112,17 @@
       ]
     },
     {
+      "id": "Straubing",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9962, Satzart 40",
+          "extract": "09278 · Straubing-Bogen · Straubing"
+        }
+      ]
+    },
+    {
       "id": "Strausberg",
       "land": "bb",
       "evidence": [
@@ -6128,6 +8152,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15202",
           "extract": "16 · 0 · 54 · 0000 · 000 · Suhl, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Sulzbach-Rosenberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10109, Satzart 60",
+          "extract": "09371151 · Sulzbach-Rosenberg, St"
         }
       ]
     },
@@ -6198,6 +8233,17 @@
       ]
     },
     {
+      "id": "Teisendorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 8700, Satzart 60",
+          "extract": "09172134 · Teisendorf, M"
+        }
+      ]
+    },
+    {
       "id": "Telgte",
       "land": "nw",
       "evidence": [
@@ -6209,6 +8255,50 @@
       ]
     },
     {
+      "id": "Thannhausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12151, Satzart 60",
+          "extract": "09774185 · Thannhausen, St"
+        }
+      ]
+    },
+    {
+      "id": "Thiersheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10907, Satzart 60",
+          "extract": "09479158 · Thiersheim, M"
+        }
+      ]
+    },
+    {
+      "id": "Thurnau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10847, Satzart 60",
+          "extract": "09477157 · Thurnau, M"
+        }
+      ]
+    },
+    {
+      "id": "Tirschenreuth",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10417, Satzart 40",
+          "extract": "09377 · Tirschenreuth · Tirschenreuth"
+        }
+      ]
+    },
+    {
       "id": "Torgau",
       "land": "sn",
       "evidence": [
@@ -6216,6 +8306,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14831",
           "extract": "14 · 7 · 30 · 5311 · 310 · Torgau, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Traunstein",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9435, Satzart 40",
+          "extract": "09189 · Traunstein · Traunstein"
+        }
+      ]
+    },
+    {
+      "id": "Treuchtlingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11334, Satzart 60",
+          "extract": "09577173 · Treuchtlingen, St"
         }
       ]
     },
@@ -6271,6 +8383,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 523",
           "extract": "01 · 0 · 56 · 0049 · 049 · Uetersen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Uffenheim",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11248, Satzart 60",
+          "extract": "09575168 · Uffenheim, St"
         }
       ]
     },
@@ -6341,6 +8464,17 @@
       ]
     },
     {
+      "id": "Viechtach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9902, Satzart 60",
+          "extract": "09276144 · Viechtach, St"
+        }
+      ]
+    },
+    {
       "id": "Viernheim",
       "land": "he",
       "evidence": [
@@ -6359,6 +8493,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2872",
           "extract": "05 · 1 · 66 · 0032 · 032 · Viersen, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vilshofen an der Donau",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9855, Satzart 60",
+          "extract": "09275154 · Vilshofen an der Donau, St"
         }
       ]
     },
@@ -6385,6 +8530,17 @@
       ]
     },
     {
+      "id": "Vohenstrauß",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10278, Satzart 60",
+          "extract": "09374162 · Vohenstrauß, St"
+        }
+      ]
+    },
+    {
       "id": "Vreden",
       "land": "nw",
       "evidence": [
@@ -6392,6 +8548,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3156",
           "extract": "05 · 5 · 54 · 0068 · 068 · Vreden, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Vöhringen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12191, Satzart 60",
+          "extract": "09775162 · Vöhringen, St"
         }
       ]
     },
@@ -6418,6 +8585,17 @@
       ]
     },
     {
+      "id": "Waidhaus",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10280, Satzart 60",
+          "extract": "09374164 · Waidhaus, M"
+        }
+      ]
+    },
+    {
       "id": "Wald-Michelbach",
       "land": "he",
       "evidence": [
@@ -6425,6 +8603,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3660",
           "extract": "06 · 4 · 31 · 0021 · 021 · Wald-Michelbach"
+        }
+      ]
+    },
+    {
+      "id": "Waldkirchen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9668, Satzart 60",
+          "extract": "09272151 · Waldkirchen, St"
+        }
+      ]
+    },
+    {
+      "id": "Waldsassen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10460, Satzart 60",
+          "extract": "09377158 · Waldsassen, St"
         }
       ]
     },
@@ -6517,6 +8717,28 @@
       ]
     },
     {
+      "id": "Wasserburg am Inn",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9400, Satzart 60",
+          "extract": "09187182 · Wasserburg a.Inn, St"
+        }
+      ]
+    },
+    {
+      "id": "Wassertrüdingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11015, Satzart 60",
+          "extract": "09571214 · Wassertrüdingen, St"
+        }
+      ]
+    },
+    {
       "id": "Wedel",
       "land": "sh",
       "evidence": [
@@ -6550,6 +8772,17 @@
       ]
     },
     {
+      "id": "Weiden i.d.OPf.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10061, Satzart 60",
+          "extract": "09363000 · Weiden i.d.OPf."
+        }
+      ]
+    },
+    {
       "id": "Weilburg",
       "land": "he",
       "evidence": [
@@ -6557,6 +8790,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 4111",
           "extract": "06 · 5 · 33 · 0017 · 017 · Weilburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Weilheim i.OB",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9554, Satzart 60",
+          "extract": "09190157 · Weilheim i.OB, St"
         }
       ]
     },
@@ -6572,6 +8816,17 @@
       ]
     },
     {
+      "id": "Weißenburg i.Bay.",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11335, Satzart 60",
+          "extract": "09577177 · Weißenburg i.Bay., GKSt"
+        }
+      ]
+    },
+    {
       "id": "Welver",
       "land": "nw",
       "evidence": [
@@ -6579,6 +8834,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3578",
           "extract": "05 · 9 · 74 · 0048 · 048 · Welver"
+        }
+      ]
+    },
+    {
+      "id": "Wemding",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12433, Satzart 60",
+          "extract": "09779228 · Wemding, St"
         }
       ]
     },
@@ -6645,6 +8911,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 15005",
           "extract": "15 · 0 · 85 · 0370 · 370 · Wernigerode, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wertingen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12098, Satzart 60",
+          "extract": "09773182 · Wertingen, St"
         }
       ]
     },
@@ -6781,6 +9058,17 @@
       ]
     },
     {
+      "id": "Wilhelmsdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11250, Satzart 60",
+          "extract": "09575181 · Wilhelmsdorf"
+        }
+      ]
+    },
+    {
       "id": "Wilhelmshaven",
       "land": "ni",
       "evidence": [
@@ -6788,6 +9076,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2353",
           "extract": "03 · 4 · 05 · 0000 · 000 · Wilhelmshaven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wilhermsdorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11116, Satzart 60",
+          "extract": "09573133 · Wilhermsdorf, M"
         }
       ]
     },
@@ -6810,6 +9109,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3553",
           "extract": "05 · 9 · 70 · 0044 · 044 · Wilnsdorf"
+        }
+      ]
+    },
+    {
+      "id": "Windsbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11023, Satzart 60",
+          "extract": "09571226 · Windsbach, St"
         }
       ]
     },
@@ -6843,6 +9153,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 3484",
           "extract": "05 · 9 · 58 · 0048 · 048 · Winterberg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wirsberg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10850, Satzart 60",
+          "extract": "09477163 · Wirsberg, M"
         }
       ]
     },
@@ -6891,6 +9212,17 @@
       ]
     },
     {
+      "id": "Wolframs-Eschenbach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11026, Satzart 60",
+          "extract": "09571229 · Wolframs-Eschenbach, St"
+        }
+      ]
+    },
+    {
       "id": "Wolfsburg",
       "land": "ni",
       "evidence": [
@@ -6898,6 +9230,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 1314",
           "extract": "03 · 1 · 03 · 0000 · 000 · Wolfsburg, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Wolnzach",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9312, Satzart 60",
+          "extract": "09186162 · Wolnzach, M"
         }
       ]
     },
@@ -6913,6 +9256,17 @@
       ]
     },
     {
+      "id": "Wunsiedel",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 10911, Satzart 60",
+          "extract": "09479169 · Wunsiedel, St"
+        }
+      ]
+    },
+    {
       "id": "Wuppertal",
       "land": "nw",
       "evidence": [
@@ -6920,6 +9274,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2784",
           "extract": "05 · 1 · 24 · 0000 · 000 · Wuppertal, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Würzburg",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11346, Satzart 60",
+          "extract": "09663000 · Würzburg"
         }
       ]
     },
@@ -6942,6 +9307,28 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 2195",
           "extract": "03 · 3 · 57 · 5408 · 057 · Zeven, Stadt"
+        }
+      ]
+    },
+    {
+      "id": "Ziemetshausen",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 12156, Satzart 60",
+          "extract": "09774198 · Ziemetshausen, M"
+        }
+      ]
+    },
+    {
+      "id": "Zirndorf",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 11091, Satzart 40",
+          "extract": "09573 · Fürth · Zirndorf"
         }
       ]
     },
@@ -6975,6 +9362,17 @@
           "source": "gemeindeverzeichnis-2025",
           "location": "Tabellenblatt Onlineprodukt_Gemeinden31122025, Zeile 14396",
           "extract": "14 · 5 · 24 · 0330 · 330 · Zwickau, Stadt, Hochschulstadt"
+        }
+      ]
+    },
+    {
+      "id": "Zwiesel",
+      "land": "by",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 9904, Satzart 60",
+          "extract": "09276148 · Zwiesel, St"
         }
       ]
     },
