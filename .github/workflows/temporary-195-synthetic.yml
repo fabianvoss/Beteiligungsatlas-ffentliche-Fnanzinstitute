@@ -1,0 +1,78 @@
+# Isolated #195 synthetic feature proof; no data activation or publication.
+name: Atlas195 synthetic Bund feature
+on:
+  push:
+    branches: [dot/195-feature-synthetic-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/195-feature-synthetic-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact synthetic native title only
+        shell: bash
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas195-synthetic"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = c3fdb9f458479d6092bf1f677a56cc4655e35944
+          test "$(git rev-parse HEAD^^)" = dcdb89a0242eb03cd8877c28ec5c27db650ca125
+          test "$(git rev-parse HEAD^{tree})" != "fd942c483bea8f6e44740ac14d6ac3fd6966f445"
+          test "$(git rev-parse HEAD^\^{tree})" = fd942c483bea8f6e44740ac14d6ac3fd6966f445
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/temporary-195-synthetic.yml"
+          git diff --exit-code HEAD^^ HEAD -- data src/model.ts
+          node --input-type=module - <<'JS'
+          import assert from "node:assert/strict";
+          import {createHash} from "node:crypto";
+          import {atlas} from "./src/model.ts";
+          const digest=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");
+          assert.equal(digest,"f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd");
+          assert.equal(atlas.graph.institutions.filter(i=>i.kind==="Bund").length,0);
+          console.log("STOCK unchanged",atlas.graph.institutions.length,atlas.graph.relationships.length,digest);
+          JS
+          export WEBKIT=1
+          export ATLAS_REST_ONLY=1
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          set +e
+          pnpm exec playwright test tests/bund.spec.ts --project="$PROJECT" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          git diff --exit-code HEAD -- src data tests
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const out=process.argv[2],r=JSON.parse(readFileSync(out+"/results.json","utf8")), found=[];
+          function walk(s){for(const x of s.specs??[])for(const t of x.tests)found.push({title:x.title,project:t.projectName,attempts:t.results});for(const n of s.suites??[])walk(n);}
+          for(const s of r.suites)walk(s);
+          assert.deepEqual(found.map(t=>t.title),["Bund und Land bleiben im Netz und im Profil unterscheidbar"]);
+          const t=found[0];assert.equal(t.project,process.env.PROJECT);assert.equal(t.attempts.length,1);assert.equal(t.attempts[0].retry,0);assert.notEqual(t.attempts[0].status,"skipped");
+          console.log("SYNTHETIC_PROOF",JSON.stringify({title:t.title,project:t.project,status:t.attempts[0].status}));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas195-synthetic-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas195-synthetic/
+          if-no-files-found: warn
