@@ -1101,6 +1101,69 @@ async function open({ width, height, count }: Survey) {
       }
       return { count, nameless };
     },
+    /** Diagnostic only: a manual close while the selected net still lies in the sky. */
+    transitionDiagnostic(id: string) {
+      const own = recorded.filter((line) => touches(line, id));
+      const members = new Set(
+        own.flatMap((line) => [line.source, line.target]),
+      );
+      members.add(id);
+      if (own.length !== 27 || members.size !== 28)
+        throw Error("Expected the exact full-stock Helaba direct net");
+      const chosen = { recorded, focus: id, own, foot: 0 };
+      rest(() => picture.show(chosen, "home"));
+      const { x, y, upright } = picture.place();
+      rest(() => picture.show(chosen, { x, y, upright, zoom: 1.4 }));
+      const snapshot = () => {
+        // Observe the actual last settled frame, not a reconstruction of placement.
+        const frame = picture["last"]!;
+        const { x, y, zoom, texts } = picture.place();
+        const reported = new Set(scene.institutions.map(({ id }) => id));
+        const painted = picture["painter"]["seen"];
+        const observe = (item: (typeof frame.items)[number]) => ({
+          id: item.id,
+          x: item.x,
+          y: item.y,
+          size: item.size,
+          alpha: item.alpha,
+          symbol: frame.symbols.has(item),
+          reportedInScene: reported.has(item.id),
+          paintedSize: painted.get(item.id)?.size ?? null,
+          paintedNameOpacity: painted.get(item.id)?.name ?? null,
+          name: frame.labels.get(item) ?? null,
+          rememberedSide: texts?.sides.get(item.id) ?? null,
+        });
+        return {
+          camera: { x, y, zoom, k: frame.camera.k },
+          focus: scene.focus ?? null,
+          active: frame.active,
+          morph: frame.morph,
+          foot: frame.screen.foot,
+          ordinary: frame.items
+            .filter(
+              (item) =>
+                !members.has(item.id) &&
+                frame.sky.degree(item.id) < hubDegree &&
+                item.alpha >= 0.2 &&
+                item.x >= 0 &&
+                item.x <= width &&
+                item.y >= 0 &&
+                item.y <= height,
+            )
+            .map(observe),
+          selected: frame.items
+            .filter((item) => members.has(item.id))
+            .map(observe),
+        };
+      };
+      const before = snapshot();
+      rest(() => picture.show({ recorded, own: [], foot: 0 }, "here"));
+      return {
+        graphCount: full.institutions.length,
+        before,
+        after: snapshot(),
+      };
+    },
     /** Opens each of these nets and lets go of it. Tells who then has no name. */
     nameless(ids: string[]) {
       return ids
