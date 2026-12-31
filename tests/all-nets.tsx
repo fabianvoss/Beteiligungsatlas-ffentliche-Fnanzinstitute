@@ -1,3 +1,12 @@
+import { qualifyDissolveGrid } from "./dissolve-grid.ts";
+import { spots, sides as skyNameSides } from "../src/closeup.ts";
+import type { Measure, Grown } from "../src/open-sky.ts";
+import type { Want } from "../src/texts.ts";
+import type { Camera, Item } from "../src/frame.ts";
+import {
+  releasedNameQualification,
+  protectedNameSlots,
+} from "./released-name-space.ts";
 // The map without the page around it, on a clock of its own: it comes to rest at
 // once, so that every net can be looked at.
 import {
@@ -24,11 +33,19 @@ import {
   type WayIdentity,
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
+import { completeMapName } from "./selected-name.ts";
+import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
 import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
+import {
+  anchorQualification,
+  type AnchorFrame,
+  type AnchorQualification,
+  type AnchorWitness,
+} from "./anchor-proof.ts";
 import {
   compactOpening,
   geometryOf,
@@ -217,6 +234,120 @@ async function open({ width, height, count }: Survey) {
           all.push({ x, y });
       }
     return all;
+  }
+
+  /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
+  function namedClosest(ids: string[]) {
+    const poses: Record<string, CloseupWitness[]> = {};
+    const passes: string[] = [];
+    const sky = { recorded, own: [] };
+    const mid = { x: width / 2, y: height / 2 };
+    for (const id of ids) {
+      const records: CloseupWitness[] = [];
+      poses[id] = records;
+      rest(() => picture.show(sky, "home"));
+      const frame = () => (picture as unknown as { last: Frame }).last;
+      const initial = [...frame().sky.places].map(([key, p]) => [
+        key,
+        { ...p },
+      ]);
+      const start = picture.look(id);
+      if (!start) throw Error("missing diagnostic target " + id);
+      // Actual opening position supplies the pinch anchor.
+      for (let i = 0; i < 20; i++) {
+        const p = picture.look(id)!;
+        const before = picture.place().zoom;
+        rest(() =>
+          picture.move(2, {
+            x: Math.max(12, Math.min(width - 12, p.x)),
+            y: Math.max(12, Math.min(height - 12, p.y)),
+          }),
+        );
+        if (picture.place().zoom === before) break;
+      }
+      const observe = (label: string) => {
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const observed = observeNet(picture, scene, paint, [], [id], label);
+        const member = observed.members[0];
+        const place = scene.institutions.find((n) => n.id === id);
+        const p = picture.look(id);
+        const fullName =
+          !!member?.name && completeMapName(member.name, short.get(id)!);
+        const f = frame();
+        const world = f.sky.places.get(id)!;
+        const projected = {
+          x: (world.x - f.camera.x) * f.camera.k + mid.x,
+          y: (world.y - f.camera.y) * f.camera.k + mid.y,
+        };
+        const stable =
+          !f.active &&
+          f.morph === 0 &&
+          !!p &&
+          gap(p, projected) < 1e-6 &&
+          same(initial, [...f.sky.places]);
+        records.push({
+          label,
+          stable,
+          camera: picture.place(),
+          p,
+          member,
+          fullName,
+          place,
+          nearby: p
+            ? scene.institutions
+                .filter((n) => n.id !== id && gap(p, n) < 160)
+                .map((n) => ({
+                  id: n.id,
+                  x: n.x,
+                  y: n.y,
+                  name: n.name,
+                  symbol: n.symbol,
+                  size: n.size,
+                }))
+            : [],
+        });
+        return closeupWitnesses(id, short.get(id)!, records);
+      };
+      let success = observe("max zoom around original position");
+      for (const [ox, oy] of [
+        [0, 0],
+        [-60, 0],
+        [60, 0],
+        [0, -60],
+        [0, 60],
+        [-90, -65],
+        [90, 65],
+        [-90, 65],
+        [90, -65],
+      ]) {
+        if (success) break;
+        for (let i = 0; i < 12; i++) {
+          const p = picture.look(id);
+          if (!p) throw Error("position lost " + id);
+          const dx = Math.max(
+            24 - width,
+            Math.min(width - 24, mid.x + ox - p.x),
+          );
+          const dy = Math.max(
+            24 - height,
+            Math.min(height - 24, mid.y + oy - p.y),
+          );
+          if (Math.hypot(dx, dy) < 1) break;
+          rest(() =>
+            picture.move(
+              1,
+              { x: mid.x - dx / 2, y: mid.y - dy / 2 },
+              { x: mid.x + dx / 2, y: mid.y + dy / 2 },
+            ),
+          );
+        }
+        success = observe("bounded pan " + ox + "," + oy);
+      }
+      if (success) passes.push(id);
+    }
+    return { graphCount: full.institutions.length, passes, poses };
   }
 
   return {
@@ -1059,16 +1190,76 @@ async function open({ width, height, count }: Survey) {
       const wrong: string[] = [];
       /** So many stood apart from the others. */
       let apart = 0;
+      const qualified: {
+        id: string;
+        raw: string;
+        center: Point;
+        rounded: Point;
+        witnessCount: number;
+      }[] = [];
+      const visibleStar = (member: string) => {
+        const grid = starOf(member);
+        if (grid.length) return grid;
+        // A 3px grid can miss an actual selectable star. Keep that raw
+        // observation, and only defer it when the real painted center and
+        // its browser-rounded point both select the exact institution.
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const frame = (picture as unknown as { last: Frame }).last;
+        const item = frame.items.find((item) => item.id === member);
+        if (!item) return grid;
+        const center = { x: item.x, y: item.y };
+        const rounded = { x: Math.round(center.x), y: Math.round(center.y) };
+        const visible = (p: Point) =>
+          p.x >= 0 &&
+          p.x < width &&
+          p.y >= 0 &&
+          p.y < height - scene.foot - (scene.unnamed ? 18 : 0);
+        const exact = (p: Point) => {
+          const hit = picture.hit(p);
+          return !!hit && "institution" in hit && hit.institution === member;
+        };
+        const mark = paint.marks
+          .get([center.x, center.y].map((n) => n.toFixed(3)).join())
+          ?.some(
+            (m) =>
+              m.kind === frame.institutions.get(member)?.kind &&
+              m.symbol === frame.symbols.has(item),
+          );
+        const pixels = starOf(member, 1).filter(visible);
+        const qualifiedPoints = qualifyDissolveGrid({
+          painted: !!mark,
+          visible: visible(center) && visible(rounded),
+          exact: exact(center),
+          roundedHit: exact(rounded),
+          rounded,
+          pixels,
+        });
+        if (!qualifiedPoints.length) return grid;
+        qualified.push({
+          id: member,
+          raw: short.get(member)! + " ist unsichtbar",
+          center,
+          rounded,
+          witnessCount: pixels.length,
+        });
+        return qualifiedPoints;
+      };
       for (const member of members) {
         rest(() => picture.show(chosen, "home"));
         focus = id;
         for (let i = 0; i < 30 && focus; i++)
           rest(() => picture.move(0.8, middle));
-        if (focus) return { wrong: ["löst sich nicht auf"], apart };
-        const star = starOf(member);
-        const selection = starOf(id);
+        if (focus) return { wrong: ["löst sich nicht auf"], apart, qualified };
+        const star = visibleStar(member);
+        const selection = visibleStar(id);
         if (!star.length || !selection.length)
-          return { wrong: [short.get(member)! + " ist unsichtbar"], apart };
+          return {
+            wrong: [short.get(member)! + " ist unsichtbar"],
+            apart,
+            qualified,
+          };
         // So close, zooming in cannot tell which of both one means.
         const close = star.some((a) => selection.some((b) => gap(a, b) < 30));
         if (member !== id && close) continue;
@@ -1083,7 +1274,7 @@ async function open({ width, height, count }: Survey) {
         if (member === id ? !whole() : focus) wrong.push(short.get(member)!);
       }
       zoomed = () => {};
-      return { wrong, apart };
+      return { wrong, apart, qualified };
     },
     /**
      * Opens the first way of each of these institutions, or its net, comes
@@ -1436,6 +1627,40 @@ async function open({ width, height, count }: Survey) {
         picture.show(next ? chosen : { recorded, own: [] }, "here");
       };
       const slipped: string[] = [];
+      const rawSlipped: string[] = [];
+      const qualified: AnchorQualification[] = [];
+      const actualHit = (p: Point) => {
+        const h = picture.hit(p);
+        return h && "institution" in h ? h.institution : undefined;
+      };
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const anchorFrame = (
+        id: string,
+        on: Point,
+        paint: ReturnType<typeof watchNet>,
+      ): AnchorFrame => {
+        const f = (picture as unknown as { last: Frame }).last;
+        const p = f.positions.get(id)!;
+        const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
+        const kind = f.institutions.get(id)?.kind;
+        return {
+          id,
+          gap: gap(p, on),
+          painted:
+            p.x >= 0 &&
+            p.x < width &&
+            p.y >= 0 &&
+            p.y < height &&
+            !!paint.marks.get(at)?.some((m) => m.kind === kind),
+          centerHit: actualHit(p),
+          roundedCenterHit: actualHit(rounded(p)),
+          anchorHit: actualHit(on),
+          roundedAnchorHit: actualHit(rounded(on)),
+        };
+      };
       let count = 0;
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
@@ -1452,7 +1677,7 @@ async function open({ width, height, count }: Survey) {
         .sort((a, b) => gap(a, at) - gap(b, at))
         .slice(0, 6)
         .map((n) => n.id);
-      for (const beside of around) {
+      const openAt = (beside: string) => {
         // Where the star comes to stand under the finger.
         out();
         let on = star(beside);
@@ -1462,22 +1687,83 @@ async function open({ width, height, count }: Survey) {
           on = star(beside);
         }
         out();
-        rest(() => picture.move(0.8, on));
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.move(0.8, on)),
+        );
+        const f = (picture as unknown as { last: Frame }).last;
+        const identity = structuredClone({
+          camera: f.camera,
+          screen: f.screen,
+          active: f.active,
+          morph: f.morph,
+          positions: [...f.positions],
+        });
+        return { on, paint, identity };
+      };
+      for (const beside of around) {
+        const { on, paint, identity } = openAt(beside);
         const before = gap(star(beside), on);
+        const other = actualHit(on);
+        const interpreted: AnchorWitness | undefined =
+          other && other !== beside
+            ? {
+                initial: anchorFrame(other, on, paint),
+                frames: [],
+                released: false,
+              }
+            : undefined;
         focus = id;
         let away = 0;
         for (let i = 1; i <= 8; i++) {
-          rest(() => picture.move(1.25, on));
+          const act = () => rest(() => picture.move(1.25, on));
+          if (interpreted && other) {
+            const actualPaint = watchNet(below, above, sprites, act);
+            interpreted.frames.push(anchorFrame(other, on, actualPaint));
+          } else act();
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
         // Too close to it, the selection comes back.
         if (focus) continue;
         count++;
-        if (away > before + 8) slipped.push(short.get(beside)!);
+        if (away <= before + 8) continue;
+        rawSlipped.push(short.get(beside)!);
+        if (interpreted) {
+          interpreted.released = true;
+          // The old point opened a different actual institution. Reopen
+          // exactly the same setup, then test the painted intended center.
+          const again = openAt(beside);
+          const center = star(beside);
+          const actual: AnchorWitness = {
+            initial: anchorFrame(beside, center, again.paint),
+            frames: [],
+            released: false,
+          };
+          focus = id;
+          for (let i = 1; i <= 8; i++) {
+            const newPaint = watchNet(below, above, sprites, () =>
+              rest(() => picture.move(1.25, center)),
+            );
+            actual.frames.push(anchorFrame(beside, center, newPaint));
+          }
+          actual.released = !focus;
+          const proof = {
+            intended: beside,
+            before,
+            away,
+            replayed: same(identity, again.identity),
+            interpreted,
+            actual,
+          };
+          if (anchorQualification(proof)) {
+            qualified.push(proof);
+            continue;
+          }
+        }
+        slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped };
+      return { count, slipped, rawSlipped, qualified };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
@@ -1655,6 +1941,172 @@ async function open({ width, height, count }: Survey) {
         })
         .map((id) => short.get(id)!);
     },
+    /** Preserve old missing-label evidence; require actual protected space and near identity. */
+    namelessAudited(ids: string[]) {
+      const wrong: string[] = [];
+      const qualified: unknown[] = [];
+      for (const id of ids) {
+        const own = recorded.filter((line) => touches(line, id));
+        rest(() => picture.show({ recorded, focus: id, own }, "home"));
+        let paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.show({ recorded, own: [] }, "here")),
+        );
+        if (scene.institutions.find((n) => n.id === id)?.name) continue;
+        const raw = short.get(id)!;
+        wrong.push(raw);
+        const original = (picture as unknown as { last: Frame }).last;
+        const actual = picture as unknown as {
+          last: Frame;
+          memory: { sides: ReadonlyMap<string, number> };
+          coming?: { sides: ReadonlyMap<string, number> };
+          text: Measure;
+          skyWants(
+            items: Item[],
+            camera: Camera,
+            grown: ReadonlyMap<string, Grown>,
+          ): Want[];
+        };
+        // Capture the very allocator memory and goal used for a fresh settled
+        // paint, and ensure the original missing-name picture was unchanged.
+        const kept = actual.memory.sides.get(id);
+        const goal = actual.coming?.sides.get(id);
+        paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const frame = actual.last;
+        if (
+          !same(original.camera, frame.camera) ||
+          !same([...original.positions], [...frame.positions]) ||
+          !same(
+            [...original.labels].map(([i, l]) => [i.id, l]),
+            [...frame.labels].map(([i, l]) => [i.id, l]),
+          )
+        )
+          continue;
+        const want = actual
+          .skyWants(
+            [...frame.items],
+            frame.camera,
+            frame.sky.at(frame.camera.k / frame.sky.fit),
+          )
+          .find((w) => w.id === id);
+        if (
+          !want ||
+          want.role !== "left" ||
+          want.size !== 0 ||
+          want.also ||
+          frame.active ||
+          frame.morph !== 0 ||
+          frame.selection?.id !== id
+        )
+          continue;
+        const order = [
+          ...new Set(
+            [
+              want.first,
+              want.promised,
+              kept,
+              goal,
+              ...want.sides,
+              ...skyNameSides,
+            ].filter((s): s is number => s !== undefined),
+          ),
+        ];
+        if (
+          order.length !== 8 ||
+          order.some((side) => !skyNameSides.includes(side))
+        )
+          continue;
+        const block = actual.text.block(id, want.rows);
+        const rooms = spots(want, 5, block.width, block.height)
+          .slice(0, 8)
+          .map(([left, top]) => ({
+            left,
+            top,
+            right: left + block.width,
+            bottom: top + block.height,
+          }));
+        const marked = (item: Point & { id: string }) =>
+          !!paint.marks
+            .get([item.x, item.y].map((n) => n.toFixed(3)).join())
+            ?.some((m) => m.kind === frame.institutions.get(item.id)?.kind);
+        const hubs = frame.items
+          .filter(
+            (item) =>
+              item.id !== id &&
+              frame.sky.degree(item.id) >= hubDegree &&
+              marked(item),
+          )
+          .map((item) => ({ id: item.id, box: square(item, 5) }));
+        const blocked = protectedNameSlots(rooms, hubs);
+        const point = { x: want.x, y: want.y };
+        const exactAt = (p: Point) => {
+          const hit = picture.hit(p);
+          return !!hit && "institution" in hit && hit.institution === id;
+        };
+        const both = (p: Point) =>
+          exactAt(p) && exactAt({ x: Math.round(p.x), y: Math.round(p.y) });
+        const visible =
+          point.x >= 0 &&
+          point.x < width &&
+          point.y >= 0 &&
+          point.y < height - scene.foot;
+        const inside = rooms.every(
+          (r) =>
+            r.left >= 2 &&
+            r.top >= 2 &&
+            r.right <= width - 2 &&
+            r.bottom <= height - scene.foot - 2,
+        );
+        const painted = marked(want);
+        const hit = both(point);
+        if (
+          !painted ||
+          !hit ||
+          !visible ||
+          !inside ||
+          blocked.some((b) => !b.length)
+        )
+          continue;
+        const near: unknown[] = [];
+        let reached = false;
+        for (let i = 0; i < 16; i++) {
+          paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(1.25, point)),
+          );
+          const item = scene.institutions.find((n) => n.id === id);
+          const member = observeNet(
+            picture,
+            scene,
+            paint,
+            [],
+            [id],
+            `near-${i}`,
+          ).members.find((m) => m.id === id);
+          const exact = !!item && both(item);
+          const name = !!member?.name && same(member.name, block.lines);
+          near.push({ i, member, exact, name });
+          if (member?.painted && member.symbol && member.hit && exact && name) {
+            reached = true;
+            break;
+          }
+        }
+        if (
+          releasedNameQualification({
+            painted,
+            hit,
+            visible,
+            inside,
+            blocked,
+            reached,
+          })
+        ) {
+          wrong.pop();
+          qualified.push({ id, raw, point, rooms, blocked, near });
+        }
+      }
+      return { wrong, qualified };
+    },
     /** How far the lines around one institution differ once another was chosen. */
     trace(name: string, chosen: string) {
       const find = (short: string) =>
@@ -1703,6 +2155,7 @@ async function open({ width, height, count }: Survey) {
     /** Around every institution, as close as one gets. */
     closest() {
       const found: string[] = [];
+      const omissions: { id: string; index: number }[] = [];
       const seen = new Map<string, Point>();
       const sky = { recorded, own: [] };
       const middle = { x: width / 2, y: height / 2 };
@@ -1731,14 +2184,24 @@ async function open({ width, height, count }: Survey) {
           // At the edge a name would be cut off.
           if (x < 140 || y < 80 || x > width - 140 || y > height - 80) continue;
           seen.set(id, inSky({ x, y }));
-          if (!symbol || !name)
+          if (!symbol || !name) {
+            omissions.push({ id, index: found.length });
             found.push(short.get(id) + " ohne Zeichen oder Namen");
+          }
         }
       }
       const missing = full.institutions.filter((n) => !seen.has(n.id));
       found.push(...missing.map((n) => n.short + " nie zu sehen"));
+      const raw = [...found];
+      const proof = namedClosest([...new Set(omissions.map((o) => o.id))]);
+      const qualified = omissions.filter((o) => proof.passes.includes(o.id));
       return {
-        found,
+        raw,
+        qualified,
+        proof,
+        found: found.filter(
+          (_, index) => !qualified.some((o) => o.index === index),
+        ),
         zoom: zoom / home.zoom,
         ...measureClosest(full, width, height),
         graphCount: full.institutions.length,

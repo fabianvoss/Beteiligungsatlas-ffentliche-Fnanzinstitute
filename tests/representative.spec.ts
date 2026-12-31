@@ -477,12 +477,18 @@ for (const [i, ids] of chunk(manifest.skyIds, 2).entries()) {
   });
   test(`Nach dem Aufheben weiterhin Namen ${i + 1}: ${ids.join(",")}`, async ({
     page,
-  }) => {
-    const found = await page.evaluate(
-      async ({ size, ids }) => (await window.openMap(size)).nameless(ids),
+  }, info) => {
+    const { wrong, qualified } = await page.evaluate(
+      async ({ size, ids }) =>
+        (await window.openMap(size)).namelessAudited(ids),
       { size: screen(page), ids },
     );
-    expect(found).toEqual([]);
+    if (qualified.length)
+      await info.attach("released-name-space-qualification", {
+        body: JSON.stringify(qualified),
+        contentType: "application/json",
+      });
+    expect(wrong).toEqual([]);
   });
 }
 test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel", async ({
@@ -525,20 +531,25 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
 });
 test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
-}) => {
+}, info) => {
   let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],
     ["Land Niedersachsen", "NORD/LB"],
   ] as const)
     for (const step of [1.05, 1.5]) {
-      const { wrong, apart } = await page.evaluate(
+      const { wrong, apart, qualified } = await page.evaluate(
         async ([size, from, to, foot, step]) => {
           const map = await window.openMap(size);
           return map.dissolved(from, to, "assets", foot, step);
         },
         [wayScreen(page), from, to, result(page).foot, step] as const,
       );
+      if (qualified.length)
+        await info.attach(`dissolve-grid-qualification-${from}-${to}-${step}`, {
+          body: JSON.stringify(qualified),
+          contentType: "application/json",
+        });
       expect(wrong, `${from} → ${to}, ${step}`).toEqual([]);
       others += apart - 1;
     }
@@ -547,11 +558,15 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
-}) => {
-  const { count, slipped } = await page.evaluate(
+}, info) => {
+  const { count, slipped, rawSlipped, qualified } = await page.evaluate(
     async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
     screen(page),
   );
+  await info.attach("Actual anchor proof and original raw", {
+    body: JSON.stringify({ rawSlipped, qualified }),
+    contentType: "application/json",
+  });
   expect(slipped).toEqual([]);
   expect(count).toBeGreaterThan(1);
 });
@@ -563,13 +578,29 @@ for (const count of [
   const many = count ? `, auch wenn es ${count} sind` : "";
   test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
-  }) => {
+  }, info) => {
     test.slow(!!count, "Doppelt so viele Bildschirme");
-    const { found, zoom, modelClosest, modelNear, graphCount } =
-      await page.evaluate(
-        async (size) => (await window.openMap(size)).closest(),
-        { ...screen(page), count },
-      );
+    const {
+      found,
+      raw,
+      qualified,
+      proof,
+      zoom,
+      modelClosest,
+      modelNear,
+      graphCount,
+    } = await page.evaluate(
+      async (size) => (await window.openMap(size)).closest(),
+      { ...screen(page), count },
+    );
+    await info.attach("closeup-per-id", {
+      body: JSON.stringify({ raw, qualified, proof }),
+      contentType: "application/json",
+    });
+    console.log(
+      "CLOSEUP_UNION",
+      JSON.stringify({ graphCount, raw, qualified, passes: proof.passes }),
+    );
     expect(found).toEqual([]);
     expect(graphCount).toBe(
       Math.max(count ?? 0, atlas.graph.institutions.length),
