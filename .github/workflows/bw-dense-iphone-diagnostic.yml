@@ -17,11 +17,15 @@ jobs:
         test: [iphone-dense]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 3
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - run: test "$(git rev-parse HEAD^)" = "b056202c565f11ebb4eb874c3788c46fcf301256"
+      - run: |
+          git merge-base --is-ancestor b056202c565f11ebb4eb874c3788c46fcf301256 HEAD
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check-playwright-image.ts
       - run: pnpm build
