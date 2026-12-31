@@ -133,6 +133,15 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
     await expect(dialog).toContainText("Stammkapital");
     await dialog.getByRole("button", { name: "Schließen" }).click();
   }
+});
+
+test("Vom NORD/LB-Profil zurück in den Himmel und zu den Beteiligten", async ({
+  page,
+}) => {
+  await page.goto(historicalUrl.href);
+  const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const dialog = page.getByRole("dialog");
+  await expect(graph).toBeVisible();
   await graph.getByRole("button", { name: "NORD/LB", exact: true }).click();
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(dialog).toContainText("Magdeburg");

@@ -217,17 +217,16 @@ for (const count of [undefined, stressCount(recordedCount, 1500)]) {
         async (size) => (await window.openMap(size)).closest(),
         { ...screen(page), count },
       );
-    const stock = count ? "grown" : "recorded";
     expect(found).toEqual([]);
     expect(graphCount).toBe(count ?? recordedCount);
     expect(zoom).toBeCloseTo(modelClosest, 6);
     expect
       .soft(
-        withinClosestLimit(modelClosest, stock),
-        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(stock)}`,
+        withinClosestLimit(modelClosest, graphCount),
+        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
       )
       .toBe(true);
-    expect(zoom).toBeLessThan(closestLimit(stock));
+    expect(zoom).toBeLessThan(closestLimit(graphCount));
   });
 
   for (const [index, at] of [

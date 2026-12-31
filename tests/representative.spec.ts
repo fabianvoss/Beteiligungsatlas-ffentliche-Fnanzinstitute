@@ -384,7 +384,6 @@ for (const count of [
         async (size) => (await window.openMap(size)).closest(),
         { ...screen(page), count },
       );
-    const stock = count ? "grown" : "recorded";
     expect(found).toEqual([]);
     expect(graphCount).toBe(
       Math.max(count ?? 0, atlas.graph.institutions.length),
@@ -392,11 +391,11 @@ for (const count of [
     expect(zoom).toBeCloseTo(modelClosest, 6);
     expect
       .soft(
-        withinClosestLimit(modelClosest, stock),
-        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(stock)}`,
+        withinClosestLimit(modelClosest, graphCount),
+        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
       )
       .toBe(true);
-    expect(zoom).toBeLessThan(closestLimit(stock));
+    expect(zoom).toBeLessThan(closestLimit(graphCount));
   });
 
   test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({

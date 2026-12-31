@@ -8,16 +8,34 @@ import { fullSize } from "../src/sizes.ts";
 import { graph, grown } from "./graphs.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 
-test("Die bisherige Grenze der größten Nähe ist strikt und endlich", () => {
-  assert.equal(closestLimit("recorded"), 40);
-  assert.equal(closestLimit("grown"), 80);
-  assert.ok(withinClosestLimit(39.99, "recorded"));
-  assert.ok(!withinClosestLimit(40, "recorded"));
-  assert.ok(withinClosestLimit(79.99, "grown"));
-  assert.ok(!withinClosestLimit(80, "grown"));
-  for (const zoom of [NaN, Infinity, -Infinity])
-    for (const stock of ["recorded", "grown"] as const)
-      assert.ok(!withinClosestLimit(zoom, stock));
+test("Die Grenze lässt gemessene Kameranähen zu, aber keine Überschreitung", () => {
+  // Native maxima, not values recomputed from the policy. See #157.
+  for (const [count, zoom] of [
+    [1093, 34.841],
+    [1178, 35.442],
+    [1500, 44.052],
+    [1578, 50.114],
+    [2099, 87.714],
+    [2129, 95.612],
+    [2197, 97.0390437382],
+    [2747, 110.53350394442406],
+    [3296, 94.039],
+  ] as const)
+    assert.ok(withinClosestLimit(zoom, count), `${count}: ${zoom}-fach`);
+
+  assert.ok(withinClosestLimit(54.54, 1093));
+  assert.ok(!withinClosestLimit(54.55, 1093));
+  assert.equal(closestLimit(2000).toFixed(3), "73.790");
+  assert.equal(closestLimit(2099).toFixed(3), "93.905");
+  assert.ok(withinClosestLimit(99.99, 2129));
+  assert.ok(!withinClosestLimit(100, 2129));
+  assert.ok(!withinClosestLimit(102, 2197));
+  assert.equal(closestLimit(2747).toFixed(3), "113.590");
+  assert.ok(!withinClosestLimit(closestLimit(2747), 2747));
+  assert.ok(!withinClosestLimit(114, 2747));
+  assert.ok(!withinClosestLimit(138, 4000));
+  for (const zoom of [0, -1, NaN, Infinity, -Infinity])
+    assert.ok(!withinClosestLimit(zoom, 2197));
 });
 
 const seat = (id: string) => direction(atlas.landsOf(id));
@@ -103,13 +121,16 @@ for (const [stock, net] of stocks)
               assert.ok(!overlap(one, other), `${a.id} auf ${b.id}, ${scale}`);
         });
       }
-      // Close enough to use. How close depends on who stands next to each other
-      // by chance, so there is room for other seats and institutions.
+      // A geometry check with synthetic name bodies. The native specs measure
+      // the actual camera with production Plex bodies against the same rule.
       const { left, right, top, bottom } = boxOf(places);
       const [width, height] = format === "hoch" ? [365, 538] : [1236, 390];
       const fit = Math.min(width / (right - left), height / (bottom - top));
-      const most = 1.65 * Math.sqrt(net.institutions.length);
-      assert.ok(k / fit < most, `${k / fit}-fach`);
+      const closest = Math.max(12, 1.25 * (k / fit));
+      assert.ok(
+        withinClosestLimit(closest, net.institutions.length),
+        `${closest}-fach mit künstlichen Namenskörpern`,
+      );
       // For that, hardly more than a pixel of the whole sky aside, and most
       // stay exactly where they stood.
       const moved = [...places].map(([id, p]) => {
