@@ -1,4 +1,8 @@
 const focuses = new Set([
+  "bsoe",
+  "mbg-sachsen",
+  "sparkasse-freiburg-noerdlicher-breisgau",
+  "sv-holding-stuttgart",
   "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
   "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
   "zv-sparkasse-kulmbach-kronach",
