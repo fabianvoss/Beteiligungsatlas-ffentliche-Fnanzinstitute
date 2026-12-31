@@ -547,11 +547,16 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
-}) => {
-  const { count, slipped } = await page.evaluate(
-    async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
-    screen(page),
+}, info) => {
+  const { count, slipped, trace } = await page.evaluate(
+    async ({ size, traceId }) =>
+      (await window.openMap(size)).slipped("Brandkasse Hannover", traceId),
+    { size: screen(page), traceId: process.env.ATLAS_TRACE_ANCHOR },
   );
+  await info.attach("Actual anchor frames", {
+    body: JSON.stringify(trace),
+    contentType: "application/json",
+  });
   expect(slipped).toEqual([]);
   expect(count).toBeGreaterThan(1);
 });

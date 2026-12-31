@@ -1423,7 +1423,7 @@ async function open({ width, height, count }: Survey) {
      * Zooms half way out of the net of an institution, then in again at the
      * same place right beside it. Tells which stars did not stay there.
      */
-    slipped(name: string) {
+    slipped(name: string, traceId?: string) {
       const id = full.institutions.find((n) => n.short === name)!.id;
       const chosen = {
         recorded,
@@ -1437,6 +1437,88 @@ async function open({ width, height, count }: Survey) {
       };
       const slipped: string[] = [];
       let count = 0;
+      const trace: unknown[] = [];
+      let interpreted: string | undefined;
+      const actualHit = (p: Point) => {
+        const h = picture.hit(p);
+        return h && ("institution" in h ? h.institution : "line:" + h.line.id);
+      };
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const markOf = (p: Point, paint?: ReturnType<typeof watchNet>) =>
+        paint?.marks.get([p.x, p.y].map((n) => n.toFixed(3)).join());
+      const record = (
+        stage: string,
+        beside: string,
+        on: Point,
+        paint?: ReturnType<typeof watchNet>,
+      ) => {
+        if (beside !== traceId) return;
+        const frame = (picture as unknown as { last: Frame }).last;
+        const journey = (
+          picture as unknown as { journey: { grip?: unknown; hold?: unknown } }
+        ).journey;
+        const point = frame.positions.get(beside)!;
+        const item = frame.items.find((i) => i.id === beside);
+        const hit = actualHit(on);
+        if (stage === "zoom 1 before" || stage === "actual zoom 1 before")
+          interpreted = hit;
+        const actualPoint = interpreted
+          ? frame.positions.get(interpreted)
+          : undefined;
+        trace.push(
+          structuredClone({
+            stage,
+            on,
+            point,
+            offset: { x: point.x - on.x, y: point.y - on.y },
+            actualGap: gap(point, on),
+            camera: frame.camera,
+            screen: frame.screen,
+            active: frame.active,
+            morph: frame.morph,
+            focusing: frame.focusing,
+            callbackFocus: focus,
+            selection: frame.selection?.id,
+            netAt: frame.selection?.net.get(beside),
+            skyAt: frame.sky.places.get(beside),
+            fit: frame.sky.fit,
+            item,
+            marked: paint?.marks.get(
+              [point.x, point.y].map((n) => n.toFixed(3)).join(),
+            ),
+            hit,
+            hitRounded: actualHit(rounded(on)),
+            hitCenter: actualHit(point),
+            hitRoundedCenter: actualHit(rounded(point)),
+            interpreted,
+            actualPoint,
+            actualAnchorGap: actualPoint && gap(actualPoint, on),
+            actualMark: actualPoint && markOf(actualPoint, paint),
+            actualCenterHit: actualPoint && actualHit(actualPoint),
+            actualCenterRoundedHit:
+              actualPoint && actualHit(rounded(actualPoint)),
+            grip: journey.grip,
+            hold: journey.hold,
+          }),
+        );
+      };
+      const move = (
+        factor: number,
+        beside: string,
+        on: Point,
+        stage: string,
+      ) => {
+        record(stage + " before", beside, on);
+        const act = () => rest(() => picture.move(factor, on));
+        const paint =
+          beside === traceId ? watchNet(below, above, sprites, act) : undefined;
+        if (!paint) act();
+        record(stage + " after", beside, on, paint);
+        return paint;
+      };
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
       const star = (id: string) => picture.look(id)!;
@@ -1458,26 +1540,93 @@ async function open({ width, height, count }: Survey) {
         let on = star(beside);
         for (let i = 0; i < 2; i++) {
           out();
-          rest(() => picture.move(0.8, on));
+          move(0.8, beside, on, "refine anchor " + i);
           on = star(beside);
         }
         out();
-        rest(() => picture.move(0.8, on));
+        move(0.8, beside, on, "final out");
         const before = gap(star(beside), on);
         focus = id;
         let away = 0;
         for (let i = 1; i <= 8; i++) {
-          rest(() => picture.move(1.25, on));
+          move(1.25, beside, on, "zoom " + i);
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
         // Too close to it, the selection comes back.
-        if (focus) continue;
+        const rawFocus = focus;
+        if (beside === traceId) {
+          trace.push({ before, away, limit: before + 8, focus });
+          // Replay the exact original pre-zoom pose, then use an actual
+          // independently tappable point on this same painted star, if any.
+          interpreted = undefined;
+          out();
+          let aimed = star(beside);
+          for (let i = 0; i < 2; i++) {
+            out();
+            move(0.8, beside, aimed, "actual refine " + i);
+            aimed = star(beside);
+          }
+          out();
+          const paint = move(0.8, beside, aimed, "actual final out");
+          const point = star(beside);
+          const tiles = markOf(point, paint);
+          const radius =
+            Math.max(0, ...(tiles ?? []).map((t) => t.diameter ?? 0)) / 2;
+          const options = [
+            point,
+            ...[-6, -4, -2, 0, 2, 4, 6].flatMap((x) =>
+              [-6, -4, -2, 0, 2, 4, 6].map((y) => ({
+                x: point.x + x,
+                y: point.y + y,
+              })),
+            ),
+          ].sort((a, b) => gap(a, point) - gap(b, point));
+          const physical = options.find(
+            (p) =>
+              gap(p, point) < radius - 1 &&
+              p.x >= 0 &&
+              p.x < width &&
+              p.y >= 0 &&
+              p.y < height &&
+              actualHit(p) === beside &&
+              actualHit(rounded(p)) === beside,
+          );
+          trace.push({
+            actualProbe: true,
+            point,
+            radius,
+            tiles,
+            physical,
+            centerHit: actualHit(point),
+            centerRoundedHit: actualHit(rounded(point)),
+          });
+          if (physical) {
+            const physicalBefore = gap(star(beside), physical);
+            let physicalAway = 0;
+            focus = id;
+            for (let i = 1; i <= 8; i++) {
+              move(1.25, beside, physical, "actual zoom " + i);
+              physicalAway = Math.max(
+                physicalAway,
+                gap(star(beside), physical) / 1.25 ** i,
+              );
+            }
+            trace.push({
+              actualSummary: true,
+              physicalBefore,
+              physicalAway,
+              limit: physicalBefore + 8,
+              focus,
+            });
+          }
+        }
+        if (rawFocus) continue;
         count++;
         if (away > before + 8) slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped };
+      return { count, slipped, trace };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
