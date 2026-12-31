@@ -21,7 +21,8 @@ import { Picture, type Scene } from "../src/picture.ts";
 import { hubDegree } from "../src/sizes.ts";
 import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
-import type { Frame } from "../src/frame.ts";
+import { ends, type Frame } from "../src/frame.ts";
+import { cloudOpeningErrors, cloudWitnesses } from "./cloud-net-proof.ts";
 import { figureText, wayDestination, type Line } from "../src/lines.ts";
 import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
@@ -413,6 +414,234 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /** A star cloud advertises details individually, not every control at opening. */
+    cloudNetReachability(id: string, view: View, expected: NetIdentity) {
+      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      if (view !== "direct" && !sight) return undefined;
+      const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
+        touches(l, id),
+      );
+      const ids = [
+        ...new Set([id, ...own.flatMap((l) => [l.source, l.target])]),
+      ];
+      const shown = {
+        recorded,
+        focus: id,
+        own,
+        calculated: !!sight,
+        foot: sight && width <= 760 ? 28 : 0,
+      };
+      const frame = () => (picture as unknown as { last: Frame }).last;
+      let paint = watchNet(below, above, sprites, () =>
+        rest(() => picture.show(shown, "home")),
+      );
+      const first = frame();
+      if (!first.selection?.clouds) return undefined;
+      if (
+        !matchesNet(
+          own.map((l) => l.id),
+          ids,
+          expected,
+        )
+      )
+        throw Error("Selected cloud identity differs");
+      const wanted = {
+        members: ids.map((id) => ({ id, name: short.get(id)! })),
+        lines: own.map((l) => ({
+          id: l.id,
+          quote: l.value ? figureText(l) : undefined,
+        })),
+      };
+      const ground = {
+        left: 0,
+        top: 0,
+        right: width,
+        bottom: height - shown.foot,
+      };
+      const inside = (p: Point) =>
+        p.x >= 0 && p.x < width && p.y >= 0 && p.y < ground.bottom;
+      const key = (p: Point) => [p.x, p.y].map((n) => n.toFixed(3)).join();
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const places = new Map(scene.institutions.map((p) => [p.id, p]));
+      const stationHit = (id: string, at: Point) => {
+        const h = inside(at) && picture.hit(at);
+        return !!h && "institution" in h && h.institution === id;
+      };
+      const erased = [
+        ...first.labels.values(),
+        ...first.figures,
+        ...(first.headings ?? []).filter((h) =>
+          paint.words.some((w) => w.text === h.text),
+        ),
+        ...scene.institutions.flatMap((p) => {
+          const tiles = paint.marks.get(key(p));
+          return tiles?.length
+            ? [square(p, Math.max(...tiles.map((t) => (t.diameter ?? 0) / 2)))]
+            : [];
+        }),
+      ];
+      const opening = {
+        members: ids.flatMap((id) => {
+          const p = places.get(id);
+          if (!p) return [];
+          return [
+            {
+              id,
+              painted:
+                inside(p) &&
+                !!paint.marks
+                  .get(key(p))
+                  ?.some(
+                    (t) =>
+                      t.symbol === p.symbol &&
+                      t.kind === first.institutions.get(id)?.kind,
+                  ),
+              exact: stationHit(id, p),
+              rounded: stationHit(id, rounded(p)),
+            },
+          ];
+        }),
+        lines: own.map((l) => {
+          const [from, to] = ends(l, first);
+          const stroke = paint.strokes.find(
+            (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
+          );
+          return {
+            id: l.id,
+            painted: !!stroke,
+            residual: stroke ? visibleLength(stroke, ground, erased) : 0,
+            dash: stroke?.dash ?? [],
+            expectedDash:
+              l.style === "computed"
+                ? [6, 4]
+                : l.style === "unproven"
+                  ? [1, 4]
+                  : [],
+          };
+        }),
+      };
+      const errors = cloudOpeningErrors(wanted, opening);
+      if (!scene.institutions.find((p) => p.id === id)?.name)
+        errors.push("selected name");
+      const rawMissingControls = own
+        .filter((l) => !scene.lines.some((s) => s.own && s.line === l))
+        .map((l) => l.id);
+      const witnesses = cloudWitnesses(wanted);
+      const idSet = new Set(ids);
+      const capture = (pose: string) => {
+        if (scene.focus !== id || !frame().selection?.clouds)
+          throw Error("Lost actual selected cloud");
+        const visible = scene.institutions
+          .filter((p) => idSet.has(p.id) && inside(p))
+          .map((p) => p.id);
+        const visibleSet = new Set(visible);
+        const relations = own.filter((l) =>
+          visibleSet.has(l.source === id ? l.target : l.source),
+        );
+        const obs = observeNet(picture, scene, paint, relations, visible, pose);
+        witnesses.add(obs, (id, at) => {
+          const good = (p: Point) => {
+            for (let dx = -1; dx <= 1; dx++)
+              for (let dy = -1; dy <= 1; dy++) {
+                const q = { x: Math.round(p.x) + dx, y: Math.round(p.y) + dy };
+                const h = inside(q) && picture.hit(q);
+                if (!h || !("line" in h) || h.line.id !== id) return false;
+              }
+            return true;
+          };
+          const control = scene.lines.find((l) => l.line.id === id);
+          const hit = [at, ...(control ? [center(control.box)] : [])].find(
+            good,
+          );
+          return hit && rounded(hit);
+        });
+      };
+      capture("opening details");
+      const saved = picture.place();
+      const focus = picture.look(id)!;
+      const middle = center(ground);
+      const seen = new Set<string>();
+      let poses = 0;
+      for (;;) {
+        const pending = witnesses.missing();
+        const target = [
+          ...pending.pendingMembers,
+          ...own
+            .filter((l) => pending.pendingLines.includes(l.id))
+            .map((l) => (l.source === id ? l.target : l.source)),
+        ].find((t) => !seen.has(t));
+        if (!target) break;
+        seen.add(target);
+        const at = places.get(target);
+        if (!at || !inside(at)) continue;
+        const dx = at.x - focus.x,
+          dy = at.y - focus.y,
+          d = Math.hypot(dx, dy) || 1;
+        const room = Math.min(width, ground.bottom) * 0.2;
+        const threshold = first.selection.clouds.opens.get(target)?.name ?? 1;
+        const variants = [
+          { factor: Math.max(1.05, threshold * 1.12), to: middle },
+          { factor: 1e6, to: middle },
+          {
+            factor: 1e6,
+            to: {
+              x: middle.x + (dx / d) * room,
+              y: middle.y + (dy / d) * room,
+            },
+          },
+          {
+            factor: 1e6,
+            to: {
+              x: middle.x - (dy / d) * room,
+              y: middle.y + (dx / d) * room,
+            },
+          },
+          {
+            factor: 1e6,
+            to: {
+              x: middle.x + (dy / d) * room,
+              y: middle.y - (dx / d) * room,
+            },
+          },
+        ];
+        for (const v of variants) {
+          const current = witnesses.missing();
+          if (
+            !current.pendingMembers.includes(target) &&
+            !own.some(
+              (l) =>
+                target !== id &&
+                touches(l, target) &&
+                current.pendingLines.includes(l.id),
+            )
+          )
+            break;
+          rest(() => picture.show(shown, saved));
+          const from = picture.look(target);
+          if (!from || !inside(from) || gap(at, from) > 1e-5)
+            throw Error("Saved opening changed before actual move " + target);
+          paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(v.factor, from, v.to)),
+          );
+          capture(
+            "near:" + target + ":" + v.factor + ":" + v.to.x + "," + v.to.y,
+          );
+          poses++;
+        }
+      }
+      rest(() => picture.show(shown, saved));
+      return {
+        openingErrors: errors,
+        ...witnesses.missing(),
+        opening,
+        rawMissingControls,
+        poses,
+        evidence: witnesses.evidence(),
+      };
     },
     /** One risk net. Every detail is observed in an actual reachable picture. */
     netReachability(id: string, view: View, expected: NetIdentity) {
