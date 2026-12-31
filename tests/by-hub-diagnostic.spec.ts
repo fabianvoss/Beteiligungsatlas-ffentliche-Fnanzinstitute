@@ -11,7 +11,7 @@ const bundle = build({
   loader: { ".woff2": "dataurl" },
   define: { "process.env.NODE_ENV": '"production"' },
 });
-test("Actual BY VBG opening hub trace", async ({ page }, info) => {
+test("Actual BY SVB opening hub trace", async ({ page }, info) => {
   await page.goto(pathToFileURL("dist/index.html").href);
   await settled(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
@@ -48,7 +48,7 @@ test("Actual BY VBG opening hub trace", async ({ page }, info) => {
       ? harness.addStyleTag({ content: text })
       : harness.addScriptTag({ content: text }));
   const trace = await harness.evaluate(
-    async (size) => (await window.openMap(size)).hubOpeningTrace("vbg"),
+    async (size) => (await window.openMap(size)).hubOpeningTrace("svb"),
     {
       width: publicOpening.width / scale,
       height: publicOpening.height / scale,
@@ -69,12 +69,12 @@ test("Actual BY VBG opening hub trace", async ({ page }, info) => {
     { x: trace.home.point.x * scale, y: trace.home.point.y * scale },
   );
   const evidence = { publicOpening, trace, pixel, scale };
-  await info.attach("BY VBG native rank room and exact near", {
+  await info.attach("BY SVB native rank room and exact near", {
     body: JSON.stringify(evidence),
     contentType: "application/json",
   });
-  console.log("VBG_NATIVE", JSON.stringify(evidence));
-  expect(trace.home.degree).toBe(82);
-  expect(publicOpening.names.some((n) => n.label === "VBG")).toBe(false);
+  console.log("SVB_NATIVE", JSON.stringify(evidence));
+  expect(trace.home.degree).toBe(121);
+  expect(publicOpening.names.some((n) => n.label === "SVB")).toBe(false);
   await harness.close();
 });
