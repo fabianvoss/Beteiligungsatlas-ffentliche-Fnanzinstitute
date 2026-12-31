@@ -28,7 +28,7 @@ import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
-import { auditNamedWay } from "./named-way-audit.ts";
+import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
 import {
   compactOpening,
   geometryOf,
@@ -799,6 +799,7 @@ async function open({ width, height, count }: Survey) {
       if (namedAudit && !only)
         throw Error("Named audit requires one exact way identity");
       const audits: Awaited<ReturnType<typeof strictWayAudit>>[] = [];
+      const qualified: { index: number; id: string }[] = [];
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -827,9 +828,22 @@ async function open({ width, height, count }: Survey) {
               { ...shown, way: { lines, foot, destination } },
               "home",
             );
-          rest(openPath);
+          const originalPaint = namedAudit
+            ? watchNet(below, above, sprites, () => rest(openPath))
+            : undefined;
+          if (!originalPaint) rest(openPath);
           const frameOf = () => (picture as unknown as { last: Frame }).last;
           const compact = compactOpening(frameOf());
+          const original =
+            originalPaint && !compact
+              ? structuredClone({
+                  geometry: geometryOf(frameOf()),
+                  camera: frameOf().camera,
+                  compact,
+                  opening: openingWay(picture, scene, originalPaint),
+                })
+              : undefined;
+          const missingControls: { index: number; line: Line }[] = [];
           const auditPath = async () => {
             const audit = await strictWayAudit(
               openPath,
@@ -843,6 +857,16 @@ async function open({ width, height, count }: Survey) {
             );
             audits.push(audit);
             found.push(...audit.errors.map((error) => at + error));
+            for (const { index, line } of missingControls)
+              if (
+                original &&
+                same(original, audit.before) &&
+                deferredEndpointControl(audit, line.id, [
+                  line.source,
+                  line.target,
+                ])
+              )
+                qualified.push({ index, id: line.id });
           };
           // Strict audit is a superset of the compact branch. For legacy
           // openings the unchanged raw checks must run before the audit.
@@ -927,8 +951,11 @@ async function open({ width, height, count }: Survey) {
             const drawn = new Map(scene.lines.map((l) => [l.line, l]));
             for (const line of lines) {
               const l = drawn.get(line);
-              if (!l) found.push(at + line.name + " fehlt");
-              else if (line.value && !l.figure && !scene.unnamed)
+              if (!l) {
+                if (namedAudit)
+                  missingControls.push({ index: found.length, line });
+                found.push(at + line.name + " fehlt");
+              } else if (line.value && !l.figure && !scene.unnamed)
                 found.push(at + line.name + " ohne Zahl");
             }
           };
@@ -988,7 +1015,15 @@ async function open({ width, height, count }: Survey) {
           }
         }
       }
-      return { count, found, audits };
+      return {
+        count,
+        found: found.filter(
+          (_, index) => !qualified.some((q) => q.index === index),
+        ),
+        audits,
+        raw: found,
+        qualified,
+      };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its

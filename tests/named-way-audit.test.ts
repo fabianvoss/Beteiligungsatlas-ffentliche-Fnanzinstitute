@@ -2,7 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { namedWayTitles } from "./named-way-risks.ts";
-import { namedAuditErrors } from "./named-way-audit.ts";
+import {
+  deferredEndpointControl,
+  namedAuditErrors,
+  type auditNamedWay,
+} from "./named-way-audit.ts";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
 
 test("Alle 26 benannten alten Wegfehler bleiben in der versiegelten Auswahl auffindbar", () => {
@@ -135,4 +139,95 @@ test("Benannte Wegprüfung hält fehlende Einzelheiten, Identität und veränder
     "named near observation absent",
     "named reopen observation absent",
   ]);
+});
+
+test("Nur tatsächlich gemalte, durch Endpunkte blockierte Steuerung darf nach Einzel-Nahbeleg fehlen", () => {
+  const openingLine = {
+    id: "step",
+    painted: true,
+    hit: false,
+    hitBlockers: ["station:a", "station:b"],
+  };
+  const make = () => ({
+    before: {
+      opening: {
+        expected: { lines: [{ id: "step", quote: "45,00 %" }] },
+        observation: { lines: [structuredClone(openingLine)] },
+        shortages: [
+          {
+            id: "step",
+            slots: [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7].map(
+              (t) => ({ t, by: ["station:a"] }),
+            ),
+          },
+        ],
+      },
+    },
+    errors: [] as string[],
+    near: {
+      observations: [
+        {
+          pose: "near-3",
+          lines: [{ id: "step", painted: true, hit: true, quote: "45,00 %" }],
+        },
+      ],
+    },
+    reopened: {},
+  });
+  const allowed = (a: ReturnType<typeof make>) =>
+    deferredEndpointControl(
+      a as unknown as Awaited<ReturnType<typeof auditNamedWay>>,
+      "step",
+      ["a", "b"],
+    );
+  assert.ok(allowed(make()));
+  const defects: Array<(a: ReturnType<typeof make>) => void> = [
+    (a) => {
+      a.errors.push("foreign station");
+    },
+    (a) => {
+      a.before.opening.observation.lines[0].painted = false;
+    },
+    (a) => {
+      a.before.opening.observation.lines[0].hit = true;
+    },
+    (a) => {
+      a.before.opening.observation.lines[0].hitBlockers = [];
+    },
+    (a) => {
+      a.before.opening.observation.lines[0].hitBlockers.push("no target");
+    },
+    (a) => {
+      a.before.opening.observation.lines[0].hitBlockers.push("station:c");
+    },
+    (a) => {
+      a.before.opening.shortages[0].slots.pop();
+    },
+    (a) => {
+      a.before.opening.shortages[0].slots[0].by = [];
+    },
+    (a) => {
+      a.before.opening.shortages[0].slots[0].by = ["station:c"];
+    },
+    (a) => {
+      a.near.observations[0].lines[0].quote = "100,00 %";
+    },
+    (a) => {
+      a.near.observations[0].lines[0].hit = false;
+    },
+    (a) => {
+      a.near.observations[0].lines[0].painted = false;
+    },
+    (a) => {
+      a.near.observations[0].lines[0].id = "other";
+    },
+    (a) => {
+      a.near.observations[0].pose = "opening";
+    },
+  ];
+  for (const defect of defects) {
+    const a = make();
+    defect(a);
+    assert.ok(!allowed(a), defect.toString());
+  }
 });
