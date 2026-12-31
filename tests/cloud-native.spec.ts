@@ -1,6 +1,8 @@
 import { build } from "esbuild";
 import { expect, test } from "@playwright/test";
 import { back, choose, settled } from "./controls.ts";
+import { atlas } from "../src/model.ts";
+import { recordedLines } from "../src/surroundings.ts";
 import type {} from "./cloud-native-entry.ts";
 
 test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar", async ({
@@ -43,7 +45,14 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   expect(opening.focus).toBe("svwl");
   expect(opening.cloud).toBe(true);
   expect(opening.headings.length).toBeGreaterThan(0);
-  expect(opening.points).toHaveLength(91);
+  const own = recordedLines(atlas.graph).filter(
+    (line) => line.source === "svwl" || line.target === "svwl",
+  );
+  const members = [
+    ...new Set(["svwl", ...own.flatMap((line) => [line.source, line.target])]),
+  ].sort();
+  expect(opening.points.map((point) => point.id).sort()).toEqual(members);
+  expect(opening.own).toBe(own.length);
   expect(opening.strokes).toBe(opening.own);
   for (const point of opening.points) {
     expect(point.painted, point.id).toBe(true);
