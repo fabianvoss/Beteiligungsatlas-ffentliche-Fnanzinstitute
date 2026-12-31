@@ -268,14 +268,9 @@ const netCases = manifest.nets.some(
 for (const n of netCases) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
-    // The full 336-member VBG assets cloud on the narrow Chromium board
-    // has measured over 30s for the individual physical reachability proof.
-    if (
-      n.focus === "vbg" &&
-      n.view === "assets" &&
-      info.project.name === "Mobil"
-    )
-      test.setTimeout(60_000);
+    // The full 336-member VBG assets cloud has exceeded 30s during
+    // physical reachability proof on both desktop CI and narrow Chromium.
+    if (n.focus === "vbg" && n.view === "assets") test.setTimeout(60_000);
     const size = screen(page);
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
