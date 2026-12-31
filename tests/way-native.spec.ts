@@ -43,9 +43,15 @@ async function appUrl() {
   })());
 }
 
-async function actualOpen(page: Page, source: string, destination: string) {
+async function actualOpen(
+  page: Page,
+  source: string,
+  destination: string,
+  phoneHeight = 852,
+) {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  if (phone(page)) await page.setViewportSize({ width: 393, height: 852 });
+  if (phone(page))
+    await page.setViewportSize({ width: 393, height: phoneHeight });
   await page.goto(await appUrl());
   await page.evaluate(async () => {
     await document.fonts.load("500 12px Plex");
@@ -147,8 +153,10 @@ test("Native Germersheim → OEV complete iPhone opening (21/31), near identitie
   expect(expected.ids).toHaveLength(21);
   expect(expected.lines).toHaveLength(31);
   test.setTimeout(90_000);
+  // The pinned iPhone 15 viewport is 393 × 659; 852 is its device screen.
+  // Keep the historical actual map frame (393 × 546), not a larger one.
   const start = Date.now(),
-    opening = await actualOpen(page, source, destination);
+    opening = await actualOpen(page, source, destination, 659);
   await info.attach("opening", {
     body: JSON.stringify({ opening, elapsedMs: Date.now() - start }),
     contentType: "application/json",
