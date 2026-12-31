@@ -709,6 +709,17 @@ async function open({ width, height, count }: Survey) {
           "home",
         ),
       );
+      const saved = picture.place();
+      const firstFrame = (picture as unknown as {last: Frame}).last;
+      const initialPositions = new Map(scene.institutions.map(p => [p.id, p]));
+      const initialGeometry = {
+        screen: firstFrame.screen,
+        selected: firstFrame.selection?.id,
+        items: firstFrame.items.map(p=>({id:p.id,x:p.x,y:p.y,size:p.size,alpha:p.alpha})),
+        symbols: scene.institutions.map(p=>({id:p.id,x:p.x,y:p.y,size:p.size,symbol:p.symbol,name:p.name?.lines})),
+        labels: [...firstFrame.labels].map(([i,l]) => ({id:i.id, ...l})),
+        figures: firstFrame.figures.map(f => ({id:f.line.id,left:f.left,right:f.right,top:f.top,bottom:f.bottom})),
+      };
       const space = openingSpace(picture, scene, observations[0], own, members);
       const openingErrors = [...flaws(foot, false), ...space.errors];
       for (const id of members) {
@@ -805,10 +816,21 @@ async function open({ width, height, count }: Survey) {
           if (moves >= 12 || complete()) break;
         }
       }
+      const extra = coverage().pendingMembers;
+      for (const target of extra) {
+        const at = initialPositions.get(target);
+        if (!at) continue;
+        for (const z of [4,8,1e6]) for (const [ox,oy] of [[0,0],[0,-height*.2],[0,height*.2],[-width*.1,0],[width*.1,0]]) {
+          if (!coverage().pendingMembers.includes(target)) break;
+          rest(() => picture.show({recorded,focus: id,own,calculated:!!sight,foot},saved));
+          take("targeted near " + target + " " + z + " " + ox + "," + oy, () => picture.move(z,picture.look(target)!,{x:middle.x+ox,y:middle.y+oy}));
+        }
+      }
       return {
         openingErrors,
         ...coverage(),
         space: space.evidence,
+        initialGeometry,
         observations,
       };
     },
