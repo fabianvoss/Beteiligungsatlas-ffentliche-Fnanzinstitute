@@ -249,6 +249,8 @@ export type Sight = (typeof sights)[number];
 export const hyphenated = (name: string) =>
   name
     .replace("Sparkassenstützungsfonds", "Sparkassen\u00adstützungs\u00adfonds")
+    .replace(/(sparkassen)(zweckverband)/gi, "$1\u00ad$2")
+    .replace(/(zweck)(verband)/gi, "$1\u00ad$2")
     .replace(
       /(?<!\p{L})(\p{L}{7,})(gesellschaft|beteiligung(?:en)?|versicherung|sparkasse|mecklenburg|kammer)(?!\p{L})/gu,
       (word, first, last) =>
