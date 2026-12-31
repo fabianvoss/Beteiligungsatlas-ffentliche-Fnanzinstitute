@@ -286,6 +286,45 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
 }, info) => {
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype as any;
+    const calls = new WeakMap<HTMLCanvasElement, any[]>();
+    const draw = proto.drawImage;
+    const clear = proto.clearRect;
+    proto.drawImage = function (source: CanvasImageSource, ...args: number[]) {
+      const t = this.getTransform();
+      if (args.length === 4) {
+        const [x,y,w,h] = args;
+        const list = calls.get(this.canvas) || [];
+        list.push({ source, x,y,w,h, t:[t.a,t.b,t.c,t.d,t.e,t.f], alpha:this.globalAlpha });
+        calls.set(this.canvas,list);
+      }
+      return draw.call(this,source,...args);
+    };
+    proto.clearRect = function (...args: number[]) {
+      calls.set(this.canvas,[]);
+      return clear.apply(this,args);
+    };
+    (window as any).geomStarSamples = (canvas: HTMLCanvasElement, p: {x:number,y:number}) => {
+      const ratio = canvas.width / canvas.getBoundingClientRect().width;
+      const all = (calls.get(canvas) || []).map((s) => {
+        const [a,b,c,d,e,f] = s.t;
+        const x=s.x+s.w/2,y=s.y+s.h/2;
+        return {...s,px:(a*x+c*y+e)/ratio,py:(b*x+d*y+f)/ratio};
+      });
+      const nearby=all.filter(s=>Math.hypot(s.px-p.x,s.py-p.y)<1);
+      const size=Math.round(24*ratio);
+      const sample=(ctx: CanvasRenderingContext2D)=>Array.from(ctx.getImageData(p.x*ratio-size/2,p.y*ratio-size/2,size,size).data).reduce((a,v,i)=>a+(i%4===3?v:0),0);
+      const isolated=nearby.map(s=>{
+        const copy=document.createElement("canvas");copy.width=canvas.width;copy.height=canvas.height;
+        const ctx=copy.getContext("2d")!;
+        ctx.setTransform(...s.t);ctx.globalAlpha=s.alpha;
+        draw.call(ctx,s.source,s.x,s.y,s.w,s.h);
+        return {px:s.px,py:s.py,w:s.w,h:s.h,alpha:s.alpha,light:sample(ctx)};
+      });
+      return {p,ratio,isolated,publicLight:sample(canvas.getContext("2d")!), surrounding:all.filter(s=>Math.hypot(s.px-p.x,s.py-p.y)<28).map(({px,py,w,h,alpha})=>({px,py,w,h,alpha}))};
+    };
+  });
   await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
@@ -524,6 +563,13 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
       }),
       contentType: "application/json",
     });
+  const diagnostic = await graph.evaluate((el, ps) => {
+    const canvas=el.querySelectorAll("canvas")[1];
+    return ps.map(p=>(window as any).geomStarSamples(canvas,p));
+  }, [center,lone]);
+  const details = { largest, lower:lone, old:comparison.old, bright,faint, diagnostic, candidates:all.filter(s=>s.degree>1&&s.degree*2<=largest.degree&&apart(s)>28&&s.x>14&&s.x<screen.width-14&&s.y>22&&s.y<screen.height-22).map(s=>({id:s.id,degree:s.degree,x:s.x,y:s.y})).sort((a,b)=>b.degree-a.degree).slice(0,30) };
+  console.log("GEOM_BRIGHT",JSON.stringify(details));
+  await info.attach("BW actual public raster replay",{body:JSON.stringify(details),contentType:"application/json"});
   expect(bright).toBeGreaterThan(1.4 * faint);
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({

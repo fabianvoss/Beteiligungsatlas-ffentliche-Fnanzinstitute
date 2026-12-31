@@ -619,6 +619,7 @@ for (const count of [
     expect(graphCount).toBe(
       Math.max(count ?? 0, atlas.graph.institutions.length),
     );
+    console.log("GEOM_CLOSEST",JSON.stringify({graphCount,zoom,modelClosest,modelNear,limit:closestLimit(graphCount),found,raw,qualified,passes:proof.passes}));
     expect(zoom).toBeCloseTo(modelClosest, 6);
     expect
       .soft(
@@ -729,4 +730,13 @@ test("Exakte Mitte jedes tatsächlich gemalten Sterns im ganzen Himmel", async (
   expect(found.count).toBeGreaterThan(0);
   expect(found.missing).toEqual([]);
   expect(found.wrong).toEqual([]);
+});
+
+test("BW geometry growth measurements with actual Plex browser fonts", async ({page}) => {
+  test.setTimeout(180_000);
+  for(const count of [2099,2300,2500,2624,2747,3000]) {
+    const result=await page.evaluate(async (size)=>(await window.openMap(size)).geometryMeasure(), {...screen(page),count});
+    console.log("GEOM_SERIES",JSON.stringify({...result,limit:closestLimit(count)}));
+    expect(result.graphCount).toBe(count);
+  }
 });

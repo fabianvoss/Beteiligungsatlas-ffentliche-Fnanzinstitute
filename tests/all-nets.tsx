@@ -2519,6 +2519,7 @@ async function open({ width, height, count }: Survey) {
       return { lines: found.size, share: met / tried };
     },
     /** Around every institution, as close as one gets. */
+    geometryMeasure() { return {...measureClosest(full,width,height),graphCount:full.institutions.length}; },
     closest() {
       const found: string[] = [];
       const omissions: { id: string; index: number }[] = [];
