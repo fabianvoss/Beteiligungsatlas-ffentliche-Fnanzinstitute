@@ -1,0 +1,64 @@
+name: Prepared data stack domain proof (no browser)
+on:
+  push:
+    branches: [dot/atlas-prepared-data-stacks]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: BW
+            candidate: 03ea3a37628f736de0b8c9c6e96dc4c3c2a68ad5
+            tree: c07ede82fb937ea5d76af1077fc3c1499a6e8299
+            extra: tests/baden-wuerttemberg.test.ts
+          - package: insurers-LBS
+            candidate: e8b9537619c13c80bcbe43151e260ab135781bad
+            tree: da977ac10ad5bcf69ab79d7d4c3ff4c2d1c45d62
+            extra: tests/baden-wuerttemberg.test.ts tests/versicherer-lbs.test.ts
+          - package: Verbund
+            candidate: 1e1fe7eabd7d14630641026915f375842163eb67
+            tree: 110dcd00f9f3420f764b28f4d86d0793218150fc
+            extra: tests/baden-wuerttemberg.test.ts tests/versicherer-lbs.test.ts tests/verbundunternehmen.test.ts
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.candidate }}
+          fetch-depth: 0
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.candidate }}"
+          test "$(git rev-parse HEAD^{tree})" = "${{ matrix.tree }}"
+          test "$(git diff --name-only 87ab366b5d2bd6ca9e59fd9f5d3a91b8832bf007 HEAD -- src)" = src/model.ts
+          echo "DATA_TREE=$(git rev-parse HEAD:data)"
+          git diff --name-only 87ab366b5d2bd6ca9e59fd9f5d3a91b8832bf007 HEAD
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - name: Exact graph digest
+        run: |
+          mkdir -p proof
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("GRAPH",atlas.graph.institutions.length, atlas.graph.relationships.length,d)' | tee proof/graph.txt
+      - run: pnpm typecheck
+      - name: Format changed package files
+        run: |
+          git diff --name-only -z 87ab366b5d2bd6ca9e59fd9f5d3a91b8832bf007 HEAD | xargs -0 pnpm exec prettier --check
+      - name: Focused data and domain checks
+        if: always()
+        run: |
+          mkdir -p proof
+          set +e
+          node --test tests/bayern.test.ts tests/brandenburg-berlin.test.ts tests/bremen-hamburg.test.ts tests/capital-net.test.ts tests/sitze.test.ts tests/svn-stammkapital.test.ts tests/thueringen.test.ts tests/vgh.test.ts ${{ matrix.extra }} 2>&1 | tee proof/domain.log
+          status=${PIPESTATUS[0]}
+          test -z "$(git status --porcelain --untracked-files=no)"
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: data-gate-${{ matrix.package }}
+          path: proof
