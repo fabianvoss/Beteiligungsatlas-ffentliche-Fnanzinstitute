@@ -757,7 +757,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       right: width,
       bottom: height - ground.screen!.foot - board.hint,
     };
-    const keepsStrokes = (want: Want, box: Rect) => {
+    const keepsIncidentStrokes = (want: Want, box: Rect) => {
       const masks = [
         ...own
           .filter((other) => other !== want)
@@ -786,7 +786,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         !board.inside(box) ||
         !clearOfLines(want) ||
         !board.free(box) ||
-        !keepsStrokes(want, box) ||
+        !keepsIncidentStrokes(want, box) ||
         !symbol(want)
       )
         board.take(room);

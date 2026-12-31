@@ -148,6 +148,12 @@ function assertOpening(
 test("Germersheim: every station clears every foreign straight line in the actual 393 x 423 map", () => {
   const area = { width: 393, height: 423, down: true };
   const layout = layoutCompactWay(nodes, edges, area, profile);
+  assert.deepEqual(layout?.places.get("vkb"), { x: -13, y: 141.2, side: 0 });
+  assert.deepEqual(layout?.places.get("sv-gebaeude"), {
+    x: -130,
+    y: 176.5,
+    side: 0,
+  });
   assert.ok(layout);
   assertOpening(layout, area);
   assert.deepEqual(layoutCompactWay(nodes, edges, area, profile), layout);

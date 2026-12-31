@@ -4,7 +4,13 @@
 //
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
-import { passage, square, type Point, type Rect } from "./point.ts";
+import {
+  gap as pointGap,
+  passage,
+  square,
+  type Point,
+  type Rect,
+} from "./point.ts";
 import { wayStrokeWidth } from "./sizes.ts";
 
 /** Where a painted step enters the reserved square of a station, in screen pixels. */
@@ -35,7 +41,7 @@ export function stepHasExposedStroke(
   const part = passage(from, to, area);
   if (!part) return false;
   const [start, end] = part;
-  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  const length = pointGap(from, to);
   let covered = start;
   for (const [a, b] of masks
     .flatMap((mask) => {
@@ -711,7 +717,7 @@ export function layoutCompactWay(
   const points = ids.map(() => ({ x: 0, y: 0 }));
   const names: (Rect | undefined)[] = [];
   const bounds: Rect = { left: 0, right: 0, top: 0, bottom: 0 };
-  function score({ across, sides }: State): Score {
+  function score({ across, sides }: State, squareClearance = false): Score {
     let foreign = 0,
       through = 0,
       collisions = 0,
@@ -779,12 +785,18 @@ export function layoutCompactWay(
       for (let i = 0; i < nodes.length; i++) {
         if (i !== f && i !== t) {
           const d = distance(points[i], a, b);
-          const inside = stationPassage(a, b, points[i], radii[i]);
+          const inside =
+            squareClearance && stationPassage(a, b, points[i], radii[i]);
+          const penetration = squareClearance
+            ? inside
+              ? (inside[1] - inside[0]) * length
+              : 0
+            : radii[i] - d;
           // Never trade any penetration of the mandatory point room for
           // attractive lines, names, or a more compact viewport.
-          if (inside) {
+          if (penetration > 0) {
             foreign++;
-            through += (inside[1] - inside[0]) * length;
+            through += penetration;
           }
           cost += Math.max(0, radii[i] + 8 - d) * 32;
         }
@@ -818,61 +830,70 @@ export function layoutCompactWay(
   function squareFor(p: Point, r: number): Rect {
     return { left: p.x - r, right: p.x + r, top: p.y - r, bottom: p.y + r };
   }
-  let found: { state: State; value: Score } | undefined;
-  for (const apart of [1, 0.5, 1.6]) {
-    const state: State = {
-      across: ids.map(
-        (id) =>
-          Math.round((first.get(id)! * (down ? 78 : 62) * apart) / grid) * grid,
-      ),
-      sides: ids.map(() => preferred),
-    };
-    let best = score(state);
-    const attempt = (change: () => void, undo: () => void) => {
-      change();
-      const next = score(state);
-      if (better(next, best)) {
-        best = next;
-        return true;
-      }
-      undo();
-      return false;
-    };
-    for (let round = 0, moved = true; moved && round < 30; round++) {
-      moved = false;
-      for (let i = 0; i < nodes.length; i++) {
-        const { across, sides } = state;
-        for (const shift of [0, ...shifts])
-          for (const side of named[i] ? ([0, 1, 2, 3] as const) : [preferred]) {
-            const [at, was] = [across[i], sides[i]];
-            if (!shift && side === was) continue;
-            if (
-              attempt(
-                () => {
-                  across[i] = at + shift;
-                  sides[i] = side;
-                },
-                () => {
-                  across[i] = at;
-                  sides[i] = was;
-                },
+  function solve(squareClearance: boolean) {
+    let found: { state: State; value: Score } | undefined;
+    for (const apart of [1, 0.5, 1.6]) {
+      const state: State = {
+        across: ids.map(
+          (id) =>
+            Math.round((first.get(id)! * (down ? 78 : 62) * apart) / grid) *
+            grid,
+        ),
+        sides: ids.map(() => preferred),
+      };
+      let best = score(state, squareClearance);
+      const attempt = (change: () => void, undo: () => void) => {
+        change();
+        const next = score(state, squareClearance);
+        if (better(next, best)) {
+          best = next;
+          return true;
+        }
+        undo();
+        return false;
+      };
+      for (let round = 0, moved = true; moved && round < 30; round++) {
+        moved = false;
+        for (let i = 0; i < nodes.length; i++) {
+          const { across, sides } = state;
+          for (const shift of [0, ...shifts])
+            for (const side of named[i]
+              ? ([0, 1, 2, 3] as const)
+              : [preferred]) {
+              const [at, was] = [across[i], sides[i]];
+              if (!shift && side === was) continue;
+              if (
+                attempt(
+                  () => {
+                    across[i] = at + shift;
+                    sides[i] = side;
+                  },
+                  () => {
+                    across[i] = at;
+                    sides[i] = was;
+                  },
+                )
               )
-            )
-              moved = true;
+                moved = true;
+            }
+          for (let j = 0; j < i; j++) {
+            if (along[i] !== along[j]) continue;
+            const swap = () => {
+              [across[i], across[j]] = [across[j], across[i]];
+            };
+            if (attempt(swap, swap)) moved = true;
           }
-        for (let j = 0; j < i; j++) {
-          if (along[i] !== along[j]) continue;
-          const swap = () => {
-            [across[i], across[j]] = [across[j], across[i]];
-          };
-          if (attempt(swap, swap)) moved = true;
         }
       }
+      if (!found || better(best, found.value)) found = { state, value: best };
+      if (best[0] === 0 && best[2] === 0) break;
     }
-    if (!found || better(best, found.value)) found = { state, value: best };
-    if (best[0] === 0 && best[2] === 0) break;
+    if (found && !found.value[0] && !found.value[2]) return found;
   }
-  if (!found || found.value[0] || found.value[2]) return;
+  // Keep a candidate when it already clears the reserved station rooms.
+  let found = solve(false);
+  if (found && score(found.state, true)[0]) found = solve(true);
+  if (!found) return;
   score(found.state);
   const places = new Map(
     [...ids.keys()]

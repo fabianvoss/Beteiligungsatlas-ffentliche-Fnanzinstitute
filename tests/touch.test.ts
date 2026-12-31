@@ -461,6 +461,7 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
     middle: readonly [number, number],
     compact: boolean,
     value?: Line,
+    end: readonly [number, number] = [300, 500],
   ) => {
     const route = value ? [...lines.slice(0, 2), value] : lines;
     const net = chosenOf("a", { way: route });
@@ -476,7 +477,7 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
       },
     };
     const t = frame(
-      { a: [100, 100], b: middle, c: [300, 500] },
+      { a: [100, 100], b: middle, c: end },
       {
         selection: selected,
         active: true,
@@ -492,6 +493,10 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
     return { ...t, symbols: new Set(t.items.filter((n) => n.id !== "b")) };
   };
   assert.equal(legacyWayNeedsCompact(example([80, 300], false)), false);
+  assert.equal(
+    legacyWayNeedsCompact(example([80, 300], false, undefined, [385, 500])),
+    false,
+  );
   assert.equal(legacyWayNeedsCompact(example([80, 620], false)), true);
   // The straight stroke cuts the point's reserved space beside its center.
   assert.equal(legacyWayNeedsCompact(example([211, 300], false)), true);

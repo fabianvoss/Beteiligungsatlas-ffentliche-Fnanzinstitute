@@ -100,12 +100,14 @@ export function legacyWayNeedsCompact(frame: Tappable) {
   const scene = sceneOf(frame),
     area = areaOf(frame, scene.unnamed ? hintHeight : 0);
   const members = membersOf(frame);
+  // A phone symbol can fit with less clearance than the desktop minimum.
+  const rim = frame.screen.narrow ? 0 : 16;
   if (
     members.length !== way.sides.size ||
     members.some(
       (item) =>
         item.alpha < 0.5 ||
-        !enclosed(square(item, Math.max(16, radius(frame, item))), area) ||
+        !enclosed(square(item, Math.max(rim, radius(frame, item))), area) ||
         !exact(frame, item, item.id),
     )
   )
