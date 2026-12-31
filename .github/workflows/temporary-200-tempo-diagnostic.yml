@@ -1,0 +1,218 @@
+# Temporary integrated native proof for #199: never merge or publish.
+name: Atlas 200 isolated exact phone profile
+on:
+  push:
+    branches: [dot/200-tempo-diagnostic-v2]
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/200-tempo-diagnostic-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - stock: candidate
+            project: Mobil
+            group: A
+          - stock: candidate
+            project: iPhone
+            group: A
+    env:
+      CHECKPOINT: fa6d3493ca3d828018bc9082be4571907a8c8eef
+      TREE: 1e43992cb622fd48a94ace39d5731c4fc29df489
+      STOCK: ${{ matrix.stock }}
+      PROJECT: ${{ matrix.project }}
+      GROUP: ${{ matrix.group }}
+      ATLAS_TEMPO_VARIANT: current
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact stock and integrated native observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas200-tempo-diagnostic-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD | tr '\n' ' ')" = ".github/workflows/temporary-200-tempo-diagnostic.yml tests/cloud-tempo-profile.spec.ts "
+          test "$(git hash-object src/model.ts)" = 10855ccdfdca16e135f762b89a722cee9f79f80c
+
+          # Existing immutable public research refs only. No commit/upload of
+          # data, no production or test edits. All changes are runner-local.
+          case "$STOCK" in
+            candidate)
+              DATA_REF=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+              expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+              counts=2197/3350
+              model_sha=83823ed2bf9e38889e9db4712506ecc5573d515e
+              ;;
+            *) exit 2 ;;
+          esac
+          git show "$CHECKPOINT:src/model.ts" > "$out/current-model.ts"
+          if test "$STOCK" != published; then
+            git fetch --depth=1 origin "$DATA_REF"
+            test "$(git rev-parse FETCH_HEAD)" = "$DATA_REF"
+            git restore --source="$DATA_REF" --staged --worktree -- data
+          fi
+          git show "$DATA_REF:src/model.ts" > "$out/stock-model.ts"
+          test "$(git hash-object "$out/stock-model.ts")" = "$model_sha"
+          # The historical activation prefix is immutable; retain the exact
+          # current suffix (including the current word-break helper).
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const split = path => {
+            const full = readFileSync(path, "utf8");
+            const marker = "export const date =";
+            const parts = full.split(marker);
+            assert.equal(parts.length, 2);
+            return [parts[0], marker + parts[1]];
+          };
+          const [currentPrefix, currentSuffix] = split(out + "/current-model.ts");
+          const [stockPrefix, stockSuffix] = split(out + "/stock-model.ts");
+          assert.equal(readFileSync("src/model.ts", "utf8"), currentPrefix + currentSuffix);
+          if (process.env.STOCK === "candidate") assert.equal(stockSuffix, currentSuffix);
+          writeFileSync("src/model.ts", stockPrefix + currentSuffix);
+          JS
+          model="$(git hash-object src/model.ts)"
+          test "$model" = "$model_sha"
+          if test "$STOCK" = candidate; then
+            git show "$DATA_REF:tests/fullstock-diagnostic-manifest.txt" > "$out/data-manifest.txt"
+            test "$(git hash-object "$out/data-manifest.txt")" = 456e822250b076a11f66d987f94fef8b8e3c7d66
+            while read -r sha path; do test "$(git hash-object "$path")" = "$sha"; done < "$out/data-manifest.txt"
+            test "$(wc -l < "$out/data-manifest.txt")" = 47
+          fi
+          verify() {
+            git diff --exit-code "$DATA_REF" -- data
+            diff <(git ls-tree -r --name-only "$DATA_REF" -- data | sort) <(git ls-files -- data | sort)
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            git diff --exit-code "$CHECKPOINT" -- src tests docs package.json pnpm-lock.yaml playwright.config.ts build.ts ':(exclude)src/model.ts' ':(exclude)tests/cloud-tempo-profile.spec.ts'
+            test "$(git hash-object src/model.ts)" = "$model"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$counts $expected"
+          }
+          echo "CHECKPOINT=$CHECKPOINT DATA_REF=$DATA_REF DATA_TREE=$(git rev-parse "$DATA_REF:data") MODEL=$model"
+          verify
+          # Runner-only instrumented function bodies. Guard exact originals, restore after build.
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from "node:fs";
+          import assert from "node:assert/strict";
+          const positions = {"picture.ts":[["Picture.show",321,417,"  show(shown: Shown, aim: Aim) {","  }"],["Picture.rebuild",431,466,"  private rebuild(retainOrdinary?: Selection) {","  }"],["Picture.select",467,487,"  private select(compact?: ReadonlySet<string>, retainOrdinary?: Selection) {","  }"],["Picture.compose",681,894,"  private compose(view: View): { frame: Frame; memory: Memory } {","  }"],["Picture.render",629,675,"  private render = (now: number) => {","  };"],["Picture.rest",623,627,"  private rest = () => {","  };"],["Picture.resize",232,260,"  ) {","  }"],["Picture.textsAtHome",539,549,"  private textsAtHome(): Texts {","  }"],["Picture.openLines",1032,1057,"  ): Open[] {","  }"],["Picture.netWants",931,995,"  ): Want[] {","  }"],["Picture.skyWants",901,922,"  ): Want[] {","  }"]],"paint.ts":[["Painter.paint",122,185,"  paint(frame: Frame, step: number) {","  }"],["Painter.haze",188,207,"  private haze({ camera, screen, sky, morph }: Frame, { clouds }: Sprites) {","  }"],["Painter.texts",210,257,"  private texts({ labels, figures, headings }: Frame) {","  }"],["Painter.lines",327,471,"  private lines(frame: Frame) {","  }"]],"open-sky.ts":[["Skies.for",129,151,"  for(screen: Screen): OpenSky {","  }"],["Skies.open",169,250,"  private open(shape: Sky, fit: number, narrow: boolean): OpenSky {","  }"],["Skies.closeUp",257,270,"  ) {","  }"]],"sky.ts":[["sky",332,393,"): Sky {","}"],["arrange",179,272,") {","}"],["relax",136,168,"function relax(list: System[], gap: number, rounds = 60) {","}"],["mist",275,316,"function mist(positions: Map<string, Point>, radius: number): Cloud[] {","}"],["separate",400,412,"export function separate(positions: Map<string, Point>) {","}"]],"closeup.ts":[["closeUp",169,334,"export function closeUp(places: Map<string, Point>, bodies: Map<string, Body>) {","}"]],"selection.ts":[["Nets.around",145,197,"  ): Selection {","  }"],["Nets.netOf",205,263,"  ) {","  }"],["Nets.roomFor",381,407,"  ) {","  }"],["Nets.freeSides",409,418,"  private freeSides(id: string, circle: Places, { narrow }: Screen) {","  }"]],"selection-clouds.ts":[["denseArrangement",20,77,"): Arrangement | undefined {","}"]],"star-arrangement.ts":[["arrange",163,366,"): Arrangement {","}"],["pack",50,95,"): GroupPlan | undefined {","}"],["side",108,156,"): Plan | undefined {","}"]],"around.ts":[["surroundingNet",25,172,") {","}"]],"spread.ts":[["makeRoom",159,199,") {","}"],["keepAll",206,216,") {","}"]],"texts.ts":[["placeTexts",174,213,"): Placed {","}"],["aroundSelection",569,866,"function aroundSelection(wants: readonly Want[], board: Board): Given {","}"],["inSky",435,563,"function inSky(all: readonly Want[], board: Board): Given {","}"],["reserveCloudFigures",1058,1195,"): Figure[] {","}"]],"touch.ts":[["sceneOf",285,405,"export function sceneOf(frame: Tappable): Scene {","}"],["cloudRelationFigures",413,497,"): Frame[\"figures\"] {","}"],["cloudTapping",613,640,") {","}"],["tapping",664,691,") {","}"],["hitCell",96,166,"function hitCell(frame: Tappable, p: Point) {","}"],["paleLine",246,262,"function paleLine(frame: Tappable, p: Point) {","}"]],"lettering.ts":[["Lettering.block",61,73,"  block(id: string, rows: readonly Row[] = [], wrap = nameWidth): Block {","  }"],["Lettering.remeasure",48,59,"  remeasure() {","  }"]],"stars.ts":[["grow",145,172,"function grow(stars: Star[], zoom: number, k: number, small: number) {","}"],["growing",51,139,"export function growing(stars: Star[], { fit, small, end, name, home }: Sky) {","}"]]};
+          for (const [file, entries] of Object.entries(positions)) {
+            const path="src/"+file, lines=readFileSync(path,"utf8").split("\n");
+            for (const [name, begin, end, first, last] of entries) {
+              assert.equal(lines[begin-1],first,file+":"+name+" begin");
+              assert.equal(lines[end-1],last,file+":"+name+" end");
+              const label=JSON.stringify(file+":"+name);
+              lines[begin-1]+="const __atlasT = performance.now(); try {";
+              lines[end-1]="} finally { globalThis.__atlasRecord?.("+label+",performance.now()-__atlasT); }"+lines[end-1];
+            }
+            writeFileSync(path,lines.join("\n"));
+          }
+          JS
+          git diff --stat -- src
+          pnpm build
+          git restore --source="$CHECKPOINT" --worktree -- src ':(exclude)src/model.ts'
+          verify
+          test -s dist/index.html
+          sha256sum dist/index.html > "$out/dist.sha256"
+
+          # Exact named native observations across three actual projects.
+          test "$STOCK" = candidate
+          export ATLAS_REQUIRE_FULL_STOCK=1 ATLAS_EXPECT_STOCK="$expected"
+          if test "$PROJECT" = iPhone; then export WEBKIT=1; fi
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/representative.json"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const stock = process.env.STOCK, project = process.env.PROJECT;
+          assert.equal(stock,"candidate");
+          assert.ok(["Desktop","Mobil","iPhone"].includes(project));
+          const group=process.env.GROUP;
+          const byGroup={
+            A:["Benchmark: echtes Öffnen, Stern-Auswahl, Zurück und Wiederöffnen","Benchmark: reale Finger oder Maus schieben, heran und zurück 0"],
+            B:["Benchmark: reale Finger oder Maus schieben, heran und zurück 0","Benchmark: reale Finger oder Maus schieben, heran und zurück 1"],
+          };
+          const titles=byGroup[group];
+          assert.ok(titles);
+          writeFileSync(out + "/expected-titles.json", JSON.stringify(titles, null, 2));
+          const escape = s => [...s].map(c => "\\^$.*+?()[]{}|".includes(c) ? "\\" + c : c).join("");
+          writeFileSync(out + "/grep", "(" + titles.map(escape).join("|") + ")$");
+          console.log("EXPECTED_NATIVE", JSON.stringify({stock,project,titles}));
+          JS
+          pattern="$(cat "$out/grep")"
+          set +e
+          pnpm exec playwright test tests/cloud-tempo-profile.spec.ts --project="$PROJECT" --grep "$pattern" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          export BROWSER_EXIT="$status"
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+
+          # No absent/extra/duplicate title, skip, retry, or interrupted case
+          # can masquerade as an executed success. Always retain any failures.
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const report = JSON.parse(readFileSync(out + "/results.json", "utf8"));
+          const titles = JSON.parse(readFileSync(out + "/expected-titles.json", "utf8"));
+          const expected = titles.map(title => process.env.PROJECT + " " + title).sort();
+          const seen = [];
+          function visit(suite, parents = []) {
+            const group = [...parents, ...(suite.file && suite.title === suite.file ? [] : [suite.title])].filter(Boolean);
+            for (const spec of suite.specs ?? []) for (const test of spec.tests) {
+              seen.push({
+                title: test.projectName + " " + [...group.filter(x => !x.endsWith(".spec.ts")), spec.title].join(" "),
+                expectedStatus: test.expectedStatus,
+                status: test.status,
+                attempts: test.results.map(result => ({
+                  retry: result.retry, status: result.status, duration: result.duration,
+                  error: result.error, attachments: result.attachments?.map(a => a.name),
+                })),
+              });
+            }
+            for (const nested of suite.suites ?? []) visit(nested, group);
+          }
+          for (const suite of report.suites ?? []) visit(suite);
+          writeFileSync(out + "/coverage.json", JSON.stringify({ expected, seen, errors: report.errors }, null, 2));
+          console.log("NATIVE_COVERAGE", JSON.stringify(seen.map(({title, attempts}) => ({title, attempts:attempts.map(({retry,status,duration}) => ({retry,status,duration}))}))));
+          assert.deepEqual(seen.map(test => test.title).sort(), expected, "Exact native titles/project count");
+          assert.equal(report.errors?.length ?? 0, 0, "Runner errors");
+          for (const test of seen) {
+            assert.equal(test.expectedStatus, "passed", test.title);
+            assert.equal(test.attempts.length, 1, test.title);
+            assert.equal(test.attempts[0].retry, 0, test.title);
+            assert.ok(["passed","failed","timedOut"].includes(test.attempts[0].status), test.title + ": not executed");
+            if (process.env.BROWSER_EXIT === "0") assert.equal(test.attempts[0].status, "passed", test.title);
+          }
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas200-tempo-diagnostic-${{ matrix.stock }}-${{ matrix.project }}-${{ matrix.group }}
+          path: ${{ runner.temp }}/atlas200-tempo-diagnostic-evidence/
+          if-no-files-found: warn
