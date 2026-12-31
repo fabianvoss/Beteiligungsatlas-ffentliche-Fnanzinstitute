@@ -43,6 +43,8 @@ import { reachability, type NetObservation } from "./net-reachability.ts";
 import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
 import {
   anchorQualification,
+  integerAnchorQualification,
+  type IntegerAnchorQualification,
   type AnchorFrame,
   type AnchorQualification,
   type AnchorWitness,
@@ -1872,7 +1874,8 @@ async function open({ width, height, count }: Survey) {
       };
       const slipped: string[] = [];
       const rawSlipped: string[] = [];
-      const qualified: AnchorQualification[] = [];
+      const qualified: (AnchorQualification | IntegerAnchorQualification)[] =
+        [];
       const actualHit = (p: Point) => {
         const h = picture.hit(p);
         return h && "institution" in h ? h.institution : undefined;
@@ -2002,6 +2005,80 @@ async function open({ width, height, count }: Survey) {
           if (anchorQualification(proof)) {
             qualified.push(proof);
             continue;
+          }
+          // A subpixel centre can round onto a different painted star.
+          // Keep the original raw proof and repeat the same opening with an
+          // actual integer hit inside the intended painted symbol.
+          if (
+            actual.initial.centerHit === beside &&
+            actual.initial.roundedCenterHit === other &&
+            actual.initial.roundedAnchorHit === other
+          ) {
+            const replay = openAt(beside);
+            const center = star(beside);
+            const frame = (picture as unknown as { last: Frame }).last;
+            const key = [center.x, center.y].map((n) => n.toFixed(3)).join();
+            const marks =
+              replay.paint.marks
+                .get(key)
+                ?.filter(
+                  (m) => m.kind === frame.institutions.get(beside)?.kind,
+                ) ?? [];
+            const radius = Math.max(
+              0,
+              ...marks.map((m) => (m.diameter ?? 0) / 2),
+            );
+            const pixels: Point[] = [];
+            for (
+              let x = Math.ceil(center.x - radius);
+              x <= Math.floor(center.x + radius);
+              x++
+            )
+              for (
+                let y = Math.ceil(center.y - radius);
+                y <= Math.floor(center.y + radius);
+                y++
+              ) {
+                const p = { x, y };
+                if (
+                  gap(p, center) <= radius &&
+                  x >= 0 &&
+                  x < width &&
+                  y >= 0 &&
+                  y < height &&
+                  actualHit(p) === beside
+                )
+                  pixels.push(p);
+              }
+            pixels.sort((a, b) => gap(a, center) - gap(b, center));
+            const anchor = pixels[0];
+            if (anchor) {
+              const witness: AnchorWitness = {
+                initial: anchorFrame(beside, anchor, replay.paint),
+                frames: [],
+                released: false,
+              };
+              focus = id;
+              for (let i = 1; i <= 8; i++) {
+                const paint = watchNet(below, above, sprites, () =>
+                  rest(() => picture.move(1.25, anchor)),
+                );
+                witness.frames.push(anchorFrame(beside, anchor, paint));
+              }
+              witness.released = !focus;
+              const integer = {
+                original: proof,
+                replayed: same(identity, replay.identity),
+                anchor,
+                center: { x: center.x, y: center.y },
+                radius,
+                actual: witness,
+              };
+              if (integerAnchorQualification(integer)) {
+                qualified.push(integer);
+                continue;
+              }
+            }
           }
         }
         slipped.push(short.get(beside)!);

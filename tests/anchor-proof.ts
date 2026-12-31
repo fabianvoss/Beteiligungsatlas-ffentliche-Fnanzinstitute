@@ -23,6 +23,28 @@ export type AnchorQualification = {
   interpreted: AnchorWitness;
   actual: AnchorWitness;
 };
+const valid = (
+  { initial, frames, released }: AnchorWitness,
+  roundedCenter = true,
+) =>
+  released &&
+  Number.isFinite(initial.gap) &&
+  initial.painted &&
+  initial.centerHit === initial.id &&
+  (!roundedCenter || initial.roundedCenterHit === initial.id) &&
+  initial.anchorHit === initial.id &&
+  frames.length === 8 &&
+  frames.every(
+    (f, i) =>
+      f.id === initial.id &&
+      f.painted &&
+      f.centerHit === f.id &&
+      f.roundedCenterHit === f.id &&
+      f.anchorHit === f.id &&
+      f.roundedAnchorHit === f.id &&
+      f.gap / 1.25 ** (i + 1) <= initial.gap + 8,
+  );
+
 export function anchorQualification({
   intended,
   before,
@@ -31,24 +53,6 @@ export function anchorQualification({
   interpreted,
   actual,
 }: AnchorQualification) {
-  const valid = ({ initial, frames, released }: AnchorWitness) =>
-    released &&
-    Number.isFinite(initial.gap) &&
-    initial.painted &&
-    initial.centerHit === initial.id &&
-    initial.roundedCenterHit === initial.id &&
-    initial.anchorHit === initial.id &&
-    frames.length === 8 &&
-    frames.every(
-      (f, i) =>
-        f.id === initial.id &&
-        f.painted &&
-        f.centerHit === f.id &&
-        f.roundedCenterHit === f.id &&
-        f.anchorHit === f.id &&
-        f.roundedAnchorHit === f.id &&
-        f.gap / 1.25 ** (i + 1) <= initial.gap + 8,
-    );
   return (
     replayed &&
     Number.isFinite(before) &&
@@ -62,5 +66,56 @@ export function anchorQualification({
     actual.initial.roundedAnchorHit === intended &&
     valid(interpreted) &&
     valid(actual)
+  );
+}
+
+/** A rounded centre may belong to another star in an actual close overlap.
+ * An integer grip on the same painted intended mark must still be witnessed. */
+export type IntegerAnchorQualification = {
+  original: AnchorQualification;
+  replayed: boolean;
+  anchor: { x: number; y: number };
+  center: { x: number; y: number };
+  radius: number;
+  actual: AnchorWitness;
+};
+export function integerAnchorQualification({
+  original,
+  replayed,
+  anchor,
+  center,
+  radius,
+  actual,
+}: IntegerAnchorQualification) {
+  const { intended, before, away, interpreted } = original;
+  const old = original.actual;
+  const other = interpreted.initial.id;
+  const measuredGap = Math.hypot(anchor.x - center.x, anchor.y - center.y);
+  return (
+    replayed &&
+    original.replayed &&
+    Number.isFinite(before) &&
+    Number.isFinite(away) &&
+    away > before + 8 &&
+    other !== intended &&
+    interpreted.initial.roundedAnchorHit === other &&
+    valid(interpreted) &&
+    old.initial.id === intended &&
+    old.initial.gap < 1e-6 &&
+    old.initial.roundedCenterHit === other &&
+    old.initial.roundedAnchorHit === other &&
+    valid(old, false) &&
+    Number.isInteger(anchor.x) &&
+    Number.isInteger(anchor.y) &&
+    Number.isFinite(center.x) &&
+    Number.isFinite(center.y) &&
+    Number.isFinite(radius) &&
+    radius > 0 &&
+    measuredGap <= radius &&
+    Math.abs(actual.initial.gap - measuredGap) < 1e-6 &&
+    actual.initial.id === intended &&
+    actual.initial.roundedCenterHit === other &&
+    actual.initial.roundedAnchorHit === intended &&
+    valid(actual, false)
   );
 }
