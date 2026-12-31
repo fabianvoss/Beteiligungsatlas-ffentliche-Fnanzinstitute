@@ -525,20 +525,25 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
 });
 test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
-}) => {
+}, info) => {
   let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],
     ["Land Niedersachsen", "NORD/LB"],
   ] as const)
     for (const step of [1.05, 1.5]) {
-      const { wrong, apart } = await page.evaluate(
+      const { wrong, apart, qualified } = await page.evaluate(
         async ([size, from, to, foot, step]) => {
           const map = await window.openMap(size);
           return map.dissolved(from, to, "assets", foot, step);
         },
         [wayScreen(page), from, to, result(page).foot, step] as const,
       );
+      if (qualified.length)
+        await info.attach(`dissolve-grid-qualification-${from}-${to}-${step}`, {
+          body: JSON.stringify(qualified),
+          contentType: "application/json",
+        });
       expect(wrong, `${from} → ${to}, ${step}`).toEqual([]);
       others += apart - 1;
     }

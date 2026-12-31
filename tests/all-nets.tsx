@@ -1,3 +1,4 @@
+import { qualifyDissolveGrid } from "./dissolve-grid.ts";
 // The map without the page around it, on a clock of its own: it comes to rest at
 // once, so that every net can be looked at.
 import {
@@ -1059,16 +1060,76 @@ async function open({ width, height, count }: Survey) {
       const wrong: string[] = [];
       /** So many stood apart from the others. */
       let apart = 0;
+      const qualified: {
+        id: string;
+        raw: string;
+        center: Point;
+        rounded: Point;
+        witnessCount: number;
+      }[] = [];
+      const visibleStar = (member: string) => {
+        const grid = starOf(member);
+        if (grid.length) return grid;
+        // A 3px grid can miss an actual selectable star. Keep that raw
+        // observation, and only defer it when the real painted center and
+        // its browser-rounded point both select the exact institution.
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const frame = (picture as unknown as { last: Frame }).last;
+        const item = frame.items.find((item) => item.id === member);
+        if (!item) return grid;
+        const center = { x: item.x, y: item.y };
+        const rounded = { x: Math.round(center.x), y: Math.round(center.y) };
+        const visible = (p: Point) =>
+          p.x >= 0 &&
+          p.x < width &&
+          p.y >= 0 &&
+          p.y < height - scene.foot - (scene.unnamed ? 18 : 0);
+        const exact = (p: Point) => {
+          const hit = picture.hit(p);
+          return !!hit && "institution" in hit && hit.institution === member;
+        };
+        const mark = paint.marks
+          .get([center.x, center.y].map((n) => n.toFixed(3)).join())
+          ?.some(
+            (m) =>
+              m.kind === frame.institutions.get(member)?.kind &&
+              m.symbol === frame.symbols.has(item),
+          );
+        const pixels = starOf(member, 1).filter(visible);
+        const qualifiedPoints = qualifyDissolveGrid({
+          painted: !!mark,
+          visible: visible(center) && visible(rounded),
+          exact: exact(center),
+          roundedHit: exact(rounded),
+          rounded,
+          pixels,
+        });
+        if (!qualifiedPoints.length) return grid;
+        qualified.push({
+          id: member,
+          raw: short.get(member)! + " ist unsichtbar",
+          center,
+          rounded,
+          witnessCount: pixels.length,
+        });
+        return qualifiedPoints;
+      };
       for (const member of members) {
         rest(() => picture.show(chosen, "home"));
         focus = id;
         for (let i = 0; i < 30 && focus; i++)
           rest(() => picture.move(0.8, middle));
-        if (focus) return { wrong: ["löst sich nicht auf"], apart };
-        const star = starOf(member);
-        const selection = starOf(id);
+        if (focus) return { wrong: ["löst sich nicht auf"], apart, qualified };
+        const star = visibleStar(member);
+        const selection = visibleStar(id);
         if (!star.length || !selection.length)
-          return { wrong: [short.get(member)! + " ist unsichtbar"], apart };
+          return {
+            wrong: [short.get(member)! + " ist unsichtbar"],
+            apart,
+            qualified,
+          };
         // So close, zooming in cannot tell which of both one means.
         const close = star.some((a) => selection.some((b) => gap(a, b) < 30));
         if (member !== id && close) continue;
@@ -1083,7 +1144,7 @@ async function open({ width, height, count }: Survey) {
         if (member === id ? !whole() : focus) wrong.push(short.get(member)!);
       }
       zoomed = () => {};
-      return { wrong, apart };
+      return { wrong, apart, qualified };
     },
     /**
      * Opens the first way of each of these institutions, or its net, comes
