@@ -513,3 +513,38 @@ test("Neben einem Namen bleibt die unbezifferte eigene Linie antippbar", () => {
   ).labels;
   assert.equal(withQuote.get(town)!.left, 103);
 });
+
+test("Ein kompakter Weg wahrt die Enden und zeigt ein Zwischenzeichen nur ohne Fremdlinie", () => {
+  const wants = [
+    want("Mitte", 100, 150, { role: "chosen", size: 48, first: 1 }),
+    want("Ost", 600, 150, { role: "neighbor", first: 0 }),
+    want("Nord", 350, 161, { role: "neighbor", first: 2 }),
+    want("Süd", 350, 285, { role: "neighbor", first: 2 }),
+  ];
+  const open = [
+    ["Mitte", "Ost"],
+    ["Mitte", "Nord"],
+    ["Nord", "Ost"],
+    ["Mitte", "Süd"],
+    ["Süd", "Ost"],
+  ].map(([from, to]) => ({
+    line: line(from, to),
+    own: true,
+    from: wants.find((w) => w.id === from)!,
+    to: wants.find((w) => w.id === to)!,
+  }));
+  const actual = place(wants, {
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: "Ost", protectedFigures: new Set<string>() },
+    },
+    open,
+  });
+  for (const id of ["Mitte", "Ost"]) {
+    assert.ok(actual.symbols.has(id));
+    assert.ok(actual.labels.has(id));
+  }
+  assert.ok(!actual.symbols.has("Nord"));
+  assert.ok(actual.symbols.has("Süd"));
+});

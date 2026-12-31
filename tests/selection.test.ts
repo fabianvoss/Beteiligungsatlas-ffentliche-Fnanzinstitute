@@ -227,3 +227,37 @@ test("Das tatsächliche Ziel gehört zum Weg, ohne seine Anordnung zu ändern", 
     assert.deepEqual(around(from, phone, { destination }), around(from, phone));
   }
 });
+
+test("Ein ausdrücklich neu vermessener Weg eröffnet ein kompaktes Bild nur mit bekanntem Ziel", () => {
+  const { nets, skies, around } = netsOf();
+  const screen = { ...phone, foot: 103 };
+  const chosen = {
+    id: focus,
+    own: recorded.filter((l) => touches(l, focus)),
+    way,
+    destination: "helaba",
+    foot: 28,
+  };
+  const legacy = around(focus, screen, chosen);
+  const compact = nets.around(
+    chosen,
+    recorded,
+    skies.for(screen),
+    screen,
+    new Set<string>(),
+  );
+  assert.ok(compact.way?.compact);
+  assert.equal(compact.opens / compact.k0, 1);
+  assert.equal(compact.way.destination, "helaba");
+  assert.deepEqual(new Set(compact.way.sides.keys()), onWay);
+  assert.deepEqual(compact.lines, legacy.lines);
+  assert.deepEqual(around(focus, screen, chosen), legacy);
+  const unknown = nets.around(
+    { ...chosen, destination: "nordlb" },
+    recorded,
+    skies.for(screen),
+    screen,
+    new Set<string>(),
+  );
+  assert.equal(unknown.way?.compact, undefined);
+});

@@ -116,6 +116,9 @@ function detail({ sky, net }: Terrain, k = net!.opens): Camera {
   return { x: x + way.middle.x * w, y: y + way.middle.y * w, k };
 }
 
+/** The same prospective camera as the real opening. */
+export const openingCamera = (terrain: Terrain) => detail(terrain);
+
 function limit(k: number, { sky, net }: Terrain) {
   return clamp(
     k,

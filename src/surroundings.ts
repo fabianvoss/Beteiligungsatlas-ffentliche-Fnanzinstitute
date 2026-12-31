@@ -101,7 +101,7 @@ export function stepLines(steps: WayStep[]): Line[] {
         `${source} → ${target} · ${kind}` +
         (value ? " · " + association + value : ""),
       recorded: id,
-      share: null,
+      share: step.share?.state === "berechnet" ? step.share.bp / 100 : null,
     };
   });
 }
