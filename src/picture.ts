@@ -554,6 +554,14 @@ export class Picture {
   hit(p: Point) {
     return this.last && hit(this.touched(this.last), p);
   }
+  /** A cloud star leads to its institution even in a calculated view. */
+  isCloudStar(id: string) {
+    const { last, active } = this;
+    if (!last || !active?.clouds?.opens.has(id) || last.selection !== active)
+      return false;
+    const item = last.items.find((item) => item.id === id);
+    return !!item && !last.symbols.has(item);
+  }
   /** What a pointer on an institution tells, if the picture doesn't. */
   hint(id: string) {
     return this.last && hintAt(this.touched(this.last), id);
@@ -646,7 +654,7 @@ export class Picture {
       away: journey.away(terrain),
       active: this.active,
       focusing: journey.focusing,
-      restingCloud: !moving && !this.held && !glide,
+      restingCloud: !moving && !this.held && !this.tween,
       glide,
       memory: this.memory,
       goal: {

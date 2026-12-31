@@ -135,12 +135,13 @@ export function Network({
     line.recorded ? select(line.recorded) : openWay(line);
   /**
    * A neighbor in a calculated view opens its way instead of taking the focus.
-   * On a way each one takes it.
+   * Stars in a cloud and stations on a way take the focus.
    */
   const choose = (id: string) => {
     const onward =
       !way &&
       id !== focus &&
+      !picture.current?.isCloudStar(id) &&
       holdings?.lines.find(
         (l) => l.steps && (l.source === id || l.target === id),
       );

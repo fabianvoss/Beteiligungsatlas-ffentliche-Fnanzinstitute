@@ -166,3 +166,31 @@ test("Ein durch fünf Pixel engeres Bild öffnet seine gemessene Wolkenmitte, ni
   assert.equal(journey.resized(t, t), true);
   assert.deepEqual(journey.view, moved);
 });
+
+test("Beim Herauszoomen in der Wolke bleibt der bewegte Anker unter den Fingern", () => {
+  const { net, t, members } = mapOf(300, screen);
+  const journey = new Journey();
+  journey.open(t);
+  const mid = { x: screen.width / 2, y: (screen.height - screen.foot) / 2 };
+  journey.zoom(t, 1.1, mid);
+  const id = members[0];
+  const from = standing(t, journey.view).stand(id);
+  const to = { x: from.x + 14, y: from.y + 11 };
+  journey.zoom(t, net.opens / journey.view.k, from, to);
+  const at = standing(t, journey.view).stand(id);
+  assert.ok(Math.hypot(at.x - to.x, at.y - to.y) < 1e-5, JSON.stringify(at));
+});
+
+test("Eine gespeicherte Wolkenöffnung behält ihre eigene Kameraposition", () => {
+  const { net, t } = mapOf(300, screen);
+  assert.ok(net.clouds);
+  const journey = new Journey();
+  journey.open(t);
+  const { x, y, k } = journey.view;
+  journey.open(t, { x, y, zoom: k / t.sky.fit });
+  const shifted = {
+    ...t,
+    net: { ...net, clouds: { ...net.clouds, middle: { x: 10, y: 20 } } },
+  };
+  assert.equal(journey.canReopenCloud(t, shifted), false);
+});

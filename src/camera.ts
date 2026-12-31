@@ -205,6 +205,7 @@ export class Journey {
   private flight?: { from: Camera; to: Camera; start: number; time: number };
   private lit = 0;
   private around = 0;
+  private untouchedOpening = false;
 
   get view(): Readonly<Camera> {
     return this.camera;
@@ -250,6 +251,7 @@ export class Journey {
   }
   /** Is there at once: at a place, or where it all opens. */
   open(t: Terrain, at?: Point & { zoom: number }) {
+    this.untouchedOpening = !at;
     this.flight = this.grip = this.zooming = undefined;
     if (at) {
       const { x, y, zoom } = at;
@@ -280,6 +282,7 @@ export class Journey {
   ordinaryOpeningAt(t: Terrain, at = this.camera) {
     const net = this.chosen(t);
     if (
+      !this.untouchedOpening ||
       !net ||
       net.clouds ||
       net.way ||
@@ -305,6 +308,7 @@ export class Journey {
     const old = this.chosen(before),
       next = this.chosen(after);
     if (
+      !this.untouchedOpening ||
       !old ||
       !next ||
       old.id !== next.id ||
@@ -504,6 +508,8 @@ export class Journey {
   }
 
   private bring(t: Terrain, factor: number, from: Point, to: Point): Told {
+    if (factor !== 1 || from.x !== to.x || from.y !== to.y)
+      this.untouchedOpening = false;
     const { camera } = this;
     const { sky } = t;
     const active = this.chosen(t);
@@ -548,7 +554,7 @@ export class Journey {
     }
     this.camera = { x, y, k };
     if (!now) return told;
-    const { opens, way, clouds, extent } = now;
+    const { opens, way, extent } = now;
     const pull = (target: Point, t: number) => {
       x = mix(x, target.x, clamp(t));
       y = mix(y, target.y, clamp(t));
@@ -558,8 +564,7 @@ export class Journey {
       Math.log(k / start) / (Math.log(end / start) || 1);
     if (k < camera.k) {
       // Zooming out first ends with the whole way in the middle.
-      if ((way || clouds) && k >= opens)
-        pull(detail(t, k), part(camera.k, opens));
+      if (way && k >= opens) pull(detail(t, k), part(camera.k, opens));
       else {
         // Then with the whole sky, but not before the net folds back into it.
         const start = Math.min(camera.k, sky.fit * sky.zooms.net);

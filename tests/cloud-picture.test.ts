@@ -94,11 +94,14 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
     (i) => i.id !== focus && !i.symbol && !i.name,
   )!;
   assert.ok(star);
+  assert.equal(picture.isCloudStar(star.id), true);
+  assert.equal(picture.isCloudStar(focus), false);
   // Real camera grip from the visible star, not an arbitrary open at zoom.
   picture.move(100, star);
   flush();
   const near = scene.institutions.find(({ id }) => id === star.id);
   assert.ok(near?.symbol && near.name, star.id);
+  assert.equal(picture.isCloudStar(star.id), false);
   assert.ok(!scene.headings?.length);
 
   assert.deepEqual(picture.hit(near), { institution: star.id });
