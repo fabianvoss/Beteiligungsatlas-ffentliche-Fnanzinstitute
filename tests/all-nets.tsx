@@ -34,6 +34,7 @@ import {
   type WayIdentity,
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
+import { ownNameRaster } from "./own-label-raster.ts";
 import { completeMapName } from "./selected-name.ts";
 import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
@@ -238,7 +239,8 @@ async function open({ width, height, count }: Survey) {
   }
 
   /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
-  function namedClosest(ids: string[]) {
+  function namedClosest(ids: string[], traceRaster = false) {
+    const rasters: Record<string,unknown[]> = {};
     const poses: Record<string, CloseupWitness[]> = {};
     const passes: string[] = [];
     const sky = { recorded, own: [] };
@@ -246,6 +248,7 @@ async function open({ width, height, count }: Survey) {
     for (const id of ids) {
       const records: CloseupWitness[] = [];
       poses[id] = records;
+      rasters[id] = [];
       rest(() => picture.show(sky, "home"));
       const frame = () => (picture as unknown as { last: Frame }).last;
       const initial = [...frame().sky.places].map(([key, p]) => [
@@ -267,9 +270,10 @@ async function open({ width, height, count }: Survey) {
         if (picture.place().zoom === before) break;
       }
       const observe = (label: string) => {
-        const paint = watchNet(below, above, sprites, () =>
-          rest(() => picture.draw()),
-        );
+        const beforePlace=scene.institutions.find(n=>n.id===id);
+        const capture=()=>watchNet(below,above,sprites,()=>rest(()=>picture.draw()));
+        const raster=traceRaster&&beforePlace?.name?ownNameRaster(above,beforePlace,capture):undefined;
+        const paint=raster?.value??capture();
         const observed = observeNet(picture, scene, paint, [], [id], label);
         const member = observed.members[0];
         const place = scene.institutions.find((n) => n.id === id);
@@ -282,6 +286,13 @@ async function open({ width, height, count }: Survey) {
           x: (world.x - f.camera.x) * f.camera.k + mid.x,
           y: (world.y - f.camera.y) * f.camera.k + mid.y,
         };
+        if(traceRaster&&place){
+          const foreignLabels=[...f.labels].filter(([item,box])=>item.id!==id&&Math.hypot(Math.max(box.left-place.x,0,place.x-box.right),Math.max(box.top-place.y,0,place.y-box.bottom))<place.size/2-1).map(([item])=>item.id);
+          const foreignFigures=f.figures.filter(box=>Math.hypot(Math.max(box.left-place.x,0,place.x-box.right),Math.max(box.top-place.y,0,place.y-box.bottom))<place.size/2-1).length;
+          const foreignSymbols=scene.institutions.filter(n=>n.id!==id&&n.symbol&&gap(n,place)<(n.size+place.size)/2).map(n=>n.id);
+          const mark=paint.marks.get([place.x,place.y].map(n=>n.toFixed(3)).join());
+          rasters[id].push({label,member,place:{x:place.x,y:place.y,size:place.size,symbol:place.symbol,name:place.name},raster:raster?.proof,foreignLabels,foreignFigures,foreignSymbols,mark});
+        }
         const stable =
           !f.active &&
           f.morph === 0 &&
@@ -322,6 +333,7 @@ async function open({ width, height, count }: Survey) {
         [90, 65],
         [-90, 65],
         [90, -65],
+        ...(traceRaster ? [[width/2-35,0],[-width/2+35,0],[0,height/2-50],[0,-height/2+50],[width/2-35,height/2-50],[width/2-35,-height/2+50]] as [number,number][] : []),
       ]) {
         if (success) break;
         for (let i = 0; i < 12; i++) {
@@ -348,10 +360,11 @@ async function open({ width, height, count }: Survey) {
       }
       if (success) passes.push(id);
     }
-    return { graphCount: full.institutions.length, passes, poses };
+    return { graphCount: full.institutions.length, passes, poses, rasters };
   }
 
   return {
+    ownRaster(ids: string[]) {const {graphCount,passes,rasters}=namedClosest(ids,true);return {graphCount,passes,rasters};},
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
     some: ({ every, parts, part }: Part) =>

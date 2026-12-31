@@ -730,3 +730,10 @@ test("Exakte Mitte jedes tatsächlich gemalten Sterns im ganzen Himmel", async (
   expect(found.missing).toEqual([]);
   expect(found.wrong).toEqual([]);
 });
+
+test("BW actual diagonal self-label raster on two synthetic identities", async ({page}) => {
+  const ids=["gemeinde-malsch-rhein-neckar-kreis","gemeinde-ottenhoefen-im-schwarzwald"];
+  const result=await page.evaluate(async({size,ids})=>(await window.openMap(size)).ownRaster(ids),{size:{...screen(page),count:2624},ids});
+  console.log("OWN_RASTER",JSON.stringify(result));
+  expect(result.graphCount).toBe(2624);
+});
