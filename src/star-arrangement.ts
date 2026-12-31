@@ -14,7 +14,12 @@ export type Arrangement = Readonly<{
     sort: Sort;
     above: boolean;
     members: readonly string[];
-    heading: Readonly<{ text: string; at: Point }>;
+    heading: Readonly<{
+      text: string;
+      at: Point;
+      hidden?: true;
+      leader?: Point;
+    }>;
   }>[];
   opens: ReadonlyMap<string, Readonly<{ sign: number; name: number }>>;
 }>;
@@ -373,6 +378,7 @@ export function arrange(
       if (low <= high) top = Math.max(low, Math.min(high, top));
     }
   }
+  const visibleCaptions: (Rect | undefined)[] = [...captions];
   for (let i = 0; i < clouds.length; i++) {
     const cloud = clouds[i];
     const { heading } = cloud;
@@ -383,18 +389,63 @@ export function arrange(
       top: cloud.above ? 2 - top : bottomFocus,
       bottom: cloud.above ? -topFocus : height - top - hintHeight - 2,
     };
-    const point = cloudCaption(
-      cloud.members.map((id) => at.get(id)!),
-      clouds.flatMap((other) =>
-        other === cloud ? [] : other.members.map((id) => at.get(id)!),
-      ),
-      [...fixed, ...captions.filter((_, index) => index !== i)],
-      half,
-      board,
-      heading.at,
+    const ownStars = cloud.members.map((id) => at.get(id)!);
+    const otherStars = clouds.flatMap((other) =>
+      other === cloud ? [] : other.members.map((id) => at.get(id)!),
     );
-    captions[i] = captionBox(heading.text, point);
-    clouds[i] = { ...cloud, heading: { ...heading, at: point } };
+    const focusHalf = Math.max(
+      focus + 5,
+      focusId ? measure.block(focusId).width / 2 : focus + 24,
+    );
+    const reserved = [
+      ...fixed,
+      ...visibleCaptions.filter(
+        (box, index): box is Rect => index !== i && box !== undefined,
+      ),
+      {
+        left: -focusHalf,
+        right: focusHalf,
+        top: -topFocus,
+        bottom: bottomFocus,
+      },
+    ];
+    const here = (space: Rect, guide = false) =>
+      cloudCaption(
+        ownStars,
+        otherStars,
+        reserved,
+        half,
+        space,
+        heading.at,
+        guide,
+      );
+    // Edge sectors may have their nearest room beside the focus. If all
+    // nearby free positions would be ambiguous, point back to an own star.
+    const wider = {
+      ...board,
+      top: cloud.above ? board.top : -topFocus,
+      bottom: cloud.above
+        ? Math.min(bottomFocus, height - top - hintHeight - 2)
+        : board.bottom,
+    };
+    const nearby = here(board) ?? here(wider);
+    const point = nearby ?? here(wider, true);
+    const leader =
+      point && !nearby
+        ? ownStars.reduce((a, b) =>
+            Math.hypot(point.x - a.x, point.y - a.y) <
+            Math.hypot(point.x - b.x, point.y - b.y)
+              ? a
+              : b,
+          )
+        : undefined;
+    visibleCaptions[i] = point && captionBox(heading.text, point);
+    clouds[i] = {
+      ...cloud,
+      heading: point
+        ? { ...heading, at: point, ...(leader && { leader }) }
+        : { ...heading, hidden: true },
+    };
   }
   const opens = new Map<string, { sign: number; name: number }>();
   for (const a of all) {

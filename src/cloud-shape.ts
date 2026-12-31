@@ -205,7 +205,7 @@ export function shapeClouds(
 }
 
 /** Put a caption beside its own stars, where it clears every painted mark.
- * Existing captions are free positions and remain available if a group is tight. */
+ * A caption that cannot be attached unambiguously is omitted in this view. */
 export function cloudCaption(
   stars: readonly Point[],
   other: readonly Point[],
@@ -213,7 +213,8 @@ export function cloudCaption(
   half: number,
   board: Rect,
   original: Point,
-): Point {
+  guide = false,
+): Point | undefined {
   const middle = stars.reduce(
     ({ x, y }, p) => ({ x: x + p.x / stars.length, y: y + p.y / stars.length }),
     { x: 0, y: 0 },
@@ -226,33 +227,46 @@ export function cloudCaption(
       Math.max(0, Math.abs(point.x - star.x) - half),
       Math.max(0, Math.abs(point.y - star.y) - radius),
     );
-  let best = original;
+  let best: Point | undefined;
   let cost = Infinity;
-  for (let y = board.top + radius; y <= board.bottom - radius; y += 7)
-    for (let x = board.left + half; x <= board.right - half; x += 9) {
-      const point = { x, y };
-      const box = {
-        left: x - half,
-        right: x + half,
-        top: y - radius,
-        bottom: y + radius,
-      };
-      const fromMiddle = Math.hypot(x - middle.x, y - middle.y);
-      if (fromMiddle * 0.22 >= cost || blocked.some((b) => overlaps(box, b)))
-        continue;
-      if (
-        ownCores.some((core) => overlaps(box, core)) ||
-        otherCores.some((core) => overlaps(box, core))
-      )
-        continue;
-      const own = Math.min(...stars.map((star) => distance(point, star)));
-      const foreign = Math.min(...other.map((star) => distance(point, star)));
-      const score =
-        fromMiddle * 0.22 + own + Math.max(0, own + 8 - foreign) * 2;
-      if (score >= cost) continue;
-      best = point;
-      cost = score;
-    }
+  const tryPoint = (point: Point) => {
+    const { x, y } = point;
+    const box = {
+      left: x - half,
+      right: x + half,
+      top: y - radius,
+      bottom: y + radius,
+    };
+    const fromMiddle = Math.hypot(x - middle.x, y - middle.y);
+    if (
+      fromMiddle * 0.22 >= cost ||
+      box.left < board.left ||
+      box.right > board.right ||
+      box.top < board.top ||
+      box.bottom > board.bottom ||
+      blocked.some((b) => overlaps(box, b)) ||
+      ownCores.some((core) => overlaps(box, core)) ||
+      otherCores.some((core) => overlaps(box, core))
+    )
+      return;
+    const toCenter = (star: Point) => Math.hypot(star.x - x, star.y - y);
+    const ownCenter = Math.min(...stars.map(toCenter));
+    const foreignCenter = Math.min(...other.map(toCenter));
+    const own = Math.min(...stars.map((star) => distance(point, star)));
+    if (guide ? ownCenter > 72 : ownCenter > foreignCenter || own > 24) return;
+    const score =
+      fromMiddle * 0.22 +
+      own +
+      ownCenter * 0.35 +
+      Math.max(0, ownCenter - foreignCenter);
+    if (score >= cost) return;
+    best = point;
+    cost = score;
+  };
+  tryPoint(original);
+  for (let y = board.top + radius; y <= board.bottom - radius; y += 5)
+    for (let x = board.left + half; x <= board.right - half; x += 6)
+      tryPoint({ x, y });
   return best;
 }
 

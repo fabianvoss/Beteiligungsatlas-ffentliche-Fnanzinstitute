@@ -90,6 +90,23 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   expect(returned.focus).toBe(focusId);
   expect(returned.camera).toEqual(closeup.camera);
   expect(returned.points.find((p) => p.id === star.id)).toEqual(near);
+  // The larger desktop board used to open VBG as a crowded ordinary ring.
+  await choose(page, "VBG");
+  const vbg = await snapshot();
+  const vbgLines = recordedLines(atlas.graph).filter(
+    (line) => line.source === "vbg" || line.target === "vbg",
+  );
+  expect(vbg.focus).toBe("vbg");
+  expect(vbg.cloud).toBe(true);
+  expect(vbg.points.some((p) => !p.symbol)).toBe(true);
+  expect(vbg.strokes).toBe(vbgLines.length);
+  expect(vbg.points.map((p) => p.id).sort()).toEqual(
+    [...new Set(vbgLines.flatMap((line) => [line.source, line.target]))].sort(),
+  );
+  for (const p of vbg.points) {
+    expect(p.painted, p.id).toBe(true);
+    expect(p.hit, p.id).toEqual({ institution: p.id });
+  }
   await choose(page, "Sparkasse Saarbrücken");
   const ordinary = await snapshot();
   expect(ordinary.focus).toBe("sparkasse-saarbruecken");

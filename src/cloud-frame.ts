@@ -107,6 +107,9 @@ export function sameCloudFrame(a: Frame, b: Frame) {
               box(x, y) &&
               x.text === y.text &&
               x.color === y.color &&
+              (x.leader && y.leader
+                ? point(x.leader, y.leader)
+                : x.leader === y.leader) &&
               same(x.alpha, y.alpha),
           ),
     open: list(

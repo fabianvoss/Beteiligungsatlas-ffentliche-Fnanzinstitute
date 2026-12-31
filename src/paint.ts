@@ -46,6 +46,8 @@ const figureColors = Object.fromEntries(
   ]),
 );
 
+const minimumArrowLength = 70;
+
 /**
  * The head of an arrow that ends so many pixels before `to`, and before the
  * name there.
@@ -56,7 +58,7 @@ function arrow(
   to: Point,
   clearance: number,
   name?: Rect,
-  least = 70,
+  least = minimumArrowLength,
 ) {
   const d = Math.hypot(to.x - from.x, to.y - from.y);
   if (d < least) return;
@@ -285,8 +287,30 @@ export class Painter {
     }
     for (const heading of headings ?? []) {
       const { x, y } = center(heading);
+      const color = heading.color ?? "#c5d0ed";
+      if (heading.leader) {
+        const { x: toX, y: toY } = heading.leader;
+        const dx = toX - x;
+        const dy = toY - y;
+        const length = Math.hypot(dx, dy);
+        const start = Math.min(
+          (heading.right - x + 2) / Math.abs(dx),
+          9 / Math.abs(dy),
+        );
+        if (start * length + 5 < length) {
+          ctx.globalAlpha = heading.alpha * 0.55;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x + dx * start, y + dy * start);
+          ctx.lineTo(toX - (4 * dx) / length, toY - (4 * dy) / length);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
       ctx.globalAlpha = heading.alpha;
-      write(heading.text, x, y, heading.color ?? "#c5d0ed");
+      write(heading.text, x, y, color);
     }
     if (headings?.length) ctx.globalAlpha = 1;
   }
@@ -453,6 +477,12 @@ export class Painter {
       selection.way ? wayStrokeWidth : 1.2,
       morph,
     );
+    // In a cloud overview, neighboring heads at the focus would overprint
+    // each other. Their strokes all remain visible, and close views show
+    // the head of every individual relationship again.
+    const overview = active?.clouds && camera.k / active.k0 < 1.7;
+    const shownHeads: number[] = [];
+    const headSpace = Math.cos(0.3);
     for (const line of selection.lines) {
       const [from, to] = ends(line, frame);
       if (!visible(from, to, screen)) continue;
@@ -491,6 +521,17 @@ export class Painter {
       ctx.stroke();
       ctx.setLineDash([]);
       if (active && morph > 0.5) {
+        if (
+          overview &&
+          line.target === selection.id &&
+          line.source !== selection.id &&
+          Math.hypot(from.x - to.x, from.y - to.y) >= minimumArrowLength
+        ) {
+          const angle = Math.atan2(from.y - to.y, from.x - to.x);
+          if (shownHeads.some((shown) => Math.cos(shown - angle) > headSpace))
+            continue;
+          shownHeads.push(angle);
+        }
         const head = new Path2D();
         arrow(
           head,

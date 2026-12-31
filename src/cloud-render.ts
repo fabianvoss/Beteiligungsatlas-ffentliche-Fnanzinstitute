@@ -11,6 +11,7 @@ import { halfSymbol } from "./sizes.ts";
 import type { Arrangement } from "./star-arrangement.ts";
 
 type HeadingPlan = {
+  leader?: Point;
   at: Point;
   text: string;
   half: number;
@@ -71,7 +72,8 @@ export function cloudHeadings(
         (selection.figures.get(id) ?? []).flatMap(rowsOf),
       ),
     }));
-    plans = clouds.clouds.map(({ heading: { text, at }, members }) => {
+    const visible = clouds.clouds.filter(({ heading }) => !heading.hidden);
+    plans = visible.map(({ heading: { text, at, leader }, members }) => {
       const half = measure.row({ text }) / 2 + 2;
       const room = { left: -half, right: half, top: -7, bottom: 7 };
       let until = Math.max(...members.map((id) => clouds.opens.get(id)!.name));
@@ -101,11 +103,11 @@ export function cloudHeadings(
           until = Math.min(until, opens.name);
       }
       const color = categories[institutions.get(members[0])!.kind].color;
-      return { text, at, half, until, color };
+      return { text, at, half, until, color, leader };
     });
     planCache.set(clouds, plans);
   }
-  return plans.flatMap(({ text, at, half, until, color }) => {
+  return plans.flatMap(({ text, at, half, until, color, leader }) => {
     const alpha =
       smooth((morph - 0.65) / 0.35) * (1 - smooth((z / until - 0.8) / 0.2));
     if (alpha <= 0.01) return [];
@@ -115,6 +117,9 @@ export function cloudHeadings(
       {
         text,
         color,
+        ...(leader && {
+          leader: { x: focus.x + leader.x * z, y: focus.y + leader.y * z },
+        }),
         alpha,
         left: x - half,
         right: x + half,

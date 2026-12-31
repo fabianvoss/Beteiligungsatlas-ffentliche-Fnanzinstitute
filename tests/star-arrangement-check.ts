@@ -35,12 +35,14 @@ export function check(list: readonly CloudMember[], s: Screen, m: Measure) {
     }
     return square(p, 3);
   });
-  const headings = a.clouds.map(({ heading: { text, at } }) => ({
-    left: at.x - m.row({ text }) / 2,
-    right: at.x + m.row({ text }) / 2,
-    top: at.y - 7,
-    bottom: at.y + 7,
-  }));
+  const headings = a.clouds
+    .filter(({ heading }) => !heading.hidden)
+    .map(({ heading: { text, at } }) => ({
+      left: at.x - m.row({ text }) / 2,
+      right: at.x + m.row({ text }) / 2,
+      top: at.y - 7,
+      bottom: at.y + 7,
+    }));
   const all = [...boxes, ...headings];
   for (let i = 0; i < all.length; i++) {
     const b = all[i];

@@ -44,6 +44,30 @@ test("Dichte Gruppen sind vollständig, nach Seite und Art getrennt und unabhän
   assert.equal(a.opens.get("zv-b")?.name, 1);
   assert.equal(a.opens.get("sparkasse-0")?.name, 1);
   for (const cloud of a.clouds) {
+    if (cloud.heading.hidden) continue;
+    if (cloud.heading.leader) {
+      assert.ok(
+        cloud.members.some((id) => a.at.get(id) === cloud.heading.leader),
+      );
+      continue;
+    }
+    const byCloud = (ids: readonly string[]) =>
+      Math.min(
+        ...ids.map((id) => {
+          const p = a.at.get(id)!;
+          return Math.hypot(p.x - cloud.heading.at.x, p.y - cloud.heading.at.y);
+        }),
+      );
+    assert.ok(
+      byCloud(cloud.members) <=
+        byCloud(
+          a.clouds
+            .filter((other) => other !== cloud)
+            .flatMap((other) => other.members),
+        ),
+    );
+  }
+  for (const cloud of a.clouds) {
     const group = members.filter((m) => cloud.members.includes(m.id));
     assert.ok(
       group.every((m) => m.sort === cloud.sort && m.owner === cloud.above),
@@ -173,5 +197,27 @@ test("In der dichtesten Handyansicht bleiben auch die großen Gruppen aufgefäch
       ),
       sort + " bildet keine Sternreihen",
     );
+  }
+});
+
+test("In VBG Vermögen bleiben die Gruppenzahlen auch auf engem Mobilraum zugeordnet", () => {
+  const id = "vbg";
+  const own = viewLines(atlas.assetsNet(id, [])).filter(
+    (line) => line.source === id || line.target === id,
+  );
+  const list = withRows(membersOf(atlas.graph, id, own), id, own);
+  const plan = arrange(
+    list,
+    { ...screen, height: 665 },
+    letters(atlas.graph).measure,
+    id,
+  );
+  assert.ok(plan.clouds.length > 1);
+  for (const { heading, members } of plan.clouds) {
+    assert.ok(!heading.hidden, heading.text);
+    if (heading.leader)
+      assert.ok(
+        members.some((member) => plan.at.get(member) === heading.leader),
+      );
   }
 });
