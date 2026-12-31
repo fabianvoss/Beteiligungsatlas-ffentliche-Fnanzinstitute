@@ -137,6 +137,15 @@ test("Rechtliche Gesamtquote wird neben, nicht im Vermögensnetz dargestellt", a
   await renderAtlas(page, separate, {
     associationEndpoints: "acyclic",
     nonDivisibleAttributed: ["V-T"],
+    influenceAttributions: [
+      {
+        id: "V-T",
+        kind: "statutory-voting",
+        evidence: [
+          { source: "register", location: "Tabelle 1 · bestätigte Zuordnung" },
+        ],
+      },
+    ],
   });
   const search = page.getByRole("searchbox");
   await search.fill("T");
