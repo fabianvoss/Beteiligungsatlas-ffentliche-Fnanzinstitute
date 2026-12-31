@@ -73,7 +73,7 @@
       "id": "svrp-satzung",
       "title": "Satzung des Sparkassenverbandes Rheinland-Pfalz",
       "publisher": "Sparkassenverband Rheinland-Pfalz",
-      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/dateien/200101_Satzung_SVRP_von_2019.pdf",
+      "url": "https://www.sv-rlp.de/fileadmin/SV-RLP/Home/Dateien/Verband/Verbandstruktur/200101-satzung-svrp-von-2019.pdf",
       "version": "2019-12-17",
       "published": null,
       "retrieved": "2026-12-21",
@@ -674,7 +674,7 @@
           "extract": "Sparkassenverband Rheinland-Pfalz"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "context": [],
       "aliases": [],
       "form": {
@@ -1043,6 +1043,27 @@
             "source": "svrp-ksk-kusel-2025",
             "location": "Lagebericht · S. 28 · 1. Grundlagen",
             "extract": "Sie ist Mitglied des Sparkassenverbands Rheinland-Pfalz (SVRP), Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalParticipation": {
+        "value": true,
+        "evidence": [
+          {
+            "source": "svrp-satzung",
+            "location": "§ 6 Abs. 2",
+            "extract": "Die Mitgliedssparkassen sind am Stammkapital mit Einzelanteilen beteiligt."
+          }
+        ]
+      },
+      "quote": {
+        "value": 286,
+        "evidence": [
+          {
+            "source": "svrp-ksk-kusel-2025",
+            "location": "Anhang, S. 11 (PDF-S. 15)",
+            "extract": "Name, Sitz · Höhe des Kapitalanteils % […] Sparkassenverband Rheinland-Pfalz, Mainz · 2,86",
             "asOf": "2025-12-31"
           }
         ]
