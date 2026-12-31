@@ -1,0 +1,152 @@
+# Temporary native #191 classification only. Never merge or publish.
+name: Atlas 191 automatic release classification
+on:
+  push:
+    branches: [dot/191-release-control]
+permissions:
+  contents: read
+jobs:
+  classify:
+    if: github.ref == 'refs/heads/dot/191-release-control'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [baseline, current]
+        engine: [Mobil, iPhone]
+    env:
+      CHECKPOINT: 437973e6466aa79c09407e01759277edd3b5f452
+      TREE: 0c39907b5508a67f0e8342409e321a3279083a77
+      BASE: b48df275e5a5b84ff09443a38f07497afc43ef69
+      SOURCE: ${{ matrix.source }}
+      ENGINE: ${{ matrix.engine }}
+      DATA_REF: ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+      GRAPH: 0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact candidate with baseline or current source
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas191-release"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          diff <(git diff --name-only "$CHECKPOINT" HEAD | sort) <(printf '%s\n' .github/workflows/temporary-191-release-control.yml tests/temporary-191-transition.spec.ts tests/temporary-191-transition.ts | sort)
+          git diff --exit-code "$BASE" "$CHECKPOINT" -- tests/release.spec.ts tests/map.ts tests/controls.ts playwright.config.ts
+          git fetch origin "$DATA_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$DATA_REF"
+          git restore --source="$DATA_REF" --staged --worktree -- data
+          ref="$CHECKPOINT"
+          if test "$SOURCE" = baseline; then
+            ref="$BASE"
+            git restore --source="$BASE" --staged --worktree -- src
+          fi
+          git show "$ref:src/model.ts" > "$out/source-model.ts"
+          git show "$DATA_REF:src/model.ts" > "$out/stock-model.ts"
+          test "$(git hash-object "$out/stock-model.ts")" = 83823ed2bf9e38889e9db4712506ecc5573d515e
+          if test "$SOURCE" = baseline; then
+            test "$(git hash-object "$out/source-model.ts")" = d125a925d775c8d342a1a8e81ab1d08e19f217a2
+          else
+            test "$(git hash-object "$out/source-model.ts")" = 10855ccdfdca16e135f762b89a722cee9f79f80c
+          fi
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2], marker = "export const date =";
+          function split(path) {
+            const parts=readFileSync(path,"utf8").split(marker);
+            assert.equal(parts.length,2);
+            return [parts[0],marker+parts[1]];
+          }
+          const [prefix,suffix]=split(out+"/source-model.ts");
+          const [stockPrefix,stockSuffix]=split(out+"/stock-model.ts");
+          assert.equal(readFileSync("src/model.ts","utf8"),prefix+suffix);
+          if(process.env.SOURCE==="current") assert.equal(suffix,stockSuffix);
+          // Source-specific suffix, immutable candidate activation only.
+          writeFileSync("src/model.ts",stockPrefix+suffix);
+          JS
+          model="$(git hash-object src/model.ts)"
+          if test "$SOURCE" = current; then test "$model" = 83823ed2bf9e38889e9db4712506ecc5573d515e; fi
+          git show "$DATA_REF:tests/fullstock-diagnostic-manifest.txt" > "$out/manifest.txt"
+          test "$(git hash-object "$out/manifest.txt")" = 456e822250b076a11f66d987f94fef8b8e3c7d66
+          verify() {
+            git diff --exit-code "$DATA_REF" -- data
+            diff <(git ls-tree -r --name-only "$DATA_REF" -- data | sort) <(git ls-files -- data | sort)
+            while read -r sha path; do test "$(git hash-object "$path")" = "$sha"; done < "$out/manifest.txt"
+            test "$(wc -l < "$out/manifest.txt")" = 47
+            git diff --exit-code "$ref" -- src ':(exclude)src/model.ts'
+            git diff --exit-code HEAD -- tests docs package.json pnpm-lock.yaml playwright.config.ts build.ts
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            test "$(git hash-object src/model.ts)" = "$model"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $SOURCE $actual"
+            test "$actual" = "2197/3350 $GRAPH"
+          }
+          echo "SOURCE=$ref DATA_REF=$DATA_REF DATA_TREE=$(git rev-parse "$DATA_REF:data") MODEL=$model"
+          verify
+          pnpm build
+          sha256sum dist/index.html > "$out/dist.sha256"
+          if test "$ENGINE" = iPhone; then export WEBKIT=1; fi
+          if test "$SOURCE" = baseline; then
+            file=tests/release.spec.ts
+            title='Halb herausgezoomt und anderswo heran: gelöst, und was unter dem Finger liegt, bleibt dort'
+            pattern="Fokus $title"
+          else
+            file=tests/temporary-191-transition.spec.ts
+            title='Helaba: tatsächliches Lösen und sichtbare Sterne im Übergang'
+            pattern="$title"
+          fi
+          export TITLE="$title" PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_EXPECT_STOCK="$GRAPH" ATLAS_REQUIRE_FULL_STOCK=1
+          set +e
+          pnpm exec playwright test "$file" --project="$ENGINE" --grep "$pattern" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync} from "node:fs";
+          const out=process.argv[2], report=JSON.parse(readFileSync(out+"/results.json","utf8"));
+          const seen=[];
+          function visit(suite) {
+            for(const spec of suite.specs??[]) for(const t of spec.tests)
+              seen.push({title:spec.title,project:t.projectName,status:t.status,expected:t.expectedStatus,attempts:t.results.map(r=>({retry:r.retry,status:r.status,duration:r.duration,error:r.error,attachments:r.attachments?.map(a=>a.name)}))});
+            for(const nested of suite.suites??[]) visit(nested);
+          }
+          for(const suite of report.suites??[]) visit(suite);
+          writeFileSync(out+"/coverage.json",JSON.stringify(seen,null,2));
+          console.log("NATIVE_COVERAGE",JSON.stringify(seen));
+          assert.equal(seen.length,1);
+          const [t]=seen;
+          assert.equal(t.title,process.env.TITLE);
+          assert.equal(t.project,process.env.ENGINE);
+          assert.equal(t.expected,"passed");
+          assert.equal(t.attempts.length,1);
+          assert.equal(t.attempts[0].retry,0);
+          assert.ok(["passed","failed","timedOut"].includes(t.attempts[0].status));
+          assert.equal(report.errors?.length??0,0);
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas191-release-${{ matrix.source }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/atlas191-release/
+          if-no-files-found: warn
