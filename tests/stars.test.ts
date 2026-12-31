@@ -5,6 +5,8 @@ import { direction, separate, sky } from "../src/sky.ts";
 import { hubDegree, symbolFrom, symbolFull } from "../src/sizes.ts";
 import { byWeight, growing } from "../src/stars.ts";
 import { stressGraph } from "./graphs.ts";
+import { spots } from "../src/closeup.ts";
+import { square, overlaps } from "../src/point.ts";
 
 const seat = (id: string) => direction(atlas.landsOf(id));
 /** From the whole sky to as close as one gets. */
@@ -81,6 +83,42 @@ for (const [stock, net] of [
         return all.reduce((sum, s) => sum + s.size, 0) / all.length;
       };
       grow(1.8);
+      if (mean(true)<=10){
+        const initial=stars.map(s=>({...s}));
+        const lowIds=initial.filter(s=>s.degree>=hubDegree&&s.size<10).map(s=>s.id);
+        const minGap=Math.min(...initial.map((s,i)=>Math.min(...initial.slice(i+1).map(t=>Math.hypot(s.x-t.x,s.y-t.y)))));
+        const roomyFit=Math.max(fit,200/(minGap*1.7));
+        const spacious=byWeight(separate(positions),(id)=>neighbors.get(id)!.size);
+        const roomy=growing(spacious,{fit:roomyFit,small,end:zooms.at(-1)!,name:()=>({width:80,height:30}),home:()=>2});
+        const low=1.05**Math.floor(Math.log(1.8)/Math.log(1.05)),high=low*1.05;
+        const frames=[low,high].map(z=>{
+          grow(z);roomy(z);
+          const ranked=stars.map(s=>({...s,point:{x:s.x*fit*z,y:s.y*fit*z}}));
+          const hubs=ranked.filter(s=>s.degree>=hubDegree);
+          const ideal=new Map(spacious.map(s=>[s.id,s.size]));
+          const labelRect=(s:typeof ranked[number],side:number,radius:number)=>{
+            const [left,top]=spots(s.point,radius,80,30)[side];return {left,top,right:left+80,bottom:top+30};
+          };
+          return {z,witness:lowIds.map(id=>{
+            const s=ranked.find(s=>s.id===id)!,target=ideal.get(id)!,radius=target/2;
+            const higher=ranked.slice(0,ranked.indexOf(s));
+            const symbolBlock=higher.filter(t=>Math.hypot(s.point.x-t.point.x,s.point.y-t.point.y)<radius+Math.max(t.size/2,4)+1).map(t=>t.id);
+            const slots=Array.from({length:8},(_,side)=>{
+              const rect=labelRect(s,side,Math.max(5,radius));
+              return hubs.filter(t=>t.id!==id&&(overlaps(rect,square(t.point,Math.max(5,t.size/2)))||t.side!==undefined&&overlaps(rect,labelRect(t,t.side,Math.max(5,t.size/2))))).map(t=>t.id);
+            });
+            return {id,sized:s.size,target,symbolBlock,slotBlock:slots.map(x=>x.length)};
+          })};
+        });
+        const pairs=lowIds.map((id,i)=>{
+          const a=frames[0].witness[i],b=frames[1].witness[i];
+          return {id,a,b,blocked:!!(a.symbolBlock.length||b.symbolBlock.length)||a.slotBlock.every((n,j)=>n||b.slotBlock[j])};
+        });
+        roomy(1.8); grow(1.8);
+        const sizes=new Map(spacious.map(s=>[s.id,s.size]));
+        const roomyHubs=spacious.filter(s=>s.degree>=hubDegree);
+        console.log("GEOM_CROWD_FULL",JSON.stringify({stock,format,meanHub:mean(true),meanLower:mean(false),minGap,roomyFit,low:lowIds.length,physicalBlocked:pairs.filter(p=>p.blocked).length,unproven:pairs.filter(p=>!p.blocked),roomyMean:roomyHubs.reduce((s,n)=>s+n.size,0)/roomyHubs.length,recovered:lowIds.filter(id=>sizes.get(id)!>=10).length,examples:pairs.slice(0,5)}));
+      }
       assert.ok(mean(true) > 10);
       assert.ok(mean(false) < 1);
     });

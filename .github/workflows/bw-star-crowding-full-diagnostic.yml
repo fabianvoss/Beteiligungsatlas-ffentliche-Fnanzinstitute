@@ -1,0 +1,24 @@
+name: BW isolated synthetic star crowding diagnostics
+on:
+  push:
+    branches: [dot/bw-star-crowding-full-diagnostic]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: |
+          test "$(git rev-parse HEAD^)" = "b056202c565f11ebb4eb874c3788c46fcf301256"
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          node --test --test-name-pattern='Sterne wachsen stufenlos, Knotenpunkte zuerst: 3149 Institutionen, hoch' tests/stars.test.ts
