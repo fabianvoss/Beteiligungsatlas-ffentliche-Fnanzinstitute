@@ -50,6 +50,26 @@ test("release point requires measured offscreen state or painted exact identity,
     false,
   );
   assert.equal(releasePointState(undefined, "x"), "invalid");
+  // In normal motion paint step is frame delta, not the quiet state.
+  const normal = { ...point, step: 0.25, rested: true };
+  assert.equal(releasePointState(normal, "x", true), "ready");
+  assert.equal(releasePointState(normal, "x"), "invalid");
+  assert.equal(
+    releasePointState({ ...normal, rested: false }, "x", true),
+    "invalid",
+  );
+  assert.equal(
+    releasePointState({ ...normal, rested: undefined }, "x", true),
+    "invalid",
+  );
+  assert.equal(
+    releasePointState({ ...normal, step: NaN }, "x", true),
+    "invalid",
+  );
+  assert.equal(
+    releasePointState({ ...normal, exact: "y" }, "x", true),
+    "invalid",
+  );
   const unnamed = {
     ...point,
     name: undefined,

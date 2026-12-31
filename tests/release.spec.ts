@@ -244,19 +244,27 @@ async function gestureOnMap(page: Page, at: Point) {
 }
 
 /** Where the star of the selection stands. Never zoom at the default center. */
-async function selection(page: Page, source: string, fullSky = false) {
+async function selection(
+  page: Page,
+  source: string,
+  fullSky = false,
+  normalMotion = false,
+) {
   const at = (await places(page)).get(source);
   if (at) return at;
   if (!process.env.ATLAS_URL) {
     const id = institutionId(atlas, source);
     const evidence = () => page.evaluate((id) => window.releasePoint(id), id);
-    await expect.poll(async () => (await evidence())?.step).toBe(1);
+    if (normalMotion)
+      await expect.poll(async () => (await evidence())?.rested).toBe(true);
+    else await expect.poll(async () => (await evidence())?.step).toBe(1);
     const point = await evidence();
-    const ready = releasePointState(point, id);
+    const ready = releasePointState(point, id, normalMotion);
     await test.info().attach("release-visible-star", {
       body: JSON.stringify({
         raw: "Missing release point: " + source,
         fullSky,
+        normalMotion,
         id,
         point,
         ready,
@@ -577,7 +585,7 @@ test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   await way.open(page);
   await steps(page, "out", 9);
   await isLeft(page);
-  const place = await selection(page, way.source());
+  const place = await selection(page, way.source(), false, true);
   // One step follows the other while the net still comes out of the sky.
   await freeze(page);
   for (let i = 0; i < 8; i++) {

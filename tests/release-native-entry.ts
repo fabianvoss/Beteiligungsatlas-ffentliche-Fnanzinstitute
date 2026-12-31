@@ -76,6 +76,10 @@ Painter.prototype.paint = function (frame, step) {
       screen: { width, height, foot },
       k: frame.camera.k,
       step,
+      rested:
+        (picture as unknown as { quiet: boolean; last: typeof frame }).quiet &&
+        (picture as unknown as { quiet: boolean; last: typeof frame }).last ===
+          frame,
       kind: frame.institutions.get(id)!.kind,
       tiles: item
         ? (marks.get([x, y].map((n) => n.toFixed(3)).join()) ?? [])
