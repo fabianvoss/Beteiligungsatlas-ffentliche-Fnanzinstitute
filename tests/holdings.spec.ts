@@ -468,12 +468,10 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     expect(holderLines).toHaveLength(1);
     const line = holderLines[0];
     const evidence = actual.evidence.lines.find((l) => l.id === line.id);
-    await test
-      .info()
-      .attach("actual-holder-stroke-vs-pixel-proxy", {
-        body: JSON.stringify({ holderDash, line, evidence }),
-        contentType: "application/json",
-      });
+    await test.info().attach("actual-holder-stroke-vs-pixel-proxy", {
+      body: JSON.stringify({ holderDash, line, evidence }),
+      contentType: "application/json",
+    });
     expect(line.name).toBe(
       "Lüneburgische Landschaft → Brandkasse Hannover · Trägerschaft",
     );
