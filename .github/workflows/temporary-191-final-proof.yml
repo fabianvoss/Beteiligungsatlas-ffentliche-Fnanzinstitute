@@ -1,0 +1,247 @@
+# Temporary native proof for #191: never merge or publish.
+name: Atlas 191 remaining native proof
+on:
+  push:
+    branches: [dot/191-final-native-proof]
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/191-final-native-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: [candidate]
+        engine: [chromium, iphone]
+    env:
+      CHECKPOINT: 437973e6466aa79c09407e01759277edd3b5f452
+      TREE: 0c39907b5508a67f0e8342409e321a3279083a77
+      STOCK: ${{ matrix.stock }}
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact full candidate VMU and automatic-release observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas191-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD)" = .github/workflows/temporary-191-final-proof.yml
+          test "$(git hash-object src/model.ts)" = 10855ccdfdca16e135f762b89a722cee9f79f80c
+
+          # Existing immutable public research refs only. No commit/upload of
+          # data, no production or test edits. All changes are runner-local.
+          case "$STOCK" in
+            published)
+              DATA_REF="$CHECKPOINT"
+              expected=8f0e7c7705ed049a869fa9f0d74e1195040d633218a1d169c2e2de844bc0f1d4
+              counts=1093/1402
+              model_sha=10855ccdfdca16e135f762b89a722cee9f79f80c
+              ;;
+            candidate)
+              DATA_REF=ec99cf9f9a9f80bc35bf6a6f8681275d14517560
+              expected=0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe
+              counts=2197/3350
+              model_sha=83823ed2bf9e38889e9db4712506ecc5573d515e
+              ;;
+            insurer)
+              DATA_REF=3d70ad6fc6a36c0d6090c9e156b0cf6d42e78f93
+              expected=b42351ce2d4d43a90fd82898eac77abefb5518cc1e592e09f83e6e83fe5ccaec
+              counts=2129/3215
+              model_sha=2da31135ecf6da811305b4d138e4e91b86b020a1
+              ;;
+            *) exit 2 ;;
+          esac
+          git show "$CHECKPOINT:src/model.ts" > "$out/current-model.ts"
+          if test "$STOCK" != published; then
+            git fetch --depth=1 origin "$DATA_REF"
+            test "$(git rev-parse FETCH_HEAD)" = "$DATA_REF"
+            git restore --source="$DATA_REF" --staged --worktree -- data
+          fi
+          git show "$DATA_REF:src/model.ts" > "$out/stock-model.ts"
+          test "$(git hash-object "$out/stock-model.ts")" = "$model_sha"
+          # The historical activation prefix is immutable; retain the exact
+          # current suffix (including the current word-break helper).
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const split = path => {
+            const full = readFileSync(path, "utf8");
+            const marker = "export const date =";
+            const parts = full.split(marker);
+            assert.equal(parts.length, 2);
+            return [parts[0], marker + parts[1]];
+          };
+          const [currentPrefix, currentSuffix] = split(out + "/current-model.ts");
+          const [stockPrefix, stockSuffix] = split(out + "/stock-model.ts");
+          assert.equal(readFileSync("src/model.ts", "utf8"), currentPrefix + currentSuffix);
+          if (process.env.STOCK === "candidate") assert.equal(stockSuffix, currentSuffix);
+          writeFileSync("src/model.ts", stockPrefix + currentSuffix);
+          JS
+          model="$(git hash-object src/model.ts)"
+          if test "$STOCK" != insurer; then test "$model" = "$model_sha"; fi
+          if test "$STOCK" = candidate; then
+            git show "$DATA_REF:tests/fullstock-diagnostic-manifest.txt" > "$out/data-manifest.txt"
+            test "$(git hash-object "$out/data-manifest.txt")" = 456e822250b076a11f66d987f94fef8b8e3c7d66
+            while read -r sha path; do test "$(git hash-object "$path")" = "$sha"; done < "$out/data-manifest.txt"
+            test "$(wc -l < "$out/data-manifest.txt")" = 47
+          fi
+          verify() {
+            git diff --exit-code "$DATA_REF" -- data
+            diff <(git ls-tree -r --name-only "$DATA_REF" -- data | sort) <(git ls-files -- data | sort)
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            git diff --exit-code "$CHECKPOINT" -- src tests docs package.json pnpm-lock.yaml playwright.config.ts build.ts ':(exclude)src/model.ts'
+            test "$(git hash-object src/model.ts)" = "$model"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$counts $expected"
+          }
+          echo "CHECKPOINT=$CHECKPOINT DATA_REF=$DATA_REF DATA_TREE=$(git rev-parse "$DATA_REF:data") MODEL=$model"
+          verify
+          pnpm build
+          test -s dist/index.html
+          sha256sum dist/index.html > "$out/dist.sha256"
+
+          # Only two remaining native tests; no repeated 27-test gate.
+          pattern='(Netz: influence/vc-mittelrhein|Fokus Halb herausgezoomt und anderswo heran: gelöst, und was unter dem Finger liegt, bleibt dort)$'
+          export ATLAS_REQUIRE_FULL_STOCK=1 ATLAS_EXPECT_STOCK="$expected"
+          args=(--project=Desktop --project=Mobil)
+          if test "$ENGINE" = iphone; then
+            export WEBKIT=1
+            args=(--project=iPhone)
+          fi
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/representative.json"
+          set +e
+          pnpm exec playwright test tests/representative.spec.ts tests/release.spec.ts "${args[@]}" --grep "$pattern" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          export BROWSER_EXIT="$status"
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+
+          # Detect missing or unexpected titles explicitly, as well as skips,
+          # interrupted tests, or absent/extra attempts. Preserve every red.
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const report = JSON.parse(readFileSync(out + "/results.json", "utf8"));
+          const titles = [
+            "Netz: influence/vc-mittelrhein",
+            "Halb herausgezoomt und anderswo heran: gelöst, und was unter dem Finger liegt, bleibt dort",
+          ];
+          const projects = process.env.ENGINE === "iphone" ? ["iPhone"] : ["Desktop", "Mobil"];
+          const expected = projects.flatMap(project => titles.map(title => project + " " + title)).sort();
+          const seen = [];
+          function visit(suite) {
+            for (const spec of suite.specs ?? []) for (const test of spec.tests) {
+              seen.push({
+                title: test.projectName + " " + spec.title,
+                expectedStatus: test.expectedStatus,
+                status: test.status,
+                attempts: test.results.map(result => ({
+                  retry: result.retry, status: result.status, duration: result.duration,
+                  error: result.error, attachments: result.attachments?.map(a => a.name),
+                })),
+              });
+            }
+            for (const nested of suite.suites ?? []) visit(nested);
+          }
+          for (const suite of report.suites ?? []) visit(suite);
+          writeFileSync(out + "/coverage.json", JSON.stringify({ expected, seen, errors: report.errors }, null, 2));
+          console.log("NATIVE_COVERAGE", JSON.stringify(seen.map(({title, attempts}) => ({title, attempts:attempts.map(({retry,status,duration}) => ({retry,status,duration}))}))));
+          assert.deepEqual(seen.map(test => test.title).sort(), expected, "Exact native titles/project count");
+          assert.equal(report.errors?.length ?? 0, 0, "Runner errors");
+          for (const test of seen) {
+            assert.equal(test.expectedStatus, "passed", test.title);
+            assert.equal(test.attempts.length, 1, test.title);
+            assert.equal(test.attempts[0].retry, 0, test.title);
+            assert.ok(["passed","failed","timedOut"].includes(test.attempts[0].status), test.title + ": not executed");
+            if (process.env.BROWSER_EXIT === "0") assert.equal(test.attempts[0].status, "passed", test.title);
+          }
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas191-${{ matrix.stock }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/atlas191-evidence/
+          if-no-files-found: warn
+
+  compare:
+    if: github.ref == 'refs/heads/dot/191-final-native-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [Himmel, Verlassen]
+    env:
+      CHECKPOINT: 437973e6466aa79c09407e01759277edd3b5f452
+      TREE: 0c39907b5508a67f0e8342409e321a3279083a77
+      BASE: b48df275e5a5b84ff09443a38f07497afc43ef69
+      SCENARIO: ${{ matrix.scenario }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Official bounded same-picture comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas191-compare"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/comparison.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD)" = .github/workflows/temporary-191-final-proof.yml
+          test "$(git rev-parse "$BASE")" = "$BASE"
+          git diff --exit-code "$BASE" "$CHECKPOINT" -- data
+          echo "BASE=$BASE HEAD=$CHECKPOINT TREE=$TREE SCENARIO=$SCENARIO"
+          git diff --stat "$BASE" "$CHECKPOINT" -- src
+          # The comparison reports intended names, preserves all non-name
+          # discrepancies, and is bounded to the two relevant scenario groups.
+          set +e
+          pnpm vergleich --namen --base "$BASE" "$SCENARIO" 2>&1 | tee "$out/raw.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          echo "COMPARE_EXIT=$status"
+          grep -E "gegenüber b48df27: [0-9]+ Schritte, [0-9]+ Bilder je Stand" "$out/raw.log"
+          git diff --exit-code "$CHECKPOINT" -- src data tests
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas191-comparison-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/atlas191-compare/
+          if-no-files-found: warn
