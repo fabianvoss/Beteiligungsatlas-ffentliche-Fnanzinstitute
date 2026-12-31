@@ -1,4 +1,5 @@
 const focuses = new Set([
+  "sparkasse-freiburg-noerdlicher-breisgau",
   "zv-sparkasse-eschenbach-neustadt-vohenstrauss",
   "zv-sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
   "zv-sparkasse-kulmbach-kronach",
