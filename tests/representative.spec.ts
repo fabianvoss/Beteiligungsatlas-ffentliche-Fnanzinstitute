@@ -134,6 +134,11 @@ for (const focus of physicalFocuses) {
       type: "historical regression",
       description: "52782925026 / 163376197741",
     });
+    if ("evidence" in measured)
+      await info.attach("physical-way-evidence", {
+        body: JSON.stringify(measured.evidence),
+        contentType: "application/json",
+      });
     expect(measured.members).toBe(route.members.length);
     expect(measured.lines).toBe(route.steps.length);
     expect(measured.errors).toEqual([]);

@@ -28,6 +28,12 @@ import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
+import {
+  compactOpening,
+  geometryOf,
+  openingWay,
+  visitWay,
+} from "./way-observation.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -450,7 +456,7 @@ async function open({ width, height, count }: Survey) {
       return [first, observation()];
     },
     /** Strict opening geometry of the two historical Desktop OEV cases. */
-    physicalWay(id: string, target: string, expected: WayIdentity) {
+    async physicalWay(id: string, target: string, expected: WayIdentity) {
       if (width !== 1264 || height !== 418 || count !== undefined)
         throw Error("Physical way requires the actual Desktop frame");
       const sight = sightNets(id, [])?.assets;
@@ -558,6 +564,49 @@ async function open({ width, height, count }: Survey) {
         Object.assign(top, topOriginal);
       }
       const frame = (picture as unknown as { last: Frame }).last;
+      if (compactOpening(frame)) {
+        let paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const current = () => ({
+          frame: (picture as unknown as { last: Frame }).last,
+          paint,
+          picture,
+          scene,
+        });
+        const opening = openingWay(picture, scene, paint);
+        const geometry = geometryOf(current().frame);
+        const identity =
+          geometry.focus === id &&
+          geometry.destination === target &&
+          same(
+            opening.expected.lines.map((l) => l.id),
+            lines.map((l) => l.id),
+          ) &&
+          same(
+            opening.expected.members.map((m) => m.id).sort(),
+            [...members].sort(),
+          );
+        const near = await visitWay(current, (factor, from, to) => {
+          paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(factor, from, to)),
+          );
+        });
+        return {
+          members: opening.observation.members.length,
+          lines: opening.observation.lines.length,
+          errors: [
+            ...opening.errors,
+            ...(!identity ? ["route identity"] : []),
+            ...(!same(geometry, near.geometry)
+              ? ["route rearranged near"]
+              : []),
+            ...near.pendingMembers.map((id) => "near station:" + id),
+            ...near.pendingLines.map((id) => "near line:" + id),
+          ],
+          evidence: { opening, near },
+        };
+      }
       const errors = flaws(foot);
       if (frame.selection?.way?.destination !== target)
         errors.push("destination:" + target);
@@ -672,7 +721,7 @@ async function open({ width, height, count }: Survey) {
      * Every way that opens from the nets of these institutions. Between the
      * same two another way can lead in another net, so each net counts.
      */
-    ways(
+    async ways(
       ids: string[],
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
@@ -716,6 +765,56 @@ async function open({ width, height, count }: Survey) {
               "home",
             ),
           );
+          const frameOf = () => (picture as unknown as { last: Frame }).last;
+          if (compactOpening(frameOf())) {
+            let paint = watchNet(below, above, sprites, () =>
+              rest(() => picture.draw()),
+            );
+            const current = () => ({ frame: frameOf(), paint, picture, scene });
+            const opening = openingWay(picture, scene, paint);
+            const geometry = geometryOf(current().frame);
+            if (
+              geometry.focus !== id ||
+              geometry.destination !== wayDestination({ source, target }, id) ||
+              !same(
+                opening.expected.lines.map((l) => l.id),
+                lines.map((l) => l.id),
+              ) ||
+              !same(
+                opening.expected.members.map((m) => m.id).sort(),
+                [...all].sort(),
+              )
+            )
+              found.push(at + "route identity");
+            found.push(...opening.errors.map((error) => at + error));
+            const near = await visitWay(current, (factor, from, to) => {
+              paint = watchNet(below, above, sprites, () =>
+                rest(() => picture.move(factor, from, to)),
+              );
+            });
+            if (!same(geometry, near.geometry))
+              found.push(at + "route rearranged near");
+            found.push(
+              ...near.pendingMembers.map(
+                (id) => at + "nah: " + id + " ohne vollständiges Zeichen/Namen",
+              ),
+            );
+            found.push(
+              ...near.pendingLines.map(
+                (id) => at + "nah: " + id + " ohne erreichbaren Anteil",
+              ),
+            );
+            if (
+              opening.errors.length ||
+              near.pendingMembers.length ||
+              near.pendingLines.length
+            )
+              console.log(
+                "COMPACT_WAY_EVIDENCE",
+                JSON.stringify({ opening, near }),
+              );
+            continue;
+          }
           const places = new Map(scene.institutions.map((n) => [n.id, n]));
           for (const member of all) {
             const place = places.get(member);
