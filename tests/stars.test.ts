@@ -81,6 +81,9 @@ for (const [stock, net] of [
         return all.reduce((sum, s) => sum + s.size, 0) / all.length;
       };
       grow(1.8);
+      const hubs=stars.filter(s=>s.degree>=hubDegree), lower=stars.filter(s=>s.degree<hubDegree);
+      const summaries=hubs.map(s=>({id:s.id,degree:s.degree,size:s.size,side:s.side,nearest:Math.min(...stars.filter(t=>t.id!==s.id).map(t=>Math.hypot(s.x-t.x,s.y-t.y)*1.8*fit)),nearestHub:Math.min(...hubs.filter(t=>t.id!==s.id).map(t=>Math.hypot(s.x-t.x,s.y-t.y)*1.8*fit))}));
+      console.log("GEOM_GROWTH",JSON.stringify({stock,format,meanHub:mean(true),meanLower:mean(false),hubCount:hubs.length,lowerCount:lower.length,hubPositive:hubs.filter(s=>s.size>0).length,hubSymbol:hubs.filter(s=>s.size>=symbolFrom).length,lowerPositive:lower.filter(s=>s.size>0).length,hubWithoutSide:hubs.filter(s=>s.side===undefined).length,lowest:summaries.sort((a,b)=>a.size-b.size).slice(0,20)}));
       assert.ok(mean(true) > 10);
       assert.ok(mean(false) < 1);
     });

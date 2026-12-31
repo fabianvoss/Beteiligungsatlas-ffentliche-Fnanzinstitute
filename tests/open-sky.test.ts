@@ -113,12 +113,24 @@ test("Von Nahem ist der Himmel gleich, wie groß er auch im Ganzen ist", () => {
 
 test("Ist die Schrift da, wird neu gemessen, vorher nicht", () => {
   const { font, measure } = letters(atlas.graph);
-  const skies = new Skies(atlas.graph, measure);
+  let blocks=0,rows=0;
+  const traced={block(...args:Parameters<typeof measure.block>){blocks++;return measure.block(...args)},row(...args:Parameters<typeof measure.row>){rows++;return measure.row(...args)}};
+  const skies = new Skies(atlas.graph, traced);
   const before = skies.for(phone);
+  const measuredBefore={blocks,rows};
   font.letter = 8;
   assert.deepEqual(told(skies.for(phone)), told(before));
+  const measuredCached={blocks,rows};
   skies.forget();
   const after = skies.for(phone);
+  const measuredAfter={blocks,rows};
+  const a=before.at(1.8),b=after.at(1.8);
+  const sidesChanged=[...before.sides].filter(([id,s])=>after.sides.get(id)!==s).length;
+  const growthChanged=[...a].filter(([id,s])=>JSON.stringify(s)!==JSON.stringify(b.get(id))).length;
+  const positionsChanged=[...before.places].filter(([id,s])=>JSON.stringify(s)!==JSON.stringify(after.places.get(id))).length;
+  const fresh=new Skies(atlas.graph,measure).for(phone);
+  assert.deepEqual(told(after),told(fresh));
+  console.log("GEOM_FONT",JSON.stringify({before:before.near,after:after.near,closestBefore:before.closest,closestAfter:after.closest,measuredBefore,measuredCached,measuredAfter,sidesChanged,growthChanged,positionsChanged}));
   assert.ok(after.near > before.near);
   assert.deepEqual(
     told(after),
