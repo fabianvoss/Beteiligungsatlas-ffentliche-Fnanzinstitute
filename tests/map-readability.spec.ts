@@ -2,6 +2,8 @@ import { test, expect, type Locator } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import { recordedLines } from "../src/surroundings.ts";
 import { figureText } from "../src/lines.ts";
+import { relationshipColors } from "../src/symbols.ts";
+import { visibleOpeningStroke } from "./opening-stroke.ts";
 import { completeMapName } from "./selected-name.ts";
 import { choose, settled, toggleFilters, zoom } from "./controls.ts";
 import { arrow, drawn, onLine } from "./map.ts";
@@ -279,9 +281,8 @@ test("Die höchsten Anteile bleiben im vollen Kreis und aus der Nähe erreichbar
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const line = recordedLines(atlas.graph).find(
-    (l) => l.id === "sgvht-sv-holding-stuttgart",
-  );
+  const relationships = recordedLines(atlas.graph);
+  const line = relationships.find((l) => l.id === "sgvht-sv-holding-stuttgart");
   expect(line?.value, "Belegte Beziehung im geprüften Bestand").toBeTruthy();
   if (!line?.value) throw Error("Missing historical relationship");
   await choose(page, "SGVHT");
@@ -331,12 +332,29 @@ test("Die höchsten Anteile bleiben im vollen Kreis und aus der Nähe erreichbar
         },
         { x, y },
       );
-    const stroke = await drawn(page, "SGVHT", name);
+    const edge = relationships.find(
+      (l) => l.id === (name === "Helaba" ? "sgvht-helaba" : line.id),
+    );
+    if (!edge) throw Error("Missing historical relationship: " + name);
+    const stroke = await visibleOpeningStroke(
+      page,
+      "SGVHT",
+      name,
+      relationshipColors[edge.kind],
+    );
+    await info.attach("Eröffnungsstrich: " + edge.id, {
+      body: JSON.stringify({ edge: edge.id, alpha, stroke }, null, 2),
+      contentType: "application/json",
+    });
     expect(alpha, `actual painted station ${name}`).toBeGreaterThan(0);
     expect(
       stroke.strength,
       `actual painted line SGVHT – ${name}`,
     ).toBeGreaterThan(20);
+    expect(
+      stroke.longest,
+      "coherent stroke, not an isolated crossing",
+    ).toBeGreaterThanOrEqual(2.5);
     if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
     else await page.mouse.click(x, y);
     await expect(node(name)).toHaveAttribute("aria-pressed", "true");
