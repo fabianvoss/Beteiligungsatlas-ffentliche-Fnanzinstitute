@@ -1009,10 +1009,35 @@
           "source": "dfb-mitgliedsverzeichnis",
           "location": "Geschäftlicher Schwerpunkt",
           "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+          "asOf": "2025-12-31"
         }
       ],
-      "context": [],
-      "structure": "teilweise",
+      "context": [
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Deutsche Sparkassen Leasing AG & Co. KG (Deutsche Leasing), which has its registered office in Bad Homburg v. d. Höhe and holds 53.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, which has its registered office in Bremen and holds 35.0%",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "verbund-dfb-lagebericht-2025",
+          "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+          "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "structure": "vollständig",
       "form": {
         "value": "GmbH & Co. KG",
         "evidence": [
@@ -1941,11 +1966,22 @@
             "source": "dfb-mitgliedsverzeichnis",
             "location": "Beteiligungsverhältnisse",
             "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH (35 %)"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Freie Sparkassen Beteiligungsgesellschaft mbH, which has its registered office in Bremen and holds 35.0%",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Das Mitgliedsverzeichnis nennt keinen Stand.",
-      "quotePrecision": 100
+      "quotePrecision": 10
     },
     {
       "id": "haspa-mbg-hamburg",
