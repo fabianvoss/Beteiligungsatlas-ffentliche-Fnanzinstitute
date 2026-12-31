@@ -603,22 +603,23 @@ async function open({ width, height, count }: Survey) {
         Object.assign(top, topOriginal);
       }
       const frame = (picture as unknown as { last: Frame }).last;
-      const audit = namedAudit
-        ? await strictWayAudit(openPath, () => picture.show(shown, "home"), {
-            focus: id,
-            destination: target,
-            members: [...members],
-            lines: lines.map((l) => l.id),
-          })
-        : undefined;
+      const auditPath = () =>
+        strictWayAudit(openPath, () => picture.show(shown, "home"), {
+          focus: id,
+          destination: target,
+          members: [...members],
+          lines: lines.map((l) => l.id),
+        });
       if (compactOpening(frame)) {
-        if (audit)
+        if (namedAudit) {
+          const audit = await auditPath();
           return {
             members: audit.before.opening.observation.members.length,
             lines: audit.before.opening.observation.lines.length,
             errors: audit.errors,
             evidence: audit,
           };
+        }
         let paint = watchNet(below, above, sprites, () =>
           rest(() => picture.draw()),
         );
@@ -661,7 +662,7 @@ async function open({ width, height, count }: Survey) {
           evidence: { opening, near },
         };
       }
-      const errors = [...flaws(foot), ...(audit?.errors ?? [])];
+      const errors = flaws(foot);
       if (frame.selection?.way?.destination !== target)
         errors.push("destination:" + target);
       const rounded = (p: Point) => ({
@@ -769,10 +770,12 @@ async function open({ width, height, count }: Survey) {
           if (f.line !== line && within(open.from, open.to, f))
             errors.push("foreign figure on " + line.id + ":" + f.line.id);
       }
+      // Preserve the original physical observations above before any movement.
+      const audit = namedAudit ? await auditPath() : undefined;
       return {
         members: places.length,
         lines: lines.length,
-        errors,
+        errors: [...errors, ...(audit?.errors ?? [])],
         ...(audit ? { evidence: audit } : {}),
       };
     },
@@ -824,7 +827,7 @@ async function open({ width, height, count }: Survey) {
           rest(openPath);
           const frameOf = () => (picture as unknown as { last: Frame }).last;
           const compact = compactOpening(frameOf());
-          if (namedAudit) {
+          const auditPath = async () => {
             const audit = await strictWayAudit(
               openPath,
               () => picture.show(shown, "home"),
@@ -837,9 +840,12 @@ async function open({ width, height, count }: Survey) {
             );
             audits.push(audit);
             found.push(...audit.errors.map((error) => at + error));
-            // Strict audit is a superset of the compact branch. Legacy raw
-            // checks still execute below; no old assertion is waived.
-            if (compact) continue;
+          };
+          // Strict audit is a superset of the compact branch. For legacy
+          // openings the unchanged raw checks must run before the audit.
+          if (namedAudit && compact) {
+            await auditPath();
+            continue;
           }
           if (compact) {
             let paint = watchNet(below, above, sprites, () =>
@@ -951,7 +957,10 @@ async function open({ width, height, count }: Survey) {
           found.push(...flaws(foot).map((flaw) => at + flaw));
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
-          if (!scene.unnamed) continue;
+          if (!scene.unnamed) {
+            if (namedAudit) await auditPath();
+            continue;
+          }
           const middle = { x: width / 2, y: (height - foot) / 2 };
           for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
@@ -967,6 +976,13 @@ async function open({ width, height, count }: Survey) {
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          if (namedAudit) {
+            // The original legacy opening and central-near checks ran above.
+            // Start the independent per-ID audit from a fresh opening.
+            rest(() => picture.show(shown, "home"));
+            rest(openPath);
+            await auditPath();
+          }
         }
       }
       return { count, found, audits };
