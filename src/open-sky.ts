@@ -110,8 +110,9 @@ export class Skies {
   private shape?: Sky & { upright: boolean };
   /** From close up all needs the same room, however large the whole sky is. */
   private near?: ReturnType<Skies["closeUp"]>;
-  /** The last one told. */
+  /** The last one told, and two more exact fits of this same shape and font. */
   private last?: { narrow: boolean; sky: OpenSky };
+  private recent = new Map<number, OpenSky>();
 
   /** All institutions with all their relationships. */
   constructor(graph: Graph, measure: Measure) {
@@ -122,6 +123,7 @@ export class Skies {
   /** Measures all texts anew, once the font is there. */
   forget() {
     this.near = this.last = undefined;
+    this.recent.clear();
   }
 
   for(screen: Screen): OpenSky {
@@ -135,8 +137,16 @@ export class Skies {
     if (this.last?.narrow !== narrow) this.forget();
     // Often the height of the map changes without the sky getting any larger.
     const fit = this.fit(this.shape!, screen);
-    if (this.last?.sky.fit !== fit)
-      this.last = { narrow, sky: this.open(this.shape!, fit, narrow) };
+    if (this.last?.sky.fit !== fit) {
+      const sky = this.recent.get(fit) ?? this.open(this.shape!, fit, narrow);
+      // A repeated exact window height reuses its plan; a new fit is always
+      // measured anew. Keep only the three most recently used plans.
+      this.recent.delete(fit);
+      this.recent.set(fit, sky);
+      if (this.recent.size > 3)
+        this.recent.delete(this.recent.keys().next().value!);
+      this.last = { narrow, sky };
+    }
     return this.last!.sky;
   }
 
@@ -203,7 +213,10 @@ export class Skies {
       };
     }
     this.near ??= this.closeUp(positions, degree, small);
-    const { k, places, sides, stars, bodies } = this.near;
+    const { k, places, sides, bodies } = this.near;
+    // Growing changes sizes and name sides. Each cached plan owns its own
+    // stars, even when it shares the unchanged near geometry.
+    const stars = this.near.stars.map((star) => ({ ...star }));
     const near = k / fit;
     const closest = Math.max(12, near * 1.25);
     const grow = growing(stars, {

@@ -400,6 +400,37 @@ test("Wird mit dem Verlassen der Kopf niedriger, bleibt alles unter dem Finger",
   near({ x, y: y - 44 }, before, 1);
 });
 
+test("Beim höheren Bildschirm bleibt auch der außermittige Punkt unter den Fingern", () => {
+  const before = today(phone);
+  const journey = new Journey();
+  journey.open(before, { ...before.sky.middle, zoom: 4 });
+  const point = { x: 90, y: 180 };
+  journey.zoom(before, 1.25, point);
+  const old = journey.view;
+  // The head loses 44 pixels, and the longer map changes its fit as well.
+  const raised = 44;
+  const after = {
+    ...before,
+    screen: { ...phone, height: phone.height + raised },
+    sky: { ...before.sky, fit: before.sky.fit * 1.1 },
+  };
+  const world = {
+    x: old.x + (point.x - phone.width / 2) / old.k,
+    y: old.y + (point.y - phone.height / 2) / old.k,
+  };
+  assert.equal(journey.resized(before, after, raised), true);
+  const camera = journey.view;
+  near(
+    {
+      x: (world.x - camera.x) * camera.k + after.screen.width / 2,
+      y: (world.y - camera.y) * camera.k + after.screen.height / 2 - raised,
+    },
+    point,
+    1e-6,
+  );
+  assert.ok(Math.abs(camera.k / after.sky.fit - old.k / before.sky.fit) < 1e-9);
+});
+
 test("Zwei Institutionen gleich nah am Finger: immer dieselbe zählt", () => {
   const drive = new Drive(today(laptop));
   const { sky, screen } = drive.t;
