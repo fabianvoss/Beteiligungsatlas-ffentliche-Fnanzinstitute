@@ -221,14 +221,12 @@ export function compactWayFits(frame: Tappable, measure: Measure) {
   const slotArea = { ...area, left: 2, top: 2, right: width - 2 };
   const isEnd = (id: string) => id === net.id || id === way.destination;
   const bareSlotMasks = members.map((item) =>
-    square(item, isEnd(item.id) ? item.size / 2 : wayPointRoom),
+    square(item, isEnd(item.id) ? radius(frame, item) : wayPointRoom),
   );
   const allSlotMasks = [
     ...frame.labels.values(),
     ...frame.figures,
-    ...members.map((item) =>
-      square(item, frame.symbols.has(item) ? item.size / 2 : wayPointRoom),
-    ),
+    ...members.map((item) => square(item, radius(frame, item))),
     ...frame.items
       .filter(
         (item) =>

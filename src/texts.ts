@@ -559,7 +559,11 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         apart < Math.max(want.size + 2, (other.size + want.size) / 2),
     );
     if (stands) return false;
-    const box = square(want, want.size / 2);
+    const halfRoom =
+      compact && want.role === "chosen"
+        ? halfSymbol(true, narrow)
+        : want.size / 2;
+    const box = square(want, halfRoom);
     if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.

@@ -10,7 +10,7 @@ import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { crosses, overlaps, square, type Point } from "../src/point.ts";
 import { Nets } from "../src/selection.ts";
-import { symbolFrom } from "../src/sizes.ts";
+import { halfSymbol, symbolFrom } from "../src/sizes.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import {
   placeTexts,
@@ -547,4 +547,31 @@ test("Ein kompakter Weg wahrt die Enden und zeigt ein Zwischenzeichen nur ohne F
   }
   assert.ok(!actual.symbols.has("Nord"));
   assert.ok(actual.symbols.has("Süd"));
+});
+
+test("Ein kompakter Weg lässt den Ring der Auswahl vor einer Quote frei", () => {
+  const chosen = want("Mitte", 195, 40, {
+    role: "chosen",
+    size: 40,
+    first: 1,
+  });
+  const next = want("Nord", 234, 89, { role: "neighbor", size: 28 });
+  const end = want("Ost", 276, 220, {
+    role: "neighbor",
+    size: 28,
+    first: 0,
+  });
+  const step = line(chosen.id, next.id);
+  const actual = place([chosen, next, end], {
+    screen: phone,
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: end.id, protectedFigures: new Set() },
+    },
+    open: [{ from: chosen, to: next, own: true, line: step }],
+  });
+  const quote = actual.figures.find((figure) => figure.line === step);
+  assert.ok(quote);
+  assert.ok(!overlaps(quote, square(chosen, halfSymbol(true, true))));
 });

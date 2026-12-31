@@ -4,18 +4,22 @@
 //
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
-import { crosses, square, type Point, type Rect } from "./point.ts";
+import { passage, square, type Point, type Rect } from "./point.ts";
 import { wayStrokeWidth } from "./sizes.ts";
 
-/** Whether a painted step enters the reserved square of a station, in screen pixels. */
-export function stepCrossesStation(
+/** Where a painted step enters the reserved square of a station, in screen pixels. */
+function stationPassage(
   from: Point,
   to: Point,
   station: Point,
   halfRoom: number,
 ) {
-  return crosses(from, to, square(station, halfRoom + wayStrokeWidth / 2));
+  return passage(from, to, square(station, halfRoom + wayStrokeWidth / 2));
 }
+
+export const stepCrossesStation = (
+  ...args: Parameters<typeof stationPassage>
+) => !!stationPassage(...args);
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {
@@ -745,11 +749,12 @@ export function layoutCompactWay(
       for (let i = 0; i < nodes.length; i++) {
         if (i !== f && i !== t) {
           const d = distance(points[i], a, b);
+          const inside = stationPassage(a, b, points[i], radii[i]);
           // Never trade any penetration of the mandatory point room for
           // attractive lines, names, or a more compact viewport.
-          if (d < radii[i]) {
+          if (inside) {
             foreign++;
-            through += radii[i] - d;
+            through += (inside[1] - inside[0]) * length;
           }
           cost += Math.max(0, radii[i] + 8 - d) * 32;
         }
