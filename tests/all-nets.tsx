@@ -507,9 +507,10 @@ async function open({ width, height, count }: Survey) {
         }),
         lines: own.map((l) => {
           const [from, to] = ends(l, first);
-          const stroke = paint.strokes.find(
+          const matches = paint.strokes.filter(
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
           );
+          const stroke = matches.length === 1 ? matches[0] : undefined;
           return {
             id: l.id,
             painted: !!stroke,
@@ -524,7 +525,21 @@ async function open({ width, height, count }: Survey) {
           };
         }),
       };
-      const errors = cloudOpeningErrors(wanted, opening);
+      const errors = [
+        ...flaws(shown.foot),
+        ...cloudOpeningErrors(wanted, opening),
+      ];
+      for (const id of ids) {
+        const p = places.get(id);
+        if (
+          !p ||
+          p.x < 12 ||
+          p.y < 12 ||
+          p.x > width - 12 ||
+          p.y > ground.bottom - 12
+        )
+          errors.push("rim:" + id);
+      }
       if (!scene.institutions.find((p) => p.id === id)?.name)
         errors.push("selected name");
       const rawMissingControls = own
