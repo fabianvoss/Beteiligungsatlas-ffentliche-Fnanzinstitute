@@ -907,6 +907,7 @@ export function loadAtlas(
     updated,
     scope,
     gaps,
+    associationEndpoints: !!endpointMode,
     sources,
     coverage,
     graph,
@@ -939,11 +940,18 @@ export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
 /** An ordered collection of verified data stands. A later entry supersedes
  * an earlier entry with the same Stichtag and Recherchestand. */
 export function loadAtlasVersions(
-  entries: { id: string; snapshot: unknown }[],
+  entries: {
+    id: string;
+    snapshot: unknown;
+    options?: Parameters<typeof loadAtlas>[1];
+  }[],
 ) {
   unique(entries.map((entry) => entry.id));
   const versions = new Map(
-    entries.map(({ id, snapshot }) => [id, loadAtlas(snapshot)]),
+    entries.map(({ id, snapshot, options }) => [
+      id,
+      loadAtlas(snapshot, options),
+    ]),
   );
   const chronological = [...versions.values()].sort(
     (a, b) =>

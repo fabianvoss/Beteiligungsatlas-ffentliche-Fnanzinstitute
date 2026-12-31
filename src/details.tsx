@@ -1,3 +1,4 @@
+import { AssociationContext } from "./association-presentation.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -522,8 +523,10 @@ function Help() {
         Treuhänder nennt der Weg. Fehlt in einer Kette ein belegter Anteil,
         steht dort „mindestens“, ohne jeden belegten Anteil „offen“. Auch Träger
         ohne festgelegten Anteil stehen mit „offen“ da. Mitgliedschaften ohne
-        Anteil fehlen. Hinter einem Regionalverband wird nicht weiter nach oben
-        gerechnet.
+        Anteil fehlen.{" "}
+        {atlas.associationEndpoints
+          ? "Über Verbände wird weitergerechnet: Bekannte Halter erhalten ihren belegten Anteil; im Vermögen bleibt der Rest für unbekannte Halter beim Verband. Besondere gemeldete Quoten stehen gesondert, ohne Doppelzählung."
+          : "Hinter einem Regionalverband wird nicht weiter nach oben gerechnet."}
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte
@@ -767,6 +770,8 @@ export function Panel({
             <Coverage select={select} />
           ) : selection.kind === "historical" ? (
             <HistoricalReference />
+          ) : selection.kind === "association-context" ? (
+            <AssociationContext {...selection} select={select} />
           ) : selection.kind === "way" ? (
             <WayCalculation {...selection} select={select} />
           ) : selection.kind === "share" ? (

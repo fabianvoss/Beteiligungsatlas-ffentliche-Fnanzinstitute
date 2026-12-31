@@ -263,3 +263,14 @@
   margin-top: 12px;
   font-size: 13px;
 }
+
+/* The short context link is actionable inside the existing note on phones. */
+.holdings p .association-context {
+  display: inline;
+  padding: 0;
+  min-height: 0;
+  height: auto;
+  font-size: inherit;
+  text-decoration: underline;
+  pointer-events: auto;
+}

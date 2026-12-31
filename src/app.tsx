@@ -218,6 +218,16 @@ function App() {
       sight={sight}
       notes={shown?.notes ?? []}
       change={navigation.nextSight}
+      context={
+        shown?.context && focus
+          ? () =>
+              select({
+                kind: "association-context",
+                id: focus,
+                view: shown.context!,
+              })
+          : undefined
+      }
     />
   );
   return (

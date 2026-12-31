@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Coins, Vote } from "lucide-react";
 import { atlas, sightNames, sightNotes, type Sight } from "./model.ts";
 import { Skip } from "./skip.tsx";
+import { hasAssociationContext } from "./association-presentation.tsx";
 import { brief } from "./share-view.tsx";
 import type { RelationshipKind } from "./atlas.ts";
 import { basisKinds, unsettled } from "./shares.ts";
@@ -48,13 +49,21 @@ function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
     value,
     share: bp === null ? null : bp / 100,
     before: least ? "mindestens" : undefined,
-    after: attributed ? "inkl. zugerechneter" : undefined,
+    after: stake.unknownHolders
+      ? "Halter nicht bekannt"
+      : attributed
+        ? "inkl. zugerechneter"
+        : undefined,
     title:
       `${short(source)} → ${short(target)} · ` +
       (sight === "influence" ? "Einfluss " : "Gesamtanteil ") +
       (least ? "mindestens " : "") +
       value +
-      (attributed ? " inkl. zugerechneter Anteile" : "") +
+      (stake.unknownHolders
+        ? " · Halter nicht bekannt"
+        : attributed
+          ? " inkl. zugerechneter Anteile"
+          : "") +
       (!indirect
         ? ", nur unmittelbar"
         : direct
@@ -122,6 +131,7 @@ type SightNet = {
   net: TotalNet;
   /** What the figures mean and, if anyone, who is left out. */
   notes: string[];
+  context?: NetView;
 };
 function sightNet(
   sight: Calculated,
@@ -147,6 +157,7 @@ function sightNet(
   ].join(" ");
   return {
     notes: [...(left ? [left] : []), sightNotes[sight]],
+    ...(hasAssociationContext(view) && { context: view }),
     net: {
       lines,
     },
@@ -160,7 +171,13 @@ export function sightNets(
 ): Record<Calculated, SightNet> | undefined {
   const influence = calculate("influence", id, hidden);
   const assets = calculate("assets", id, hidden);
-  if (!influence.differs && !assets.differs) return undefined;
+  if (
+    !influence.differs &&
+    !assets.differs &&
+    !hasAssociationContext(influence) &&
+    !hasAssociationContext(assets)
+  )
+    return undefined;
   return {
     influence: sightNet("influence", id, hidden, influence),
     assets: sightNet("assets", id, hidden, assets),
@@ -174,11 +191,13 @@ export function SightButton({
   sight,
   notes,
   change,
+  context,
 }: {
   sight: Sight;
   /** Belonging to the shown view. */
   notes: string[];
   change: () => void;
+  context?: () => void;
 }) {
   const hint = useId();
   const Icon = icons[sight];
@@ -197,8 +216,15 @@ export function SightButton({
       </button>
       {notes.length > 0 && (
         <p id={hint}>
-          {notes.map((note) => (
-            <span key={note}>{note} </span>
+          {notes.map((note, i) => (
+            <span key={note}>
+              {note}{" "}
+              {context && i === notes.length - 1 && (
+                <button className="association-context" onClick={context}>
+                  Besondere Quoten
+                </button>
+              )}
+            </span>
           ))}
         </p>
       )}

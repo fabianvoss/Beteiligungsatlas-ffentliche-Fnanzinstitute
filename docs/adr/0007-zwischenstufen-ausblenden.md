@@ -25,3 +25,5 @@ Treuhänder sind Endpunkte. Der Anteil steht im Netz nicht mehr zusätzlich beim
 Versicherer haben eine eigene Institutionsart. Als `Gesellschaft` wären sie mit jeder eigenen Beteiligung als Zwischenstufe verschwunden. Sie folgen denselben Regeln wie Banken: Unter den Beteiligungen bleiben sie stehen, zwischen Eigentümern und Ziel treten sie zurück.
 
 Träger ohne festgelegten Anteil bleiben neben der gewählten Institution stehen. Zu rechnen gibt es bei ihnen nichts, aber ohne sie sähe etwa die Landschaftliche Brandkasse Hannover trägerlos aus. Hinter einer anderen Institution erscheinen sie nicht, dort steht deren Anteil.
+
+_Mit der geprüften Umsetzung von [ADR-0013](0013-regionalverbaende-durchrechnen.md) gelten die dortigen Regeln zum unbekannten Halterrest und zu gesonderten rechtlichen bzw. gemeldeten Gesamtquoten. Diese werden nicht als zusätzliche wirtschaftliche Anteile addiert._

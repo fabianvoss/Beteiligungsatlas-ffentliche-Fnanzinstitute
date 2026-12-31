@@ -45,3 +45,5 @@ Der Rechenweg öffnet sich als eigenes Blatt. Die Kette endet bei der letzten In
 ## Folgen
 
 Beide Ansichten rechnen in `src/views.ts` auf den Regeln aus `src/shares.ts`. Fehlt in der Kette ein belegter Anteil, heißt es „mindestens“; ist gar keiner belegt, „offen“. Träger ohne Anteil bleiben mit „offen“ stehen. An einer unselbstständigen Einheit steht kein „offen“, weil an ihr keine Anteile bestehen können; die Linie öffnet dort die Beziehung. Reine Mitgliedschaften und Komplementärstellungen ohne Anteil erscheinen nicht. Der Knopf steht nur, wo sich eine der beiden Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; das gilt auch, wo nur eine Treuhand beim Treugeber erscheint. Dass eine alleinige Trägerschaft unmittelbar als „Trägerschaft“ und in den Ansichten mit 100 % steht, ist kein Unterschied: Ändert sich sonst nichts, fehlt der Knopf.
+
+_Mit der geprüften Umsetzung von [ADR-0013](0013-regionalverbaende-durchrechnen.md) gelten die dortigen Regeln zum unbekannten Halterrest und zu gesonderten rechtlichen bzw. gemeldeten Gesamtquoten. Diese werden nicht als zusätzliche wirtschaftliche Anteile addiert._

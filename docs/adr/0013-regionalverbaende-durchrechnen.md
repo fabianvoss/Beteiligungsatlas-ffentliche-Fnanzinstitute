@@ -9,3 +9,12 @@ In „Vermögen“ geht der bekannte Teil eines Verbands an dessen Halter, der n
 Verworfen ist, bei einem teilweise bekannten Verband alle Mitglieder mit „offen“ aufzuführen. Beim SVWL wären das 26 Zeilen ohne Aussage.
 
 Dasselbe gilt für kommunale Zweckverbände: Ist dort kein Anteil bekannt, steht in „Vermögen“ der Zweckverband mit seinem ganzen Anteil an der Sparkasse, etwa bei Göttingen 100 %. Die Mitglieder zeigt „Unmittelbar“ beim Zweckverband.
+
+## Abgrenzungen für die Umsetzung
+
+- Bekannte Halter eines Verbandes erhalten ihren belegten wirtschaftlichen Anteil. Der für unbekannte Halter verbleibende Rest ist kein Eigentum des Verbandes an sich selbst und keine zusätzliche Kante. Am Beteiligungsziel steht nur der diesem Rest zugeordnete Betrag; der Rechenweg unterscheidet ihn von der vollen rechtlichen Beteiligung des Verbandes.
+- Die wirtschaftliche Berechnung darf rechtliche Gesamtquoten mit zugerechneten Anteilen sowie gemeldete Gruppen-, mittelbare und Treuhandquoten nicht ohne belegte eindeutige Aufteilung auf Mitglieder verteilen oder zusätzlich zu Einzelquoten rechnen. Die ursprüngliche Meldung bleibt mit ihrer Fundstelle gesondert sichtbar; ungeklärte Eigentums-, Stimmrechts- und Treuhandzuordnung bleibt offen.
+- Bei Einfluss gelten die Mehrheitsregeln auch über Verbände. Ein belegtes abweichendes Stimmrecht ist von einer ausdrücklich belegten Gruppen-Kapitalquote als Anhaltspunkt für Einfluss zu unterscheiden. Enthaltene Einzelquoten werden nicht erneut addiert; mögliche Überschneidungen werden offengelegt. Bei einer übersprungenen Zwischenstufe bleibt der Beleg sichtbar, ohne eine zusätzliche Quote am Ziel zu erzeugen.
+- Bei wechselseitigen Beteiligungen bleiben Netzverteilung, rechtliche Beteiligungsquote und unbekannter Halterrest unterschiedliche Größen. Nur die belegte oder ausdrücklich qualifizierte Quote darf in den jeweils freigegebenen Rechenweg eingehen.
+
+Bis zur geprüften Aktivierung auf dem vollständigen aktuellen Bestand bleiben die bisherigen Berechnungen und Darstellungen unverändert. „Besondere Quoten“ öffnet nach der Aktivierung ein Blatt mit den gesonderten Angaben; ein Rechenweg zeigt gegebenenfalls den Halterrest, die rechtliche Beteiligung und die zugrunde liegenden Belege getrennt.

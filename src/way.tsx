@@ -1,3 +1,7 @@
+import {
+  AttributionDetails,
+  ResidualDetails,
+} from "./association-presentation.tsx";
 import { useEffect, useRef, type Ref } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import {
@@ -156,11 +160,19 @@ function reasons(stake: ViewStake) {
       `An ${short(target)}: offen, zum ${date(atlas.asOf)} nicht belegt.`,
     );
   else {
-    const terms = proven.map(
-      (c) =>
+    const terms = proven.map((c) => {
+      const named = stake.influenceAttributions?.find(
+        (a) => a.countedAtTarget && a.proof.source === c.holder,
+      );
+      return (
         figure(c.share) +
-        (c.holder === source ? " selbst" : ` über ${short(c.holder)}`),
-    );
+        (named
+          ? ` laut ${named.proof.directVoting ? "gesetzlichem Stimmrecht" : "Gruppenquote"} von ${short(c.holder)}`
+          : c.holder === source
+            ? " selbst"
+            : ` über ${short(c.holder)}`)
+      );
+    });
     const exact = known.state === "berechnet" && known.exact;
     sentences.push(
       `An ${short(target)}: ${terms.join(" + ")}` +
@@ -202,6 +214,7 @@ function Influence({ stake, select }: { stake: ViewStake; select: Select }) {
           <li key={sentence}>{sentence}</li>
         ))}
       </ul>
+      <AttributionDetails stake={stake} />
       <h3>Beziehungen auf dem Weg</h3>
       <ol className="share-chain">
         {stake.steps.map((s) => (
@@ -248,6 +261,9 @@ export function WayCalculation({
         {sightNames.assets}: {sightNotes.assets}
       </p>
       {via.length > 0 && <p>{trustSentence(stake)}</p>}
+      <ResidualDetails stake={stake} />
+      <AttributionDetails stake={stake} />
+      {stake.unknownHolders && <h3>Gesondert: rechtlicher Beteiligungsweg</h3>}
       {stake.deducted && (
         <p>
           Im Netz um {short(target)}: {least && "mindestens "}
