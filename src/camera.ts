@@ -209,6 +209,9 @@ export class Journey {
   // An explicit return may hit the zoom ceiling before its header is resized.
   // Keep the requested normalized zoom for that same selection until it fits.
   private returningZoom?: { id: string; zoom: number };
+  // The legacy ordinary circle remains centered on the whole canvas when
+  // the calculated view first adds its note to an untouched direct cloud.
+  private coveredOrdinaryOpening?: string;
 
   get view(): Readonly<Camera> {
     return this.camera;
@@ -258,6 +261,7 @@ export class Journey {
   open(t: Terrain, at?: Point & { zoom: number }) {
     this.untouchedOpening = !at;
     this.returningZoom = undefined;
+    this.coveredOrdinaryOpening = undefined;
     this.flight = this.grip = this.zooming = undefined;
     if (at) {
       const { x, y, zoom } = at;
@@ -303,7 +307,20 @@ export class Journey {
       this.zooming
     )
       return false;
-    return this.atOpening(detail(t), at);
+    return this.atOpening(this.untouchedDetail(t), at);
+  }
+  private untouchedDetail(t: Terrain) {
+    const camera = detail(t);
+    if (
+      t.net &&
+      t.net.id === this.coveredOrdinaryOpening &&
+      !t.net.clouds &&
+      !t.net.way
+    )
+      camera.y +=
+        (middleOf(t.screen).y - middleOf({ ...t.screen, foot: 0 }).y) /
+        camera.k;
+    return camera;
   }
   private atOpening(was: Camera, at: Camera) {
     return !(
@@ -332,14 +349,31 @@ export class Journey {
       this.zooming
     )
       return false;
-    const was = detail(before),
+    const was = this.untouchedDetail(before),
       now = detail(after);
     if (was.x === now.x && was.y === now.y && was.k === now.k) return false;
     return this.atOpening(was, at);
   }
-  reopenCloud(before: Terrain, after: Terrain, at = this.camera) {
+  reopenCloud(
+    before: Terrain,
+    after: Terrain,
+    at = this.camera,
+    keepOrdinaryCover = false,
+  ) {
     if (!this.canReopenCloud(before, after, at)) return false;
+    const covered =
+      keepOrdinaryCover &&
+      !!before.net?.clouds &&
+      !after.net?.clouds &&
+      !before.screen.foot &&
+      !!after.screen.foot &&
+      before.screen.width === after.screen.width &&
+      before.screen.height === after.screen.height;
     this.open(after);
+    if (covered) {
+      this.covered(before.screen, after.screen);
+      this.coveredOrdinaryOpening = after.net!.id;
+    }
     return true;
   }
   /**

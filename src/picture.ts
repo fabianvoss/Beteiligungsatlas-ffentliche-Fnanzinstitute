@@ -331,6 +331,8 @@ export class Picture {
       !before.net.way &&
       (shown.calculated || this.shown.calculated) &&
       wording(shown.own) !== wording(before.net.own);
+    const keepOrdinaryCover =
+      changingView && !this.shown.calculated && !!shown.calculated;
     const originalOpening =
       changingView && !this.held && before
         ? this.journey.ordinaryOpeningAt(before, cameraBefore)
@@ -403,7 +405,7 @@ export class Picture {
       const reframed =
         aim === "here" &&
         before &&
-        (this.reframeCloud(before, cameraBefore) ||
+        (this.reframeCloud(before, cameraBefore, keepOrdinaryCover) ||
           (!!originalOpening &&
             !!this.selection?.clouds &&
             this.reframeCloud(originalOpening.before, originalOpening.at)));
@@ -420,13 +422,22 @@ export class Picture {
       this.tween = { from: this.last.positions, start: performance.now() };
   }
 
-  private reframeCloud(before: Terrain, at = this.journey.view) {
+  private reframeCloud(
+    before: Terrain,
+    at = this.journey.view,
+    keepOrdinaryCover = false,
+  ) {
     if (!this.journey.canReopenCloud(before, this.terrain, at)) return false;
     if (this.held) {
       this.delayedCloud ??= { before, at: { ...at } };
       return false;
     }
-    return this.journey.reopenCloud(before, this.terrain, at);
+    return this.journey.reopenCloud(
+      before,
+      this.terrain,
+      at,
+      keepOrdinaryCover,
+    );
   }
   private rebuild(retainOrdinary?: Selection) {
     this.select(undefined, retainOrdinary);

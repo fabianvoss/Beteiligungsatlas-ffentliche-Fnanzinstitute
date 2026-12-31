@@ -194,3 +194,58 @@ test("Eine gespeicherte Wolkenöffnung behält ihre eigene Kameraposition", () =
   };
   assert.equal(journey.canReopenCloud(t, shifted), false);
 });
+
+test("Von der unberührten direkten Wolke zum berechneten Kreis bleibt der alte freie Kopf erhalten", () => {
+  const { net, t } = mapOf(300, { ...screen, foot: 0 });
+  assert.ok(net.clouds);
+  const ordinary = { ...t, screen, net: { ...net, clouds: undefined } };
+  const journey = new Journey();
+  journey.open(t);
+  const opened = { ...journey.view };
+  assert.ok(journey.reopenCloud(t, ordinary, opened, true));
+  const stand = standing(ordinary, journey.view).stand(net.id);
+  assert.ok(Math.abs(stand.y - screen.height / 2) < 1e-6);
+  assert.ok(journey.ordinaryOpeningAt(ordinary));
+  assert.ok(journey.reopenCloud(ordinary, t));
+  assert.deepEqual(journey.view, opened);
+});
+
+test("Die Kopfausnahme gilt nicht für echte Bewegungen, gespeichertes Zurück oder andere Größen", () => {
+  const { net, t } = mapOf(300, { ...screen, foot: 0 });
+  const ordinary = { ...t, screen, net: { ...net, clouds: undefined } };
+  const journey = new Journey();
+  journey.open(t);
+  journey.zoom(t, 1.1, { x: 100, y: 120 });
+  const moved = { ...journey.view };
+  assert.equal(journey.reopenCloud(t, ordinary, moved, true), false);
+  assert.deepEqual(journey.view, moved);
+  journey.open(t);
+  const saved = { ...journey.view };
+  journey.open(t, { x: saved.x, y: saved.y, zoom: saved.k / t.sky.fit });
+  assert.equal(journey.reopenCloud(t, ordinary, journey.view, true), false);
+  journey.open(t);
+  const resized = {
+    ...ordinary,
+    screen: { ...screen, height: screen.height + 5 },
+  };
+  assert.ok(journey.reopenCloud(t, resized, journey.view, true));
+  assert.ok(
+    Math.abs(
+      standing(resized, journey.view).stand(net.id).y -
+        (resized.screen.height - resized.screen.foot) / 2,
+    ) < 1e-6,
+  );
+  journey.open(t);
+  assert.ok(journey.reopenCloud(t, ordinary));
+  assert.ok(
+    Math.abs(
+      standing(ordinary, journey.view).stand(net.id).y -
+        (screen.height - screen.foot) / 2,
+    ) < 1e-6,
+  );
+  const otherOrdinary = { ...ordinary, screen: { ...screen, foot: 0 } };
+  assert.equal(
+    journey.reopenCloud(ordinary, otherOrdinary, journey.view, true),
+    false,
+  );
+});

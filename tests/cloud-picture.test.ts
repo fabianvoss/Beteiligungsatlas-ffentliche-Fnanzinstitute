@@ -105,4 +105,29 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
   assert.ok(!scene.headings?.length);
 
   assert.deepEqual(picture.hit(near), { institution: star.id });
+
+  // Direct dense cloud -> calculated ordinary circle with the actual preview
+  // foot. Keep the legacy full canvas center, then restore the genuine cloud
+  // arrangement on the reverse view without needing a new search.
+  picture.show({ recorded, own: recorded, focus, foot: 0 }, "opening");
+  flush();
+  const direct = scene.institutions.map((i) => ({ id: i.id, x: i.x, y: i.y }));
+  assert.ok(scene.headings?.length);
+  picture.show(
+    { recorded, own: recorded.slice(0, 3), focus, foot: 28, calculated: true },
+    "here",
+  );
+  flush();
+  assert.ok(!scene.headings?.length);
+  const ordinary = scene.institutions.find((i) => i.id === focus)!;
+  assert.ok(Math.abs(ordinary.y - 545 / 2) < 1e-6, String(ordinary.y));
+  picture.show({ recorded, own: recorded, focus, foot: 0 }, "here");
+  flush();
+  assert.ok(scene.headings?.length);
+  const restored = scene.institutions.map((i) => ({
+    id: i.id,
+    x: i.x,
+    y: i.y,
+  }));
+  assert.deepEqual(restored, direct);
 });
