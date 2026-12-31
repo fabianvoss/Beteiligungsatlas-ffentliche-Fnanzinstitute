@@ -1,0 +1,36 @@
+name: BW exact crowded-growth proof
+on:
+  push:
+    branches: [dot/bw-crowded-growth-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: |
+          test "$(git rev-parse HEAD^)" = "d1cdb2a81e142219b74386f0dbdefba262921c83"
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          pnpm exec prettier --write tests/crowded-growth-proof.ts tests/crowded-growth-proof.test.ts tests/stars.test.ts
+          git diff -- tests/crowded-growth-proof.ts tests/crowded-growth-proof.test.ts tests/stars.test.ts
+          git hash-object tests/crowded-growth-proof.ts tests/crowded-growth-proof.test.ts tests/stars.test.ts
+          mkdir -p /tmp/bw-crowd-formatted
+          cp tests/crowded-growth-proof.ts tests/crowded-growth-proof.test.ts tests/stars.test.ts /tmp/bw-crowd-formatted/
+          pnpm exec prettier --check tests/crowded-growth-proof.ts tests/crowded-growth-proof.test.ts tests/stars.test.ts
+          pnpm typecheck
+      - run: node --test tests/crowded-growth-proof.test.ts tests/stars.test.ts
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: bw-crowd-formatted
+          path: /tmp/bw-crowd-formatted/
