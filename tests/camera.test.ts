@@ -514,3 +514,97 @@ test("Dreht man während des Rückflugs das Gerät, bleibt die Auswahl verlassen
   assert.equal(journey.flying, false);
   assert.equal(journey.leaving, false);
 });
+
+// A Back can arrive before the restored header's ResizeObserver. These numbers
+// are the measured SVWL/Bielefeld mobile frame from the full candidate graph:
+// SVWL 547px, Bielefeld 552px, then SVWL 547px again.
+function returnTerrain(height: 547 | 552, chosen = "svwl"): Terrain {
+  const t = today({ ...phone, height }, chosen);
+  const old = height === 547;
+  return {
+    ...t,
+    sky: {
+      ...t.sky,
+      fit: old ? 0.5596627577856969 : 0.5650544991901834,
+      closest: old ? 93.98995144333527 : 93.09310076162406,
+    },
+    net: {
+      ...t.net!,
+      k0: old ? 2.798313788928484 : 2.825272495950917,
+      roomy: old ? 8.225 : 9.731267121552515,
+      opens: old ? 2.798313788928484 : 2.825272495950917,
+    },
+  };
+}
+
+test("Zurück am Zoomlimit bewahrt die gespeicherte Nähe über eine andere Kopfhöhe", () => {
+  const original = returnTerrain(547);
+  const transient = returnTerrain(552);
+  const journey = new Journey();
+  const saved = {
+    x: -247.55711586721682,
+    y: -151.14514864438365,
+    zoom: original.sky.closest,
+  };
+  journey.choose();
+  journey.open(transient, saved);
+  assert.equal(journey.view.k, transient.sky.fit * transient.sky.closest);
+  assert.ok(journey.view.k <= transient.sky.fit * transient.sky.closest);
+  journey.resized(transient, original);
+  assert.deepEqual(journey.view, {
+    x: saved.x,
+    y: saved.y,
+    k: original.sky.fit * saved.zoom,
+  });
+});
+
+test("Eine echte Bewegung verwirft den ausstehenden Rückkehrzoom", () => {
+  const original = returnTerrain(547);
+  const transient = returnTerrain(552);
+  const journey = new Journey();
+  journey.choose();
+  journey.open(transient, { x: 0, y: 0, zoom: original.sky.closest });
+  for (const factor of [0.8, 1]) {
+    journey.open(transient, { x: 0, y: 0, zoom: original.sky.closest });
+    const from = middle(transient);
+    journey.zoom(transient, factor, from, { x: from.x + 5, y: from.y });
+    const moved = journey.view;
+    journey.resized(transient, original);
+    assert.equal(
+      journey.view.k,
+      (moved.k / transient.sky.fit) * original.sky.fit,
+    );
+  }
+});
+
+test("Eine gewöhnliche Rückkehr und eine andere Auswahl übernehmen keine ausstehende Nähe", () => {
+  const original = returnTerrain(547);
+  const transient = returnTerrain(552);
+  const journey = new Journey();
+  journey.choose();
+  journey.open(transient, { x: 0, y: 0, zoom: 5 });
+  journey.resized(transient, original);
+  assert.equal(journey.view.k, 5 * original.sky.fit);
+  journey.open(transient, { x: 0, y: 0, zoom: original.sky.closest });
+  const other = returnTerrain(552, "nordlb");
+  const otherRestored = returnTerrain(547, "nordlb");
+  journey.choose();
+  journey.open(other);
+  const before = journey.view;
+  journey.resized(other, otherRestored);
+  assert.equal(
+    journey.view.k,
+    (before.k / other.sky.fit) * otherRestored.sky.fit,
+  );
+});
+
+test("Auch ein nicht erreichbarer Rückkehrzoom hält die aktuelle Obergrenze ein", () => {
+  const original = returnTerrain(547);
+  const transient = returnTerrain(552);
+  const journey = new Journey();
+  journey.choose();
+  journey.open(transient, { x: 0, y: 0, zoom: 1000 });
+  assert.equal(journey.view.k, transient.sky.fit * transient.sky.closest);
+  journey.resized(transient, original);
+  assert.equal(journey.view.k, original.sky.fit * original.sky.closest);
+});

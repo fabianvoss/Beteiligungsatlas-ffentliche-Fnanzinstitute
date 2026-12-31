@@ -15,6 +15,8 @@ import {
   type Told,
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
+import { cloudHeadings, cloudLanes } from "./cloud-render.ts";
+import { CloudFrameMemo } from "./cloud-frame.ts";
 import {
   compactWayFits,
   legacyWayNeedsCompact,
@@ -50,7 +52,14 @@ import { hyphenated } from "./model.ts";
 import { Nets, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
-import { hintAt, hit, sceneOf, type Scene, type Tappable } from "./touch.ts";
+import {
+  completeCloudFrame,
+  hintAt,
+  hit,
+  sceneOf,
+  type Scene,
+  type Tappable,
+} from "./touch.ts";
 import { placeTexts, type Ground, type Memory, type Want } from "./texts.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
@@ -81,6 +90,7 @@ type View = {
   /** Where the texts stood last, and where they will in the end. */
   memory: Memory;
   goal?: Ground["goal"];
+  restingCloud?: boolean;
 };
 
 /** Where the camera goes with it. */
@@ -132,6 +142,7 @@ export class Picture {
   /** Where the texts stand in the last picture. */
   private memory: Memory = nowhere;
   private last?: Frame;
+  private cloudFrame = new CloudFrameMemo();
   private tween?: {
     from: ReadonlyMap<string, Point>;
     start: number;
@@ -145,6 +156,13 @@ export class Picture {
   private resting = 0;
   private quiet = true;
   private held = false;
+  // A raw pointer-down may precede the Journey's first grip. Defer only a
+  // formerly exact cloud opening, then discard it at the very first move.
+  private delayedCloud?: { before: Terrain; at: Camera };
+  // An untouched direct/ordinary opening may pass through another ordinary
+  // calculated view whose note settles the picture 14px away from its exact
+  // detail. Remember the original only until a genuine cloud view or gesture.
+  private viewOpening?: { before: Terrain; at: Camera };
   private text: Lettering;
   private report: Report;
 
@@ -186,11 +204,14 @@ export class Picture {
   private remeasure = () => {
     if (this.gone) return;
     if (this.text.remeasure()) {
+      this.cloudFrame.clear();
       this.skies.forget();
       this.nets.forget();
       if (this.width) {
+        const before = this.terrain;
         this.sky = this.skies.for(this.screen);
         this.rebuild();
+        this.reframeCloud(before);
       }
     }
     // The letters may look different even where they are as wide as before.
@@ -213,9 +234,12 @@ export class Picture {
     top = this.top,
   ) {
     if (!width || !height) return;
+    if (width !== this.width || height !== this.height)
+      this.viewOpening = undefined;
     const raised = this.top - top;
     this.top = top;
     const before = this.width ? this.terrain : undefined;
+    const cameraBefore = { ...this.journey.view };
     this.foot = foot;
     this.width = width;
     this.height = height;
@@ -223,8 +247,14 @@ export class Picture {
     this.sky = this.skies.for(this.screen);
     const { slots } = this.memory;
     this.rebuild();
+    if (
+      before &&
+      this.held &&
+      this.journey.canReopenCloud(before, this.terrain, cameraBefore)
+    )
+      this.delayedCloud ??= { before, at: cameraBefore };
     if (!before) this.go(this.aim);
-    else if (this.journey.resized(before, this.terrain, raised)) {
+    else if (this.journey.resized(before, this.terrain, raised, !this.held)) {
       // The figures stay where they stand, too.
       this.memory = { ...this.memory, slots };
       if (this.journey.flying) this.landing = this.textsAtHome();
@@ -293,6 +323,35 @@ export class Picture {
   /** Shows something else: everything glides to its new place. */
   show(shown: Shown, aim: Aim) {
     const left = !shown.focus && this.active;
+    const before = this.width && this.active ? this.terrain : undefined;
+    const cameraBefore = { ...this.journey.view };
+    const changingView =
+      aim === "here" &&
+      !!before?.net &&
+      shown.focus === before.net.id &&
+      shown.recorded === this.shown.recorded &&
+      !shown.way &&
+      !before.net.way &&
+      (shown.calculated || this.shown.calculated) &&
+      wording(shown.own) !== wording(before.net.own);
+    const keepOrdinaryCover =
+      changingView && !this.shown.calculated && !!shown.calculated;
+    const originalOpening =
+      changingView && !this.held && before
+        ? this.journey.ordinaryOpeningAt(before, cameraBefore)
+          ? { before, at: cameraBefore }
+          : this.viewOpening
+        : undefined;
+    if (aim !== "here" || shown.focus !== this.active?.id)
+      this.delayedCloud = undefined;
+    if (
+      aim !== "here" ||
+      shown.focus !== this.active?.id ||
+      shown.recorded !== this.shown.recorded ||
+      shown.way ||
+      this.active?.way
+    )
+      this.viewOpening = undefined;
     // Left or found again by zooming, it already shows that.
     const known =
       aim === "here" &&
@@ -316,7 +375,25 @@ export class Picture {
     if (!this.width) return;
     // What stands still doesn't move when less or more below it is covered.
     if (aim === "here") this.journey.covered(screen, this.screen);
-    if (known) return this.draw();
+    if (known) {
+      // The note alone may cross the measured density boundary. Compute a
+      // prospective arrangement, retaining the exact former ordinary circle
+      // and its cache if the new one still has no clouds.
+      if (before?.net && !before.net.way && screen.foot !== this.foot) {
+        this.rebuild(before.net);
+        if (
+          this.selection !== before.net &&
+          !this.reframeCloud(before, cameraBefore) &&
+          !before.net.clouds &&
+          this.selection?.clouds &&
+          !this.held &&
+          this.viewOpening
+        )
+          this.reframeCloud(this.viewOpening.before, this.viewOpening.at);
+      }
+      if (this.selection?.clouds) this.viewOpening = undefined;
+      return this.draw();
+    }
     this.settleTexts();
     this.glide();
     // The net folds back into the sky on the way out.
@@ -327,7 +404,18 @@ export class Picture {
     if (aim === "home" && !shown.focus) {
       this.tween = undefined;
       this.flyHome();
-    } else this.go(shorter ? "opening" : aim);
+    } else {
+      const reframed =
+        aim === "here" &&
+        before &&
+        (this.reframeCloud(before, cameraBefore, keepOrdinaryCover) ||
+          (!!originalOpening &&
+            !!this.selection?.clouds &&
+            this.reframeCloud(originalOpening.before, originalOpening.at)));
+      if (!reframed) this.go(shorter ? "opening" : aim);
+      this.viewOpening =
+        !reframed && !this.selection?.clouds ? originalOpening : undefined;
+    }
     // However long all of this took, the movement is seen from its beginning.
     if (this.tween) this.tween.start = performance.now();
     this.draw();
@@ -337,8 +425,26 @@ export class Picture {
       this.tween = { from: this.last.positions, start: performance.now() };
   }
 
-  private rebuild() {
-    this.select();
+  private reframeCloud(
+    before: Terrain,
+    at = this.journey.view,
+    keepOrdinaryCover = false,
+  ) {
+    if (!this.journey.canReopenCloud(before, this.terrain, at)) return false;
+    if (this.held) {
+      this.delayedCloud ??= { before, at: { ...at } };
+      return false;
+    }
+    return this.journey.reopenCloud(
+      before,
+      this.terrain,
+      at,
+      keepOrdinaryCover,
+    );
+  }
+  private rebuild(retainOrdinary?: Selection) {
+    this.select(undefined, retainOrdinary);
+    if (retainOrdinary && this.selection === retainOrdinary) return;
     this.memory = { ...this.memory, slots: new Map() };
     const { shown, selection } = this;
     this.lanes = lanesOf(shown.recorded, selection?.lines);
@@ -372,7 +478,7 @@ export class Picture {
     }
     this.selection = selection;
   }
-  private select(compact?: ReadonlySet<string>) {
+  private select(compact?: ReadonlySet<string>, retainOrdinary?: Selection) {
     const { shown, selection } = this;
     const id = shown.focus ?? selection?.id;
     if (!id || !this.byId.has(id)) {
@@ -390,6 +496,7 @@ export class Picture {
       this.sky,
       this.screen,
       compact ?? (left ? selection?.way?.compact?.protectedFigures : undefined),
+      retainOrdinary,
     );
   }
 
@@ -408,12 +515,16 @@ export class Picture {
   /** Zooms while what is at `from` comes to `to`. */
   move(factor: number, from: Point, to = from) {
     if (!this.width) return;
+    this.delayedCloud = undefined;
+    this.viewOpening = undefined;
     this.tell(this.journey.zoom(this.terrain, factor, from, to));
     this.draw();
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
   zoomBy(factor: number, on = this.mid) {
     if (!this.width) return;
+    this.delayedCloud = undefined;
+    this.viewOpening = undefined;
     const now = performance.now();
     this.tell(this.journey.glide(this.terrain, factor, on, now));
     this.draw();
@@ -457,6 +568,14 @@ export class Picture {
   hit(p: Point) {
     return this.last && hit(this.touched(this.last), p);
   }
+  /** A cloud star leads to its institution even in a calculated view. */
+  isCloudStar(id: string) {
+    const { last, active } = this;
+    if (!last || !active?.clouds?.opens.has(id) || last.selection !== active)
+      return false;
+    const item = last.items.find((item) => item.id === id);
+    return !!item && !last.symbols.has(item);
+  }
   /** What a pointer on an institution tells, if the picture doesn't. */
   hint(id: string) {
     return this.last && hintAt(this.touched(this.last), id);
@@ -470,7 +589,15 @@ export class Picture {
     const { screen, shown, lanes, selection } = this;
     const active = !!this.active;
     const camera = this.journey.view;
-    return { ...last, screen, shown, lanes, camera, selection, active };
+    return {
+      ...last,
+      screen,
+      shown,
+      lanes: last.selection?.clouds ? last.lanes : lanes,
+      camera,
+      selection,
+      active,
+    };
   }
 
   /**
@@ -499,7 +626,13 @@ export class Picture {
   hold(held: boolean) {
     if (held === this.held) return;
     this.held = held;
-    if (!held) this.draw();
+    if (held) this.viewOpening = undefined;
+    if (!held) {
+      const delayed = this.delayedCloud;
+      this.delayedCloud = undefined;
+      if (delayed) this.reframeCloud(delayed.before, delayed.at);
+      this.draw();
+    }
   }
   private rest = () => {
     if (this.held) return;
@@ -535,6 +668,7 @@ export class Picture {
       away: journey.away(terrain),
       active: this.active,
       focusing: journey.focusing,
+      restingCloud: !moving && !this.held && !this.tween,
       glide,
       memory: this.memory,
       goal: {
@@ -670,7 +804,9 @@ export class Picture {
     // Those of the same rank stay in the order of their ids.
     items.sort((a, b) => b.rank - a.rank);
 
-    const open = this.openLines(active, camera, positions, clear, morph);
+    const cloudPart = morph * (glide?.part ?? 1);
+    const lanes = cloudLanes(active, this.lanes, cloudPart);
+    const open = this.openLines(active, camera, positions, clear, morph, lanes);
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
       ? this.netWants(active, items, camera, standings, shares, hub)
@@ -682,6 +818,17 @@ export class Picture {
         zoom: camera.k / this.sky.fit,
         sparse: this.sky.sparse,
         open,
+        headings:
+          active &&
+          focus &&
+          cloudHeadings(
+            active,
+            positions.get(active.id)!,
+            z,
+            cloudPart,
+            this.text,
+            this.narrow,
+          ),
         net: active && {
           way: !!active.way,
           figures: explore >= 0.5,
@@ -715,7 +862,7 @@ export class Picture {
               : // On the way back into the sky they shrink to what they are there.
                 mix(size, usual, morph);
     }
-    const { byId, shown, lanes, selection } = this;
+    const { byId, shown, selection } = this;
     const frame: Frame = {
       screen: this.screen,
       sky,
@@ -737,10 +884,21 @@ export class Picture {
       ),
       names: placed.names,
       figures: placed.figures,
+      ...(placed.headings && { headings: placed.headings }),
       open,
       clear,
       morph,
     };
+    // A genuine stationary cloud frame may be repeated while the painter
+    // finishes fading names. Reuse only its completely identical immutable
+    // geometry and exact finished marker/scene identity; never a moved frame.
+    if (view.restingCloud && active?.clouds) {
+      const completed = this.cloudFrame.complete(frame, (base) =>
+        completeCloudFrame(base, this.text),
+      );
+      return { frame: completed, memory: placed.memory };
+    }
+    this.cloudFrame.clear();
     return { frame, memory: placed.memory };
   }
 
@@ -798,9 +956,17 @@ export class Picture {
               : share && "share";
       /** On which side of its symbol the name stands on the way. */
       const beside = active.way?.sides.get(id);
+      const opening = active.clouds?.opens.get(id);
+      const nameReady = !opening || z + 1e-6 >= opening.name;
+      const signReady = !opening || z + 1e-6 >= opening.sign;
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
-        morph === 1 && (own ? z >= active.roomy - 1e-6 : z >= 1 && clear > 0.5);
+        morph === 1 &&
+        (opening
+          ? nameReady
+          : own
+            ? z >= active.roomy - 1e-6
+            : z >= 1 && clear > 0.5);
       return {
         id,
         x,
@@ -809,13 +975,14 @@ export class Picture {
         degree: sky.degree(id),
         role,
         size:
-          alpha <= 0.2 || (stars && !own)
+          alpha <= 0.2 || (stars && !own) || !signReady
             ? 0
             : role === "chosen"
               ? large
               : small,
         // Around a selection, only what one looks at is told.
-        name: alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
+        name:
+          nameReady && alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
         rows:
           beside !== undefined
             ? []
@@ -825,7 +992,11 @@ export class Picture {
                   ? active.figures.get(id)
                   : share && [share],
               ),
-        first: beside,
+        first:
+          beside ??
+          (opening || (active.clouds && narrow && role === "chosen")
+            ? 2
+            : undefined),
         promised: certain ? (beside ?? 2) : undefined,
         sides: this.sidesFor(active, item, focus!, morph),
       };
@@ -866,8 +1037,9 @@ export class Picture {
     positions: Map<string, Point>,
     clear: Map<string, number>,
     morph: number,
+    lanes: ReadonlyMap<Line, number>,
   ): Open[] {
-    const { lanes, screen } = this;
+    const { screen } = this;
     const found: Open[] = [];
     const add = (line: Line, own: boolean) => {
       const [from, to] = ends(line, { positions, lanes });

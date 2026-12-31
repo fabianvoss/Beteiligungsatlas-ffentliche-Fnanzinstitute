@@ -135,12 +135,13 @@ export function Network({
     line.recorded ? select(line.recorded) : openWay(line);
   /**
    * A neighbor in a calculated view opens its way instead of taking the focus.
-   * On a way each one takes it.
+   * Stars in a cloud and stations on a way take the focus.
    */
   const choose = (id: string) => {
     const onward =
       !way &&
       id !== focus &&
+      !picture.current?.isCloudStar(id) &&
       holdings?.lines.find(
         (l) => l.steps && (l.source === id || l.target === id),
       );
@@ -317,7 +318,7 @@ export function Network({
       )}
     </button>
   );
-  const quote = ({ line, box, figure, own }: Drawn) => (
+  const quote = ({ line, box, figure, own, marker }: Drawn) => (
     <button
       key={line.id}
       className={
@@ -336,7 +337,8 @@ export function Network({
       onBlur={() => setHint(undefined)}
     >
       {figure &&
-        [line.before, line.value, line.after].filter(Boolean).join(" ")}
+        (marker ??
+          [line.before, line.value, line.after].filter(Boolean).join(" "))}
     </button>
   );
   return (

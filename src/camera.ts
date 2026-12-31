@@ -108,12 +108,13 @@ export function standing(
 
 /** From where one sees a selection as it opens, or from another zoom. */
 function detail({ sky, net }: Terrain, k = net!.opens): Camera {
-  const { id, k0, way } = net!;
+  const { id, k0, way, clouds } = net!;
   const { x, y } = sky.places.get(id)!;
-  if (!way) return { x, y, k };
+  const middle = way?.middle ?? clouds?.middle;
+  if (!middle) return { x, y, k };
   // While it folds into the sky, its middle comes to the selection.
   const w = morphAt(k, sky) / k0;
-  return { x: x + way.middle.x * w, y: y + way.middle.y * w, k };
+  return { x: x + middle.x * w, y: y + middle.y * w, k };
 }
 
 /** The same prospective camera as the real opening. */
@@ -204,6 +205,13 @@ export class Journey {
   private flight?: { from: Camera; to: Camera; start: number; time: number };
   private lit = 0;
   private around = 0;
+  private untouchedOpening = false;
+  // An explicit return may hit the zoom ceiling before its header is resized.
+  // Keep the requested normalized zoom for that same selection until it fits.
+  private returningZoom?: { id: string; zoom: number };
+  // The legacy ordinary circle remains centered on the whole canvas when
+  // the calculated view first adds its note to an untouched direct cloud.
+  private coveredOrdinaryOpening?: string;
 
   get view(): Readonly<Camera> {
     return this.camera;
@@ -241,23 +249,33 @@ export class Journey {
 
   /** Something else is chosen, or nothing is left of what was. */
   choose() {
+    this.returningZoom = undefined;
     this.hold = { ...this.hold, is: "held" };
   }
   /** The selection is closed: zooming won't find it again. */
   giveUp() {
+    this.returningZoom = undefined;
     this.hold = { ...this.hold, is: "given up" };
   }
   /** Is there at once: at a place, or where it all opens. */
   open(t: Terrain, at?: Point & { zoom: number }) {
+    this.untouchedOpening = !at;
+    this.returningZoom = undefined;
+    this.coveredOrdinaryOpening = undefined;
     this.flight = this.grip = this.zooming = undefined;
     if (at) {
       const { x, y, zoom } = at;
-      this.camera = { x, y, k: limit(zoom * t.sky.fit, t) };
+      const requested = zoom * t.sky.fit;
+      const k = limit(requested, t);
+      this.camera = { x, y, k };
+      const net = this.chosen(t);
+      if (net && k < requested) this.returningZoom = { id: net.id, zoom };
     } else this.camera = this.chosen(t) ? detail(t) : wholeSky(t.sky);
     this.aimAnew(t);
   }
   /** Flies out to the whole sky. A selection folds back into it on the way. */
   flyHome(t: Terrain, now: number) {
+    this.returningZoom = undefined;
     if (this.chosen(t)) this.hold = { ...this.hold, is: "leaving" };
     this.zooming = this.grip = undefined;
     const to = wholeSky(t.sky);
@@ -274,11 +292,101 @@ export class Journey {
     if (camera.k)
       camera.y += (middleOf(after).y - middleOf(before).y) / camera.k;
   }
+  /** Exact, untouched ordinary opening before a calculated view covers room.
+   * Never infer this from a near-enough camera after somebody moved it. */
+  ordinaryOpeningAt(t: Terrain, at = this.camera) {
+    const net = this.chosen(t);
+    if (
+      !this.untouchedOpening ||
+      !net ||
+      net.clouds ||
+      net.way ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    return this.atOpening(this.untouchedDetail(t), at);
+  }
+  private untouchedDetail(t: Terrain) {
+    const camera = detail(t);
+    if (
+      t.net &&
+      t.net.id === this.coveredOrdinaryOpening &&
+      !t.net.clouds &&
+      !t.net.way
+    )
+      camera.y +=
+        (middleOf(t.screen).y - middleOf({ ...t.screen, foot: 0 }).y) /
+        camera.k;
+    return camera;
+  }
+  private atOpening(was: Camera, at: Camera) {
+    return !(
+      Math.abs(Math.log(at.k / was.k)) > 1e-8 ||
+      Math.hypot(at.x - was.x, at.y - was.y) * at.k > 1e-6
+    );
+  }
+  /** The measured opening may change between an ordinary circle and clouds
+   * after the preview takes just a few pixels. Re-open only a still-exact
+   * opening of this same institution, never someone's moved/held camera or
+   * an open way. An explicit saved return place is not such a reflow. */
+  canReopenCloud(before: Terrain, after: Terrain, at = this.camera) {
+    const old = this.chosen(before),
+      next = this.chosen(after);
+    if (
+      !this.untouchedOpening ||
+      !old ||
+      !next ||
+      old.id !== next.id ||
+      old.way ||
+      next.way ||
+      (!old.clouds && !next.clouds) ||
+      this.flying ||
+      this.leaving ||
+      this.grip ||
+      this.zooming
+    )
+      return false;
+    const was = this.untouchedDetail(before),
+      now = detail(after);
+    if (was.x === now.x && was.y === now.y && was.k === now.k) return false;
+    return this.atOpening(was, at);
+  }
+  reopenCloud(
+    before: Terrain,
+    after: Terrain,
+    at = this.camera,
+    keepOrdinaryCover = false,
+  ) {
+    if (!this.canReopenCloud(before, after, at)) return false;
+    const covered =
+      keepOrdinaryCover &&
+      !!before.net?.clouds &&
+      !after.net?.clouds &&
+      !before.screen.foot &&
+      !!after.screen.foot &&
+      before.screen.width === after.screen.width &&
+      before.screen.height === after.screen.height;
+    this.open(after);
+    if (covered) {
+      this.covered(before.screen, after.screen);
+      this.coveredOrdinaryOpening = after.net!.id;
+    }
+    return true;
+  }
   /**
    * The screen has another size, and its upper edge is so much higher on the
    * page. Tells whether one still looks at the same, or all opened anew.
    */
-  resized(before: Terrain, after: Terrain, raised = 0) {
+  resized(
+    before: Terrain,
+    after: Terrain,
+    raised = 0,
+    allowCloudReopen = true,
+  ) {
+    if (allowCloudReopen && this.reopenCloud(before, after)) return false;
     // A way is arranged anew for the screen, so it opens anew as well.
     const anew =
       !!this.chosen(before)?.way && !this.flying && !this.away(before);
@@ -291,7 +399,30 @@ export class Journey {
     const by = after.sky.fit / before.sky.fit;
     // Before the first frame, the flight may still start at this camera.
     // Keep that start intact until it is scaled separately below.
-    const camera = (this.camera = { ...this.camera, k: this.camera.k * by });
+    const previous = this.camera;
+    // A saved place measures its zoom from the whole sky. Recover that
+    // normalized zoom before applying the new fit, just as open() does.
+    // Multiplying by the ratio first can lose one bit on a return to the
+    // same fit, exchanging a measured cloud marker for a different target.
+    // A flight still scales its current camera and its start together.
+    let k = this.flight
+      ? previous.k * by
+      : before.sky.fit === after.sky.fit
+        ? previous.k
+        : (previous.k / before.sky.fit) * after.sky.fit;
+    const saved = this.returningZoom;
+    if (saved) {
+      if (
+        this.chosen(before)?.id === saved.id &&
+        this.chosen(after)?.id === saved.id
+      ) {
+        const requested = saved.zoom * after.sky.fit;
+        k = limit(requested, after);
+        this.aimAnew(after, k);
+        if (k >= requested) this.returningZoom = undefined;
+      } else this.returningZoom = undefined;
+    }
+    const camera = (this.camera = { ...previous, k });
     const home = wholeSky(after.sky);
     if (this.flight) {
       const { from } = this.flight;
@@ -335,6 +466,7 @@ export class Journey {
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
   glide(t: Terrain, factor: number, on: Point, now: number): Told {
+    if (factor !== 1) this.returningZoom = undefined;
     const { zooming } = this;
     const step = Math.log(factor);
     // A trackpad already comes in small steps.
@@ -434,6 +566,10 @@ export class Journey {
   }
 
   private bring(t: Terrain, factor: number, from: Point, to: Point): Told {
+    if (factor !== 1 || from.x !== to.x || from.y !== to.y) {
+      this.untouchedOpening = false;
+      this.returningZoom = undefined;
+    }
     const { camera } = this;
     const { sky } = t;
     const active = this.chosen(t);
@@ -550,6 +686,7 @@ export class Journey {
   }
   /** Only a light of the selection remains, until one zooms in at it. */
   private leave(t: Terrain) {
+    this.returningZoom = undefined;
     this.hold.is = "left";
     this.aimAnew(t);
   }
