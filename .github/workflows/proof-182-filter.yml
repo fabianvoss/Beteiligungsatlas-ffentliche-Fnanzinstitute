@@ -1,0 +1,52 @@
+name: Proof 182 filter
+on:
+  push:
+    branches: [dot/proof-182-filter-2]
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Native ${{ matrix.project }}
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - run: |
+          test "$(git rev-parse HEAD^)" = "eb583a056649417057e1117a97547e72553e810b"
+          test "$(git rev-parse 'eb583a056649417057e1117a97547e72553e810b^{tree}')" = "a519681b3dbe388f984225c2bbe385bbac8190ad"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/proof-182-filter.yml"
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - run: |
+          pnpm exec playwright test phone.spec.ts --grep="Im schmalen Fenster am Rechner behält" --project="${{ matrix.project }}" --list
+          pnpm exec playwright test phone.spec.ts --grep="Im schmalen Fenster am Rechner behält" --project="${{ matrix.project }}" --workers=1 --retries=0 --trace=on --reporter=list,json
+        env:
+          ATLAS_REST_ONLY: "1"
+          WEBKIT: "1"
+          PLAYWRIGHT_JSON_OUTPUT_NAME: proof.json
+      - if: always()
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("proof.json","utf8"));console.log("RAW",JSON.stringify(r.stats));if(r.stats.expected!==1||r.stats.skipped!==0||r.stats.unexpected!==0||r.stats.flaky!==0)process.exit(1)'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: proof-182-${{ matrix.project }}
+          path: |
+            proof.json
+            test-results/
+          if-no-files-found: error
