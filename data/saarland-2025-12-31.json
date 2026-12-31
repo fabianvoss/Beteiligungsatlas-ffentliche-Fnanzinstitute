@@ -366,6 +366,28 @@
       "retrieved": "2026-12-24",
       "from": null,
       "to": null
+    },
+    {
+      "id": "rp-bir-satzung",
+      "title": "Satzung des Landkreises Birkenfeld für die Kreissparkasse Birkenfeld (Birkenfelder Landesbank)",
+      "publisher": "Landkreis Birkenfeld",
+      "url": "https://www.landkreis-birkenfeld.de/city_info/display/dokument/show.cfm?id=354251&region_id=310",
+      "version": "2009-07-06",
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "rp-bir-impressum",
+      "title": "Impressum",
+      "publisher": "Kreissparkasse Birkenfeld",
+      "url": "https://www.ksk-birkenfeld.de/de/home/toolbar/impressum.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1211,7 +1233,7 @@
     {
       "id": "kreissparkasse-birkenfeld",
       "short": "Kreissparkasse Birkenfeld",
-      "name": "Kreissparkasse Birkenfeld",
+      "name": "Kreissparkasse Birkenfeld (Birkenfelder Landesbank)",
       "kind": "Bank",
       "identity": [
         {
@@ -1219,6 +1241,11 @@
           "location": "Rang 249 · PDF-S. 6",
           "extract": "Kreissparkasse Birkenfeld · Idar-Oberstein · SVRP",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "rp-bir-satzung",
+          "location": "§ 1 Abs. 1 · PDF-S. 1",
+          "extract": "Kreissparkasse Birkenfeld (Birkenfelder Landesbank)."
         }
       ],
       "context": [],
@@ -1231,6 +1258,16 @@
             "location": "Rang 249 · PDF-S. 6",
             "extract": "Kreissparkasse Birkenfeld · Idar-Oberstein · SVRP",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Anstalt des öffentlichen Rechts",
+        "evidence": [
+          {
+            "source": "rp-bir-impressum",
+            "location": "Impressum · Herausgeber",
+            "extract": "Anstalt des öffentlichen Rechts"
           }
         ]
       }
