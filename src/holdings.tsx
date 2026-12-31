@@ -216,16 +216,13 @@ export function SightButton({
       </button>
       {notes.length > 0 && (
         <p id={hint}>
-          {notes.map((note, i) => (
-            <span key={note}>
-              {note}{" "}
-              {context && i === notes.length - 1 && (
-                <button className="association-context" onClick={context}>
-                  Besondere Quoten
-                </button>
-              )}
-            </span>
-          ))}
+          {context ? (
+            <button className="association-context" onClick={context}>
+              Besondere Quoten
+            </button>
+          ) : (
+            notes.map((note) => <span key={note}>{note} </span>)
+          )}
         </p>
       )}
     </div>

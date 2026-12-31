@@ -48,7 +48,14 @@ test("Vermögen trennt den unbekannten Halterrest von der Rechtsquote", async ({
   await search.press("Enter");
   await settled(page);
   // The chosen calculated view persists when another institution is focused.
-  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  const context = page.getByRole("button", { name: "Besondere Quoten" });
+  await expect(context).toBeVisible();
+  expect(
+    await context
+      .locator("..")
+      .evaluate((p) => p.getBoundingClientRect().height),
+  ).toBeLessThanOrEqual(28);
+  await context.click();
   await expect(panel.getByText(/60,00 %.*Halter/)).toBeVisible();
 });
 
@@ -138,7 +145,14 @@ test("Rechtliche Gesamtquote wird neben, nicht im Vermögensnetz dargestellt", a
   await show(page, "Vermögen");
   const map = page.getByRole("region", { name: "Beteiligungsnetz" });
   await expect(map.getByRole("button", { name: /V → T/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  const context = page.getByRole("button", { name: "Besondere Quoten" });
+  await expect(context).toBeVisible();
+  expect(
+    await context
+      .locator("..")
+      .evaluate((p) => p.getBoundingClientRect().height),
+  ).toBeLessThanOrEqual(28);
+  await context.click();
   const panel = page.getByRole("dialog");
   await expect(
     panel.getByText(

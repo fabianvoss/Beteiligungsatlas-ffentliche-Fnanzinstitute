@@ -7,7 +7,7 @@ export type Selection =
   | { kind: "relationship"; id: string }
   | { kind: "share"; source: string; target: string }
   | { kind: "way"; sight: Calculated; stake: ViewStake }
-  | { kind: "association-context"; id: string; view: NetView }
+  | { kind: "association-context"; id: string; view: NetView; notes: string[] }
   | { kind: "help" }
   | { kind: "coverage" }
   | { kind: "historical" };

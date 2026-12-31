@@ -225,6 +225,7 @@ function App() {
                 kind: "association-context",
                 id: focus,
                 view: shown.context!,
+                notes: shown.notes,
               })
           : undefined
       }

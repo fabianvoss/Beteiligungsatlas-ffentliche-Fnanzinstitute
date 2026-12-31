@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { build } from "esbuild";
+import { dirname } from "node:path";
 import { readFile } from "node:fs/promises";
 import type { loadAtlas } from "../src/atlas.ts";
 
@@ -35,6 +36,7 @@ export async function renderAtlas(
                     anchor + "\n options: " + JSON.stringify(options) + ",",
                   ),
                   loader: "ts",
+                  resolveDir: dirname(path),
                 };
               },
             );

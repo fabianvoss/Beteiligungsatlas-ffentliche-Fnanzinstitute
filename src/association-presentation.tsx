@@ -145,8 +145,9 @@ export function ResidualDetails({ stake }: { stake: ViewStake }) {
       </p>
       {stake.unknownHolderFactor && (
         <p>
-          {figure(stake.unknownHolderFactor)} der Halter des Verbands sind nicht
-          bekannt. Nur dieser Rest wird auf dessen Beteiligungsweg angewandt.
+          {figure(stake.unknownHolderFactor)} der Verbandsanteile entfallen auf
+          unbekannte Halter. Nur dieser Rest wird auf dessen Beteiligungsweg
+          angewandt.
         </p>
       )}
     </section>
@@ -157,20 +158,28 @@ export function ResidualDetails({ stake }: { stake: ViewStake }) {
 export function AssociationContext({
   view,
   id,
+  notes,
   select,
 }: {
   view: NetView;
   id: string;
+  notes: string[];
   select: Select;
 }) {
   return (
     <>
       <h2>Besondere Quoten</h2>
       <h3>{atlas.profile(id).short}</h3>
+      {notes.map((note) => (
+        <p className="note" key={note}>
+          {note}
+        </p>
+      ))}
       {view.unknownOwners && (
         <p>
-          {figure(view.unknownOwners)} der Halter sind nicht bekannt. Dieser
-          Rest bleibt beim Verband; er ist keine Beteiligung an sich selbst.
+          {figure(view.unknownOwners)} der Verbandsanteile entfallen auf
+          unbekannte Halter. Dieser Rest bleibt beim Verband; er ist keine
+          Beteiligung an sich selbst.
         </p>
       )}
       {view.nonDivisibleAttributed?.map((row) => (
