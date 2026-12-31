@@ -22,6 +22,9 @@ import {
 } from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import { exactComputedStroke } from "./holdings-stroke.ts";
+import type {} from "./holdings-native-entry.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
@@ -286,7 +289,7 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
   page,
 }) => {
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, panel } = parts(page);
   await expect(page.locator(".legend")).toContainText("Versicherer");
   await choose("Brandkasse Hannover");
@@ -310,9 +313,26 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   await expect(
     figure("Brandkasse Hannover", "ALTE OLDENBURGER Kranken"),
   ).toHaveAccessibleName(/60,00 %/);
-  expect(await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken")).toBe(
-    "dashed",
-  );
+  const oldDash = await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken");
+  if (process.env.ATLAS_URL) expect(oldDash).toBe("dashed");
+  else {
+    const actual = await page.evaluate(() => window.holdingsObserved());
+    const source = institutionId(atlas, "Brandkasse Hannover");
+    const target = institutionId(atlas, "ALTE OLDENBURGER Kranken");
+    const lines = actual.lines.filter(
+      (l) => l.source === source && l.target === target,
+    );
+    const line = lines[0];
+    const evidence = actual.evidence.lines.find((l) => l.id === line?.id);
+    await test
+      .info()
+      .attach("actual-stroke-vs-pixel-proxy", {
+        body: JSON.stringify({ oldDash, lines, evidence }),
+        contentType: "application/json",
+      });
+    expect(lines).toHaveLength(1);
+    expect(exactComputedStroke(line, evidence)).toBe(true);
+  }
   await expect(
     figure("Brandkasse Hannover", "Provinzial Leben Hannover"),
   ).toHaveText("90,00 %");
