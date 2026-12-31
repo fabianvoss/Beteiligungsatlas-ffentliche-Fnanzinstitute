@@ -448,9 +448,16 @@ function inSky(all: readonly Want[], board: Board): Given {
     // It was just the selection, so others make room for its name.
     const over = ground.growing || want.role === "left";
     let best: { side: number; room: Label[]; hidden: Want[] } | undefined;
+    const tracing = want.id === "sparkasse-saarbruecken" && want.role === "left";
+    const attempts: unknown[] = [];
     for (const side of order) {
       const room = labelOf.map((of) => of(side));
-      if (!board.inside(room[0]) || !board.free(...room)) continue;
+      const inside = board.inside(room[0]);
+      const unoccupied = inside && board.free(...room);
+      if (!inside || !unoccupied) {
+        if (tracing) attempts.push({side,room,inside,unoccupied,blockers:[...board.texts].filter(([,other])=>meet(room,other)).map(([id,other])=>({id,other})),reserved:[...board.taken.near(room)]});
+        continue;
+      }
       // Slanting beside it, a name reaches into the corner of its own symbol.
       const isOther = (other: Want) => other !== want;
       const hidden = stars.cover(room, isOther)
@@ -466,11 +473,14 @@ function inSky(all: readonly Want[], board: Board): Given {
             room,
             room.map((_, i) => square(at(other, i), hubStar)),
           ));
-      if (hidden.some(firm)) continue;
+      const firmBlocked = hidden.some(firm);
+      if (tracing) attempts.push({side,room,inside,unoccupied,hidden:hidden.map(other=>({id:other.id,firm:firm(other),settled:settled.has(other),protected:!!least(other),room:roomOf(other)})),firmBlocked,over,best:best?.side});
+      if (firmBlocked) continue;
       if (best && hidden.length) continue;
       best = { side, room, hidden };
       if (!hidden.length) break;
     }
+    if (tracing) console.log("ALLOCATOR_TRACE "+JSON.stringify({want,zoom:ground.zoom,screen:ground.screen,order,attempts,best:best?.side,spare:board.spare},(_,v)=>typeof v==="bigint"?v+"n":v));
     if (!best) return false;
     const { side, room, hidden } = best;
     for (const other of hidden)

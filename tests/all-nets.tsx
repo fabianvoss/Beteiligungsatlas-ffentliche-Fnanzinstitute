@@ -219,6 +219,18 @@ async function open({ width, height, count }: Survey) {
     return all;
   }
 
+  function diagnostic(id: string) {
+    const paint = watchNet(below, above, sprites, () => rest(() => picture.draw()));
+    const frame = (picture as unknown as { last: Frame }).last;
+    const at = picture.look(id)!;
+    const p = { x: at.x, y: at.y };
+    const exact = picture.hit(p);
+    const rounded = picture.hit({ x: Math.round(p.x), y: Math.round(p.y) });
+    const item = frame.items.find(i => i.id === id);
+    const mark = paint.marks.get([p.x, p.y].map(n => n.toFixed(3)).join());
+    const words = paint.words.filter(w => Math.abs(w.x-p.x)<160 && Math.abs(w.y-p.y)<100);
+    return { id, p, exact, rounded, mark, item, name: at.name, sameGrid3: starOf(id).length, sameGrid1: starOf(id,1).length, witness: starOf(id,1)[0], screen: frame.screen, camera: frame.camera, active: frame.active, selection: frame.selection?.id, route: !!frame.selection?.way, focus: scene.focus, morph:frame.morph, light:frame.light, words };
+  }
   return {
     ids: full.institutions.map((n) => n.id),
     /** The institutions that one part of a check looks at. */
@@ -1067,8 +1079,20 @@ async function open({ width, height, count }: Survey) {
         if (focus) return { wrong: ["löst sich nicht auf"], apart };
         const star = starOf(member);
         const selection = starOf(id);
-        if (!star.length || !selection.length)
+        if (!star.length || !selection.length) {
+          const raw = { member, focus: id, star: diagnostic(member), selection: diagnostic(id), route: members.map(diagnostic) };
+          const dest = diagnostic(member);
+          const origin = diagnostic(id);
+          const candidate = dest.witness ?? (dest.exact && "institution" in dest.exact && dest.exact.institution === member ? dest.p:undefined);
+          const near: unknown[] = [];
+          if (candidate) for (let i=0;i<60;i++) {
+             rest(() => picture.move(step, candidate));
+             if (i===0 || i===5 || i===15 || i===30 || i===59 || focus) near.push({i, focus, member:diagnostic(member), origin:diagnostic(id)});
+             if (focus) break;
+          }
+          console.log("DISSOLVE_TRACE "+JSON.stringify({from,to,step,raw,near}, (_,v)=>typeof v==="bigint"?v+"n":v));
           return { wrong: [short.get(member)! + " ist unsichtbar"], apart };
+        }
         // So close, zooming in cannot tell which of both one means.
         const close = star.some((a) => selection.some((b) => gap(a, b) < 30));
         if (member !== id && close) continue;
@@ -1651,7 +1675,19 @@ async function open({ width, height, count }: Survey) {
           const own = recorded.filter((line) => touches(line, id));
           rest(() => picture.show({ recorded, focus: id, own }, "home"));
           rest(() => picture.show({ recorded, own: [] }, "here"));
-          return !scene.institutions.find((n) => n.id === id)?.name;
+          const absent = !scene.institutions.find((n) => n.id === id)?.name;
+          if(absent) {
+             const raw = diagnostic(id);
+             const near:unknown[] = [];
+             for(let i=0;i<16;i++){
+               rest(() => picture.move(1.25, raw.p));
+               const next=diagnostic(id);
+               near.push({i,next});
+               if(next.name && next.item && next.mark?.some(m=>m.symbol)) break;
+             }
+             console.log("RELEASE_TRACE "+JSON.stringify({raw,near}, (_,v)=>typeof v==="bigint"?v+"n":v));
+          }
+          return absent;
         })
         .map((id) => short.get(id)!);
     },
