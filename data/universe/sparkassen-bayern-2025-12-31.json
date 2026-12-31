@@ -1,0 +1,394 @@
+{
+  "asOf": "2025-12-31",
+  "checked": "2026-12-29",
+  "basis": "DSGV-Rangliste 2025, alle 55 SVB-Institute; Abgleich mit Verbandsliste.",
+  "sources": ["by-dsgv-2025", "by-svb-liste"],
+  "entries": [
+    {
+      "id": "stadtsparkasse-muenchen",
+      "rank": 5,
+      "name": "Stadtsparkasse München",
+      "seat": "München",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-muenchen-starnberg-ebersberg",
+      "rank": 16,
+      "name": "Kreissparkasse München Starnberg Ebersberg",
+      "seat": "München",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-nuernberg",
+      "rank": 20,
+      "name": "Sparkasse Nürnberg",
+      "seat": "Nürnberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-schwaben-bodensee",
+      "rank": 23,
+      "name": "Sparkasse Schwaben-Bodensee",
+      "seat": "Memmingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mainfranken-wuerzburg",
+      "rank": 29,
+      "name": "Sparkasse Mainfranken Würzburg",
+      "seat": "Würzburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-augsburg",
+      "rank": 36,
+      "name": "Stadtsparkasse Augsburg",
+      "seat": "Augsburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-erlangen-hoechstadt-herzogenaurach",
+      "rank": 44,
+      "name": "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+      "seat": "Erlangen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-allgaeu",
+      "rank": 45,
+      "name": "Sparkasse Allgäu",
+      "seat": "Kempten",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-aschaffenburg-miltenberg",
+      "rank": 47,
+      "name": "Sparkasse Aschaffenburg Miltenberg",
+      "seat": "Aschaffenburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-ingolstadt-eichstaett",
+      "rank": 56,
+      "name": "Sparkasse Ingolstadt Eichstätt",
+      "seat": "Ingolstadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rosenheim-bad-aibling",
+      "rank": 61,
+      "name": "Sparkasse Rosenheim-Bad Aibling",
+      "seat": "Rosenheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-ansbach",
+      "rank": 74,
+      "name": "Sparkasse Ansbach",
+      "seat": "Ansbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-mittelfranken-sued",
+      "rank": 75,
+      "name": "Sparkasse Mittelfranken-Süd",
+      "seat": "Roth",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-niederbayern-mitte",
+      "rank": 85,
+      "name": "Sparkasse Niederbayern Mitte",
+      "seat": "Straubing",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-regensburg",
+      "rank": 89,
+      "name": "Sparkasse Regensburg",
+      "seat": "Regensburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-landshut",
+      "rank": 92,
+      "name": "Sparkasse Landshut",
+      "seat": "Landshut",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-oberland",
+      "rank": 93,
+      "name": "Sparkasse Oberland",
+      "seat": "Weilheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bamberg",
+      "rank": 97,
+      "name": "Sparkasse Bamberg",
+      "seat": "Bamberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-schweinfurt-hassberge",
+      "rank": 101,
+      "name": "Sparkasse Schweinfurt-Haßberge",
+      "seat": "Schweinfurt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-fuerstenfeldbruck",
+      "rank": 104,
+      "name": "Sparkasse Fürstenfeldbruck",
+      "seat": "Fürstenfeldbruck",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-fuerth",
+      "rank": 120,
+      "name": "Sparkasse Fürth",
+      "seat": "Fürth",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-passau",
+      "rank": 123,
+      "name": "Sparkasse Passau",
+      "seat": "Passau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-dachau",
+      "rank": 125,
+      "name": "Sparkasse Dachau",
+      "seat": "Dachau",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-hochfranken",
+      "rank": 128,
+      "name": "Sparkasse Hochfranken",
+      "seat": "Selb",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-nordschwaben",
+      "rank": 144,
+      "name": "Sparkasse Nordschwaben",
+      "seat": "Dillingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-altoetting-muehldorf",
+      "rank": 146,
+      "name": "Sparkasse Altötting-Mühldorf",
+      "seat": "Mühldorf/Inn",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bad-toelz-wolfratshausen",
+      "rank": 163,
+      "name": "Sparkasse Bad Tölz-Wolfratshausen",
+      "seat": "Bad Tölz",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-altbayern",
+      "rank": 164,
+      "name": "Sparkasse Altbayern",
+      "seat": "Aichach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-coburg-lichtenfels",
+      "rank": 167,
+      "name": "Sparkasse Coburg-Lichtenfels",
+      "seat": "Coburg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neumarkt-parsberg",
+      "rank": 171,
+      "name": "Sparkasse Neumarkt-Parsberg",
+      "seat": "Neumarkt Oberpf.",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bayreuth",
+      "rank": 172,
+      "name": "Sparkasse Bayreuth",
+      "seat": "Bayreuth",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-rottal-inn",
+      "rank": 173,
+      "name": "Sparkasse Rottal-Inn",
+      "seat": "Eggenfelden",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-kulmbach-kronach",
+      "rank": 174,
+      "name": "Sparkasse Kulmbach-Kronach",
+      "seat": "Kulmbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-freising-moosburg",
+      "rank": 179,
+      "name": "Sparkasse Freising Moosburg",
+      "seat": "Freising",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-deggendorf",
+      "rank": 180,
+      "name": "Sparkasse Deggendorf",
+      "seat": "Deggendorf",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-kelheim",
+      "rank": 181,
+      "name": "Kreissparkasse Kelheim",
+      "seat": "Kelheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-traunstein-trostberg",
+      "rank": 182,
+      "name": "Kreissparkasse Traunstein-Trostberg",
+      "seat": "Traunstein",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-im-landkreis-schwandorf",
+      "rank": 186,
+      "name": "Sparkasse im Landkreis Schwandorf",
+      "seat": "Schwandorf",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-landsberg-diessen",
+      "rank": 199,
+      "name": "Sparkasse Landsberg-Dießen",
+      "seat": "Landsberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreissparkasse-miesbach-tegernsee",
+      "rank": 201,
+      "name": "Kreissparkasse Miesbach-Tegernsee",
+      "seat": "Miesbach",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-erding-dorfen",
+      "rank": 209,
+      "name": "Kreis- und Stadtsparkasse Erding - Dorfen",
+      "seat": "Erding-Dorfen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-im-landkreis-cham",
+      "rank": 211,
+      "name": "Sparkasse im Landkreis Cham",
+      "seat": "Cham",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-forchheim",
+      "rank": 214,
+      "name": "Sparkasse Forchheim",
+      "seat": "Forchheim",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-neu-ulm-illertissen",
+      "rank": 215,
+      "name": "Sparkasse Neu-Ulm-Illertissen",
+      "seat": "Neu-Ulm",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-amberg-sulzbach",
+      "rank": 217,
+      "name": "Sparkasse Amberg-Sulzbach",
+      "seat": "Amberg",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+      "rank": 222,
+      "name": "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim",
+      "seat": "Neustadt/Aisch",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-berchtesgadener-land",
+      "rank": 235,
+      "name": "Sparkasse Berchtesgadener Land",
+      "seat": "Bad Reichenhall",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-oberpfalz-nord",
+      "rank": 240,
+      "name": "Sparkasse Oberpfalz Nord",
+      "seat": "Weiden",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-regen-viechtach",
+      "rank": 247,
+      "name": "Sparkasse Regen-Viechtach",
+      "seat": "Regen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-pfaffenhofen",
+      "rank": 250,
+      "name": "Sparkasse Pfaffenhofen",
+      "seat": "Pfaffenhofen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bad-kissingen",
+      "rank": 252,
+      "name": "Sparkasse Bad Kissingen",
+      "seat": "Bad Kissingen",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-bad-neustadt",
+      "rank": 260,
+      "name": "Sparkasse Bad Neustadt a.d. Saale",
+      "seat": "Bad Neustadt a.d.Saale",
+      "status": "erfasst"
+    },
+    {
+      "id": "kreis-und-stadtsparkasse-wasserburg",
+      "rank": 268,
+      "name": "Kreis- und Stadtsparkasse Wasserburg am Inn",
+      "seat": "Wasserburg am Inn",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-eschenbach-neustadt-vohenstrauss",
+      "rank": 271,
+      "name": "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß",
+      "seat": "Neustadt",
+      "status": "erfasst"
+    },
+    {
+      "id": "sparkasse-freyung-grafenau",
+      "rank": 310,
+      "name": "Sparkasse Freyung-Grafenau",
+      "seat": "Freyung",
+      "status": "erfasst"
+    }
+  ],
+  "deviations": []
+}

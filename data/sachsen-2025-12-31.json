@@ -1489,7 +1489,7 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst",
+      "structure": "vollständig",
       "seats": {
         "value": "München",
         "evidence": [
@@ -1497,6 +1497,17 @@
             "source": "sn-sfcr-sas-2025",
             "location": "1 · Aktionäre · PDF-S. 6",
             "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
             "asOf": "2025-12-31"
           }
         ]
