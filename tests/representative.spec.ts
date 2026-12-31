@@ -29,6 +29,7 @@ const bundle = build({
 });
 
 test.beforeEach(async ({ page }) => {
+  page.on("console", m => { if (/^(DISSOLVE|RELEASE)_TRACE /.test(m.text())) console.log(m.text()); });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setContent("<!doctype html><div id=root></div>");
   for (const { path, text } of (await bundle).outputFiles)

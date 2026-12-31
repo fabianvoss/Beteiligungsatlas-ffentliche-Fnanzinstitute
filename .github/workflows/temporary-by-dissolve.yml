@@ -1,0 +1,56 @@
+name: BY dissolve actual trace
+on:
+  push:
+    branches: [dot/by-dissolve-diagnostic3]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Desktop, Mobil, iPhone]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact candidate guard
+        run: |
+          test "$(git rev-parse HEAD^)" = 1bd9f9d5bfd008fe49fcfb296c39a9ad30243f8e
+          git diff --exit-code HEAD^ HEAD -- src data
+          actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+          echo "$actual"
+          test "$actual" = "1578/2094 f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd"
+      - name: Native exact red trace
+        env:
+          WEBKIT: "1"
+          ATLAS_EXPECT_STOCK: f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -o pipefail
+          pattern="Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück$"
+          if [[ "$PROJECT" = Desktop ]]; then
+            pattern="$pattern|Nach dem Aufheben weiterhin Namen 1: landschaftliche-brandkasse-hannover,sparkasse-saarbruecken$"
+          fi
+          pnpm exec playwright test tests/representative.spec.ts --project="$PROJECT" --grep "$pattern" --workers=1 --retries=0 --timeout=120000 --reporter=list 2>&1 | tee diagnostic.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: raw-${{ matrix.project }}
+          path: |
+            diagnostic.log
+            test-results/
+          if-no-files-found: error
