@@ -64,6 +64,7 @@ import {
 import {
   highlightedSkyTexts,
   placeTexts,
+  visibleStrokeLength,
   type Ground,
   type Memory,
   type Want,
@@ -831,12 +832,20 @@ export class Picture {
       lanes,
     );
     const highlight = active ? undefined : this.highlight;
-    const open = highlight
-      ? allOpen.filter(
-          ({ line }) =>
-            highlight.chosen.has(line.source) ||
-            highlight.chosen.has(line.target),
-        )
+    // Highlighted lines may be approached even before the ordinary sky tells
+    // individual lines. The ordinary baseline still uses its existing allOpen.
+    const candidates = highlight
+      ? this.shown.recorded.flatMap((line): Open[] => {
+          if (
+            !highlight.chosen.has(line.source) &&
+            !highlight.chosen.has(line.target)
+          )
+            return [];
+          const [from, to] = ends(line, { positions, lanes });
+          return visible(from, to, screen)
+            ? [{ line, from, to, own: true }]
+            : [];
+        })
       : allOpen;
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
@@ -877,12 +886,25 @@ export class Picture {
     const placed = highlight
       ? highlightedSkyTexts(
           wants,
-          { ...ground, open },
+          { ...ground, open: candidates },
           baseline,
           highlight,
           this.text,
         )
       : baseline;
+    // A real quote remains tappable in its own room. Otherwise only actual
+    // exposed incident strokes enter the hit oracle; erased lines do not.
+    const open = highlight
+      ? candidates.filter(
+          (entry) =>
+            placed.figures.some((figure) => figure.line === entry.line) ||
+            visibleStrokeLength(
+              entry,
+              { left: 0, top: 0, right: width, bottom: height - screen.foot },
+              [...placed.names, ...placed.figures],
+            ) >= 1,
+        )
+      : allOpen;
     if (highlight)
       for (const item of items)
         item.alpha = highlight.chosen.has(item.id)

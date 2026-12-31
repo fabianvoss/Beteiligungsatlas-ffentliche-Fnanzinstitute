@@ -132,6 +132,7 @@ function snapshot() {
       : undefined,
     screen: frame.screen,
     camera: frame.camera,
+    zoom: frame.camera.k / frame.sky.fit,
     positions: [...frame.positions],
     items: frame.items.map((item) => ({
       id: item.id,
@@ -160,16 +161,25 @@ function snapshot() {
     }),
     controls: scene.lines.map((l) => ({
       id: l.line.id,
+      at: center(l.box),
       hit: hit(center(l.box)),
     })),
     words,
   };
 }
+// Same exact camera movement for the ordinary and highlighted app. Interaction
+// itself is covered separately by the native pointer/keyboard tests.
+function moveCamera(factor: number, from: Point, to: Point) {
+  if (!ready() || !live) throw Error("No settled actual map");
+  live.move(factor, from, to);
+}
 declare global {
   interface Window {
     filterNativeReady: typeof ready;
     filterNativeSnapshot: typeof snapshot;
+    filterNativeMove: typeof moveCamera;
   }
 }
 window.filterNativeReady = ready;
 window.filterNativeSnapshot = snapshot;
+window.filterNativeMove = moveCamera;

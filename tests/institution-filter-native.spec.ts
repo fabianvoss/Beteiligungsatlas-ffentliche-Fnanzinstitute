@@ -32,7 +32,17 @@ const group = (page: Page, name: string) =>
 const close = async (page: Page) =>
   page.getByRole("button", { name: "Filter schließen" }).click();
 const clickPoint = async (page: Page, frame: Snapshot, id: string) => {
-  const point = frame.items.find((n) => n.id === id)!;
+  return tapAt(
+    page,
+    frame,
+    frame.items.find((n) => n.id === id)!,
+  );
+};
+const tapAt = async (
+  page: Page,
+  frame: Snapshot,
+  point: { x: number; y: number },
+) => {
   const map = (await page
     .getByRole("region", { name: "Beteiligungsnetz" })
     .boundingBox())!;
@@ -186,6 +196,7 @@ test("Native realer Bestand: Filter verändert das ausgewählte Netz und seine R
   page,
 }, info) => {
   test.skip(!!process.env.ATLAS_URL, "Nur lokaler beobachteter Bestand");
+  test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await renderAtlas(page, undefined, undefined, entry);
   const before = await take(page);
@@ -206,9 +217,40 @@ test("Native realer Bestand: Filter verändert das ausgewählte Netz und seine R
       after.highlight!.chosen.includes(id),
     );
     expect(edge.painted, edge.id).toBe(incident);
-    if (!incident) expect(edge.open).toBe(false);
+    if (!incident) {
+      expect(edge.open).toBe(false);
+      expect(edge.midHit).not.toEqual({ line: edge.id });
+    }
   }
   await close(page);
+  expect(after.zoom).toBeLessThan(4); // actual dense full sky, normally no individual open lines
+  const witnessed = after.controls.find(
+    (c) =>
+      c.hit &&
+      "line" in c.hit &&
+      c.hit.line === c.id &&
+      c.at.x > 45 &&
+      c.at.x < after.screen.width - 45 &&
+      c.at.y > 45 &&
+      c.at.y < after.screen.height - 110,
+  );
+  expect(
+    witnessed,
+    "actual exposed chosen-incident line in full sky",
+  ).toBeDefined();
+  const actualEdge = after.edges.find((e) => e.id === witnessed!.id)!;
+  expect(actualEdge.painted).toBe(true);
+  expect(
+    [actualEdge.source, actualEdge.target].some((id) =>
+      after.highlight!.chosen.includes(id),
+    ),
+  ).toBe(true);
+  await tapAt(page, after, witnessed!.at);
+  const relationship = page.getByRole("dialog");
+  await expect(relationship).toBeVisible();
+  for (const id of [actualEdge.source, actualEdge.target])
+    await expect(relationship).toContainText(atlas.profile(id).short);
+  await relationship.getByRole("button", { name: "Schließen" }).click();
   const faded = after.items.find(
     (n) =>
       n.alpha === 0.24 &&
@@ -236,8 +278,56 @@ test("Native realer Bestand: Filter verändert das ausgewählte Netz und seine R
       .getByRole("region", { name: "Beteiligungsnetz" })
       .getByRole("button", { name: /Land Niedersachsen → NORD\/LB/ }),
   ).toBeVisible();
-  await info.attach("actual stock filter", {
-    body: JSON.stringify({ before, after, selected }),
-    contentType: "application/json",
-  });
+  // Same real camera movement in two independent apps. Clearing the filter
+  // must return the ordinary labels, including placement memory after moving.
+  const ordinaryPage = await page.context().newPage();
+  try {
+    await ordinaryPage.setViewportSize(page.viewportSize()!);
+    await ordinaryPage.emulateMedia({ reducedMotion: "reduce" });
+    await renderAtlas(ordinaryPage, undefined, undefined, entry);
+    await page.reload(); // Test fixture was a setContent page; remount exact stock.
+    await renderAtlas(page, undefined, undefined, entry);
+    await Promise.all([take(ordinaryPage), take(page)]);
+    await filter(page).click();
+    await group(page, "Versicherer").click();
+    await close(page);
+    const move = async (p: Page) => {
+      const current = await take(p);
+      const from = {
+        x: current.screen.width * 0.48,
+        y: current.screen.height * 0.47,
+      };
+      const to = { x: from.x + 34, y: from.y - 22 };
+      await p.evaluate(
+        ({ from, to }) => window.filterNativeMove(1.7, from, to),
+        { from, to },
+      );
+      return take(p);
+    };
+    const [ordinary, moved] = await Promise.all([
+      move(ordinaryPage),
+      move(page),
+    ]);
+    expect(geometry(moved)).toEqual(geometry(ordinary));
+    await page.getByRole("button", { name: "Alles aufheben" }).click();
+    const cleared = await take(page);
+    expect(geometry(cleared)).toEqual(geometry(ordinary));
+    expect(cleared.items.map((n) => [n.id, n.labels])).toEqual(
+      ordinary.items.map((n) => [n.id, n.labels]),
+    );
+    expect(cleared.edges).toEqual(ordinary.edges);
+    await info.attach("actual stock filter", {
+      body: JSON.stringify({
+        before,
+        after,
+        selected,
+        ordinary,
+        moved,
+        cleared,
+      }),
+      contentType: "application/json",
+    });
+  } finally {
+    await ordinaryPage.close();
+  }
 });
