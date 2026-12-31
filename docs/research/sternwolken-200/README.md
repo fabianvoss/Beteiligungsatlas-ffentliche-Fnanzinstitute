@@ -68,3 +68,28 @@ WEBKIT=1 pnpm exec playwright test -c "$d/targeted.config.ts" --reporter=list
 ```
 
 Der zweite Satz enthält die beiden separat protokollierten Rückkehrfälle. Der übrige Lauf steht in `focused-targeted.log`. Die 12.715 früheren Nachweise wurden nicht neu ausgeführt. Die Freigabe mit #159, der Kartenvergleich in CI und die Abnahme auf dem endgültigen Datenstand bleiben offen.
+
+## 31.12.2026 – erster Aufbau von SVBW (#200)
+
+Beim Aufbau der Umgebung vergleicht die Karte benachbarte Punkte, um Platz zu schaffen. Bei SVBW stehen die Auswahl und ihre 513 Nachbarn bereits fest. Zwei feststehende Punkte können einander nicht verschieben. Bisher wurde das erst beim Besuch des Paares geprüft.
+
+`702ca672` führt für große Auswahlen neben der bisherigen Liste pro Zelle eine zweite nur mit beweglichen Vorgängern. Nur ein feststehender Punkt verwendet die zweite Liste. Der Aufwand lohnt sich vor allem bei vielen festen Nachbarn. Ist die Zahl der festen Punkte im Quadrat höchstens so groß wie die Zahl aller Punkte, bleibt es bei der bisherigen Liste. Die Änderung wirkt auch bei anderen großen Auswahlen. Der Differenztest in `tests/spread.test.ts` vergleicht bei laufenden Verschiebungen Reihenfolge und Endkoordinaten mit dem bisherigen Verfahren. Unabhängiges Review ohne blockierende Befunde.
+
+### Erste Auswahl aus der Suche
+
+Chromium Mobil 393 × 663, Prüfbestand `ec99cf9f`, jeweils frischer Browser. Nach dem ersten ruhigen Bild der Gesamtkarte SVBW in die Suche eingeben und mit Enter öffnen. Je zwei Läufe pro Stand in umgekehrter Reihenfolge. Summen in ms, die Umgebung ist im Netzaufbau enthalten. Die Spalte Szene umfasst die Tippstellensuche und das Erstellen der zugänglichen Elemente im Szenenmodell. Gesamtzeit einschließlich Eingabe und Warten auf Ruhe.
+
+| Stand            | Gesamtkarte bei Größenwechsel | Netzaufbau | davon Umgebung | Bildaufbau | Zeichnen | Szene | Gesamtzeit |
+| ---------------- | ----------------------------: | ---------: | -------------: | ---------: | -------: | ----: | ---------: |
+| vorher 184dd477  |                         999,6 |      700,2 |          614,3 |      138,9 |     68,7 |  18,8 |     2231,2 |
+| nachher 702ca672 |                         617,3 |      436,7 |          359,6 |      134,5 |     40,7 |  16,6 |     1533,4 |
+| nachher 702ca672 |                         671,9 |      442,7 |          370,1 |      124,3 |     41,1 |  17,9 |     1617,9 |
+| vorher 184dd477  |                         667,1 |      595,3 |          513,0 |      135,4 |     39,7 |  17,7 |     1733,0 |
+
+Die Umgebung brauchte in beiden Vergleichen weniger Zeit. Im zweiten Paar war der Aufwand für die Gesamtkarte ähnlich, die Umgebung benötigte 143 ms weniger. Die Schwankung der Gesamtkarte im ersten Paar erlaubt keine entsprechende Aussage über den gesamten Zeitgewinn. Der SHA-256-Wert der serialisierten Szene ist in allen vier Läufen gleich. Er umfasst die Positionen und Tippflächen, keine Browserpixel.
+
+Getrennte Kontrolle der gebauten `dist/index.html` ohne Zeitgeber im Kartencode mit dem vorhandenen Test „Benchmark: reale Finger oder Maus schieben, heran und zurück 0“. Erste Auswahl 1530 ms, längste Bildpause 1083 ms. Alle 514 Mittelpunkte im Bild. Verschieben um 75 px, Rückkehr und fünf Zoomschritte in beide Richtungen bestanden. Der flüssige Erstaufbau bleibt offen. Die größte verbleibende Einzelzeit liegt in `Skies.for` beim geänderten Kartenausschnitt. Die Kamera verwendet den genauen Maßstab. Zeitpunkt und Wiederverwendung dieser Berechnung erst mit #159 gemeinsam beurteilen.
+
+`initial.jsonl` enthält die vier Läufe in Tabellenreihenfolge, `initial-prod.log` die Kontrolle der Auslieferungsdatei. Zur Auswertung `node docs/research/sternwolken-200/initial-check.mjs` ausführen. Für eine Einzelmessung nach `node build.ts` in der isolierten Prüfkopie `node docs/research/sternwolken-200/initial.mjs` starten. Das Skript ergänzt im separaten Browser-Bundle Zeitgeber an den Aufrufen der Kartenfunktionen. Keine neuen Vollprüfungen der 12.715 Verbindungen und keine Messung auf physischer Telefonhardware.
+
+Aktiver Bestand auf `702ca672` unverändert. Build, Typprüfung, Format der geänderten Dateien und 653/653 Domänentests bestanden.

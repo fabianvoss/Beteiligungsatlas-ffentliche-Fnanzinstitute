@@ -147,3 +147,5 @@ Zurückgestellt sind eine Darstellung dichter Nachbarschaften, die Teil des Netz
 Bei der Rückkehr kann schon ein Rundungsunterschied im Zoom die Tippstelle einer Linie verändern. Beim Wechsel der Bildhöhe zuerst den gespeicherten Zoom auf die bisherige Gesamtansicht beziehen, dann auf die neue Größe anwenden. Bei gleicher Bezugsgröße den Wert behalten. Der Fall SVB/SVBW/SVN prüft die tatsächlichen Szenen vor und nach der Rückkehr.
 
 Die [isolierte Prüfung](../research/sternwolken-200/README.md) trennt die erste Auswahl von späteren Wechseln und Gesten. Die längste Bildpause der ersten Auswahl bleibt für die Bedienung entscheidend.
+
+Beim [ersten Aufbau von SVBW](../research/sternwolken-200/README.md#31122026--erster-aufbau-von-svbw-200) kostete die Umgebung in beiden Vergleichspaaren deutlich mehr Zeit als die Tippstellensuche. Bei vielen festen Punkten reicht für einen festen Punkt die Liste der beweglichen Vorgänger in derselben Reihenfolge. Die Zuordnung zur Zelle muss weiter vor dem Verschieben erfolgen. Die Neuberechnung der Gesamtkarte nach einer Größenänderung ist getrennt zu messen.
