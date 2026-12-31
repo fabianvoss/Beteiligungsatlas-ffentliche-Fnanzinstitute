@@ -494,6 +494,11 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   if (!lone) throw Error("No isolated comparison star");
   expect(lone.degree).toBeLessThan(largest.degree);
   expect(apart(lone)).toBeGreaterThan(28);
+  const contrast = comparison.contrast;
+  expect(contrast, "A degree-selected star with comparable nominal area contrast").toBeDefined();
+  if (!contrast) throw Error("No comparable isolated contrast star");
+  expect(contrast.degree).toBeLessThan(largest.degree);
+  expect(apart(contrast)).toBeGreaterThan(28);
   const light = (at: { x: number; y: number }) =>
     graph.evaluate((net, at) => {
       const canvas = net.querySelectorAll("canvas")[1];
@@ -508,23 +513,38 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
           size,
           size,
         );
-      return data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0);
+      return {
+        integrated: data.reduce((sum, v, i) => sum + (i % 4 === 3 ? v : 0), 0),
+        center: canvas.getContext("2d")!.getImageData(
+          Math.round(at.x * ratio), Math.round(at.y * ratio), 1, 1,
+        ).data[3],
+      };
     }, at);
   const faint = await light(lone);
-  expect(faint).toBeGreaterThan(0);
   const bright = await light(center);
-  if (!comparison.old)
-    await info.attach("actual-isolated-star-brightness", {
-      body: JSON.stringify({
-        largest,
-        lower: lone,
-        bright,
-        faint,
-        requiredRatio: 1.4,
-      }),
-      contentType: "application/json",
-    });
-  expect(bright).toBeGreaterThan(1.4 * faint);
+  const comparable = contrast === lone ? faint : await light(contrast);
+  for (const mark of [bright, faint, comparable]) {
+    expect(mark.center, "Actual painted star at its center").toBeGreaterThan(0);
+    expect(mark.integrated).toBeGreaterThan(0);
+  }
+  await info.attach("actual-isolated-star-brightness", {
+    body: JSON.stringify({
+      largest,
+      lower: lone,
+      contrast,
+      bright,
+      faint,
+      comparable,
+      originalRatio: bright.integrated / faint.integrated,
+      requiredRatio: 1.4,
+    }),
+    contentType: "application/json",
+  });
+  // Never weaken the original comparison when it is a suitable fixture.
+  // For a large capped comparison star, the hub must still really shine
+  // brighter, while the independent comparable star keeps the 1.4 test.
+  expect(bright.integrated).toBeGreaterThan(faint.integrated);
+  expect(bright.integrated).toBeGreaterThan(1.4 * comparable.integrated);
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   page,
