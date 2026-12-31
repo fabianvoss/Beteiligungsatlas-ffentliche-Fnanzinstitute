@@ -50,11 +50,30 @@ test("Vermögen trennt den unbekannten Halterrest von der Rechtsquote", async ({
   // The chosen calculated view persists when another institution is focused.
   const context = page.getByRole("button", { name: "Besondere Quoten" });
   await expect(context).toBeVisible();
-  expect(
-    await context
-      .locator("..")
-      .evaluate((p) => p.getBoundingClientRect().height),
-  ).toBeLessThanOrEqual(28);
+  const note = await context.evaluate((button) => {
+    const p = button.parentElement!;
+    const b = button.getBoundingClientRect();
+    const box = p.getBoundingClientRect();
+    const inside = document.elementFromPoint(
+      b.x + b.width / 2,
+      b.y + b.height / 2,
+    );
+    // On a phone the note spans the map. Its background must not eat map hits.
+    const outside =
+      box.width > b.width + 10
+        ? document.elementFromPoint(box.x + 3, box.y + box.height / 2)
+        : null;
+    return {
+      height: box.height,
+      pointerEvents: getComputedStyle(p).pointerEvents,
+      actualHit: button.contains(inside),
+      backgroundHit: outside !== null && p.contains(outside),
+    };
+  });
+  expect(note.height).toBeLessThanOrEqual(28);
+  expect(note.pointerEvents).toBe("none");
+  expect(note.actualHit).toBe(true);
+  expect(note.backgroundHit).toBe(false);
   await context.click();
   await expect(panel.getByText(/60,00 %.*Halter/)).toBeVisible();
 });
@@ -156,11 +175,30 @@ test("Rechtliche Gesamtquote wird neben, nicht im Vermögensnetz dargestellt", a
   await expect(map.getByRole("button", { name: /V → T/ })).toHaveCount(0);
   const context = page.getByRole("button", { name: "Besondere Quoten" });
   await expect(context).toBeVisible();
-  expect(
-    await context
-      .locator("..")
-      .evaluate((p) => p.getBoundingClientRect().height),
-  ).toBeLessThanOrEqual(28);
+  const note = await context.evaluate((button) => {
+    const p = button.parentElement!;
+    const b = button.getBoundingClientRect();
+    const box = p.getBoundingClientRect();
+    const inside = document.elementFromPoint(
+      b.x + b.width / 2,
+      b.y + b.height / 2,
+    );
+    // On a phone the note spans the map. Its background must not eat map hits.
+    const outside =
+      box.width > b.width + 10
+        ? document.elementFromPoint(box.x + 3, box.y + box.height / 2)
+        : null;
+    return {
+      height: box.height,
+      pointerEvents: getComputedStyle(p).pointerEvents,
+      actualHit: button.contains(inside),
+      backgroundHit: outside !== null && p.contains(outside),
+    };
+  });
+  expect(note.height).toBeLessThanOrEqual(28);
+  expect(note.pointerEvents).toBe("none");
+  expect(note.actualHit).toBe(true);
+  expect(note.backgroundHit).toBe(false);
   await context.click();
   const panel = page.getByRole("dialog");
   await expect(

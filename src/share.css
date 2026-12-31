@@ -279,3 +279,9 @@
   text-decoration: underline;
   pointer-events: auto;
 }
+
+/* The note has its own reserved foot; only the link may intercept map input. */
+.map .preview .holdings p:has(.association-context) {
+  z-index: 3;
+  pointer-events: none;
+}
