@@ -82,3 +82,5 @@
 - **2026-12-28**: Rheinland-Pfalz (#33) in fünf Teilpaketen erfasst, unabhängig geprüft und eingearbeitet: alle 20 Sparkassen, ISB, Bürgschaftsbank und MBG mit gemeinsamen Gesellschaften. Gesamtabnahme vor Merge; [Recherchenotiz](../research/rheinland-pfalz.md).
 
 - **2026-12-29**: Bayern (#34) in elf getrennten Paketen erfasst und unabhängig geprüft, im gestapelten Entwurf aktiviert. Übergabe an Baden-Württemberg nach Gesamtabnahme; Kartenfixes getrennt. Siehe [Recherchenotiz](../research/bayern.md).
+
+- **2026-12-29**: Baden-Württemberg (#134) in zehn Paketen erfasst, unabhängig geprüft und im gestapelten Entwurf #162 aktiviert. Alle 50 Sparkassen, nominale SVB-/SBBW-Kette, gemeinsame Gesellschaften und dokumentierte Lücken. Bundesweiter Abgleich #26 folgt; Kartenkorrekturen bleiben getrennt. Siehe [Recherchenotiz](../research/baden-wuerttemberg.md).
