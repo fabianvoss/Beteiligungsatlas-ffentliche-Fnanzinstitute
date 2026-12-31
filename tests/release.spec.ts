@@ -297,6 +297,19 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         else await isLeft(page);
         const { name, place } = await faraway(page, source(), far === "Ganz");
         const before = await places(page);
+        if (process.env.ATLAS_GESTURE_TRACE) {
+          console.log(
+            "GESTURE_START",
+            JSON.stringify({
+              name,
+              place,
+              sample: await page.evaluate(
+                (name) => window.gestureSample(name),
+                name,
+              ),
+            }),
+          );
+        }
         const seen: number[] = [];
         let moved = false;
         for (let i = 0; i < 6; i++) {
@@ -311,6 +324,23 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
           // Where many stand close, its star is no button for a while.
           const there = now.get(name);
           if (there) seen.push(Math.round(gap(there, place)));
+          if (process.env.ATLAS_GESTURE_TRACE) {
+            console.log(
+              "GESTURE_STEP",
+              JSON.stringify({
+                step: i + 1,
+                name,
+                place,
+                there,
+                moved,
+                seen,
+                sample: await page.evaluate(
+                  (name) => window.gestureSample(name),
+                  name,
+                ),
+              }),
+            );
+          }
         }
         expect(moved, "A pinch actually enlarged the map").toBe(true);
         expect(seen.length).toBeGreaterThan(2);
