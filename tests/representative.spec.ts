@@ -610,7 +610,16 @@ for (const count of [
       { ...screen(page), count },
     );
     await info.attach("closeup-per-id", {
-      body: JSON.stringify({ raw, qualified, proof, physicalProof, zoom, modelNear, modelClosest, ordinaryLimit: closestLimit(graphCount) }),
+      body: JSON.stringify({
+        raw,
+        qualified,
+        proof,
+        physicalProof,
+        zoom,
+        modelNear,
+        modelClosest,
+        ordinaryLimit: closestLimit(graphCount),
+      }),
       contentType: "application/json",
     });
     console.log(
@@ -624,11 +633,25 @@ for (const count of [
     expect(zoom).toBeCloseTo(modelClosest, 6);
     const ordinary = withinClosestLimit(modelClosest, graphCount);
     if (!ordinary && count && count > atlas.graph.institutions.length) {
-      console.log("SYNTHETIC_PHYSICAL_BOUND", JSON.stringify({ zoom, modelNear, modelClosest, ordinaryLimit: closestLimit(graphCount), physicalProof }));
+      console.log(
+        "SYNTHETIC_PHYSICAL_BOUND",
+        JSON.stringify({
+          zoom,
+          modelNear,
+          modelClosest,
+          ordinaryLimit: closestLimit(graphCount),
+          physicalProof,
+        }),
+      );
       expect(justifiedSyntheticClosest(modelClosest, physicalProof)).toBe(true);
       expect(justifiedSyntheticClosest(zoom, physicalProof)).toBe(true);
     } else {
-      expect.soft(ordinary, `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`).toBe(true);
+      expect
+        .soft(
+          ordinary,
+          `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
+        )
+        .toBe(true);
       expect(zoom).toBeLessThan(closestLimit(graphCount));
     }
   });

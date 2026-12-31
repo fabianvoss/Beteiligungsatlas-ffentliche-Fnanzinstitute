@@ -36,10 +36,13 @@ const diskHits = (p: Point, radius: number, label: Rect) => {
   return Math.hypot(x, y) < radius + margin;
 };
 function collisions(a: PhysicalBody, b: PhysicalBody, zoom: number) {
-  const p = at(a, zoom), q = at(b, zoom);
-  const first = nameAt(a, zoom), second = nameAt(b, zoom);
+  const p = at(a, zoom),
+    q = at(b, zoom);
+  const first = nameAt(a, zoom),
+    second = nameAt(b, zoom);
   return {
-    names: first.left < second.right + margin &&
+    names:
+      first.left < second.right + margin &&
       first.right + margin > second.left &&
       first.top < second.bottom + margin &&
       first.bottom + margin > second.top,
@@ -61,14 +64,19 @@ export function physicalBinding(
 ): BindingPair | undefined {
   if (
     first.id === second.id ||
-    !Number.isFinite(low) || !Number.isFinite(high) || low <= 0 || high <= low
-  ) return undefined;
+    !Number.isFinite(low) ||
+    !Number.isFinite(high) ||
+    low <= 0 ||
+    high <= low
+  )
+    return undefined;
   const before = collisions(first, second, low);
   const after = collisions(first, second, high);
   let largest: BindingPair | undefined;
   for (const constraint of Object.keys(before) as BindingPair["constraint"][]) {
     if (!before[constraint] || after[constraint]) continue;
-    let a = low, b = high;
+    let a = low,
+      b = high;
     for (let i = 0; i < 50; i++) {
       const zoom = (a + b) / 2;
       if (collisions(first, second, zoom)[constraint]) a = zoom;
@@ -102,7 +110,8 @@ export function justifiedSyntheticClosest(
     proof.physicalIds !== proof.count ||
     !proof.witnessed ||
     !proof.binding
-  ) return false;
+  )
+    return false;
   const oldNear = closestLimit(proof.count) / 1.25;
   const derived = physicalBinding(
     proof.binding.first,
@@ -110,9 +119,11 @@ export function justifiedSyntheticClosest(
     oldNear,
     zoom,
   );
-  return !!derived &&
+  return (
+    !!derived &&
     derived.constraint === proof.binding.constraint &&
     Math.abs(derived.required - proof.binding.required) < 1e-6 &&
     derived.required * 1.25 > closestLimit(proof.count) &&
-    zoom <= derived.required * 1.25 + 1e-6;
+    zoom <= derived.required * 1.25 + 1e-6
+  );
 }
