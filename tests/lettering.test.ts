@@ -7,6 +7,7 @@ import { figureFont, Lettering, nameFont } from "../src/lettering.ts";
 import { Skies } from "../src/open-sky.ts";
 import { Picture } from "../src/picture.ts";
 import { graph } from "./graphs.ts";
+import { hyphenated } from "../src/model.ts";
 
 /** How wide a letter is by now in each font. */
 const letter: Record<string, number> = {};
@@ -129,4 +130,19 @@ test("Kommt die Schrift vor dem ersten Bild, gelten gleich ihre Breiten", (t) =>
   picture.resize(1264, 640, 1);
   assert.equal(drawn(), 8 * 8 + 4);
   assert.equal(skies(), 1);
+});
+
+test("Zweckverbandsnamen brechen nur an den Wortfugen", () => {
+  Object.assign(letter, missing);
+  const text = new Lettering(hyphenated);
+  assert.deepEqual(text.block("Zweckverband", [], 50).lines, [
+    "Zweck-",
+    "verband",
+  ]);
+  assert.deepEqual(text.block("Sparkassenzweckverband", [], 80).lines, [
+    "Sparkassen-",
+    "zweck-",
+    "verband",
+  ]);
+  assert.deepEqual(text.block("Zweckverband").lines, ["Zweckverband"]);
 });
