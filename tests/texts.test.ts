@@ -465,3 +465,51 @@ test("Zahlen stehen mitten im Bild auf ihren Linien, höchstens zehn", () => {
     0,
   );
 });
+
+test("Neben einem Namen bleibt die unbezifferte eigene Linie antippbar", () => {
+  const town = "Stadt Osterburken";
+  const bank = "Sparkasse Neckartal-Odenwald";
+  const { measure } = letters(graph([town, bank], []));
+  const wants = [
+    want(bank, 196.5, 283, { role: "chosen", size: 32, sides: [0] }),
+    want(town, 86, 281, { role: "neighbor", size: 28, sides: [0, 3] }),
+  ];
+  const own = line(town, bank);
+  delete own.value;
+  own.recorded = own.id;
+  const ground: Ground = {
+    screen: phone,
+    zoom: 5,
+    sparse: false,
+    net,
+    open: [{ line: own, own: true, from: wants[1], to: wants[0] }],
+  };
+  const labels = placeTexts(wants, ground, nowhere, measure).labels;
+  assert.ok(labels.has(bank));
+  assert.ok(labels.has(town));
+  assert.ok(
+    !crosses({ x: 108, y: 281.4 }, { x: 171, y: 282.6 }, labels.get(town)!),
+  );
+
+  // With only the horizontal side available, the name uses the existing
+  // three-pixel padding, without covering its own symbol or shrinking.
+  const fixed = [
+    { ...wants[0], x: 199.5 },
+    { ...wants[1], sides: [0] },
+  ];
+  const between = {
+    ...ground,
+    open: [{ line: own, own: true, from: fixed[1], to: fixed[0] }],
+  };
+  const names = placeTexts(fixed, between, nowhere, measure).labels;
+  assert.equal(names.get(town)!.left, 100);
+  assert.deepEqual(names.get(town)!.lines, labels.get(town)!.lines);
+  const quoted = { ...own, value: "25 %" };
+  const withQuote = placeTexts(
+    fixed,
+    { ...between, open: [{ ...between.open[0], line: quoted }] },
+    nowhere,
+    measure,
+  ).labels;
+  assert.equal(withQuote.get(town)!.left, 103);
+});
