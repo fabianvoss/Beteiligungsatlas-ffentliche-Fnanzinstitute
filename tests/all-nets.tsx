@@ -28,6 +28,7 @@ import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
+import { auditNamedWay } from "./named-way-audit.ts";
 import {
   compactOpening,
   geometryOf,
@@ -115,6 +116,36 @@ async function open({ width, height, count }: Survey) {
     // What is drawn later does not count.
     Object.assign(context, { drawImage: draw, clearRect: clear });
     return found;
+  }
+
+  /** Opt-in named risks: real per-ID observations even on a legacy opening. */
+  async function strictWayAudit(
+    openPath: () => void,
+    leavePath: () => void,
+    identity: Parameters<typeof auditNamedWay>[3],
+  ) {
+    let paint = watchNet(below, above, sprites, () =>
+      rest(() => picture.draw()),
+    );
+    const current = () => ({
+      frame: (picture as unknown as { last: Frame }).last,
+      paint,
+      picture,
+      scene,
+    });
+    return auditNamedWay(
+      current,
+      (factor, from, to) => {
+        paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.move(factor, from, to)),
+        );
+      },
+      () => {
+        rest(leavePath);
+        paint = watchNet(below, above, sprites, () => rest(openPath));
+      },
+      identity,
+    );
   }
 
   /** What covers something else, is cut off or cannot be opened. */
@@ -456,7 +487,12 @@ async function open({ width, height, count }: Survey) {
       return [first, observation()];
     },
     /** Strict opening geometry of the two historical Desktop OEV cases. */
-    async physicalWay(id: string, target: string, expected: WayIdentity) {
+    async physicalWay(
+      id: string,
+      target: string,
+      expected: WayIdentity,
+      namedAudit = false,
+    ) {
       if (width !== 1264 || height !== 418 || count !== undefined)
         throw Error("Physical way requires the actual Desktop frame");
       const sight = sightNets(id, [])?.assets;
@@ -545,26 +581,44 @@ async function open({ width, height, count }: Survey) {
         }
         Reflect.apply(topOriginal.drawImage, this, args);
       } as typeof top.drawImage;
+      const shown = {
+        recorded,
+        focus: id,
+        own: calculatedLines(sight.net),
+        calculated: true,
+      };
+      const openPath = () =>
+        picture.show(
+          {
+            ...shown,
+            way: { lines, foot, destination: wayDestination(route, id) },
+          },
+          "home",
+        );
       try {
         // The real way opens with the actual opposite endpoint and ordered steps.
-        rest(() =>
-          picture.show(
-            {
-              recorded,
-              focus: id,
-              own: calculatedLines(sight.net),
-              calculated: true,
-              way: { lines, foot, destination: wayDestination(route, id) },
-            },
-            "home",
-          ),
-        );
+        rest(openPath);
       } finally {
         Object.assign(bottom, original);
         Object.assign(top, topOriginal);
       }
       const frame = (picture as unknown as { last: Frame }).last;
+      const audit = namedAudit
+        ? await strictWayAudit(openPath, () => picture.show(shown, "home"), {
+            focus: id,
+            destination: target,
+            members: [...members],
+            lines: lines.map((l) => l.id),
+          })
+        : undefined;
       if (compactOpening(frame)) {
+        if (audit)
+          return {
+            members: audit.before.opening.observation.members.length,
+            lines: audit.before.opening.observation.lines.length,
+            errors: audit.errors,
+            evidence: audit,
+          };
         let paint = watchNet(below, above, sprites, () =>
           rest(() => picture.draw()),
         );
@@ -607,7 +661,7 @@ async function open({ width, height, count }: Survey) {
           evidence: { opening, near },
         };
       }
-      const errors = flaws(foot);
+      const errors = [...flaws(foot), ...(audit?.errors ?? [])];
       if (frame.selection?.way?.destination !== target)
         errors.push("destination:" + target);
       const rounded = (p: Point) => ({
@@ -715,7 +769,12 @@ async function open({ width, height, count }: Survey) {
           if (f.line !== line && within(open.from, open.to, f))
             errors.push("foreign figure on " + line.id + ":" + f.line.id);
       }
-      return { members: places.length, lines: lines.length, errors };
+      return {
+        members: places.length,
+        lines: lines.length,
+        errors,
+        ...(audit ? { evidence: audit } : {}),
+      };
     },
     /**
      * Every way that opens from the nets of these institutions. Between the
@@ -727,9 +786,13 @@ async function open({ width, height, count }: Survey) {
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
       only?: WayIdentity,
+      namedAudit = false,
     ) {
       if (only && ids.length !== 1)
         throw Error("Expected one selected way focus");
+      if (namedAudit && !only)
+        throw Error("Named audit requires one exact way identity");
+      const audits: Awaited<ReturnType<typeof strictWayAudit>>[] = [];
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -752,21 +815,33 @@ async function open({ width, height, count }: Survey) {
           const lines = stepLines(steps);
           const all = new Set(steps.flatMap((s) => [s.from, s.to]));
           const shown = { recorded, focus: id, own, calculated: true };
-          rest(() =>
+          const destination = wayDestination({ source, target }, id);
+          const openPath = () =>
             picture.show(
-              {
-                ...shown,
-                way: {
-                  lines,
-                  foot,
-                  destination: wayDestination({ source, target }, id),
-                },
-              },
+              { ...shown, way: { lines, foot, destination } },
               "home",
-            ),
-          );
+            );
+          rest(openPath);
           const frameOf = () => (picture as unknown as { last: Frame }).last;
-          if (compactOpening(frameOf())) {
+          const compact = compactOpening(frameOf());
+          if (namedAudit) {
+            const audit = await strictWayAudit(
+              openPath,
+              () => picture.show(shown, "home"),
+              {
+                focus: id,
+                destination,
+                members: [...all],
+                lines: lines.map((l) => l.id),
+              },
+            );
+            audits.push(audit);
+            found.push(...audit.errors.map((error) => at + error));
+            // Strict audit is a superset of the compact branch. Legacy raw
+            // checks still execute below; no old assertion is waived.
+            if (compact) continue;
+          }
+          if (compact) {
             let paint = watchNet(below, above, sprites, () =>
               rest(() => picture.draw()),
             );
@@ -894,7 +969,7 @@ async function open({ width, height, count }: Survey) {
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
         }
       }
-      return { count, found };
+      return { count, found, audits };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
