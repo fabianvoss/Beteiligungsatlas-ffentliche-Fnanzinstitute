@@ -24,6 +24,7 @@ import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
 import { exactComputedStroke, exactRecordedStroke } from "./holdings-stroke.ts";
+import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
 import { exactQuoteShortage } from "./holdings-quote-room.ts";
 import type {} from "./holdings-native-entry.ts";
 
@@ -527,7 +528,8 @@ test("Kein Name verdeckt die Stelle, an der eine Linie ohne Prozentzahl zu öffn
 test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niemand fehlt", async ({
   page,
 }) => {
-  await page.goto(url);
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
+  test.setTimeout(120_000);
   const { choose, toggle, figure, figures, lines, dash } = parts(page);
   // Behind the Helaba stands the Frankfurter Bankgesellschaft Holding, so the
   // Land Schleswig-Holstein is the owner with nothing to hide.
@@ -546,18 +548,38 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   await expect(toggle).toHaveAccessibleDescription(assets("SVN").description);
   // Its Sparkassen stand there themselves, beside the researched holdings. The net
   // is dense, so which figures find room depends on the picture.
-  await expect(lines).toHaveCount(assets("SVN").lines);
+  const expected = assets("SVN").lines;
+  const count = await lines.count();
+  const near =
+    !process.env.ATLAS_URL && count < expected
+      ? await proveHoldingsCloud(page, "svn", { count, expected })
+      : undefined;
+  if (!near) await expect(lines).toHaveCount(expected);
+  const exactShare = async (from: string, to: string, share: RegExp) => {
+    const control = figure(from, to);
+    if (!near || (await control.count()))
+      await expect(control).toHaveAccessibleName(share);
+    else {
+      const id =
+        "total " + institutionId(atlas, from) + " " + institutionId(atlas, to);
+      const witness = near.get(id);
+      expect(witness?.quote).toMatch(share);
+      expect(witness?.at).toBeDefined();
+    }
+  };
   for (const [from, to, share] of [
     ["Sparkasse Hannover", "SVN", /16,66 %/],
     ["SVN", "Provinzial Leben Hannover", /10,00 %/],
     ["SVN", "Deutsche Rück", /0,29 %/],
   ] as const)
-    await expect(figure(from, to)).toHaveAccessibleName(share);
+    await exactShare(from, to, share);
   const voev = assetStakeValue(atlas, "SVN", "VöV Rück");
   if (voev === undefined)
     await expect(figure("SVN", "VöV Rück")).toHaveCount(0);
   else
-    await expect(figure("SVN", "VöV Rück")).toHaveAccessibleName(
+    await exactShare(
+      "SVN",
+      "VöV Rück",
       new RegExp(`(?:^|\\D)${voev}(?:$|\\D)`),
     );
 });

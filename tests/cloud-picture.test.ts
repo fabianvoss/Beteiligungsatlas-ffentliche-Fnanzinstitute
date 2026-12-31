@@ -15,7 +15,7 @@ const canvas = () =>
           : (own[key] ?? noop),
   }) as unknown as CanvasRenderingContext2D;
 const surface = () => ({ getContext: canvas }) as unknown as HTMLCanvasElement;
-test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen", (t) => {
+test("Sternwolken zeigen alle Identitäten und öffnen einzelne Sterne aus der Nähe", (t) => {
   let queue: (() => void)[] = [];
   let now = performance.now();
   t.mock.method(globalThis, "setTimeout", ((f: () => void) => {
@@ -88,7 +88,11 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
   assert.ok(
     scene.headings.every((h) => h.text.includes("Banken") && h.alpha > 0),
   );
-  for (const point of scene.institutions)
+  assert.deepEqual(
+    scene.institutions.map((p) => p.id).sort(),
+    [focus, ...members].sort(),
+  );
+  for (const point of scene.institutions.filter((p) => p.symbol))
     assert.deepEqual(picture.hit(point), { institution: point.id }, point.id);
   const star = scene.institutions.find(
     (i) => i.id !== focus && !i.symbol && !i.name,
@@ -130,4 +134,38 @@ test("Sternwolken öffnen mit echten einzelnen Treffern und erreichbaren Namen",
     y: i.y,
   }));
   assert.deepEqual(restored, direct);
+  // A dense all-owner opening can also have no spare height. It must not
+  // squeeze the upper cloud merely to put a seven-line focus name below it.
+  const longFocus =
+    "Ein besonders langer Verband mit einem sehr langen Namen und noch weiteren Worten";
+  const tightStock = graph(
+    [longFocus, ...members],
+    members.map((id) => [id, longFocus]),
+  );
+  const tightRecorded = recordedLines(tightStock);
+  let tightScene!: Scene;
+  const tight = new Picture(surface(), surface(), tightStock, {
+    moving: noop,
+    rest: (next) => (tightScene = next),
+    focused: noop,
+  });
+  t.after(() => tight.destroy());
+  tight.show(
+    { recorded: tightRecorded, own: tightRecorded, focus: longFocus, foot: 28 },
+    "opening",
+  );
+  tight.resize(393, 270, 1);
+  flush();
+  const tightFocus = tightScene.institutions.find((i) => i.id === longFocus)!;
+  assert.equal(tightScene.institutions.length, 301);
+  assert.ok(tightScene.headings?.length);
+  assert.ok(tightFocus.symbol && !tightFocus.name);
+  assert.equal(tightFocus.y, 113);
+  assert.deepEqual(tight.hit(tightFocus), { institution: longFocus });
+  tight.move(100, tightFocus);
+  flush();
+  const opened = tightScene.institutions.find((i) => i.id === longFocus)!;
+  assert.ok(opened.symbol && opened.name);
+  assert.equal(opened.name.lines.join(" "), longFocus);
+  assert.deepEqual(tight.hit(opened), { institution: longFocus });
 });

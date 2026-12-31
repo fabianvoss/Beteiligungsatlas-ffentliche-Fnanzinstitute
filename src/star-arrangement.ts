@@ -4,7 +4,7 @@ import { sorts, type Member, type Sort } from "./circle.ts";
 import { bendReserve, cloudCaption, shapeClouds } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
-import type { Point, Rect } from "./point.ts";
+import { overlaps, square, type Point, type Rect } from "./point.ts";
 import { halfSymbol, wayPointRoom } from "./sizes.ts";
 
 export type Arrangement = Readonly<{
@@ -269,6 +269,14 @@ export function arrange(
         ? (spare * up.height) / (up.height + down.height)
         : spare / 2;
   let top = topFocus + up.height + extra;
+  if (
+    screen.narrow &&
+    focusId !== undefined &&
+    shown.size < members.length &&
+    !down.height &&
+    spare >= hintHeight
+  )
+    top -= hintHeight;
   const at = new Map<string, Point>();
   const clouds: Arrangement["clouds"][number][] = [];
   const put = (plan: Plan, y0: number, above: boolean) => {
@@ -304,16 +312,17 @@ export function arrange(
   // The place giver keeps room around a tappable point while promising a
   // full neighbor name. Its clearance is larger than the painted star.
   const reach = wayPointRoom - padding;
+  const boxOf = (item: Item, point: Point): Rect => ({
+    left: point.x - item.width / 2 + padding - reach,
+    right: point.x + item.width / 2 - padding + reach,
+    top: point.y - radius - reach,
+    bottom: point.y + item.height - radius - 2 * padding + reach,
+  });
   for (const item of all) {
     if (!shown.has(item.member.id)) continue;
     const point = at.get(item.member.id)!;
     fixedPoints.push(point);
-    fixed.push({
-      left: point.x - item.width / 2 + padding - reach,
-      right: point.x + item.width / 2 - padding + reach,
-      top: point.y - radius - reach,
-      bottom: point.y + item.height - radius - 2 * padding + reach,
-    });
+    fixed.push(boxOf(item, point));
   }
   const captionBox = (text: string, point: Point) => {
     const half = measure.row({ text }) / 2 + 2;
@@ -343,6 +352,95 @@ export function arrange(
         fixedPoints.filter(({ y }) => y < 0 === above),
       ) ?? bendReserve(sideClouds, at, depth, screen.width, above, blocked);
     for (const [id, point] of shape) at.set(id, point);
+  }
+  // Promote individual stars into measured spare space without moving
+  // previously visible full marks or changing the initial arrangement.
+  if (clouds.length) {
+    const starBoxes = new Map(
+      all
+        .filter((item) => !shown.has(item.member.id))
+        .map(({ member }) => [member.id, square(at.get(member.id)!, 4)]),
+    );
+    // An index of painted star cores makes compound-space tests local,
+    // rather than repeating a scan of a several-hundred-member cloud.
+    const tile = 32;
+    const slot = (n: number) => Math.floor(n / tile);
+    const bins = new Map<string, string[]>();
+    for (const [id, b] of starBoxes) {
+      const key = `${slot((b.left + b.right) / 2)},${slot((b.top + b.bottom) / 2)}`;
+      const ids = bins.get(key) ?? [];
+      ids.push(id);
+      bins.set(key, ids);
+    }
+    const clearOfStars = (box: Rect, ignore?: string) => {
+      for (let y = slot(box.top - 4); y <= slot(box.bottom + 4); y++)
+        for (let x = slot(box.left - 4); x <= slot(box.right + 4); x++)
+          for (const id of bins.get(`${x},${y}`) ?? []) {
+            const b = starBoxes.get(id);
+            if (id !== ignore && b && overlaps(b, box)) return false;
+          }
+      return true;
+    };
+    const fits = (box: Rect, above: boolean, ignore?: string) =>
+      box.left >= -screen.width / 2 + 2 &&
+      box.right <= screen.width / 2 - 2 &&
+      box.top >= (above ? -top + 2 : bottomFocus) &&
+      box.bottom <= (above ? -topFocus : height - top - hintHeight - 2) &&
+      clearOfStars(box, ignore) &&
+      !captions.some((caption) => overlaps(box, caption));
+    // Promote the strongest individual star wherever its existing real
+    // location can support the entire symbol, name and figures. Do not need
+    // a whole group's names to fit at once.
+    for (const item of all
+      .filter((i) => !shown.has(i.member.id))
+      .sort((a, b) => order(a.member, b.member))) {
+      const id = item.member.id;
+      const origin = at.get(id)!;
+      // Walk outwards from the point into truly free space. The maximum is
+      // inherited from the size of the symbol/name block, not a layout quota.
+      // A point converted on the edge of a group remains in that angular fan.
+      const angle = Math.atan2(origin.x, Math.abs(origin.y));
+      const max = screen.narrow ? 48 : Math.max(100, item.width + 55);
+      let best: Point | undefined;
+      for (let distance = 0; distance <= max && !best; distance += 12) {
+        const count = distance ? Math.ceil(distance / 8) * 4 : 1;
+        for (let j = 0; j < count; j++) {
+          const theta = (2 * Math.PI * j) / count;
+          const p = {
+            x: origin.x + distance * Math.cos(theta),
+            y: origin.y + distance * Math.sin(theta),
+          };
+          if (Math.abs(Math.atan2(p.x, Math.abs(p.y)) - angle) > 0.4) continue;
+          const box = boxOf(item, p);
+          if (
+            !fits(box, item.member.owner, id) ||
+            fixed.some((b) => overlaps(b, box))
+          )
+            continue;
+          best = p;
+          break;
+        }
+      }
+      if (!best) continue;
+      at.set(id, best);
+      shown.add(id);
+      starBoxes.delete(id);
+      fixed.push(boxOf(item, best));
+    }
+    for (let i = clouds.length - 1; i >= 0; i--) {
+      const cloud = clouds[i];
+      const members = cloud.members.filter((id) => !shown.has(id));
+      if (!members.length) clouds.splice(i, 1);
+      else
+        clouds[i] = {
+          ...cloud,
+          members,
+          heading: {
+            ...cloud.heading,
+            text: `${members.length} ${cloud.sort}`,
+          },
+        };
+    }
   }
   // The opening camera may use spare room on the other side of a cloud.
   // Keep the established 12px institution-center rim without changing any
@@ -378,7 +476,9 @@ export function arrange(
       if (low <= high) top = Math.max(low, Math.min(high, top));
     }
   }
-  const visibleCaptions: (Rect | undefined)[] = [...captions];
+  const visibleCaptions: (Rect | undefined)[] = clouds.map(({ heading }) =>
+    captionBox(heading.text, heading.at),
+  );
   for (let i = 0; i < clouds.length; i++) {
     const cloud = clouds[i];
     const { heading } = cloud;

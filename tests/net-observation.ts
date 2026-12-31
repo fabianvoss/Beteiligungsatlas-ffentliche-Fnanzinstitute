@@ -125,6 +125,37 @@ export function watchNet(
   return { strokes, marks, words };
 }
 
+/** Count actual sprite calls by position, kind and symbol status. Overlapping
+ * overview stars need not have distinct hit targets, but one paint call
+ * cannot stand for two stations even if their rounded positions coincide. */
+export function paintedCloudMembers(
+  points: readonly { id: string; x: number; y: number; symbol: boolean }[],
+  institutions: ReadonlyMap<string, { kind: string }>,
+  marks: ReadonlyMap<string, readonly { kind: string; symbol: boolean }[]>,
+) {
+  const groups = new Map<
+    string,
+    { ids: string[]; at: string; kind: string; symbol: boolean }
+  >();
+  for (const p of points) {
+    const kind = institutions.get(p.id)?.kind;
+    if (!kind) continue;
+    const at = key(p),
+      group = JSON.stringify([at, kind, p.symbol]);
+    const found = groups.get(group);
+    if (found) found.ids.push(p.id);
+    else groups.set(group, { ids: [p.id], at, kind, symbol: p.symbol });
+  }
+  const painted = new Set<string>();
+  for (const { ids, at, kind, symbol } of groups.values())
+    if (
+      (marks.get(at)?.filter((m) => m.kind === kind && m.symbol === symbol)
+        .length ?? 0) >= ids.length
+    )
+      for (const id of ids) painted.add(id);
+  return painted;
+}
+
 /** A line omitted from Scene can still be painted; only the real stroke counts. */
 export function observeNet(
   picture: Picture,

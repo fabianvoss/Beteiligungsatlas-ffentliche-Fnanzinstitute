@@ -221,3 +221,27 @@ test("In VBG Vermögen bleiben die Gruppenzahlen auch auf engem Mobilraum zugeor
       );
   }
 });
+
+test("VBG: die dichter angeordnete Sternwolke lässt Platz für zusätzliche vollständige Namen", () => {
+  const id = "vbg";
+  const graph = atlas.graph;
+  const lines = recordedLines(graph);
+  const list = withRows(membersOf(graph, id, lines), id, lines);
+  const plan = arrange(list, screens[1], letters(graph).measure, id);
+  const full = [...plan.opens].filter(([, opens]) => opens.name === 1);
+  // The original image offered just three names; keep those and use the
+  // free space for several more, without turning every star into a symbol.
+  assert.ok(full.length >= 8 && full.length < list.length);
+  for (const original of [
+    "sparkasse-eschenbach-neustadt-vohenstrauss",
+    "stadtsparkasse-muenchen",
+    "vkb",
+  ])
+    assert.equal(plan.opens.get(original)?.name, 1, original);
+  const cloud = plan.clouds.find(({ sort }) => sort === "Sparkassen")!;
+  const points = cloud.members.map((member) => plan.at.get(member)!);
+  const width =
+    Math.max(...points.map((p) => p.x)) - Math.min(...points.map((p) => p.x));
+  // Measured former width: 1194px on this 1264px board.
+  assert.ok(width < 1100, "Sterne bleiben im engeren Sternwolkenbereich");
+});

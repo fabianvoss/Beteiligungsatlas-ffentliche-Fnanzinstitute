@@ -12,7 +12,7 @@ function chance(seed: number) {
   return ((n ^ (n >>> 15)) >>> 0) / 2 ** 32;
 }
 
-const separation = 8;
+const separation = 6.5;
 // The soft outer glow may overlap. The bright core has kept space.
 const starCore = 4;
 const clear = (p: Point, blocked: readonly Rect[]) => {
@@ -131,21 +131,16 @@ export function shapeClouds(
   if (!count) return new Map();
   const sweep = width < 550 ? 1.54 : 1.4;
   const inner = width < 550 ? 53 : 72;
-  for (const [rim, lane, reach, rayGap] of [
-    [1, 7, sweep, 0.0025],
-    [1, 3, 1.56, 0.0015],
-    [1.32, 0, 1.57, 0.0008],
+  // Prefer the same rounded fan with less empty space between its stars.
+  const halfWidth = width / 2 - 12;
+  const availableDepth = depth - 12;
+  for (const [rim, lane, reach, rayGap, w, h] of [
+    [1, 5, sweep, 0.0025, halfWidth * 0.8, availableDepth * 0.8],
+    [1, 5, sweep, 0.0025, halfWidth, availableDepth],
+    [1, 3, 1.56, 0.0015, halfWidth, availableDepth],
+    [1.32, 0, 1.57, 0.0008, halfWidth, availableDepth],
   ]) {
-    const area = cells(
-      width / 2 - 12,
-      depth - 12,
-      above ? -1 : 1,
-      rim,
-      reach,
-      inner,
-      5,
-      blocked,
-    );
+    const area = cells(w, h, above ? -1 : 1, rim, reach, inner, 5, blocked);
     const result = new Map<string, Point>();
     const placed = [...fixed];
     let used = 0;

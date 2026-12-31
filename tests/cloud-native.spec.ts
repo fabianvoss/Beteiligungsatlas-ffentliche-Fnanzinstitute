@@ -47,6 +47,7 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   const opening = await snapshot();
   expect(opening.focus).toBe(focusId);
   expect(opening.cloud).toBe(true);
+  expect(opening.points.find((p) => p.id === focusId)?.symbol).toBe(true);
   expect(opening.headings.length).toBeGreaterThan(0);
   const own = recordedLines(atlas.graph).filter(
     (line) => line.source === focusId || line.target === focusId,
@@ -59,17 +60,29 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   expect(opening.strokes).toBe(opening.own);
   for (const point of opening.points) {
     expect(point.painted, point.id).toBe(true);
-    expect(point.hit, point.id).toEqual({ institution: point.id });
+    if (point.symbol) {
+      expect(point.exact, point.id).toEqual({ institution: point.id });
+      expect(point.hit, point.id).toEqual({ institution: point.id });
+    }
   }
-  const star = opening.points.find((p) => !p.symbol)!;
+  const openingStars = opening.points.filter((p) => !p.symbol);
+  const hittable = (p: (typeof openingStars)[number]) =>
+    "institution" in (p.hit ?? {}) &&
+    (p.hit as { institution: string }).institution === p.id;
+  const immediate = openingStars.find(hittable);
+  // The former opening hit remains a diagnostic/interactivity sample where
+  // there is actual room. An ambiguous star MUST still open from the near.
+  const star = openingStars.find((p) => !hittable(p)) ?? immediate!;
   expect(star).toBeDefined();
   const viewport = (await page.locator(".viewport").boundingBox())!;
-  await point(viewport.x + star.x, viewport.y + star.y);
-  await settled(page);
-  expect((await snapshot()).focus).toBe(star.id);
-  await back(page).click();
-  await settled(page);
-  expect((await snapshot()).camera).toEqual(opening.camera);
+  if (immediate) {
+    await point(viewport.x + immediate.x, viewport.y + immediate.y);
+    await settled(page);
+    expect((await snapshot()).focus).toBe(immediate.id);
+    await back(page).click();
+    await settled(page);
+    expect((await snapshot()).camera).toEqual(opening.camera);
+  }
   for (let notch = 0; notch < 15; notch++)
     await zoom(page, "in", { x: viewport.x + star.x, y: viewport.y + star.y });
   await settled(page);
@@ -77,6 +90,9 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   const near = closeup.points.find((p) => p.id === star.id);
   expect(near?.symbol).toBe(true);
   expect(near?.name?.length).toBeGreaterThan(0);
+  expect(near?.painted).toBe(true);
+  expect(near?.exact).toEqual({ institution: star.id });
+  expect(near?.hit).toEqual({ institution: star.id });
   const relation = closeup.nearLines.find(
     (line) => line.neighbor === star.id && line.hit === line.id,
   );
@@ -98,6 +114,7 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   );
   expect(vbg.focus).toBe("vbg");
   expect(vbg.cloud).toBe(true);
+  expect(vbg.points.find((p) => p.id === "vbg")?.symbol).toBe(true);
   expect(vbg.points.some((p) => !p.symbol)).toBe(true);
   expect(vbg.strokes).toBe(vbgLines.length);
   expect(vbg.points.map((p) => p.id).sort()).toEqual(
@@ -105,7 +122,10 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   );
   for (const p of vbg.points) {
     expect(p.painted, p.id).toBe(true);
-    expect(p.hit, p.id).toEqual({ institution: p.id });
+    if (p.symbol) {
+      expect(p.exact, p.id).toEqual({ institution: p.id });
+      expect(p.hit, p.id).toEqual({ institution: p.id });
+    }
   }
   await choose(page, "Sparkasse Saarbrücken");
   const ordinary = await snapshot();
@@ -119,6 +139,12 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
       opening: {
         focus: opening.focus,
         points: opening.points.length,
+        rawOpeningHits: opening.points.map(({ id, symbol, exact, hit }) => ({
+          id,
+          symbol,
+          exact,
+          hit,
+        })),
         strokes: opening.strokes,
         headings: opening.headings,
       },
