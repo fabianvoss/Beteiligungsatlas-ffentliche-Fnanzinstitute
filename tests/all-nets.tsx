@@ -1423,7 +1423,7 @@ async function open({ width, height, count }: Survey) {
      * Zooms half way out of the net of an institution, then in again at the
      * same place right beside it. Tells which stars did not stay there.
      */
-    slipped(name: string) {
+    slipped(name: string, traceId?: string) {
       const id = full.institutions.find((n) => n.short === name)!.id;
       const chosen = {
         recorded,
@@ -1437,6 +1437,61 @@ async function open({ width, height, count }: Survey) {
       };
       const slipped: string[] = [];
       let count = 0;
+      const trace: unknown[] = [];
+      const record = (
+        stage: string,
+        beside: string,
+        on: Point,
+        paint?: ReturnType<typeof watchNet>,
+      ) => {
+        if (beside !== traceId) return;
+        const frame = (picture as unknown as { last: Frame }).last;
+        const journey = (
+          picture as unknown as { journey: { grip?: unknown; hold?: unknown } }
+        ).journey;
+        const point = frame.positions.get(beside)!;
+        const item = frame.items.find((i) => i.id === beside);
+        const hit = picture.hit(on);
+        trace.push(
+          structuredClone({
+            stage,
+            on,
+            point,
+            offset: { x: point.x - on.x, y: point.y - on.y },
+            actualGap: gap(point, on),
+            camera: frame.camera,
+            screen: frame.screen,
+            active: frame.active,
+            morph: frame.morph,
+            focusing: frame.focusing,
+            callbackFocus: focus,
+            selection: frame.selection?.id,
+            netAt: frame.selection?.net.get(beside),
+            skyAt: frame.sky.places.get(beside),
+            fit: frame.sky.fit,
+            item,
+            marked: paint?.marks.get(
+              [point.x, point.y].map((n) => n.toFixed(3)).join(),
+            ),
+            hit: hit && ("institution" in hit ? hit.institution : hit.line.id),
+            grip: journey.grip,
+            hold: journey.hold,
+          }),
+        );
+      };
+      const move = (
+        factor: number,
+        beside: string,
+        on: Point,
+        stage: string,
+      ) => {
+        record(stage + " before", beside, on);
+        const act = () => rest(() => picture.move(factor, on));
+        const paint =
+          beside === traceId ? watchNet(below, above, sprites, act) : undefined;
+        if (!paint) act();
+        record(stage + " after", beside, on, paint);
+      };
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
       const star = (id: string) => picture.look(id)!;
@@ -1458,26 +1513,28 @@ async function open({ width, height, count }: Survey) {
         let on = star(beside);
         for (let i = 0; i < 2; i++) {
           out();
-          rest(() => picture.move(0.8, on));
+          move(0.8, beside, on, "refine anchor " + i);
           on = star(beside);
         }
         out();
-        rest(() => picture.move(0.8, on));
+        move(0.8, beside, on, "final out");
         const before = gap(star(beside), on);
         focus = id;
         let away = 0;
         for (let i = 1; i <= 8; i++) {
-          rest(() => picture.move(1.25, on));
+          move(1.25, beside, on, "zoom " + i);
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
         // Too close to it, the selection comes back.
+        if (beside === traceId)
+          trace.push({ before, away, limit: before + 8, focus });
         if (focus) continue;
         count++;
         if (away > before + 8) slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped };
+      return { count, slipped, trace };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
