@@ -79,7 +79,7 @@ const mode = {
   influenceAttributions: policy,
 };
 const selected = netViews(
-  capitalShares(connections, atlas.profile, [], new Set(), {
+  capitalShares(connections, atlas.profile, new Set(), {
     ...mode,
     reportedAggregates: reports,
   }).core,

@@ -65,11 +65,11 @@ const connections = [
 const byId = new Map(connections.map((r) => [r.id, r]));
 const solvers = {};
 for (const cycles of [false, true]) {
-  const old = capitalShares(connections, atlas.profile, [], new Set(), {
+  const old = capitalShares(connections, atlas.profile, new Set(), {
     partition: partitionEndpoint,
     cycles,
   });
-  const next = capitalShares(connections, atlas.profile, [], new Set(), {
+  const next = capitalShares(connections, atlas.profile, new Set(), {
     partition: partitionEndpoint,
     cycles,
     nonDivisibleAttributed: ["svbw-lbbw"],

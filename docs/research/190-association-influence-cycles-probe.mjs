@@ -63,7 +63,7 @@ const connections = [
 const byId = new Map(connections.map((r) => [r.id, r]));
 const solvers = {};
 for (const cycles of [false, true]) {
-  const s = capitalShares(connections, atlas.profile, [], new Set(), {
+  const s = capitalShares(connections, atlas.profile, new Set(), {
     partition: partitionEndpoint,
     cycles,
     influenceCycles: true,

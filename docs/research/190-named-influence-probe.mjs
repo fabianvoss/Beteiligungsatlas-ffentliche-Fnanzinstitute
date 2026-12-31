@@ -105,8 +105,8 @@ for (const cycles of [false, true]) {
     influenceCycles: true,
     nonDivisibleAttributed: ["svbw-lbbw"],
   };
-  const old = capitalShares(connections, atlas.profile, [], new Set(), base),
-    next = capitalShares(connections, atlas.profile, [], new Set(), {
+  const old = capitalShares(connections, atlas.profile, new Set(), base),
+    next = capitalShares(connections, atlas.profile, new Set(), {
       ...base,
       influenceAttributions: policy,
     });

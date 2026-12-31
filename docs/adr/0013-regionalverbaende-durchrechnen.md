@@ -20,3 +20,5 @@ Dasselbe gilt für kommunale Zweckverbände: Ist dort kein Anteil bekannt, steht
 Bis zur geprüften Aktivierung auf dem vollständigen aktuellen Bestand bleiben die bisherigen Berechnungen und Darstellungen unverändert. „Besondere Quoten“ öffnet nach der Aktivierung ein Blatt mit den gesonderten Angaben; ein Rechenweg zeigt gegebenenfalls den Halterrest, die rechtliche Beteiligung und die zugrunde liegenden Belege getrennt.
 
 Die Berechnung setzt den vollständigen Beziehungsbestand voraus. Der frühere Beziehungsartenfilter wird mit [#181](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/181) spätestens vor der Aktivierung entfernt; der neue Institutionsfilter ändert nur die Darstellung, nicht die Berechnung.
+
+Die bisherigen Rechenproben in `docs/research/190-*` verwenden nach #181 am aktuellen Rechenkern keinen Beziehungsfilterparameter mehr. Historische Vergleichsimporte mit alter Signatur und die gespeicherten Ergebnisdateien bleiben unverändert. Die Abnahme verwendet den tatsächlich aktivierten vollständigen Datenstand; alte Proben mit festem Bestands- bzw. Checkout-Nachweis bleiben an diesen gebunden.

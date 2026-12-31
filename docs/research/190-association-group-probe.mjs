@@ -80,7 +80,7 @@ for (const cycles of [false, true]) {
     partition: oldPartition,
     cycles,
   });
-  const next = capitalShares(connections, atlas.profile, [], new Set(), {
+  const next = capitalShares(connections, atlas.profile, new Set(), {
     partition: partitionEndpoint,
     cycles,
   });

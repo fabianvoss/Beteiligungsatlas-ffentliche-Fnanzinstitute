@@ -81,7 +81,7 @@ const connections = [
   ).values(),
 ];
 const byId = new Map(connections.map((r) => [r.id, r]));
-const solver = capitalShares(connections, atlas.profile, [], new Set(), {
+const solver = capitalShares(connections, atlas.profile, new Set(), {
   partition: partitionEndpoint,
 });
 // Record the actual target whose existing guard rejects. Invoke the original

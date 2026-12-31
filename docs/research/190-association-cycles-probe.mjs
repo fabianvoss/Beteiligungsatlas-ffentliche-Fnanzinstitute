@@ -40,13 +40,13 @@ const connections = [
     ].map((r) => [r.id, r]),
   ).values(),
 ];
-const solver = capitalShares(connections, atlas.profile, [], new Set(), {
+const solver = capitalShares(connections, atlas.profile, new Set(), {
   partition: partitionEndpoint,
   cycles: true,
 });
 const cycleView = netViews(solver.core);
 const acyclicView = netViews(
-  capitalShares(connections, atlas.profile, [], new Set(), {
+  capitalShares(connections, atlas.profile, new Set(), {
     partition: partitionEndpoint,
   }).core,
 );

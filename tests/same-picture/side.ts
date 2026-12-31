@@ -7,6 +7,11 @@ export {
   stepLines,
   touches,
 } from "../../src/surroundings.ts";
-export { sightNets } from "../../src/holdings.tsx";
+import { sightNets as nets } from "../../src/holdings.tsx";
+// The same side adapter is bundled against an older source tree. Before
+// #181 its mandatory second argument selected hidden relationship kinds.
+// Always compare the unfiltered state; the current API ignores the old slot.
+export const sightNets = (id: string) =>
+  (nets as (id: string, hidden: string[]) => ReturnType<typeof nets>)(id, []);
 export { atlas } from "../../src/model.ts";
 export { loadSprites } from "../../src/sprites.tsx";

@@ -125,13 +125,13 @@ const previousSolver = previousShares(
   { ...mode, partition: previousPartition },
 );
 const previous = previousViews(previousSolver.core);
-const candidate = capitalShares(connections, atlas.profile, [], new Set(), {
+const candidate = capitalShares(connections, atlas.profile, new Set(), {
   ...mode,
   directQualifications: [qualified],
 });
 const selected = netViews(candidate.core);
 const flagOff = netViews(
-  capitalShares(connections, atlas.profile, [], new Set(), mode).core,
+  capitalShares(connections, atlas.profile, new Set(), mode).core,
 );
 const modes = ["assetsNet", "influenceNet"];
 const earlier = Object.fromEntries(

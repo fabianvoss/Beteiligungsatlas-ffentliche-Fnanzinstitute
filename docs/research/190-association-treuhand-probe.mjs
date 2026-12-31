@@ -42,7 +42,7 @@ const conns = [
     ].map((r) => [r.id, r]),
   ).values(),
 ];
-const core = capitalShares(conns, atlas.profile, [], new Set(), {
+const core = capitalShares(conns, atlas.profile, new Set(), {
   partition: partitionEndpoint,
 }).core;
 const views = netViews(core),

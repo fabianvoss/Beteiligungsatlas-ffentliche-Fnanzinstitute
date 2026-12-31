@@ -106,7 +106,7 @@ const conns = [
     ].map((r) => [r.id, r]),
   ).values(),
 ];
-const solver = capitalShares(conns, atlas.profile, [], new Set(), {
+const solver = capitalShares(conns, atlas.profile, new Set(), {
   partition: partitionEndpoint,
   cycles: true,
 });

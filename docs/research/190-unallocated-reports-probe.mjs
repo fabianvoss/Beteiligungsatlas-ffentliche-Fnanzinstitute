@@ -125,13 +125,13 @@ const previous = previousViews(
   }).core,
 );
 const selected = netViews(
-  capitalShares(connections, atlas.profile, [], new Set(), {
+  capitalShares(connections, atlas.profile, new Set(), {
     ...mode,
     unallocatedReports: unallocated,
   }).core,
 );
 const flagOff = netViews(
-  capitalShares(connections, atlas.profile, [], new Set(), mode).core,
+  capitalShares(connections, atlas.profile, new Set(), mode).core,
 );
 const earlier = Object.fromEntries(
   ["assetsNet", "influenceNet"].map((k) => [

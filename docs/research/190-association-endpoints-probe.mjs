@@ -80,7 +80,7 @@ const conns = [
   ).values(),
 ];
 const view = netViews(
-  capitalShares(conns, atlas.profile, [], new Set(), {
+  capitalShares(conns, atlas.profile, new Set(), {
     partition: partitionEndpoint,
   }).core,
 );
