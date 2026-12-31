@@ -33,7 +33,7 @@ import {
   type NetIdentity,
   type WayIdentity,
 } from "./representative-identity.ts";
-import { measureClosest } from "./closeup-native.ts";
+import { measureClosest, diagnoseTightPairs } from "./closeup-native.ts";
 import { completeMapName } from "./selected-name.ts";
 import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
@@ -2519,6 +2519,7 @@ async function open({ width, height, count }: Survey) {
       return { lines: found.size, share: met / tried };
     },
     /** Around every institution, as close as one gets. */
+    geometryPairs() { return diagnoseTightPairs(full,width,height); },
     closest() {
       const found: string[] = [];
       const omissions: { id: string; index: number }[] = [];

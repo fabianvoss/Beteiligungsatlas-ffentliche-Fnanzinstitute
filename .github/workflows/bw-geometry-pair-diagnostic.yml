@@ -1,0 +1,43 @@
+name: BW isolated geometry pair and brightness diagnostics
+on:
+  push:
+    branches: [dot/bw-geometry-pair-diagnostic]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [bright,pairs]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: |
+          test "$(git rev-parse HEAD^)" = "b056202c565f11ebb4eb874c3788c46fcf301256"
+          git diff --exit-code b056202c565f11ebb4eb874c3788c46fcf301256 HEAD -- src data
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - run: |
+          if [ "${{ matrix.test }}" = bright ]; then
+            ATLAS_REST_ONLY=1 pnpm exec playwright test tests/atlas.spec.ts --project=Desktop --grep 'Aus der Nähe sind alle gleich groß' --timeout=90000 --workers=1 --retries=0 --reporter=list
+          else
+            WEBKIT=1 pnpm exec playwright test tests/representative.spec.ts --project=iPhone --grep 'BW geometry actual tight pair diagnostics' --workers=1 --retries=0 --reporter=list
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: bw-geometry-pair-${{ matrix.test }}
+          path: test-results/
+          if-no-files-found: ignore

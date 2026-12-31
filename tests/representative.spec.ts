@@ -730,3 +730,12 @@ test("Exakte Mitte jedes tatsächlich gemalten Sterns im ganzen Himmel", async (
   expect(found.missing).toEqual([]);
   expect(found.wrong).toEqual([]);
 });
+
+test("BW geometry actual tight pair diagnostics", async ({page}) => {
+  test.setTimeout(120_000);
+  for(const count of [2099,2624,2747]) {
+    const result=await page.evaluate(async (size)=>(await window.openMap(size)).geometryPairs(), {...screen(page),count});
+    console.log("GEOM_PAIRS",JSON.stringify(result));
+    expect(result.count).toBe(count);
+  }
+});
