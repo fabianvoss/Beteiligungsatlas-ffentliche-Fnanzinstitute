@@ -1,0 +1,45 @@
+name: Final prepared Verbund context correction proof
+on:
+  push:
+    branches: [dot/atlas-prepared-verbund-context-proof]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 9fe0bdb350334a6bdf89d75981a73e7cb608f2fb
+          fetch-depth: 0
+      - run: |
+          test "$(git rev-parse HEAD)" = "9fe0bdb350334a6bdf89d75981a73e7cb608f2fb"
+          test "$(git rev-parse HEAD^{tree})" = "70eca4dbf5f267d8be9ca253150f072f4de41ce6"
+          test -z "$(git diff --name-only 1e1fe7eabd7d14630641026915f375842163eb67 HEAD -- src tests)"
+          echo "DATA_TREE=$(git rev-parse HEAD:data)"
+          git diff --name-only 1e1fe7eabd7d14630641026915f375842163eb67 HEAD
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - name: Exact graph digest, structural invariants
+        run: |
+          set -o pipefail
+          mkdir -p proof
+          node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";const d=createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex");console.log("GRAPH",atlas.graph.institutions.length, atlas.graph.relationships.length,d);if(atlas.graph.institutions.length!==2197||atlas.graph.relationships.length!==3350)process.exit(1)' | tee proof/graph.txt
+          node --input-type=module -e 'import {execFileSync} from "node:child_process";import fs from "node:fs";import assert from "node:assert/strict";const p="data/verbundunternehmen-2025-12-31.json",a=JSON.parse(execFileSync("git",["show","1e1fe7eabd7d14630641026915f375842163eb67:"+p],{encoding:"utf8"})),b=JSON.parse(fs.readFileSync(p,"utf8"));const i=a.institutions.find(i=>i.id==="s-servicepartner-deutschland");const found=i.context.filter(e=>e.source==="bsk-jahresabschluss-2025"&&e.location==="PDF-S. 9 · Lagebericht"&&e.extract.startsWith("Anteile wurden von der BSK zum 01. Januar 2026 erworben."));assert.equal(found.length,1);i.context=i.context.filter(e=>e!==found[0]);assert.deepEqual(a,b);console.log("CONTEXT_ONLY one orphaned Berlin acquisition reference removed, all values unchanged")' | tee proof/diff.txt
+      - run: pnpm typecheck
+      - run: pnpm exec prettier --check data/verbundunternehmen-2025-12-31.json docs/research/verbundunternehmen.md
+      - name: Focused data and domain checks
+        run: |
+          set +e
+          node --test tests/verbundunternehmen.test.ts tests/sitze.test.ts tests/svn-stammkapital.test.ts 2>&1 | tee proof/domain.log
+          status=${PIPESTATUS[0]}
+          test -z "$(git status --porcelain --untracked-files=no)"
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verbund-final-context-proof
+          path: proof
