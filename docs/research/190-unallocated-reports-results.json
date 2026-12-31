@@ -1,0 +1,2389 @@
+{
+  "stock": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "previous": "e14630b9cec6042a2c3a74e20568c1241252423b",
+  "graphDigest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+  "allCases": 4394,
+  "domainTestsPassed": 645,
+  "priorDefaultAndNamedJsonExact": true,
+  "assets": {
+    "same": 2174,
+    "unsupported": 1,
+    "changed": 22,
+    "priorSupportedChanged": 11,
+    "priorContextOnly": 7,
+    "priorRowsChanged": 16,
+    "priorOwnerRowsAndExactBandsUnchanged": 11,
+    "newlySupported": [
+      "deka-erwerbsgesellschaft",
+      "deka-treuhand-erwerbsgesellschaft",
+      "dekabank",
+      "deutsche-leasing-kg",
+      "s-broker",
+      "s-pensionsmanagement",
+      "siz",
+      "sparkassen-pensionsfonds",
+      "sparkassen-pensionskasse",
+      "swiat",
+      "voeb-immobilienanalyse"
+    ],
+    "remaining": [
+      [
+        "bwk",
+        "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben"
+      ]
+    ],
+    "flagOff": {
+      "same": 2185,
+      "unsupported": 12
+    },
+    "flagOffPriorGuardReasonsExact": true,
+    "representative": {
+      "lbbw": {
+        "id": "lbbw",
+        "status": "same"
+      },
+      "bw": {
+        "id": "bw",
+        "status": "same"
+      },
+      "lbank": {
+        "id": "lbank",
+        "status": "same"
+      },
+      "bwk": {
+        "id": "bwk",
+        "status": "unsupported",
+        "reason": "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben",
+        "previous": "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben"
+      },
+      "bayernlb": {
+        "id": "bayernlb",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "35cbae5a0e213b416cc3d040788d88f5cf34d3718ec01735a8fb09ff624713f9",
+        "changedRows": [
+          {
+            "key": "bayernlb→voeb-immobilienanalyse",
+            "before": {
+              "source": "bayernlb",
+              "target": "voeb-immobilienanalyse",
+              "known": ["1/5", "399/2000", "401/2000"],
+              "total": ["1/5", "399/2000", "401/2000"],
+              "ids": ["bayernlb-voeb-immobilienanalyse"],
+              "unallocated": []
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "9999/10000", "10001/10000"],
+        "ownerCount": 2,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "bayernlb",
+            "known": ["1983/10000", "793/4000", "3967/20000"],
+            "total": ["1983/10000", "793/4000", "3967/20000"],
+            "ids": ["svb-bayernlb-holding", "bayernlb-holding-bayernlb"],
+            "unallocated": [],
+            "unknownHolders": ["1983/10000", "793/4000", "3967/20000"]
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "bayernlb-holding": {
+        "id": "bayernlb-holding",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "ccbed29ea23da6f63e4de458c8bbae3c75772761a1cb345e727e452bcc150174",
+        "changedRows": [
+          {
+            "key": "bayernlb-holding→voeb-immobilienanalyse",
+            "before": {
+              "source": "bayernlb-holding",
+              "target": "voeb-immobilienanalyse",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "bayernlb-holding-bayernlb",
+                "bayernlb-voeb-immobilienanalyse"
+              ],
+              "unallocated": []
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "9999/10000", "10001/10000"],
+        "ownerCount": 2,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "bayernlb-holding",
+            "known": ["1983/10000", "793/4000", "3967/20000"],
+            "total": ["1983/10000", "793/4000", "3967/20000"],
+            "ids": ["svb-bayernlb-holding"],
+            "unallocated": [],
+            "unknownHolders": ["1983/10000", "793/4000", "3967/20000"]
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "by": {
+        "id": "by",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "eea29548dd1dce98e72646df97be8f93a459747a7f672fc552a810344a12cf1e",
+        "changedRows": [
+          {
+            "key": "by→voeb-immobilienanalyse",
+            "before": {
+              "source": "by",
+              "target": "voeb-immobilienanalyse",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "by-bayernlb-holding",
+                "bayernlb-holding-bayernlb",
+                "bayernlb-voeb-immobilienanalyse"
+              ],
+              "unallocated": []
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"],
+        "ownerCount": 0,
+        "selectedOwnerRows": [],
+        "selectedHoldings": []
+      },
+      "svb": {
+        "id": "svb",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "c2393d6333d74c821fcb83ceba6ba6e0336b9181c19de93d49e287f68f51f731",
+        "changedRows": [
+          {
+            "key": "svb→dekabank",
+            "before": {
+              "source": "svb",
+              "target": "dekabank",
+              "known": ["2943/20000", "1471/10000", "92/625"],
+              "total": ["2943/20000", "1471/10000", "92/625"],
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "dekabank",
+              "known": ["1263/20000", "101/1600", "2527/40000"],
+              "total": "offen",
+              "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank"],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          },
+          {
+            "key": "svb→deutsche-factoring-bank",
+            "before": {
+              "source": "svb",
+              "target": "deutsche-factoring-bank",
+              "known": ["8321/125000", "2659149/40000000", "2666293/40000000"],
+              "total": ["8321/125000", "2659149/40000000", "2666293/40000000"],
+              "ids": [
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-deutsche-factoring-bank"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→deutsche-factoring-gmbh",
+            "before": {
+              "source": "svb",
+              "target": "deutsche-factoring-gmbh",
+              "known": ["8321/125000", "2659149/40000000", "2666293/40000000"],
+              "total": ["8321/125000", "2659149/40000000", "2666293/40000000"],
+              "ids": [
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-deutsche-factoring-gmbh"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→deutsche-leasing-ag",
+            "before": {
+              "source": "svb",
+              "target": "deutsche-leasing-ag",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-deutsche-leasing-ag"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→deutsche-leasing-finance",
+            "before": {
+              "source": "svb",
+              "target": "deutsche-leasing-finance",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-deutsche-leasing-finance"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→siz-service",
+            "before": {
+              "source": "svb",
+              "target": "siz-service",
+              "known": ["11983/200000", "478107/8000000", "2402667/40000000"],
+              "total": "offen",
+              "ids": [
+                "svb-siz",
+                "siz-siz-service",
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-siz",
+                "svb-bayernlb-holding",
+                "bayernlb-holding-bayernlb",
+                "bayernlb-siz",
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-siz",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank",
+                "svb-dsv",
+                "dsv-s-management-services",
+                "s-management-services-siz"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "siz-service",
+              "known": ["11983/200000", "478107/8000000", "2402667/40000000"],
+              "total": "offen",
+              "ids": [
+                "svb-siz",
+                "siz-siz-service",
+                "svb-bayernlb-holding",
+                "bayernlb-holding-bayernlb",
+                "bayernlb-siz",
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-siz",
+                "svb-dsv",
+                "dsv-s-management-services",
+                "s-management-services-siz"
+              ],
+              "unallocated": [],
+              "possibleReportedOverlap": [
+                "svb-deka-erwerbsgesellschaft",
+                "svb-deutsche-leasing-kg"
+              ]
+            }
+          },
+          {
+            "key": "svb→voeb-immobilienanalyse",
+            "before": {
+              "source": "svb",
+              "target": "voeb-immobilienanalyse",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-bayernlb-holding",
+                "bayernlb-holding-bayernlb",
+                "bayernlb-voeb-immobilienanalyse"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→deka-treuhand-erwerbsgesellschaft",
+            "before": {
+              "source": "svb",
+              "target": "deka-treuhand-erwerbsgesellschaft",
+              "known": ["2943/20000", "1471/10000", "92/625"],
+              "total": ["2943/20000", "1471/10000", "92/625"],
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-deka-treuhand-erwerbsgesellschaft",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "deka-treuhand-erwerbsgesellschaft",
+              "known": ["1263/20000", "101/1600", "2527/40000"],
+              "total": "offen",
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-deka-treuhand-erwerbsgesellschaft"
+              ],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          },
+          {
+            "key": "svb→s-broker",
+            "before": {
+              "source": "svb",
+              "target": "s-broker",
+              "known": ["2943/20000", "1471/10000", "92/625"],
+              "total": ["2943/20000", "1471/10000", "92/625"],
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-s-broker",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "s-broker",
+              "known": ["1263/20000", "101/1600", "2527/40000"],
+              "total": "offen",
+              "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank", "dekabank-s-broker"],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          },
+          {
+            "key": "svb→swiat",
+            "before": {
+              "source": "svb",
+              "target": "swiat",
+              "known": [
+                "179523/4000000",
+                "8971629/200000000",
+                "140323/3125000"
+              ],
+              "total": [
+                "179523/4000000",
+                "8971629/200000000",
+                "140323/3125000"
+              ],
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-swiat",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "swiat",
+              "known": [
+                "77043/4000000",
+                "615999/32000000",
+                "15417227/800000000"
+              ],
+              "total": "offen",
+              "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank", "dekabank-swiat"],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          },
+          {
+            "key": "svb→skp-re",
+            "before": {
+              "source": "svb",
+              "target": "skp-re",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-deutsche-leasing-kg",
+                "deutsche-leasing-kg-s-kreditpartner",
+                "s-kreditpartner-skp-re"
+              ],
+              "unallocated": []
+            }
+          },
+          {
+            "key": "svb→sparkassen-pensionskasse",
+            "before": {
+              "source": "svb",
+              "target": "sparkassen-pensionskasse",
+              "known": [
+                "2977980489/40000000000",
+                "4762402300185971513230917/64000000000000000000000000",
+                "953427171008183166562649/12800000000000000000000000"
+              ],
+              "total": [
+                "2977980489/40000000000",
+                "4762402300185971513230917/64000000000000000000000000",
+                "953427171008183166562649/12800000000000000000000000"
+              ],
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-s-pensionsmanagement",
+                "s-pensionsmanagement-sparkassen-pensionskasse",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank",
+                "svb-vkb",
+                "vkb-feuersozietaet-bb",
+                "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+                "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+                "vkb-bayern-versicherung-leben",
+                "bayern-versicherung-leben-bsoe",
+                "bsoe-sv-holding-dresden",
+                "sv-holding-dresden-sv-sachsen-leben",
+                "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "sparkassen-pensionskasse",
+              "known": [
+                "1297980489/40000000000",
+                "2075471020185971513230917/64000000000000000000000000",
+                "415613395008183166562649/12800000000000000000000000"
+              ],
+              "total": "offen",
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-s-pensionsmanagement",
+                "s-pensionsmanagement-sparkassen-pensionskasse",
+                "svb-vkb",
+                "vkb-feuersozietaet-bb",
+                "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+                "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+                "vkb-bayern-versicherung-leben",
+                "bayern-versicherung-leben-bsoe",
+                "bsoe-sv-holding-dresden",
+                "sv-holding-dresden-sv-sachsen-leben",
+                "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+              ],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          },
+          {
+            "key": "svb→sparkassen-pensionsfonds",
+            "before": {
+              "source": "svb",
+              "target": "sparkassen-pensionsfonds",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-s-pensionsmanagement",
+                "spm-sparkassen-pensionsfonds",
+                "svb-deka-erwerbsgesellschaft",
+                "deka-erwerbsgesellschaft-dekabank",
+                "svb-vkb",
+                "vkb-feuersozietaet-bb",
+                "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+                "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+                "vkb-bayern-versicherung-leben",
+                "bayern-versicherung-leben-bsoe",
+                "bsoe-sv-holding-dresden",
+                "sv-holding-dresden-sv-sachsen-leben",
+                "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+              ],
+              "unallocated": []
+            },
+            "after": {
+              "source": "svb",
+              "target": "sparkassen-pensionsfonds",
+              "known": "nicht erfasst",
+              "total": "offen",
+              "ids": [
+                "svb-dsgv-oek",
+                "dsgv-oek-dekabank",
+                "dekabank-s-pensionsmanagement",
+                "spm-sparkassen-pensionsfonds",
+                "svb-vkb",
+                "vkb-feuersozietaet-bb",
+                "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+                "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+                "vkb-bayern-versicherung-leben",
+                "bayern-versicherung-leben-bsoe",
+                "bsoe-sv-holding-dresden",
+                "sv-holding-dresden-sv-sachsen-leben",
+                "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+              ],
+              "unallocated": [],
+              "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": "vkb-consal",
+            "kind": "reported-group",
+            "source": "vkb",
+            "target": "consal",
+            "reported": ["357/500", "14279/20000", "14281/20000"],
+            "evidence": [
+              {
+                "source": "vkb-aoer-gb-2025",
+                "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          },
+          {
+            "id": "vkb-vkb-pensionskasse",
+            "kind": "reported-group",
+            "source": "vkb",
+            "target": "vkb-pensionskasse",
+            "reported": ["1/1", "19999/20000", "1/1"],
+            "evidence": [
+              {
+                "source": "vkb-aoer-gb-2025",
+                "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Spaltenüberschrift * / Fußnote"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true
+          },
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          },
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          },
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"],
+        "ownerCount": 0,
+        "selectedOwnerRows": [],
+        "selectedHoldings": [
+          {
+            "source": "svb",
+            "target": "dekabank",
+            "known": ["1263/20000", "101/1600", "2527/40000"],
+            "total": "offen",
+            "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank"],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          },
+          {
+            "source": "svb",
+            "target": "siz-service",
+            "known": ["11983/200000", "478107/8000000", "2402667/40000000"],
+            "total": "offen",
+            "ids": [
+              "svb-siz",
+              "siz-siz-service",
+              "svb-bayernlb-holding",
+              "bayernlb-holding-bayernlb",
+              "bayernlb-siz",
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-siz",
+              "svb-dsv",
+              "dsv-s-management-services",
+              "s-management-services-siz"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": [
+              "svb-deka-erwerbsgesellschaft",
+              "svb-deutsche-leasing-kg"
+            ]
+          },
+          {
+            "source": "svb",
+            "target": "deka-treuhand-erwerbsgesellschaft",
+            "known": ["1263/20000", "101/1600", "2527/40000"],
+            "total": "offen",
+            "ids": [
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-deka-treuhand-erwerbsgesellschaft"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          },
+          {
+            "source": "svb",
+            "target": "s-broker",
+            "known": ["1263/20000", "101/1600", "2527/40000"],
+            "total": "offen",
+            "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank", "dekabank-s-broker"],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          },
+          {
+            "source": "svb",
+            "target": "swiat",
+            "known": ["77043/4000000", "615999/32000000", "15417227/800000000"],
+            "total": "offen",
+            "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank", "dekabank-swiat"],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          },
+          {
+            "source": "svb",
+            "target": "sparkassen-pensionskasse",
+            "known": [
+              "1297980489/40000000000",
+              "2075471020185971513230917/64000000000000000000000000",
+              "415613395008183166562649/12800000000000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-s-pensionsmanagement",
+              "s-pensionsmanagement-sparkassen-pensionskasse",
+              "svb-vkb",
+              "vkb-feuersozietaet-bb",
+              "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+              "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-leben",
+              "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          },
+          {
+            "source": "svb",
+            "target": "sparkassen-pensionsfonds",
+            "known": "nicht erfasst",
+            "total": "offen",
+            "ids": [
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-s-pensionsmanagement",
+              "spm-sparkassen-pensionsfonds",
+              "svb-vkb",
+              "vkb-feuersozietaet-bb",
+              "feuersozietaet-bb-bav-beteiligung-oeffentliche-versicherer",
+              "bav-beteiligung-oeffentliche-versicherer-s-pensionsmanagement",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-leben",
+              "sv-sachsen-leben-bav-beteiligung-oeffentliche-versicherer"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"]
+          }
+        ]
+      },
+      "voeb-immobilienanalyse": {
+        "id": "voeb-immobilienanalyse",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "5e5a1070e2192662b311deacd184bd34d480663effff51b9541367b478a3ba03",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": [
+          "24294349050/69678257353",
+          "1545622963016072258817495180197/4434554201787061419088600000000",
+          "1546722200797979797620354528197/4434554201787061419088600000000"
+        ],
+        "ownerCount": 53,
+        "selectedOwnerRows": [
+          {
+            "source": "ni",
+            "target": "voeb-immobilienanalyse",
+            "known": [
+              "36983299518/318216497531",
+              "73948107386241/636432995062000",
+              "73985090685759/636432995062000"
+            ],
+            "total": [
+              "36983299518/318216497531",
+              "73948107386241/636432995062000",
+              "73985090685759/636432995062000"
+            ],
+            "ids": [
+              "ni-nordlb",
+              "nordlb-voeb-immobilienanalyse",
+              "ni-hanbg",
+              "hanbg-nordlb"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "sparkassen-pensionskasse": {
+        "id": "sparkassen-pensionskasse",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "513283903a401d76f768986852a6ba50800180896215615447c57ee0d178ca44",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "199970001/200000000", "200030001/200000000"],
+        "ownerCount": 5,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "sparkassen-pensionskasse",
+            "known": ["1263/40000", "1009899/32000000", "25272527/800000000"],
+            "total": "offen",
+            "ids": [
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-s-pensionsmanagement",
+              "s-pensionsmanagement-sparkassen-pensionskasse"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"],
+            "unknownHolders": [
+              "1263/40000",
+              "1009899/32000000",
+              "25272527/800000000"
+            ]
+          },
+          {
+            "source": "seg",
+            "target": "sparkassen-pensionskasse",
+            "known": ["379/40000", "7569243/800000000", "7590759/800000000"],
+            "total": "offen",
+            "ids": [
+              "seg-bsk1818-holding",
+              "bsk1818-holding-bsk1818",
+              "bsk1818-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-s-pensionsmanagement",
+              "s-pensionsmanagement-sparkassen-pensionskasse"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "dekabank": {
+        "id": "dekabank",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "997a6c8d5b21a17e82afe0920d4a53e01ee8006dafc0c1b352e2499339f92c4b",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "9999/10000", "10001/10000"],
+        "ownerCount": 4,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "dekabank",
+            "known": ["1263/20000", "101/1600", "2527/40000"],
+            "total": "offen",
+            "ids": ["svb-dsgv-oek", "dsgv-oek-dekabank"],
+            "unallocated": [],
+            "possibleReportedOverlap": ["svb-deka-erwerbsgesellschaft"],
+            "unknownHolders": ["1263/20000", "101/1600", "2527/40000"]
+          },
+          {
+            "source": "seg",
+            "target": "dekabank",
+            "known": ["379/20000", "757/40000", "759/40000"],
+            "total": "offen",
+            "ids": [
+              "seg-bsk1818-holding",
+              "bsk1818-holding-bsk1818",
+              "bsk1818-dsgv-oek",
+              "dsgv-oek-dekabank"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "deka-erwerbsgesellschaft": {
+        "id": "deka-erwerbsgesellschaft",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "17c1c14a2c9bf1e8f66dc42d9c3c5e8cba07e191e0a24ddc0d06713778c483e7",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["313/10000", "1/32", "627/20000"],
+        "ownerCount": 1,
+        "selectedOwnerRows": [
+          {
+            "source": "seg",
+            "target": "deka-erwerbsgesellschaft",
+            "known": ["313/10000", "1/32", "627/20000"],
+            "total": ["313/10000", "1/32", "627/20000"],
+            "ids": [
+              "seg-bsk1818-holding",
+              "bsk1818-holding-bsk1818",
+              "bsk1818-deka-erwerbsgesellschaft"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "deutsche-leasing-kg": {
+        "id": "deutsche-leasing-kg",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "76a3f822291fc1e08da290c0bc8f72480eaea8ff30c506239a4e1d8b430741f9",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["227/5000", "181/4000", "911/20000"],
+        "ownerCount": 3,
+        "selectedOwnerRows": [
+          {
+            "source": "zv-sparkasse-chemnitz",
+            "target": "deutsche-leasing-kg",
+            "known": ["3/10000", "1/4000", "7/20000"],
+            "total": ["3/10000", "1/4000", "7/20000"],
+            "ids": [
+              "zv-sparkasse-chemnitz-sparkasse-chemnitz",
+              "sparkasse-chemnitz-deutsche-leasing-kg"
+            ],
+            "unallocated": [],
+            "unknownHolders": ["3/10000", "1/4000", "7/20000"]
+          },
+          {
+            "source": "sachsen-finanzgruppe",
+            "target": "deutsche-leasing-kg",
+            "known": ["13/2000", "129/20000", "131/20000"],
+            "total": ["13/2000", "129/20000", "131/20000"],
+            "ids": [
+              "sachsen-finanzgruppe-ostsaechsische-sparkasse-dresden",
+              "ostsaechsische-sparkasse-dresden-deutsche-leasing-kg"
+            ],
+            "unallocated": []
+          },
+          {
+            "source": "seg",
+            "target": "deutsche-leasing-kg",
+            "known": ["193/5000", "771/20000", "773/20000"],
+            "total": ["193/5000", "771/20000", "773/20000"],
+            "ids": [
+              "seg-bsk1818-holding",
+              "bsk1818-holding-bsk1818",
+              "bsk1818-deutsche-leasing-kg"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "siz": {
+        "id": "siz",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "5134ece3c6d5ad05905eddced26f1b61304999a9aaddce78fc78077757f233f0",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          },
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": [
+          "864061737693/5208333320000",
+          "171138969166089283648595683/1035860991915253145575000000",
+          "276095624857147650723712893/1657377587064405032920000000"
+        ],
+        "ownerCount": 152,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "siz",
+            "known": ["11983/200000", "478107/8000000", "2402667/40000000"],
+            "total": "offen",
+            "ids": [
+              "svb-siz",
+              "svb-bayernlb-holding",
+              "bayernlb-holding-bayernlb",
+              "bayernlb-siz",
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-siz"
+            ],
+            "unallocated": [],
+            "possibleReportedOverlap": [
+              "svb-deka-erwerbsgesellschaft",
+              "svb-deutsche-leasing-kg"
+            ],
+            "unknownHolders": [
+              "11983/200000",
+              "478107/8000000",
+              "2402667/40000000"
+            ]
+          },
+          {
+            "source": "ni",
+            "target": "siz",
+            "known": [
+              "88262184487707076869/82868879353220251646000",
+              "175829391144802286991/165737758706440503292000",
+              "35443869361205204097/33147551741288100658400"
+            ],
+            "total": "offen",
+            "ids": [
+              "ni-nordlb",
+              "nordlb-siz",
+              "nordlb-lbs-nordwest",
+              "lbs-nordwest-siz",
+              "ni-hanbg",
+              "hanbg-nordlb"
+            ],
+            "unallocated": []
+          },
+          {
+            "source": "seg",
+            "target": "siz",
+            "known": ["3175/6351626", "6325/12703252", "6375/12703252"],
+            "total": "offen",
+            "ids": [
+              "seg-bsk1818-holding",
+              "bsk1818-holding-bsk1818",
+              "bsk1818-lbs-nordwest",
+              "lbs-nordwest-siz",
+              "bsk1818-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "dekabank-siz"
+            ],
+            "unallocated": []
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "vkb": {
+        "id": "vkb",
+        "status": "same"
+      }
+    }
+  },
+  "influence": {
+    "same": 2172,
+    "unsupported": 3,
+    "changed": 22,
+    "priorSupportedChanged": 15,
+    "priorContextOnly": 14,
+    "priorRowsChanged": 1,
+    "priorOwnerRowsAndExactBandsUnchanged": 15,
+    "newlySupported": [
+      "bayernlb-holding",
+      "by",
+      "deka-erwerbsgesellschaft",
+      "deutsche-leasing-kg",
+      "siz",
+      "svb",
+      "voeb-immobilienanalyse"
+    ],
+    "remaining": [
+      ["bw", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["bwk", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["lbank", "#190: Zurechnung im Einflussweg nicht freigegeben"]
+    ],
+    "flagOff": {
+      "same": 2187,
+      "unsupported": 10
+    },
+    "flagOffPriorGuardReasonsExact": true,
+    "representative": {
+      "lbbw": {
+        "id": "lbbw",
+        "status": "same"
+      },
+      "bw": {
+        "id": "bw",
+        "status": "unsupported",
+        "reason": "#190: Zurechnung im Einflussweg nicht freigegeben",
+        "previous": "#190: Zurechnung im Einflussweg nicht freigegeben"
+      },
+      "lbank": {
+        "id": "lbank",
+        "status": "unsupported",
+        "reason": "#190: Zurechnung im Einflussweg nicht freigegeben",
+        "previous": "#190: Zurechnung im Einflussweg nicht freigegeben"
+      },
+      "bwk": {
+        "id": "bwk",
+        "status": "unsupported",
+        "reason": "#190: Zurechnung im Einflussweg nicht freigegeben",
+        "previous": "#190: Zurechnung im Einflussweg nicht freigegeben"
+      },
+      "bayernlb": {
+        "id": "bayernlb",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "524c76372a587e6b5a4706fdc5f442a5ab305195cc879cce8e83eeea02ccc745",
+        "changedRows": [
+          {
+            "key": "bayernlb→voeb-immobilienanalyse",
+            "before": {
+              "source": "bayernlb",
+              "target": "voeb-immobilienanalyse",
+              "known": ["1/5", "399/2000", "401/2000"],
+              "total": ["1/5", "399/2000", "401/2000"],
+              "ids": ["bayernlb-voeb-immobilienanalyse"],
+              "unallocated": [],
+              "reasons": {
+                "held": [],
+                "counted": [
+                  {
+                    "holder": "bayernlb",
+                    "share": {
+                      "state": "berechnet",
+                      "value": {
+                        "numerator": "1n",
+                        "denominator": "5n"
+                      },
+                      "min": {
+                        "numerator": "399n",
+                        "denominator": "2000n"
+                      },
+                      "max": {
+                        "numerator": "401n",
+                        "denominator": "2000n"
+                      },
+                      "bp": 2000,
+                      "exact": false,
+                      "range": {
+                        "from": 1995,
+                        "to": 2005
+                      }
+                    }
+                  }
+                ],
+                "blocked": [],
+                "openOver": []
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "1/1", "1/1"],
+        "ownerCount": 1,
+        "selectedOwnerRows": [],
+        "selectedHoldings": []
+      },
+      "bayernlb-holding": {
+        "id": "bayernlb-holding",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "57b59a61358d274516292bafab10501db988d4130acdb4ac856c6b2c2359f6f0",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "9999/10000", "10001/10000"],
+        "ownerCount": 2,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "bayernlb-holding",
+            "known": ["1983/10000", "793/4000", "3967/20000"],
+            "total": ["1983/10000", "793/4000", "3967/20000"],
+            "ids": ["svb-bayernlb-holding"],
+            "unallocated": [],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "svb",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1983n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "793n",
+                      "denominator": "4000n"
+                    },
+                    "max": {
+                      "numerator": "3967n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1983,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "by": {
+        "id": "by",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "aa582eb46f986971c1249e973359953c2fff9c311682568839d9b032a0b6465b",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"],
+        "ownerCount": 0,
+        "selectedOwnerRows": [],
+        "selectedHoldings": []
+      },
+      "svb": {
+        "id": "svb",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "f48057075c1941cda5107ac84d0b71355ffaabc525a0bf4d16ef8d4f6c75714d",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          },
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          },
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"],
+        "ownerCount": 0,
+        "selectedOwnerRows": [],
+        "selectedHoldings": [
+          {
+            "source": "svb",
+            "target": "siz",
+            "known": ["1/20", "999/20000", "1001/20000"],
+            "total": "offen",
+            "ids": [
+              "svb-siz",
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "svb-deka-erwerbsgesellschaft",
+              "deka-erwerbsgesellschaft-dekabank",
+              "dekabank-siz",
+              "svb-deutsche-leasing-kg",
+              "deutsche-leasing-kg-siz",
+              "svb-dsv",
+              "dsv-s-management-services",
+              "s-management-services-siz"
+            ],
+            "unallocated": [
+              "svb-deka-erwerbsgesellschaft",
+              "svb-deutsche-leasing-kg"
+            ],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "svb",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "20n"
+                    },
+                    "min": {
+                      "numerator": "999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "1001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 500,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [
+                {
+                  "at": "bayernlb-holding",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1983n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "793n",
+                      "denominator": "4000n"
+                    },
+                    "max": {
+                      "numerator": "3967n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1983,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "dsgv-oek",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1263n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "101n",
+                      "denominator": "800n"
+                    },
+                    "max": {
+                      "numerator": "2527n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1263,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "dsv",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "541n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "1081n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "1083n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 541,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                }
+              ],
+              "openOver": [
+                "dekabank",
+                "deutsche-leasing-kg",
+                "s-management-services"
+              ]
+            }
+          }
+        ]
+      },
+      "voeb-immobilienanalyse": {
+        "id": "voeb-immobilienanalyse",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "6ec79b331eb41408c7c5b8d0a6543231abe4dc4aa07d502964fb422b6526d254",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "bayernlb-voeb-immobilienanalyse",
+            "source": "bayernlb",
+            "target": "voeb-immobilienanalyse",
+            "reported": ["1/5", "399/2000", "401/2000"],
+            "evidence": [
+              {
+                "source": "bayernlb-bericht",
+                "location": "Konzernanhang, Anteilsbesitz · S. 519"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-indirect"
+          }
+        ],
+        "knownOwnerSum": ["9/20", "4499/10000", "4501/10000"],
+        "ownerCount": 2,
+        "selectedOwnerRows": [
+          {
+            "source": "ni",
+            "target": "voeb-immobilienanalyse",
+            "known": ["1/5", "3999/20000", "4001/20000"],
+            "total": ["1/5", "3999/20000", "4001/20000"],
+            "ids": [
+              "hanbg-nordlb",
+              "ni-nordlb",
+              "ni-hanbg",
+              "nordlb-voeb-immobilienanalyse"
+            ],
+            "unallocated": [],
+            "reasons": {
+              "held": [
+                {
+                  "at": "nordlb",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "184916497590n",
+                      "denominator": "318216497531n"
+                    },
+                    "min": {
+                      "numerator": "184916497590n",
+                      "denominator": "318216497531n"
+                    },
+                    "max": {
+                      "numerator": "184916497590n",
+                      "denominator": "318216497531n"
+                    },
+                    "bp": 5811,
+                    "exact": true,
+                    "range": null
+                  }
+                },
+                {
+                  "at": "hanbg",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "nordlb",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "5n"
+                    },
+                    "min": {
+                      "numerator": "3999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "4001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 2000,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          },
+          {
+            "source": "lbbw",
+            "target": "voeb-immobilienanalyse",
+            "known": ["1/4", "4999/20000", "5001/20000"],
+            "total": ["1/4", "4999/20000", "5001/20000"],
+            "ids": ["lbbw-voeb-immobilienanalyse"],
+            "unallocated": [],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "lbbw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "4n"
+                    },
+                    "min": {
+                      "numerator": "4999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "5001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 2500,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "sparkassen-pensionskasse": {
+        "id": "sparkassen-pensionskasse",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "2dcb6b99fa3f57a0a4c1dbe48db9b4727404ed676df063465bcee3c31d77e887",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "1/1", "1/1"],
+        "ownerCount": 1,
+        "selectedOwnerRows": [],
+        "selectedHoldings": []
+      },
+      "dekabank": {
+        "id": "dekabank",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "ea70c79e18bbdeef5af4b238bde440120511c3591a1d8be0575a708b0ba199f5",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["1/1", "1/1", "1/1"],
+        "ownerCount": 2,
+        "selectedOwnerRows": [],
+        "selectedHoldings": []
+      },
+      "deka-erwerbsgesellschaft": {
+        "id": "deka-erwerbsgesellschaft",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "b0deddf411c4632af5a84b61ce1b1cfcfcd52a53a5e14609cb3d28cc9cc71928",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["313/10000", "1/32", "627/20000"],
+        "ownerCount": 1,
+        "selectedOwnerRows": [
+          {
+            "source": "seg",
+            "target": "deka-erwerbsgesellschaft",
+            "known": ["313/10000", "1/32", "627/20000"],
+            "total": ["313/10000", "1/32", "627/20000"],
+            "ids": [
+              "bsk1818-holding-bsk1818",
+              "seg-bsk1818-holding",
+              "bsk1818-deka-erwerbsgesellschaft"
+            ],
+            "unallocated": [],
+            "reasons": {
+              "held": [
+                {
+                  "at": "bsk1818",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                },
+                {
+                  "at": "bsk1818-holding",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "bsk1818",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "313n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "32n"
+                    },
+                    "max": {
+                      "numerator": "627n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 313,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "deutsche-leasing-kg": {
+        "id": "deutsche-leasing-kg",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "e2f3849ab16a38860a215896b8a9311f50d009825fd60ecebeb192046b332efa",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["227/5000", "181/4000", "911/20000"],
+        "ownerCount": 3,
+        "selectedOwnerRows": [
+          {
+            "source": "seg",
+            "target": "deutsche-leasing-kg",
+            "known": ["193/5000", "771/20000", "773/20000"],
+            "total": ["193/5000", "771/20000", "773/20000"],
+            "ids": [
+              "bsk1818-holding-bsk1818",
+              "seg-bsk1818-holding",
+              "bsk1818-deutsche-leasing-kg"
+            ],
+            "unallocated": [],
+            "reasons": {
+              "held": [
+                {
+                  "at": "bsk1818",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                },
+                {
+                  "at": "bsk1818-holding",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "bsk1818",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "193n",
+                      "denominator": "5000n"
+                    },
+                    "min": {
+                      "numerator": "771n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "773n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 386,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          },
+          {
+            "source": "zv-sparkasse-chemnitz",
+            "target": "deutsche-leasing-kg",
+            "known": ["3/10000", "1/4000", "7/20000"],
+            "total": ["3/10000", "1/4000", "7/20000"],
+            "ids": [
+              "zv-sparkasse-chemnitz-sparkasse-chemnitz",
+              "sparkasse-chemnitz-deutsche-leasing-kg"
+            ],
+            "unallocated": [],
+            "reasons": {
+              "held": [
+                {
+                  "at": "sparkasse-chemnitz",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "sparkasse-chemnitz",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "3n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "4000n"
+                    },
+                    "max": {
+                      "numerator": "7n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 3,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          },
+          {
+            "source": "sachsen-finanzgruppe",
+            "target": "deutsche-leasing-kg",
+            "known": ["13/2000", "129/20000", "131/20000"],
+            "total": ["13/2000", "129/20000", "131/20000"],
+            "ids": [
+              "sachsen-finanzgruppe-ostsaechsische-sparkasse-dresden",
+              "ostsaechsische-sparkasse-dresden-deutsche-leasing-kg"
+            ],
+            "unallocated": [],
+            "reasons": {
+              "held": [
+                {
+                  "at": "ostsaechsische-sparkasse-dresden",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "ostsaechsische-sparkasse-dresden",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "13n",
+                      "denominator": "2000n"
+                    },
+                    "min": {
+                      "numerator": "129n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "131n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 65,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "siz": {
+        "id": "siz",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "22b1c66e9d035eb60859d2b352f7e78687acedfae1589128817d171617c4a8e7",
+        "changedRows": [],
+        "blocks": [
+          {
+            "id": "svb-deka-erwerbsgesellschaft",
+            "source": "svb",
+            "target": "deka-erwerbsgesellschaft",
+            "reported": ["21/125", "3359/20000", "3361/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          },
+          {
+            "id": "svb-deutsche-leasing-kg",
+            "source": "svb",
+            "target": "deutsche-leasing-kg",
+            "reported": ["157/1250", "2511/20000", "2513/20000"],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 91 · Anlage 5 · Treuhänderisch gehaltene Beteiligungen"
+              }
+            ],
+            "directEconomic": "offen",
+            "economicOwn": "offen",
+            "possibleOverlap": true,
+            "voting": "offen",
+            "kind": "reported-trust",
+            "beneficiary": "offen"
+          }
+        ],
+        "knownOwnerSum": ["1659/10000", "661/4000", "3331/20000"],
+        "ownerCount": 4,
+        "selectedOwnerRows": [
+          {
+            "source": "svb",
+            "target": "siz",
+            "known": ["1/20", "999/20000", "1001/20000"],
+            "total": "offen",
+            "ids": [
+              "svb-siz",
+              "svb-dsgv-oek",
+              "dsgv-oek-dekabank",
+              "svb-deka-erwerbsgesellschaft",
+              "deka-erwerbsgesellschaft-dekabank",
+              "dekabank-siz",
+              "svb-deutsche-leasing-kg",
+              "deutsche-leasing-kg-siz",
+              "svb-dsv",
+              "dsv-s-management-services",
+              "s-management-services-siz"
+            ],
+            "unallocated": [
+              "svb-deka-erwerbsgesellschaft",
+              "svb-deutsche-leasing-kg"
+            ],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "svb",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "20n"
+                    },
+                    "min": {
+                      "numerator": "999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "1001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 500,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [
+                {
+                  "at": "bayernlb-holding",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1983n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "793n",
+                      "denominator": "4000n"
+                    },
+                    "max": {
+                      "numerator": "3967n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1983,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "dsgv-oek",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1263n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "101n",
+                      "denominator": "800n"
+                    },
+                    "max": {
+                      "numerator": "2527n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1263,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "dsv",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "541n",
+                      "denominator": "10000n"
+                    },
+                    "min": {
+                      "numerator": "1081n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "1083n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 541,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                }
+              ],
+              "openOver": [
+                "dekabank",
+                "deutsche-leasing-kg",
+                "s-management-services"
+              ]
+            }
+          }
+        ],
+        "selectedHoldings": []
+      },
+      "vkb": {
+        "id": "vkb",
+        "status": "same"
+      }
+    }
+  },
+  "batchSha256": {
+    "affected.json": "cfb75493c9798ad2d4142a216252ef55c79c4ff6c937c9637b872459d4183b54",
+    "assets-0.json": "b06f084ef7e0837fcdc6e19d243a0c98b09fc1dc5f558bee6d3dba97282911d0",
+    "assets-1200.json": "4b654997b2341a708a9f8598d61c962e815981e8d36f7ca464f08bcd976c9491",
+    "assets-1500.json": "cc84ea468c831a4110cb0f73da375c39ea89e92f23aaff77db7050389db69cb3",
+    "assets-1800.json": "6486cd823d49a313ed30f84b1ad0d15b582d05d5d13c90e435765d5a6d218b21",
+    "assets-2100.json": "a16c8c0e5745d71a98a320ceaf1935c3d1261dea07df2f9428010991d2153a3c",
+    "assets-300.json": "e98a3f2e15ac7a8ed0b618ffaf7fdce77a830c12a05f95c8a59ad53cffde0565",
+    "assets-600.json": "63c3e79b54d94d715087007725d86b48c0e021e3bc269dbfeb38e056514eb617",
+    "assets-900.json": "0bd45b71fee5d2bbe9ef496aada081b3700139a1ce6e4802b833da3e415b50aa",
+    "influence-0.json": "99194f052aa7e4bd4f8d5585d769603e27f525425be5ed30d743e69b3d1d7ced",
+    "influence-1200.json": "7c2b2ac95b5628ddc2cb36ce4b683bfc4b088e08eb0b31f3713a606942de4eef",
+    "influence-1500.json": "0c13bf0abdd9d889a4aaf049f4a5252cae0bea782557564c5592659d0713294f",
+    "influence-1800.json": "ecf4e7edf9aefa0749e51224b8a11e53a150adec78b8701f124eb9e5902f2806",
+    "influence-2100.json": "4b866aa6d3bb428994200cef0bba2b5857c61d6d811b15fd502e772d77f7c3dd",
+    "influence-300.json": "2b9961a1c670ef1c27455cf46b39855cb5fa870f67f181cae05faff9ef1b8050",
+    "influence-600.json": "0f3d047f447f6f5b4a0eb1bf79b751d0dda1f6c033e1b47daaaa5c2c80f9ddbc",
+    "influence-900.json": "31113f487c7eee2b2e87616c0833cf0001e3e70e17808d387084bdec072d1bbe",
+    "off-assets-0.json": "d9f3ad48de9880474bc6f7a925db28239a52fad0ecc7c2daa18c77cf37647324",
+    "off-assets-1200.json": "7a3e53f52442276ce4753109e82872ebae58be3a40d974d31dc6ed3518ab96cf",
+    "off-assets-1500.json": "626f38b46ac626094aff2a765ad2f5a1b2b8977bdb67749421fa4d2f8c2e08c2",
+    "off-assets-1800.json": "65cbbd5544a67f3e8534f38c0b7e172e95b6a2a78ef5248593cefdce80e1d958",
+    "off-assets-2100.json": "224daea27c3d3e50c338bea11e27598c4b46283275389d06914dfde7a2c7a860",
+    "off-assets-300.json": "8c997c5a8f956f0e4992700caa9562577f8779bff9db3059f7fb56c205954d94",
+    "off-assets-600.json": "245648f58b696322ad2e9f5576769cb7afac9706d4f069bb893279ea2efc38a7",
+    "off-assets-900.json": "dc64e7796009af4f2d67738bdd16ce1eb0fe2edbebe32118f69e03c30dcf880c",
+    "off-influence-0.json": "63bb6d7a37db8b877ae3f153c9fa7bca33b5c0c10bb8682ef141631bf46d7901",
+    "off-influence-1200.json": "e017c1986cffaea847515d1fef6ed285f91ad838d8f2d9557ed1a6474c2333c5",
+    "off-influence-1500.json": "bb3da6063f91fca2409f235838759c0243dadb82414b09e4ad6bd2d5a411be1f",
+    "off-influence-1800.json": "3292e2c8f80274163c0d2d39be776f0685248b99d1048625b42e20f0c6dcff30",
+    "off-influence-2100.json": "97298a385241a1d560d707edc00e4e83fae9296f89c1a1fafdac88c47a9541f2",
+    "off-influence-300.json": "8b26a8801eee76410b2667a30f4ebd061168f25864a32a37073f6580808bbb11",
+    "off-influence-600.json": "ae2c8ca6e785ffc33b4bac192cb7c577d22c314ad0b69281d4b8b8beb6ffbf1c",
+    "off-influence-900.json": "8914437573b4fd00768c156718a631644a0a13ba1c116c3a175c1ebc13b7a4aa"
+  }
+}

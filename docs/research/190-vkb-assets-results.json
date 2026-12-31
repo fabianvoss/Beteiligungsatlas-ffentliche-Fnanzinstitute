@@ -1,0 +1,1476 @@
+{
+  "stock": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "previous": "9c98c2a4cda6064c49a3d12ea7b9fab331a74d68",
+  "graphDigest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+  "allCases": 4394,
+  "assets": {
+    "same": 1433,
+    "changed": 752,
+    "unsupported": 12,
+    "priorSupportedChanged": 692,
+    "priorContextOnly": 332,
+    "priorEconomicRowsChanged": 1417,
+    "knownBandOrRemovalChanged": 547,
+    "removedEconomicRows": 337,
+    "newEconomicRows": 0,
+    "priorOwnerNominalAndBandsUnchanged": 692,
+    "newlySupported": [
+      "consal",
+      "donnersbergkreis",
+      "kreissparkasse-ahrweiler",
+      "kreissparkasse-birkenfeld",
+      "kreissparkasse-rhein-hunsrueck",
+      "kreissparkasse-saarlouis",
+      "kreissparkasse-saarpfalz",
+      "kreissparkasse-st-wendel",
+      "kreissparkasse-vulkaneifel",
+      "landkreis-ahrweiler",
+      "landkreis-altenkirchen",
+      "landkreis-ansbach",
+      "landkreis-bernkastel-wittlich",
+      "landkreis-birkenfeld",
+      "landkreis-cochem-zell",
+      "landkreis-dingolfing-landau",
+      "landkreis-germersheim",
+      "landkreis-kaiserslautern",
+      "landkreis-kelheim",
+      "landkreis-merzig-wadern",
+      "landkreis-neunkirchen",
+      "landkreis-saarlouis",
+      "landkreis-st-wendel",
+      "landkreis-straubing-bogen",
+      "landkreis-suedliche-weinstrasse",
+      "landkreis-vulkaneifel",
+      "regionalverband-saarbruecken",
+      "rhein-hunsrueck-kreis",
+      "saarpfalz-kreis",
+      "sparkasse-donnersberg",
+      "sparkasse-kaiserslautern",
+      "sparkasse-merzig-wadern",
+      "sparkasse-mittelmosel",
+      "sparkasse-neunkirchen",
+      "sparkasse-neuwied",
+      "sparkasse-rhein-nahe",
+      "sparkasse-saarbruecken",
+      "sparkasse-suedpfalz",
+      "sparkasse-vorderpfalz",
+      "sparkasse-westerwald-sieg",
+      "stadt-edenkoben",
+      "stadt-germersheim",
+      "stadt-kaiserslautern",
+      "stadt-kandel",
+      "stadt-landau-in-der-pfalz",
+      "stadt-landstuhl",
+      "stadt-neunkirchen",
+      "stadt-saarbruecken",
+      "stadt-voelklingen",
+      "vkb-pensionskasse",
+      "westerwaldkreis",
+      "zv-sparkasse-kaiserslautern",
+      "zv-sparkasse-mittelmosel",
+      "zv-sparkasse-neunkirchen",
+      "zv-sparkasse-neuwied",
+      "zv-sparkasse-rhein-nahe",
+      "zv-sparkasse-saarbruecken",
+      "zv-sparkasse-suedpfalz",
+      "zv-sparkasse-vorderpfalz",
+      "zv-sparkasse-westerwald-sieg"
+    ],
+    "remaining": [
+      [
+        "bwk",
+        "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "deka-erwerbsgesellschaft",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "deka-treuhand-erwerbsgesellschaft",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "dekabank",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "deutsche-leasing-kg",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "s-broker",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "s-pensionsmanagement",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "siz",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "sparkassen-pensionsfonds",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "sparkassen-pensionskasse",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "swiat",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ],
+      [
+        "voeb-immobilienanalyse",
+        "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben"
+      ]
+    ]
+  },
+  "influence": {
+    "same": 2187,
+    "unsupported": 10,
+    "remaining": [
+      ["bayernlb-holding", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["bw", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["bwk", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["by", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      [
+        "deka-erwerbsgesellschaft",
+        "#190: Zurechnung im Einflussweg nicht freigegeben"
+      ],
+      [
+        "deutsche-leasing-kg",
+        "#190: Zurechnung im Einflussweg nicht freigegeben"
+      ],
+      ["lbank", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["siz", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      ["svb", "#190: Zurechnung im Einflussweg nicht freigegeben"],
+      [
+        "voeb-immobilienanalyse",
+        "#190: Zurechnung im Einflussweg nicht freigegeben"
+      ]
+    ]
+  },
+  "priorDefaultAndNamedJsonExact": true,
+  "domainTestsPassed": 642,
+  "representative": {
+    "lbbw": {
+      "id": "lbbw",
+      "status": "same"
+    },
+    "svbw": {
+      "id": "svbw",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "6eb2e9713dec3d9d8b7d9245c9b553baecc88199e8bb16db62c5357182310c36",
+      "changedRows": [],
+      "previousKnownOwnerSum": "5853/10000",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "5853/10000",
+      "ownerCount": 34,
+      "relevantRows": [
+        {
+          "source": "svbw",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": [
+            "3572234853/66583398437500",
+            "11423234203631261/213066875000000000000",
+            "11439070998938341/213066875000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "svbw-sv-leben",
+            "sv-leben-consal",
+            "consal-bayerische-beamtenkrankenkasse",
+            "svbw-sv-bw-beteiligungen",
+            "sv-bw-beteiligungen-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "svbw",
+          "target": "union-krankenversicherung",
+          "known": [
+            "3572234853/66583398437500",
+            "114220918802108978739/2130668750000000000000000",
+            "114402149060382348341/2130668750000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "svbw-sv-leben",
+            "sv-leben-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+            "svbw-sv-bw-beteiligungen",
+            "sv-bw-beteiligungen-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "svbw",
+          "target": "union-reiseversicherung",
+          "known": [
+            "3572234853/66583398437500",
+            "11423234203631261/213066875000000000000",
+            "11439070998938341/213066875000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "svbw-sv-leben",
+            "sv-leben-consal",
+            "consal-union-reiseversicherung",
+            "svbw-sv-bw-beteiligungen",
+            "sv-bw-beteiligungen-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "sparkasse-saarbruecken": {
+      "id": "sparkasse-saarbruecken",
+      "status": "changed",
+      "previous": "unsupported",
+      "reason": "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben",
+      "hash": "7b6a7ee64a475de4f757a02ee94b964e901f4c741de33d2d2de2d6d806f314b2",
+      "changedRows": [],
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        },
+        {
+          "id": "vkb-vkb-pensionskasse",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "vkb-pensionskasse",
+          "reported": ["1/1", "19999/20000", "1/1"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "1/1",
+      "ownerCount": 3,
+      "relevantRows": [
+        {
+          "source": "sparkasse-saarbruecken",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "ids": [
+            "sparkasse-saarbruecken-vbg",
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-bayerische-beamtenkrankenkasse"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sparkasse-saarbruecken",
+          "target": "union-krankenversicherung",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "ids": [
+            "sparkasse-saarbruecken-vbg",
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sparkasse-saarbruecken",
+          "target": "union-reiseversicherung",
+          "known": "nicht erfasst",
+          "total": "offen",
+          "ids": [
+            "sparkasse-saarbruecken-vbg",
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-reiseversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "vbg": {
+      "id": "vbg",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "62bbec1922142c884b5afb627921baea4003d88447cf79076b9c16fc169a2e50",
+      "changedRows": [
+        {
+          "key": "vbg→vkb-pensionskasse",
+          "before": {
+            "known": "nicht erfasst",
+            "total": "offen",
+            "ids": ["vbg-vkb", "vkb-vkb-pensionskasse"]
+          }
+        },
+        {
+          "key": "vbg→bayerische-beamtenkrankenkasse",
+          "before": {
+            "known": [
+              "374493/625000",
+              "239644457/400000000",
+              "47941317/80000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-consal",
+              "consal-bayerische-beamtenkrankenkasse",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vbg",
+            "target": "bayerische-beamtenkrankenkasse",
+            "known": [
+              "1387827/2500000000",
+              "1753618023551240743/3200000000000000000000",
+              "359846863864466517/640000000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "vbg→union-krankenversicherung",
+          "before": {
+            "known": [
+              "374493/625000",
+              "2396204925543/4000000000000",
+              "479461111317/800000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vbg",
+            "target": "union-krankenversicherung",
+            "known": [
+              "1387827/2500000000",
+              "17534426617488856189257/32000000000000000000000000",
+              "3598828485508529636517/6400000000000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "vbg→union-reiseversicherung",
+          "before": {
+            "known": [
+              "374493/625000",
+              "239644457/400000000",
+              "47941317/80000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-consal",
+              "consal-union-reiseversicherung",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vbg",
+            "target": "union-reiseversicherung",
+            "known": [
+              "1387827/2500000000",
+              "1753618023551240743/3200000000000000000000",
+              "359846863864466517/640000000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vbg-vkb",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        }
+      ],
+      "previousKnownOwnerSum": "163301/1000000",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        },
+        {
+          "id": "vkb-vkb-pensionskasse",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "vkb-pensionskasse",
+          "reported": ["1/1", "19999/20000", "1/1"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "163301/1000000",
+      "ownerCount": 45,
+      "relevantRows": [
+        {
+          "source": "vbg",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": [
+            "1387827/2500000000",
+            "1753618023551240743/3200000000000000000000",
+            "359846863864466517/640000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-bayerische-beamtenkrankenkasse"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "vbg",
+          "target": "union-krankenversicherung",
+          "known": [
+            "1387827/2500000000",
+            "17534426617488856189257/32000000000000000000000000",
+            "3598828485508529636517/6400000000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "vbg",
+          "target": "union-reiseversicherung",
+          "known": [
+            "1387827/2500000000",
+            "1753618023551240743/3200000000000000000000",
+            "359846863864466517/640000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vbg-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-reiseversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "sparkassenstuetzungsfonds": {
+      "id": "sparkassenstuetzungsfonds",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "4484e1cade61792ee40475d8917c2d663db251fa2af37664ab9449404d8adea0",
+      "changedRows": [],
+      "previousKnownOwnerSum": "0/1",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "0/1",
+      "ownerCount": 0,
+      "relevantRows": [
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": [
+            "46025871696272586501999/178455282769216000000000000",
+            "11769821828723108133869067897/45685790721142784000000000000000",
+            "19659055894952460190310711869/76138856761159680000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-consal",
+            "consal-bayerische-beamtenkrankenkasse",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "union-krankenversicherung",
+          "known": [
+            "46025871696272586501999/178455282769216000000000000",
+            "117686448465402358230556809902103/456857907211427840000000000000000000",
+            "196610218005419554363297429401869/761388567611596800000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-consal",
+            "consal-union-krankenversicherung",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sparkassenstuetzungsfonds",
+          "target": "union-reiseversicherung",
+          "known": [
+            "46025871696272586501999/178455282769216000000000000",
+            "11769821828723108133869067897/45685790721142784000000000000000",
+            "19659055894952460190310711869/76138856761159680000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "sparkassenstuetzungsfonds-alpha-treuhand",
+            "alpha-helaba",
+            "helaba-frankfurter-sparkasse",
+            "frankfurter-sparkasse-sgvht",
+            "sgvht-sv-leben",
+            "sv-leben-consal",
+            "consal-union-reiseversicherung",
+            "sgvht-sv-holding-stuttgart",
+            "sv-holding-stuttgart-sv-leben",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "vkb-pensionskasse": {
+      "id": "vkb-pensionskasse",
+      "status": "changed",
+      "previous": "unsupported",
+      "reason": "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben",
+      "hash": "73a1544e8d9365042857de5402fafe1227c381cc03c4c539303ab93638a68b29",
+      "changedRows": [],
+      "blocks": [
+        {
+          "id": "vkb-vkb-pensionskasse",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "vkb-pensionskasse",
+          "reported": ["1/1", "19999/20000", "1/1"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "0/1",
+      "ownerCount": 0,
+      "relevantRows": []
+    },
+    "consal": {
+      "id": "consal",
+      "status": "changed",
+      "previous": "unsupported",
+      "reason": "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben",
+      "hash": "7fff181c1e63bfad309e37afcc7b8975e1a7398def28255587f0249cac5bd42b",
+      "changedRows": [],
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "1825824060704926307/6673340000000000000",
+      "ownerCount": 248,
+      "relevantRows": [
+        {
+          "source": "svwl",
+          "target": "consal",
+          "known": [
+            "86445357/5000000000",
+            "138008771901/8000000000000",
+            "27723328867/1600000000000"
+          ],
+          "total": "offen",
+          "ids": ["svwl-provinzial-holding", "provinzial-holding-consal"],
+          "possibleReportedOverlap": ["vkb-consal"],
+          "unknownHolders": [
+            "86445357/5000000000",
+            "138008771901/8000000000000",
+            "27723328867/1600000000000"
+          ]
+        },
+        {
+          "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+          "target": "consal",
+          "known": ["51/25000", "805721/400000000", "826281/400000000"],
+          "total": "offen",
+          "ids": [
+            "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "rsgv",
+          "target": "consal",
+          "known": [
+            "4193946733/500000000000",
+            "667000200779913/80000000000000000",
+            "135013439833011/16000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "rsgv-provinzial-rheinland-holding",
+            "provinzial-rheinland-holding-provinzial-holding",
+            "provinzial-holding-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"],
+          "unknownHolders": [
+            "4193946733/500000000000",
+            "667000200779913/80000000000000000",
+            "135013439833011/16000000000000000"
+          ]
+        },
+        {
+          "source": "svrp",
+          "target": "consal",
+          "known": [
+            "12659665851/1000000000000",
+            "161185387848880038946801/12800000000000000000000000",
+            "814515291366206986299861/64000000000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "svrp-provinzial-rheinland-holding",
+            "provinzial-rheinland-holding-provinzial-holding",
+            "provinzial-holding-consal",
+            "svrp-sv-holding-stuttgart",
+            "sv-holding-stuttgart-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "svrp-vkb",
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"],
+          "unknownHolders": [
+            "12659665851/1000000000000",
+            "161185387848880038946801/12800000000000000000000000",
+            "814515291366206986299861/64000000000000000000000000"
+          ]
+        },
+        {
+          "source": "zv-sparkasse-paderborn-detmold-hoexter",
+          "target": "consal",
+          "known": [
+            "11638946181/12500000000000",
+            "3719838289167/4000000000000000",
+            "745818133753/800000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "zv-sparkasse-paderborn-detmold-hoexter-sparkasse-paderborn-detmold-hoexter",
+            "sparkasse-paderborn-detmold-hoexter-svwl",
+            "svwl-provinzial-holding",
+            "provinzial-holding-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"],
+          "unknownHolders": [
+            "11638946181/12500000000000",
+            "3719838289167/4000000000000000",
+            "745818133753/800000000000000"
+          ]
+        },
+        {
+          "source": "zv-sparkasse-siegen",
+          "target": "consal",
+          "known": [
+            "25091661/25000000000",
+            "8011520517/8000000000000",
+            "1609431723/1600000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "zv-sparkasse-siegen-sparkasse-siegen",
+            "sparkasse-siegen-svwl",
+            "svwl-provinzial-holding",
+            "provinzial-holding-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"],
+          "unknownHolders": [
+            "25091661/25000000000",
+            "8011520517/8000000000000",
+            "1609431723/1600000000000"
+          ]
+        },
+        {
+          "source": "stadt-gelsenkirchen",
+          "target": "consal",
+          "known": [
+            "6585519/6250000000",
+            "8411430027/8000000000000",
+            "1689502953/1600000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "stadt-gelsenkirchen-sparkasse-gelsenkirchen",
+            "sparkasse-gelsenkirchen-svwl",
+            "svwl-provinzial-holding",
+            "provinzial-holding-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "stadt-witten",
+          "target": "consal",
+          "known": [
+            "12587511/25000000000",
+            "4012425417/8000000000000",
+            "808719423/1600000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "stadt-witten-sparkasse-witten",
+            "sparkasse-witten-svwl",
+            "svwl-provinzial-holding",
+            "provinzial-holding-consal"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "beteiligungsgesellschaft-sparkassen-sachsen": {
+      "id": "beteiligungsgesellschaft-sparkassen-sachsen",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "ab9c629cff323e9106815d7b43c6a611af2dac805b50e6210438add94d01f8f7",
+      "changedRows": [
+        {
+          "key": "beteiligungsgesellschaft-sparkassen-sachsen→bayerische-beamtenkrankenkasse",
+          "before": {
+            "known": ["51/25000", "805721/400000000", "826281/400000000"],
+            "total": ["51/25000", "805721/400000000", "826281/400000000"],
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ]
+          },
+          "after": {
+            "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+            "target": "bayerische-beamtenkrankenkasse",
+            "known": ["51/25000", "805721/400000000", "826281/400000000"],
+            "total": "offen",
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "beteiligungsgesellschaft-sparkassen-sachsen→union-krankenversicherung",
+          "before": {
+            "known": [
+              "51/25000",
+              "8056404279/4000000000000",
+              "8263636281/4000000000000"
+            ],
+            "total": [
+              "51/25000",
+              "8056404279/4000000000000",
+              "8263636281/4000000000000"
+            ],
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ]
+          },
+          "after": {
+            "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+            "target": "union-krankenversicherung",
+            "known": [
+              "51/25000",
+              "8056404279/4000000000000",
+              "8263636281/4000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "beteiligungsgesellschaft-sparkassen-sachsen→union-reiseversicherung",
+          "before": {
+            "known": ["51/25000", "805721/400000000", "826281/400000000"],
+            "total": ["51/25000", "805721/400000000", "826281/400000000"],
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ]
+          },
+          "after": {
+            "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+            "target": "union-reiseversicherung",
+            "known": ["51/25000", "805721/400000000", "826281/400000000"],
+            "total": "offen",
+            "ids": [
+              "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        }
+      ],
+      "previousKnownOwnerSum": "387/1000",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "387/1000",
+      "ownerCount": 2,
+      "relevantRows": [
+        {
+          "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": ["51/25000", "805721/400000000", "826281/400000000"],
+          "total": "offen",
+          "ids": [
+            "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-bayerische-beamtenkrankenkasse"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+          "target": "union-krankenversicherung",
+          "known": [
+            "51/25000",
+            "8056404279/4000000000000",
+            "8263636281/4000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "beteiligungsgesellschaft-sparkassen-sachsen",
+          "target": "union-reiseversicherung",
+          "known": ["51/25000", "805721/400000000", "826281/400000000"],
+          "total": "offen",
+          "ids": [
+            "beteiligungsgesellschaft-sparkassen-sachsen-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-reiseversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "sv-sachsen-allgemeine": {
+      "id": "sv-sachsen-allgemeine",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "38438b85b8bcbdc391a96d311782467eb9d3799f9b5f4c6607c30a400215a80e",
+      "changedRows": [
+        {
+          "key": "sv-sachsen-allgemeine→bayerische-beamtenkrankenkasse",
+          "before": {
+            "known": ["1/250", "79/20000", "81/20000"],
+            "total": ["1/250", "79/20000", "81/20000"],
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ]
+          },
+          "after": {
+            "source": "sv-sachsen-allgemeine",
+            "target": "bayerische-beamtenkrankenkasse",
+            "known": ["1/250", "79/20000", "81/20000"],
+            "total": "offen",
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "sv-sachsen-allgemeine→union-krankenversicherung",
+          "before": {
+            "known": ["1/250", "789921/200000000", "810081/200000000"],
+            "total": ["1/250", "789921/200000000", "810081/200000000"],
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ]
+          },
+          "after": {
+            "source": "sv-sachsen-allgemeine",
+            "target": "union-krankenversicherung",
+            "known": ["1/250", "789921/200000000", "810081/200000000"],
+            "total": "offen",
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "sv-sachsen-allgemeine→union-reiseversicherung",
+          "before": {
+            "known": ["1/250", "79/20000", "81/20000"],
+            "total": ["1/250", "79/20000", "81/20000"],
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ]
+          },
+          "after": {
+            "source": "sv-sachsen-allgemeine",
+            "target": "union-reiseversicherung",
+            "known": ["1/250", "79/20000", "81/20000"],
+            "total": "offen",
+            "ids": [
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        }
+      ],
+      "previousKnownOwnerSum": "4000000500143/4000000000000",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "4000000500143/4000000000000",
+      "ownerCount": 89,
+      "relevantRows": [
+        {
+          "source": "sv-sachsen-allgemeine",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": ["1/250", "79/20000", "81/20000"],
+          "total": "offen",
+          "ids": [
+            "sv-sachsen-allgemeine-consal",
+            "consal-bayerische-beamtenkrankenkasse"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sv-sachsen-allgemeine",
+          "target": "union-krankenversicherung",
+          "known": ["1/250", "789921/200000000", "810081/200000000"],
+          "total": "offen",
+          "ids": [
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "sv-sachsen-allgemeine",
+          "target": "union-reiseversicherung",
+          "known": ["1/250", "79/20000", "81/20000"],
+          "total": "offen",
+          "ids": [
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-reiseversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    },
+    "vkb": {
+      "id": "vkb",
+      "status": "changed",
+      "previous": "supported",
+      "hash": "68219fed05f535c7dc849a37c8219908103441f6deb64101c18a9d3043b8a752",
+      "changedRows": [
+        {
+          "key": "vkb→vkb-pensionskasse",
+          "before": {
+            "known": ["1/1", "19999/20000", "1/1"],
+            "total": ["1/1", "19999/20000", "1/1"],
+            "ids": ["vkb-vkb-pensionskasse"]
+          }
+        },
+        {
+          "key": "vkb→bayerische-beamtenkrankenkasse",
+          "before": {
+            "known": ["357/500", "14279/20000", "14281/20000"],
+            "total": "offen",
+            "ids": [
+              "vkb-consal",
+              "consal-bayerische-beamtenkrankenkasse",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vkb",
+            "target": "bayerische-beamtenkrankenkasse",
+            "known": [
+              "1323/2000000",
+              "104487756870121/160000000000000000",
+              "107192988937881/160000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-bayerische-beamtenkrankenkasse"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "vkb→union-krankenversicherung",
+          "before": {
+            "known": ["357/500", "142775721/200000000", "142824281/200000000"],
+            "total": "offen",
+            "ids": [
+              "vkb-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vkb",
+            "target": "union-krankenversicherung",
+            "known": [
+              "1323/2000000",
+              "1044773080944339879/1600000000000000000000",
+              "1072037082367747881/1600000000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-krankenversicherung",
+              "consal-bayerische-beamtenkrankenkasse",
+              "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        },
+        {
+          "key": "vkb→union-reiseversicherung",
+          "before": {
+            "known": ["357/500", "14279/20000", "14281/20000"],
+            "total": "offen",
+            "ids": [
+              "vkb-consal",
+              "consal-union-reiseversicherung",
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal"
+            ]
+          },
+          "after": {
+            "source": "vkb",
+            "target": "union-reiseversicherung",
+            "known": [
+              "1323/2000000",
+              "104487756870121/160000000000000000",
+              "107192988937881/160000000000000000"
+            ],
+            "total": "offen",
+            "ids": [
+              "vkb-bayern-versicherung-leben",
+              "bayern-versicherung-leben-bsoe",
+              "bsoe-sv-holding-dresden",
+              "sv-holding-dresden-sv-sachsen-allgemeine",
+              "sv-sachsen-allgemeine-consal",
+              "consal-union-reiseversicherung"
+            ],
+            "possibleReportedOverlap": ["vkb-consal"]
+          }
+        }
+      ],
+      "previousKnownOwnerSum": "500000079/500000000",
+      "blocks": [
+        {
+          "id": "vkb-consal",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "consal",
+          "reported": ["357/500", "14279/20000", "14281/20000"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 55–56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        },
+        {
+          "id": "vkb-vkb-pensionskasse",
+          "kind": "reported-group",
+          "source": "vkb",
+          "target": "vkb-pensionskasse",
+          "reported": ["1/1", "19999/20000", "1/1"],
+          "evidence": [
+            {
+              "source": "vkb-aoer-gb-2025",
+              "location": "Anhang · Anteilsbesitz · PDF-S. 56 · Spaltenüberschrift * / Fußnote"
+            }
+          ],
+          "directEconomic": "offen",
+          "economicOwn": "offen",
+          "possibleOverlap": true
+        }
+      ],
+      "knownOwnerSum": "500000079/500000000",
+      "ownerCount": 20,
+      "relevantRows": [
+        {
+          "source": "vkb",
+          "target": "bayerische-beamtenkrankenkasse",
+          "known": [
+            "1323/2000000",
+            "104487756870121/160000000000000000",
+            "107192988937881/160000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-bayerische-beamtenkrankenkasse"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "vkb",
+          "target": "union-krankenversicherung",
+          "known": [
+            "1323/2000000",
+            "1044773080944339879/1600000000000000000000",
+            "1072037082367747881/1600000000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-krankenversicherung",
+            "consal-bayerische-beamtenkrankenkasse",
+            "bayerische-beamtenkrankenkasse-union-krankenversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        },
+        {
+          "source": "vkb",
+          "target": "union-reiseversicherung",
+          "known": [
+            "1323/2000000",
+            "104487756870121/160000000000000000",
+            "107192988937881/160000000000000000"
+          ],
+          "total": "offen",
+          "ids": [
+            "vkb-bayern-versicherung-leben",
+            "bayern-versicherung-leben-bsoe",
+            "bsoe-sv-holding-dresden",
+            "sv-holding-dresden-sv-sachsen-allgemeine",
+            "sv-sachsen-allgemeine-consal",
+            "consal-union-reiseversicherung"
+          ],
+          "possibleReportedOverlap": ["vkb-consal"]
+        }
+      ]
+    }
+  },
+  "batchSha256": {
+    "affected.json": "898989a707c41611b0939c1bd69e84e186bcc2912d0d5b1e9f9a31ccc2a34c07",
+    "assets-0.json": "1f9b44372721f34528695b6c68fd3a0fdcfa10b2b29b7de1ea75b47547889282",
+    "assets-1200.json": "c1099f962f341cf00dcc61a28078a03f1fae5d9391b2eb6763c31ddc9ccc26f0",
+    "assets-1500.json": "f55d5ea086505bbccd5a8bcdbf518b0334d87c4c186c142578b0e07cbced99a3",
+    "assets-1800.json": "b40896f97fc6d38db47b768d5ed8565926dc43bb2578ea7b7a7b8666a8099fca",
+    "assets-2100.json": "ce88690bd767485818dcdb358dc52c94eecd01dede3aa4c34751519840b3f713",
+    "assets-300.json": "13107bfefddf3c87fcbd6c37d79ee6f8381abca2c93aa7d9ece9e6983f8998a7",
+    "assets-600.json": "c61fd4e77d9f57ed073b91882557fb176b3555b158495b74a690544592529839",
+    "assets-900.json": "165978b3c8be0f56d78e64773e3f2fdd227749bfcbca0e00503d41954414d503",
+    "influence-0.json": "31b267f62754c7280bec4867a76de88e2e2e23121eb71a193be3af4abedf01a9",
+    "influence-1500.json": "be8105b0b4e4a14bdb2510d29d5e71b3750a0da057e803fd6c9905f516e0ae23",
+    "influence-750.json": "2d4ac0b261449febc1123c37070d451da51f1bcadb647bc68ee4b91ab731f31c"
+  }
+}

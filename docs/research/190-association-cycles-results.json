@@ -1,0 +1,216 @@
+{
+  "stock": {
+    "ref": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+    "graphHash": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+    "institutions": 2197,
+    "relationships": 3350
+  },
+  "components": [
+    ["frankfurter-sparkasse", "helaba", "sgvht"],
+    ["sgvsh", "sparkasse-suedholstein"]
+  ],
+  "edges": [
+    {
+      "id": "helaba-frankfurter-sparkasse",
+      "from": "helaba",
+      "to": "frankfurter-sparkasse",
+      "basis": "Kapitalquote",
+      "band": ["1/1", "1/1", "1/1"],
+      "proof": [
+        ["helaba-he-beteiligungsbericht-2025", "S. 228 (PDF-S. 230)"],
+        ["helaba-bericht-2025", "Anteilsbesitz Nr. 77 · PDF-S. 105"],
+        ["helaba-he-beteiligungsbericht-2025", "S. 228 (PDF-S. 230)"],
+        ["ffm-gb-2025", "S. 94 (PDF-S. 94) · Grundlagen"]
+      ]
+    },
+    {
+      "id": "sgvht-helaba",
+      "from": "sgvht",
+      "to": "helaba",
+      "basis": "Kapitalquote",
+      "band": ["1/2", "1/2", "1/2"],
+      "proof": [
+        [
+          "helaba-he-beteiligungsbericht-2025",
+          "S. 127 (PDF-S. 129), Anteilseigner: Sparkassen- und Giroverband Hessen-Thüringen, Spalte EUR"
+        ],
+        ["helaba-satzung-2024-en", "§ 3 Abs. 1, S. 6"],
+        ["helaba-satzung-2026", "§ 3 Abs. 1, S. 6"],
+        [
+          "helaba-bericht-2025",
+          "S. 80, Anhang (29) Trägeranteile seit 2024, Spalte „Anteil in %“"
+        ],
+        ["helaba-satzung-2024-en", "§ 4 Abs. 1, S. 7"],
+        ["helaba-satzung-2026", "§ 4 Abs. 1, S. 7"]
+      ]
+    },
+    {
+      "id": "frankfurter-sparkasse-sgvht",
+      "from": "frankfurter-sparkasse",
+      "to": "sgvht",
+      "basis": "Kapitalquote",
+      "band": ["777/5000", "3107/20000", "3109/20000"],
+      "proof": [["ffm-gb-2025", "S. 105 (PDF-S. 105) · Anteilsbesitz"]]
+    },
+    {
+      "id": "sparkasse-suedholstein-sgvsh",
+      "from": "sparkasse-suedholstein",
+      "to": "sgvsh",
+      "basis": "Kapitalquote",
+      "band": ["1669/10000", "3337/20000", "3339/20000"],
+      "proof": [["sgvsh-satzung-anteile", "§ 8 Abs. 5 · PDF-S. 6"]]
+    },
+    {
+      "id": "sgvsh-sparkasse-suedholstein",
+      "from": "sgvsh",
+      "to": "sparkasse-suedholstein",
+      "basis": "Kapitalquote",
+      "band": ["49/249", "49/249", "49/249"],
+      "proof": [["spk-suedholstein-satzung", "§ 1a · PDF-S. 3"]]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "frankfurter-sparkasse",
+      "unsupported": "#190: Treuhand nicht freigegeben"
+    },
+    {
+      "id": "helaba",
+      "unsupported": "#190: Treuhand nicht freigegeben"
+    },
+    {
+      "id": "sgvht",
+      "unsupported": "#190: Treuhand nicht freigegeben"
+    },
+    {
+      "id": "sgvsh",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-suedholstein",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "nordlb",
+      "unsupported": "#190: Treuhand nicht freigegeben"
+    },
+    {
+      "id": "lbbw",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "kreissparkasse-steinfurt",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-hellweg-lippe",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "sparkasse-paderborn-detmold-hoexter",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    },
+    {
+      "id": "zv-sparkasse-paderborn-detmold-hoexter",
+      "unsupported": "#190: Zusammenfassung oder Zurechnung nicht freigegeben"
+    }
+  ],
+  "unchangedSimple": [
+    {
+      "id": "zv-sparkasse-aurich-norden",
+      "digest": "52978c8ebb44943b9fbaef0b82994b35923865a1dbcaff5f5a24e71ce1c37db4"
+    },
+    {
+      "id": "zv-sparkasse-duderstadt",
+      "digest": "b480f45c639d779cc3eeaa8f7e23e618fd355aef3adcd2472e57a5e03dc42866"
+    },
+    {
+      "id": "zv-sparkasse-lueneburg",
+      "digest": "40d72ae0e3e11973f205adf5eed88bbf2fbbf5a51509f150ca2da2bdf2f564d8"
+    },
+    {
+      "id": "zv-sparkasse-mecklenburg-nordwest",
+      "digest": "81c84c2377686287c4323987f8492c668581b329cbf3406c341ee5ab4d3f3a5f"
+    },
+    {
+      "id": "zv-sparkasse-oder-spree",
+      "digest": "c98b0ece630babb467bf3012be1c5a3a3534c0f0b784b13dff962967629710bf"
+    },
+    {
+      "id": "zv-sparkasse-uelzen-luechow-dannenberg",
+      "digest": "427e42468ad633f6e187bdb041f0b2102cdb0e28fc55c35eba7b33b9c088ced1"
+    },
+    {
+      "id": "zv-sparkasse-leerwittmund",
+      "digest": "4e8ee0ab4ed8a8d10d951ad3130f95cd3d1bfa98f9df30e7c165ff50a4c1099e"
+    },
+    {
+      "id": "zv-sparkasse-hildesheim-goslar-peine",
+      "digest": "01743dffdb8de3b37a4199124a0b4eda0c669b78c63480fbae6460f42a0aef57"
+    },
+    {
+      "id": "zv-sparkasse-schaumburg",
+      "digest": "e4dbb5a54c7385faa6d2a1980d8e04efc29de2986bcfbcfb33ca073fd13d67c4"
+    },
+    {
+      "id": "zv-marburg-biedenkopf",
+      "digest": "1965677ca779b839e263c1059024986f0adac87255e3fb990d4f4faac816c1c3"
+    },
+    {
+      "id": "zv-mbs",
+      "digest": "8b4211d11868925a4abb5eb79606cdc8cba2d9d78750907b8f13d2f71b3be210"
+    },
+    {
+      "id": "zv-sparkasse-spree-neisse",
+      "digest": "574c698a86f85aa8420f54d687437fd51e23c206968b5e465039d8dfd9df136a"
+    },
+    {
+      "id": "sparkasse-aurich-norden",
+      "digest": "3f7f7a608a14349f9c63fccbc15081dcc095913babe83cc50ab0e99b2b447269"
+    },
+    {
+      "id": "sparkasse-duderstadt",
+      "digest": "13058a35f382e3250ff2e3d61501a91de74a0b0a8f7e71afaa56c294493e3cc5"
+    },
+    {
+      "id": "sparkasse-lueneburg",
+      "digest": "f4fef3ec55e5a4e73c980d71c443e34b9691e6ff5d62dd5794b4aa71b8d2ba6d"
+    },
+    {
+      "id": "sparkasse-mecklenburg-nordwest",
+      "digest": "2dfbb36f596991dc5e511bd8db240c1a15f7d6ba01c71576d1acf474df7b98cf"
+    },
+    {
+      "id": "sparkasse-oder-spree",
+      "digest": "d2390a0fcf54cb1677e99b2fcaf9eda6011cdb71453d6293a9c95ebfe98c0b3c"
+    },
+    {
+      "id": "sparkasse-uelzen-luechow-dannenberg",
+      "digest": "f58850a4715c5e76efa2125c7ba81c8941da59fd7a25d90f032a75b46f4fa532"
+    },
+    {
+      "id": "sparkasse-leerwittmund",
+      "digest": "2f4dde5e418072e810dfdb7de2ea9ac30a0d60247182e693048044511f5d860b"
+    },
+    {
+      "id": "sparkasse-hildesheim-goslar-peine",
+      "digest": "5b878119eb284150bbfeab942d72ada54eab5fab28e61e608913bc535458b46c"
+    },
+    {
+      "id": "sparkasse-schaumburg",
+      "digest": "b24a46f4d6979bc9c57e40166542f5cdcaa1df712e27ff9cde55cea99b7bc7dd"
+    },
+    {
+      "id": "sparkasse-marburg-biedenkopf",
+      "digest": "f5e049d5e979cca936e8ec6945939d3a4f343b850707396ddd7dcee8f0709c89"
+    },
+    {
+      "id": "mbs",
+      "digest": "59a601febf29af7022af73b7d5a5ec28101f872b2b21eb421314e6763573a48d"
+    },
+    {
+      "id": "sparkasse-spree-neisse",
+      "digest": "420e87c9bff9f99838d16a9cc26904cd753194e5041e12f25d9d4528be823974"
+    }
+  ]
+}

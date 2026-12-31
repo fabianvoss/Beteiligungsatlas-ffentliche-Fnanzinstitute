@@ -1,0 +1,1446 @@
+{
+  "stock": "ec99cf9f9a9f80bc35bf6a6f8681275d14517560",
+  "previous": "6756bb399ed53b8b1e062b8a90f474616a562b46",
+  "graphDigest": "0ed81b3bf28a76ea91e4e56d5d77fbcd0e90f5925dc399f88d521556ca93cbbe",
+  "allCases": 4394,
+  "domainTestsPassed": 649,
+  "priorDefaultAndNamedJsonExact": true,
+  "flagOffCases": 4394,
+  "syntheticRed": "0/3",
+  "syntheticGreen": "3/3",
+  "assets": {
+    "same": 2194,
+    "changed": 3,
+    "priorSupportedChanged": 2,
+    "priorOwnerRowsAndExactBandsUnchanged": 2,
+    "newlySupported": ["bwk"],
+    "flagOff": {
+      "same": 2196,
+      "unsupported": 1
+    },
+    "flagOffPriorGuardReasonsExact": true,
+    "changedCases": {
+      "bw": {
+        "id": "bw",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "d79ab482bb1a1810bf4dc940b7ec3d44642b28890059f655a2f96524e8eacc9a",
+        "changedRows": [
+          {
+            "key": "bw→bwk",
+            "before": {
+              "source": "bw",
+              "target": "bwk",
+              "known": [
+                "696620627473/3483912867650",
+                "696402903162029/3483912867650000",
+                "696838351783971/3483912867650000"
+              ],
+              "total": "offen",
+              "ids": [
+                "bw-lbbw",
+                "lbbw-bwk",
+                "bw-lbank",
+                "lbank-bwk",
+                "bw-landesbeteiligungen-bw",
+                "landesbeteiligungen-bw-lbbw",
+                "lbank-landesbeteiligungen-bw"
+              ],
+              "qualified": []
+            },
+            "after": {
+              "source": "bw",
+              "target": "bwk",
+              "known": [
+                "722920723473/3483912867650",
+                "722688881004029/3483912867650000",
+                "723152568649971/3483912867650000"
+              ],
+              "total": "offen",
+              "ids": [
+                "bw-lbbw",
+                "lbbw-bwk",
+                "bw-lbank",
+                "lbank-bwk",
+                "bw-landesbeteiligungen-bw",
+                "landesbeteiligungen-bw-lbbw",
+                "lbank-landesbeteiligungen-bw"
+              ],
+              "qualified": [
+                {
+                  "id": "lbank-bwk",
+                  "proof": {
+                    "id": "lbank-bwk",
+                    "source": "lbank",
+                    "target": "bwk",
+                    "originalCombined": "ungeklärt",
+                    "originalQuoteEvidence": [
+                      {
+                        "source": "lbbw-lbank-bericht2025",
+                        "location": "S. 219 · Nr. 4",
+                        "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                      }
+                    ],
+                    "share": {
+                      "state": "berechnet",
+                      "value": {
+                        "numerator": "1n",
+                        "denominator": "10n"
+                      },
+                      "min": {
+                        "numerator": "1999n",
+                        "denominator": "20000n"
+                      },
+                      "max": {
+                        "numerator": "2001n",
+                        "denominator": "20000n"
+                      },
+                      "bp": 1000,
+                      "exact": false,
+                      "range": null
+                    },
+                    "corroboration": [
+                      {
+                        "url": "https://www.bwk.de/unternehmen/historie",
+                        "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                        "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                      },
+                      {
+                        "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                        "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                        "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "owners": [],
+        "holdings": [
+          {
+            "source": "bw",
+            "target": "bwk",
+            "known": [
+              "722920723473/3483912867650",
+              "722688881004029/3483912867650000",
+              "723152568649971/3483912867650000"
+            ],
+            "total": "offen",
+            "ids": [
+              "bw-lbbw",
+              "lbbw-bwk",
+              "bw-lbank",
+              "lbank-bwk",
+              "bw-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbank-landesbeteiligungen-bw"
+            ],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"]
+      },
+      "lbank": {
+        "id": "lbank",
+        "status": "changed",
+        "previous": "supported",
+        "hash": "d5c3074fadaad66c8801fd7048d35c39623f54511e3a7d6812ad388d3bdec0d6",
+        "changedRows": [
+          {
+            "key": "lbank→bwk",
+            "before": {
+              "source": "lbank",
+              "target": "bwk",
+              "known": ["1/10", "1999/20000", "2001/20000"],
+              "total": "offen",
+              "ids": [
+                "lbank-bwk",
+                "lbank-landesbeteiligungen-bw",
+                "landesbeteiligungen-bw-lbbw",
+                "lbbw-bwk"
+              ],
+              "qualified": []
+            },
+            "after": {
+              "source": "lbank",
+              "target": "bwk",
+              "known": [
+                "74938276553/696782573530",
+                "149801227585447/1393565147060000",
+                "149951879709753/1393565147060000"
+              ],
+              "total": [
+                "74938276553/696782573530",
+                "149801227585447/1393565147060000",
+                "149951879709753/1393565147060000"
+              ],
+              "ids": [
+                "lbank-bwk",
+                "lbank-landesbeteiligungen-bw",
+                "landesbeteiligungen-bw-lbbw",
+                "lbbw-bwk"
+              ],
+              "qualified": [
+                {
+                  "id": "lbank-bwk",
+                  "proof": {
+                    "id": "lbank-bwk",
+                    "source": "lbank",
+                    "target": "bwk",
+                    "originalCombined": "ungeklärt",
+                    "originalQuoteEvidence": [
+                      {
+                        "source": "lbbw-lbank-bericht2025",
+                        "location": "S. 219 · Nr. 4",
+                        "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                      }
+                    ],
+                    "share": {
+                      "state": "berechnet",
+                      "value": {
+                        "numerator": "1n",
+                        "denominator": "10n"
+                      },
+                      "min": {
+                        "numerator": "1999n",
+                        "denominator": "20000n"
+                      },
+                      "max": {
+                        "numerator": "2001n",
+                        "denominator": "20000n"
+                      },
+                      "bp": 1000,
+                      "exact": false,
+                      "range": null
+                    },
+                    "corroboration": [
+                      {
+                        "url": "https://www.bwk.de/unternehmen/historie",
+                        "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                        "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                      },
+                      {
+                        "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                        "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                        "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "owners": [
+          {
+            "source": "bw",
+            "target": "lbank",
+            "known": ["1/1", "1/1", "1/1"],
+            "total": ["1/1", "1/1", "1/1"],
+            "ids": ["bw-lbank"],
+            "qualified": []
+          }
+        ],
+        "holdings": [
+          {
+            "source": "lbank",
+            "target": "bwk",
+            "known": [
+              "74938276553/696782573530",
+              "149801227585447/1393565147060000",
+              "149951879709753/1393565147060000"
+            ],
+            "total": [
+              "74938276553/696782573530",
+              "149801227585447/1393565147060000",
+              "149951879709753/1393565147060000"
+            ],
+            "ids": [
+              "lbank-bwk",
+              "lbank-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "knownOwnerSum": ["1/1", "1/1", "1/1"]
+      },
+      "bwk": {
+        "id": "bwk",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "461767c7707c8d5c2ce1ed44bcadf8afc175275455cfa97ea991bada43207f6a",
+        "changedRows": [],
+        "owners": [
+          {
+            "source": "bw",
+            "target": "bwk",
+            "known": [
+              "696620627473/3483912867650",
+              "696402903162029/3483912867650000",
+              "696838351783971/3483912867650000"
+            ],
+            "total": "offen",
+            "ids": ["bw-lbbw", "lbbw-bwk", "bw-lbank", "lbank-bwk"],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "source": "stuttgart",
+            "target": "bwk",
+            "known": [
+              "131913232822/1741956433825",
+              "527586974671589/6967825735300000",
+              "527718887904411/6967825735300000"
+            ],
+            "total": [
+              "131913232822/1741956433825",
+              "527586974671589/6967825735300000",
+              "527718887904411/6967825735300000"
+            ],
+            "ids": ["stuttgart-lbbw", "lbbw-bwk"],
+            "qualified": []
+          },
+          {
+            "source": "landesbeteiligungen-bw",
+            "target": "bwk",
+            "known": [
+              "4332800000/69678257353",
+              "4332258400/69678257353",
+              "4333341600/69678257353"
+            ],
+            "total": [
+              "4332800000/69678257353",
+              "4332258400/69678257353",
+              "4333341600/69678257353"
+            ],
+            "ids": ["landesbeteiligungen-bw-lbbw", "lbbw-bwk"],
+            "qualified": []
+          }
+        ],
+        "holdings": [],
+        "knownOwnerSum": [
+          "1177087093117/3483912867650",
+          "2353618620995647/6967825735300000",
+          "2354729751472353/6967825735300000"
+        ]
+      }
+    }
+  },
+  "influence": {
+    "same": 2194,
+    "changed": 3,
+    "priorSupportedChanged": 0,
+    "priorOwnerRowsAndExactBandsUnchanged": 0,
+    "newlySupported": ["bw", "bwk", "lbank"],
+    "flagOff": {
+      "same": 2194,
+      "unsupported": 3
+    },
+    "flagOffPriorGuardReasonsExact": true,
+    "changedCases": {
+      "bw": {
+        "id": "bw",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "8f020d0342e9e4d8fc53512be192b1fbcffc70d01fcf9c23d17c098335f5e3c7",
+        "changedRows": [],
+        "owners": [],
+        "holdings": [
+          {
+            "source": "bw",
+            "target": "bwk",
+            "known": ["1/10", "1999/20000", "2001/20000"],
+            "total": "offen",
+            "ids": [
+              "bw-lbank",
+              "lbank-bwk",
+              "bw-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ],
+            "reasons": {
+              "held": [
+                {
+                  "at": "lbank",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "lbank",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [
+                {
+                  "at": "lbbw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "min": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "max": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "bp": 2499,
+                    "exact": true,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "landesbeteiligungen-bw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "607n",
+                      "denominator": "5000n"
+                    },
+                    "min": {
+                      "numerator": "2427n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2429n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1214,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                }
+              ],
+              "openOver": ["lbbw"]
+            }
+          }
+        ],
+        "knownOwnerSum": ["0/1", "0/1", "0/1"]
+      },
+      "lbank": {
+        "id": "lbank",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "b290d85cb46c9b4f06de38d9e3568e290e078e65c26247db39b22e1bad9bc9bf",
+        "changedRows": [],
+        "owners": [
+          {
+            "source": "bw",
+            "target": "lbank",
+            "known": ["1/1", "1/1", "1/1"],
+            "total": ["1/1", "1/1", "1/1"],
+            "ids": ["bw-lbank"],
+            "qualified": [],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "bw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          }
+        ],
+        "holdings": [
+          {
+            "source": "lbank",
+            "target": "bwk",
+            "known": ["1/10", "1999/20000", "2001/20000"],
+            "total": ["1/10", "1999/20000", "2001/20000"],
+            "ids": ["lbank-bwk"],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "lbank",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [
+                {
+                  "at": "landesbeteiligungen-bw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "607n",
+                      "denominator": "5000n"
+                    },
+                    "min": {
+                      "numerator": "2427n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2429n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1214,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                }
+              ],
+              "openOver": []
+            }
+          }
+        ],
+        "knownOwnerSum": ["1/1", "1/1", "1/1"]
+      },
+      "bwk": {
+        "id": "bwk",
+        "status": "changed",
+        "previous": "unsupported",
+        "hash": "19bbe2992a7b3923eb6f64d5f4bc5ba7ea07a193ce47c432f6507da3356fb319",
+        "changedRows": [],
+        "owners": [
+          {
+            "source": "lbbw",
+            "target": "bwk",
+            "known": ["2/5", "7999/20000", "8001/20000"],
+            "total": ["2/5", "7999/20000", "8001/20000"],
+            "ids": ["lbbw-bwk"],
+            "qualified": [],
+            "reasons": {
+              "held": [],
+              "counted": [
+                {
+                  "holder": "lbbw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "2n",
+                      "denominator": "5n"
+                    },
+                    "min": {
+                      "numerator": "7999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "8001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 4000,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [],
+              "openOver": []
+            }
+          },
+          {
+            "source": "bw",
+            "target": "bwk",
+            "known": ["1/10", "1999/20000", "2001/20000"],
+            "total": "offen",
+            "ids": [
+              "bw-lbank",
+              "lbank-bwk",
+              "bw-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "proof": {
+                  "id": "lbank-bwk",
+                  "source": "lbank",
+                  "target": "bwk",
+                  "originalCombined": "ungeklärt",
+                  "originalQuoteEvidence": [
+                    {
+                      "source": "lbbw-lbank-bericht2025",
+                      "location": "S. 219 · Nr. 4",
+                      "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                    }
+                  ],
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  },
+                  "corroboration": [
+                    {
+                      "url": "https://www.bwk.de/unternehmen/historie",
+                      "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                      "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                    },
+                    {
+                      "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                      "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                      "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                    }
+                  ]
+                }
+              }
+            ],
+            "reasons": {
+              "held": [
+                {
+                  "at": "lbank",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "min": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "max": {
+                      "numerator": "1n",
+                      "denominator": "1n"
+                    },
+                    "bp": 10000,
+                    "exact": true,
+                    "range": null
+                  }
+                }
+              ],
+              "counted": [
+                {
+                  "holder": "lbank",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "1n",
+                      "denominator": "10n"
+                    },
+                    "min": {
+                      "numerator": "1999n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2001n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1000,
+                    "exact": false,
+                    "range": null
+                  }
+                }
+              ],
+              "blocked": [
+                {
+                  "at": "lbbw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "min": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "max": {
+                      "numerator": "87057335177n",
+                      "denominator": "348391286765n"
+                    },
+                    "bp": 2499,
+                    "exact": true,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                },
+                {
+                  "at": "landesbeteiligungen-bw",
+                  "share": {
+                    "state": "berechnet",
+                    "value": {
+                      "numerator": "607n",
+                      "denominator": "5000n"
+                    },
+                    "min": {
+                      "numerator": "2427n",
+                      "denominator": "20000n"
+                    },
+                    "max": {
+                      "numerator": "2429n",
+                      "denominator": "20000n"
+                    },
+                    "bp": 1214,
+                    "exact": false,
+                    "range": null
+                  },
+                  "noVotingMajority": false
+                }
+              ],
+              "openOver": ["lbbw"]
+            }
+          }
+        ],
+        "holdings": [],
+        "knownOwnerSum": ["1/2", "4999/10000", "5001/10000"]
+      }
+    }
+  },
+  "pathProof": [
+    {
+      "source": "bw",
+      "before": {
+        "known": [
+          "696620627473/3483912867650",
+          "696402903162029/3483912867650000",
+          "696838351783971/3483912867650000"
+        ],
+        "total": "offen",
+        "paths": [
+          {
+            "ids": ["bw-lbbw", "lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "174114670354/1741956433825",
+              "696371624080823/6967825735300000",
+              "696545738751177/6967825735300000"
+            ],
+            "qualified": []
+          },
+          {
+            "ids": ["bw-lbank", "lbank-bwk"],
+            "combined": ["lbank-bwk"],
+            "counted": true,
+            "contained": null,
+            "share": ["1/10", "1999/20000", "2001/20000"],
+            "qualified": []
+          },
+          {
+            "ids": [
+              "bw-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": "offen",
+            "qualified": []
+          },
+          {
+            "ids": [
+              "bw-lbank",
+              "lbank-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": false,
+            "contained": "lbank-bwk",
+            "share": [
+              "526001920/69678257353",
+              "13142988921/1741956433825",
+              "13157108433/1741956433825"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": [
+          {
+            "reason": "Beteiligung nicht belegt",
+            "connection": "bw-landesbeteiligungen-bw"
+          },
+          {
+            "reason": "Überschneidung",
+            "connection": "lbank-bwk"
+          }
+        ]
+      },
+      "after": {
+        "known": [
+          "722920723473/3483912867650",
+          "722688881004029/3483912867650000",
+          "723152568649971/3483912867650000"
+        ],
+        "total": "offen",
+        "paths": [
+          {
+            "ids": ["bw-lbbw", "lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "174114670354/1741956433825",
+              "696371624080823/6967825735300000",
+              "696545738751177/6967825735300000"
+            ],
+            "qualified": []
+          },
+          {
+            "ids": ["bw-lbank", "lbank-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": ["1/10", "1999/20000", "2001/20000"],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "source": "lbank",
+                "target": "bwk",
+                "originalCombined": "ungeklärt",
+                "originalQuoteEvidence": [
+                  {
+                    "source": "lbbw-lbank-bericht2025",
+                    "location": "S. 219 · Nr. 4",
+                    "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                  }
+                ],
+                "share": {
+                  "state": "berechnet",
+                  "value": {
+                    "numerator": "1n",
+                    "denominator": "10n"
+                  },
+                  "min": {
+                    "numerator": "1999n",
+                    "denominator": "20000n"
+                  },
+                  "max": {
+                    "numerator": "2001n",
+                    "denominator": "20000n"
+                  },
+                  "bp": 1000,
+                  "exact": false,
+                  "range": null
+                },
+                "corroboration": [
+                  {
+                    "url": "https://www.bwk.de/unternehmen/historie",
+                    "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                    "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                  },
+                  {
+                    "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                    "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                    "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ids": [
+              "bw-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": "offen",
+            "qualified": []
+          },
+          {
+            "ids": [
+              "bw-lbank",
+              "lbank-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "526001920/69678257353",
+              "13142988921/1741956433825",
+              "13157108433/1741956433825"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": [
+          {
+            "reason": "Beteiligung nicht belegt",
+            "connection": "bw-landesbeteiligungen-bw"
+          }
+        ]
+      }
+    },
+    {
+      "source": "lbank",
+      "before": {
+        "known": ["1/10", "1999/20000", "2001/20000"],
+        "total": "offen",
+        "paths": [
+          {
+            "ids": ["lbank-bwk"],
+            "combined": ["lbank-bwk"],
+            "counted": true,
+            "contained": null,
+            "share": ["1/10", "1999/20000", "2001/20000"],
+            "qualified": []
+          },
+          {
+            "ids": [
+              "lbank-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": false,
+            "contained": "lbank-bwk",
+            "share": [
+              "526001920/69678257353",
+              "13142988921/1741956433825",
+              "13157108433/1741956433825"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": [
+          {
+            "reason": "Überschneidung",
+            "connection": "lbank-bwk"
+          }
+        ]
+      },
+      "after": {
+        "known": [
+          "74938276553/696782573530",
+          "149801227585447/1393565147060000",
+          "149951879709753/1393565147060000"
+        ],
+        "total": [
+          "74938276553/696782573530",
+          "149801227585447/1393565147060000",
+          "149951879709753/1393565147060000"
+        ],
+        "paths": [
+          {
+            "ids": ["lbank-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": ["1/10", "1999/20000", "2001/20000"],
+            "qualified": [
+              {
+                "id": "lbank-bwk",
+                "source": "lbank",
+                "target": "bwk",
+                "originalCombined": "ungeklärt",
+                "originalQuoteEvidence": [
+                  {
+                    "source": "lbbw-lbank-bericht2025",
+                    "location": "S. 219 · Nr. 4",
+                    "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
+                  }
+                ],
+                "share": {
+                  "state": "berechnet",
+                  "value": {
+                    "numerator": "1n",
+                    "denominator": "10n"
+                  },
+                  "min": {
+                    "numerator": "1999n",
+                    "denominator": "20000n"
+                  },
+                  "max": {
+                    "numerator": "2001n",
+                    "denominator": "20000n"
+                  },
+                  "bp": 1000,
+                  "exact": false,
+                  "range": null
+                },
+                "corroboration": [
+                  {
+                    "url": "https://www.bwk.de/unternehmen/historie",
+                    "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+                    "finding": "Eigenständige Gesellschafter: LBBW 40 %, W&W 35 %, Hertie 15 %, L-Bank 10 %; zusammen 100 %."
+                  },
+                  {
+                    "url": "https://www.l-bank.info/binaries/content/documents/lbank/lbank-info-de/ueber-die-l-bank/publikationen/geschaeftsberichte/2025/geschaeftsbericht-2025/geschaeftsbericht-2025/hippocms%3Adownloadversions/hippocms%3Afile#page=219",
+                    "location": "Geschäftsbericht 2025, S. 219, § 285 Nr. 11 HGB / § 340a HGB, Nr. 4",
+                    "finding": "BWK 10,00 % ohne Zusammenfassungskennzeichnung; Landesbeteiligungen BW 12,14 % gesondert in Nr. 11."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ids": [
+              "lbank-landesbeteiligungen-bw",
+              "landesbeteiligungen-bw-lbbw",
+              "lbbw-bwk"
+            ],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "526001920/69678257353",
+              "13142988921/1741956433825",
+              "13157108433/1741956433825"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "source": "lbbw",
+      "before": {
+        "known": ["2/5", "7999/20000", "8001/20000"],
+        "total": ["2/5", "7999/20000", "8001/20000"],
+        "paths": [
+          {
+            "ids": ["lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": ["2/5", "7999/20000", "8001/20000"],
+            "qualified": []
+          }
+        ],
+        "open": []
+      },
+      "after": {
+        "known": ["2/5", "7999/20000", "8001/20000"],
+        "total": ["2/5", "7999/20000", "8001/20000"],
+        "paths": [
+          {
+            "ids": ["lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": ["2/5", "7999/20000", "8001/20000"],
+            "qualified": []
+          }
+        ],
+        "open": []
+      }
+    },
+    {
+      "source": "landesbeteiligungen-bw",
+      "before": {
+        "known": [
+          "4332800000/69678257353",
+          "4332258400/69678257353",
+          "4333341600/69678257353"
+        ],
+        "total": [
+          "4332800000/69678257353",
+          "4332258400/69678257353",
+          "4333341600/69678257353"
+        ],
+        "paths": [
+          {
+            "ids": ["landesbeteiligungen-bw-lbbw", "lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "4332800000/69678257353",
+              "4332258400/69678257353",
+              "4333341600/69678257353"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": []
+      },
+      "after": {
+        "known": [
+          "4332800000/69678257353",
+          "4332258400/69678257353",
+          "4333341600/69678257353"
+        ],
+        "total": [
+          "4332800000/69678257353",
+          "4332258400/69678257353",
+          "4333341600/69678257353"
+        ],
+        "paths": [
+          {
+            "ids": ["landesbeteiligungen-bw-lbbw", "lbbw-bwk"],
+            "combined": [],
+            "counted": true,
+            "contained": null,
+            "share": [
+              "4332800000/69678257353",
+              "4332258400/69678257353",
+              "4333341600/69678257353"
+            ],
+            "qualified": []
+          }
+        ],
+        "open": []
+      }
+    }
+  ],
+  "directionalProof": {
+    "bwInfluenceUpDownExactKnownTotalIdsQualification": true,
+    "bwAssetsFullDownVsHardUpExplained": true,
+    "bwkKnownEconomicOwnerSum": "1177087093117/3483912867650"
+  },
+  "batchSha256": {
+    "affected.json": "925f47eef3b4dd4b4f04481b4e42b693469ec18683bb433955eb19ca0ef862c7",
+    "assets-0.json": "dfa5d1e30484f02881d1dbcc2c3d8c922245916de467042e23ca837a290564fa",
+    "assets-1200.json": "4b654997b2341a708a9f8598d61c962e815981e8d36f7ca464f08bcd976c9491",
+    "assets-1500.json": "cc84ea468c831a4110cb0f73da375c39ea89e92f23aaff77db7050389db69cb3",
+    "assets-1800.json": "6486cd823d49a313ed30f84b1ad0d15b582d05d5d13c90e435765d5a6d218b21",
+    "assets-2100.json": "49a69cb1e82b73848c4f0f02da01086f8fff344036de6e174ce49f8d0ddd5c4f",
+    "assets-300.json": "fabdda72f57c9f5ceb64444ffee0c1da0c8a2ad864547265c828e00ad3cba04e",
+    "assets-600.json": "63c3e79b54d94d715087007725d86b48c0e021e3bc269dbfeb38e056514eb617",
+    "assets-900.json": "0bd45b71fee5d2bbe9ef496aada081b3700139a1ce6e4802b833da3e415b50aa",
+    "influence-0.json": "56a58fa4be394c761922e668087ad1089bfb173bd948167ac7827f7c5f4820b8",
+    "influence-1200.json": "7c2b2ac95b5628ddc2cb36ce4b683bfc4b088e08eb0b31f3713a606942de4eef",
+    "influence-1500.json": "0c13bf0abdd9d889a4aaf049f4a5252cae0bea782557564c5592659d0713294f",
+    "influence-1800.json": "ecf4e7edf9aefa0749e51224b8a11e53a150adec78b8701f124eb9e5902f2806",
+    "influence-2100.json": "664b68e1283714147453557173a85c300a1ef084734955cb949b8ab805e8a932",
+    "influence-300.json": "9acdcb1840798f257eb8d36e539e077509d2ad1078d1c8d0201ec4d7ff9322d7",
+    "influence-600.json": "0f3d047f447f6f5b4a0eb1bf79b751d0dda1f6c033e1b47daaaa5c2c80f9ddbc",
+    "influence-900.json": "31113f487c7eee2b2e87616c0833cf0001e3e70e17808d387084bdec072d1bbe",
+    "off-assets-0.json": "b9e04b6bcb252bec784536dd130faefd2d711715e1e72de6e5fa4e1e9a8c6867",
+    "off-assets-1200.json": "7a3e53f52442276ce4753109e82872ebae58be3a40d974d31dc6ed3518ab96cf",
+    "off-assets-1500.json": "626f38b46ac626094aff2a765ad2f5a1b2b8977bdb67749421fa4d2f8c2e08c2",
+    "off-assets-1800.json": "65cbbd5544a67f3e8534f38c0b7e172e95b6a2a78ef5248593cefdce80e1d958",
+    "off-assets-2100.json": "1fa762440d2093cb3e029108802c8884afb93f7c038d3c51b91cfa559d287251",
+    "off-assets-300.json": "8c997c5a8f956f0e4992700caa9562577f8779bff9db3059f7fb56c205954d94",
+    "off-assets-600.json": "245648f58b696322ad2e9f5576769cb7afac9706d4f069bb893279ea2efc38a7",
+    "off-assets-900.json": "dc64e7796009af4f2d67738bdd16ce1eb0fe2edbebe32118f69e03c30dcf880c",
+    "off-influence-0.json": "94e0b8948d4b51e3bd737694cf385c9c732dd42862eb10cfcf9cb3ce4ecdbe2c",
+    "off-influence-1200.json": "e017c1986cffaea847515d1fef6ed285f91ad838d8f2d9557ed1a6474c2333c5",
+    "off-influence-1500.json": "bb3da6063f91fca2409f235838759c0243dadb82414b09e4ad6bd2d5a411be1f",
+    "off-influence-1800.json": "3292e2c8f80274163c0d2d39be776f0685248b99d1048625b42e20f0c6dcff30",
+    "off-influence-2100.json": "ff7dfb37d42bb19432b23c939dda8e38d21071b96a0cb6328b66f444f3e20c95",
+    "off-influence-300.json": "8b26a8801eee76410b2667a30f4ebd061168f25864a32a37073f6580808bbb11",
+    "off-influence-600.json": "ae2c8ca6e785ffc33b4bac192cb7c577d22c314ad0b69281d4b8b8beb6ffbf1c",
+    "off-influence-900.json": "8914437573b4fd00768c156718a631644a0a13ba1c116c3a175c1ebc13b7a4aa"
+  }
+}
