@@ -1700,6 +1700,53 @@ async function open({ width, height, count }: Survey) {
         }
       return { lines: found.size, share: met / tried };
     },
+    /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
+    namedClosest(ids: string[]) {
+      const poses: Record<string, unknown[]> = {};
+      const passes: string[] = [];
+      const sky = { recorded, own: [] };
+      const mid = { x: width / 2, y: height / 2 };
+      const normalized = (name: string) => name.replace(/[\s\u00ad-]/g, "");
+      for (const id of ids) {
+        const records: unknown[] = [];
+        poses[id] = records;
+        rest(() => picture.show(sky, "home"));
+        const start = picture.look(id);
+        if (!start) throw Error("missing diagnostic target " + id);
+        // Actual opening position supplies the pinch anchor.
+        for (let i=0;i<20;i++) {
+          const p=picture.look(id)!;
+          const before=picture.place().zoom;
+          rest(() => picture.move(2, { x: Math.max(12, Math.min(width - 12, p.x)), y: Math.max(12, Math.min(height - 12, p.y)) }));
+          if (picture.place().zoom === before) break;
+        }
+        const observe = (label: string) => {
+          const paint = watchNet(below, above, sprites, () => rest(() => picture.draw()));
+          const observed = observeNet(picture, scene, paint, [], [id], label);
+          const member = observed.members[0];
+          const place = scene.institutions.find((n) => n.id === id);
+          const p = picture.look(id);
+          const fullName = !!member?.name && normalized(member.name.join("")) === normalized(short.get(id)!);
+          records.push({ label, camera: picture.place(), p, member, fullName, place, nearby: p ? scene.institutions.filter(n => n.id !== id && gap(p,n) < 160).map(n=>({id:n.id,x:n.x,y:n.y,name:n.name,symbol:n.symbol,size:n.size})) : [] });
+          return !!member?.painted && member.symbol && member.hit && fullName;
+        };
+        let success = observe("max zoom around original position");
+        for (const [ox, oy] of [[0,0],[-60,0],[60,0],[0,-60],[0,60],[-90,-65],[90,65],[-90,65],[90,-65]]) {
+          if (success) break;
+          for (let i=0;i<12;i++) {
+            const p=picture.look(id);
+            if (!p) throw Error("position lost " + id);
+            const dx=Math.max(24-width, Math.min(width-24,mid.x+ox-p.x));
+            const dy=Math.max(24-height, Math.min(height-24,mid.y+oy-p.y));
+            if (Math.hypot(dx,dy)<1) break;
+            rest(()=>picture.move(1,{x:mid.x-dx/2,y:mid.y-dy/2},{x:mid.x+dx/2,y:mid.y+dy/2}));
+          }
+          success = observe("bounded pan "+ox+","+oy);
+        }
+        if (success) passes.push(id);
+      }
+      return { graphCount: full.institutions.length, passes, poses };
+    },
     /** Around every institution, as close as one gets. */
     closest() {
       const found: string[] = [];
