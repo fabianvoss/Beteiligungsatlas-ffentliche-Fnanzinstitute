@@ -303,13 +303,23 @@ export class Journey {
     } else if (raised && this.grip && !this.chosen(after)) {
       // Left by zooming, the selection takes a line of the head with it. What
       // is under the finger stays there all the same.
-      const free = Math.max(
-        (after.screen.height / 2) * (1 / home.k - 1 / camera.k),
-        Math.abs(camera.y - home.y),
-      );
-      const lower = middleOf(after.screen).y - middleOf(before.screen).y;
-      const y = camera.y + (lower - raised) / camera.k;
-      camera.y = clamp(y, home.y - free, home.y + free);
+      const from = middleOf(before.screen),
+        to = middleOf(after.screen);
+      const at = this.grip.at;
+      const along = (axis: "x" | "y", half: number, raised = 0) => {
+        const free = Math.max(
+          half * (1 / home.k - 1 / camera.k),
+          Math.abs(camera[axis] - home[axis]),
+        );
+        const next =
+          camera[axis] +
+          ((at[axis] - from[axis]) * by - (at[axis] + raised - to[axis])) /
+            camera.k;
+        return clamp(next, home[axis] - free, home[axis] + free);
+      };
+      camera.x = along("x", after.screen.width / 2);
+      camera.y = along("y", after.screen.height / 2, raised);
+      this.grip = { ...this.grip, at: { x: at.x, y: at.y + raised } };
     }
     return true;
   }
