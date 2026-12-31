@@ -1352,6 +1352,81 @@ async function open({ width, height, count }: Survey) {
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
+    /** Exact hit at every actually painted star center, not a coarse grid. */
+    starCenters() {
+      const paint = watchNet(below, above, sprites, () =>
+        rest(() => picture.show({ recorded, own: [] }, "home")),
+      );
+      const frame = (picture as unknown as { last: Frame }).last;
+      const exact = (p: Point) => {
+        const h = picture.hit(p);
+        return h && ("institution" in h ? h.institution : "line:" + h.line.id);
+      };
+      const missing: string[] = [];
+      const wrong: {
+        id: string;
+        p: Point;
+        hit?: string;
+        nearest?: string;
+        distance: number;
+      }[] = [];
+      const rounded: typeof wrong = [];
+      let count = 0;
+      for (const id of frame.institutions.keys()) {
+        const p = frame.items.find((n) => n.id === id);
+        if (
+          !p ||
+          !paint.marks
+            .get([p.x, p.y].map((n) => n.toFixed(3)).join())
+            ?.some(
+              (m) =>
+                m.kind === frame.institutions.get(id)!.kind &&
+                m.symbol === frame.symbols.has(p),
+            )
+        ) {
+          missing.push(id);
+          continue;
+        }
+        if (frame.symbols.has(p)) continue;
+        count++;
+        const other = frame.items
+          .filter((n) => n.id !== id)
+          .reduce((a, b) => (gap(p, a) < gap(p, b) ? a : b));
+        const row = {
+          id,
+          p: { x: p.x, y: p.y },
+          nearest: other.id,
+          distance: gap(p, other),
+        };
+        const target = exact(p);
+        if (target !== id) wrong.push({ ...row, hit: target });
+        const snapped = exact({ x: Math.round(p.x), y: Math.round(p.y) });
+        if (snapped !== id) rounded.push({ ...row, hit: snapped });
+      }
+      return {
+        count,
+        missing,
+        wrong,
+        rounded,
+        total: frame.institutions.size,
+        painted: paint.marks.size,
+        camera: frame.camera,
+        fit: frame.sky.fit,
+        active: frame.active,
+        figures: frame.figures.length,
+        historical: frame.items
+          .filter((n) =>
+            /sparkasse-saarbruecken|brandkasse-hannover/.test(n.id),
+          )
+          .map((n) => ({
+            id: n.id,
+            x: n.x,
+            y: n.y,
+            hit: exact(n),
+            rounded: exact({ x: Math.round(n.x), y: Math.round(n.y) }),
+          })),
+      };
+    },
     /**
      * Zooms in the open sky at a point, given in parts of the picture, by these
      * steps. Tells which stars or symbols do not stand where a photo would show

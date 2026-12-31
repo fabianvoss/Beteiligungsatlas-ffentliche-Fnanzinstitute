@@ -626,3 +626,23 @@ test("Weitab von der letzten Auswahl fehlt keine ihrer Linien", async ({
   expect(drawn).toBeGreaterThan(1000);
   expect(other).toBe(0);
 });
+
+test("Exakte Mitte jedes tatsächlich gemalten Sterns im ganzen Himmel", async ({
+  page,
+}, info) => {
+  const found = await page.evaluate(
+    async (size) => (await window.openMap(size)).starCenters(),
+    screen(page),
+  );
+  await info.attach("star-centers", {
+    body: JSON.stringify(found),
+    contentType: "application/json",
+  });
+  expect(found.active).toBe(false);
+  expect(found.camera.k).toBeCloseTo(found.fit, 9);
+  expect(found.total).toBe(atlas.graph.institutions.length);
+  expect(found.painted).toBe(found.total);
+  expect(found.count).toBeGreaterThan(0);
+  expect(found.missing).toEqual([]);
+  expect(found.wrong).toEqual([]);
+});
