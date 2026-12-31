@@ -1,0 +1,147 @@
+# Temporary integrated native proof for #199: never merge or publish.
+name: Atlas final BY star-cloud native proof
+on:
+  push:
+    branches: [dot/199-200-by-cloud-controls-proof]
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/199-200-by-cloud-controls-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - stock: BY
+            project: iPhone
+            case: svb direct
+          - stock: BY
+            project: iPhone
+            case: vbg assets
+          - stock: BY
+            project: iPhone
+            case: vbg influence
+    env:
+      CHECKPOINT: d5100e68c15272a2c68e7ed69376df65dd69083b
+      TREE: d09c2dc925e3d3a92556e5dcde904b5c3013fc49
+      STOCK: ${{ matrix.stock }}
+      PROJECT: ${{ matrix.project }}
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact stock and integrated native observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas199-200-by-controls-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD | tr '\n' ' ')" = ".github/workflows/temporary-199-200-by-cloud-controls.yml tests/cloud-matrix-entry.ts tests/cloud-matrix.spec.ts "
+          DATA_REF="$CHECKPOINT"
+          expected=f81f527ca53ccb0827173174b667d0fcfc77d9c53e61691760cec94fb68e10dd
+          counts=1578/2094
+          test "$(git rev-parse "$CHECKPOINT:data")" = 4e8b61708b12f420148d495b68b4fedc23ff10f6
+          git ls-tree -r "$CHECKPOINT" -- data > "$out/data-manifest.txt"
+          test "$(wc -l < "$out/data-manifest.txt")" = 43
+          verify() {
+            git diff --exit-code "$CHECKPOINT" -- data src docs package.json pnpm-lock.yaml playwright.config.ts build.ts tests ':(exclude)tests/cloud-matrix-entry.ts' ':(exclude)tests/cloud-matrix.spec.ts'
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$counts $expected"
+          }
+          verify
+          pnpm build
+          test -s dist/index.html
+          sha256sum dist/index.html > "$out/dist.sha256"
+
+          # Exact named native observations across three actual projects.
+          test "$STOCK" = BY
+          export ATLAS_EXPECT_STOCK="$expected"
+          if test "$PROJECT" = iPhone; then export WEBKIT=1; fi
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/representative.json"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const stock = process.env.STOCK, project = process.env.PROJECT;
+          assert.equal(stock,"BY");
+          assert.ok(["Desktop","Mobil","iPhone"].includes(project));
+          const titles = ["Actual cloud matrix " + process.env.CASE];
+          writeFileSync(out + "/expected-titles.json", JSON.stringify(titles, null, 2));
+          const escape = s => [...s].map(c => "\\^$.*+?()[]{}|".includes(c) ? "\\" + c : c).join("");
+          writeFileSync(out + "/grep", "(" + titles.map(escape).join("|") + ")$");
+          console.log("EXPECTED_NATIVE", JSON.stringify({stock,project,titles}));
+          JS
+          pattern="$(cat "$out/grep")"
+          set +e
+          pnpm exec playwright test tests/cloud-matrix.spec.ts --project="$PROJECT" --grep "$pattern" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          export BROWSER_EXIT="$status"
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+
+          # No absent/extra/duplicate title, skip, retry, or interrupted case
+          # can masquerade as an executed success. Always retain any failures.
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const report = JSON.parse(readFileSync(out + "/results.json", "utf8"));
+          const titles = JSON.parse(readFileSync(out + "/expected-titles.json", "utf8"));
+          const expected = titles.map(title => process.env.PROJECT + " " + title).sort();
+          const seen = [];
+          function visit(suite, parents = []) {
+            const group = [...parents, ...(suite.file && suite.title === suite.file ? [] : [suite.title])].filter(Boolean);
+            for (const spec of suite.specs ?? []) for (const test of spec.tests) {
+              seen.push({
+                title: test.projectName + " " + [...group.filter(x => !x.endsWith(".spec.ts")), spec.title].join(" "),
+                expectedStatus: test.expectedStatus,
+                status: test.status,
+                attempts: test.results.map(result => ({
+                  retry: result.retry, status: result.status, duration: result.duration,
+                  error: result.error, attachments: result.attachments?.map(a => a.name),
+                })),
+              });
+            }
+            for (const nested of suite.suites ?? []) visit(nested, group);
+          }
+          for (const suite of report.suites ?? []) visit(suite);
+          writeFileSync(out + "/coverage.json", JSON.stringify({ expected, seen, errors: report.errors }, null, 2));
+          console.log("NATIVE_COVERAGE", JSON.stringify(seen.map(({title, attempts}) => ({title, attempts:attempts.map(({retry,status,duration}) => ({retry,status,duration}))}))));
+          assert.deepEqual(seen.map(test => test.title).sort(), expected, "Exact native titles/project count");
+          assert.equal(report.errors?.length ?? 0, 0, "Runner errors");
+          for (const test of seen) {
+            assert.equal(test.expectedStatus, "passed", test.title);
+            assert.equal(test.attempts.length, 1, test.title);
+            assert.equal(test.attempts[0].retry, 0, test.title);
+            assert.ok(["passed","failed","timedOut"].includes(test.attempts[0].status), test.title + ": not executed");
+            if (process.env.BROWSER_EXIT === "0") assert.equal(test.attempts[0].status, "passed", test.title);
+          }
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas199-200-by-controls-${{ matrix.stock }}-${{ matrix.project }}-${{ matrix.case }}
+          path: ${{ runner.temp }}/atlas199-200-by-controls-evidence/
+          if-no-files-found: warn
