@@ -1,7 +1,7 @@
 // A missing name or symbol at opening is justified by measured obstacles,
 // never by the count of members or a name on an exception list.
 import { spots } from "../src/closeup.ts";
-import type { Frame } from "../src/frame.ts";
+import { hintHeight, type Frame } from "../src/frame.ts";
 import { Lettering, nameWidth } from "../src/lettering.ts";
 import { figureText, rowsOf, type Line } from "../src/lines.ts";
 import { hyphenated } from "../src/model.ts";
@@ -10,6 +10,14 @@ import { gap, overlaps, square, type Rect } from "../src/point.ts";
 import { halfSymbol } from "../src/sizes.ts";
 import { completeMapName } from "./selected-name.ts";
 import { compoundShortage, type NetObservation } from "./net-reachability.ts";
+
+export function openingNameFloor(
+  height: number,
+  foot: number,
+  unnamed: boolean,
+) {
+  return height - foot - (unnamed ? hintHeight : 2);
+}
 
 export function openingSpace(
   picture: Picture,
@@ -26,7 +34,7 @@ export function openingSpace(
     kind: string;
     blocked: { side: number; width: number; by: string[] }[];
   }[] = [];
-  const floor = height - scene.foot - (scene.unnamed ? 18 : 2);
+  const floor = openingNameFloor(height, scene.foot, scene.unnamed);
   const outside = (b: Rect) =>
     b.left < 2 || b.top < 2 || b.right > width - 2 || b.bottom > floor;
   const places = new Map(scene.institutions.map((p) => [p.id, p]));
