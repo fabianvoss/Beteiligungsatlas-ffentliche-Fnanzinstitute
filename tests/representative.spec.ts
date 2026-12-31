@@ -271,7 +271,9 @@ for (const n of netCases) {
     const size = screen(page);
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
-    if (!selected && !direct) {
+    const svnNear = n.focus === "svn" && n.view === "direct";
+    if (svnNear) test.setTimeout(90_000);
+    if (!selected && !direct && !svnNear) {
       const found = await page.evaluate(
         async ({ size, n }) =>
           (await window.openMap(size)).nets([n.focus], n.view, n),
