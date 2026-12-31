@@ -9,14 +9,18 @@ import {
   gap,
   holds,
   overlaps,
-  passage,
   square,
   type Point,
   type Rect,
 } from "./point.ts";
 import { symbolSizes, wayPointRoom } from "./sizes.ts";
 import { hit, sceneOf, type Tappable } from "./touch.ts";
-import { figurePlace, stepCrossesStation, within } from "./way-layout.ts";
+import {
+  figurePlace,
+  stepCrossesStation,
+  stepHasExposedStroke,
+  within,
+} from "./way-layout.ts";
 
 const rounded = (p: Point) => ({ x: Math.round(p.x), y: Math.round(p.y) });
 const exact = (frame: Tappable, p: Point, expected: string | Line) =>
@@ -55,26 +59,6 @@ const masksOf = (frame: Tappable, members: readonly Item[]) => [
     .map((item) => square(item, item.size / 2)),
 ];
 
-/** A piece of the straight line must remain genuinely exposed. */
-function strokeVisible({ from, to }: Open, masks: readonly Rect[], area: Rect) {
-  const part = passage(from, to, area);
-  if (!part) return false;
-  const [start, end] = part;
-  const length = gap(from, to);
-  let covered = start;
-  for (const [a, b] of masks
-    .flatMap((mask) => {
-      const interval = passage(from, to, mask);
-      return interval ? [interval] : [];
-    })
-    .sort((a, b) => a[0] - b[0])) {
-    if (b <= covered) continue;
-    if ((Math.min(a, end) - covered) * length >= 1) return true;
-    covered = Math.max(covered, b);
-    if (covered >= end) return false;
-  }
-  return (end - covered) * length >= 1;
-}
 function wrongStation(frame: Tappable, line: Open, members: readonly Item[]) {
   return members.some(
     (item) =>
@@ -138,7 +122,7 @@ export function legacyWayNeedsCompact(frame: Tappable) {
     const open = frame.open.find((o) => o.own && o.line === line);
     return (
       !open ||
-      !strokeVisible(open, masks, area) ||
+      !stepHasExposedStroke(open, masks, area) ||
       wrongStation(frame, open, members)
     );
   });
@@ -247,7 +231,7 @@ export function compactWayFits(frame: Tappable, measure: Measure) {
     const step = lines.find((o) => o.line === line);
     if (
       !step ||
-      !strokeVisible(step, masks, area) ||
+      !stepHasExposedStroke(step, masks, area) ||
       wrongStation(frame, step, members) ||
       (width <= height ? step.from.y >= step.to.y : step.from.x >= step.to.x)
     )

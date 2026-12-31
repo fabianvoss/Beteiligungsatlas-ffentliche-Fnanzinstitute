@@ -17,9 +17,39 @@ function stationPassage(
   return passage(from, to, square(station, halfRoom + wayStrokeWidth / 2));
 }
 
-export const stepCrossesStation = (
-  ...args: Parameters<typeof stationPassage>
-) => !!stationPassage(...args);
+export function stepCrossesStation(
+  from: Point,
+  to: Point,
+  station: Point,
+  halfRoom: number,
+) {
+  return !!stationPassage(from, to, station, halfRoom);
+}
+
+/** Whether at least one pixel of the straight stroke remains exposed. */
+export function stepHasExposedStroke(
+  { from, to }: { from: Point; to: Point },
+  masks: readonly Rect[],
+  area: Rect,
+) {
+  const part = passage(from, to, area);
+  if (!part) return false;
+  const [start, end] = part;
+  const length = Math.hypot(to.x - from.x, to.y - from.y);
+  let covered = start;
+  for (const [a, b] of masks
+    .flatMap((mask) => {
+      const interval = passage(from, to, mask);
+      return interval ? [interval] : [];
+    })
+    .sort((a, b) => a[0] - b[0])) {
+    if (b <= covered) continue;
+    if ((Math.min(a, end) - covered) * length >= 1) return true;
+    covered = Math.max(covered, b);
+    if (covered >= end) return false;
+  }
+  return (end - covered) * length >= 1;
+}
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {

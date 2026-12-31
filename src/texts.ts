@@ -35,7 +35,12 @@ import {
   symbolFull,
   wayPointRoom,
 } from "./sizes.ts";
-import { figurePlace, stepCrossesStation, within } from "./way-layout.ts";
+import {
+  figurePlace,
+  stepCrossesStation,
+  stepHasExposedStroke,
+  within,
+} from "./way-layout.ts";
 
 /** An institution in the picture that may get a symbol and a name. */
 export type Want = Readonly<
@@ -549,6 +554,13 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       (other) => other !== want && test(other, gap(want, other)),
     );
   const symbols = new Set<Want>();
+  const symbolRoom = (want: Want) =>
+    square(
+      want,
+      compact && want.role === "chosen"
+        ? halfSymbol(true, narrow)
+        : want.size / 2,
+    );
   const symbol = (want: Want) => {
     if (!want.size) return false;
     // The selection is larger than the others.
@@ -559,11 +571,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         apart < Math.max(want.size + 2, (other.size + want.size) / 2),
     );
     if (stands) return false;
-    const halfRoom =
-      compact && want.role === "chosen"
-        ? halfSymbol(true, narrow)
-        : want.size / 2;
-    const box = square(want, halfRoom);
+    const box = symbolRoom(want);
     if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
@@ -743,14 +751,42 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
           touches(line, want.id) ||
           !stepCrossesStation(from, to, want, want.size / 2),
       );
+    const area = {
+      left: 0,
+      top: 0,
+      right: width,
+      bottom: height - ground.screen!.foot - board.hint,
+    };
+    const keepsStrokes = (want: Want, box: Rect) => {
+      const masks = [
+        ...own
+          .filter((other) => other !== want)
+          .map((other) =>
+            symbols.has(other)
+              ? symbolRoom(other)
+              : square(other, wayPointRoom),
+          ),
+        ...labels.values(),
+        ...steps,
+      ];
+      const asStar = [...masks, square(want, wayPointRoom)];
+      const asSymbol = [...masks, box];
+      return way.every(
+        (step) =>
+          !touches(step.line, want.id) ||
+          !stepHasExposedStroke(step, asStar, area) ||
+          stepHasExposedStroke(step, asSymbol, area),
+      );
+    };
     for (const want of intermediate) {
       const room = reserved.get(want)!;
-      const box = square(want, want.size / 2);
+      const box = symbolRoom(want);
       taken.remove(room);
       if (
         !board.inside(box) ||
         !clearOfLines(want) ||
         !board.free(box) ||
+        !keepsStrokes(want, box) ||
         !symbol(want)
       )
         board.take(room);

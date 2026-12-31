@@ -575,3 +575,39 @@ test("Ein kompakter Weg lässt den Ring der Auswahl vor einer Quote frei", () =>
   assert.ok(quote);
   assert.ok(!overlaps(quote, square(chosen, halfSymbol(true, true))));
 });
+
+test("Ein Zwischenzeichen bleibt ein Stern, wenn sein Vollsymbol den Schritt verdeckt", () => {
+  const chosen = want("Mitte", 195, 40, {
+    role: "chosen",
+    size: 40,
+    first: 1,
+  });
+  const from = want("Nord", 151, 83.125, {
+    role: "neighbor",
+    size: 28,
+    name: false,
+  });
+  const to = want("Süd", 190, 126.25, {
+    role: "neighbor",
+    size: 28,
+    name: false,
+  });
+  const end = want("Ost", 276, 220, {
+    role: "neighbor",
+    size: 28,
+    first: 0,
+  });
+  const step = { ...line(from.id, to.id), value: "3,67 %" };
+  const actual = place([chosen, from, to, end], {
+    screen: phone,
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: end.id, protectedFigures: new Set() },
+    },
+    open: [{ from, to, own: true, line: step }],
+  });
+  assert.ok(actual.figures.some((figure) => figure.line === step));
+  assert.ok(actual.symbols.has(from.id));
+  assert.ok(!actual.symbols.has(to.id));
+});
