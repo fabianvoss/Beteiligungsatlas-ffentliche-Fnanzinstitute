@@ -1,0 +1,73 @@
+# Isolated actual BY original rank/brightness test, never merge/publish.
+name: Atlas159 BY actual ranked hubs phone final
+on:
+  push:
+    branches: [dot/159-by-ranked-hubs-phones-v2]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/159-by-ranked-hubs-phones-v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Mobil, iPhone]
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - run: pnpm build
+      - name: Original actual native test, strict qualification and brightness
+        shell: bash
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas159-ranked-hubs"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = d0a4ad22cb16d535c189a3a057e28526be6c5180
+          test "$(git rev-parse HEAD^:data)" = 4e8b61708b12f420148d495b68b4fedc23ff10f6
+          test "$(git hash-object src/model.ts)" = 4ac2efb5c98289a7371a1035451d11fdb820cb63
+          git diff --exit-code HEAD^ HEAD -- src data tests
+          git diff --exit-code f137f97cccfe8cef319311afad0692d094ad11a4 HEAD -- src data
+          export WEBKIT=1
+          export ATLAS_REST_ONLY=1
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          set +e
+          pnpm exec playwright test tests/atlas.spec.ts --project="$PROJECT" --grep='Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor$' --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          git diff --exit-code HEAD -- src data tests
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync} from "node:fs";
+          const out=process.argv[2],r=JSON.parse(readFileSync(out+"/results.json","utf8")), found=[];
+          function walk(s){for(const x of s.specs??[])for(const t of x.tests)found.push({title:x.title,project:t.projectName,attempts:t.results});for(const n of s.suites??[])walk(n);}
+          for(const s of r.suites)walk(s);
+          assert.deepEqual(found.map(t=>t.title),["Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor"]);
+          const t=found[0];assert.equal(t.project,process.env.PROJECT);assert.equal(t.attempts.length,1);assert.equal(t.attempts[0].retry,0);
+          const a=t.attempts[0].attachments.find(a=>a.name==="ranked-open-sky-names-original-and-actual-proof");assert.ok(a?.body);
+          const e=JSON.parse(Buffer.from(a.body,"base64").toString("utf8"));writeFileSync(out+"/ranked-hubs-evidence.json",JSON.stringify(e,null,2));
+          console.log("HUB_PROOF",JSON.stringify({project:t.project,status:t.attempts[0].status,raw:e.raw,oldFirst:e.oldFirst,ranks:e.ranks,evidence:e.evidence.map(x=>({id:x.trace.home.id,accepted:x.accepted,slotCount:x.trace.home.slots.length,near:x.trace.near.passes,pixel:x.pixel,sameOpening:x.sameOpening}))}));
+          assert.ok(e.evidence.every(x=>x.accepted));
+          const bright=t.attempts[0].attachments.find(a=>a.name==="actual-isolated-star-brightness");if(bright?.body)console.log("BRIGHTNESS_ACTUAL",Buffer.from(bright.body,"base64").toString("utf8"));
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: atlas159-ranked-hubs-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas159-ranked-hubs/
+          if-no-files-found: warn
