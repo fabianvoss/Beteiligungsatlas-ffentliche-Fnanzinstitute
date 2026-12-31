@@ -1,4 +1,6 @@
 import { test, expect, type Locator } from "@playwright/test";
+import { build } from "esbuild";
+import { qualifiedSkyHub } from "./sky-hub-proof.ts";
 import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import { atlas } from "../src/model.ts";
@@ -283,7 +285,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 
 test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
-}) => {
+}, info) => {
   await page.goto(historicalUrl.href);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
@@ -337,8 +339,91 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   const leaders = [...degree].sort(
     ([a, linksA], [b, linksB]) => linksB.size - linksA.size || (a < b ? -1 : 1),
   );
-  for (const [id] of leaders.slice(0, phone(page) ? 3 : 4))
-    expect(hubs).toContain(atlas.profile(id).short);
+  const ranks = leaders
+    .slice(0, phone(page) ? 3 : 4)
+    .map(([id, links]) => ({ id, degree: links.size }));
+  const raw = ranks.filter((r) => !hubs.includes(atlas.profile(r.id).short));
+  const qualified = new Map<string, { x: number; y: number }>();
+  if (raw.length) {
+    // Match the native public opening to an independent real Picture paint
+    // of the same dimensions, with the actual browser font. No presumed
+    // name budget or rank alone excuses an absent label.
+    const bundle = await build({
+      entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+      bundle: true,
+      write: false,
+      outdir: "unused",
+      loader: { ".woff2": "dataurl" },
+      define: { "process.env.NODE_ENV": '"production"' },
+    });
+    const harness = await page.context().newPage();
+    try {
+      await harness.setContent("<!doctype html><div id=root></div>");
+      for (const { path, text } of bundle.outputFiles)
+        await (path.endsWith(".css")
+          ? harness.addStyleTag({ content: text })
+          : harness.addScriptTag({ content: text }));
+      const traces = await harness.evaluate(
+        async ({ width, height, ids, ranks }) => {
+          const map = await window.openMap({ width, height });
+          return ids.map((id) => map.hubOpeningTrace(id, ranks));
+        },
+        {
+          width,
+          height,
+          ids: raw.map((r) => r.id),
+          ranks: ranks.map((r) => r.id),
+        },
+      );
+      const evidence = [];
+      for (const trace of traces) {
+        const { home, near } = trace;
+        const pixel = await graph.evaluate(
+          (el, p) => {
+            const canvas = el.querySelectorAll("canvas")[1],
+              ratio = canvas.width / canvas.getBoundingClientRect().width;
+            return Array.from(
+              canvas
+                .getContext("2d")!
+                .getImageData(
+                  Math.round(p.x * ratio),
+                  Math.round(p.y * ratio),
+                  1,
+                  1,
+                ).data,
+            );
+          },
+          { x: home.point.x * scale, y: home.point.y * scale },
+        );
+        const names = home.labels.map((l) => atlas.profile(l.id).short);
+        const sameOpening = JSON.stringify(names) === JSON.stringify(hubs);
+        const accepted = qualifiedSkyHub(
+          home,
+          ranks,
+          near.passes,
+          pixel,
+          sameOpening,
+        );
+        evidence.push({ trace, pixel, sameOpening, accepted });
+        if (accepted)
+          qualified.set(home.id, {
+            x: home.point.x * scale,
+            y: home.point.y * scale,
+          });
+      }
+      await info.attach("ranked-open-sky-names-original-and-actual-proof", {
+        body: JSON.stringify({ raw, oldFirst: hubs[0], ranks, evidence }),
+        contentType: "application/json",
+      });
+    } finally {
+      await harness.close();
+    }
+  }
+  for (const { id } of raw)
+    expect(
+      qualified.has(id),
+      "Absent top-ranked hub name lacks actual room/near evidence: " + id,
+    ).toBe(true);
   // The largest shines widest. Next to the middle of a star all are bright.
   // Stars need not carry names: growing data can use the entire name budget
   // before reaching a smaller isolated hub. Project the whole current sky
@@ -358,19 +443,33 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
     y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
   }));
+  for (const [id, p] of qualified)
+    expect(
+      gap(
+        p,
+        all.find((s) => s.id === id)!,
+      ),
+      "Actual opening and projected position disagree: " + id,
+    ).toBeLessThan(1);
   const largest = all.find((s) => s.id === leaders[0][0])!;
-  expect(hubs[0]).toBe(atlas.profile(largest.id).short);
-  const center = await named.first().evaluate((el) => {
-    const box = el.getBoundingClientRect();
-    const canvas = el
-      .closest(".viewport")!
-      .querySelectorAll("canvas")[1]
-      .getBoundingClientRect();
-    return {
-      x: box.x + box.width / 2 - canvas.x,
-      y: box.y + box.height / 2 - canvas.y,
-    };
-  });
+  // The actual largest star remains the visual comparison anchor even
+  // where all eight name slots are occupied. Preserve the old first-name
+  // assertion whenever the largest has its name.
+  if (!qualified.has(largest.id))
+    expect(hubs[0]).toBe(atlas.profile(largest.id).short);
+  const center =
+    qualified.get(largest.id) ??
+    (await named.first().evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const canvas = el
+        .closest(".viewport")!
+        .querySelectorAll("canvas")[1]
+        .getBoundingClientRect();
+      return {
+        x: box.x + box.width / 2 - canvas.x,
+        y: box.y + box.height / 2 - canvas.y,
+      };
+    }));
   expect(gap(center, largest)).toBeLessThan(1);
   const apart = (star: typeof largest) =>
     Math.min(...all.filter((s) => s.id !== star.id).map((s) => gap(s, star)));

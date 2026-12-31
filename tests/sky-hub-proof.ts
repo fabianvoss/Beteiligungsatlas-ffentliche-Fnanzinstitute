@@ -1,0 +1,100 @@
+/** A missing top-ranked sky name is never justified by rank or label budget alone. */
+type Hit = { institution?: string } | { line: unknown } | null | undefined;
+type Mark = { symbol: boolean; diameter?: number };
+type Rank = {
+  id: string;
+  degree: number;
+  marks: Mark[];
+  hit: Hit;
+  rounded: Hit;
+};
+type Slot = {
+  room: { side: number };
+  edge: boolean;
+  hubs: readonly { id: string }[];
+  labels: readonly { id: string; degree: number; painted: boolean }[];
+};
+type Home = {
+  id: string;
+  degree: number;
+  zoom: number;
+  active: boolean;
+  morph: number;
+  visible: boolean;
+  label?: unknown;
+  marks: Mark[];
+  hit: Hit;
+  rounded: Hit;
+  slots: readonly Slot[];
+  leaders: readonly Rank[];
+  rgba: readonly number[];
+};
+const exact = (hit: Hit, id: string) =>
+  !!hit && "institution" in hit && hit.institution === id;
+const diameter = (marks: readonly Mark[]) =>
+  Math.max(
+    0,
+    ...marks
+      .filter((m) => !m.symbol && Number.isFinite(m.diameter))
+      .map((m) => m.diameter!),
+  );
+
+export function qualifiedSkyHub(
+  home: Home,
+  ranks: readonly { id: string; degree: number }[],
+  near: readonly string[],
+  publicPixel: readonly number[],
+  sameOpening: boolean,
+) {
+  const rank = ranks.find((r) => r.id === home.id);
+  if (
+    !sameOpening ||
+    !rank ||
+    rank.degree !== home.degree ||
+    home.zoom !== 1 ||
+    home.active ||
+    home.morph !== 0 ||
+    !home.visible ||
+    home.label ||
+    !exact(home.hit, home.id) ||
+    !exact(home.rounded, home.id) ||
+    !(home.rgba[3] > 0) ||
+    !(publicPixel[3] > 0) ||
+    !near.includes(home.id)
+  )
+    return false;
+  if (
+    home.leaders.length !== ranks.length ||
+    !home.leaders.every(
+      (r, i) =>
+        r.id === ranks[i].id &&
+        r.degree === ranks[i].degree &&
+        exact(r.hit, r.id) &&
+        exact(r.rounded, r.id) &&
+        diameter(r.marks) > 0 &&
+        (i === 0 ||
+          diameter(home.leaders[i - 1].marks) + 1e-6 >= diameter(r.marks)),
+    )
+  )
+    return false;
+  const own = home.leaders.find((r) => r.id === home.id)!;
+  if (
+    diameter(home.marks) <= 0 ||
+    diameter(home.marks) !== diameter(own.marks) ||
+    home.slots.length !== 8 ||
+    new Set(home.slots.map((s) => s.room.side)).size !== 8 ||
+    home.slots.some((s) => s.room.side < 0 || s.room.side > 7)
+  )
+    return false;
+  return home.slots.every(
+    (s) =>
+      s.edge ||
+      s.hubs.some((h) => h.id !== home.id) ||
+      s.labels.some(
+        (l) =>
+          l.painted &&
+          (l.degree > home.degree ||
+            (l.degree === home.degree && l.id < home.id)),
+      ),
+  );
+}

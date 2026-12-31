@@ -1,0 +1,81 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { qualifiedSkyHub } from "./sky-hub-proof.ts";
+test("sky hub: only actual all-slot shortage, ranked paint, exact hits and near qualify", () => {
+  const rank = (id: string, degree: number, diameter: number) => ({
+    id,
+    degree,
+    marks: [{ symbol: false, diameter }],
+    hit: { institution: id },
+    rounded: { institution: id },
+  });
+  const leaders = [rank("a", 80, 24), rank("b", 60, 23), rank("c", 50, 22)];
+  const ranks = leaders.map(({ id, degree }) => ({ id, degree }));
+  const home = {
+    ...leaders[1],
+    zoom: 1,
+    active: false,
+    morph: 0,
+    visible: true,
+    rgba: [255, 255, 255, 255],
+    leaders,
+    slots: Array.from({ length: 8 }, (_, side) => ({
+      room: { side },
+      edge: false,
+      hubs: [{ id: "protected" }],
+      labels: [] as { id: string; degree: number; painted: boolean }[],
+    })),
+  };
+  const check = (
+    h: Parameters<typeof qualifiedSkyHub>[0],
+    near = ["b"],
+    pixel = [255, 255, 255, 255],
+    same = true,
+  ) => qualifiedSkyHub(h, ranks, near, pixel, same);
+  assert.ok(check(home));
+  assert.ok(
+    check({
+      ...home,
+      slots: home.slots.map((s) => ({
+        ...s,
+        hubs: [],
+        labels: [{ id: "a", degree: 80, painted: true }],
+      })),
+    }),
+  );
+  for (const h of [
+    { ...home, label: {} },
+    { ...home, marks: [] },
+    { ...home, rounded: { institution: "other" } },
+    { ...home, visible: false },
+    { ...home, zoom: 1.2 },
+    { ...home, active: true },
+    { ...home, leaders: [leaders[0], rank("b", 60, 1), leaders[2]] },
+    { ...home, leaders: [leaders[0], leaders[2], leaders[1]] },
+    { ...home, slots: home.slots.slice(0, 7) },
+    {
+      ...home,
+      slots: home.slots.map((s, i) => (i === 0 ? { ...s, hubs: [] } : s)),
+    },
+    {
+      ...home,
+      slots: home.slots.map((s) => ({
+        ...s,
+        hubs: [],
+        labels: [{ id: "c", degree: 50, painted: true }],
+      })),
+    },
+    {
+      ...home,
+      slots: home.slots.map((s) => ({
+        ...s,
+        hubs: [],
+        labels: [{ id: "a", degree: 80, painted: false }],
+      })),
+    },
+  ])
+    assert.equal(check(h), false);
+  assert.equal(check(home, []), false);
+  assert.equal(check(home, ["b"], [0, 0, 0, 0]), false);
+  assert.equal(check(home, ["b"], [255, 255, 255, 255], false), false);
+});
