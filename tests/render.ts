@@ -7,11 +7,14 @@ import type { loadAtlas } from "../src/atlas.ts";
 /** The whole application on a synthetic snapshot instead of the published data. */
 export async function renderAtlas(
   page: Page,
-  fixture: object,
+  fixture?: object,
   options?: Parameters<typeof loadAtlas>[1],
+  entry = "src/app.tsx",
 ) {
+  if (options && !fixture)
+    throw Error("Aktivierung nur für synthetischen Testbestand");
   const { outputFiles } = await build({
-    entryPoints: ["src/app.tsx", "src/style.css"],
+    entryPoints: [entry, "src/style.css"],
     bundle: true,
     write: false,
     outdir: "test-results",
@@ -22,6 +25,7 @@ export async function renderAtlas(
       {
         name: "testbestand",
         setup(builder) {
+          if (!fixture) return;
           if (options)
             builder.onLoad(
               { filter: /[\/]src[\/]model\.ts$/ },

@@ -18,7 +18,7 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 
 - Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
+- Unter dem Netz stehen Filter, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
 
 ### Auf dem Handy
@@ -29,7 +29,7 @@ Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch
 - Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
-- Die Legende steht in der Hilfe unter „Farben und Zeichen“.
+- Der Filter steht unten links; Farben und Zeichen erklärt auch die Hilfe.
 - Der Hinweis auf den historischen Datenstand hat eine eigene Zeile unter dem Netz.
 - Das Suchfeld hat 16 px Schrift, weil ein iPhone sonst beim Antippen in die Seite zoomt.
 
@@ -110,7 +110,7 @@ Neben dem Knopf, in Fenstern bis 1050 px Breite unter dem Netz, steht in den ber
 - **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Ist ein Regionalverband gewählt, bleiben bis zur Umsetzung von ADR-0013 seine unmittelbaren Halter stehen. Mit der geprüften Aktivierung von [ADR-0013](adr/0013-regionalverbaende-durchrechnen.md) werden bekannte Halter über den Verband weitergerechnet; der unbekannte Rest bleibt beim Verband. „Besondere Quoten“ zeigt gesonderte rechtliche oder gemeldete Gesamtquoten und ihre Nachweise, ohne eine zusätzliche wirtschaftliche Kante zu erzeugen.
 - **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
 - **Treuhand.** Der Anteil steht beim Treugeber, auch wenn dieser ein Sammelknoten ist wie der Sparkassenstützungsfonds. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil bei ihm. An der Zahl steht kein Vermerk, die Linie behält Farbe und Strichart der Treuhand. Weg, Rechenweg und der zugängliche Name der Linie nennen den Treuhänder.
-- **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
+- **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Hilfe erklärt die Stricharten.
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Vollständiger Bestand.** Alle erfassten Beziehungsarten zählen in den berechneten Ansichten; die Art einer Beziehung bleibt an ihrer Farbe und im Nachweis erkennbar.
 
@@ -183,3 +183,7 @@ Eine Linie kann sowohl eine Trägerschaft als auch eine Kapitalbeteiligung in de
 ## Abnahme
 
 Die neun Institutionen des ersten Datenstands bleiben mit ihren Belegen erhalten. Ein zusätzlicher Testbestand mit zwei Banken, einem gemeinsamen Kapitalgeber, einer mehrstufigen Beteiligung und einer isolierten Institution prüft die Unabhängigkeit vom Referenzfall. Synthetische Daten bleiben außerhalb der Veröffentlichung. Die lokale Einzeldatei und die Veröffentlichung auf GitHub Pages durchlaufen dieselben Bedienabläufe auf Desktop- und Handybreite.
+
+## Institutionen hervorheben
+
+Der Knopf „Filter“ unten links öffnet sechs Gruppen mit ihren Zeichen, Farben und Anzahlen. Auf dem Handy steht die Auswahl als flaches Feld am unteren Rand, auf dem Rechner als schmale Spalte. Eine oder mehrere gewählte Gruppen leuchten; unmittelbar Verbundene bleiben zurückhaltend sichtbar, alle anderen verblassen ohne Namen am bisherigen Platz. Namen werden möglichst zuerst an die Gewählten, danach an die Verbundenen vergeben, ohne dafür Positionen oder Symbolgrößen zu verändern. Linien erscheinen nur mit einem gewählten Ende. Ein Tipp auf eine verblasste Institution öffnet ihr vollständiges Netz. Mit einer Auswahl oder einem Weg ruht der Filter; beim Verlassen gilt er wieder. „Alles aufheben“ gibt es am Knopf und im offenen Feld. Die Suche und alle Berechnungen verwenden stets den vollständigen Bestand. Das Feld ist nicht modal, Verschieben und Zoomen bleiben möglich.

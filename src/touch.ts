@@ -42,6 +42,7 @@ export type Tappable = Pick<
   | "morph"
   | "positions"
   | "items"
+  | "highlight"
   | "symbols"
   | "labels"
   | "figures"
@@ -466,7 +467,10 @@ function scene(frame: Tappable, reuse: boolean): Scene {
         y: item.y,
         symbol: symbols.has(item),
         size: symbols.has(item) ? item.size : 24,
-        pale: !!active && !near(item.id) && item.clear < 0.5,
+        pale: frame.highlight
+          ? !frame.highlight.chosen.has(item.id) &&
+            !frame.highlight.near.has(item.id)
+          : !!active && !near(item.id) && item.clear < 0.5,
         name: label && {
           ...label,
           bottom: label.top + label.lines.length * lineHeight.name,

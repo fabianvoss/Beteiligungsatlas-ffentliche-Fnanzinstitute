@@ -151,7 +151,9 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
     expect(picture).toEqual(before);
     const zoomBox = (await page.locator(".zoom").boundingBox())!;
     expect(note.x + note.width).toBeLessThanOrEqual(zoomBox.x);
-    for (const entry of await page.locator(".legend span").all()) {
+    for (const entry of await page
+      .locator(".institution-filter-summary")
+      .all()) {
       const box = (await entry.boundingBox())!;
       expect(box.y).toBeGreaterThanOrEqual(note.y + note.height);
       expect(box.y + box.height).toBeLessThanOrEqual(600);
@@ -177,19 +179,24 @@ test("Kein Beziehungsartenfilter in Kopf oder Hilfe bei drei Breiten", async ({
   }
 });
 
-test("Auch beim Verkleinern nennt die Legende eines dichten Netzes nur seine Arten", async ({
+test("Auch beim Verkleinern bleiben die sechs Filtergruppen gleich", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1264, height: 585 });
   await page.goto(atlas);
-  const search = page.getByRole("searchbox");
-  await search.fill("NORD/LB");
-  await search.press("Enter");
-  const legend = page.locator(".legend span");
-  await expect(legend.first()).toBeVisible();
-  const kinds = await legend.allTextContents();
+  await choose(page, "NORD/LB");
+  await page.getByRole("button", { name: "Filter", exact: true }).click();
+  const panel = page.getByRole("region", { name: "Institutionsfilter" });
+  const kinds = panel
+    .getByRole("group", { name: "Institutionstypen" })
+    .getByRole("button");
+  await expect(kinds).toHaveCount(6);
+  const names = await kinds.allTextContents();
   await zoom(page, "out");
-  await expect(legend).toHaveText(kinds);
+  // Automatic release can close the panel; the group legend is unchanged.
+  if (!(await panel.isVisible()))
+    await page.getByRole("button", { name: "Filter", exact: true }).click();
+  await expect(kinds).toHaveText(names);
 });
 
 test("Am Handy steht der Name dicht neben dem Pfeil zurück", async ({

@@ -143,11 +143,11 @@ for (const [width, height] of [
     await choose(page, "SV Saar");
     const record = page.getByRole("button", { name: /Datenstand/ });
     const zoom = page.getByRole("button", { name: "Verkleinern" });
-    const legend = page.locator(".legend > span");
+    const filter = page.locator(".institution-filter-summary");
     /** Nothing at the lower edge covers anything else there. */
     const apart = async () => {
       const boxes = await Promise.all(
-        [record, zoom, ...(await legend.all())].map((el) => el.boundingBox()),
+        [record, zoom, ...(await filter.all())].map((el) => el.boundingBox()),
       );
       const [first, ...others] = boxes.map((box) => box!);
       for (const other of others)

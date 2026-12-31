@@ -434,6 +434,15 @@ function Help() {
         führt das Netz in die Gesamtansicht zurück. Dort leuchtet die letzte
         Auswahl noch etwas heller.
       </p>
+      <h3>Filter</h3>
+      <p>
+        Der Knopf „Filter“ unten links zeigt die Arten der Institutionen und
+        ihre Anzahl. Eine oder mehrere gewählte Arten leuchten, unmittelbar
+        Verbundene bleiben zurückhaltend sichtbar; die übrigen verblassen am
+        Platz. Über „Alles aufheben“ ist wieder der ganze Bestand sichtbar. Bei
+        einer gewählten Institution oder einem Weg ruht der Filter; Einfluss und
+        Vermögen werden immer vollständig berechnet.
+      </p>
       <h3>Farben und Zeichen</h3>
       {narrow && (
         <ul className="key">

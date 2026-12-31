@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
+import type { Highlight } from "./institution-filter.ts";
 import type { Graph } from "./atlas.ts";
 import { listen } from "./gestures.ts";
 import type { TotalLine, TotalNet } from "./holdings.tsx";
@@ -16,7 +17,6 @@ import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
-import { categories } from "./symbols.ts";
 import {
   calculatedLines,
   recordedLines,
@@ -48,6 +48,7 @@ const covered = (result: HTMLElement | null | undefined, map: HTMLElement) => {
 export function Network({
   full,
   navigation,
+  highlight,
   holdings,
   way,
   result,
@@ -56,6 +57,7 @@ export function Network({
   /** The whole net, unchanged in every view. */
   full: Graph;
   navigation: Navigation;
+  highlight?: Highlight;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
   /** The way that stands in it, from an owner down to what it holds. */
@@ -231,6 +233,10 @@ export function Network({
     };
   }, [full]);
 
+  useLayoutEffect(() => {
+    picture.current?.emphasize(highlight);
+  }, [highlight, full]);
+
   const known = useRef<Navigation["view"]>(undefined);
   useLayoutEffect(() => {
     const aim =
@@ -376,34 +382,6 @@ export function Network({
               ? "Vergrößern zeigt alle Namen und Anteile."
               : "Vergrößern zeigt mehr Namen, das Profil alle Verbindungen."}
           </p>
-        )}
-      </div>
-      <div className="legend">
-        {Object.entries(categories)
-          .filter(([kind]) => full.institutions.some((n) => n.kind === kind))
-          .map(([, c]) => (
-            <span key={c.label}>
-              <i style={{ background: c.color }} />
-              {c.label}
-            </span>
-          ))}
-        {holdings && !way && (
-          <span>
-            <i className="dashes solid" />
-            Durchgezogen: unmittelbar
-          </span>
-        )}
-        {holdings && !way && (
-          <span>
-            <i className="dashes" />
-            Gestrichelt: ganz oder teilweise mittelbar
-          </span>
-        )}
-        {!way && own.some((line) => line.style === "unproven") && (
-          <span>
-            <i className="dashes dots" />
-            Gepunktet: nicht belegt
-          </span>
         )}
       </div>
       <div className={"zoom glass" + (!focus && scene?.away ? " moved" : "")}>

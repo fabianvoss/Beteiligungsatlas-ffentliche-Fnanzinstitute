@@ -1,6 +1,6 @@
 import type { Graph, Institution } from "./atlas.ts";
 
-const groupOf = {
+export const groupOf = {
   Bund: "Bund und Länder",
   Land: "Bund und Länder",
   Kommune: "Kommunen",
@@ -13,6 +13,18 @@ const groupOf = {
 } as const satisfies Record<Institution["kind"], string>;
 
 export type Group = (typeof groupOf)[Institution["kind"]];
+export const groups: readonly Group[] = [
+  "Bund und Länder",
+  "Kommunen",
+  "Verbände",
+  "Banken",
+  "Versicherer",
+  "Gesellschaften",
+];
+export type Highlight = {
+  chosen: ReadonlySet<string>;
+  near: ReadonlySet<string>;
+};
 export type Choice = { groups: ReadonlySet<Group>; land?: string };
 type LandsOf = (id: string) => readonly string[];
 
@@ -24,7 +36,7 @@ export function highlight(
   graph: Graph,
   landsOf: LandsOf,
   { groups, land }: Choice,
-): { chosen: ReadonlySet<string>; near: ReadonlySet<string> } | undefined {
+): Highlight | undefined {
   if (!groups.size && land === undefined) return;
   const chosen = new Set<string>();
   for (const { id, kind } of graph.institutions) {

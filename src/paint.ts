@@ -296,7 +296,7 @@ export class Painter {
       // The less connected shine less from afar.
       ctx.globalAlpha = alpha * dot * (degree <= 1 && !own ? 0.75 : 1);
       ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
-      if (lit > 0.01) {
+      if (lit > 0.01 && !frame.highlight) {
         ctx.globalAlpha = lit * dot * 0.8;
         ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
       }
@@ -335,8 +335,12 @@ export class Painter {
       : smooth(Math.log(camera.k / sky.fit) / Math.log(7));
     // From afar the lines are so faint that the shape speaks.
     const alphas = {
-      base: mix(0.045, sky.few ? 0.7 : 0.3, near),
-      orbit: mix(0.13, sky.few ? 0.7 : 0.36, near),
+      base: frame.highlight
+        ? mix(0.18, 0.48, near)
+        : mix(0.045, sky.few ? 0.7 : 0.3, near),
+      orbit: frame.highlight
+        ? mix(0.23, 0.54, near)
+        : mix(0.13, sky.few ? 0.7 : 0.36, near),
       pale: 0.13,
       faint: 0.035,
       told: 0.34,
@@ -350,6 +354,12 @@ export class Painter {
     const focus = selection && positions.get(selection.id)!;
     for (const line of shown.recorded) {
       const { source, target } = line;
+      if (
+        frame.highlight &&
+        !frame.highlight.chosen.has(source) &&
+        !frame.highlight.chosen.has(target)
+      )
+        continue;
       // The lines of the selection are drawn on top.
       if (active && isOwn(line, active)) continue;
       const [a, b] = ends(line, frame);
@@ -400,7 +410,7 @@ export class Painter {
       ctx.strokeStyle = relationshipColors[line.kind];
       ctx.stroke(path);
     }
-    if (!selection) return;
+    if (!selection || frame.highlight) return;
 
     // The lines of the selection shine, and faintly still after leaving it.
     const alpha = mix(0.65 * light, 0.85, focusing);

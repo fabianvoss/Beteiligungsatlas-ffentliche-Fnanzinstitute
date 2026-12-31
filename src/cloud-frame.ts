@@ -64,6 +64,7 @@ export function sameCloudFrame(a: Frame, b: Frame) {
     return false;
   // All fields deliberately enumerated; a new Frame field needs review.
   const compared = {
+    highlight: a.highlight === b.highlight,
     selection: true,
     shown: true,
     sky: true,

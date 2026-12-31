@@ -1,5 +1,6 @@
 // One picture of the map before it is drawn: where everything stands, and all
 // that drawing and tapping need to know about it.
+import type { Highlight } from "./institution-filter.ts";
 import type { Institution } from "./atlas.ts";
 import { touches, type Line } from "./lines.ts";
 import type { OpenSky, Screen } from "./open-sky.ts";
@@ -92,6 +93,8 @@ export type Frame = Readonly<{
   positions: ReadonlyMap<string, Point>;
   /** Those in or near the picture, the most important first. */
   items: readonly Item[];
+  /** The open sky emphasis, absent with a chosen institution or way. */
+  highlight?: Highlight;
   /** Who of them gets a symbol. */
   symbols: ReadonlySet<Item>;
   labels: ReadonlyMap<Item, Label>;

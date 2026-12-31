@@ -2,6 +2,7 @@
 // stands in the same place, and zooming enlarges it like a photo. Around a
 // selection its place depends on the selection and the lines shown. Neither
 // zooming nor moving the picture rearranges anything.
+import type { Highlight } from "./institution-filter.ts";
 import type { Graph, Institution } from "./atlas.ts";
 import {
   isUpright,
@@ -60,7 +61,13 @@ import {
   type Scene,
   type Tappable,
 } from "./touch.ts";
-import { placeTexts, type Ground, type Memory, type Want } from "./texts.ts";
+import {
+  highlightedSkyTexts,
+  placeTexts,
+  type Ground,
+  type Memory,
+  type Want,
+} from "./texts.ts";
 
 export type { Drawn, Placed, Scene } from "./touch.ts";
 
@@ -135,6 +142,7 @@ export class Picture {
   private top = 0;
   private journey = new Journey();
   private shown: Shown = { recorded: [], own: [] };
+  private highlight?: Highlight;
   /** Lines between the same two run side by side. */
   private lanes: Frame["lanes"] = new Map();
   private aim: Aim = "home";
@@ -217,6 +225,12 @@ export class Picture {
     // The letters may look different even where they are as wide as before.
     this.draw();
   };
+  /** The map receives only the visual result, never the filter choice. */
+  emphasize(highlight?: Highlight) {
+    if (this.highlight === highlight) return;
+    this.highlight = highlight;
+    this.draw();
+  }
   dress(sprites: Sprites) {
     this.painter.dress(sprites);
     this.draw();
@@ -681,8 +695,10 @@ export class Picture {
     if (this.painter.paint(frame, step)) moving = true;
     // Once a name has faded out, it may come back on another side.
     const kept = new Map(next.memory.sides);
-    for (const { id } of frame.items)
-      if (!this.painter.shows(id)) kept.delete(id);
+    // A hidden name must not erase the ordinary sky placement memory.
+    if (!frame.highlight)
+      for (const { id } of frame.items)
+        if (!this.painter.shows(id)) kept.delete(id);
     this.memory = { ...next.memory, sides: kept };
     if (moving) this.draw();
     else this.resting = window.setTimeout(this.rest, 90);
@@ -806,47 +822,74 @@ export class Picture {
 
     const cloudPart = morph * (glide?.part ?? 1);
     const lanes = cloudLanes(active, this.lanes, cloudPart);
-    const open = this.openLines(active, camera, positions, clear, morph, lanes);
+    const allOpen = this.openLines(
+      active,
+      camera,
+      positions,
+      clear,
+      morph,
+      lanes,
+    );
+    const highlight = active ? undefined : this.highlight;
+    const open = highlight
+      ? allOpen.filter(
+          ({ line }) =>
+            highlight.chosen.has(line.source) ||
+            highlight.chosen.has(line.target),
+        )
+      : allOpen;
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
       ? this.netWants(active, items, camera, standings, shares, hub)
       : this.skyWants(items, camera, grown);
-    const placed = placeTexts(
-      wants,
-      {
-        screen: this.screen,
-        zoom: camera.k / this.sky.fit,
-        sparse: this.sky.sparse,
-        open,
-        headings:
-          active &&
-          focus &&
-          cloudHeadings(
-            active,
-            positions.get(active.id)!,
-            z,
-            cloudPart,
-            this.text,
-            this.narrow,
-          ),
-        net: active && {
-          way: !!active.way,
-          figures: explore >= 0.5,
-          ...(active.way?.compact &&
-            active.way.destination &&
-            morph === 1 &&
-            z + 1e-6 < active.way.compact.detailAt && {
-              compact: {
-                destination: active.way.destination,
-                protectedFigures: active.way.compact.protectedFigures,
-              },
-            }),
-        },
-        goal,
+    const ground: Ground = {
+      screen: this.screen,
+      zoom: camera.k / this.sky.fit,
+      sparse: this.sky.sparse,
+      open: allOpen,
+      headings:
+        active &&
+        focus &&
+        cloudHeadings(
+          active,
+          positions.get(active.id)!,
+          z,
+          cloudPart,
+          this.text,
+          this.narrow,
+        ),
+      net: active && {
+        way: !!active.way,
+        figures: explore >= 0.5,
+        ...(active.way?.compact &&
+          active.way.destination &&
+          morph === 1 &&
+          z + 1e-6 < active.way.compact.detailAt && {
+            compact: {
+              destination: active.way.destination,
+              protectedFigures: active.way.compact.protectedFigures,
+            },
+          }),
       },
-      memory,
-      this.text,
-    );
+      goal,
+    };
+    const baseline = placeTexts(wants, ground, memory, this.text);
+    const placed = highlight
+      ? highlightedSkyTexts(
+          wants,
+          { ...ground, open },
+          baseline,
+          highlight,
+          this.text,
+        )
+      : baseline;
+    if (highlight)
+      for (const item of items)
+        item.alpha = highlight.chosen.has(item.id)
+          ? 1
+          : highlight.near.has(item.id)
+            ? 0.6
+            : 0.24;
     const byItem = new Map(items.map((item) => [item.id, item]));
     const { large, small: usual } = symbolSizes(this.narrow);
     for (const item of items) {
@@ -878,6 +921,7 @@ export class Picture {
       light: this.journey.light,
       positions,
       items,
+      ...(highlight && { highlight }),
       symbols: new Set([...placed.symbols].map((id) => byItem.get(id)!)),
       labels: new Map(
         [...placed.labels].map(([id, label]) => [byItem.get(id)!, label]),

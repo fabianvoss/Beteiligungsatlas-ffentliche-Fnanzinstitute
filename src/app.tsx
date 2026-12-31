@@ -9,6 +9,8 @@ import {
   X,
 } from "lucide-react";
 import { createRoot } from "react-dom/client";
+import { counts, highlight, type Group } from "./institution-filter.ts";
+import { InstitutionFilter } from "./institution-filter-control.tsx";
 import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
@@ -21,6 +23,7 @@ import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
 const { graph } = atlas;
+const filterCounts = counts(graph, atlas.landsOf);
 function Header({
   select,
   openResult,
@@ -172,6 +175,13 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
+  const [filterGroups, setFilterGroups] = useState<ReadonlySet<Group>>(
+    () => new Set(),
+  );
+  const emphasis = useMemo(
+    () => highlight(graph, atlas.landsOf, { groups: filterGroups }),
+    [filterGroups],
+  );
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
@@ -312,10 +322,20 @@ function App() {
             <Network
               full={graph}
               navigation={navigation}
+              highlight={emphasis}
               holdings={shown?.net}
               way={wayLine}
               result={result}
               select={(id) => select({ kind: "relationship", id })}
+            />
+            <InstitutionFilter
+              choice={filterGroups}
+              counts={filterCounts}
+              change={setFilterGroups}
+              focus={focus}
+              way={!!wayLine}
+              calculated={!!shown}
+              historical={warned}
             />
             {(warned || current) && <CoverageButton select={select} below />}
           </div>

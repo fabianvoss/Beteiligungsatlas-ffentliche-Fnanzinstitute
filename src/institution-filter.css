@@ -1,0 +1,202 @@
+/* A compact, non-modal legend/filter panel; opening it never changes the map viewport. */
+.institution-filter {
+  position: absolute;
+  left: var(--pad);
+  bottom: 3px;
+  max-width: calc(100% - 2 * var(--pad) - 300px);
+  z-index: 3;
+}
+.institution-filter-summary {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff2e;
+  border-radius: 24px;
+  background: #12141ff2;
+  min-height: 44px;
+}
+.institution-filter-summary[data-selected="true"] {
+  border-color: #ffffffa6;
+}
+.institution-filter-summary button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  gap: 7px;
+  color: #e2e4ef;
+}
+.institution-filter-summary button span {
+  line-height: 1.15;
+}
+.institution-filter-summary button + button {
+  padding: 0;
+}
+.institution-filter-panel {
+  background: #0c0d15f7;
+  border: 1px solid #ffffff2e;
+  border-radius: 16px;
+  padding: 8px;
+  width: 276px;
+  max-width: calc(100vw - 24px);
+}
+.institution-filter-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.institution-filter-head h2 {
+  font-size: 15px;
+  flex: 1;
+}
+.institution-filter-head button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 12px;
+  color: #e2e4ef;
+}
+.institution-filter-head button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.institution-filter-groups {
+  display: grid;
+  gap: 4px;
+}
+.institution-filter-group {
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  min-height: 44px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 7px;
+  color: #d9dbe8;
+}
+.institution-filter-group[aria-pressed="true"] {
+  border-color: #ffffffa6;
+  background: #ffffff1f;
+  color: white;
+}
+.institution-filter-group:hover {
+  background: #ffffff14;
+}
+.institution-filter-group > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+.institution-filter-group small {
+  font-size: 12px;
+  color: #d5d6e2;
+  font-variant-numeric: tabular-nums;
+}
+.filter-icons {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0;
+}
+.filter-icons > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: #0c1020;
+  display: grid;
+  place-items: center;
+}
+.filter-icons > span + span {
+  margin-left: -6px;
+}
+.filter-chosen {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  background: white;
+  color: #0b0e1c;
+  border-radius: 50%;
+  padding: 1px;
+}
+.filter-suspended {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 8px;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .institution-filter {
+    bottom: 2px;
+  }
+  .institution-filter-summary {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .institution-filter {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 154px);
+  }
+  .institution-filter.calculated {
+    bottom: calc(var(--note) + 10px);
+  }
+  .institution-filter.historical {
+    bottom: 54px;
+  }
+  .institution-filter.calculated.historical {
+    bottom: calc(var(--note) + 54px);
+  }
+  .institution-filter.on-way {
+    display: none;
+  }
+  .institution-filter.expanded {
+    display: block;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+  }
+  .institution-filter-panel {
+    width: 100%;
+    max-width: none;
+    border-radius: 18px 18px 0 0;
+    padding: 8px;
+    border-width: 1px 0 0;
+  }
+  .institution-filter-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .institution-filter-group {
+    display: grid;
+    min-width: 44px;
+    grid-template-columns: auto 1fr;
+    gap: 1px 4px;
+    padding: 0 3px;
+    align-content: center;
+    font-size: 12px;
+  }
+  .filter-icons {
+    grid-row: 1/3;
+    flex-wrap: wrap;
+    max-width: 36px;
+  }
+  .filter-icons > span {
+    width: 20px;
+    height: 20px;
+  }
+  .filter-icons > span + span {
+    margin-left: -4px;
+  }
+  .filter-icons > span svg {
+    width: 13px;
+    height: 13px;
+  }
+  .institution-filter-group small {
+    grid-column: 2;
+    font-size: 11px;
+  }
+  .map main:has(.institution-filter.expanded) .zoom {
+    bottom: 190px;
+  }
+}

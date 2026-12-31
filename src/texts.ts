@@ -3,6 +3,7 @@
 // and where there is room is settled here. Where texts stood before goes in and
 // where they stand now comes out: nothing is kept in between. The plan of the sky
 // asks here as well, before there is any picture, so what it promises holds.
+import type { Highlight } from "./institution-filter.ts";
 import { nameGap, spots } from "./closeup.ts";
 import {
   hintHeight,
@@ -218,6 +219,79 @@ type Given = {
   /** The figures of a way. */
   steps: Figure[];
 };
+
+/**
+ * A second, label-only pass over the already laid out ordinary sky.
+ * The selected/connected names compete in that order; no symbol changes
+ * size or position and every real point retains room for a direct tap.
+ */
+export function highlightedSkyTexts(
+  wants: readonly Want[],
+  ground: Ground,
+  baseline: Placed,
+  highlight: Highlight,
+  measure: Measure,
+): Placed {
+  const board = new Board(
+    { ...ground, growing: false, goal: undefined },
+    baseline.memory,
+    measure,
+  );
+  const sizeOf = (want: Want) => baseline.shrunk.get(want.id)?.[0] ?? want.size;
+  const roomOf = (want: Want) =>
+    square(
+      want,
+      Math.max(
+        3,
+        sizeOf(want) > symbolFrom ? sizeOf(want) / 2 : 0,
+        want.degree >= hubDegree ? hubStar : 0,
+      ),
+    );
+  const points = new Places<Want>();
+  for (const want of wants) points.add([roomOf(want)], want);
+  const rank = ({ id }: Want) =>
+    highlight.chosen.has(id) ? 2 : highlight.near.has(id) ? 1 : 0;
+  const ordered = wants
+    .filter((want) => rank(want) > 0)
+    .sort((a, b) => rank(b) - rank(a));
+  for (const want of ordered) {
+    const symbol = baseline.symbols.has(want.id);
+    if (
+      !symbol &&
+      (board.spare <= 0 || (rank(want) === 1 && want.degree < starNamed))
+    )
+      continue;
+    const label = labelAt(
+      want,
+      Math.max(star, sizeOf(want) / 2),
+      measure.block(want.id, want.rows),
+    );
+    const order = [
+      want.promised,
+      ...board.order(want, ground.zoom > keepsSides),
+    ].filter((side): side is number => side !== undefined);
+    for (const side of new Set(order)) {
+      const room = label(side);
+      if (
+        !board.inside(room) ||
+        !board.free(room) ||
+        points.cover([room], (other) => other.id !== want.id)
+      )
+        continue;
+      board.write(want, side, [room]);
+      if (!symbol) board.spare--;
+      break;
+    }
+  }
+  for (const want of wants) board.take([roomOf(want)]);
+  const figures = looseFigures(board);
+  return {
+    ...baseline,
+    labels: board.labels,
+    names: [...board.labels.values()],
+    figures,
+  };
+}
 
 /** What has been given out so far in this picture. */
 class Board {
