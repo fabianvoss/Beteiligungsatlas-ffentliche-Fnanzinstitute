@@ -4,21 +4,10 @@ import { loadAtlas } from "../src/atlas.ts";
 import { room, split } from "../src/circle.ts";
 import { membersOf, recordedLines } from "../src/surroundings.ts";
 import { categories } from "../src/symbols.ts";
-import { example, evidence } from "./example.ts";
+import { bundExample, evidence } from "./example.ts";
 
 test("Der Bund hat ein eigenes Zeichen und steht vor den Ländern im Kreis", () => {
-  const data = structuredClone(example);
-  data.institutions.push({
-    ...data.institutions[0],
-    id: "bund",
-    short: "Bund",
-    name: "Bundesrepublik Deutschland",
-    kind: "Bund",
-  });
-  const stake = data.relationships.find((r) => r.id === "Holding-Bank A")!;
-  stake.source = "bund";
-  stake.id = "bund-Bank A";
-
+  const data = bundExample();
   const atlas = loadAtlas(data);
   assert.equal(atlas.profile("bund").kind, "Bund");
   assert.deepEqual(atlas.profile("bund").lands, []);
@@ -37,8 +26,8 @@ test("Der Bund hat ein eigenes Zeichen und steht vor den Ländern im Kreis", () 
     recordedLines(atlas.graph),
   );
   assert.deepEqual(
-    neighbors.map((n) => n.sort),
-    ["Länder", "Bund"],
+    Object.fromEntries(neighbors.map(({ id, sort }) => [id, sort])),
+    { Land: "Länder", bund: "Bund" },
   );
   assert.deepEqual(
     [...split(neighbors, room(390, 600, 2)).keys()],

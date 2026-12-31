@@ -128,11 +128,12 @@ test("In der Sternwolke bleibt der Bund getrennt von den 16 Ländern", () => {
     ),
     ...members.filter((m) => !m.owner),
   ];
-  const layout = check(owners, screen, measure);
+  const narrow: Screen = { ...screen, height: 300 };
+  const layout = check(owners, narrow, measure);
   assert.equal(layout.opens.get("Bund")?.name, 1);
   assert.equal(layout.at.size, owners.length);
-  for (const cloud of layout.clouds) {
-    if (cloud.sort === "Länder") assert.ok(!cloud.members.includes("Bund"));
-  }
-  assert.deepEqual(layout, arrange(owners.reverse(), screen, measure));
+  const countries = layout.clouds.find((cloud) => cloud.sort === "Länder");
+  assert.ok(countries);
+  assert.ok(countries.members.every((id) => id.startsWith("Land-")));
+  assert.deepEqual(layout, arrange(owners.reverse(), narrow, measure));
 });
