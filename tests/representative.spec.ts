@@ -114,7 +114,8 @@ for (const r of manifest.routes) {
       await info.attach("named-way-audit", {
         body: JSON.stringify({
           audits: resultFound.audits,
-          raw: resultFound.found,
+          raw: resultFound.raw,
+          qualified: resultFound.qualified,
         }),
         contentType: "application/json",
       });

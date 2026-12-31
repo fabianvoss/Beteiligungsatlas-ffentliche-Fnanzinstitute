@@ -137,3 +137,39 @@ export async function auditNamedWay(
     ],
   };
 }
+
+/** A missing legacy Scene control is not a missing painted relationship when
+ * the actual opening stroke is consumed by its endpoints and its quote fits
+ * none of the nine actual slots. The strict audit must prove all identities
+ * and individual near details first (#159). */
+export function deferredEndpointControl(
+  audit: Awaited<ReturnType<typeof auditNamedWay>>,
+  id: string,
+  endpoints: readonly [string, string],
+) {
+  if (audit.errors.length || !audit.near || !audit.reopened) return false;
+  const { opening } = audit.before;
+  const expected = opening.expected.lines.find((l) => l.id === id);
+  const line = opening.observation.lines.find((l) => l.id === id);
+  const slots = opening.shortages.find((s) => s.id === id)?.slots;
+  const endpoint = (blocker: string) =>
+    endpoints.some((id) => blocker === "station:" + id);
+  return (
+    !!expected?.quote &&
+    !!line?.painted &&
+    !line.hit &&
+    !!line.hitBlockers?.length &&
+    line.hitBlockers.every(endpoint) &&
+    slots?.length === 9 &&
+    new Set(slots.map((s) => s.t)).size === 9 &&
+    slots.every((s) => s.by.some(endpoint)) &&
+    audit.near.observations.some(
+      (p) =>
+        p.pose !== "opening" &&
+        p.lines.some(
+          (l) =>
+            l.id === id && l.painted && l.hit && l.quote === expected.quote,
+        ),
+    )
+  );
+}
