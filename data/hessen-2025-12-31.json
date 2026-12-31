@@ -10742,6 +10742,12 @@
             "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
             "extract": "neue leben Pensionskasse AG1 Hamburg 3,20 31.976 800",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -10752,6 +10758,12 @@
             "source": "ffm-gb-2025",
             "location": "S. 105 (PDF-S. 105) · Anteilsbesitz",
             "extract": "neue leben Pensionskasse AG1 Hamburg 3,20 31.976 800",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
             "asOf": "2025-12-31"
           }
         ]
@@ -10770,6 +10782,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 72",
             "extract": "neue leben Pensionskasse AG Hamburg 4,7",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -10780,6 +10798,12 @@
             "source": "hs-naspa-gb",
             "location": "Anhang · Anteilsbesitz · PDF-S. 72",
             "extract": "neue leben Pensionskasse AG Hamburg 4,7",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
             "asOf": "2025-12-31"
           }
         ]

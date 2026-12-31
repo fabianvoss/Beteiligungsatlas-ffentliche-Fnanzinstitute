@@ -932,6 +932,18 @@
           "location": "PDF-S. 26 · Anteilsbesitz",
           "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-nl-pk-gb-2025",
+          "location": "S. 2 (PDF-S. 4)",
+          "extract": "Die neue leben Pensionskasse AG hat ihren Sitz in Hamburg. Hauptaktionärin der neue leben Pensionskasse AG ist mit 49 % die neue leben Holding AG.",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-nl-pk-gb-2025",
+          "location": "S. 2 (PDF-S. 4)",
+          "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
@@ -943,6 +955,45 @@
             "source": "talanx-ag-gb-2025",
             "location": "PDF-S. 26 · Anteilsbesitz",
             "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Pensionskasse AG hat ihren Sitz in Hamburg. Hauptaktionärin der neue leben Pensionskasse AG ist mit 49 % die neue leben Holding AG.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "1425000000",
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 48 (PDF-S. 50)",
+            "extract": "Das als „Gezeichnetes Kapital“ ausgewiesene Grundkapital von 14.250 (14.250) TEUR ist eingeteilt in 285.000 auf den Namen lautende Stückaktien à 50 EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Grundkapital",
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 48 (PDF-S. 50)",
+            "extract": "Das als „Gezeichnetes Kapital“ ausgewiesene Grundkapital von 14.250 (14.250) TEUR ist eingeteilt in 285.000 auf den Namen lautende Stückaktien à 50 EUR.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Pensionskasse AG hat ihren Sitz in Hamburg. Hauptaktionärin der neue leben Pensionskasse AG ist mit 49 % die neue leben Holding AG.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1140,23 +1191,62 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "capital": {
+        "value": "10000000200",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 69",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 100.000.002 Euro ist wie im Vorjahr eingeteilt in 100.000.002 Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 69",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 100.000.002 Euro ist wie im Vorjahr eingeteilt in 100.000.002 Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 69",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 100.000.002 Euro ist wie im Vorjahr eingeteilt in 100.000.002 Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
       "id": "provinzial-holding",
       "short": "Provinzial Holding AG",
       "name": "Provinzial Holding AG",
-      "kind": "Gesellschaft",
+      "kind": "Versicherer",
       "identity": [
         {
           "source": "provinzial-gb-2025",
           "location": "PDF-S. 14 · Struktur des Provinzial Konzerns",
           "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-provinzial-ph-gb-2025",
+          "location": "PDF-S. 13",
+          "extract": "Die Provinzial Holding AG zeichnet als Rückversicherer im Wesentlichen Rückversicherungsgeschäft aus dem eigenen Konzern und aus der Gruppe der öffentlichen Versicherungsunternehmen.",
+          "asOf": "2025-12-31"
         }
       ],
       "context": [],
-      "structure": "teilweise",
+      "structure": "vollständig",
       "seats": {
         "value": "Münster",
         "evidence": [
@@ -1175,6 +1265,28 @@
             "source": "provinzial-gb-2025",
             "location": "PDF-S. 14 · Struktur des Provinzial Konzerns",
             "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capital": {
+        "value": "28828828800",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 61",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 288.288.288 Euro ist wie im Vorjahr eingeteilt in 288.288.288 Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 61",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 288.288.288 Euro ist wie im Vorjahr eingeteilt in 288.288.288 Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
             "asOf": "2025-12-31"
           }
         ]
@@ -1669,6 +1781,12 @@
             "location": "PDF-S. 189 · Anteilsbesitz",
             "extract": "Provinzial Versicherung AG, Düsseldorf 100,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 69",
+            "extract": "Die Aktien werden von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -1719,16 +1837,35 @@
             "location": "PDF-S. 56 · Anteilsbesitz",
             "extract": "neue leben Holding AG, Hamburg 7,8",
             "asOf": "2025-12-31"
-          },
+          }
+        ]
+      },
+      "quotePrecision": 10,
+      "context": [
+        {
+          "source": "neue-leben-sfcr-2025",
+          "location": "PDF-S. 6",
+          "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "note": {
+        "value": "Der eigene Abschluss veröffentlicht gerundet 7,8 %; laut Ziel-SFCR genau 7,8 % plus eine Aktie. Zahl der Aktien nicht verifiziert.",
+        "evidence": [
           {
             "source": "neue-leben-sfcr-2025",
             "location": "PDF-S. 6",
             "extract": "Die Sparkasse Bremen AG zu 7,8 % plus 1 Aktie",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 56 · Anteilsbesitz",
+            "extract": "neue leben Holding AG, Hamburg 7,8",
+            "asOf": "2025-12-31"
           }
         ]
-      },
-      "quotePrecision": 10
+      }
     },
     {
       "id": "haspa-finanzholding-neue-leben-holding",
@@ -1759,10 +1896,15 @@
             "location": "PDF-S. 26 · Anteilsbesitz",
             "extract": "neue leben Pensionskasse AG, Hamburg, Deutschland 12 49,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Die neue leben Pensionskasse AG hat ihren Sitz in Hamburg. Hauptaktionärin der neue leben Pensionskasse AG ist mit 49 % die neue leben Holding AG.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Die Liste nennt den Inhaber der 49 % nicht. Die Zuordnung zur neue leben Holding folgt dem Aufbau 2011 (49 % an der damaligen neue leben Pensionsverwaltung, Geschäftsbericht 2011, PDF-S. 6).",
       "quotePrecision": 100
     },
     {
@@ -1776,6 +1918,12 @@
             "source": "sb-gb-2025",
             "location": "PDF-S. 56 · Anteilsbesitz",
             "extract": "neue leben Pensionskasse AG, Hamburg 8,0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 2 (PDF-S. 4)",
+            "extract": "Daneben halten sieben Sparkassen (Hamburger Sparkasse AG, Die Sparkasse Bremen AG, Kreissparkasse Köln, Sparkasse Hannover, Nassauische Sparkasse, Frankfurter Sparkasse, Stadtsparkasse Düsseldorf) unmittelbar Anteile an der neue leben Pensionskasse AG.",
             "asOf": "2025-12-31"
           }
         ]

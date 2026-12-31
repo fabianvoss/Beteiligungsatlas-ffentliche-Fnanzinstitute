@@ -3805,6 +3805,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 59",
             "extract": "ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft, Düsseldorf 17,00 SVL",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "SV SparkassenVersicherung Lebensversicherung AG · 17,00 %",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3815,6 +3821,12 @@
             "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 59",
             "extract": "ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft, Düsseldorf 17,00 SVL",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 11 · Unternehmensstruktur ab 18.12.2025 (Transkription)",
+            "extract": "SV SparkassenVersicherung Lebensversicherung AG · 17,00 %",
             "asOf": "2025-12-31"
           }
         ]
@@ -3936,7 +3948,19 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "combined": {
+        "value": "ungeklärt",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "open": "Veröffentlichte 71,40 % einschl. möglicher zugerechneter Anteile; unmittelbare Einzelquote nicht separat belegt. Undatierte VöV-Trägertabelle 70,11 % ist kein Stichtagsersatz."
     },
     {
       "id": "sv-sachsen-allgemeine-consal",
@@ -3979,6 +4003,12 @@
             "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
             "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3990,22 +4020,25 @@
             "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
             "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "note": {
-        "value": "Angabe aus dem Konzernanteilsbesitz; die Zeile nennt Eigenkapital und Ergebnis zum 31.12.2024. Die Quote gilt ohne eigenen Stand zum Stichtag.",
-        "evidence": [
+          },
           {
-            "source": "provinzial-gb-2025",
-            "location": "Konzernanhang · Anteilsbesitz · PDF-S. 206",
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
             "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "combined": {
-        "value": "ungeklärt"
+      "note": {
+        "value": "Unmittelbare Beteiligung laut Einzelabschluss, ohne Fußnotenkennzeichnung. Das Ziel-Bilanzdatum 31.12.2024 bezieht sich auf Eigenkapital und Ergebnis.",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 57",
+            "extract": "Consal Beteiligungsgesellschaft AG, München 15,02",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {

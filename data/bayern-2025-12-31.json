@@ -870,8 +870,8 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-28",
-      "to": "2025-12-31",
-      "from": "2025-12-31"
+      "to": null,
+      "from": null
     },
     {
       "id": "by-lfa-2025",
@@ -22299,13 +22299,13 @@
           "source": "by-sskm-fdb-2026",
           "location": "S. 422 (PDF-S. 422)",
           "extract": "Stammkapital I des Sparkassenverbandes Bayern · 81.704 Tsd. € · 8,66 %",
-          "asOf": "2025-12-31"
+          "asOf": "2026-06-30"
         },
         {
           "source": "by-sskm-fdb-2026",
           "location": "S. 423 (PDF-S. 423)",
           "extract": "Stammkapital II des Sparkassenverbandes Bayern · 38.551 Tsd. € · 6,35 %",
-          "asOf": "2025-12-31"
+          "asOf": "2026-06-30"
         }
       ],
       "role": {
@@ -22329,7 +22329,7 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161). Die EUR-Spalte ohne eindeutige eigene Überschrift wird nicht als Nominalkapital interpretiert."
+      "open": "Klassenquoten I/II vom 30.06.2026 im Kontext; keine Gesamtquote (#161). Die EUR-Spalte ohne eindeutige eigene Überschrift wird nicht als Nominalkapital interpretiert."
     },
     {
       "id": "stadt-muenchen-mitglied-svb",
@@ -24987,31 +24987,49 @@
           "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
           "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
           "asOf": "2025-12-31"
+        },
+        {
+          "source": "by-sskm-fdb-2026",
+          "location": "S./PDF-S. 423",
+          "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+          "asOf": "2026-06-30"
+        },
+        {
+          "source": "versicherer-muenchen-fdb-2025",
+          "location": "PDF-S. 402",
+          "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+          "asOf": "2025-06-30"
         }
       ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
           {
-            "source": "by-sskm-fdb-2026",
-            "location": "S./PDF-S. 423",
-            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+            "source": "by-vkb-konzern-2025",
+            "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
+            "extract": "55 Sparkassen in Bayern, 20 Sparkassen in Rheinland-Pfalz und 6 Sparkassen im Saarland",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "quote": {
-        "value": 779,
+      "note": {
+        "value": "7,79 % in beiden zeitlich umschließenden Berichten (Unternehmensdaten 30.06.2025 und 30.06.2026), keine ausdrücklich datierte Einzelquote zum 31.12.2025.",
         "evidence": [
           {
             "source": "by-sskm-fdb-2026",
             "location": "S./PDF-S. 423",
             "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
-            "asOf": "2025-12-31"
+            "asOf": "2026-06-30"
+          },
+          {
+            "source": "versicherer-muenchen-fdb-2025",
+            "location": "PDF-S. 402",
+            "extract": "VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG · 77.661 Tsd. € · 7,79 %",
+            "asOf": "2025-06-30"
           }
         ]
       },
-      "quotePrecision": 1
+      "open": "Einzelquote zum Stichtag nicht ausdrücklich belegt."
     },
     {
       "id": "sparkasse-eschenbach-neustadt-vohenstrauss-vbg",
