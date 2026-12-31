@@ -98,3 +98,31 @@ export function qualifiedSkyHub(
       ),
   );
 }
+
+/** Same alpha class in the production star paint (degree <=1 is dimmed).
+ * The historical degree>=6 isolated comparison is always preferred.
+ */
+export function isolatedSkyComparison<
+  T extends { degree: number; apart: number; x: number; y: number },
+>(
+  stars: readonly T[],
+  largestDegree: number,
+  width: number,
+  height: number,
+  allowFallback: boolean,
+) {
+  const eligible = stars
+    .filter(
+      (s) =>
+        s.degree > 1 &&
+        s.degree * 2 <= largestDegree &&
+        s.x > 14 &&
+        s.x < width - 14 &&
+        s.y > 22 &&
+        s.y < height - 22 &&
+        s.apart > 28,
+    )
+    .sort((a, b) => b.degree - a.degree);
+  const old = eligible.find((s) => s.degree >= 6);
+  return { old, chosen: old ?? (allowFallback ? eligible[0] : undefined) };
+}

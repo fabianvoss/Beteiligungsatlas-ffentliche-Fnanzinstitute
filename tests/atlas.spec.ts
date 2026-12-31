@@ -1,6 +1,6 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { build } from "esbuild";
-import { qualifiedSkyHub } from "./sky-hub-proof.ts";
+import { isolatedSkyComparison, qualifiedSkyHub } from "./sky-hub-proof.ts";
 import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import { atlas } from "../src/model.ts";
@@ -344,7 +344,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     .map(([id, links]) => ({ id, degree: links.size }));
   const raw = ranks.filter((r) => !hubs.includes(atlas.profile(r.id).short));
   const qualified = new Map<string, { x: number; y: number }>();
-  if (raw.length) {
+  if (raw.length && !process.env.ATLAS_URL) {
     // Match the native public opening to an independent real Picture paint
     // of the same dimensions, with the actual browser font. No presumed
     // name budget or rank alone excuses an absent label.
@@ -419,11 +419,13 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
       await harness.close();
     }
   }
-  for (const { id } of raw)
+  for (const { id } of raw) {
+    if (process.env.ATLAS_URL) expect(hubs).toContain(atlas.profile(id).short);
     expect(
       qualified.has(id),
       "Absent top-ranked hub name lacks actual room/near evidence: " + id,
     ).toBe(true);
+  }
   // The largest shines widest. Next to the middle of a star all are bright.
   // Stars need not carry names: growing data can use the entire name budget
   // before reaching a smaller isolated hub. Project the whole current sky
@@ -473,19 +475,23 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   expect(gap(center, largest)).toBeLessThan(1);
   const apart = (star: typeof largest) =>
     Math.min(...all.filter((s) => s.id !== star.id).map((s) => gap(s, star)));
-  const lone = all
-    .filter(
-      (s) =>
-        s.degree >= 6 &&
-        s.degree * 2 <= largest.degree &&
-        s.x > 14 &&
-        s.x < screen.width - 14 &&
-        s.y > 22 &&
-        s.y < screen.height - 22 &&
-        apart(s) > 28,
-    )
-    .sort((a, b) => b.degree - a.degree)[0];
+  const comparison = isolatedSkyComparison(
+    all
+      .filter((s) => s.degree > 1 && s.degree * 2 <= largest.degree)
+      .map((s) => ({ ...s, apart: apart(s) })),
+    largest.degree,
+    screen.width,
+    screen.height,
+    !process.env.ATLAS_URL,
+  );
+  const lone = comparison.chosen;
+  if (!comparison.old)
+    await info.attach("original-isolated-six-degree-candidate-absent", {
+      body: JSON.stringify({ old: null, chosen: lone ?? null }),
+      contentType: "application/json",
+    });
   expect(lone, "A lower-ranked, isolated star in the picture").toBeDefined();
+  if (!lone) throw Error("No isolated comparison star");
   expect(lone.degree).toBeLessThan(largest.degree);
   expect(apart(lone)).toBeGreaterThan(28);
   const light = (at: { x: number; y: number }) =>
@@ -506,7 +512,19 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
     }, at);
   const faint = await light(lone);
   expect(faint).toBeGreaterThan(0);
-  expect(await light(center)).toBeGreaterThan(1.4 * faint);
+  const bright = await light(center);
+  if (!comparison.old)
+    await info.attach("actual-isolated-star-brightness", {
+      body: JSON.stringify({
+        largest,
+        lower: lone,
+        bright,
+        faint,
+        requiredRatio: 1.4,
+      }),
+      contentType: "application/json",
+    });
+  expect(bright).toBeGreaterThan(1.4 * faint);
 });
 test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
   page,

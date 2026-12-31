@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { qualifiedSkyHub } from "./sky-hub-proof.ts";
+import { isolatedSkyComparison, qualifiedSkyHub } from "./sky-hub-proof.ts";
 test("sky hub: only actual all-slot shortage, ranked paint, exact hits and near qualify", () => {
   const rank = (id: string, degree: number, diameter: number) => ({
     id,
@@ -78,4 +78,41 @@ test("sky hub: only actual all-slot shortage, ranked paint, exact hits and near 
   assert.equal(check(home, []), false);
   assert.equal(check(home, ["b"], [0, 0, 0, 0]), false);
   assert.equal(check(home, ["b"], [255, 255, 255, 255], false), false);
+});
+
+test("isolated comparison prefers old degree six, never substitutes a dimmed singleton or crowded star", () => {
+  const star = (degree: number, apart = 30, x = 100, y = 100) => ({
+    degree,
+    apart,
+    x,
+    y,
+  });
+  const old = star(6),
+    smaller = star(2, 40);
+  assert.equal(
+    isolatedSkyComparison([smaller, old], 100, 375, 699, true).chosen,
+    old,
+  );
+  assert.equal(
+    isolatedSkyComparison([smaller], 100, 375, 699, true).chosen,
+    smaller,
+  );
+  assert.equal(
+    isolatedSkyComparison([smaller], 100, 375, 699, true).old,
+    undefined,
+  );
+  assert.equal(
+    isolatedSkyComparison([smaller], 100, 375, 699, false).chosen,
+    undefined,
+  );
+  assert.equal(
+    isolatedSkyComparison(
+      [star(1), star(8, 28), star(4, 30, 14), star(60)],
+      100,
+      375,
+      699,
+      true,
+    ).chosen,
+    undefined,
+  );
 });
