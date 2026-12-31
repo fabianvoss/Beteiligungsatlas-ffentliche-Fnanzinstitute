@@ -828,6 +828,7 @@ export class Picture {
             cloudPart,
             this.text,
             this.narrow,
+            this.byId,
           ),
         net: active && {
           way: !!active.way,

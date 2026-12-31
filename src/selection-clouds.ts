@@ -23,12 +23,19 @@ export function denseArrangement(
   // The old layout cannot show every symbol if two centers are closer than
   // the existing place giver's own-symbol separation requirement.
   let gap = Infinity;
+  const collisions = new Set<number>();
   for (let i = 0; i < points.length; i++)
-    for (let j = 0; j < i; j++)
-      gap = Math.min(
-        gap,
-        Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y),
+    for (let j = 0; j < i; j++) {
+      const between = Math.hypot(
+        points[i].x - points[j].x,
+        points[i].y - points[j].y,
       );
+      gap = Math.min(gap, between);
+      if (between < diameter) {
+        collisions.add(i);
+        collisions.add(j);
+      }
+    }
   if (gap >= diameter + 2) return;
   const rows = new Map<string, Row[]>();
   for (const line of own) {
@@ -48,13 +55,26 @@ export function denseArrangement(
     });
     return sum + diameter * diameter + Math.min(...areas);
   }, diameter * diameter);
+  // The old near-limit check is for circles whose opening symbols only
+  // overlap at their edges. A full-third overlap is a shortage on this
+  // side of the selection, even if summed label areas fit the board.
+  // The measured arrangement still has to omit a name before it switches.
+  const crowdedSymbols = gap < (2 * diameter) / 3;
+  // A circle also fails if the overlap is widespread. Measure full-size
+  // marks on the actual opening, and leave isolated close pairs to the
+  // old repair path. The alternative still has to run out of name slots.
+  const height = screen.height - screen.foot;
+  const crowdedCircle =
+    collisions.size * 5 >= points.length &&
+    points.every(
+      ({ x, y }) =>
+        Math.abs(x) <= screen.width / 2 && Math.abs(y) <= height / 2,
+    );
   if (
-    minimumArea <= screen.width * (screen.height - screen.foot) ||
-    // A center inside another own symbol's radius is a harder opening
-    // capacity failure than an overlap of their outer margins. In that case
-    // a name repair at the old near zoom cannot make both opening symbols
-    // simultaneously usable. Otherwise retain the established near-cap gate.
-    (gap >= diameter / 2 && !oldNearExhausted())
+    !crowdedSymbols &&
+    !crowdedCircle &&
+    (minimumArea <= screen.width * (screen.height - screen.foot) ||
+      !oldNearExhausted())
   )
     return;
   try {

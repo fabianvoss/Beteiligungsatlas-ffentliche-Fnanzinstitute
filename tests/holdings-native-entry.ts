@@ -1,15 +1,20 @@
 import { Painter } from "../src/paint.ts";
 import { Picture } from "../src/picture.ts";
-import type { Frame } from "../src/frame.ts";
+import { ends, type Frame } from "../src/frame.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { spots } from "../src/closeup.ts";
 import { rowsOf } from "../src/lines.ts";
 import { nameWidth } from "../src/lettering.ts";
 import { halfSymbol } from "../src/sizes.ts";
-import { overlaps, square } from "../src/point.ts";
+import { gap, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
-import { watchNet, observeNet } from "./net-observation.ts";
+import {
+  watchNet,
+  observeNet,
+  paintedCloudMembers,
+} from "./net-observation.ts";
+import { visibleLength } from "./physical-way.ts";
 import "../src/app.tsx";
 let live: Picture | undefined;
 const show = Picture.prototype.show;
@@ -175,7 +180,70 @@ function observed() {
       },
     ];
   });
+  const cloud =
+    frame.selection?.clouds &&
+    (() => {
+      const ground = {
+        left: 0,
+        top: 0,
+        right: frame.screen.width,
+        bottom: frame.screen.height - frame.screen.foot,
+      };
+      const erased = [
+        ...frame.labels.values(),
+        ...frame.figures,
+        ...(frame.headings ?? []).filter((h) =>
+          paint.words.some((w) => w.text === h.text),
+        ),
+        ...scene.institutions.flatMap((p) => {
+          const tiles = paint.marks.get(
+            [p.x, p.y].map((n) => n.toFixed(3)).join(),
+          );
+          return tiles?.length
+            ? [square(p, Math.max(...tiles.map((t) => (t.diameter ?? 0) / 2)))]
+            : [];
+        }),
+      ];
+      const cloudPoints = scene.institutions.filter((p) =>
+        members.includes(p.id),
+      );
+      const painted = paintedCloudMembers(
+        scene.institutions,
+        frame.institutions,
+        paint.marks,
+      );
+      return {
+        controls: scene.lines.filter((l) => l.own).map((l) => l.line.id),
+        positions: cloudPoints.map(({ id, x, y, symbol }) => ({
+          id,
+          x,
+          y,
+          symbol,
+          painted: painted.has(id),
+        })),
+        lines: frame.selection.lines.map((l) => {
+          const [from, to] = ends(l, frame);
+          const matches = paint.strokes.filter(
+            (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
+          );
+          const stroke = matches.length === 1 ? matches[0] : undefined;
+          return {
+            id: l.id,
+            painted: !!stroke,
+            residual: stroke ? visibleLength(stroke, ground, erased) : 0,
+            dash: stroke?.dash ?? [],
+            expectedDash:
+              l.style === "computed"
+                ? [6, 4]
+                : l.style === "unproven"
+                  ? [1, 4]
+                  : [],
+          };
+        }),
+      };
+    })();
   return {
+    cloud,
     room,
     screen: frame.screen,
     camera: frame.camera,

@@ -46,23 +46,40 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
     await search.fill(term);
     await search.press("Enter");
     await expect(chosen).toContainText(term);
+    const node = net.getByRole("button", { name: term, exact: true });
+    const offset = async () => {
+      await settled(page);
+      const [a, b] = [(await node.boundingBox())!, (await net.boundingBox())!];
+      return {
+        x: a.x + a.width / 2 - b.x - b.width / 2,
+        y: a.y + a.height / 2 - b.y - b.height / 2,
+      };
+    };
+    const center = (p: { x: number; y: number }) =>
+      Math.max(Math.abs(p.x), Math.abs(p.y));
+    await expect(node).toHaveAttribute("aria-pressed", "true");
+    const before = await offset();
+    // These ordinary openings are centered. SVN can be a cloud whose
+    // measured sectors put its focus away from the viewport center.
+    if (term !== "SVN") expect(center(before), term).toBeLessThan(2);
     await page.getByRole("button", { name: "Auswahl aufheben" }).click();
     await expect(chosen).toHaveCount(0);
-    // Nothing is chosen, and the institution still stands in the middle by name.
-    const node = net.getByRole("button", { name: term, exact: true });
+    // Nothing is chosen; the institution remains at its opening location.
     await expect(node).toHaveAttribute("aria-pressed", "false");
     await settled(page);
     await expect(node.locator("span")).toBeVisible();
     await expect(net.locator(".fade")).toHaveCount(0);
-    const off = async () => {
-      await settled(page);
-      const [a, b] = [(await node.boundingBox())!, (await net.boundingBox())!];
-      return Math.max(
-        Math.abs(a.x + a.width / 2 - b.x - b.width / 2),
-        Math.abs(a.y + a.height / 2 - b.y - b.height / 2),
-      );
-    };
-    await expect.poll(off).toBeLessThan(2);
+    await expect
+      .poll(async () => {
+        const after = await offset();
+        return Math.max(
+          Math.abs(after.x - before.x),
+          Math.abs(after.y - before.y),
+        );
+      })
+      .toBeLessThan(2);
+    if (center(before) < 2)
+      await expect.poll(async () => center(await offset())).toBeLessThan(2);
     // Once they have arrived, names cover neither each other nor a figure or
     // symbol.
     expect(await collisions(page), term).toEqual([]);

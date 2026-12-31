@@ -44,6 +44,30 @@ test("Dichte Gruppen sind vollständig, nach Seite und Art getrennt und unabhän
   assert.equal(a.opens.get("zv-b")?.name, 1);
   assert.equal(a.opens.get("sparkasse-0")?.name, 1);
   for (const cloud of a.clouds) {
+    if (cloud.heading.hidden) continue;
+    if (cloud.heading.leader) {
+      assert.ok(
+        cloud.members.some((id) => a.at.get(id) === cloud.heading.leader),
+      );
+      continue;
+    }
+    const byCloud = (ids: readonly string[]) =>
+      Math.min(
+        ...ids.map((id) => {
+          const p = a.at.get(id)!;
+          return Math.hypot(p.x - cloud.heading.at.x, p.y - cloud.heading.at.y);
+        }),
+      );
+    assert.ok(
+      byCloud(cloud.members) <=
+        byCloud(
+          a.clouds
+            .filter((other) => other !== cloud)
+            .flatMap((other) => other.members),
+        ),
+    );
+  }
+  for (const cloud of a.clouds) {
     const group = members.filter((m) => cloud.members.includes(m.id));
     assert.ok(
       group.every((m) => m.sort === cloud.sort && m.owner === cloud.above),
@@ -101,4 +125,123 @@ test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Bo
   const above = plan.clouds.find((cloud) => cloud.above);
   assert.ok(above);
   assert.ok(above.heading.at.y + top - 7 >= 2);
+  const below = plan.clouds.find((cloud) => !cloud.above)!;
+  const rows = new Set(below.members.map((id) => plan.at.get(id)!.y));
+  assert.ok(
+    rows.size > below.members.length / 2,
+    "keine sichtbaren Rasterzeilen in der Platzreserve",
+  );
+});
+
+test("Sternwolken bilden runde Umrisse ohne waagerechtes oder senkrechtes Karomuster", () => {
+  for (const size of screens) {
+    const plan = arrange(members, size, measure);
+    const cloud = plan.clouds.find(({ sort }) => sort === "Weitere Kommunen")!;
+    const stars = cloud.members.map((id) => plan.at.get(id)!);
+    const left = Math.min(...stars.map(({ x }) => x));
+    const right = Math.max(...stars.map(({ x }) => x));
+    const top = Math.min(...stars.map(({ y }) => y));
+    const bottom = Math.max(...stars.map(({ y }) => y));
+    const corners = stars.filter(
+      ({ x, y }) =>
+        Math.abs((x - left) / (right - left) - 0.5) > 0.34 &&
+        Math.abs((y - top) / (bottom - top) - 0.5) > 0.34,
+    );
+    assert.ok(corners.length < stars.length * 0.07, "abgerundeter Wolkenrand");
+    const aligned = stars.filter((point) => {
+      const nearest = stars
+        .filter((other) => other !== point)
+        .reduce((a, b) =>
+          Math.hypot(a.x - point.x, a.y - point.y) <
+          Math.hypot(b.x - point.x, b.y - point.y)
+            ? a
+            : b,
+        );
+      return (
+        Math.min(Math.abs(point.x - nearest.x), Math.abs(point.y - nearest.y)) <
+        1
+      );
+    });
+    assert.ok(
+      aligned.length < stars.length * 0.35,
+      "keine regelmäßigen Zeilen oder Spalten",
+    );
+  }
+});
+
+test("In der dichtesten Handyansicht bleiben auch die großen Gruppen aufgefächert", () => {
+  const group = (n: number, sort: Member["sort"], owner: boolean) =>
+    Array.from({ length: n }, (_, i) => one(sort + i, owner, sort, null));
+  const list = [
+    ...members.filter(({ owner }) => owner),
+    ...group(32, "Kreise", true),
+    ...group(126, "Städte", true),
+    ...group(50, "Sparkassen", true),
+    ...group(8, "Gesellschaften", false),
+    ...group(2, "Versicherer", false),
+    ...group(2, "Banken", false),
+    ...group(2, "Verbände", false),
+  ];
+  const plan = check(list, { ...screen, height: 545, foot: 0 }, measure);
+  const sectors = ["Kreise", "Städte", "Weitere Kommunen", "Sparkassen"];
+  let edge = -Infinity;
+  for (const sort of sectors) {
+    const cloud = plan.clouds.find((c) => c.above && c.sort === sort)!;
+    const stars = cloud.members.map((id) => plan.at.get(id)!);
+    const angles = stars.map(({ x, y }) => Math.atan2(x, -y));
+    assert.ok(Math.min(...angles) > edge, sort);
+    edge = Math.max(...angles);
+    assert.ok(
+      stars.every(
+        ({ y }) => stars.filter((p) => Math.abs(p.y - y) < 0.25).length < 8,
+      ),
+      sort + " bildet keine Sternreihen",
+    );
+  }
+});
+
+test("In VBG Vermögen bleiben die Gruppenzahlen auch auf engem Mobilraum zugeordnet", () => {
+  const id = "vbg";
+  const own = viewLines(atlas.assetsNet(id, [])).filter(
+    (line) => line.source === id || line.target === id,
+  );
+  const list = withRows(membersOf(atlas.graph, id, own), id, own);
+  const plan = arrange(
+    list,
+    { ...screen, height: 665 },
+    letters(atlas.graph).measure,
+    id,
+  );
+  assert.ok(plan.clouds.length > 1);
+  for (const { heading, members } of plan.clouds) {
+    assert.ok(!heading.hidden, heading.text);
+    if (heading.leader)
+      assert.ok(
+        members.some((member) => plan.at.get(member) === heading.leader),
+      );
+  }
+});
+
+test("VBG: die dichter angeordnete Sternwolke lässt Platz für zusätzliche vollständige Namen", () => {
+  const id = "vbg";
+  const graph = atlas.graph;
+  const lines = recordedLines(graph);
+  const list = withRows(membersOf(graph, id, lines), id, lines);
+  const plan = arrange(list, screens[1], letters(graph).measure, id);
+  const full = [...plan.opens].filter(([, opens]) => opens.name === 1);
+  // The original image offered just three names; keep those and use the
+  // free space for several more, without turning every star into a symbol.
+  assert.ok(full.length >= 8 && full.length < list.length);
+  for (const original of [
+    "sparkasse-eschenbach-neustadt-vohenstrauss",
+    "stadtsparkasse-muenchen",
+    "vkb",
+  ])
+    assert.equal(plan.opens.get(original)?.name, 1, original);
+  const cloud = plan.clouds.find(({ sort }) => sort === "Sparkassen")!;
+  const points = cloud.members.map((member) => plan.at.get(member)!);
+  const width =
+    Math.max(...points.map((p) => p.x)) - Math.min(...points.map((p) => p.x));
+  // Measured former width: 1194px on this 1264px board.
+  assert.ok(width < 1100, "Sterne bleiben im engeren Sternwolkenbereich");
 });

@@ -268,6 +268,9 @@ const netCases = manifest.nets.some(
 for (const n of netCases) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
+    // The full 336-member VBG assets cloud has exceeded 30s during
+    // physical reachability proof on both desktop CI and narrow Chromium.
+    if (n.focus === "vbg" && n.view === "assets") test.setTimeout(60_000);
     const size = screen(page);
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
@@ -299,18 +302,35 @@ for (const n of netCases) {
       expect(n.memberIds).toContain("sv-holding-stuttgart");
     }
     const got = await page.evaluate(
-      async ({ size, n }) =>
-        (await window.openMap(size)).netReachability(n.focus, n.view, n),
+      async ({ size, n }) => {
+        const map = await window.openMap(size);
+        const cloud = map.cloudNetReachability(n.focus, n.view, n);
+        return cloud
+          ? { cloud }
+          : {
+              ordinary: (await window.openMap(size)).netReachability(
+                n.focus,
+                n.view,
+                n,
+              ),
+            };
+      },
       { size, n },
     );
     await info.attach("Öffnung und einzelne erreichbare Details", {
       body: JSON.stringify(got, null, 2),
       contentType: "application/json",
     });
-    expect.soft(got.openingErrors).toEqual([]);
-    expect.soft(got.opening).toEqual([]);
-    expect.soft(got.pendingMembers).toEqual([]);
-    expect.soft(got.pendingLines).toEqual([]);
+    if (got.cloud) {
+      expect.soft(got.cloud.openingErrors).toEqual([]);
+      expect.soft(got.cloud.pendingMembers).toEqual([]);
+      expect.soft(got.cloud.pendingLines).toEqual([]);
+    } else {
+      expect.soft(got.ordinary.openingErrors).toEqual([]);
+      expect.soft(got.ordinary.opening).toEqual([]);
+      expect.soft(got.ordinary.pendingMembers).toEqual([]);
+      expect.soft(got.ordinary.pendingLines).toEqual([]);
+    }
     if (selected) {
       const named = atlas.graph.institutions.find(
         (inst) => inst.id === n.focus,

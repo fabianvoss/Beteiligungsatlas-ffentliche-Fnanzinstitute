@@ -4,7 +4,7 @@ import { ends, type Frame } from "../src/frame.ts";
 import { center, gap } from "../src/point.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
-import { watchNet } from "./net-observation.ts";
+import { watchNet, paintedCloudMembers } from "./net-observation.ts";
 import "../src/app.tsx";
 
 let picture: Picture | undefined;
@@ -43,6 +43,11 @@ function cloudSnapshot() {
     ...frame.selection!.members.keys(),
   ]);
   const points = scene.institutions.filter(({ id }) => members.has(id));
+  const painted = paintedCloudMembers(
+    scene.institutions,
+    frame.institutions,
+    paint.marks,
+  );
   return {
     focus: scene.focus,
     camera: frame.camera,
@@ -56,7 +61,8 @@ function cloudSnapshot() {
       y: Math.round(p.y),
       symbol: p.symbol,
       name: p.name?.lines,
-      painted: paint.marks.has([p.x, p.y].map((n) => n.toFixed(3)).join()),
+      painted: painted.has(p.id),
+      exact: picture!.hit(p),
       hit: picture!.hit({ x: Math.round(p.x), y: Math.round(p.y) }),
     })),
     nearLines: scene.lines

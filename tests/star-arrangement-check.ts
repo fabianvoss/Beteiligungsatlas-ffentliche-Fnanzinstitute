@@ -35,13 +35,16 @@ export function check(list: readonly CloudMember[], s: Screen, m: Measure) {
     }
     return square(p, 3);
   });
-  const headings = a.clouds.map(({ heading: { text, at } }) => ({
-    left: at.x - m.row({ text }) / 2,
-    right: at.x + m.row({ text }) / 2,
-    top: at.y - 7,
-    bottom: at.y + 7,
-  }));
+  const headings = a.clouds
+    .filter(({ heading }) => !heading.hidden)
+    .map(({ heading: { text, at } }) => ({
+      left: at.x - m.row({ text }) / 2,
+      right: at.x + m.row({ text }) / 2,
+      top: at.y - 7,
+      bottom: at.y + 7,
+    }));
   const all = [...boxes, ...headings];
+  const overviewStars = list.map((x) => a.opens.get(x.id)!.sign > 1);
   for (let i = 0; i < all.length; i++) {
     const b = all[i];
     assert.ok(
@@ -51,7 +54,12 @@ export function check(list: readonly CloudMember[], s: Screen, m: Measure) {
         b.bottom <= a.middle.y + (s.height - s.foot) / 2 + 1e-8,
       JSON.stringify(b),
     );
-    for (let j = 0; j < i; j++) assert.ok(!overlaps(b, all[j]), `${i} / ${j}`);
+    for (let j = 0; j < i; j++) {
+      // Only star-star overlap in the dense cloud opening is allowed.
+      // Visible full symbols, headings and near boxes remain protected.
+      if (overviewStars[i] && overviewStars[j]) continue;
+      assert.ok(!overlaps(b, all[j]), `${i} / ${j}`);
+    }
   }
   const hidden = list
     .filter((x) => a.opens.get(x.id)!.name > 1)

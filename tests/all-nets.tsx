@@ -37,7 +37,11 @@ import { measureClosest } from "./closeup-native.ts";
 import { completeMapName } from "./selected-name.ts";
 import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
-import { observeNet, watchNet } from "./net-observation.ts";
+import {
+  observeNet,
+  paintedCloudMembers,
+  watchNet,
+} from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
 import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
@@ -484,6 +488,11 @@ async function open({ width, height, count }: Survey) {
             : [];
         }),
       ];
+      const painted = paintedCloudMembers(
+        scene.institutions,
+        first.institutions,
+        paint.marks,
+      );
       const opening = {
         members: ids.flatMap((id) => {
           const p = places.get(id);
@@ -491,15 +500,8 @@ async function open({ width, height, count }: Survey) {
           return [
             {
               id,
-              painted:
-                inside(p) &&
-                !!paint.marks
-                  .get(key(p))
-                  ?.some(
-                    (t) =>
-                      t.symbol === p.symbol &&
-                      t.kind === first.institutions.get(id)?.kind,
-                  ),
+              symbol: p.symbol,
+              painted: inside(p) && painted.has(id),
               exact: stationHit(id, p),
               rounded: stationHit(id, rounded(p)),
             },
@@ -540,8 +542,9 @@ async function open({ width, height, count }: Survey) {
         )
           errors.push("rim:" + id);
       }
-      if (!scene.institutions.find((p) => p.id === id)?.name)
-        errors.push("selected name");
+      const selected = scene.institutions.find((p) => p.id === id);
+      if (!selected?.name) errors.push("selected name");
+      if (!selected?.symbol) errors.push("selected full symbol");
       const rawMissingControls = own
         .filter((l) => !scene.lines.some((s) => s.own && s.line === l))
         .map((l) => l.id);
@@ -653,6 +656,11 @@ async function open({ width, height, count }: Survey) {
         openingErrors: errors,
         ...witnesses.missing(),
         opening,
+        camera: first.camera,
+        positions: ids.flatMap((id) => {
+          const p = places.get(id);
+          return p ? [{ id, x: p.x, y: p.y }] : [];
+        }),
         rawMissingControls,
         poses,
         evidence: witnesses.evidence(),

@@ -45,7 +45,12 @@ export type Figure = Rect & {
   marker?: true;
 };
 /** A non-interactive cloud caption, never an institution or a line. */
-export type Heading = Rect & { text: string; alpha: number };
+export type Heading = Rect & {
+  text: string;
+  alpha: number;
+  color?: string;
+  leader?: Point;
+};
 /** A line that can be opened. */
 export type Open = { line: Line; own: boolean; from: Point; to: Point };
 /** An institution as it stands in this frame. */

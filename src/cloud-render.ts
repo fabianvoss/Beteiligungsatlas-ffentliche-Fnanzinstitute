@@ -1,6 +1,7 @@
 // The visual measures of an active star cloud. Headings are only wishes for
 // the shared place giver; the actual painter and hit oracle share the lanes.
-import type { Heading } from "./frame.ts";
+import { categories } from "./symbols.ts";
+import type { Frame, Heading } from "./frame.ts";
 import type { Line } from "./lines.ts";
 import { rowsOf } from "./lines.ts";
 import type { Measure } from "./open-sky.ts";
@@ -9,9 +10,45 @@ import type { Selection } from "./selection.ts";
 import { halfSymbol } from "./sizes.ts";
 import type { Arrangement } from "./star-arrangement.ts";
 
-type HeadingPlan = { at: Point; text: string; half: number; until: number };
+type HeadingPlan = {
+  leader?: Point;
+  at: Point;
+  text: string;
+  half: number;
+  until: number;
+  color: string;
+};
 const planCache = new WeakMap<Arrangement, readonly HeadingPlan[]>();
-export const cloudStarRadius = 3;
+export function cloudStarRadius(id: string) {
+  let n = 0;
+  for (let i = 0; i < id.length; i++)
+    n = Math.imul(n ^ id.charCodeAt(i), 0x45d9f3b);
+  return 4.5 + ((n >>> 0) % 101) / 50;
+}
+
+type Glow = { id: string; at: Point; rx: number; ry: number };
+const glowCache = new WeakMap<Arrangement, readonly Glow[]>();
+
+export function cloudGlows(plan: Arrangement): readonly Glow[] {
+  const cached = glowCache.get(plan);
+  if (cached) return cached;
+  const glows = plan.clouds.map(({ members }) => {
+    const points = members.map((id) => plan.at.get(id)!);
+    const mean = (axis: keyof Point) =>
+      points.reduce((sum, p) => sum + p[axis], 0) / points.length;
+    const at = { x: mean("x"), y: mean("y") };
+    const radius = (axis: keyof Point) =>
+      18 +
+      2.5 *
+        Math.sqrt(
+          points.reduce((sum, p) => sum + (p[axis] - at[axis]) ** 2, 0) /
+            points.length,
+        );
+    return { id: members[0], at, rx: radius("x"), ry: radius("y") };
+  });
+  glowCache.set(plan, glows);
+  return glows;
+}
 
 export function cloudHeadings(
   selection: Selection,
@@ -20,6 +57,7 @@ export function cloudHeadings(
   morph: number,
   measure: Measure,
   narrow: boolean,
+  institutions: Frame["institutions"],
 ): readonly Heading[] {
   const clouds = selection.clouds;
   if (!clouds || morph <= 0.65) return [];
@@ -34,7 +72,8 @@ export function cloudHeadings(
         (selection.figures.get(id) ?? []).flatMap(rowsOf),
       ),
     }));
-    plans = clouds.clouds.map(({ heading: { text, at }, members }) => {
+    const visible = clouds.clouds.filter(({ heading }) => !heading.hidden);
+    plans = visible.map(({ heading: { text, at, leader }, members }) => {
       const half = measure.row({ text }) / 2 + 2;
       const room = { left: -half, right: half, top: -7, bottom: 7 };
       let until = Math.max(...members.map((id) => clouds.opens.get(id)!.name));
@@ -63,11 +102,12 @@ export function cloudHeadings(
         )
           until = Math.min(until, opens.name);
       }
-      return { text, at, half, until };
+      const color = categories[institutions.get(members[0])!.kind].color;
+      return { text, at, half, until, color, leader };
     });
     planCache.set(clouds, plans);
   }
-  return plans.flatMap(({ text, at, half, until }) => {
+  return plans.flatMap(({ text, at, half, until, color, leader }) => {
     const alpha =
       smooth((morph - 0.65) / 0.35) * (1 - smooth((z / until - 0.8) / 0.2));
     if (alpha <= 0.01) return [];
@@ -76,6 +116,10 @@ export function cloudHeadings(
     return [
       {
         text,
+        color,
+        ...(leader && {
+          leader: { x: focus.x + leader.x * z, y: focus.y + leader.y * z },
+        }),
         alpha,
         left: x - half,
         right: x + half,

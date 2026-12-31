@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   cloudOpeningErrors,
+  cloudOpeningControlErrors,
   cloudWitnesses,
   type CloudOpening,
 } from "./cloud-net-proof.ts";
@@ -16,8 +17,8 @@ const wanted: NetExpectation = {
 };
 const opening: CloudOpening = {
   members: [
-    { id: "a", painted: true, exact: true, rounded: true },
-    { id: "b", painted: true, exact: true, rounded: true },
+    { id: "a", painted: true, symbol: true, exact: true, rounded: true },
+    { id: "b", painted: true, symbol: true, exact: true, rounded: true },
   ],
   lines: [
     {
@@ -29,10 +30,27 @@ const opening: CloudOpening = {
     },
   ],
 };
-test("cloud opening requires every actual painted identity, stable centre and stroke style", () => {
+test("dense cloud needs all actual painted identities, full symbol hits and stroke style", () => {
   assert.deepEqual(cloudOpeningErrors(wanted, opening), []);
+  const overlappingStar = {
+    ...opening,
+    members: [
+      opening.members[0],
+      { ...opening.members[1], symbol: false, exact: false, rounded: false },
+    ],
+  };
+  assert.deepEqual(cloudOpeningErrors(wanted, overlappingStar), []);
   for (const changed of [
     { ...opening, members: opening.members.slice(1) },
+    { ...opening, members: [...opening.members, opening.members[0]] },
+    {
+      ...opening,
+      members: [
+        { ...opening.members[0], painted: false, symbol: false },
+        opening.members[1],
+      ],
+    },
+    { ...opening, lines: [...opening.lines, opening.lines[0]] },
     {
       ...opening,
       members: opening.members.map((m) => ({ ...m, rounded: false })),
@@ -72,8 +90,52 @@ test("cloud details must be individually painted, complete and stably hit at a r
     pendingMembers: ["b"],
     pendingLines: ["a-b"],
   });
+  add(
+    { pose: "still ambiguous", members: [{ ...b, hit: false }], lines: [line] },
+    false,
+  );
+  assert.deepEqual(w.missing(), {
+    pendingMembers: ["b"],
+    pendingLines: ["a-b"],
+  });
+  add({ pose: "unlocated hit", members: [{ ...b, at: undefined }], lines: [] });
+  assert.deepEqual(w.missing(), {
+    pendingMembers: ["b"],
+    pendingLines: ["a-b"],
+  });
   add({ pose: "near Beta", members: [b], lines: [line] }, false);
   assert.deepEqual(w.missing(), { pendingMembers: [], pendingLines: ["a-b"] });
   add({ pose: "near line", members: [], lines: [line] });
   assert.deepEqual(w.missing(), { pendingMembers: [], pendingLines: [] });
+});
+
+test("a deferred dense opening line must be painted, unadvertised, and physically blocked by other actual identities", () => {
+  const line = {
+    id: "a-b",
+    painted: true,
+    hit: false,
+    hitBlockers: ["station:a", "station:b"],
+  };
+  const check = (
+    line: NetObservation["lines"][number],
+    controls: string[] = [],
+  ) =>
+    cloudOpeningControlErrors(wanted, controls, {
+      pose: "opening",
+      members: [],
+      lines: [line],
+    });
+  assert.deepEqual(check(line), []);
+  assert.deepEqual(check({ ...line, hit: true }, ["a-b"]), []);
+  assert.deepEqual(check(line, ["a-b"]), ["a-b"]);
+  for (const changed of [
+    { ...line, painted: false },
+    { ...line, hitBlockers: undefined },
+    { ...line, hitBlockers: [] },
+    { ...line, hitBlockers: ["no target"] },
+    { ...line, hitBlockers: ["unstable target"] },
+    { ...line, hitBlockers: ["station:foreign"] },
+    { ...line, hitBlockers: ["line:a-b"] },
+  ])
+    assert.deepEqual(check(changed), ["a-b"]);
 });
