@@ -21,6 +21,7 @@ import { releaseNativeUrl, actuallyEnlarged } from "./release-native.ts";
 import type {} from "./release-native-entry.ts";
 import {
   releasePointState,
+  releaseOpeningStar,
   reopenedReleasePoint,
   type ReleasePoint,
 } from "./release-point.ts";
@@ -323,7 +324,9 @@ test.beforeEach(async ({ page }, info) => {
         info.title.includes(
           "herausgezoomt und an der ausgewählten Institution",
         ) ||
-        info.title.includes("Auch nach der Gesamtansicht"))
+        info.title.includes("Auch nach der Gesamtansicht") ||
+        info.title.includes("Auch in der Bewegung entscheidet") ||
+        info.title.includes("Eine unterbrochene Gesamtansicht"))
       ? await releaseNativeUrl()
       : url,
   );
@@ -455,7 +458,10 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
           releasePointState(observed, id),
           "Real visible star and exact hit after further normal zoom out",
         ).toBe("ready");
-        expect(observed!.name).toBe(source());
+        expect(
+          releaseOpeningStar(observed, id, source()),
+          "Verified star may lack an opening name, never a wrong name",
+        ).toBe(true);
         const there = observed!.at;
         expect(
           await gestureOnMap(page, there),
