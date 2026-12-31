@@ -22,7 +22,7 @@ export function cloudStarRadius(id: string) {
   let n = 0;
   for (let i = 0; i < id.length; i++)
     n = Math.imul(n ^ id.charCodeAt(i), 0x45d9f3b);
-  return 3.8 + ((n >>> 0) % 101) / 42;
+  return 3.8 + ((n >>> 0) % 101) / 56;
 }
 
 type Glow = { id: string; at: Point; rx: number; ry: number };

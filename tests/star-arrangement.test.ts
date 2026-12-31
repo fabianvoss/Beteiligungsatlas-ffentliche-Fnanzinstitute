@@ -138,3 +138,34 @@ test("Sternwolken bilden runde Umrisse ohne waagerechtes oder senkrechtes Karomu
     );
   }
 });
+
+test("In der dichtesten Handyansicht bleiben auch die großen Gruppen aufgefächert", () => {
+  const group = (n: number, sort: Member["sort"], owner: boolean) =>
+    Array.from({ length: n }, (_, i) => one(sort + i, owner, sort, null));
+  const list = [
+    ...members.filter(({ owner }) => owner),
+    ...group(32, "Kreise", true),
+    ...group(126, "Städte", true),
+    ...group(50, "Sparkassen", true),
+    ...group(8, "Gesellschaften", false),
+    ...group(2, "Versicherer", false),
+    ...group(2, "Banken", false),
+    ...group(2, "Verbände", false),
+  ];
+  const plan = check(list, { ...screen, height: 545, foot: 0 }, measure);
+  const sectors = ["Kreise", "Städte", "Weitere Kommunen", "Sparkassen"];
+  let edge = -Infinity;
+  for (const sort of sectors) {
+    const cloud = plan.clouds.find((c) => c.above && c.sort === sort)!;
+    const stars = cloud.members.map((id) => plan.at.get(id)!);
+    const angles = stars.map(({ x, y }) => Math.atan2(x, -y));
+    assert.ok(Math.min(...angles) > edge, sort);
+    edge = Math.max(...angles);
+    assert.ok(
+      stars.every(
+        ({ y }) => stars.filter((p) => Math.abs(p.y - y) < 0.25).length < 8,
+      ),
+      sort + " bildet keine Sternreihen",
+    );
+  }
+});

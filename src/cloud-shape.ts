@@ -1,6 +1,9 @@
 import { overlaps, square, type Point, type Rect } from "./point.ts";
 
-type Cloud = Readonly<{ members: readonly string[] }>;
+type Cloud = Readonly<{
+  members: readonly string[];
+  heading: Readonly<{ at: Point }>;
+}>;
 type Cell = Point & { angle: number; reach: number; noise: number };
 
 function chance(seed: number) {
@@ -21,10 +24,11 @@ function cells(
   dir: number,
   rim: number,
   sweep: number,
+  inner: number,
+  step: number,
   blocked: readonly Rect[],
 ) {
   const available: Cell[] = [];
-  const step = 5;
   let index = 0;
   for (let y = 12; y <= depth; y += step)
     for (let x = -halfWidth; x <= halfWidth; x += step) {
@@ -32,13 +36,13 @@ function cells(
       const py = y + (chance(index + 137) - 0.5) * step;
       const point = { x: px, y: py * dir };
       const angle = Math.atan2(px, py);
-      const reach = (Math.abs(px) / halfWidth) ** 3.6 + (py / depth) ** 3.6;
+      const reach = (Math.abs(px) / halfWidth) ** 3.2 + (py / depth) ** 3.2;
       if (
         Math.abs(px) > halfWidth ||
         py < 12 ||
         py > depth ||
         Math.abs(angle) > sweep ||
-        Math.hypot(px, py) < 49 ||
+        Math.hypot(px, py) < inner ||
         reach > rim ||
         !clear(point, blocked)
       )
@@ -50,19 +54,28 @@ function cells(
 
 /** Farthest free point with a preference for the curved interior. Keep
  * the same guaranteed square around every star, including between sectors. */
-function scatter(pool: readonly Cell[], count: number, placed: Point[]) {
+function scatter(
+  pool: readonly Cell[],
+  count: number,
+  placed: Point[],
+  rayGap: number,
+  pitch = separation,
+) {
   const from = pool[0]?.angle ?? 0;
   const to = pool.at(-1)?.angle ?? from;
   const middle = (from + to) / 2;
   const half = Math.max(0.01, (to - from) / 2);
   const nearest = new Float64Array(pool.length).fill(Infinity);
   const separateFrom = (q: Point) => {
+    const angle = Math.atan2(q.x, Math.abs(q.y));
     for (let i = 0; i < pool.length; i++) {
       const dx = Math.abs(pool[i].x - q.x);
       const dy = Math.abs(pool[i].y - q.y);
       nearest[i] = Math.min(
         nearest[i],
-        Math.max(dx, dy) < separation ? 0 : dx * dx + dy * dy,
+        Math.max(dx, dy) < pitch || Math.abs(pool[i].angle - angle) < rayGap
+          ? 0
+          : dx * dx + dy * dy,
       );
     }
   };
@@ -89,6 +102,18 @@ function scatter(pool: readonly Cell[], count: number, placed: Point[]) {
   return selected;
 }
 
+/** Small groups under the focus read as knots near their caption. */
+function knotCells(pool: readonly Cell[], cloud: Cloud) {
+  const { x, y } = cloud.heading.at;
+  const target = { x, y: y - 20 };
+  const distance = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y);
+  const center = pool.reduce((best, p) =>
+    distance(p, target) < distance(best, target) ? p : best,
+  );
+  const radius = 10 + 6 * Math.sqrt(cloud.members.length);
+  return pool.filter((p) => distance(p, center) <= radius);
+}
+
 /** Fit one side around the measured symbols and captions. */
 export function shapeClouds(
   clouds: readonly Cloud[],
@@ -96,14 +121,16 @@ export function shapeClouds(
   depth: number,
   above: boolean,
   blocked: readonly Rect[],
+  fixed: readonly Point[],
 ): Map<string, Point> | undefined {
   const count = clouds.reduce((n, cloud) => n + cloud.members.length, 0);
   if (!count) return new Map();
   const sweep = width < 550 ? 1.54 : 1.4;
-  for (const [rim, lane, reach] of [
-    [1, 7, sweep],
-    [1, 3, 1.56],
-    [1.32, 0, 1.57],
+  const inner = width < 550 ? 53 : 72;
+  for (const [rim, lane, reach, rayGap] of [
+    [1, 7, sweep, 0.0025],
+    [1, 3, 1.56, 0.0015],
+    [1.32, 0, 1.57, 0.0008],
   ]) {
     const area = cells(
       width / 2 - 12,
@@ -111,10 +138,12 @@ export function shapeClouds(
       above ? -1 : 1,
       rim,
       reach,
+      inner,
+      5,
       blocked,
     );
     const result = new Map<string, Point>();
-    const placed: Point[] = [];
+    const placed = [...fixed];
     let used = 0;
     for (const cloud of clouds) {
       const start = Math.floor((area.length * used) / count);
@@ -129,11 +158,94 @@ export function shapeClouds(
           (end === area.length || (hi - p.angle) * radius >= lane)
         );
       });
-      const stars = scatter(pool, cloud.members.length, placed);
+      const knot =
+        !above && cloud.members.length <= 12 && pool.length
+          ? scatter(
+              knotCells(pool, cloud),
+              cloud.members.length,
+              placed,
+              rayGap,
+            )
+          : undefined;
+      const stars = knot ?? scatter(pool, cloud.members.length, placed, rayGap);
       if (!stars) break;
       placed.push(...stars);
       cloud.members.forEach((id, i) => result.set(id, stars[i]));
     }
     if (result.size === count) return result;
   }
+  // In a very dense sector, raw candidate area can overstate packing
+  // capacity. Pack the rounded side jointly, then divide its actual spare
+  // positions by angle so that a small sector cannot starve its neighbors.
+  const area = cells(
+    width / 2 - 12,
+    depth - 12,
+    above ? -1 : 1,
+    1.32,
+    1.57,
+    inner,
+    4,
+    blocked,
+  );
+  const stars = scatter(area, count, [...fixed], 0.0008, 7.2);
+  if (!stars) return;
+  stars.sort(
+    (a, b) => Math.atan2(a.x, Math.abs(a.y)) - Math.atan2(b.x, Math.abs(b.y)),
+  );
+  let offset = 0;
+  return new Map(
+    clouds.flatMap(({ members }) =>
+      members.map((id) => [id, stars[offset++]] as const),
+    ),
+  );
+}
+
+/** Put a caption beside its own stars, where it clears every painted mark.
+ * Existing captions are free positions and remain available if a group is tight. */
+export function cloudCaption(
+  stars: readonly Point[],
+  other: readonly Point[],
+  blocked: readonly Rect[],
+  half: number,
+  board: Rect,
+  original: Point,
+): Point {
+  const middle = stars.reduce(
+    ({ x, y }, p) => ({ x: x + p.x / stars.length, y: y + p.y / stars.length }),
+    { x: 0, y: 0 },
+  );
+  const radius = 7;
+  const distance = (point: Point, star: Point) =>
+    Math.hypot(
+      Math.max(0, Math.abs(point.x - star.x) - half),
+      Math.max(0, Math.abs(point.y - star.y) - radius),
+    );
+  let best = original;
+  let cost = Infinity;
+  for (let y = board.top + radius; y <= board.bottom - radius; y += 7)
+    for (let x = board.left + half; x <= board.right - half; x += 9) {
+      const point = { x, y };
+      const box = {
+        left: x - half,
+        right: x + half,
+        top: y - radius,
+        bottom: y + radius,
+      };
+      const fromMiddle = Math.hypot(x - middle.x, y - middle.y);
+      if (fromMiddle * 0.22 >= cost || blocked.some((b) => overlaps(box, b)))
+        continue;
+      if (
+        stars.some((star) => overlaps(box, square(star, 4))) ||
+        other.some((star) => overlaps(box, square(star, 4)))
+      )
+        continue;
+      const own = Math.min(...stars.map((star) => distance(point, star)));
+      const foreign = Math.min(...other.map((star) => distance(point, star)));
+      const score =
+        fromMiddle * 0.22 + own + Math.max(0, own + 8 - foreign) * 2;
+      if (score >= cost) continue;
+      best = point;
+      cost = score;
+    }
+  return best;
 }

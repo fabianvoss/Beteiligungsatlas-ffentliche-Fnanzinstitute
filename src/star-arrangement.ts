@@ -1,11 +1,11 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
 import { sorts, type Member, type Sort } from "./circle.ts";
-import { shapeClouds } from "./cloud-shape.ts";
+import { cloudCaption, shapeClouds } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
 import type { Point, Rect } from "./point.ts";
-import { halfSymbol } from "./sizes.ts";
+import { halfSymbol, wayPointRoom } from "./sizes.ts";
 
 export type Arrangement = Readonly<{
   at: ReadonlyMap<string, Point>;
@@ -295,27 +295,33 @@ export function arrange(
   put(up, -topFocus - up.height, true);
   put(down, bottomFocus, false);
   const fixed: Rect[] = [];
+  const fixedPoints: Point[] = [];
+  // The place giver keeps room around a tappable point while promising a
+  // full neighbor name. Its clearance is larger than the painted star.
+  const reach = wayPointRoom - padding;
   for (const item of all) {
     if (!shown.has(item.member.id)) continue;
     const point = at.get(item.member.id)!;
+    fixedPoints.push(point);
     fixed.push({
-      left: point.x - item.width / 2 + padding,
-      right: point.x + item.width / 2 - padding,
-      top: point.y - radius,
-      bottom: point.y + item.height - radius - 2 * padding,
+      left: point.x - item.width / 2 + padding - reach,
+      right: point.x + item.width / 2 - padding + reach,
+      top: point.y - radius - reach,
+      bottom: point.y + item.height - radius - 2 * padding + reach,
     });
   }
-  for (const {
-    heading: { text, at: point },
-  } of clouds) {
+  const captionBox = (text: string, point: Point) => {
     const half = measure.row({ text }) / 2 + 2;
-    fixed.push({
+    return {
       left: point.x - half,
       right: point.x + half,
       top: point.y - 7,
       bottom: point.y + 7,
-    });
-  }
+    };
+  };
+  const captions = clouds.map(({ heading }) =>
+    captionBox(heading.text, heading.at),
+  );
   for (const above of [true, false]) {
     const sideClouds = clouds
       .filter((cloud) => cloud.above === above)
@@ -325,7 +331,8 @@ export function arrange(
       screen.width,
       above ? top : height - top,
       above,
-      fixed,
+      [...fixed, ...captions],
+      fixedPoints.filter(({ y }) => y < 0 === above),
     );
     if (shape) for (const [id, point] of shape) at.set(id, point);
   }
@@ -362,6 +369,29 @@ export function arrange(
       // to move the opening. Use only a demonstrably free interval.
       if (low <= high) top = Math.max(low, Math.min(high, top));
     }
+  }
+  for (let i = 0; i < clouds.length; i++) {
+    const cloud = clouds[i];
+    const { heading } = cloud;
+    const half = measure.row({ text: heading.text }) / 2 + 2;
+    const board = {
+      left: -screen.width / 2 + 2,
+      right: screen.width / 2 - 2,
+      top: cloud.above ? 2 - top : bottomFocus,
+      bottom: cloud.above ? -topFocus : height - top - hintHeight - 2,
+    };
+    const point = cloudCaption(
+      cloud.members.map((id) => at.get(id)!),
+      clouds.flatMap((other) =>
+        other === cloud ? [] : other.members.map((id) => at.get(id)!),
+      ),
+      [...fixed, ...captions.filter((_, index) => index !== i)],
+      half,
+      board,
+      heading.at,
+    );
+    captions[i] = captionBox(heading.text, point);
+    clouds[i] = { ...cloud, heading: { ...heading, at: point } };
   }
   const opens = new Map<string, { sign: number; name: number }>();
   for (const a of all) {
