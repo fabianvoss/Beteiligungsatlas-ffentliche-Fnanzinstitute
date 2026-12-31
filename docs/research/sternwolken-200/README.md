@@ -26,3 +26,45 @@ Nur `src/touch.ts`: für dichte aktive Wolken ohne Weg und Punkte innerhalb des 
 Typecheck und 91/91 vorherige betroffene Tests grün. Neuer strikter synthetischer Differenztest über 123k+ tatsächliche ganzzahlige/halbe Pixel einschließlich Zellränder und Reihenfolge identisch; gesamte touch-Datei 22/22. Native vollständige Vergleichsprobe und ordinäre Regressionssuite noch erforderlich. Der alte Oracle wurde zusätzlich in den 1539-Nahzieltest eingebunden; alle alten Assertions bestehen weiter, keine Timeouts/Floors geändert.
 
 Keine Abnahme/Integration bis Native-Vergleich (gleicher Runner c36 vs Kandidat), alle 1539 aktuellen nativen IDs und schwachen 48 im eigenen Netz; canonical/visual gate und unabhängige Prüfung. Keine Datenveröffentlichung.
+
+## 31.12.2026 – isolierte Zusammenführung für #199 und #200
+
+`b27d7e7` enthält `c36c1487`, `db90efb` und `0ad5a0e`. Zwischen `db90efb` und `b27d7e7` ist der Produktionscode unverändert. Der Nachweis für 82 dichte Ansichten mit 12.715 gerätespezifischen Verbindungen gehört zu diesem Vorlauf. Für die spätere Fassung wurden gezielt Grenzfälle geprüft. Der Kamerafix `1c1fbbac` war kein Vorfahr. `ae314b0` übernimmt genau diesen Patch ohne die anderen Arbeiten aus #216. Bei gleichem Maßstab bleibt der Zoom erhalten, bei geändertem Maßstab wird zuerst normiert. Wer den Fix bereits übernommen hat, lässt diesen Schritt aus.
+
+`5be72bc` begrenzt die Abstandssuche in `src/touch.ts` auf bereits vergebene Tippstellen, die das Ergebnis beeinflussen können. Mehr als 14 px Abstand ändern weder den Abbruch bei mehr als 13 px noch die auf 12 px begrenzte halbe Breite nach Abzug von 2 px. Ein Stern mit Vorrang schließt eine unbeschriftete Linie am Prüfpunkt schon vor der vollständigen Suche aus. Beides gilt nur für Sternwolken ohne Weg. Der unabhängige Review beider Patches fand keinen Blocker. Kreis, Linienform, Zeichnung und Trefferpriorität blieben unverändert.
+
+### Lokale Abnahme
+
+- Aktiver Bestand unverändert. Build, Typprüfung und 652/652 Domänentests grün, darunter der neue Zellrandfall. 25/25 nominale Vergleiche der serialisierten Ruhebilder identisch. Der Vergleich nutzt keine Browserpixel.
+- Für den Browser je eine getrennte Kopie von `ae314b0` und `5be72bc` mit ausschließlich `data/` und `src/model.ts` aus `ec99cf9f`. Alle 47 Datenblobs des Manifests stimmen, Modellblob `83823ed2bf9e38889e9db4712506ecc5573d515e`. 2.197 Institutionen und 3.350 Beziehungen. Keine Übernahme der Prüfdaten in den Branch.
+- `focused-return.log` dokumentiert je 6/6 in Chromium Mobil und WebKit iPhone. Die Originalgruppe SVB/SVBW/SVN kehrt nach dem Höhenwechsel exakt wieder. Der Einzeltest wurde anschließend von `svbw-return.spec.ts` nach `tests/cloud-return.full.ts` verschoben und umbenannt. Die fünf Kontrollen je Projekt betreffen Tipp, Bildschirmgröße, Fokus und beide Rückwege. Die separate Rundungsabweichung Aach–Engen wurde hier nicht behoben.
+- `focused-before.log` und `focused-after.log` enthalten je 4/4 Fälle. SVB am Rechner und SVWL mobil in allen drei Ansichten ohne angeschnittene oder überlappende Aufschriften. Beim Öffnen liegen die ersten Aufschriften 69,8 bzw. 71,4 CSS-Pixel unter dem Kopf. Zwischen „15 Städte“ und „28 Zweckverbände“ liegen vertikal 28 Pixel. Beide Öffnungsbilder zusätzlich angesehen. Der Tipp auf Ittlingen wählt die Gemeinde, „Zurück“ wieder SVBW. Der DOM-Test `elementFromPoint` meldet am Stern in beiden Läufen `exact:false`. Maßgeblich für den tatsächlichen Tipp ist `drawn.hit` in `network.tsx`, vor dem Rückgriff auf den DOM-Knopf.
+- `focused-targeted.log` dokumentiert 8/8 weitere Fälle. In Mobil und iPhone lagen alle 514 Mittelpunkte im Bild und trafen exakt, 513 Einzelstriche waren gezeichnet. Weisweil und Ittlingen wurden in der Nähe über die Kartenkamera geprüft, der tatsächliche Tipp öffnete jeweils die richtige Beziehung. Die beiden kleinen Zweckverbände trugen Namen. Am Rechner bestanden die beiden VBG-Fälle zum Wechsel der Ansicht sowie zur Erhaltung des Ausschnitts nach Verschieben und Zoomen.
+
+### SVBW auf dem Handy
+
+Playwright 1.66.1, Chromium, 393 × 663, echte Touch-Eingaben auf der gebauten `dist/index.html`. Je ein Lauf mit einem Worker, Zeit bis zur Ruhe in ms einschließlich Bedienung und Übergang. Der Vorlauf überschnitt sich teilweise mit den Domänentests. Die Messung belegt keinen isolierten Geschwindigkeitsgewinn auf Hardware.
+
+| Vorgang                           |     ae314b0 |     5be72bc |
+| --------------------------------- | ----------: | ----------: |
+| Erste Auswahl aus der Gesamtkarte |        1851 |        1952 |
+| Auswahl nach SVWL, zweimal        | 1792 / 1711 | 1422 / 1426 |
+| 75 px schieben und zurück         |   679 / 674 |   594 / 584 |
+| Fünf Schritte heran               |        1929 |        1690 |
+| Fünf Schritte zurück              |        1858 |        1678 |
+| Ittlingen antippen und zurück     | 1243 / 1691 | 1264 / 1373 |
+
+Die größte Bildpause bei der ersten Auswahl beträgt 1450 ms, beim Schieben 67 ms und beim Zurückzoomen 100 ms. Die flüssige Bedienung bleibt offen. Für die weitere Arbeit zuerst den langen ersten Aufbau getrennt vom Suchen der Tippstellen messen. Auf einem physischen Telefon wurde nicht gemessen.
+
+### Nachstellen
+
+In der isolierten Prüfkopie die Konfigurationen und Tests dieses Nachweisstands verwenden. `stock.ts` prüft den Graphen. Nach `node build.ts` jeweils aus der Projektwurzel ausführen.
+
+```sh
+d=docs/research/sternwolken-200
+pnpm exec playwright test -c "$d/focused.config.ts" --reporter=list > /tmp/tempo.log
+node "$d/focused-proof.mjs" /tmp/tempo.log
+WEBKIT=1 pnpm exec playwright test -c "$d/targeted.config.ts" --reporter=list
+```
+
+Der zweite Satz enthält die beiden separat protokollierten Rückkehrfälle. Der übrige Lauf steht in `focused-targeted.log`. Die 12.715 früheren Nachweise wurden nicht neu ausgeführt. Die Freigabe mit #159, der Kartenvergleich in CI und die Abnahme auf dem endgültigen Datenstand bleiben offen.

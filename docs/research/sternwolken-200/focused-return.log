@@ -1,0 +1,23 @@
+
+Running 12 tests using 1 worker
+
+(node:4670) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓   1 [Mobil] › tests/movement.spec.ts:26:1 › Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt (6.2s)
+  ✓   2 [Mobil] › tests/phone.spec.ts:76:1 › Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm (6.1s)
+  ✓   3 [Mobil] › tests/svbw-return.spec.ts:23:1 › Zurück: direct, Bewegung false, 2: svb,svbw,svn (11.9s)
+  ✓   4 [Mobil] › tests/views.spec.ts:411:1 › Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam (6.4s)
+  ✓   5 [Mobil] › tests/way.spec.ts:165:1 › Zurück führt zum unveränderten Netz (7.1s)
+  ✓   6 [Mobil] › tests/way.spec.ts:178:1 › Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg (7.7s)
+(node:5001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓   7 [iPhone] › tests/movement.spec.ts:26:1 › Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dabei verschiebt (9.5s)
+  ✓   8 [iPhone] › tests/phone.spec.ts:76:1 › Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm (8.7s)
+  ✓   9 [iPhone] › tests/svbw-return.spec.ts:23:1 › Zurück: direct, Bewegung false, 2: svb,svbw,svn (13.2s)
+  ✓  10 [iPhone] › tests/views.spec.ts:411:1 › Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam (6.0s)
+  ✓  11 [iPhone] › tests/way.spec.ts:165:1 › Zurück führt zum unveränderten Netz (6.8s)
+  ✓  12 [iPhone] › tests/way.spec.ts:178:1 › Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg (9.7s)
+
+  12 passed (1.7m)

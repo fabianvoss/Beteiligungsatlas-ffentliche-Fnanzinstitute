@@ -65,9 +65,13 @@ Anteile stehen ab dem Vierfachen der Gesamtansicht auf höchstens zehn Linien na
 
 Um die Auswahl stehen ihre Nachbarn auf einem geteilten Kreis, Eigentümer oben, Beteiligungen unten. Beide Hälften haben für jede Art der Institution einen Abschnitt, darin geht es nach Anteil und Name. Die Reihenfolge hängt nur von diesen Angaben ab. Neue Daten an anderer Stelle ändern sie also nicht. Bei vielen Nachbarn hat der Kreis mehrere Reihen. Das gilt in „Unmittelbar“, „Einfluss“ und „Vermögen“ gleich.
 
-Der Anteil steht unter dem Namen des Nachbarn, sonst auf der Linie. Reicht der Platz nicht, bekommen die höchsten Anteile zuerst ihren Namen. Herangehen zeigt die übrigen, ein Hinweis unter dem Netz sagt das und nennt das Profil. Jede Linie lässt sich auch ohne sichtbare Zahl öffnen und nennt Vorleseprogrammen ihren Wert.
+Reicht der Platz auf dem Kreis auch mit mehreren Reihen nicht aus, ordnet die Karte dichte Gruppen als Sternwolken an. Oben bleiben die Eigentümer, unten die Beteiligungen. Eine Aufschrift nennt Art und Anzahl der Institutionen einer Gruppe. Jeder Stern ist direkt anwählbar. Ein Tipp macht ihn zur neuen Auswahl. „Zurück“ führt zum vorherigen Ausschnitt.
 
-Namen stehen neben, über oder unter ihrem Symbol, wo Platz ist. Kein Name ragt aus dem Bild, keine Linie läuft durch einen Namen oder eine Zahl. `tests/all-nets.spec.ts` prüft das für jede Institution in allen Ansichten bei Handy- und Laptopgröße.
+Jede Verbindung bleibt als eigene gerade Linie sichtbar. Liegen mehrere Linien dicht beieinander, hilft es, die Stelle heranzuholen und in die Bildmitte zu schieben. So lassen sich die einzelnen Linien öffnen. Dabei werden aus den Sternen Zeichen und die Namen und belegten Anteile lesbar. Das braucht je nach Stelle unterschiedliche Ausschnitte. Auswahl und Wegziel haben Vorrang, danach möglichst die wesentlichen Anteile ab 5 %.
+
+Der Anteil steht unter dem Namen des Nachbarn, sonst auf der Linie. Reicht der Platz nicht, bekommen die höchsten Anteile zuerst ihren Namen. Herangehen zeigt die übrigen, ein Hinweis unter dem Netz sagt das und nennt das Profil. Mit genügend Platz lässt sich jede Linie auch ohne sichtbare Zahl öffnen und nennt Vorleseprogrammen ihren Wert.
+
+Namen stehen neben, über oder unter ihrem Symbol, wo Platz ist. Kein Name ragt aus dem Bild, keine Linie läuft durch einen Namen oder eine Zahl. `tests/all-nets.spec.ts` enthält dafür Prüfungen für Handy und Laptop.
 
 ### Umgebung
 
