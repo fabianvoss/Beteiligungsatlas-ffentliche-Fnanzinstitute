@@ -1873,6 +1873,7 @@ async function open({ width, height, count }: Survey) {
       const slipped: string[] = [];
       const rawSlipped: string[] = [];
       const qualified: AnchorQualification[] = [];
+      const diagnostics: unknown[] = [];
       const actualHit = (p: Point) => {
         const h = picture.hit(p);
         return h && "institution" in h ? h.institution : undefined;
@@ -1948,6 +1949,8 @@ async function open({ width, height, count }: Survey) {
         const { on, paint, identity } = openAt(beside);
         const before = gap(star(beside), on);
         const other = actualHit(on);
+        const trace = { intended: beside, name: short.get(beside), on, center: star(beside), other, focus, camera: picture.place(), before, initial: anchorFrame(beside, on, paint), frames: [] as unknown[], alternate: undefined as unknown };
+        diagnostics.push(trace);
         const interpreted: AnchorWitness | undefined =
           other && other !== beside
             ? {
@@ -1960,10 +1963,9 @@ async function open({ width, height, count }: Survey) {
         let away = 0;
         for (let i = 1; i <= 8; i++) {
           const act = () => rest(() => picture.move(1.25, on));
-          if (interpreted && other) {
-            const actualPaint = watchNet(below, above, sprites, act);
-            interpreted.frames.push(anchorFrame(other, on, actualPaint));
-          } else act();
+          const actualPaint = watchNet(below, above, sprites, act);
+          trace.frames.push({ ...anchorFrame(beside, on, actualPaint), at: star(beside), camera: picture.place(), focus, anchorPoint: on, other: other ? anchorFrame(other,on,actualPaint):undefined });
+          if (interpreted && other) interpreted.frames.push(anchorFrame(other, on, actualPaint));
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
@@ -1972,6 +1974,16 @@ async function open({ width, height, count }: Survey) {
         count++;
         if (away <= before + 8) continue;
         rawSlipped.push(short.get(beside)!);
+        const actualAgain = openAt(beside);
+        const exactAt = star(beside);
+        const alternate = { replayed: same(identity, actualAgain.identity), initial: anchorFrame(beside, exactAt, actualAgain.paint), at: exactAt, frames: [] as unknown[], released: false };
+        trace.alternate = alternate;
+        focus = id;
+        for (let i=1;i<=8;i++) {
+          const paint = watchNet(below,above,sprites,()=>rest(()=>picture.move(1.25,exactAt)));
+          alternate.frames.push({...anchorFrame(beside,exactAt,paint), at:star(beside), camera:picture.place(), focus });
+        }
+        alternate.released = !focus;
         if (interpreted) {
           interpreted.released = true;
           // The old point opened a different actual institution. Reopen
@@ -2007,7 +2019,7 @@ async function open({ width, height, count }: Survey) {
         slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped, rawSlipped, qualified };
+      return { count, slipped, rawSlipped, qualified, diagnostics };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,

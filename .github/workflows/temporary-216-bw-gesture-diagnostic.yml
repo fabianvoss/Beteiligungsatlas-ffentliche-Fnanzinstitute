@@ -1,0 +1,143 @@
+# Temporary integrated native proof for #199: never merge or publish.
+name: Atlas 216 BW exact gesture diagnostic
+on:
+  push:
+    branches: [dot/216-bw-gesture-diagnostic-proof]
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/dot/216-bw-gesture-diagnostic-proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - stock: candidate
+            project: Desktop
+    env:
+      CHECKPOINT: b056202c565f11ebb4eb874c3788c46fcf301256
+      TREE: fb7297b807c2f8863d2db09acb0cd0daa461b2b8
+      STOCK: ${{ matrix.stock }}
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check-playwright-image.ts
+      - name: Exact stock and integrated native observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas216-bw-gesture-diagnostic-evidence"
+          mkdir -p "$out"
+          exec > >(tee -a "$out/setup.log") 2>&1
+          test "$(git rev-parse HEAD^)" = "$CHECKPOINT"
+          test "$(git rev-parse "$CHECKPOINT^{tree}")" = "$TREE"
+          test "$(git diff --name-only "$CHECKPOINT" HEAD | tr '\n' ' ')" = ".github/workflows/temporary-216-bw-gesture-diagnostic.yml tests/all-nets.tsx tests/representative.spec.ts "
+          test "$(git hash-object src/model.ts)" = 70a25b17225b9e24a0925f90c96aa8a6a5228bd8
+
+          DATA_REF="$CHECKPOINT"
+          expected=692cb52ef0108178ea53cdcefff10ff02bfac57456b754fb9256af2291be4198
+          counts=2099/3138
+          model=70a25b17225b9e24a0925f90c96aa8a6a5228bd8
+          test "$(git rev-parse "$DATA_REF:data")" = d5c98fcc942ffadb3be43749efa143d15cfc7c5d
+          verify() {
+            git diff --exit-code "$DATA_REF" -- data src docs package.json pnpm-lock.yaml playwright.config.ts build.ts
+            test -z "$(git ls-files --others --exclude-standard -- data src tests)"
+            test "$(git hash-object src/model.ts)" = "$model"
+            local actual
+            actual="$(node --input-type=module -e 'import {atlas} from "./src/model.ts";import {createHash} from "node:crypto";console.log(atlas.graph.institutions.length+"/"+atlas.graph.relationships.length+" "+createHash("sha256").update(JSON.stringify(atlas.graph,(_,v)=>typeof v==="bigint"?v+"n":v)).digest("hex"))')"
+            echo "GRAPH $STOCK $actual"
+            test "$actual" = "$counts $expected"
+          }
+          echo "CHECKPOINT=$CHECKPOINT DATA_REF=$DATA_REF DATA_TREE=$(git rev-parse "$DATA_REF:data") MODEL=$model"
+          verify
+          pnpm build
+          test -s dist/index.html
+          sha256sum dist/index.html > "$out/dist.sha256"
+
+          # Exact named native observations across three actual projects.
+          test "$STOCK" = candidate
+          export ATLAS_EXPECT_STOCK="$expected"
+          if test "$PROJECT" = iPhone; then export WEBKIT=1; fi
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$out/results.json"
+          export ATLAS_REPRESENTATIVE_MANIFEST_OUT="$out/representative.json"
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const stock = process.env.STOCK, project = process.env.PROJECT;
+          assert.equal(stock,"candidate");
+          assert.ok(["Desktop","Mobil","iPhone"].includes(project));
+          const titles = ["Wiederöffnung echter Treffer bei Schritt 1.05", "Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort"];
+          writeFileSync(out + "/expected-titles.json", JSON.stringify(titles, null, 2));
+          const escape = s => [...s].map(c => "\\^$.*+?()[]{}|".includes(c) ? "\\" + c : c).join("");
+          writeFileSync(out + "/grep", "(" + titles.map(escape).join("|") + ")$");
+          console.log("EXPECTED_NATIVE", JSON.stringify({stock,project,titles}));
+          JS
+          pattern="$(cat "$out/grep")"
+          set +e
+          pnpm exec playwright test tests/representative.spec.ts --project="$PROJECT" --grep "$pattern" --workers=1 --retries=0 --reporter=list,json --output="$out/test-results" 2>&1 | tee "$out/browser.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          export BROWSER_EXIT="$status"
+          echo "BROWSER_EXIT=$status"
+          sha256sum -c "$out/dist.sha256"
+          verify
+
+          # No absent/extra/duplicate title, skip, retry, or interrupted case
+          # can masquerade as an executed success. Always retain any failures.
+          node --input-type=module - "$out" <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const out = process.argv[2];
+          const report = JSON.parse(readFileSync(out + "/results.json", "utf8"));
+          const titles = JSON.parse(readFileSync(out + "/expected-titles.json", "utf8"));
+          const expected = titles.map(title => process.env.PROJECT + " " + title).sort();
+          const seen = [];
+          function visit(suite, parents = []) {
+            const group = [...parents, ...(suite.file && suite.title === suite.file ? [] : [suite.title])].filter(Boolean);
+            for (const spec of suite.specs ?? []) for (const test of spec.tests) {
+              seen.push({
+                title: test.projectName + " " + [...group.filter(x => !x.endsWith(".spec.ts")), spec.title].join(" "),
+                expectedStatus: test.expectedStatus,
+                status: test.status,
+                attempts: test.results.map(result => ({
+                  retry: result.retry, status: result.status, duration: result.duration,
+                  error: result.error, attachments: result.attachments?.map(a => a.name),
+                })),
+              });
+            }
+            for (const nested of suite.suites ?? []) visit(nested, group);
+          }
+          for (const suite of report.suites ?? []) visit(suite);
+          writeFileSync(out + "/coverage.json", JSON.stringify({ expected, seen, errors: report.errors }, null, 2));
+          console.log("NATIVE_COVERAGE", JSON.stringify(seen.map(({title, attempts}) => ({title, attempts:attempts.map(({retry,status,duration}) => ({retry,status,duration}))}))));
+          assert.deepEqual(seen.map(test => test.title).sort(), expected, "Exact native titles/project count");
+          assert.equal(report.errors?.length ?? 0, 0, "Runner errors");
+          for (const test of seen) {
+            assert.equal(test.expectedStatus, "passed", test.title);
+            assert.equal(test.attempts.length, 1, test.title);
+            assert.equal(test.attempts[0].retry, 0, test.title);
+            assert.ok(["passed","failed","timedOut"].includes(test.attempts[0].status), test.title + ": not executed");
+            if (process.env.BROWSER_EXIT === "0") assert.equal(test.attempts[0].status, "passed", test.title);
+          }
+          JS
+          test "$status" = 0
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: atlas216-bw-gesture-diagnostic-${{ matrix.stock }}-${{ matrix.project }}
+          path: ${{ runner.temp }}/atlas216-bw-gesture-diagnostic-evidence/
+          if-no-files-found: warn
