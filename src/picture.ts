@@ -53,7 +53,7 @@ import { Nets, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
 import { symbolSizes } from "./sizes.ts";
 import {
-  cloudRelationFigures,
+  completeCloudFrame,
   hintAt,
   hit,
   sceneOf,
@@ -893,16 +893,9 @@ export class Picture {
     // finishes fading names. Reuse only its completely identical immutable
     // geometry and exact finished marker/scene identity; never a moved frame.
     if (view.restingCloud && active?.clouds) {
-      const completed = this.cloudFrame.complete(frame, (base) => {
-        const markers = cloudRelationFigures(base, this.text);
-        return markers.length
-          ? {
-              ...base,
-              figures: [...base.figures, ...markers],
-              names: [...base.names, ...markers],
-            }
-          : base;
-      });
+      const completed = this.cloudFrame.complete(frame, (base) =>
+        completeCloudFrame(base, this.text),
+      );
       return { frame: completed, memory: placed.memory };
     }
     this.cloudFrame.clear();

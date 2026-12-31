@@ -276,6 +276,81 @@ export function hintAt(
   };
 }
 
+type TapSearch = Open & { part: { start: number; end: number } };
+type ProbeContext = {
+  memo: CloudTapProbes<Tappable>;
+  added: Frame["figures"];
+};
+// Only variants constructed from the same immutable base below can use these
+// results. A new picture, even with numerically similar coordinates, cannot.
+const cloudProbeFrames = new WeakMap<Tappable, ProbeContext>();
+const passes = [
+  [26, 13],
+  [151, 4],
+] as const;
+const samplesIn = passes.reduce((total, [steps]) => total + steps, 0);
+type Samples = {
+  from: Point;
+  to: Point;
+  own: boolean;
+  start: number;
+  end: number;
+  values: Uint8Array;
+};
+
+/** The exact same bare-line sample lattice is visited for each proposed
+ * cloud marker. Remember only whether the original oracle opened that very
+ * line at that very position. The changing tap-place distances and priority
+ * order are never remembered. A marker can change the oracle only where its
+ * actual inclusive hit rectangle contains that position. */
+export class CloudTapProbes<T extends Tappable> {
+  private searches = new Map<Line, Samples>();
+  readonly base: T;
+  constructor(base: T) {
+    this.base = base;
+    if (!chosen(base)?.clouds || chosen(base)?.way)
+      throw Error("Sternwolken-Tippstellen benötigen dieselbe Wolke");
+    cloudProbeFrames.set(base, { memo: this, added: [] });
+  }
+  /** This is the only registration path: append real figures to the identical
+   * base. Do not register an arbitrary caller-supplied frame. */
+  variant(added: Frame["figures"]): T {
+    const names = (this.base as Tappable & { names?: Frame["names"] }).names;
+    const snapshot = [...added];
+    const frame = {
+      ...this.base,
+      figures: [...this.base.figures, ...snapshot],
+      ...(names && { names: [...names, ...snapshot] }),
+    };
+    cloudProbeFrames.set(frame, { memo: this, added: snapshot });
+    return frame;
+  }
+  for({ line, from, to, own, part }: TapSearch) {
+    const old = this.searches.get(line);
+    if (
+      old &&
+      old.from === from &&
+      old.to === to &&
+      old.own === own &&
+      Object.is(old.start, part.start) &&
+      Object.is(old.end, part.end)
+    )
+      return old.values;
+    // A duplicate line object with another actual lane/interval is not
+    // the same search. Its prior samples cannot be used.
+    const values = new Uint8Array(samplesIn);
+    this.searches.set(line, {
+      from,
+      to,
+      own,
+      start: part.start,
+      end: part.end,
+      values,
+    });
+    return values;
+  }
+}
+
 // A finished Frame is immutable. A cloud marker inspection and the later
 // resting overlay may ask for the very same frame; reuse the exact measured
 // targets when no actual marker changed its geometry. Ordinary paths remain
@@ -283,8 +358,16 @@ export function hintAt(
 const cloudScenes = new WeakMap<Tappable, Scene>();
 /** What lies over the picture, once it has come to rest. */
 export function sceneOf(frame: Tappable): Scene {
+  return scene(frame, true);
+}
+/** The unchanged complete reference, without scene or sample caching. */
+export function sceneReference(frame: Tappable): Scene {
+  return scene(frame, false);
+}
+function scene(frame: Tappable, reuse: boolean): Scene {
+  const probes = reuse ? cloudProbeFrames.get(frame) : undefined;
   const cloud = !!chosen(frame)?.clouds;
-  const cached = cloud && cloudScenes.get(frame);
+  const cached = reuse && cloud && cloudScenes.get(frame);
   if (cached) return cached;
   const { items, symbols, labels, figures, open, camera, screen } = frame;
   const { width, height } = screen;
@@ -356,7 +439,9 @@ export function sceneOf(frame: Tappable): Scene {
         Number(b.own) - Number(a.own) || byLength(a.part.length, b.part.length),
     )
     .flatMap((o) => {
-      const at = o.cloud ? cloudTapping(frame, o, set) : tapping(frame, o, set);
+      const at = o.cloud
+        ? cloudTapping(frame, o, set)
+        : tapping(frame, o, set, probes);
       // Where others lie this close, there is room once one comes closer.
       if (!at || (!(active && o.own) && set.distance(at) < 3)) return [];
       set.push(at);
@@ -400,7 +485,7 @@ export function sceneOf(frame: Tappable): Scene {
     away: frame.away,
     foot: screen.foot,
   };
-  if (cloud) cloudScenes.set(frame, scene);
+  if (cloud && reuse) cloudScenes.set(frame, scene);
   return scene;
 }
 
@@ -410,6 +495,34 @@ export function sceneOf(frame: Tappable): Scene {
 export function cloudRelationFigures(
   frame: Tappable,
   measure: Measure,
+): Frame["figures"] {
+  const active = chosen(frame);
+  return relationFigures(
+    frame,
+    measure,
+    active?.clouds && !active.way ? new CloudTapProbes(frame) : undefined,
+  );
+}
+/** Compare the whole marker allocator to its uncached exact scene oracle. */
+export function cloudRelationFiguresReference(
+  frame: Tappable,
+  measure: Measure,
+) {
+  return relationFigures(frame, measure);
+}
+/** The actual final frame and each proposal share only exact eligible sample
+ * results, not any geometry or previous chosen tap target. */
+export function completeCloudFrame(frame: Frame, measure: Measure): Frame {
+  const active = chosen(frame);
+  if (!active?.clouds || active.way) return frame;
+  const probes = new CloudTapProbes(frame);
+  const added = relationFigures(frame, measure, probes);
+  return added.length ? probes.variant(added) : frame;
+}
+function relationFigures(
+  frame: Tappable,
+  measure: Measure,
+  probes?: CloudTapProbes<Tappable>,
 ): Frame["figures"] {
   if (!chosen(frame)?.clouds || frame.morph < 0.99) return [];
   const candidates = frame.open.flatMap((o) => {
@@ -427,7 +540,7 @@ export function cloudRelationFigures(
     ];
   });
   if (!candidates.length) return [];
-  const targets = sceneOf(frame).lines;
+  const targets = (probes ? sceneOf(frame) : sceneReference(frame)).lines;
   const given = new Set(targets.map((t) => t.line));
   const requests = candidates.filter((r) => !given.has(r.line));
   if (!requests.length) return [];
@@ -450,8 +563,15 @@ export function cloudRelationFigures(
     if (known) return allowWeakBackground ? known.weak : known.strict;
     let strict = true,
       weak = true;
-    const next = { ...frame, figures: [...frame.figures, ...figures] };
-    const after = new Map(sceneOf(next).lines.map((t) => [t.line, t]));
+    const next = probes
+      ? probes.variant(figures)
+      : { ...frame, figures: [...frame.figures, ...figures] };
+    const after = new Map(
+      (probes ? sceneOf(next) : sceneReference(next)).lines.map((t) => [
+        t.line,
+        t,
+      ]),
+    );
     for (const old of protectedTargets) {
       const changed = after.get(old.target.line);
       if (!changed) {
@@ -659,35 +779,55 @@ function inside({ from, to }: Open, { width, height }: Screen) {
 /** Where a tap opens this line and nothing else, clear of the places set. */
 function tapping(
   frame: Tappable,
-  { line, from, to, part }: Open & { part: { start: number; end: number } },
+  search: TapSearch,
   set: ReturnType<typeof tapPlaces>,
+  probes?: ProbeContext,
 ) {
-  const { start, end } = part;
+  const {
+    line,
+    from,
+    to,
+    part: { start, end },
+  } = search;
   if (start > end) return;
   let best = 0;
   let found: Point | undefined;
+  const values = probes?.memo.for(search);
+  let offset = 0;
   // From its middle outward to both ends, and closer still where many lines
-  // run side by side.
-  for (const [steps, enough] of [
-    [26, 13],
-    [151, 4],
-  ])
+  // run side by side. Keep the original iteration and distance rules.
+  for (const [steps, enough] of passes) {
     for (let i = 0; i < steps && best <= enough; i++) {
       const way = 0.5 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / steps;
       const t = mix(start, end, way);
       const p = { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t) };
       const room = set.distance(p);
       if (room <= best) continue;
-      const candidates = candidatesAt(frame, p);
-      // A bare line has neither a row nor a figure. In a cloud without
-      // a way any institution within reach already rules out that line.
-      // No need to decide which of many overlapping stars would win.
-      if (candidates !== frame && coveredByStar(candidates, p)) continue;
-      const opened = hitReference(candidates, p);
-      if (opened && "line" in opened && opened.line === line)
-        [best, found] = [room, p];
+      let opened: boolean;
+      if (values && probes && !probes.added.some((f) => holds(f, p))) {
+        const index = offset + i,
+          previous = values[index];
+        if (previous) opened = previous === 2;
+        else {
+          opened = opensBareLine(probes.memo.base, line, p);
+          values[index] = opened ? 2 : 1;
+        }
+      } else opened = opensBareLine(frame, line, p);
+      if (opened) [best, found] = [room, p];
     }
+    offset += steps;
+  }
   return found;
+}
+
+function opensBareLine(frame: Tappable, line: Line, p: Point) {
+  const candidates = candidatesAt(frame, p);
+  // A bare line has neither a row nor a figure. In a cloud without
+  // a way any institution within reach already rules out that line.
+  // No need to decide which of many overlapping stars would win.
+  if (candidates !== frame && coveredByStar(candidates, p)) return false;
+  const opened = hitReference(candidates, p);
+  return !!opened && "line" in opened && opened.line === line;
 }
 
 function coveredByStar(frame: Tappable, p: Point) {
