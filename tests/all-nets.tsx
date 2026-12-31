@@ -320,50 +320,77 @@ async function open({ width, height, count }: Survey) {
       // measured anew. Only pending identities get further gestures. The
       // finite budget cannot make an unobserved detail pass.
       const pan = (point: Point) => {
+        // A drag from one side of the viewport to the other is a genuine
+        // gesture; clamp both endpoints inside its usable part.
         const dx = Math.max(
-          12 - middle.x,
-          Math.min(middle.x - 12, middle.x - point.x),
+          24 - width,
+          Math.min(width - 24, middle.x - point.x),
         );
         const dy = Math.max(
-          12 - middle.y,
-          Math.min(middle.y - 12, middle.y - point.y),
+          24 - height + foot,
+          Math.min(height - foot - 24, middle.y - point.y),
         );
-        picture.move(1, middle, { x: middle.x + dx, y: middle.y + dy });
+        picture.move(
+          1,
+          { x: middle.x - dx / 2, y: middle.y - dy / 2 },
+          { x: middle.x + dx / 2, y: middle.y + dy / 2 },
+        );
       };
       const targets = () => {
         const pending = coverage();
         return [
           ...pending.pendingMembers.map((id) => ({
             key: "station:" + id,
-            point: picture.look(id),
+            point: () => picture.look(id),
           })),
-          ...pending.pendingLines.map((id) => {
-            const placed = scene.lines.find((l) => l.own && l.line.id === id);
-            const line = own.find((l) => l.id === id)!;
-            const from = picture.look(line.source),
-              to = picture.look(line.target);
+          ...pending.pendingLines.map((lineId) => {
+            const line = own.find((l) => l.id === lineId)!;
             return {
-              key: "line:" + id,
-              point: placed
-                ? center(placed.box)
-                : from && to
-                  ? { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
-                  : undefined,
+              key: "line:" + lineId,
+              point: () => {
+                // The exact quote belongs to the neighbor's label. Centering
+                // the line midpoint may leave that label outside the picture.
+                if (line.value)
+                  return picture.look(
+                    line.source === id ? line.target : line.source,
+                  );
+                const placed = scene.lines.find(
+                  (l) => l.own && l.line.id === lineId,
+                );
+                const from = picture.look(line.source),
+                  to = picture.look(line.target);
+                return placed
+                  ? center(placed.box)
+                  : from && to
+                    ? { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+                    : undefined;
+              },
             };
           }),
         ];
       };
-      for (const factor of [1, 1.5]) {
+      for (const factor of [1, 1.5, 1.5]) {
         if (complete()) break;
         if (factor !== 1)
           take(`zoom ${factor}`, () => picture.move(factor, middle));
         const visited = new Set<string>();
-        // Bounded per risk net, not an exhaustive camera grid or full corpus.
-        for (let i = 0; i < 16 && !complete(); i++) {
-          const next = targets().find((t) => t.point && !visited.has(t.key));
-          if (!next?.point) break;
-          visited.add(next.key);
-          take(`pan ${next.key}`, () => pan(next.point!));
+        let moves = 0;
+        // A bounded pass over pending details, not a camera grid. Re-read
+        // the actual position after every drag; a single drag from a distant
+        // neighbor may not have reached the intended institution at all.
+        for (const target of targets()) {
+          if (visited.has(target.key)) continue;
+          visited.add(target.key);
+          for (let i = 0; i < 4 && moves < 12 && !complete(); i++) {
+            if (!targets().some((t) => t.key === target.key)) break;
+            const point = target.point();
+            if (!point || gap(point, middle) < 2) break;
+            take(`pan ${target.key}`, () => pan(point));
+            moves++;
+            const reached = target.point();
+            if (!reached || gap(point, reached) < 1) break;
+          }
+          if (moves >= 12 || complete()) break;
         }
       }
       return {

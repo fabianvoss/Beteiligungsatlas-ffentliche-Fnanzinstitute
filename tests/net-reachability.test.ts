@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { reachability, type NetObservation } from "./net-reachability.ts";
+import {
+  compoundShortage,
+  reachability,
+  type NetObservation,
+} from "./net-reachability.ts";
 
 const expected = {
   members: [
@@ -124,4 +128,15 @@ test("Abgekürzter Name, Stern, falscher Treffer und falsche oder bloß behaupte
       "a-b",
     ]);
   }
+});
+
+// The current own-net allocator places a name and all of its relationship rows
+// as one block. A hypothetical slot for the bare name is not that block.
+test("Platzmangel braucht Hindernisse an allen tatsächlichen Blockpositionen", () => {
+  assert.equal(
+    compoundShortage([{ by: ["neighbor"] }, { by: ["edge"] }]),
+    true,
+  );
+  assert.equal(compoundShortage([{ by: ["neighbor"] }, { by: [] }]), false);
+  assert.equal(compoundShortage([]), false);
 });

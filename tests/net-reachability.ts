@@ -25,6 +25,11 @@ export type NetObservation = {
   }[];
 };
 
+/** All actual permitted positions for a compound name and its rows are blocked. */
+export const compoundShortage = (
+  positions: readonly { by: readonly string[] }[],
+) => positions.length > 0 && positions.every(({ by }) => by.length > 0);
+
 /** Each exact detail has to be present in at least one real picture. */
 export function reachability(
   expected: NetExpectation,

@@ -3,15 +3,13 @@
 import { spots } from "../src/closeup.ts";
 import type { Frame } from "../src/frame.ts";
 import { Lettering, nameWidth } from "../src/lettering.ts";
-import { figureText, figureWidth, rowsOf, type Line } from "../src/lines.ts";
+import { figureText, rowsOf, type Line } from "../src/lines.ts";
 import { hyphenated } from "../src/model.ts";
 import type { Picture, Scene } from "../src/picture.ts";
-import { crosses, gap, overlaps, square, type Rect } from "../src/point.ts";
+import { gap, overlaps, square, type Rect } from "../src/point.ts";
 import { halfSymbol } from "../src/sizes.ts";
-import { figurePlace } from "../src/way-layout.ts";
-import { visibleLength } from "./physical-way.ts";
 import { completeMapName } from "./selected-name.ts";
-import type { NetObservation } from "./net-reachability.ts";
+import { compoundShortage, type NetObservation } from "./net-reachability.ts";
 
 export function openingSpace(
   picture: Picture,
@@ -49,7 +47,6 @@ export function openingSpace(
   });
   const symbols = scene.institutions.filter((p) => p.symbol);
   const shortage = new Set<string>();
-  const visible = { left: 2, top: 2, right: width - 2, bottom: floor };
   for (const id of members) {
     const p = places.get(id),
       seen = observation.members.find((m) => m.id === id);
@@ -132,9 +129,11 @@ export function openingSpace(
     evidence.push({ id, kind: "name-only", blocked: alone });
     if (rows.length)
       evidence.push({ id, kind: "name-and-quotes", blocked: together });
-    if (together.length && together.every((c) => c.by.length)) shortage.add(id);
-    if (!alone.length || alone.some((c) => !c.by.length))
-      errors.push("opening name has unresolved possible space:" + id);
+    // Own-net labels keep the relationship rows under the name. The bare
+    // name's possible positions are diagnostic, not legal positions for that
+    // compound label. A free actual compound position stays a failure.
+    if (compoundShortage(together)) shortage.add(id);
+    else errors.push("opening name has unresolved compound space:" + id);
   }
   for (const line of own) {
     if (!line.value) continue;
@@ -149,47 +148,9 @@ export function openingSpace(
     )?.[0];
     if (!holder || !shortage.has(holder))
       errors.push("opening quote lacks measured shortage:" + line.id);
-    const open = frame.open.find((o) => o.own && o.line === line);
-    if (open) {
-      const obstacles = [
-        ...labels,
-        ...figures,
-        ...symbols.map((p) => ({
-          id: "symbol:" + p.id,
-          box: square(p, p.size / 2),
-        })),
-        ...protectedPoints.map((p) => ({
-          id: "protected:" + p.id,
-          box: p.box,
-        })),
-      ];
-      const tried: { side: number; width: number; by: string[] }[] = [];
-      const width = figureWidth(line, lettering);
-      const possible = figurePlace(open.from, open.to, width, (box) => {
-        const by = [
-          ...(outside(box) ? ["edge"] : []),
-          ...obstacles.filter((o) => overlaps(box, o.box)).map((o) => o.id),
-        ];
-        for (const other of frame.open)
-          if (other !== open && other.own && crosses(other.from, other.to, box))
-            by.push("line:" + other.line.id);
-        if (
-          visibleLength({ ...open, width: 1.2 }, visible, [
-            ...obstacles.map((o) => o.box),
-            box,
-          ]) <= 1e-6
-        )
-          by.push("would hide own line");
-        tried.push({ side: tried.length, width, by });
-        return !by.length;
-      });
-      evidence.push({ id: line.id, kind: "quote-on-line", blocked: tried });
-      if (possible)
-        errors.push(
-          "opening quote has unresolved possible space on its own line:" +
-            line.id,
-        );
-    }
+    // A selected net puts its own figures in those relationship rows, not
+    // in the separate way-step or background-line figure allocator. The
+    // exact quote still has to be observed and hit in a reachable near view.
   }
   return { errors, evidence };
 }
