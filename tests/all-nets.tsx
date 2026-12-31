@@ -18,7 +18,14 @@ import {
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
 import { Picture, type Scene } from "../src/picture.ts";
-import { hubDegree } from "../src/sizes.ts";
+import { hubDegree, fullSize, symbolSizes } from "../src/sizes.ts";
+import { loneNote } from "../src/frame.ts";
+import { closestLimit } from "./closeup-policy.ts";
+import {
+  physicalBinding,
+  type PhysicalBody,
+  type BindingPair,
+} from "./synthetic-closeup-bound.ts";
 import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import { ends, type Frame } from "../src/frame.ts";
@@ -240,7 +247,7 @@ async function open({ width, height, count }: Survey) {
   }
 
   /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
-  function namedClosest(ids: string[]) {
+  function namedClosest(ids: string[], allowEdgePan = false) {
     const poses: Record<string, CloseupWitness[]> = {};
     const passes: string[] = [];
     const sky = { recorded, own: [] };
@@ -314,7 +321,7 @@ async function open({ width, height, count }: Survey) {
         return closeupWitnesses(id, short.get(id)!, records);
       };
       let success = observe("max zoom around original position");
-      for (const [ox, oy] of [
+      const offsets: [number, number][] = [
         [0, 0],
         [-60, 0],
         [60, 0],
@@ -324,7 +331,20 @@ async function open({ width, height, count }: Survey) {
         [90, 65],
         [-90, 65],
         [90, -65],
-      ]) {
+      ];
+      // Synthetic overflow must prove every identity; an alternate name side
+      // at a real viewport edge can keep the whole symbol clear. The same
+      // strict observation still applies, not an exception for diagonal names.
+      if (allowEdgePan)
+        offsets.push(
+          [width / 2 - 35, 0],
+          [-width / 2 + 35, 0],
+          [0, height / 2 - 50],
+          [0, -height / 2 + 50],
+          [width / 2 - 35, height / 2 - 50],
+          [width / 2 - 35, -height / 2 + 50],
+        );
+      for (const [ox, oy] of offsets) {
         if (success) break;
         for (let i = 0; i < 12; i++) {
           const p = picture.look(id);
@@ -2598,6 +2618,7 @@ async function open({ width, height, count }: Survey) {
     /** Around every institution, as close as one gets. */
     closest() {
       const found: string[] = [];
+      const physical = new Set<string>();
       const omissions: { id: string; index: number }[] = [];
       const seen = new Map<string, Point>();
       const sky = { recorded, own: [] };
@@ -2618,11 +2639,49 @@ async function open({ width, height, count }: Survey) {
       const stars = [...whole.values()].map(inSky);
       rest(() => picture.move(1e6, middle));
       const { zoom } = picture.place();
+      const actualZoom = zoom / home.zoom;
+      const qualifySynthetic =
+        !!count &&
+        count > atlas.graph.institutions.length &&
+        actualZoom >= closestLimit(full.institutions.length);
       for (const at of stars) {
         const near = (p: Point) => gap(p, at) * (zoom / unit) < 1;
         if ([...seen.values()].some(near)) continue;
-        rest(() => picture.show(sky, { ...home, ...at, zoom }));
+        const visit = () =>
+          rest(() => picture.show(sky, { ...home, ...at, zoom }));
+        const paint = qualifySynthetic
+          ? watchNet(below, above, sprites, visit)
+          : (visit(), undefined);
         found.push(...flaws());
+        if (paint) {
+          const ids = scene.institutions
+            .filter(
+              (n) =>
+                !physical.has(n.id) &&
+                n.x >= 140 &&
+                n.y >= 80 &&
+                n.x <= width - 140 &&
+                n.y <= height - 80,
+            )
+            .map((n) => n.id);
+          const measured = observeNet(
+            picture,
+            scene,
+            paint,
+            [],
+            ids,
+            "synthetic-closeup",
+          );
+          for (const m of measured.members)
+            if (
+              m.painted &&
+              m.symbol &&
+              m.hit &&
+              m.name &&
+              completeMapName(m.name, short.get(m.id)!)
+            )
+              physical.add(m.id);
+        }
         for (const { id, x, y, name, symbol } of scene.institutions) {
           // At the edge a name would be cut off.
           if (x < 140 || y < 80 || x > width - 140 || y > height - 80) continue;
@@ -2638,7 +2697,165 @@ async function open({ width, height, count }: Survey) {
       const raw = [...found];
       const proof = namedClosest([...new Set(omissions.map((o) => o.id))]);
       const qualified = omissions.filter((o) => proof.passes.includes(o.id));
+      const missingPhysical = qualifySynthetic
+        ? full.institutions.filter((n) => !physical.has(n.id)).map((n) => n.id)
+        : [];
+      const fallbackPhysical = missingPhysical.length
+        ? namedClosest(missingPhysical, true)
+        : undefined;
+      for (const id of fallbackPhysical?.passes ?? []) physical.add(id);
+      let binding: BindingPair | undefined;
+      let witnessed = false;
+      let bindingObservation:
+        | { camera: ReturnType<Picture["place"]>; observation: NetObservation }
+        | undefined;
+      if (qualifySynthetic) {
+        // Preselect possible binding pairs from measured browser lettering and
+        // fixed planned sides. Qualification is from a later actual painted
+        // pair; the model's near/closest value never supplies the bound.
+        const actual = picture as unknown as { last: Frame; text: Measure };
+        const layout = actual.last.sky;
+        const small = symbolSizes(width <= height).small;
+        const bodies: PhysicalBody[] = [...layout.places].map(([id, p]) => {
+          const radius = fullSize(layout.degree(id), small) / 2;
+          const measured = actual.text.block(
+            id,
+            layout.degree(id) ? [] : loneNote.map((text) => ({ text })),
+          );
+          const [left, top] = spots(
+            { x: 0, y: 0 },
+            radius,
+            measured.width,
+            measured.height,
+          )[layout.sides.get(id)!];
+          return {
+            id,
+            center: { x: p.x * layout.fit, y: p.y * layout.fit },
+            radius,
+            name: {
+              left,
+              top,
+              right: left + measured.width,
+              bottom: top + measured.height,
+            },
+          };
+        });
+        const low = closestLimit(full.institutions.length) / 1.25;
+        const candidates: BindingPair[] = [];
+        for (let i = 0; i < bodies.length; i++)
+          for (let j = 0; j < i; j++) {
+            const a = bodies[i],
+              b = bodies[j];
+            if (gap(a.center, b.center) * low > 500) continue;
+            const candidate = physicalBinding(a, b, low, actualZoom);
+            if (!candidate) continue;
+            if (
+              candidates.length < 8 ||
+              candidate.required > candidates.at(-1)!.required
+            ) {
+              candidates.push(candidate);
+              candidates.sort((a, b) => b.required - a.required);
+              candidates.splice(8);
+            }
+          }
+        // Reach both anchors through ordinary zoom and bounded pan, then
+        // measure the actual painted labels/marks and exact rounded hits.
+        for (const candidate of candidates) {
+          rest(() => picture.show(sky, "home"));
+          const ids = [candidate.first.id, candidate.second.id];
+          const midpoint = () =>
+            center({
+              left: picture.look(ids[0])!.x,
+              top: picture.look(ids[0])!.y,
+              right: picture.look(ids[1])!.x,
+              bottom: picture.look(ids[1])!.y,
+            });
+          const initial = midpoint();
+          const anchor = {
+            x: Math.max(12, Math.min(width - 12, initial.x)),
+            y: Math.max(12, Math.min(height - 12, initial.y)),
+          };
+          for (let i = 0; i < 20; i++) {
+            const before = picture.place().zoom;
+            rest(() => picture.move(2, anchor));
+            if (picture.place().zoom === before) break;
+          }
+          for (let i = 0; i < 50; i++) {
+            const p = midpoint(),
+              dx = middle.x - p.x,
+              dy = middle.y - p.y;
+            if (Math.hypot(dx, dy) < 0.1) break;
+            rest(() =>
+              picture.move(1, middle, {
+                x: middle.x + Math.max(-width / 4, Math.min(width / 4, dx)),
+                y: middle.y + Math.max(-height / 4, Math.min(height / 4, dy)),
+              }),
+            );
+          }
+          const painted = watchNet(below, above, sprites, () =>
+            rest(() => picture.draw()),
+          );
+          const measured = observeNet(
+            picture,
+            scene,
+            painted,
+            [],
+            ids,
+            "synthetic-binding-pair",
+          );
+          if (
+            Math.abs(picture.place().zoom / home.zoom - actualZoom) > 1e-6 ||
+            !ids.every((id) =>
+              measured.members.some(
+                (m) =>
+                  m.id === id &&
+                  m.painted &&
+                  m.symbol &&
+                  m.hit &&
+                  m.name &&
+                  completeMapName(m.name, short.get(id)!),
+              ),
+            )
+          )
+            continue;
+          const pair = ids.map((id) => {
+            const n = scene.institutions.find((n) => n.id === id)!;
+            const name = n.name!;
+            return {
+              id,
+              center: { x: n.x / actualZoom, y: n.y / actualZoom },
+              radius: n.size / 2,
+              name: {
+                left: name.left - n.x,
+                top: name.top - n.y,
+                right: name.right - n.x,
+                bottom: name.bottom - n.y,
+              },
+            };
+          });
+          const observed = physicalBinding(pair[0], pair[1], low, actualZoom);
+          if (observed && (!binding || observed.required > binding.required)) {
+            binding = observed;
+            witnessed = true;
+            bindingObservation = {
+              camera: picture.place(),
+              observation: measured,
+            };
+          }
+          if (binding && actualZoom <= binding.required * 1.25 + 1e-6) break;
+        }
+      }
       return {
+        physicalProof: {
+          count: full.institutions.length,
+          actualStock: atlas.graph.institutions.length,
+          physicalIds: physical.size,
+          missingPhysical,
+          fallbackPhysical,
+          binding,
+          witnessed,
+          bindingObservation,
+        },
         raw,
         qualified,
         proof,
