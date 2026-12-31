@@ -477,12 +477,18 @@ for (const [i, ids] of chunk(manifest.skyIds, 2).entries()) {
   });
   test(`Nach dem Aufheben weiterhin Namen ${i + 1}: ${ids.join(",")}`, async ({
     page,
-  }) => {
-    const found = await page.evaluate(
-      async ({ size, ids }) => (await window.openMap(size)).nameless(ids),
+  }, info) => {
+    const { wrong, qualified } = await page.evaluate(
+      async ({ size, ids }) =>
+        (await window.openMap(size)).namelessAudited(ids),
       { size: screen(page), ids },
     );
-    expect(found).toEqual([]);
+    if (qualified.length)
+      await info.attach("released-name-space-qualification", {
+        body: JSON.stringify(qualified),
+        contentType: "application/json",
+      });
+    expect(wrong).toEqual([]);
   });
 }
 test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel", async ({

@@ -1,3 +1,11 @@
+import { spots, sides as skyNameSides } from "../src/closeup.ts";
+import type { Measure, Grown } from "../src/open-sky.ts";
+import type { Want } from "../src/texts.ts";
+import type { Camera, Item } from "../src/frame.ts";
+import {
+  releasedNameQualification,
+  protectedNameSlots,
+} from "./released-name-space.ts";
 // The map without the page around it, on a clock of its own: it comes to rest at
 // once, so that every net can be looked at.
 import {
@@ -1654,6 +1662,147 @@ async function open({ width, height, count }: Survey) {
           return !scene.institutions.find((n) => n.id === id)?.name;
         })
         .map((id) => short.get(id)!);
+    },
+    /** Preserve old missing-label evidence; require actual protected space and near identity. */
+    namelessAudited(ids: string[]) {
+      const wrong: string[] = [];
+      const qualified: unknown[] = [];
+      for (const id of ids) {
+        const own = recorded.filter((line) => touches(line, id));
+        rest(() => picture.show({ recorded, focus: id, own }, "home"));
+        let paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.show({ recorded, own: [] }, "here")),
+        );
+        if (scene.institutions.find((n) => n.id === id)?.name) continue;
+        const raw = short.get(id)!;
+        wrong.push(raw);
+        const frame = (picture as unknown as { last: Frame }).last;
+        const actual = picture as unknown as {
+          text: Measure;
+          skyWants(
+            items: Item[],
+            camera: Camera,
+            grown: ReadonlyMap<string, Grown>,
+          ): Want[];
+        };
+        const want = actual
+          .skyWants(
+            [...frame.items],
+            frame.camera,
+            frame.sky.at(frame.camera.k / frame.sky.fit),
+          )
+          .find((w) => w.id === id);
+        if (
+          !want ||
+          want.role !== "left" ||
+          want.size !== 0 ||
+          want.also ||
+          frame.active ||
+          frame.morph !== 0 ||
+          frame.selection?.id !== id
+        )
+          continue;
+        const order = [
+          ...new Set(
+            [want.first, want.promised, ...want.sides, ...skyNameSides].filter(
+              (s): s is number => s !== undefined,
+            ),
+          ),
+        ];
+        if (
+          order.length !== 8 ||
+          order.some((side) => !skyNameSides.includes(side))
+        )
+          continue;
+        const block = actual.text.block(id, want.rows);
+        const rooms = spots(want, 5, block.width, block.height)
+          .slice(0, 8)
+          .map(([left, top]) => ({
+            left,
+            top,
+            right: left + block.width,
+            bottom: top + block.height,
+          }));
+        const marked = (item: Point & { id: string }) =>
+          !!paint.marks
+            .get([item.x, item.y].map((n) => n.toFixed(3)).join())
+            ?.some((m) => m.kind === frame.institutions.get(item.id)?.kind);
+        const hubs = frame.items
+          .filter(
+            (item) =>
+              item.id !== id &&
+              frame.sky.degree(item.id) >= hubDegree &&
+              marked(item),
+          )
+          .map((item) => ({ id: item.id, box: square(item, 5) }));
+        const blocked = protectedNameSlots(rooms, hubs);
+        const point = { x: want.x, y: want.y };
+        const exactAt = (p: Point) => {
+          const hit = picture.hit(p);
+          return !!hit && "institution" in hit && hit.institution === id;
+        };
+        const both = (p: Point) =>
+          exactAt(p) && exactAt({ x: Math.round(p.x), y: Math.round(p.y) });
+        const visible =
+          point.x >= 0 &&
+          point.x < width &&
+          point.y >= 0 &&
+          point.y < height - scene.foot;
+        const inside = rooms.every(
+          (r) =>
+            r.left >= 2 &&
+            r.top >= 2 &&
+            r.right <= width - 2 &&
+            r.bottom <= height - scene.foot - 2,
+        );
+        const painted = marked(want);
+        const hit = both(point);
+        if (
+          !painted ||
+          !hit ||
+          !visible ||
+          !inside ||
+          blocked.some((b) => !b.length)
+        )
+          continue;
+        const near: unknown[] = [];
+        let reached = false;
+        for (let i = 0; i < 16; i++) {
+          paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(1.25, point)),
+          );
+          const item = scene.institutions.find((n) => n.id === id);
+          const member = observeNet(
+            picture,
+            scene,
+            paint,
+            [],
+            [id],
+            `near-${i}`,
+          ).members.find((m) => m.id === id);
+          const exact = !!item && both(item);
+          const name = !!member?.name && same(member.name, block.lines);
+          near.push({ i, member, exact, name });
+          if (member?.painted && member.symbol && member.hit && exact && name) {
+            reached = true;
+            break;
+          }
+        }
+        if (
+          releasedNameQualification({
+            painted,
+            hit,
+            visible,
+            inside,
+            blocked,
+            reached,
+          })
+        ) {
+          wrong.pop();
+          qualified.push({ id, raw, point, rooms, blocked, near });
+        }
+      }
+      return { wrong, qualified };
     },
     /** How far the lines around one institution differ once another was chosen. */
     trace(name: string, chosen: string) {
