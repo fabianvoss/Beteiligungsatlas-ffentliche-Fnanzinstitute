@@ -54,3 +54,19 @@ export function reopenedReleasePoint(
     )
   );
 }
+
+/** The exact visible star may have no name until the user gets closer. */
+export function releaseOpeningStar(
+  point: ReleasePoint | undefined,
+  id: string,
+  name: string,
+) {
+  return (
+    releasePointState(point, id) === "ready" &&
+    (point?.name === name ||
+      (point?.name === undefined &&
+        point?.tiles.some(
+          (t) => t.kind === point.kind && !t.symbol && (t.diameter ?? 0) > 0,
+        ) === true))
+  );
+}

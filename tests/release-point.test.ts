@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   releasePointState,
+  releaseOpeningStar,
   reopenedReleasePoint,
   type ReleasePoint,
 } from "./release-point.ts";
@@ -49,4 +50,23 @@ test("release point requires measured offscreen state or painted exact identity,
     false,
   );
   assert.equal(releasePointState(undefined, "x"), "invalid");
+  const unnamed = {
+    ...point,
+    name: undefined,
+    tiles: [{ kind: "bank", symbol: false, diameter: 20 }],
+  };
+  assert.equal(releaseOpeningStar(unnamed, "x", "Full name"), true);
+  assert.equal(
+    releaseOpeningStar({ ...unnamed, name: "Wrong" }, "x", "Full name"),
+    false,
+  );
+  assert.equal(
+    releaseOpeningStar({ ...unnamed, rounded: "y" }, "x", "Full name"),
+    false,
+  );
+  assert.equal(
+    releaseOpeningStar({ ...point, name: undefined }, "x", "Full name"),
+    false,
+  );
+  assert.equal(releaseOpeningStar(undefined, "x", "Full name"), false);
 });
