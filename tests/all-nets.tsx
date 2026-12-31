@@ -25,6 +25,9 @@ import {
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
+import { observeNet, watchNet } from "./net-observation.ts";
+import { openingSpace } from "./net-opening-space.ts";
+import { reachability, type NetObservation } from "./net-reachability.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -109,7 +112,7 @@ async function open({ width, height, count }: Survey) {
   }
 
   /** What covers something else, is cut off or cannot be opened. */
-  function flaws(foot = 0) {
+  function flaws(foot = 0, lineHits = true) {
     const found: string[] = [];
     const { institutions, lines, focus, unnamed } = scene;
     const floor = height - foot - (unnamed ? 18 : 0);
@@ -147,7 +150,7 @@ async function open({ width, height, count }: Survey) {
         if (Math.hypot(a.x - b.x, a.y - b.y) < (a.size + b.size) / 2)
           found.push(`${short.get(a.id)} im Zeichen von ${short.get(b.id)}`);
     });
-    for (const { line, box, own } of lines) {
+    for (const { line, box, own } of lineHits ? lines : []) {
       if (focus && !own) continue;
       const hit = picture.hit({
         x: (box.left + box.right) / 2,
@@ -242,6 +245,209 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /** One risk net. Every detail is observed in an actual reachable picture. */
+    netReachability(id: string, view: View, expected: NetIdentity) {
+      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      if (view !== "direct" && !sight)
+        throw Error(`Missing selected net: ${view}/${id}`);
+      const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
+        touches(l, id),
+      );
+      const members = [
+        ...new Set([id, ...own.flatMap((l) => [l.source, l.target])]),
+      ];
+      if (
+        !matchesNet(
+          own.map((l) => l.id),
+          members,
+          expected,
+        )
+      )
+        throw Error("Selected net identity differs");
+      const foot = sight && width <= 760 ? 28 : 0;
+      const observations: NetObservation[] = [];
+      const wanted = {
+        members: members.map((id) => ({ id, name: short.get(id)! })),
+        lines: own.map((l) => ({
+          id: l.id,
+          quote: l.value ? figureText(l) : undefined,
+        })),
+      };
+      const coverage = () => reachability(wanted, observations);
+      const middle = { x: width / 2, y: (height - foot) / 2 };
+      const take = (pose: string, act: () => void) => {
+        const paint = watchNet(below, above, sprites, () => rest(act));
+        if (scene.focus !== id)
+          throw Error("Lost selected net while inspecting " + pose);
+        observations.push(
+          observeNet(
+            picture,
+            scene,
+            paint,
+            own,
+            members,
+            `${pose} ${JSON.stringify(picture.place())}`,
+          ),
+        );
+      };
+      take("opening", () =>
+        picture.show(
+          { recorded, focus: id, own, calculated: !!sight, foot },
+          "home",
+        ),
+      );
+      const space = openingSpace(picture, scene, observations[0], own, members);
+      const openingErrors = [...flaws(foot, false), ...space.errors];
+      for (const id of members) {
+        const place = scene.institutions.find((n) => n.id === id);
+        if (
+          !place ||
+          place.x < 12 ||
+          place.y < 12 ||
+          place.x > width - 12 ||
+          place.y > height - foot - 12
+        )
+          openingErrors.push("rim:" + id);
+      }
+      const complete = () =>
+        !coverage().pendingMembers.length && !coverage().pendingLines.length;
+      for (const factor of [1.25, 1.25, 1.28]) {
+        if (complete()) break;
+        take(`zoom ${factor}`, () => picture.move(factor, middle));
+      }
+      // Each pan is a drag entirely inside the screen; the next position is
+      // measured anew. Only pending identities get further gestures. The
+      // finite budget cannot make an unobserved detail pass.
+      const pan = (point: Point) => {
+        // A drag from one side of the viewport to the other is a genuine
+        // gesture; clamp both endpoints inside its usable part.
+        const dx = Math.max(
+          24 - width,
+          Math.min(width - 24, middle.x - point.x),
+        );
+        const dy = Math.max(
+          24 - height + foot,
+          Math.min(height - foot - 24, middle.y - point.y),
+        );
+        picture.move(
+          1,
+          { x: middle.x - dx / 2, y: middle.y - dy / 2 },
+          { x: middle.x + dx / 2, y: middle.y + dy / 2 },
+        );
+      };
+      const targets = () => {
+        const pending = coverage();
+        return [
+          ...pending.pendingMembers.map((id) => ({
+            key: "station:" + id,
+            point: () => picture.look(id),
+          })),
+          ...pending.pendingLines.map((lineId) => {
+            const line = own.find((l) => l.id === lineId)!;
+            return {
+              key: "line:" + lineId,
+              point: () => {
+                // The exact quote belongs to the neighbor's label. Centering
+                // the line midpoint may leave that label outside the picture.
+                if (line.value)
+                  return picture.look(
+                    line.source === id ? line.target : line.source,
+                  );
+                const placed = scene.lines.find(
+                  (l) => l.own && l.line.id === lineId,
+                );
+                const from = picture.look(line.source),
+                  to = picture.look(line.target);
+                return placed
+                  ? center(placed.box)
+                  : from && to
+                    ? { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+                    : undefined;
+              },
+            };
+          }),
+        ];
+      };
+      for (const factor of [1, 1.5, 1.5]) {
+        if (complete()) break;
+        if (factor !== 1)
+          take(`zoom ${factor}`, () => picture.move(factor, middle));
+        const visited = new Set<string>();
+        let moves = 0;
+        // A bounded pass over pending details, not a camera grid. Re-read
+        // the actual position after every drag; a single drag from a distant
+        // neighbor may not have reached the intended institution at all.
+        for (const target of targets()) {
+          if (visited.has(target.key)) continue;
+          visited.add(target.key);
+          for (let i = 0; i < 4 && moves < 12 && !complete(); i++) {
+            if (!targets().some((t) => t.key === target.key)) break;
+            const point = target.point();
+            if (!point || gap(point, middle) < 2) break;
+            take(`pan ${target.key}`, () => pan(point));
+            moves++;
+            const reached = target.point();
+            if (!reached || gap(point, reached) < 1) break;
+          }
+          if (moves >= 12 || complete()) break;
+        }
+      }
+      return {
+        openingErrors,
+        ...coverage(),
+        space: space.evidence,
+        observations,
+      };
+    },
+    /** A separate observation after all opening checks have completed. */
+    selectedNameNear(id: string) {
+      const shown = () =>
+        scene.focus === id && scene.institutions.find((n) => n.id === id);
+      const opening = shown();
+      if (!opening) throw Error("Missing selected net at opening");
+      const zoom = picture.place().zoom;
+      const visible = (p: Point) =>
+        p.x >= 0 && p.y >= 0 && p.x < width && p.y < height - scene.foot;
+      const lines = () => scene.lines.filter((l) => l.own);
+      const openingLines = lines();
+      const figures = new Set(
+        openingLines.filter((l) => l.figure && visible(center(l.box))),
+      );
+      const observation = () => {
+        const focus = shown();
+        const name = focus ? focus.name : undefined;
+        const visibleName =
+          name &&
+          visible({ x: name.left, y: name.top }) &&
+          visible({ x: name.right, y: name.bottom });
+        const near = lines();
+        return {
+          factor: picture.place().zoom / zoom,
+          name: visibleName ? name.lines : [],
+          missingRoundedHits: openingLines.flatMap(({ line }) => {
+            const target = near.find((l) => l.line === line);
+            if (!target) return [line.id];
+            const { x, y } = center(target.box);
+            const p = { x: Math.round(x), y: Math.round(y) };
+            const hit = visible(p) && picture.hit(p);
+            return hit && "line" in hit && hit.line === line ? [] : [line.id];
+          }),
+          missingVisibleFigures: [...figures].flatMap(({ line }) =>
+            near.some(
+              (l) => l.line === line && l.figure && visible(center(l.box)),
+            )
+              ? []
+              : [line.id],
+          ),
+        };
+      };
+      rest(() => picture.move(1.5, opening));
+      const first = observation();
+      const nearer = shown();
+      if (!nearer) return [first];
+      rest(() => picture.move(2 / 1.5, nearer));
+      return [first, observation()];
     },
     /** Strict opening geometry of the two historical Desktop OEV cases. */
     physicalWay(id: string, target: string, expected: WayIdentity) {

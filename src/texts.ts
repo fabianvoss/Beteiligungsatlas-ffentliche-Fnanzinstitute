@@ -3,7 +3,7 @@
 // and where there is room is settled here. Where texts stood before goes in and
 // where they stand now comes out: nothing is kept in between. The plan of the sky
 // asks here as well, before there is any picture, so what it promises holds.
-import { spots } from "./closeup.ts";
+import { nameGap, spots } from "./closeup.ts";
 import {
   hintHeight,
   type Figure,
@@ -22,6 +22,7 @@ import {
   mix,
   off,
   overlaps,
+  passage,
   square,
   type Point,
   type Rect,
@@ -523,6 +524,12 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
+  const bare =
+    narrow && !ground.net!.way
+      ? ground.open.filter(
+          ({ own, line }) => own && line.recorded && !line.value,
+        )
+      : [];
   // Where some go without a name, a line below says so.
   if (own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
@@ -610,6 +617,21 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     if (promised !== undefined && !order.includes(below)) order.push(below);
     const avoid = leave();
     const wide = role === "neighbor" && !narrow && first === undefined;
+    const incident =
+      role === "neighbor" && !want.rows.length
+        ? bare.filter(
+            ({ line, from, to }) =>
+              touches(line, id) &&
+              board.inside(square(from, 0)) &&
+              board.inside(square(to, 0)),
+          )
+        : [];
+    let fallback: { side: number; box: Label } | undefined;
+    const write = (side: number, box: Label) => {
+      board.write(want, side, [box]);
+      if (!symbol) board.take([square(want, star)]);
+      if (!own && !paired && role !== "share") board.spare--;
+    };
     for (const wrap of wide ? [wideName, nameWidth] : [nameWidth]) {
       const at = labelAt(want, radius, measure.block(id, want.rows, wrap));
       for (const side of order) {
@@ -633,11 +655,42 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
           )
         )
           continue;
-        board.write(want, side, [box]);
-        if (!symbol) board.take([square(want, star)]);
-        if (!own && !paired && role !== "share") board.spare--;
+        if (incident.some((line) => blocksBareLine(box, line))) {
+          fallback ??= { side, box };
+          continue;
+        }
+        write(side, box);
         return;
       }
+    }
+    if (fallback) {
+      const { side, box } = fallback;
+      // Use the ordinary label's three-pixel horizontal gap if the only
+      // otherwise legal position closes the bare line completely.
+      const shift =
+        side === 0 || side === 12 || side === 14
+          ? -nameGap
+          : side === 1 || side === 13 || side === 15
+            ? nameGap
+            : 0;
+      const moved = {
+        ...box,
+        left: box.left + shift,
+        right: box.right + shift,
+      };
+      if (
+        shift &&
+        board.inside(moved) &&
+        board.free(moved) &&
+        !avoid.some((t) => overlaps(moved, t)) &&
+        !incident.some((line) => blocksBareLine(moved, line)) &&
+        !kept.some(
+          ({ want: other, room }) =>
+            other !== want && !labels.has(other.id) && overlaps(moved, room),
+        )
+      )
+        write(side, moved);
+      else write(side, box);
     }
   };
 
@@ -677,6 +730,22 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     shrunk: new Map(),
     steps,
   };
+}
+
+/** Whether a name leaves too little line between the endpoint tap areas. */
+function blocksBareLine(box: Rect, { from, to }: Open) {
+  const part = passage(from, to, box);
+  if (!part) return false;
+  const length = gap(from, to);
+  // Model the existing 20px endpoint tap area; actual hit order is unchanged.
+  const start = 20 / length;
+  const end = 1 - start;
+  const room = Math.max(
+    Math.min(part[0], end) - start,
+    end - Math.max(part[1], start),
+  );
+  // Prefer room for several whole pixels, not a fractional gap.
+  return end > start && room * length < 3;
 }
 
 /**

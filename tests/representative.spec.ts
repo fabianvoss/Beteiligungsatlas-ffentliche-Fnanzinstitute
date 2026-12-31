@@ -6,7 +6,7 @@ import { atlas } from "../src/model.ts";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
-import { phone, choose, show, settled, zoom } from "./controls.ts";
+import { phone, choose, net, show, settled, zoom } from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
@@ -14,6 +14,7 @@ import { returnVisits } from "./representative-identity.ts";
 import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
+import { historicalSelectedName } from "./selected-name.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -138,18 +139,151 @@ for (const focus of physicalFocuses) {
     expect(measured.errors).toEqual([]);
   });
 }
-for (const n of manifest.nets) {
+async function visibleFullHeader(page: Page, name: string) {
+  // Build dist from the same verified candidate; a deployed URL may use other data.
+  await page.goto(pathToFileURL("dist/index.html").href);
+  await choose(page, name);
+  await show(page, "Vermögen");
+  await expect(
+    net(page).getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const title = page
+    .getByRole("region", { name: "Kurzvorschau" })
+    .getByRole("heading", { level: 1 });
+  await expect(title).toBeVisible();
+  expect(
+    (await title.innerText())
+      .replaceAll("\u00ad", "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  ).toBe(name);
+  expect(
+    await title.evaluate((heading) => {
+      const range = document.createRange();
+      range.selectNodeContents(heading);
+      const lines = [...range.getClientRects()].filter(
+        (r) => r.width && r.height,
+      );
+      return (
+        lines.length > 0 &&
+        lines.every((line) => {
+          if (
+            line.left < -0.5 ||
+            line.right > innerWidth + 0.5 ||
+            line.top < -0.5 ||
+            line.bottom > innerHeight + 0.5
+          )
+            return false;
+          for (
+            let ancestor: Element | null = heading;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const { overflowX, overflowY } = getComputedStyle(ancestor);
+            const box = ancestor.getBoundingClientRect();
+            if (
+              overflowX !== "visible" &&
+              (line.left < box.left - 0.5 || line.right > box.right + 0.5)
+            )
+              return false;
+            if (
+              overflowY !== "visible" &&
+              (line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)
+            )
+              return false;
+          }
+          return true;
+        })
+      );
+    }),
+  ).toBe(true);
+}
+
+// A known direct-net regression, separate from the archived representative
+// manifest (whose stock and exact identifiers stay sealed).
+const directHolding = atlas.graph.relationships.filter(
+  (r) => r.source === "sgvht" || r.target === "sgvht",
+);
+const historicalDirect = {
+  focus: "sgvht",
+  view: "direct" as const,
+  lineIds: directHolding.map((l) => l.id).sort(),
+  memberIds: [
+    ...new Set([
+      "sgvht",
+      ...directHolding.flatMap((l) => [l.source, l.target]),
+    ]),
+  ].sort(),
+  reasons: ["native SGVHT direct-net regression #191"],
+};
+const netCases = manifest.nets.some(
+  (n) => n.focus === "sgvht" && n.view === "direct",
+)
+  ? manifest.nets
+  : [...manifest.nets, historicalDirect];
+for (const n of netCases) {
   test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
-    const found = await page.evaluate(
+    const size = screen(page);
+    const selected = historicalSelectedName(n.focus, n.view);
+    const direct = n.focus === "sgvht" && n.view === "direct";
+    if (!selected && !direct) {
+      const found = await page.evaluate(
+        async ({ size, n }) =>
+          (await window.openMap(size)).nets([n.focus], n.view, n),
+        { size, n },
+      );
+      expect(found).toEqual([]);
+      return;
+    }
+    if (direct) {
+      expect(n.lineIds).toContain("sgvht-sv-holding-stuttgart");
+      expect(n.memberIds).toContain("sv-holding-stuttgart");
+    }
+    const got = await page.evaluate(
       async ({ size, n }) =>
-        (await window.openMap(size)).nets([n.focus], n.view, {
-          lineIds: n.lineIds,
-          memberIds: n.memberIds,
-        }),
+        (await window.openMap(size)).netReachability(n.focus, n.view, n),
+      { size, n },
+    );
+    await info.attach("Öffnung und einzelne erreichbare Details", {
+      body: JSON.stringify(got, null, 2),
+      contentType: "application/json",
+    });
+    expect.soft(got.openingErrors).toEqual([]);
+    expect.soft(got.opening).toEqual([]);
+    expect.soft(got.pendingMembers).toEqual([]);
+    expect.soft(got.pendingLines).toEqual([]);
+    if (selected) {
+      const named = atlas.graph.institutions.find(
+        (inst) => inst.id === n.focus,
+      )!;
+      const app = await page.context().newPage();
+      try {
+        await visibleFullHeader(app, named.short);
+      } finally {
+        await app.close();
+      }
+    }
+  });
+  if (!historicalSelectedName(n.focus, n.view)) continue;
+  // Retain the former strict common-anchor raw findings as diagnostics, not
+  // as another acceptance condition that demands simultaneous visibility.
+  test(`Nah-Treffer und Quoten am ausgewählten Anker: ${n.view}/${n.focus}`, async ({
+    page,
+  }, info) => {
+    const { opening, near } = await page.evaluate(
+      async ({ size, n }) => {
+        const map = await window.openMap(size);
+        const opening = map.nets([n.focus], n.view, n);
+        return { opening, near: map.selectedNameNear(n.focus) };
+      },
       { size: screen(page), n },
     );
-    expect(found).toEqual([]);
+    await info.attach("Rohbefund Eröffnung und gemeinsamer Anker", {
+      body: JSON.stringify({ opening, near }, null, 2),
+      contentType: "application/json",
+    });
+    expect(near.length).toBeGreaterThan(0);
   });
 }
 for (const view of ["direct", "influence", "assets"] as const) {

@@ -2,7 +2,7 @@
 
 ## Regeln
 
-Zusammengefasst am 2026-12-29, präzisiert am 2026-12-30 aus den Einträgen darunter. Weicht ein älterer Eintrag ab, gilt diese Liste. Reihenfolge und Stand: [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1). Umfang: [Umfang und Aufnahmekriterien](../umfang.md).
+Zusammengefasst am 2026-12-29, präzisiert am 2026-12-30 und 2026-12-31 aus den Einträgen darunter. Weicht ein älterer Eintrag ab, gilt diese Liste. Reihenfolge und Stand: [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1). Umfang: [Umfang und Aufnahmekriterien](../umfang.md).
 
 **Rollen**
 
@@ -22,7 +22,7 @@ Zusammengefasst am 2026-12-29, präzisiert am 2026-12-30 aus den Einträgen daru
 - Abhängige Aufträge folgen nacheinander, unabhängige dürfen parallel laufen (Entscheidung vom 2026-12-30, [#1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)). Gemeinsame Schnittstellen und Merges bleiben seriell. Zu jedem laufenden Auftrag gehört ein geplanter Blick; Zwischenstände früh auf eigenen Entwicklungsbranches sichern.
 - Einzelnes Ticket nach `implement`. Eine Spec mit mehreren Tickets nach `implement-spec`: ein gemeinsamer Branch, je Ticket ein frischer Agent mit `tdd`, am Ende ein `code-review`.
 - Modellstufen: klein für Mechanisches, mittel für Recherche und übliche Umsetzung, groß mit hohem Denkaufwand für Karte und Beteiligungsrechnung.
-- Fachliche Daten-, Quellen- und Rechenprüfungen bleiben vollständig. Für die Browser-Abnahme gilt seit 2026-12-30 die vor dem Lauf dokumentierte Risikostichprobe samt allen bekannten echten Produktfehlern ([#216](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/216)). Der alte Vollkorpus bleibt diagnostisch auf Abruf erhalten. Nicht ausgeführte Tests gelten nicht als bestanden. Sichtbarkeit, Treffer, Quoten und Nahbereich bleiben streng; ein Fehlschlag wird nicht durch Wiederholungen verdeckt. Daten werden nicht geändert, damit die Karte besteht.
+- Fachliche Daten-, Quellen- und Rechenprüfungen bleiben vollständig. Für die Browser-Abnahme gilt seit 2026-12-30 die vor dem Lauf dokumentierte Risikostichprobe samt allen bekannten echten Produktfehlern ([#216](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/216)). Der alte Vollkorpus bleibt diagnostisch auf Abruf erhalten. Nicht ausgeführte Tests gelten nicht als bestanden. Sichtbarkeit, Treffer, Quoten und Nahbereich bleiben streng; seit 31.12.2026 gilt die [gemeinsame Platzregel](../karte-und-profile.md#platz-und-erreichbarkeit): fehlende Details sind nur bei konkret nachgewiesenem Platzmangel und mit tatsächlich sichtbarer, einzeln erreichbarer Nahansicht zulässig, nicht zwingend am selben Anker. Ein Fehlschlag wird nicht durch Wiederholungen verdeckt. Daten werden nicht geändert, damit die Karte besteht.
 - Recherchen laufen nach [Recherche und Belegprüfung](../agents/recherche.md). Pakete vergibt der Projektinhaber.
 
 **Veröffentlichen**

@@ -7,6 +7,8 @@ import type { Point, Rect } from "./point.ts";
 /** What symbol and name of an institution take up, in pixels. */
 export type Body = { radius: number; width: number; height: number };
 
+export const nameGap = 3;
+
 /**
  * Where text of this size can stand beside a symbol: its left and top edge and
  * how it is aligned.
@@ -17,7 +19,7 @@ export function spots(
   w: number,
   h: number,
 ): [number, number, CanvasTextAlign][] {
-  const gap = radius + 3,
+  const gap = radius + nameGap,
     slant = radius * 0.6;
   return [
     [x + gap, y - h / 2, "left"],
