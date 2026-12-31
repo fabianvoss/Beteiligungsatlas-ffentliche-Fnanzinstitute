@@ -38,7 +38,14 @@ export type Label = Rect & {
   rows: readonly Row[];
   align: CanvasTextAlign;
 };
-export type Figure = Rect & { text: string; line: Line };
+export type Figure = Rect & {
+  text: string;
+  line: Line;
+  /** A real, visible relationship-kind label beside an opened cloud member. */
+  marker?: true;
+};
+/** A non-interactive cloud caption, never an institution or a line. */
+export type Heading = Rect & { text: string; alpha: number };
 /** A line that can be opened. */
 export type Open = { line: Line; own: boolean; from: Point; to: Point };
 /** An institution as it stands in this frame. */
@@ -91,6 +98,7 @@ export type Frame = Readonly<{
   /** What no pale star may stand on. */
   names: readonly Rect[];
   figures: readonly Figure[];
+  headings?: readonly Heading[];
   /** The lines that can be opened. */
   open: readonly Open[];
   /** How much of the net is told around each institution, if one is chosen. */

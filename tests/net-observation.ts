@@ -31,7 +31,7 @@ export function watchNet(
   sprites: Sprites,
   draw: () => void,
 ) {
-  const strokes: Stroke[] = [];
+  const strokes: (Stroke & { dash: number[] })[] = [];
   const marks = new Map<string, Tile[]>();
   const words: (Point & { text: string })[] = [];
   const bottom = below.getContext("2d")!;
@@ -75,7 +75,12 @@ export function watchNet(
     ...args: unknown[]
   ) {
     if (!args.length && path.length === 2 && this.globalAlpha > 0)
-      strokes.push({ from: path[0], to: path[1], width: this.lineWidth });
+      strokes.push({
+        from: path[0],
+        to: path[1],
+        width: this.lineWidth,
+        dash: this.getLineDash(),
+      });
     Reflect.apply(original.stroke, this, args);
   } as typeof bottom.stroke;
   top.clearRect = function (...args) {

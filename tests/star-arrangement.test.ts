@@ -79,3 +79,26 @@ for (const s of screens)
         assert.deepEqual(a, arrange([...list].reverse(), s, measured), id);
       }
   });
+
+test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Board-Rand", () => {
+  const tiny: Screen = { width: 393, height: 208, foot: 0, narrow: true };
+  const fixed: Measure = {
+    block(id, rows = []) {
+      return { lines: [id], rows, width: 105, height: 14 };
+    },
+    row: ({ text }) => text.length * 6,
+  };
+  const list = [
+    ...Array.from({ length: 10 }, (_, i) =>
+      one("a" + i, true, "Weitere Kommunen", null),
+    ),
+    ...Array.from({ length: 400 }, (_, i) =>
+      one("b" + i, false, "Gesellschaften", null),
+    ),
+  ];
+  const plan = arrange(list, tiny, fixed, "focus");
+  const top = tiny.height / 2 - plan.middle.y;
+  const above = plan.clouds.find((cloud) => cloud.above);
+  assert.ok(above);
+  assert.ok(above.heading.at.y + top - 7 >= 2);
+});

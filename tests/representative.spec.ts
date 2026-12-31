@@ -272,12 +272,26 @@ for (const n of netCases) {
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
     if (!selected && !direct) {
-      const found = await page.evaluate(
-        async ({ size, n }) =>
-          (await window.openMap(size)).nets([n.focus], n.view, n),
+      const result = await page.evaluate(
+        async ({ size, n }) => {
+          const map = await window.openMap(size);
+          const cloud = map.cloudNetReachability(n.focus, n.view, n);
+          return cloud ? { cloud } : { found: map.nets([n.focus], n.view, n) };
+        },
         { size, n },
       );
-      expect(found).toEqual([]);
+      if (result.cloud) {
+        await info.attach(
+          "Sternwolke: gemalte Eröffnung und einzelne erreichbare Details",
+          {
+            body: JSON.stringify(result.cloud, null, 2),
+            contentType: "application/json",
+          },
+        );
+        expect.soft(result.cloud.openingErrors).toEqual([]);
+        expect.soft(result.cloud.pendingMembers).toEqual([]);
+        expect.soft(result.cloud.pendingLines).toEqual([]);
+      } else expect(result.found).toEqual([]);
       return;
     }
     if (direct) {

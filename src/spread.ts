@@ -19,33 +19,46 @@ export const spotsOf = (points: Point[]): Spots => ({
 
 /**
  * Calls `visit` for all pairs that stand in the same or in touching cells, by
- * their places in the list.
+ * their places in the list. With a fixed mask, omit pairs of two held
+ * points. The mask must stay constant even if visit moves points.
  */
 export function closePairs(
   { x, y }: Spots,
   cell: number,
   visit: (a: number, b: number) => void,
+  held?: Uint8Array,
 ) {
   const { length } = x;
   const mask = 2 ** Math.ceil(Math.log2(length * 2 + 1)) - 1;
   // The last one entered under each key, and the one before each.
   const last = new Int32Array(mask + 1).fill(-1);
   const before = new Int32Array(length);
+  // A held point only needs free predecessors. Link them in the same
+  // insertion order and with the same pre-visit cell as in the full chain.
+  const freeLast = held ? new Int32Array(mask + 1).fill(-1) : last;
+  const freeBefore = held ? new Int32Array(length) : before;
   const columns = new Int32Array(length);
   const rows = new Int32Array(length);
   const key = (cx: number, cy: number) => (cx * 7919 + cy * 104729) & mask;
   for (let i = 0; i < length; i++) {
     const column = Math.floor(x[i] / cell),
       row = Math.floor(y[i] / cell);
+    const fixed = held?.[i];
+    const heads = fixed ? freeLast : last;
+    const links = fixed ? freeBefore : before;
     for (let cx = column - 1; cx <= column + 1; cx++)
       for (let cy = row - 1; cy <= row + 1; cy++)
-        for (let j = last[key(cx, cy)]; j >= 0; j = before[j])
+        for (let j = heads[key(cx, cy)]; j >= 0; j = links[j])
           if (columns[j] === cx && rows[j] === cy) visit(j, i);
     const own = key(column, row);
     columns[i] = column;
     rows[i] = row;
     before[i] = last[own];
     last[own] = i;
+    if (held && !fixed) {
+      freeBefore[i] = freeLast[own];
+      freeLast[own] = i;
+    }
   }
 }
 
@@ -58,18 +71,24 @@ type Items = Spots & {
 };
 
 /** The two of each pair that touches or nearly does, one after the other. */
-function near(items: Items, cell: number) {
+function near(items: Items, cell: number, indexed: boolean) {
   const { x, y, half, top, bottom, held } = items;
   const pairs: number[] = [];
-  closePairs(items, cell, (a, b) => {
-    if (held[a] && held[b]) return;
-    const dy = y[b] - y[a];
-    if (
-      Math.abs(x[b] - x[a]) < half[a] + half[b] + margin &&
-      Math.abs(dy) < (dy < 0 ? bottom[b] + top[a] : bottom[a] + top[b]) + margin
-    )
-      pairs.push(a, b);
-  });
+  closePairs(
+    items,
+    cell,
+    (a, b) => {
+      if (held[a] && held[b]) return;
+      const dy = y[b] - y[a];
+      if (
+        Math.abs(x[b] - x[a]) < half[a] + half[b] + margin &&
+        Math.abs(dy) <
+          (dy < 0 ? bottom[b] + top[a] : bottom[a] + top[b]) + margin
+      )
+        pairs.push(a, b);
+    },
+    indexed ? held : undefined,
+  );
   return Int32Array.from(pairs);
 }
 
@@ -157,7 +176,7 @@ export function makeRoom(
   for (let round = 0, age = 0; round < 3000; round++) {
     [earlier, moved] = [moved, earlier];
     if (!fresh && age-- <= 0) {
-      pairs = near(items, cell);
+      pairs = near(items, cell, fixed.size ** 2 > points.length);
       // Pairs not watched so far can touch already.
       earlier.fill(1);
       fresh = true;
