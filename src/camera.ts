@@ -206,6 +206,9 @@ export class Journey {
   private lit = 0;
   private around = 0;
   private untouchedOpening = false;
+  // An explicit return may hit the zoom ceiling before its header is resized.
+  // Keep the requested normalized zoom for that same selection until it fits.
+  private returningZoom?: { id: string; zoom: number };
 
   get view(): Readonly<Camera> {
     return this.camera;
@@ -243,24 +246,32 @@ export class Journey {
 
   /** Something else is chosen, or nothing is left of what was. */
   choose() {
+    this.returningZoom = undefined;
     this.hold = { ...this.hold, is: "held" };
   }
   /** The selection is closed: zooming won't find it again. */
   giveUp() {
+    this.returningZoom = undefined;
     this.hold = { ...this.hold, is: "given up" };
   }
   /** Is there at once: at a place, or where it all opens. */
   open(t: Terrain, at?: Point & { zoom: number }) {
     this.untouchedOpening = !at;
+    this.returningZoom = undefined;
     this.flight = this.grip = this.zooming = undefined;
     if (at) {
       const { x, y, zoom } = at;
-      this.camera = { x, y, k: limit(zoom * t.sky.fit, t) };
+      const requested = zoom * t.sky.fit;
+      const k = limit(requested, t);
+      this.camera = { x, y, k };
+      const net = this.chosen(t);
+      if (net && k < requested) this.returningZoom = { id: net.id, zoom };
     } else this.camera = this.chosen(t) ? detail(t) : wholeSky(t.sky);
     this.aimAnew(t);
   }
   /** Flies out to the whole sky. A selection folds back into it on the way. */
   flyHome(t: Terrain, now: number) {
+    this.returningZoom = undefined;
     if (this.chosen(t)) this.hold = { ...this.hold, is: "leaving" };
     this.zooming = this.grip = undefined;
     const to = wholeSky(t.sky);
@@ -360,11 +371,23 @@ export class Journey {
     // Multiplying by the ratio first can lose one bit on a return to the
     // same fit, exchanging a measured cloud marker for a different target.
     // A flight still scales its current camera and its start together.
-    const k = this.flight
+    let k = this.flight
       ? previous.k * by
       : before.sky.fit === after.sky.fit
         ? previous.k
         : (previous.k / before.sky.fit) * after.sky.fit;
+    const saved = this.returningZoom;
+    if (saved) {
+      if (
+        this.chosen(before)?.id === saved.id &&
+        this.chosen(after)?.id === saved.id
+      ) {
+        const requested = saved.zoom * after.sky.fit;
+        k = limit(requested, after);
+        this.aimAnew(after, k);
+        if (k >= requested) this.returningZoom = undefined;
+      } else this.returningZoom = undefined;
+    }
     const camera = (this.camera = { ...previous, k });
     const home = wholeSky(after.sky);
     if (this.flight) {
@@ -409,6 +432,7 @@ export class Journey {
   }
   /** Zooms by a step of the wheel or a button, gliding there. */
   glide(t: Terrain, factor: number, on: Point, now: number): Told {
+    if (factor !== 1) this.returningZoom = undefined;
     const { zooming } = this;
     const step = Math.log(factor);
     // A trackpad already comes in small steps.
@@ -508,8 +532,10 @@ export class Journey {
   }
 
   private bring(t: Terrain, factor: number, from: Point, to: Point): Told {
-    if (factor !== 1 || from.x !== to.x || from.y !== to.y)
+    if (factor !== 1 || from.x !== to.x || from.y !== to.y) {
       this.untouchedOpening = false;
+      this.returningZoom = undefined;
+    }
     const { camera } = this;
     const { sky } = t;
     const active = this.chosen(t);
@@ -626,6 +652,7 @@ export class Journey {
   }
   /** Only a light of the selection remains, until one zooms in at it. */
   private leave(t: Terrain) {
+    this.returningZoom = undefined;
     this.hold.is = "left";
     this.aimAnew(t);
   }
