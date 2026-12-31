@@ -119,3 +119,20 @@ test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Bo
     "Kein gemeinsamer Rand-/Aufschriftspielraum: altes Bild behalten",
   );
 });
+
+test("In der Sternwolke bleibt der Bund getrennt von den 16 Ländern", () => {
+  const owners = [
+    one("Bund", true, "Bund", 80),
+    ...Array.from({ length: 16 }, (_, i) =>
+      one("Land-" + i, true, "Länder", 1.25),
+    ),
+    ...members.filter((m) => !m.owner),
+  ];
+  const layout = check(owners, screen, measure);
+  assert.equal(layout.opens.get("Bund")?.name, 1);
+  assert.equal(layout.at.size, owners.length);
+  for (const cloud of layout.clouds) {
+    if (cloud.sort === "Länder") assert.ok(!cloud.members.includes("Bund"));
+  }
+  assert.deepEqual(layout, arrange(owners.reverse(), screen, measure));
+});

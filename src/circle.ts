@@ -4,6 +4,7 @@ import { phoneWidth, type Point } from "./point.ts";
 
 /** Those of a sort stand together, in this order. */
 const sorts = [
+  "Bund",
   "Länder",
   "Kreise",
   "Städte",
