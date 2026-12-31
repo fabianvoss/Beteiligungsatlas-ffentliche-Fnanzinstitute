@@ -10,7 +10,7 @@ import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { crosses, overlaps, square, type Point } from "../src/point.ts";
 import { Nets } from "../src/selection.ts";
-import { symbolFrom } from "../src/sizes.ts";
+import { halfSymbol, symbolFrom } from "../src/sizes.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import {
   placeTexts,
@@ -512,4 +512,102 @@ test("Neben einem Namen bleibt die unbezifferte eigene Linie antippbar", () => {
     measure,
   ).labels;
   assert.equal(withQuote.get(town)!.left, 103);
+});
+
+test("Ein kompakter Weg wahrt die Enden und zeigt ein Zwischenzeichen nur ohne Fremdlinie", () => {
+  const wants = [
+    want("Mitte", 100, 150, { role: "chosen", size: 48, first: 1 }),
+    want("Ost", 600, 150, { role: "neighbor", first: 0 }),
+    want("Nord", 350, 161, { role: "neighbor", first: 2 }),
+    want("Süd", 350, 285, { role: "neighbor", first: 2 }),
+  ];
+  const open = [
+    ["Mitte", "Ost"],
+    ["Mitte", "Nord"],
+    ["Nord", "Ost"],
+    ["Mitte", "Süd"],
+    ["Süd", "Ost"],
+  ].map(([from, to]) => ({
+    line: line(from, to),
+    own: true,
+    from: wants.find((w) => w.id === from)!,
+    to: wants.find((w) => w.id === to)!,
+  }));
+  const actual = place(wants, {
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: "Ost", protectedFigures: new Set<string>() },
+    },
+    open,
+  });
+  for (const id of ["Mitte", "Ost"]) {
+    assert.ok(actual.symbols.has(id));
+    assert.ok(actual.labels.has(id));
+  }
+  assert.ok(!actual.symbols.has("Nord"));
+  assert.ok(actual.symbols.has("Süd"));
+});
+
+test("Ein kompakter Weg lässt den Ring der Auswahl vor einer Quote frei", () => {
+  const chosen = want("Mitte", 195, 40, {
+    role: "chosen",
+    size: 40,
+    first: 1,
+  });
+  const next = want("Nord", 234, 89, { role: "neighbor", size: 28 });
+  const end = want("Ost", 276, 220, {
+    role: "neighbor",
+    size: 28,
+    first: 0,
+  });
+  const step = line(chosen.id, next.id);
+  const actual = place([chosen, next, end], {
+    screen: phone,
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: end.id, protectedFigures: new Set() },
+    },
+    open: [{ from: chosen, to: next, own: true, line: step }],
+  });
+  const quote = actual.figures.find((figure) => figure.line === step);
+  assert.ok(quote);
+  assert.ok(!overlaps(quote, square(chosen, halfSymbol(true, true))));
+});
+
+test("Ein Zwischenzeichen bleibt ein Stern, wenn sein Vollsymbol den Schritt verdeckt", () => {
+  const chosen = want("Mitte", 195, 40, {
+    role: "chosen",
+    size: 40,
+    first: 1,
+  });
+  const from = want("Nord", 151, 83.125, {
+    role: "neighbor",
+    size: 28,
+    name: false,
+  });
+  const to = want("Süd", 190, 126.25, {
+    role: "neighbor",
+    size: 28,
+    name: false,
+  });
+  const end = want("Ost", 276, 220, {
+    role: "neighbor",
+    size: 28,
+    first: 0,
+  });
+  const step = { ...line(from.id, to.id), value: "3,67 %" };
+  const actual = place([chosen, from, to, end], {
+    screen: phone,
+    net: {
+      way: true,
+      figures: false,
+      compact: { destination: end.id, protectedFigures: new Set() },
+    },
+    open: [{ from, to, own: true, line: step }],
+  });
+  assert.ok(actual.figures.some((figure) => figure.line === step));
+  assert.ok(actual.symbols.has(from.id));
+  assert.ok(!actual.symbols.has(to.id));
 });

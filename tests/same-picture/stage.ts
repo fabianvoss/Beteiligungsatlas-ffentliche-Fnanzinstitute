@@ -1,6 +1,7 @@
 // One state of the map, driven only by the public methods of `Picture`, the way
 // the page drives it. It writes down all that comes back.
 import type { Aim, Scene } from "../../src/picture.ts";
+import { wayDestination } from "../../src/lines.ts";
 import type { Point } from "../../src/point.ts";
 import type { Sprites } from "../../src/sprites.tsx";
 import { grown, plain } from "../graphs.ts";
@@ -266,15 +267,19 @@ export class Stage {
   way(id: string, view: View, hidden: string[] = []): Shown | undefined {
     if (view === "direct") return;
     const net = this.net(id, view, hidden);
-    const steps = this.side
+    const route = this.side
       .sightNets(id, hidden)
-      ?.[view].net.lines.flatMap((line) => (line.steps ? [line.steps] : []))
-      .sort((a, b) => b.length - a.length)[0];
-    if (!net || !steps) return;
+      ?.[view].net.lines.filter((line) => line.steps)
+      .sort((a, b) => b.steps!.length - a.steps!.length)[0];
+    const steps = route?.steps;
+    if (!net || !route || !steps) return;
     const covered =
       this.setting.width <= phoneWidth ? foot.way : foot.wayOnLaptop;
     const lines = this.side.stepLines(steps);
-    return { ...net, way: { lines, foot: covered } };
+    return {
+      ...net,
+      way: { lines, foot: covered, destination: wayDestination(route, id) },
+    };
   }
   private filtered = new Map<string, Shown["recorded"]>();
   /** The map notices by the list itself whether a filter changed. */

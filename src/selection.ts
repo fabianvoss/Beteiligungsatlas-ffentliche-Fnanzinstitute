@@ -14,9 +14,15 @@ import {
 } from "./open-sky.ts";
 import { crosses, square, type Point, type Rect } from "./point.ts";
 import { neighborsOf } from "./sky.ts";
-import { halfSymbol, roomUnder, symbolSizes } from "./sizes.ts";
+import { halfSymbol, roomUnder, symbolSizes, wayPointRoom } from "./sizes.ts";
 import { membersOf } from "./surroundings.ts";
-import { layoutWay, nameBox, type Side, type WayLayout } from "./way-layout.ts";
+import {
+  layoutCompactWay,
+  layoutWay,
+  nameBox,
+  type Side,
+  type WayLayout,
+} from "./way-layout.ts";
 
 /** What is to stand in the middle, and with which lines. */
 export type Chosen = Readonly<{
@@ -27,12 +33,21 @@ export type Chosen = Readonly<{
   foot: number;
   /** The steps of a way between it and one of its neighbors. */
   way?: readonly Line[];
+  /** The other end of the actual relationship opened from the selection. */
+  destination?: string;
   /** It was left: only its light remains in the sky. */
   left?: boolean;
 }>;
 
 /** A way as it stands around the selection, in pixels at zoom 1. */
 export type Way = Readonly<{
+  /** The selected relationship's other end, if known on this way. */
+  destination?: string;
+  /** Opening measured with the complete way and separately reachable details. */
+  compact?: Readonly<{
+    detailAt: number;
+    protectedFigures: ReadonlySet<string>;
+  }>;
   lines: readonly Line[];
   /** The recorded lines between the same two: drawn once, as part of it. */
   told: ReadonlySet<Line>;
@@ -87,6 +102,7 @@ export class Nets {
   };
   /** Every way that was arranged, by all that its arrangement depends on. */
   private ways = new Map<string, WayLayout>();
+  private compactWays = new Map<string, WayLayout | undefined>();
 
   /** All institutions with all their relationships. */
   constructor(graph: Graph, measure: Measure) {
@@ -107,12 +123,15 @@ export class Nets {
     /** The sky on this screen. */
     sky: OpenSky,
     screen: Screen,
+    compact?: ReadonlySet<string>,
   ): Selection {
-    const { id, own, way: steps } = chosen;
+    const { id, own, way: steps, destination } = chosen;
     const members = membersOf(this.graph, id, own);
     const { circle, net: around } = this.netOf(chosen, recorded, sky, screen);
     const opens = sky.fit * sky.zooms.opens;
-    const found = steps && this.wayFrom(id, steps, around, recorded, screen);
+    const found =
+      steps &&
+      this.wayFrom(id, steps, around, recorded, screen, destination, compact);
     const net = found?.net ?? around;
     const k0 = opens / (found?.zoom ?? 1);
     const at = sky.places.get(id)!;
@@ -141,7 +160,9 @@ export class Nets {
       extent,
       k0,
       opens,
-      roomy: steps ? 1 : this.roomFor(id, circle, figures, screen),
+      roomy: steps
+        ? (found?.way.compact?.detailAt ?? 1)
+        : this.roomFor(id, circle, figures, screen),
       sides: this.freeSides(id, circle, screen),
     };
   }
@@ -183,6 +204,8 @@ export class Nets {
     net: Places,
     recorded: readonly Line[],
     { width, height, foot, narrow }: Screen,
+    destination?: string,
+    compact?: ReadonlySet<string>,
   ) {
     const ids = [...new Set(lines.flatMap((l) => [l.source, l.target]))];
     const nodes = ids.map((id) => {
@@ -204,7 +227,24 @@ export class Nets {
     const key = JSON.stringify([nodes, edges, area]);
     const known = this.ways.get(key) ?? layoutWay(nodes, edges, area);
     this.ways.set(key, known);
-    const { places, box, zoom, middle } = known;
+    const validDestination =
+      destination && destination !== focus && ids.includes(destination)
+        ? destination
+        : undefined;
+    const profile =
+      compact && validDestination
+        ? { focus, destination: validDestination, pointRoom: wayPointRoom }
+        : undefined;
+    const compactKey = profile && JSON.stringify([nodes, edges, area, profile]);
+    if (compactKey && !this.compactWays.has(compactKey))
+      this.compactWays.set(
+        compactKey,
+        layoutCompactWay(nodes, edges, area, profile!),
+      );
+    const alternative = compactKey
+      ? this.compactWays.get(compactKey)
+      : undefined;
+    const { places, box, zoom, middle } = alternative ?? known;
     const { x, y } = places.get(focus)!;
     const relative = (p: Point) => ({ x: p.x - x, y: p.y - y });
     const order = new Map([...places].map(([id, p]) => [id, relative(p)]));
@@ -234,6 +274,9 @@ export class Nets {
       (symbolSizes(narrow).small / 2 + 6) / zoom,
     );
     const way: Way = {
+      ...(validDestination && { destination: validDestination }),
+      ...(alternative &&
+        compact && { compact: { detailAt: 2, protectedFigures: compact } }),
       lines,
       told: new Set(
         recorded.filter(({ source, target }) =>
@@ -247,7 +290,9 @@ export class Nets {
         top: box.top - y,
         bottom: box.bottom - y,
       },
-      middle: relative(middle),
+      middle: relative(
+        alternative ? { ...middle, y: middle.y + hintHeight / 2 } : middle,
+      ),
     };
     return {
       way,

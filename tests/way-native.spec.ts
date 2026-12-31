@@ -1,0 +1,206 @@
+import { build } from "esbuild";
+import { expect, test, type Page } from "@playwright/test";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { atlas } from "../src/model.ts";
+import { stepLines } from "../src/surroundings.ts";
+import {
+  back,
+  choose,
+  link,
+  net,
+  settled,
+  show,
+  wayResult,
+  phone,
+} from "./controls.ts";
+import type {} from "./way-native-observer.ts";
+
+let app: Promise<string> | undefined;
+async function appUrl() {
+  return (app ??= (async () => {
+    const dir = await mkdtemp(join(tmpdir(), "atlas-way-native-"));
+    const { outputFiles } = await build({
+      entryPoints: ["tests/way-native-entry.ts", "src/style.css"],
+      outdir: dir,
+      bundle: true,
+      write: false,
+      format: "iife",
+      target: "es2022",
+      loader: { ".woff2": "dataurl" },
+      define: { "process.env.NODE_ENV": '"production"' },
+    });
+    const text = (suffix: string) =>
+      outputFiles.find((f) => f.path.endsWith(suffix))!.text;
+    const file = join(dir, "index.html");
+    await writeFile(
+      file,
+      `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beteiligungsatlas</title><link rel="icon" href="data:,"><style>${text(".css")}</style></head><body><div id="root"></div><script>${text(".js")}</script></body></html>`,
+    );
+    return pathToFileURL(file).href;
+  })());
+}
+
+async function actualOpen(
+  page: Page,
+  source: string,
+  destination: string,
+  phoneHeight = 852,
+) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  if (phone(page))
+    await page.setViewportSize({ width: 393, height: phoneHeight });
+  await page.goto(await appUrl());
+  await page.evaluate(async () => {
+    await document.fonts.load("500 12px Plex");
+    await document.fonts.load("400 11px Plex");
+  });
+  const from = atlas.profile(source).short,
+    to = atlas.profile(destination).short;
+  await choose(page, from);
+  await show(page, "Vermögen");
+  await enter(page, from, to);
+  return page.evaluate(() => window.nativeWaySnapshot());
+}
+async function enter(page: Page, from: string, to: string) {
+  const quote = link(page, from, to);
+  await expect(quote).toHaveCount(1);
+  await quote.focus();
+  await quote.press("Enter");
+  await expect(wayResult(page)).toBeVisible();
+  await settled(page);
+}
+function route(source: string, destination: string) {
+  if (!atlas.graph.institutions.some((i) => i.id === source)) return;
+  return atlas
+    .assetsNet(source, [])
+    .stakes.find((s) => s.target === destination);
+}
+const expectedOf = (stake: NonNullable<ReturnType<typeof route>>) => ({
+  ids: [...new Set(stake.steps.flatMap((s) => [s.from, s.to]))].sort(),
+  lines: stepLines(stake.steps).map((l) => l.id),
+});
+function verifyIdentity(
+  opening: Awaited<ReturnType<typeof actualOpen>>,
+  source: string,
+  destination: string,
+  stake: NonNullable<ReturnType<typeof route>>,
+) {
+  const expected = expectedOf(stake);
+  expect(opening.geometry.focus).toBe(source);
+  expect(opening.geometry.destination).toBe(destination);
+  expect(opening.geometry.lineIds).toEqual(expected.lines);
+  expect(opening.observation.members.map((n) => n.id).sort()).toEqual(
+    expected.ids,
+  );
+  expect(opening.observation.lines.map((l) => l.id).sort()).toEqual(
+    [...expected.lines].sort(),
+  );
+}
+
+test("Native ordinary Saarbrücken → BBS route remains full and readable (8/9)", async ({
+  page,
+}, info) => {
+  const source = "sparkasse-saarbruecken",
+    destination = "buergschaftsbank-saarland",
+    stake = route(source, destination)!;
+  const expected = expectedOf(stake);
+  expect(expected.ids).toHaveLength(8);
+  expect(expected.lines).toHaveLength(9);
+  const opening = await actualOpen(page, source, destination);
+  await info.attach("ordinary-opening", {
+    body: JSON.stringify(opening),
+    contentType: "application/json",
+  });
+  verifyIdentity(opening, source, destination, stake);
+  expect(opening.compact).toBe(false);
+  const legacy = await page.evaluate(() => window.nativeOrdinaryGeometry());
+  expect(opening.geometry.points).toEqual(legacy.points);
+  expect(opening.geometry.box).toEqual(legacy.box);
+  expect(opening.geometry.middle).toEqual(legacy.middle);
+  expect(legacy.actualZoom).toBeCloseTo(legacy.zoom, 9);
+  expect(opening.errors).toEqual([]);
+  const missing = opening.observation.members.filter(
+    (n) => !n.painted || !n.symbol || !n.hit || !n.name,
+  );
+  expect(missing).toEqual([]);
+  for (const line of opening.expected.lines) {
+    const seen = opening.observation.lines.find((l) => l.id === line.id);
+    expect(seen?.hit, line.id).toBe(true);
+    if (line.quote !== undefined)
+      expect(seen?.quote, line.id).toEqual(line.quote);
+  }
+});
+
+test("Native Germersheim → OEV complete iPhone opening (21/31), near identities and Back", async ({
+  page,
+}, info) => {
+  test.skip(
+    !phone(page),
+    "Historical 393px phone regression; two Desktop OEV cases remain in representative.spec.ts",
+  );
+  const source = "landkreis-germersheim",
+    destination = "oev-online-dienste",
+    stake = route(source, destination);
+  test.skip(
+    !stake && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
+    "Historical route absent from current published stock; full candidate coverage incomplete",
+  );
+  if (!stake) throw Error("Full-stock mandatory route missing");
+  const expected = expectedOf(stake);
+  expect(expected.ids).toHaveLength(21);
+  expect(expected.lines).toHaveLength(31);
+  test.setTimeout(90_000);
+  // The pinned iPhone 15 viewport is 393 × 659; 852 is its device screen.
+  // Keep the historical actual map frame (393 × 546), not a larger one.
+  const start = Date.now(),
+    opening = await actualOpen(page, source, destination, 659);
+  await info.attach("opening", {
+    body: JSON.stringify({ opening, elapsedMs: Date.now() - start }),
+    contentType: "application/json",
+  });
+  verifyIdentity(opening, source, destination, stake);
+  expect(opening.screen).toMatchObject({ width: 393, height: 546, foot: 103 });
+  expect(opening.errors).toEqual([]);
+  // An actual public tap, Back, leave the way, and reopen through the same quote.
+  const station = opening.observation.members.find(
+    (n) => n.id !== source && n.id !== destination && n.at,
+  )!;
+  const canvas = (await net(page).locator("canvas").first().boundingBox())!;
+  await page.touchscreen.tap(
+    canvas.x + station.at!.x,
+    canvas.y + station.at!.y,
+  );
+  await expect(wayResult(page)).toHaveCount(0);
+  await settled(page);
+  expect(await page.evaluate(() => window.nativeWayFocus())).toBe(station.id);
+  await back(page).click();
+  await expect(wayResult(page)).toBeVisible();
+  await settled(page);
+  const restored = await page.evaluate(() => window.nativeWaySnapshot());
+  expect(restored.geometry).toEqual(opening.geometry);
+  expect(restored.camera).toEqual(opening.camera);
+  expect(restored.observation).toEqual(opening.observation);
+  await back(page).click();
+  await expect(wayResult(page)).toHaveCount(0);
+  await settled(page);
+  await enter(
+    page,
+    atlas.profile(source).short,
+    atlas.profile(destination).short,
+  );
+  const reopened = await page.evaluate(() => window.nativeWaySnapshot());
+  expect(reopened.geometry).toEqual(opening.geometry);
+  expect(reopened.camera).toEqual(opening.camera);
+  expect(reopened.observation).toEqual(opening.observation);
+  const near = await page.evaluate(() => window.nativeWayNear());
+  await info.attach("near", {
+    body: JSON.stringify({ near, elapsedMs: Date.now() - start }),
+    contentType: "application/json",
+  });
+  expect(near.geometry).toEqual(opening.geometry);
+  expect(near.pendingMembers).toEqual([]);
+  expect(near.pendingLines).toEqual([]);
+});

@@ -15,6 +15,7 @@ import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
 import { historicalSelectedName } from "./selected-name.ts";
+import { namedWayTitles } from "./named-way-risks.ts";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -84,17 +85,42 @@ for (const r of manifest.routes) {
     page,
   }, info) => {
     info.annotations.push({ type: "risk", description: r.reasons.join("; ") });
+    const audit =
+      process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
+      namedWayTitles(info.project.name).includes(info.title);
     const resultFound = await page.evaluate(
-      async ({ r, size, result }) => {
+      async ({ r, size, result, audit }) => {
         const map = await window.openMap(size);
-        return map.ways([r.focus], r.view, result, {
-          source: r.source,
-          target: r.target,
-          expectedSteps: r.steps,
-        });
+        return map.ways(
+          [r.focus],
+          r.view,
+          result,
+          {
+            source: r.source,
+            target: r.target,
+            expectedSteps: r.steps,
+          },
+          audit,
+        );
       },
-      { r, size: { ...wayScreen(page), graphDigest }, result: result(page) },
+      {
+        r,
+        size: { ...wayScreen(page), graphDigest },
+        result: result(page),
+        audit,
+      },
     );
+    if (audit) {
+      await info.attach("named-way-audit", {
+        body: JSON.stringify({
+          audits: resultFound.audits,
+          raw: resultFound.raw,
+          qualified: resultFound.qualified,
+        }),
+        contentType: "application/json",
+      });
+      expect(resultFound.audits).toHaveLength(1);
+    }
     expect(resultFound.count).toBe(1);
     expect(resultFound.found).toEqual([]);
   });
@@ -121,19 +147,37 @@ for (const focus of physicalFocuses) {
       "Mandatory physical route absent; full candidate coverage incomplete",
     );
     if (!route) throw Error("Missing mandatory physical route");
+    const audit =
+      process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
+      namedWayTitles(info.project.name).includes(info.title);
     const measured = await page.evaluate(
-      async ({ size, route }) =>
-        (await window.openMap(size)).physicalWay(route.focus, route.target, {
-          source: route.source,
-          target: route.target,
-          expectedSteps: route.steps,
-        }),
-      { size: screen(page), route },
+      async ({ size, route, audit }) =>
+        (await window.openMap(size)).physicalWay(
+          route.focus,
+          route.target,
+          {
+            source: route.source,
+            target: route.target,
+            expectedSteps: route.steps,
+          },
+          audit,
+        ),
+      { size: screen(page), route, audit },
     );
     info.annotations.push({
       type: "historical regression",
       description: "52782925026 / 163376197741",
     });
+    if ("evidence" in measured)
+      await info.attach("physical-way-evidence", {
+        body: JSON.stringify(
+          audit
+            ? { audit: measured.evidence, raw: measured.errors }
+            : measured.evidence,
+        ),
+        contentType: "application/json",
+      });
+    if (audit) expect(measured.evidence).toBeDefined();
     expect(measured.members).toBe(route.members.length);
     expect(measured.lines).toBe(route.steps.length);
     expect(measured.errors).toEqual([]);

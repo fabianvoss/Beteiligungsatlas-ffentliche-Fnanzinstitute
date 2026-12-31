@@ -33,8 +33,14 @@ import {
   roomUnder,
   symbolFrom,
   symbolFull,
+  wayPointRoom,
 } from "./sizes.ts";
-import { figurePlace, within } from "./way-layout.ts";
+import {
+  figurePlace,
+  stepCrossesStation,
+  stepHasExposedStroke,
+  within,
+} from "./way-layout.ts";
 
 /** An institution in the picture that may get a symbol and a name. */
 export type Want = Readonly<
@@ -103,6 +109,11 @@ export type Ground = Readonly<{
     way: boolean;
     /** Other lines tell their figures as well. */
     figures: boolean;
+    /** Opening of a measured whole-way alternative. */
+    compact?: Readonly<{
+      destination: string;
+      protectedFigures: ReadonlySet<string>;
+    }>;
   }>;
   /** While the picture moves: where the texts will stand in the end. */
   goal?: Partial<Memory>;
@@ -524,6 +535,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
+  const compact = ground.net!.compact;
   const bare =
     narrow && !ground.net!.way
       ? ground.open.filter(
@@ -531,7 +543,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         )
       : [];
   // Where some go without a name, a line below says so.
-  if (own.some(({ promised }) => promised === undefined))
+  if (compact || own.some(({ promised }) => promised === undefined))
     board.hint = hintHeight;
 
   const all = new Places<Want>();
@@ -542,6 +554,13 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       (other) => other !== want && test(other, gap(want, other)),
     );
   const symbols = new Set<Want>();
+  const symbolRoom = (want: Want) =>
+    square(
+      want,
+      compact && want.role === "chosen"
+        ? halfSymbol(true, narrow)
+        : want.size / 2,
+    );
   const symbol = (want: Want) => {
     if (!want.size) return false;
     // The selection is larger than the others.
@@ -552,7 +571,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
         apart < Math.max(want.size + 2, (other.size + want.size) / 2),
     );
     if (stands) return false;
-    const box = square(want, want.size / 2);
+    const box = symbolRoom(want);
     if (taken.cover([box], ({ text }) => text)) return false;
     // A star needs room around it. A neighbor of the selection only needs it
     // among symbols, as does the one that is in the middle.
@@ -610,7 +629,11 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     }
     if (!symbol && !own && board.hides(want)) return;
     // A neighbor shows its name even as a point, if the name finds room.
-    const radius = symbol ? halfSymbol(role === "chosen", narrow) : star;
+    const radius = symbol
+      ? halfSymbol(role === "chosen", narrow)
+      : compact && own
+        ? wayPointRoom
+        : star;
     const order = paired
       ? [...new Set([first ?? below, below, 0, 1, 3])]
       : board.order(want, true);
@@ -701,12 +724,84 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     0,
     sure ? own.length : Math.round((width * height) / 20000),
   );
-  if (sure) for (const want of own) symbol(want);
-  const points = own.map((want) => ({ want, box: square(want, 9) }));
+  if (sure && !compact) for (const want of own) symbol(want);
+  const points = own.map((want) => ({ want, box: square(want, wayPointRoom) }));
   const labelOwn = (own: Want) =>
     label(own, () =>
       points.flatMap(({ want, box }) => (want === own ? [] : [box])),
     );
+  if (compact) {
+    // Reserve all real stations before any optional label or figure. The two
+    // ends have first claim; an intermediate only grows if that cannot cover a
+    // mandatory point, a figure, or the straight line of another station.
+    const ends = own.filter(
+      (w) => w.role === "chosen" || w.id === compact.destination,
+    );
+    const intermediate = own.filter((w) => !ends.includes(w));
+    const reserved = new Map(
+      intermediate.map((w) => [w, [square(w, wayPointRoom)]]),
+    );
+    for (const want of ends) symbol(want);
+    for (const room of reserved.values()) board.take(room);
+    for (const want of ends) labelOwn(want);
+    const steps = stepFigures(way, board);
+    const clearOfLines = (want: Want) =>
+      way.every(
+        ({ line, from, to }) =>
+          touches(line, want.id) ||
+          !stepCrossesStation(from, to, want, want.size / 2),
+      );
+    const area = {
+      left: 0,
+      top: 0,
+      right: width,
+      bottom: height - ground.screen!.foot - board.hint,
+    };
+    const keepsIncidentStrokes = (want: Want, box: Rect) => {
+      const masks = [
+        ...own
+          .filter((other) => other !== want)
+          .map((other) =>
+            symbols.has(other)
+              ? symbolRoom(other)
+              : square(other, wayPointRoom),
+          ),
+        ...labels.values(),
+        ...steps,
+      ];
+      const asStar = [...masks, square(want, wayPointRoom)];
+      const asSymbol = [...masks, box];
+      return way.every(
+        (step) =>
+          !touches(step.line, want.id) ||
+          !stepHasExposedStroke(step, asStar, area) ||
+          stepHasExposedStroke(step, asSymbol, area),
+      );
+    };
+    for (const want of intermediate) {
+      const room = reserved.get(want)!;
+      const box = symbolRoom(want);
+      taken.remove(room);
+      if (
+        !board.inside(box) ||
+        !clearOfLines(want) ||
+        !board.free(box) ||
+        !keepsIncidentStrokes(want, box) ||
+        !symbol(want)
+      )
+        board.take(room);
+    }
+    for (const want of intermediate) labelOwn(want);
+    for (const want of others)
+      if (clearOfLines(want) && symbol(want) && want.promised !== undefined)
+        label(want);
+    for (const want of others) label(want);
+    return {
+      symbols: new Set([...symbols].map((w) => w.id)),
+      shrunk: new Map(),
+      steps,
+    };
+  }
   for (const want of lead) {
     if (!sure) symbol(want);
     labelOwn(want);
@@ -757,9 +852,23 @@ function stepFigures(way: readonly Open[], board: Board) {
   const { ground, measure, slots } = board;
   const length = ({ from, to }: Open) => gap(from, to);
   // Those with the least choice come first.
+  const protectedFigures = ground.net?.compact?.protectedFigures;
+  const tier = (line: Line) =>
+    protectedFigures
+      ? Number(protectedFigures.has(line.id)) * 2 +
+        Number((line.share ?? -1) >= 5)
+      : 0;
+  const kept = (places: ReadonlyMap<Line, unknown>) =>
+    [...places.keys()].filter((l) => protectedFigures?.has(l.id)).length;
+  const material = (places: ReadonlyMap<Line, unknown>) =>
+    protectedFigures
+      ? [...places.keys()].filter((l) => (l.share ?? -1) >= 5).length
+      : 0;
   const told = way
     .filter(({ line }) => line.value)
-    .sort((a, b) => byLength(length(a), length(b)));
+    .sort(
+      (a, b) => tier(b.line) - tier(a.line) || byLength(length(a), length(b)),
+    );
   /** Where they stand on their lines, the first ones as they like. */
   const placed = (told: Open[], slots?: ReadonlyMap<string, number>) => {
     const places = new Map<Line, { t: number; box: Rect }>();
@@ -771,6 +880,7 @@ function stepFigures(way: readonly Open[], board: Board) {
         figureWidth(line, measure),
         (box) =>
           board.free(box) &&
+          (!protectedFigures || board.inside(box)) &&
           ![...places.values()].some((p) => overlaps(box, p.box)) &&
           !way.some((o) => o !== step && within(o.from, o.to, box)),
         slots?.get(line.id),
@@ -780,10 +890,21 @@ function stepFigures(way: readonly Open[], board: Board) {
     return places;
   };
   let places = placed(told, ground.goal?.slots ?? slots);
-  for (const order of [told, [...told].reverse()]) {
+  const retry = protectedFigures
+    ? [3, 2, 1, 0].flatMap((level) =>
+        told.filter((o) => tier(o.line) === level).reverse(),
+      )
+    : [...told].reverse();
+  for (const order of [told, retry]) {
     if (places.size === told.length) break;
     const anew = placed(order);
-    if (anew.size > places.size) places = anew;
+    if (
+      kept(anew) > kept(places) ||
+      (kept(anew) === kept(places) &&
+        (material(anew) > material(places) ||
+          (material(anew) === material(places) && anew.size > places.size)))
+    )
+      places = anew;
   }
   const found: Figure[] = [];
   for (const [line, { t, box }] of places) {

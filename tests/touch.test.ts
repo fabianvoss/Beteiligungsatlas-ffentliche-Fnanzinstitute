@@ -3,6 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ends, visible } from "../src/frame.ts";
+import {
+  compactWayFits,
+  legacyWayNeedsCompact,
+} from "../src/compact-way-opening.ts";
+import { letters } from "./letters.ts";
 import type { Item, Label, Selection } from "../src/frame.ts";
 import { atlas } from "../src/model.ts";
 import { center, holds, type Point } from "../src/point.ts";
@@ -447,4 +452,60 @@ test("Fehlt einem Nachbarn der Name, sagt es die Karte, bis alle Platz haben", (
   assert.equal(seen(false, { active: false }), false);
   assert.equal(seen(false, from(9)), true);
   assert.equal(seen(false, from(10)), false);
+});
+
+test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlinien", () => {
+  const lines = [line("a", "b"), line("b", "c"), line("a", "c")];
+  const { measure } = letters(atlas.graph);
+  const example = (
+    middle: readonly [number, number],
+    compact: boolean,
+    value?: Line,
+    end: readonly [number, number] = [300, 500],
+  ) => {
+    const route = value ? [...lines.slice(0, 2), value] : lines;
+    const net = chosenOf("a", { way: route });
+    const selected = {
+      ...net,
+      k0: compact ? 5 : 10,
+      way: {
+        ...net.way!,
+        destination: "c",
+        ...(compact && {
+          compact: { detailAt: 2, protectedFigures: new Set<string>() },
+        }),
+      },
+    };
+    const t = frame(
+      { a: [100, 100], b: middle, c: end },
+      {
+        selection: selected,
+        active: true,
+        morph: 1,
+        open: route.map((line) => ({ line, own: true })),
+        labels: {
+          a: { ...label(10, 55), lines: ["a"] },
+          c: { ...label(310, 530), lines: ["c"] },
+        },
+      },
+    );
+    for (const n of t.items) if (n.id !== "b") n.size = n.id === "a" ? 40 : 28;
+    return { ...t, symbols: new Set(t.items.filter((n) => n.id !== "b")) };
+  };
+  assert.equal(legacyWayNeedsCompact(example([80, 300], false)), false);
+  assert.equal(
+    legacyWayNeedsCompact(example([80, 300], false, undefined, [385, 500])),
+    false,
+  );
+  assert.equal(legacyWayNeedsCompact(example([80, 620], false)), true);
+  // The straight stroke cuts the point's reserved space beside its center.
+  assert.equal(legacyWayNeedsCompact(example([211, 300], false)), true);
+  assert.equal(compactWayFits(example([80, 300], true), measure), true);
+  assert.equal(compactWayFits(example([211, 300], true), measure), false);
+  assert.equal(compactWayFits(example([200, 300], true), measure), false);
+  // An exact figure may not be omitted if its actual permitted slot is free.
+  assert.equal(
+    compactWayFits(example([80, 300], true, line("a", "c", "50 %")), measure),
+    false,
+  );
 });

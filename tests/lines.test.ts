@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lanesOf, type Line } from "../src/lines.ts";
+import { lanesOf, wayDestination, type Line } from "../src/lines.ts";
 
 const line = (source: string, target: string): Line => ({
   id: source + ">" + target,
@@ -36,4 +36,15 @@ test("Die Linien der Auswahl teilen sich den Platz nur untereinander", () => {
   // Lines that are recorded and chosen at once go by the selection.
   const again = lanesOf([first, second, chosen], [first, second]);
   assert.deepEqual([again.get(first), again.get(second)], [-3.5, 3.5]);
+});
+
+// The destination is what the open way leads to from the current selection,
+// regardless of its direction (owners or holdings).
+test("Das Ziel eines Wegs ist das andere Ende der geöffneten Beziehung", () => {
+  const relationship = line("a", "b");
+  assert.equal(wayDestination(relationship, "a"), "b");
+  assert.equal(wayDestination(relationship, "b"), "a");
+  assert.equal(wayDestination(relationship, "c"), undefined);
+  assert.equal(wayDestination(relationship, undefined), undefined);
+  assert.equal(wayDestination(line("a", "a"), "a"), undefined);
 });

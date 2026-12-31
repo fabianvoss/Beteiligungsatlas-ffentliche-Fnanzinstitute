@@ -7,6 +7,7 @@ import {
   isUpright,
   Journey,
   middleOf,
+  openingCamera,
   standing,
   wholeSky,
   type Standing,
@@ -14,6 +15,11 @@ import {
   type Told,
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
+import {
+  compactWayFits,
+  legacyWayNeedsCompact,
+  protectedWayFigures,
+} from "./compact-way-opening.ts";
 import { Skies, type Grown, type OpenSky, type Screen } from "./open-sky.ts";
 import { Painter } from "./paint.ts";
 import {
@@ -93,7 +99,12 @@ type Report = {
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** What is selected, with all lines that are its own. */
 const contentOf = (active?: Selection) =>
-  [active?.id, wording(active?.own), wording(active?.way?.lines)].join(" ");
+  [
+    active?.id,
+    wording(active?.own),
+    wording(active?.way?.lines),
+    ...(active?.way?.compact ? [active.way.destination, "compact"] : []),
+  ].join(" ");
 /** Before any text has stood anywhere. */
 const nowhere: Memory = { sides: new Map(), slots: new Map() };
 
@@ -290,7 +301,8 @@ export class Picture {
       shown.recorded === this.shown.recorded &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
-          wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
+          wording(shown.way?.lines) === wording(this.selection!.way?.lines) &&
+          shown.way?.destination === this.selection!.way?.destination));
     this.shown = shown;
     this.aim = aim;
     const { screen } = this;
@@ -330,8 +342,37 @@ export class Picture {
     this.memory = { ...this.memory, slots: new Map() };
     const { shown, selection } = this;
     this.lanes = lanesOf(shown.recorded, selection?.lines);
+    // Only an actual incomplete legacy opening may ask for the alternative.
+    // Compose with the same camera, label allocator, lanes and hit oracle as
+    // the real opening; a rejected proposal leaves the old selection intact.
+    if (
+      !shown.focus ||
+      !selection?.way?.destination ||
+      selection.opens / selection.k0 >= 1
+    )
+      return;
+    const prospect = (active: Selection) =>
+      this.compose({
+        camera: openingCamera({ ...this.terrain, net: active }),
+        active,
+        away: false,
+        focusing: 1,
+        memory: nowhere,
+      });
+    const before = prospect(selection).frame;
+    if (!legacyWayNeedsCompact(before)) return;
+    this.select(protectedWayFigures(before));
+    const alternate = this.selection;
+    if (alternate?.way?.compact) {
+      const proposed = prospect(alternate);
+      if (compactWayFits(proposed.frame, this.text)) {
+        this.memory = proposed.memory;
+        return;
+      }
+    }
+    this.selection = selection;
   }
-  private select() {
+  private select(compact?: ReadonlySet<string>) {
     const { shown, selection } = this;
     const id = shown.focus ?? selection?.id;
     if (!id || !this.byId.has(id)) {
@@ -344,10 +385,11 @@ export class Picture {
     const { own, way } = shown.focus ? shown : selection!;
     const left = !shown.focus;
     this.selection = this.nets.around(
-      { id, own, foot, way: way?.lines, left },
+      { id, own, foot, way: way?.lines, destination: way?.destination, left },
       recorded,
       this.sky,
       this.screen,
+      compact ?? (left ? selection?.way?.compact?.protectedFigures : undefined),
     );
   }
 
@@ -640,7 +682,19 @@ export class Picture {
         zoom: camera.k / this.sky.fit,
         sparse: this.sky.sparse,
         open,
-        net: active && { way: !!active.way, figures: explore >= 0.5 },
+        net: active && {
+          way: !!active.way,
+          figures: explore >= 0.5,
+          ...(active.way?.compact &&
+            active.way.destination &&
+            morph === 1 &&
+            z + 1e-6 < active.way.compact.detailAt && {
+              compact: {
+                destination: active.way.destination,
+                protectedFigures: active.way.compact.protectedFigures,
+              },
+            }),
+        },
         goal,
       },
       memory,

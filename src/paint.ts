@@ -23,7 +23,12 @@ import {
   type Rect,
 } from "./point.ts";
 import type { Sprites } from "./sprites.tsx";
-import { symbolFrom, symbolFull, symbolSizes } from "./sizes.ts";
+import {
+  symbolFrom,
+  symbolFull,
+  symbolSizes,
+  wayStrokeWidth,
+} from "./sizes.ts";
 import { glow, relationshipColors } from "./symbols.ts";
 
 /** A figure takes the color of its line, a little lighter. */
@@ -390,7 +395,11 @@ export class Painter {
     const alpha = mix(0.65 * light, 0.85, focusing);
     if (alpha < 0.02) return;
     ctx.globalAlpha = alpha;
-    ctx.lineWidth = mix(active ? 1.4 : 1.8, selection.way ? 1.6 : 1.2, morph);
+    ctx.lineWidth = mix(
+      active ? 1.4 : 1.8,
+      selection.way ? wayStrokeWidth : 1.2,
+      morph,
+    );
     for (const line of selection.lines) {
       const [from, to] = ends(line, frame);
       if (!visible(from, to, screen)) continue;

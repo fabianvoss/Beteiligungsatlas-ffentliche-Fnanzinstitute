@@ -4,7 +4,58 @@
 //
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
-import type { Point, Rect } from "./point.ts";
+import {
+  gap as pointGap,
+  passage,
+  square,
+  type Point,
+  type Rect,
+} from "./point.ts";
+import { wayStrokeWidth } from "./sizes.ts";
+
+/** Where a painted step enters the reserved square of a station, in screen pixels. */
+function stationPassage(
+  from: Point,
+  to: Point,
+  station: Point,
+  halfRoom: number,
+) {
+  return passage(from, to, square(station, halfRoom + wayStrokeWidth / 2));
+}
+
+export function stepCrossesStation(
+  from: Point,
+  to: Point,
+  station: Point,
+  halfRoom: number,
+) {
+  return !!stationPassage(from, to, station, halfRoom);
+}
+
+/** Whether at least one pixel of the straight stroke remains exposed. */
+export function stepHasExposedStroke(
+  { from, to }: { from: Point; to: Point },
+  masks: readonly Rect[],
+  area: Rect,
+) {
+  const part = passage(from, to, area);
+  if (!part) return false;
+  const [start, end] = part;
+  const length = pointGap(from, to);
+  let covered = start;
+  for (const [a, b] of masks
+    .flatMap((mask) => {
+      const interval = passage(from, to, mask);
+      return interval ? [interval] : [];
+    })
+    .sort((a, b) => a[0] - b[0])) {
+    if (b <= covered) continue;
+    if ((Math.min(a, end) - covered) * length >= 1) return true;
+    covered = Math.max(covered, b);
+    if (covered >= end) return false;
+  }
+  return (end - covered) * length >= 1;
+}
 
 /** An institution with half its symbol and what its name takes up. */
 type WayNode = {
@@ -600,3 +651,266 @@ const lengthOf = (e: WayEdge, places: Map<string, Point>) => {
     b = places.get(e.to)!;
   return Math.hypot(a.x - b.x, a.y - b.y);
 };
+
+/** A compact opening models only its two named ends and mandatory point room.
+ * Neither optional names nor figures are removed from the underlying route.
+ * Coordinates are opening pixels; an unsuccessful bounded search returns nothing.
+ * The caller still has to verify the actual rendered opening.
+ */
+export function layoutCompactWay(
+  nodes: WayNode[],
+  edges: WayEdge[],
+  area: Area,
+  {
+    focus,
+    destination,
+    pointRoom,
+  }: { focus: string; destination: string; pointRoom: number },
+): WayLayout | undefined {
+  const { down, width, height } = area;
+  if (
+    focus === destination ||
+    !nodes.some((n) => n.id === focus) ||
+    !nodes.some((n) => n.id === destination) ||
+    pointRoom <= 0 ||
+    width <= 0 ||
+    height <= 0
+  )
+    return;
+  const ids = nodes.map((n) => n.id);
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const links = edges.map((e) => [index.get(e.from)!, index.get(e.to)!]);
+  const named = nodes.map((n) => n.id === focus || n.id === destination);
+  const radii = nodes.map((n, i) => (named[i] ? n.radius : pointRoom));
+  const alongRoom = down ? height : width;
+  const level = levelsOf(ids, edges, false);
+  const count = Math.max(1, ...level.values());
+  const ends = radii.filter((_, i) => named[i]).reduce((a, b) => a + b, 0);
+  const step = (alongRoom - ends - 32) / count;
+  if (step <= 0) return;
+  const along = ids.map((id) => level.get(id)! * step);
+  const first = start(ids, edges, level);
+  const grid = down ? 13 : 11;
+  const bias = down ? [0, 1, 26, 40] : [30, 34, 0, 3];
+  const shifts = [1, -1, 2, -2, 4, -4, 7, -7, 12, -12].map((s) => s * grid);
+  const preferred: Side = down ? 0 : 2;
+  type Score = [number, number, number, number, number];
+  const better = (a: Score, b: Score) => {
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] < b[i] - 1e-6) return true;
+      if (a[i] > b[i] + 1e-6) return false;
+    }
+    return false;
+  };
+  function distance(p: Point, a: Point, b: Point) {
+    const dx = b.x - a.x,
+      dy = b.y - a.y;
+    const t = Math.max(
+      0,
+      Math.min(
+        1,
+        ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1),
+      ),
+    );
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  }
+  const points = ids.map(() => ({ x: 0, y: 0 }));
+  const names: (Rect | undefined)[] = [];
+  const bounds: Rect = { left: 0, right: 0, top: 0, bottom: 0 };
+  function score({ across, sides }: State, squareClearance = false): Score {
+    let foreign = 0,
+      through = 0,
+      collisions = 0,
+      overlap = 0,
+      cost = 0;
+    bounds.left = bounds.top = Infinity;
+    bounds.right = bounds.bottom = -Infinity;
+    for (let i = 0; i < nodes.length; i++) {
+      const p = points[i],
+        r = radii[i];
+      p.x = down ? across[i] : along[i];
+      p.y = down ? along[i] : across[i];
+      const n = nodes[i];
+      const name = (names[i] = named[i]
+        ? nameBox(p, sides[i], r, n.width, n.height)
+        : undefined);
+      bounds.left = Math.min(bounds.left, p.x - r - 5, name?.left ?? Infinity);
+      bounds.right = Math.max(
+        bounds.right,
+        p.x + r + 5,
+        name?.right ?? -Infinity,
+      );
+      bounds.top = Math.min(bounds.top, p.y - r - 5, name?.top ?? Infinity);
+      bounds.bottom = Math.max(
+        bounds.bottom,
+        p.y + r + 5,
+        name?.bottom ?? -Infinity,
+      );
+      if (name) cost += bias[sides[i]];
+    }
+    const obstruction = (into: number) => {
+      if (into > 1e-6) {
+        collisions++;
+        overlap += into;
+      }
+    };
+    for (let i = 0; i < nodes.length; i++) {
+      const a = points[i],
+        r = radii[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = points[j],
+          s = radii[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        obstruction(r + s + 1 - d);
+        cost += Math.max(0, r + s + 10 - d) * 12;
+        if (names[i]) obstruction(depth(names[i]!, squareFor(b, s), 2));
+        if (names[j]) obstruction(depth(names[j]!, squareFor(a, r), 2));
+        if (names[i] && names[j]) obstruction(depth(names[i]!, names[j]!, 2));
+      }
+    }
+    const tooWide = Math.max(0, bounds.right - bounds.left - width);
+    const tooTall = Math.max(0, bounds.bottom - bounds.top - height);
+    obstruction(tooWide);
+    obstruction(tooTall);
+    for (let e = 0; e < links.length; e++) {
+      const [f, t] = links[e],
+        a = points[f],
+        b = points[t];
+      const length = Math.hypot(a.x - b.x, a.y - b.y);
+      const shown = length - radii[f] - radii[t];
+      obstruction(8 - shown);
+      cost += Math.max(0, visible - shown) * 240;
+      const off = Math.abs(across[f] - across[t]);
+      cost += off * 0.22 + (off * off) / 1200;
+      for (let i = 0; i < nodes.length; i++) {
+        if (i !== f && i !== t) {
+          const d = distance(points[i], a, b);
+          const inside =
+            squareClearance && stationPassage(a, b, points[i], radii[i]);
+          const penetration = squareClearance
+            ? inside
+              ? (inside[1] - inside[0]) * length
+              : 0
+            : radii[i] - d;
+          // Never trade any penetration of the mandatory point room for
+          // attractive lines, names, or a more compact viewport.
+          if (penetration > 0) {
+            foreign++;
+            through += penetration;
+          }
+          cost += Math.max(0, radii[i] + 8 - d) * 32;
+        }
+        const name = names[i];
+        if (name && within(a, b, name, 1)) {
+          cost += 130 + 300 * within(a, b, name, 1);
+          if (i !== f && i !== t)
+            obstruction(1 + within(a, b, name, 1) * length);
+        }
+      }
+      for (let o = e + 1; o < links.length; o++) {
+        const [g, u] = links[o];
+        if (f === g || t === u || f === u || t === g) {
+          const [m, p, q] =
+            f === g ? [f, t, u] : t === u ? [t, f, g] : [-1, 0, 0];
+          if (m >= 0) {
+            const c = points[m],
+              d = points[p],
+              h = points[q];
+            const angle =
+              Math.abs(turn(c, d, h)) /
+              (Math.hypot(d.x - c.x, d.y - c.y) *
+                Math.hypot(h.x - c.x, h.y - c.y) || 1);
+            if (angle < 0.16) cost += 250 * (1 - angle / 0.16);
+          }
+        } else if (crossing(a, b, points[g], points[u])) cost += 170;
+      }
+    }
+    return [foreign, through, collisions, overlap, cost];
+  }
+  function squareFor(p: Point, r: number): Rect {
+    return { left: p.x - r, right: p.x + r, top: p.y - r, bottom: p.y + r };
+  }
+  function solve(squareClearance: boolean) {
+    let found: { state: State; value: Score } | undefined;
+    for (const apart of [1, 0.5, 1.6]) {
+      const state: State = {
+        across: ids.map(
+          (id) =>
+            Math.round((first.get(id)! * (down ? 78 : 62) * apart) / grid) *
+            grid,
+        ),
+        sides: ids.map(() => preferred),
+      };
+      let best = score(state, squareClearance);
+      const attempt = (change: () => void, undo: () => void) => {
+        change();
+        const next = score(state, squareClearance);
+        if (better(next, best)) {
+          best = next;
+          return true;
+        }
+        undo();
+        return false;
+      };
+      for (let round = 0, moved = true; moved && round < 30; round++) {
+        moved = false;
+        for (let i = 0; i < nodes.length; i++) {
+          const { across, sides } = state;
+          for (const shift of [0, ...shifts])
+            for (const side of named[i]
+              ? ([0, 1, 2, 3] as const)
+              : [preferred]) {
+              const [at, was] = [across[i], sides[i]];
+              if (!shift && side === was) continue;
+              if (
+                attempt(
+                  () => {
+                    across[i] = at + shift;
+                    sides[i] = side;
+                  },
+                  () => {
+                    across[i] = at;
+                    sides[i] = was;
+                  },
+                )
+              )
+                moved = true;
+            }
+          for (let j = 0; j < i; j++) {
+            if (along[i] !== along[j]) continue;
+            const swap = () => {
+              [across[i], across[j]] = [across[j], across[i]];
+            };
+            if (attempt(swap, swap)) moved = true;
+          }
+        }
+      }
+      if (!found || better(best, found.value)) found = { state, value: best };
+      if (best[0] === 0 && best[2] === 0) break;
+    }
+    if (found && !found.value[0] && !found.value[2]) return found;
+  }
+  // Keep a candidate when it already clears the reserved station rooms.
+  let found = solve(false);
+  if (found && score(found.state, true)[0]) found = solve(true);
+  if (!found) return;
+  score(found.state);
+  const places = new Map(
+    [...ids.keys()]
+      .sort(
+        (a, b) =>
+          along[a] - along[b] ||
+          found!.state.across[a] - found!.state.across[b],
+      )
+      .map((i) => [ids[i], { ...points[i], side: found!.state.sides[i] }]),
+  );
+  return {
+    places,
+    box: { ...bounds },
+    zoom: 1,
+    middle: {
+      x: (bounds.left + bounds.right) / 2,
+      y: (bounds.top + bounds.bottom) / 2,
+    },
+  };
+}

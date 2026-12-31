@@ -13,7 +13,7 @@ import { hubDegree } from "../src/sizes.ts";
 import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import type { Frame } from "../src/frame.ts";
-import { figureText } from "../src/lines.ts";
+import { figureText, wayDestination, type Line } from "../src/lines.ts";
 import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
@@ -28,6 +28,13 @@ import type { GestureObservation } from "./representative-gestures.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
+import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
+import {
+  compactOpening,
+  geometryOf,
+  openingWay,
+  visitWay,
+} from "./way-observation.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -109,6 +116,36 @@ async function open({ width, height, count }: Survey) {
     // What is drawn later does not count.
     Object.assign(context, { drawImage: draw, clearRect: clear });
     return found;
+  }
+
+  /** Opt-in named risks: real per-ID observations even on a legacy opening. */
+  async function strictWayAudit(
+    openPath: () => void,
+    leavePath: () => void,
+    identity: Parameters<typeof auditNamedWay>[3],
+  ) {
+    let paint = watchNet(below, above, sprites, () =>
+      rest(() => picture.draw()),
+    );
+    const current = () => ({
+      frame: (picture as unknown as { last: Frame }).last,
+      paint,
+      picture,
+      scene,
+    });
+    return auditNamedWay(
+      current,
+      (factor, from, to) => {
+        paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.move(factor, from, to)),
+        );
+      },
+      () => {
+        rest(leavePath);
+        paint = watchNet(below, above, sprites, () => rest(openPath));
+      },
+      identity,
+    );
   }
 
   /** What covers something else, is cut off or cannot be opened. */
@@ -450,7 +487,12 @@ async function open({ width, height, count }: Survey) {
       return [first, observation()];
     },
     /** Strict opening geometry of the two historical Desktop OEV cases. */
-    physicalWay(id: string, target: string, expected: WayIdentity) {
+    async physicalWay(
+      id: string,
+      target: string,
+      expected: WayIdentity,
+      namedAudit = false,
+    ) {
       if (width !== 1264 || height !== 418 || count !== undefined)
         throw Error("Physical way requires the actual Desktop frame");
       const sight = sightNets(id, [])?.assets;
@@ -539,27 +581,105 @@ async function open({ width, height, count }: Survey) {
         }
         Reflect.apply(topOriginal.drawImage, this, args);
       } as typeof top.drawImage;
-      try {
-        // This revision has no destination field on Shown.way. The real way is
-        // opened with its exact source, opposite endpoint and ordered steps.
-        rest(() =>
-          picture.show(
-            {
-              recorded,
-              focus: id,
-              own: calculatedLines(sight.net),
-              calculated: true,
-              way: { lines, foot },
-            },
-            "home",
-          ),
+      const shown = {
+        recorded,
+        focus: id,
+        own: calculatedLines(sight.net),
+        calculated: true,
+      };
+      const openPath = () =>
+        picture.show(
+          {
+            ...shown,
+            way: { lines, foot, destination: wayDestination(route, id) },
+          },
+          "home",
         );
+      try {
+        // The real way opens with the actual opposite endpoint and ordered steps.
+        rest(openPath);
       } finally {
         Object.assign(bottom, original);
         Object.assign(top, topOriginal);
       }
       const frame = (picture as unknown as { last: Frame }).last;
+      const places = scene.institutions.filter((station) =>
+        members.has(station.id),
+      );
+      const strokeOf = ({ from, to }: Pick<Stroke, "from" | "to">) =>
+        strokes.find((s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6);
+      const foreignStationErrors = (stroke: Stroke, line: Line) =>
+        foreignStations(stroke, line.source, line.target, places).map(
+          (id) => "foreign station on " + line.id + ":" + id,
+        );
+      const auditPath = () =>
+        strictWayAudit(openPath, () => picture.show(shown, "home"), {
+          focus: id,
+          destination: target,
+          members: [...members],
+          lines: lines.map((l) => l.id),
+        });
+      if (compactOpening(frame)) {
+        // Keep the historical painted-stroke clearance check on compact ways.
+        const crossings = frame.open.flatMap((step) => {
+          const stroke = step.own && strokeOf(step);
+          return stroke ? foreignStationErrors(stroke, step.line) : [];
+        });
+        if (namedAudit) {
+          const audit = await auditPath();
+          return {
+            members: audit.before.opening.observation.members.length,
+            lines: audit.before.opening.observation.lines.length,
+            errors: [...audit.errors, ...crossings],
+            evidence: audit,
+          };
+        }
+        let paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.draw()),
+        );
+        const current = () => ({
+          frame: (picture as unknown as { last: Frame }).last,
+          paint,
+          picture,
+          scene,
+        });
+        const opening = openingWay(picture, scene, paint);
+        const geometry = geometryOf(current().frame);
+        const identity =
+          geometry.focus === id &&
+          geometry.destination === target &&
+          same(
+            opening.expected.lines.map((l) => l.id),
+            lines.map((l) => l.id),
+          ) &&
+          same(
+            opening.expected.members.map((m) => m.id).sort(),
+            [...members].sort(),
+          );
+        const near = await visitWay(current, (factor, from, to) => {
+          paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(factor, from, to)),
+          );
+        });
+        return {
+          members: opening.observation.members.length,
+          lines: opening.observation.lines.length,
+          errors: [
+            ...opening.errors,
+            ...crossings,
+            ...(!identity ? ["route identity"] : []),
+            ...(!same(geometry, near.geometry)
+              ? ["route rearranged near"]
+              : []),
+            ...near.pendingMembers.map((id) => "near station:" + id),
+            ...near.pendingLines.map((id) => "near line:" + id),
+          ],
+          evidence: { opening, near },
+        };
+      }
       const errors = flaws(foot);
+      if (frame.selection?.way?.destination !== target)
+        errors.push("destination:" + target);
       const rounded = (p: Point) => ({
         x: Math.round(p.x),
         y: Math.round(p.y),
@@ -576,9 +696,6 @@ async function open({ width, height, count }: Survey) {
       const exact = (p: Point, want: string) =>
         [hitId(p), hitId(rounded(p))].every((h) => h === want);
       const normalizeName = (name: string) => name.replace(/[\s\u00ad-]/g, "");
-      const places = scene.institutions.filter((station) =>
-        members.has(station.id),
-      );
       for (const member of members) {
         const place = places.find((p) => p.id === member);
         if (!place) {
@@ -634,9 +751,7 @@ async function open({ width, height, count }: Survey) {
           errors.push("missing line:" + line.id);
           continue;
         }
-        const stroke = strokes.find(
-          (s) => gap(s.from, open.from) < 1e-6 && gap(s.to, open.to) < 1e-6,
-        );
+        const stroke = strokeOf(open);
         if (!stroke || visibleLength(stroke, visible, masked) <= 1e-6)
           errors.push("line not individually visible:" + line.id);
         const drawn = scene.lines.find((l) => l.own && l.line === line);
@@ -646,14 +761,7 @@ async function open({ width, height, count }: Survey) {
         if (line.value && (!drawn?.figure || figure?.text !== figureText(line)))
           errors.push("exact figure:" + line.id);
         if (open.from.x >= open.to.x) errors.push("route order:" + line.id);
-        if (stroke)
-          for (const foreign of foreignStations(
-            stroke,
-            line.source,
-            line.target,
-            places,
-          ))
-            errors.push("foreign station on " + line.id + ":" + foreign);
+        if (stroke) errors.push(...foreignStationErrors(stroke, line));
         for (const [member, name] of frame.labels)
           if (
             members.has(member.id) &&
@@ -665,21 +773,33 @@ async function open({ width, height, count }: Survey) {
           if (f.line !== line && within(open.from, open.to, f))
             errors.push("foreign figure on " + line.id + ":" + f.line.id);
       }
-      return { members: places.length, lines: lines.length, errors };
+      // Preserve the original physical observations above before any movement.
+      const audit = namedAudit ? await auditPath() : undefined;
+      return {
+        members: places.length,
+        lines: lines.length,
+        errors: [...errors, ...(audit?.errors ?? [])],
+        ...(audit ? { evidence: audit } : {}),
+      };
     },
     /**
      * Every way that opens from the nets of these institutions. Between the
      * same two another way can lead in another net, so each net counts.
      */
-    ways(
+    async ways(
       ids: string[],
       view: Exclude<View, "direct">,
       /** What the result covers, and how much more with a sentence above it. */
       result: { foot: number; sentence: number },
       only?: WayIdentity,
+      namedAudit = false,
     ) {
       if (only && ids.length !== 1)
         throw Error("Expected one selected way focus");
+      if (namedAudit && !only)
+        throw Error("Named audit requires one exact way identity");
+      const audits: Awaited<ReturnType<typeof strictWayAudit>>[] = [];
+      const qualified: { index: number; id: string }[] = [];
       const found: string[] = [];
       let count = 0;
       const down = width <= height;
@@ -702,7 +822,107 @@ async function open({ width, height, count }: Survey) {
           const lines = stepLines(steps);
           const all = new Set(steps.flatMap((s) => [s.from, s.to]));
           const shown = { recorded, focus: id, own, calculated: true };
-          rest(() => picture.show({ ...shown, way: { lines, foot } }, "home"));
+          const destination = wayDestination({ source, target }, id);
+          const openPath = () =>
+            picture.show(
+              { ...shown, way: { lines, foot, destination } },
+              "home",
+            );
+          const originalPaint = namedAudit
+            ? watchNet(below, above, sprites, () => rest(openPath))
+            : undefined;
+          if (!originalPaint) rest(openPath);
+          const frameOf = () => (picture as unknown as { last: Frame }).last;
+          const compact = compactOpening(frameOf());
+          const original =
+            originalPaint && !compact
+              ? structuredClone({
+                  geometry: geometryOf(frameOf()),
+                  camera: frameOf().camera,
+                  compact,
+                  opening: openingWay(picture, scene, originalPaint),
+                })
+              : undefined;
+          const missingControls: { index: number; line: Line }[] = [];
+          const auditPath = async () => {
+            const audit = await strictWayAudit(
+              openPath,
+              () => picture.show(shown, "home"),
+              {
+                focus: id,
+                destination,
+                members: [...all],
+                lines: lines.map((l) => l.id),
+              },
+            );
+            audits.push(audit);
+            found.push(...audit.errors.map((error) => at + error));
+            for (const { index, line } of missingControls)
+              if (
+                original &&
+                same(original, audit.before) &&
+                deferredEndpointControl(audit, line.id, [
+                  line.source,
+                  line.target,
+                ])
+              )
+                qualified.push({ index, id: line.id });
+          };
+          // Strict audit is a superset of the compact branch. For legacy
+          // openings the unchanged raw checks must run before the audit.
+          if (namedAudit && compact) {
+            await auditPath();
+            continue;
+          }
+          if (compact) {
+            let paint = watchNet(below, above, sprites, () =>
+              rest(() => picture.draw()),
+            );
+            const current = () => ({ frame: frameOf(), paint, picture, scene });
+            const opening = openingWay(picture, scene, paint);
+            const geometry = geometryOf(current().frame);
+            if (
+              geometry.focus !== id ||
+              geometry.destination !== wayDestination({ source, target }, id) ||
+              !same(
+                opening.expected.lines.map((l) => l.id),
+                lines.map((l) => l.id),
+              ) ||
+              !same(
+                opening.expected.members.map((m) => m.id).sort(),
+                [...all].sort(),
+              )
+            )
+              found.push(at + "route identity");
+            found.push(...opening.errors.map((error) => at + error));
+            const near = await visitWay(current, (factor, from, to) => {
+              paint = watchNet(below, above, sprites, () =>
+                rest(() => picture.move(factor, from, to)),
+              );
+            });
+            if (!same(geometry, near.geometry))
+              found.push(at + "route rearranged near");
+            found.push(
+              ...near.pendingMembers.map(
+                (id) => at + "nah: " + id + " ohne vollständiges Zeichen/Namen",
+              ),
+            );
+            found.push(
+              ...near.pendingLines.map(
+                (id) => at + "nah: " + id + " ohne erreichbaren Anteil",
+              ),
+            );
+            if (
+              opening.errors.length ||
+              near.pendingMembers.length ||
+              near.pendingLines.length
+            )
+              console.log(
+                "COMPACT_WAY_EVIDENCE",
+                JSON.stringify({ opening, near }),
+              );
+            continue;
+          }
           const places = new Map(scene.institutions.map((n) => [n.id, n]));
           for (const member of all) {
             const place = places.get(member);
@@ -731,8 +951,11 @@ async function open({ width, height, count }: Survey) {
             const drawn = new Map(scene.lines.map((l) => [l.line, l]));
             for (const line of lines) {
               const l = drawn.get(line);
-              if (!l) found.push(at + line.name + " fehlt");
-              else if (line.value && !l.figure && !scene.unnamed)
+              if (!l) {
+                if (namedAudit)
+                  missingControls.push({ index: found.length, line });
+                found.push(at + line.name + " fehlt");
+              } else if (line.value && !l.figure && !scene.unnamed)
                 found.push(at + line.name + " ohne Zahl");
             }
           };
@@ -764,7 +987,10 @@ async function open({ width, height, count }: Survey) {
           found.push(...flaws(foot).map((flaw) => at + flaw));
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
-          if (!scene.unnamed) continue;
+          if (!scene.unnamed) {
+            if (namedAudit) await auditPath();
+            continue;
+          }
           const middle = { x: width / 2, y: (height - foot) / 2 };
           for (let i = 0; i < 20 && scene.unnamed; i++)
             rest(() => picture.move(1.1, middle));
@@ -780,9 +1006,24 @@ async function open({ width, height, count }: Survey) {
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
+          if (namedAudit) {
+            // The original legacy opening and central-near checks ran above.
+            // Start the independent per-ID audit from a fresh opening.
+            rest(() => picture.show(shown, "home"));
+            rest(openPath);
+            await auditPath();
+          }
         }
       }
-      return { count, found };
+      return {
+        count,
+        found: found.filter(
+          (_, index) => !qualified.some((q) => q.index === index),
+        ),
+        audits,
+        raw: found,
+        qualified,
+      };
     },
     /**
      * Zooms out of a way until it dissolves, then in again at each of its
@@ -799,9 +1040,14 @@ async function open({ width, height, count }: Survey) {
     ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
       const { net } = sightNets(id, [])![view]!;
-      const { steps } = net.lines.find((l) => short.get(l.target) === to)!;
+      const route = net.lines.find((l) => short.get(l.target) === to)!;
+      const { steps } = route;
       const own = calculatedLines(net);
-      const way = { lines: stepLines(steps!), foot };
+      const way = {
+        lines: stepLines(steps!),
+        foot,
+        destination: wayDestination(route, id),
+      };
       const members = [...new Set(steps!.flatMap((s) => [s.from, s.to]))];
       const chosen = { recorded, focus: id, own, calculated: true, way };
       let focus: string | undefined = id;
@@ -855,7 +1101,8 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
-        const steps = sight?.net.lines.find((l) => l.steps)?.steps;
+        const route = sight?.net.lines.find((l) => l.steps);
+        const steps = route?.steps;
         if (view !== "direct" && !steps) continue;
         // The page draws up the lines of a net anew each time.
         const chosen = () => ({
@@ -865,7 +1112,12 @@ async function open({ width, height, count }: Survey) {
             ? calculatedLines(sight.net)
             : recorded.filter((line) => touches(line, id)),
           calculated: !!sight,
-          way: steps && { lines: stepLines(steps), foot },
+          way: route &&
+            steps && {
+              lines: stepLines(steps),
+              foot,
+              destination: wayDestination(route, id),
+            },
         });
         rest(() => picture.show(chosen(), "home"));
         for (const factor of [1.25, 1.1])
@@ -944,8 +1196,9 @@ async function open({ width, height, count }: Survey) {
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
-        const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) {
+        const route = net?.lines.find((l) => l.steps);
+        const steps = route?.steps;
+        if (!net || !route || !steps) {
           if (selected)
             observations.push({
               id,
@@ -955,7 +1208,11 @@ async function open({ width, height, count }: Survey) {
             });
           continue;
         }
-        const way = { lines: stepLines(steps), foot };
+        const way = {
+          lines: stepLines(steps),
+          foot,
+          destination: wayDestination(route, id),
+        };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
         let focus: string | undefined;
@@ -1028,8 +1285,9 @@ async function open({ width, height, count }: Survey) {
       const star = (id: string) => picture.look(id)!;
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
-        const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) {
+        const route = net?.lines.find((l) => l.steps);
+        const steps = route?.steps;
+        if (!net || !route || !steps) {
           if (selected)
             for (const gesture of ["back", "away"] as const)
               observations.push({
@@ -1040,7 +1298,11 @@ async function open({ width, height, count }: Survey) {
               });
           continue;
         }
-        const way = { lines: stepLines(steps), foot: 0 };
+        const way = {
+          lines: stepLines(steps),
+          foot: 0,
+          destination: wayDestination(route, id),
+        };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
         let focus: string | undefined;

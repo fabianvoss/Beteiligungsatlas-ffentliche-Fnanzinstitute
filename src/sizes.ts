@@ -21,6 +21,11 @@ export function halfSymbol(chosen: boolean, narrow: boolean) {
   return chosen ? large / 2 + 4 : small / 2;
 }
 
+/** Reserved room for a tappable intermediate star of a compact way. */
+export const wayPointRoom = 9;
+/** Width of a step in the fully opened way. */
+export const wayStrokeWidth = 1.6;
+
 /** So much larger is the symbol of a hub. */
 const extra = 6;
 /** The diameter of a symbol where there is room for it. */

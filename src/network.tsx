@@ -11,6 +11,7 @@ import { Maximize, Minus, Plus } from "lucide-react";
 import type { Graph } from "./atlas.ts";
 import { listen } from "./gestures.ts";
 import type { TotalLine, TotalNet } from "./holdings.tsx";
+import { wayDestination } from "./lines.ts";
 import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
@@ -254,12 +255,13 @@ export function Network({
             : 0,
         way: steps && {
           lines: steps,
+          destination: way && wayDestination(way, focus),
           foot: covered(result?.current, viewport.current!) ?? 0,
         },
       },
       aim,
     );
-  }, [view, recorded, own, history, holdings, steps]);
+  }, [view, recorded, own, history, holdings, steps, way]);
   useEffect(
     () => () => {
       known.current = undefined;
