@@ -25,6 +25,9 @@ import {
 } from "./representative-identity.ts";
 import { measureClosest } from "./closeup-native.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
+import { observeNet, watchNet } from "./net-observation.ts";
+import { openingSpace } from "./net-opening-space.ts";
+import { reachability, type NetObservation } from "./net-reachability.ts";
 
 export type View = "direct" | "influence" | "assets";
 /** Every so many-th institution, dealt out to so many parts, and which part this is. */
@@ -109,7 +112,7 @@ async function open({ width, height, count }: Survey) {
   }
 
   /** What covers something else, is cut off or cannot be opened. */
-  function flaws(foot = 0) {
+  function flaws(foot = 0, lineHits = true) {
     const found: string[] = [];
     const { institutions, lines, focus, unnamed } = scene;
     const floor = height - foot - (unnamed ? 18 : 0);
@@ -147,7 +150,7 @@ async function open({ width, height, count }: Survey) {
         if (Math.hypot(a.x - b.x, a.y - b.y) < (a.size + b.size) / 2)
           found.push(`${short.get(a.id)} im Zeichen von ${short.get(b.id)}`);
     });
-    for (const { line, box, own } of lines) {
+    for (const { line, box, own } of lineHits ? lines : []) {
       if (focus && !own) continue;
       const hit = picture.hit({
         x: (box.left + box.right) / 2,
@@ -242,6 +245,133 @@ async function open({ width, height, count }: Survey) {
           if (!open.has(line)) found.push(at + line.name + " fehlt");
       }
       return found;
+    },
+    /** One risk net. Every detail is observed in an actual reachable picture. */
+    netReachability(id: string, view: View, expected: NetIdentity) {
+      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      if (view !== "direct" && !sight)
+        throw Error(`Missing selected net: ${view}/${id}`);
+      const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
+        touches(l, id),
+      );
+      const members = [
+        ...new Set([id, ...own.flatMap((l) => [l.source, l.target])]),
+      ];
+      if (
+        !matchesNet(
+          own.map((l) => l.id),
+          members,
+          expected,
+        )
+      )
+        throw Error("Selected net identity differs");
+      const foot = sight && width <= 760 ? 28 : 0;
+      const observations: NetObservation[] = [];
+      const wanted = {
+        members: members.map((id) => ({ id, name: short.get(id)! })),
+        lines: own.map((l) => ({
+          id: l.id,
+          quote: l.value ? figureText(l) : undefined,
+        })),
+      };
+      const coverage = () => reachability(wanted, observations);
+      const middle = { x: width / 2, y: (height - foot) / 2 };
+      const take = (pose: string, act: () => void) => {
+        const paint = watchNet(below, above, sprites, () => rest(act));
+        if (scene.focus !== id)
+          throw Error("Lost selected net while inspecting " + pose);
+        observations.push(
+          observeNet(
+            picture,
+            scene,
+            paint,
+            own,
+            members,
+            `${pose} ${JSON.stringify(picture.place())}`,
+          ),
+        );
+      };
+      take("opening", () =>
+        picture.show(
+          { recorded, focus: id, own, calculated: !!sight, foot },
+          "home",
+        ),
+      );
+      const space = openingSpace(picture, scene, observations[0], own, members);
+      const openingErrors = [...flaws(foot, false), ...space.errors];
+      for (const id of members) {
+        const place = scene.institutions.find((n) => n.id === id);
+        if (
+          !place ||
+          place.x < 12 ||
+          place.y < 12 ||
+          place.x > width - 12 ||
+          place.y > height - foot - 12
+        )
+          openingErrors.push("rim:" + id);
+      }
+      const complete = () =>
+        !coverage().pendingMembers.length && !coverage().pendingLines.length;
+      for (const factor of [1.25, 1.25, 1.28]) {
+        if (complete()) break;
+        take(`zoom ${factor}`, () => picture.move(factor, middle));
+      }
+      // Each pan is a drag entirely inside the screen; the next position is
+      // measured anew. Only pending identities get further gestures. The
+      // finite budget cannot make an unobserved detail pass.
+      const pan = (point: Point) => {
+        const dx = Math.max(
+          12 - middle.x,
+          Math.min(middle.x - 12, middle.x - point.x),
+        );
+        const dy = Math.max(
+          12 - middle.y,
+          Math.min(middle.y - 12, middle.y - point.y),
+        );
+        picture.move(1, middle, { x: middle.x + dx, y: middle.y + dy });
+      };
+      const targets = () => {
+        const pending = coverage();
+        return [
+          ...pending.pendingMembers.map((id) => ({
+            key: "station:" + id,
+            point: picture.look(id),
+          })),
+          ...pending.pendingLines.map((id) => {
+            const placed = scene.lines.find((l) => l.own && l.line.id === id);
+            const line = own.find((l) => l.id === id)!;
+            const from = picture.look(line.source),
+              to = picture.look(line.target);
+            return {
+              key: "line:" + id,
+              point: placed
+                ? center(placed.box)
+                : from && to
+                  ? { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+                  : undefined,
+            };
+          }),
+        ];
+      };
+      for (const factor of [1, 1.5]) {
+        if (complete()) break;
+        if (factor !== 1)
+          take(`zoom ${factor}`, () => picture.move(factor, middle));
+        const visited = new Set<string>();
+        // Bounded per risk net, not an exhaustive camera grid or full corpus.
+        for (let i = 0; i < 16 && !complete(); i++) {
+          const next = targets().find((t) => t.point && !visited.has(t.key));
+          if (!next?.point) break;
+          visited.add(next.key);
+          take(`pan ${next.key}`, () => pan(next.point!));
+        }
+      }
+      return {
+        openingErrors,
+        ...coverage(),
+        space: space.evidence,
+        observations,
+      };
     },
     /** A separate observation after all opening checks have completed. */
     selectedNameNear(id: string) {

@@ -1,4 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
+import { atlas } from "../src/model.ts";
+import { recordedLines } from "../src/surroundings.ts";
+import { figureText } from "../src/lines.ts";
+import { completeMapName } from "./selected-name.ts";
 import { choose, settled, toggleFilters, zoom } from "./controls.ts";
 import { arrow, drawn, onLine } from "./map.ts";
 import { pathToFileURL } from "node:url";
@@ -267,18 +271,144 @@ test("Auch ohne Auswahl zeigen Linien aus der Nähe Art und Richtung", async ({
   }
 });
 
-test("Die höchsten Anteile bekommen auch im vollen Kreis einen Namen", async ({
+test("Die höchsten Anteile bleiben im vollen Kreis und aus der Nähe erreichbar", async ({
   page,
-}) => {
+}, info) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
+  const line = recordedLines(atlas.graph).find(
+    (l) => l.id === "sgvht-sv-holding-stuttgart",
+  );
+  expect(line?.value, "Belegte Beziehung im geprüften Bestand").toBeTruthy();
+  if (!line?.value) throw Error("Missing historical relationship");
   await choose(page, "SGVHT");
-  for (const name of ["Helaba", "SV Holding Stuttgart"])
-    await expect(
-      network.getByRole("button", { name, exact: true }).locator("span"),
-    ).toBeVisible();
+  const node = (name: string) =>
+    network.getByRole("button", { name, exact: true });
+  const full = async (item: Locator) =>
+    item.count().then(
+      async (count) =>
+        count === 1 &&
+        (await item.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const view = el.closest(".viewport")!.getBoundingClientRect();
+          return (
+            r.width > 0 &&
+            r.height > 0 &&
+            r.left >= Math.max(0, view.left) &&
+            r.top >= Math.max(0, view.top) &&
+            r.right <= Math.min(innerWidth, view.right) &&
+            r.bottom <= Math.min(innerHeight, view.bottom)
+          );
+        })),
+    );
+  await expect(
+    page
+      .getByRole("region", { name: "Kurzvorschau" })
+      .getByRole("heading", { level: 1 }),
+  ).toHaveText("SGVHT");
+  const names = ["Helaba", "SV Holding Stuttgart"];
+  const opening = [];
+  for (const name of names) {
+    const station = node(name);
+    await expect(station).toBeVisible();
+    const box = (await station.boundingBox())!;
+    const x = Math.round(box.x + box.width / 2),
+      y = Math.round(box.y + box.height / 2);
+    // The accessible overlay alone is not evidence that the icon was painted.
+    const alpha = await network
+      .locator("canvas")
+      .last()
+      .evaluate(
+        (el, point) => {
+          const canvas = el as HTMLCanvasElement;
+          const c = canvas.getBoundingClientRect();
+          const px = Math.round(((point.x - c.x) * canvas.width) / c.width);
+          const py = Math.round(((point.y - c.y) * canvas.height) / c.height);
+          return canvas.getContext("2d")!.getImageData(px, py, 1, 1).data[3];
+        },
+        { x, y },
+      );
+    const stroke = await drawn(page, "SGVHT", name);
+    expect(alpha, `actual painted station ${name}`).toBeGreaterThan(0);
+    expect(
+      stroke.strength,
+      `actual painted line SGVHT – ${name}`,
+    ).toBeGreaterThan(20);
+    if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await expect(node(name)).toHaveAttribute("aria-pressed", "true");
+    opening.push({ name, alpha, stroke, hit: { x, y } });
+    await choose(page, "SGVHT");
+  }
+  const found = new Set<string>();
+  const quote = network.getByRole("button", { name: line.name, exact: true });
+  const observations: { step: number; names: string[]; quote: boolean }[] = [];
+  let relation = false;
+  for (let step = 0; step <= 4; step++) {
+    await settled(page);
+    const current: string[] = [];
+    for (const name of names) {
+      const station = node(name),
+        label = station.locator("span");
+      if (
+        (await full(station)) &&
+        !(await station.getAttribute("class"))?.includes("point") &&
+        (await full(label)) &&
+        completeMapName((await label.textContent())!.split("\n"), name)
+      ) {
+        found.add(name);
+        current.push(name);
+      }
+    }
+    const visibleQuote =
+      (await full(quote)) &&
+      !(await quote.getAttribute("class"))?.includes("unlabeled") &&
+      (await quote.textContent()) === figureText(line);
+    observations.push({ step, names: current, quote: visibleQuote });
+    if (!relation && visibleQuote) {
+      const box = (await quote.boundingBox())!;
+      const { x, y } = {
+        x: Math.round(box.x + box.width / 2),
+        y: Math.round(box.y + box.height / 2),
+      };
+      if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toContainText("SGVHT");
+      await expect(dialog).toContainText("SV Holding Stuttgart");
+      await expect(dialog).toContainText(line.value);
+      await dialog.getByRole("button", { name: "Schließen" }).click();
+      relation = true;
+    }
+    if (found.size === names.length && relation) break;
+    if (step === 4) break;
+    const aim = node(
+      names.find((n) => !found.has(n)) ?? "SV Holding Stuttgart",
+    );
+    const a = await aim.boundingBox(),
+      view = (await network.boundingBox())!;
+    const p = a && { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+    await zoom(
+      page,
+      "in",
+      p &&
+        p.x >= view.x + 12 &&
+        p.x <= view.x + view.width - 12 &&
+        p.y >= view.y + 12 &&
+        p.y <= view.y + view.height - 12
+        ? p
+        : undefined,
+    );
+  }
+  await info.attach("Einzelne Details in echten Kartenbildern", {
+    body: JSON.stringify({ opening, observations }, null, 2),
+    contentType: "application/json",
+  });
+  expect([...found].sort()).toEqual([...names].sort());
+  expect(relation).toBe(true);
 });
 
 test("Zurück führt nach dem Herauszoomen auf den Weg davor", async ({
