@@ -39,6 +39,7 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [Thüringen](../research/thueringen.md): 16 Sparkassen, Thüringer Aufbaubank, SV SparkassenVersicherung und offene Anteile (#99)
 - [Hessen](../research/hessen.md): 31 Sparkassen, 14 Zweckverbände, WIBank, Töchter der Helaba, wechselseitige Beteiligung von Helaba und SGVHT, offene Anteile (#33)
 - [Nordrhein-Westfalen](../research/nordrhein-westfalen.md): Abgleich von 70 Sparkassen, unmittelbare Träger, 352 belegte Sitze und offene Verbandsanteile (#32, 28.12.2026)
+- [Bayern](../research/bayern.md): 55 Sparkassen, 203 Gewinnanteile, Förderinstitute, BayernLB-Töchter und VKB (#34)
 - [Rheinland-Pfalz](../research/rheinland-pfalz.md): 20 Sparkassen, Träger, ISB, Bürgschaftsbank, MBG und gemeinsame Gesellschaften (#33)
 - [Saarland](../research/saarland.md): sechs Sparkassen, SIKB, LBS Saar, SAARLAND Feuerversicherung und offene Anteile (#127)
 - [Sachsen](../research/sachsen.md): zwölf Sparkassen, Sachsen-Finanzgruppe, Sparkassen-Versicherung, SAB und offene Anteile (#98)
