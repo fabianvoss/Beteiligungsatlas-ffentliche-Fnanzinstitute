@@ -547,11 +547,15 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
-}) => {
-  const { count, slipped } = await page.evaluate(
+}, info) => {
+  const { count, slipped, rawSlipped, qualified } = await page.evaluate(
     async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
     screen(page),
   );
+  await info.attach("Actual anchor proof and original raw", {
+    body: JSON.stringify({ rawSlipped, qualified }),
+    contentType: "application/json",
+  });
   expect(slipped).toEqual([]);
   expect(count).toBeGreaterThan(1);
 });

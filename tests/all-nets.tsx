@@ -30,6 +30,12 @@ import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
 import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
 import {
+  anchorQualification,
+  type AnchorFrame,
+  type AnchorQualification,
+  type AnchorWitness,
+} from "./anchor-proof.ts";
+import {
   compactOpening,
   geometryOf,
   openingWay,
@@ -1436,6 +1442,40 @@ async function open({ width, height, count }: Survey) {
         picture.show(next ? chosen : { recorded, own: [] }, "here");
       };
       const slipped: string[] = [];
+      const rawSlipped: string[] = [];
+      const qualified: AnchorQualification[] = [];
+      const actualHit = (p: Point) => {
+        const h = picture.hit(p);
+        return h && "institution" in h ? h.institution : undefined;
+      };
+      const rounded = (p: Point) => ({
+        x: Math.round(p.x),
+        y: Math.round(p.y),
+      });
+      const anchorFrame = (
+        id: string,
+        on: Point,
+        paint: ReturnType<typeof watchNet>,
+      ): AnchorFrame => {
+        const f = (picture as unknown as { last: Frame }).last;
+        const p = f.positions.get(id)!;
+        const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
+        const kind = f.institutions.get(id)?.kind;
+        return {
+          id,
+          gap: gap(p, on),
+          painted:
+            p.x >= 0 &&
+            p.x < width &&
+            p.y >= 0 &&
+            p.y < height &&
+            !!paint.marks.get(at)?.some((m) => m.kind === kind),
+          centerHit: actualHit(p),
+          roundedCenterHit: actualHit(rounded(p)),
+          anchorHit: actualHit(on),
+          roundedAnchorHit: actualHit(rounded(on)),
+        };
+      };
       let count = 0;
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
@@ -1452,7 +1492,7 @@ async function open({ width, height, count }: Survey) {
         .sort((a, b) => gap(a, at) - gap(b, at))
         .slice(0, 6)
         .map((n) => n.id);
-      for (const beside of around) {
+      const openAt = (beside: string) => {
         // Where the star comes to stand under the finger.
         out();
         let on = star(beside);
@@ -1462,22 +1502,83 @@ async function open({ width, height, count }: Survey) {
           on = star(beside);
         }
         out();
-        rest(() => picture.move(0.8, on));
+        const paint = watchNet(below, above, sprites, () =>
+          rest(() => picture.move(0.8, on)),
+        );
+        const f = (picture as unknown as { last: Frame }).last;
+        const identity = structuredClone({
+          camera: f.camera,
+          screen: f.screen,
+          active: f.active,
+          morph: f.morph,
+          positions: [...f.positions],
+        });
+        return { on, paint, identity };
+      };
+      for (const beside of around) {
+        const { on, paint, identity } = openAt(beside);
         const before = gap(star(beside), on);
+        const other = actualHit(on);
+        const interpreted: AnchorWitness | undefined =
+          other && other !== beside
+            ? {
+                initial: anchorFrame(other, on, paint),
+                frames: [],
+                released: false,
+              }
+            : undefined;
         focus = id;
         let away = 0;
         for (let i = 1; i <= 8; i++) {
-          rest(() => picture.move(1.25, on));
+          const act = () => rest(() => picture.move(1.25, on));
+          if (interpreted && other) {
+            const actualPaint = watchNet(below, above, sprites, act);
+            interpreted.frames.push(anchorFrame(other, on, actualPaint));
+          } else act();
           // It moves off no more than all the net grows.
           away = Math.max(away, gap(star(beside), on) / 1.25 ** i);
         }
         // Too close to it, the selection comes back.
         if (focus) continue;
         count++;
-        if (away > before + 8) slipped.push(short.get(beside)!);
+        if (away <= before + 8) continue;
+        rawSlipped.push(short.get(beside)!);
+        if (interpreted) {
+          interpreted.released = true;
+          // The old point opened a different actual institution. Reopen
+          // exactly the same setup, then test the painted intended center.
+          const again = openAt(beside);
+          const center = star(beside);
+          const actual: AnchorWitness = {
+            initial: anchorFrame(beside, center, again.paint),
+            frames: [],
+            released: false,
+          };
+          focus = id;
+          for (let i = 1; i <= 8; i++) {
+            const newPaint = watchNet(below, above, sprites, () =>
+              rest(() => picture.move(1.25, center)),
+            );
+            actual.frames.push(anchorFrame(beside, center, newPaint));
+          }
+          actual.released = !focus;
+          const proof = {
+            intended: beside,
+            before,
+            away,
+            replayed: same(identity, again.identity),
+            interpreted,
+            actual,
+          };
+          if (anchorQualification(proof)) {
+            qualified.push(proof);
+            continue;
+          }
+        }
+        slipped.push(short.get(beside)!);
       }
       zoomed = () => {};
-      return { count, slipped };
+      return { count, slipped, rawSlipped, qualified };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
