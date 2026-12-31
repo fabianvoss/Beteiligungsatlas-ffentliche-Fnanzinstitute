@@ -1,0 +1,211 @@
+import { Painter } from "../src/paint.ts";
+import { Picture } from "../src/picture.ts";
+import type { Frame } from "../src/frame.ts";
+import type { Sprites } from "../src/sprites.tsx";
+import { sceneOf } from "../src/touch.ts";
+import { spots } from "../src/closeup.ts";
+import { rowsOf } from "../src/lines.ts";
+import { nameWidth } from "../src/lettering.ts";
+import { halfSymbol } from "../src/sizes.ts";
+import { overlaps, square } from "../src/point.ts";
+import type { Measure } from "../src/open-sky.ts";
+import { watchNet, observeNet } from "./net-observation.ts";
+import "../src/app.tsx";
+let live: Picture | undefined;
+const show = Picture.prototype.show;
+Picture.prototype.show = function (...args) {
+  live = this;
+  return Reflect.apply(show, this, args);
+};
+const original = Painter.prototype.paint;
+let last:
+  | {
+      frame: Frame;
+      paint: ReturnType<typeof watchNet>;
+      dashes: { x: number; y: number; a: number; b: number; dash: number[] }[];
+    }
+  | undefined;
+Painter.prototype.paint = function (frame, step) {
+  const { below, above, sprites } = this as unknown as {
+    below: CanvasRenderingContext2D;
+    above: CanvasRenderingContext2D;
+    sprites?: Sprites;
+  };
+  if (!sprites || !frame.selection) return original.call(this, frame, step);
+  let path: { x: number; y: number }[] = [];
+  const dashes: {
+    x: number;
+    y: number;
+    a: number;
+    b: number;
+    dash: number[];
+  }[] = [];
+  const old = {
+    beginPath: below.beginPath,
+    moveTo: below.moveTo,
+    lineTo: below.lineTo,
+    stroke: below.stroke,
+  };
+  below.beginPath = function () {
+    path = [];
+    old.beginPath.call(this);
+  };
+  below.moveTo = function (x, y) {
+    path.push({ x, y });
+    old.moveTo.call(this, x, y);
+  };
+  below.lineTo = function (x, y) {
+    path.push({ x, y });
+    old.lineTo.call(this, x, y);
+  };
+  below.stroke = function (this: CanvasRenderingContext2D, ...args: unknown[]) {
+    if (!args.length && path.length === 2 && this.globalAlpha > 0)
+      dashes.push({
+        ...path[0],
+        a: path[1].x,
+        b: path[1].y,
+        dash: this.getLineDash(),
+      });
+    Reflect.apply(old.stroke, this, args);
+  } as typeof below.stroke;
+  let result = false;
+  try {
+    const paint = watchNet(below.canvas, above.canvas, sprites, () => {
+      result = original.call(this, frame, step);
+    });
+    last = { frame, paint, dashes };
+  } finally {
+    Object.assign(below, old);
+  }
+  return result;
+};
+function observed() {
+  if (!last || !live) throw Error("no frame");
+  const { frame, paint, dashes } = last;
+  if ((live as unknown as { last: Frame }).last !== frame)
+    throw Error("not final");
+  const scene = sceneOf(frame),
+    own = frame.open.filter((o) => o.own),
+    members = [...new Set(own.flatMap((o) => [o.line.source, o.line.target]))];
+  const evidence = observeNet(
+    live,
+    scene,
+    paint,
+    own.map((o) => o.line),
+    members,
+    "opening",
+  );
+  const zone = document
+    .querySelector(".viewport canvas")!
+    .getBoundingClientRect();
+  // Conservative room proof for a direct stake in a narrow, non-way net. Every
+  // possible full name+quote slot must be blocked by the edge or an actual
+  // painted own symbol. This remains true independently of label trades.
+  const room = own.flatMap(({ line }) => {
+    if (
+      !frame.screen.narrow ||
+      frame.selection?.way ||
+      line.style !== "recorded" ||
+      !line.value
+    )
+      return [];
+    const id = line.source === frame.selection?.id ? line.target : line.source;
+    const place = scene.institutions.find((p) => p.id === id);
+    const actualSymbol = (p: NonNullable<typeof place>) =>
+      p.symbol &&
+      !!paint.marks
+        .get([p.x, p.y].map((n) => n.toFixed(3)).join())
+        ?.some(
+          (m) => m.symbol && m.kind === frame.institutions.get(p.id)?.kind,
+        );
+    const member = evidence.members.find((m) => m.id === id);
+    if (
+      !place ||
+      !member?.painted ||
+      !member.hit ||
+      place.symbol !== member.symbol ||
+      (place.symbol && !actualSymbol(place))
+    )
+      return [];
+    // With multiple incident rows the single-line block is not sufficient.
+    if (
+      own.filter(({ line }) => line.source === id || line.target === id)
+        .length !== 1
+    )
+      return [];
+    const rows = rowsOf(line);
+    const measure = (live as unknown as { text: Measure }).text;
+    const block = measure.block(id, rows, nameWidth);
+    const protectedSymbols = scene.institutions.filter(
+      (p) => members.includes(p.id) && actualSymbol(p),
+    );
+    const slots = spots(
+      place,
+      place.symbol ? halfSymbol(false, true) : 5,
+      block.width,
+      block.height,
+    ).map(([left, top], index) => {
+      const box = {
+        left,
+        top,
+        right: left + block.width,
+        bottom: top + block.height,
+      };
+      const { width, height, foot } = frame.screen;
+      return {
+        index,
+        box,
+        outside:
+          left < 2 ||
+          top < 2 ||
+          box.right > width - 2 ||
+          box.bottom > height - foot - 2,
+        blockers: protectedSymbols
+          .filter((p) => overlaps(box, square(p, p.size / 2)))
+          .map((p) => p.id),
+      };
+    });
+    return [
+      {
+        id: line.id,
+        member: id,
+        value: line.value,
+        block: { width: block.width, height: block.height, lines: block.lines },
+        slots,
+      },
+    ];
+  });
+  return {
+    room,
+    screen: frame.screen,
+    camera: frame.camera,
+    zone: { x: zone.x, y: zone.y },
+    focus: frame.selection?.id,
+    lines: own.map((o) => ({
+      id: o.line.id,
+      source: o.line.source,
+      target: o.line.target,
+      style: o.line.style,
+      quote: o.line.value,
+      name: o.line.name,
+      from: o.from,
+      to: o.to,
+      strokes: dashes.filter(
+        (d) =>
+          Math.hypot(
+            d.x - o.from.x,
+            d.y - o.from.y,
+            d.a - o.to.x,
+            d.b - o.to.y,
+          ) < 1e-6,
+      ),
+    })),
+    evidence,
+  };
+}
+declare global {
+  interface Window {
+    holdingsObserved: typeof observed;
+  }
+}
+window.holdingsObserved = observed;
