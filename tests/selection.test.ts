@@ -206,3 +206,24 @@ test("Nach dem Verlassen und einer neuen Größe öffnet der Weg sein Netz mit d
   );
   assert.equal(moved(expected, reopened), 0);
 });
+
+test("Das tatsächliche Ziel gehört zum Weg, ohne seine Anordnung zu ändern", () => {
+  const { around } = netsOf();
+  for (const [from, destination] of [
+    [focus, "helaba"],
+    ["helaba", focus],
+  ] as const) {
+    const ordinary = around(from, phone, { way });
+    const selected = around(from, phone, { way, destination });
+    assert.equal(selected.way?.destination, destination);
+    const { destination: _, ...geometry } = selected.way!;
+    assert.deepEqual({ ...selected, way: geometry }, ordinary);
+    for (const unknown of ["nordlb", from]) {
+      assert.deepEqual(
+        around(from, phone, { way, destination: unknown }),
+        ordinary,
+      );
+    }
+    assert.deepEqual(around(from, phone, { destination }), around(from, phone));
+  }
+});

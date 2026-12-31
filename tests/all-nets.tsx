@@ -13,7 +13,7 @@ import { hubDegree } from "../src/sizes.ts";
 import { center, gap, square, type Point, type Rect } from "../src/point.ts";
 import { within } from "../src/way-layout.ts";
 import type { Frame } from "../src/frame.ts";
-import { figureText } from "../src/lines.ts";
+import { figureText, wayDestination } from "../src/lines.ts";
 import { foreignStations, visibleLength, type Stroke } from "./physical-way.ts";
 import { loadSprites } from "../src/sprites.tsx";
 import { grown, plain } from "./graphs.ts";
@@ -540,8 +540,7 @@ async function open({ width, height, count }: Survey) {
         Reflect.apply(topOriginal.drawImage, this, args);
       } as typeof top.drawImage;
       try {
-        // This revision has no destination field on Shown.way. The real way is
-        // opened with its exact source, opposite endpoint and ordered steps.
+        // The real way opens with the actual opposite endpoint and ordered steps.
         rest(() =>
           picture.show(
             {
@@ -549,7 +548,7 @@ async function open({ width, height, count }: Survey) {
               focus: id,
               own: calculatedLines(sight.net),
               calculated: true,
-              way: { lines, foot },
+              way: { lines, foot, destination: wayDestination(route, id) },
             },
             "home",
           ),
@@ -560,6 +559,8 @@ async function open({ width, height, count }: Survey) {
       }
       const frame = (picture as unknown as { last: Frame }).last;
       const errors = flaws(foot);
+      if (frame.selection?.way?.destination !== target)
+        errors.push("destination:" + target);
       const rounded = (p: Point) => ({
         x: Math.round(p.x),
         y: Math.round(p.y),
@@ -702,7 +703,19 @@ async function open({ width, height, count }: Survey) {
           const lines = stepLines(steps);
           const all = new Set(steps.flatMap((s) => [s.from, s.to]));
           const shown = { recorded, focus: id, own, calculated: true };
-          rest(() => picture.show({ ...shown, way: { lines, foot } }, "home"));
+          rest(() =>
+            picture.show(
+              {
+                ...shown,
+                way: {
+                  lines,
+                  foot,
+                  destination: wayDestination({ source, target }, id),
+                },
+              },
+              "home",
+            ),
+          );
           const places = new Map(scene.institutions.map((n) => [n.id, n]));
           for (const member of all) {
             const place = places.get(member);
@@ -799,9 +812,14 @@ async function open({ width, height, count }: Survey) {
     ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
       const { net } = sightNets(id, [])![view]!;
-      const { steps } = net.lines.find((l) => short.get(l.target) === to)!;
+      const route = net.lines.find((l) => short.get(l.target) === to)!;
+      const { steps } = route;
       const own = calculatedLines(net);
-      const way = { lines: stepLines(steps!), foot };
+      const way = {
+        lines: stepLines(steps!),
+        foot,
+        destination: wayDestination(route, id),
+      };
       const members = [...new Set(steps!.flatMap((s) => [s.from, s.to]))];
       const chosen = { recorded, focus: id, own, calculated: true, way };
       let focus: string | undefined = id;
@@ -855,7 +873,8 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       for (const id of ids) {
         const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
-        const steps = sight?.net.lines.find((l) => l.steps)?.steps;
+        const route = sight?.net.lines.find((l) => l.steps);
+        const steps = route?.steps;
         if (view !== "direct" && !steps) continue;
         // The page draws up the lines of a net anew each time.
         const chosen = () => ({
@@ -865,7 +884,12 @@ async function open({ width, height, count }: Survey) {
             ? calculatedLines(sight.net)
             : recorded.filter((line) => touches(line, id)),
           calculated: !!sight,
-          way: steps && { lines: stepLines(steps), foot },
+          way: route &&
+            steps && {
+              lines: stepLines(steps),
+              foot,
+              destination: wayDestination(route, id),
+            },
         });
         rest(() => picture.show(chosen(), "home"));
         for (const factor of [1.25, 1.1])
@@ -944,8 +968,9 @@ async function open({ width, height, count }: Survey) {
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
-        const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) {
+        const route = net?.lines.find((l) => l.steps);
+        const steps = route?.steps;
+        if (!net || !route || !steps) {
           if (selected)
             observations.push({
               id,
@@ -955,7 +980,11 @@ async function open({ width, height, count }: Survey) {
             });
           continue;
         }
-        const way = { lines: stepLines(steps), foot };
+        const way = {
+          lines: stepLines(steps),
+          foot,
+          destination: wayDestination(route, id),
+        };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
         let focus: string | undefined;
@@ -1028,8 +1057,9 @@ async function open({ width, height, count }: Survey) {
       const star = (id: string) => picture.look(id)!;
       for (const id of ids) {
         const net = sightNets(id, [])?.[view]?.net;
-        const steps = net?.lines.find((l) => l.steps)?.steps;
-        if (!net || !steps) {
+        const route = net?.lines.find((l) => l.steps);
+        const steps = route?.steps;
+        if (!net || !route || !steps) {
           if (selected)
             for (const gesture of ["back", "away"] as const)
               observations.push({
@@ -1040,7 +1070,11 @@ async function open({ width, height, count }: Survey) {
               });
           continue;
         }
-        const way = { lines: stepLines(steps), foot: 0 };
+        const way = {
+          lines: stepLines(steps),
+          foot: 0,
+          destination: wayDestination(route, id),
+        };
         const own = calculatedLines(net);
         const chosen = { recorded, focus: id, own, calculated: true, way };
         let focus: string | undefined;

@@ -27,6 +27,15 @@ export type Line = {
 
 export const touches = ({ source, target }: Line, id: string) =>
   source === id || target === id;
+/** The other end of the actual relationship opened from a selection. */
+export function wayDestination(
+  { source, target }: Pick<Line, "source" | "target">,
+  focus: string | undefined,
+): string | undefined {
+  if (source === target) return;
+  if (focus === source) return target;
+  if (focus === target) return source;
+}
 /** What lines say, to notice whether anything changed. */
 export const wording = (lines: readonly Line[] = []) =>
   lines.map((l) => l.id + l.name).join();

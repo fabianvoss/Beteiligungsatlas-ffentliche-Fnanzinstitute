@@ -290,7 +290,8 @@ export class Picture {
       shown.recorded === this.shown.recorded &&
       (!shown.focus ||
         (wording(shown.own) === wording(this.selection!.own) &&
-          wording(shown.way?.lines) === wording(this.selection!.way?.lines)));
+          wording(shown.way?.lines) === wording(this.selection!.way?.lines) &&
+          shown.way?.destination === this.selection!.way?.destination));
     this.shown = shown;
     this.aim = aim;
     const { screen } = this;
@@ -344,7 +345,7 @@ export class Picture {
     const { own, way } = shown.focus ? shown : selection!;
     const left = !shown.focus;
     this.selection = this.nets.around(
-      { id, own, foot, way: way?.lines, left },
+      { id, own, foot, way: way?.lines, destination: way?.destination, left },
       recorded,
       this.sky,
       this.screen,

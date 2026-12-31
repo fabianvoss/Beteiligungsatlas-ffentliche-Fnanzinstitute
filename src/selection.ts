@@ -27,12 +27,16 @@ export type Chosen = Readonly<{
   foot: number;
   /** The steps of a way between it and one of its neighbors. */
   way?: readonly Line[];
+  /** The other end of the actual relationship opened from the selection. */
+  destination?: string;
   /** It was left: only its light remains in the sky. */
   left?: boolean;
 }>;
 
 /** A way as it stands around the selection, in pixels at zoom 1. */
 export type Way = Readonly<{
+  /** The selected relationship's other end, if known on this way. */
+  destination?: string;
   lines: readonly Line[];
   /** The recorded lines between the same two: drawn once, as part of it. */
   told: ReadonlySet<Line>;
@@ -108,11 +112,12 @@ export class Nets {
     sky: OpenSky,
     screen: Screen,
   ): Selection {
-    const { id, own, way: steps } = chosen;
+    const { id, own, way: steps, destination } = chosen;
     const members = membersOf(this.graph, id, own);
     const { circle, net: around } = this.netOf(chosen, recorded, sky, screen);
     const opens = sky.fit * sky.zooms.opens;
-    const found = steps && this.wayFrom(id, steps, around, recorded, screen);
+    const found =
+      steps && this.wayFrom(id, steps, around, recorded, screen, destination);
     const net = found?.net ?? around;
     const k0 = opens / (found?.zoom ?? 1);
     const at = sky.places.get(id)!;
@@ -183,6 +188,7 @@ export class Nets {
     net: Places,
     recorded: readonly Line[],
     { width, height, foot, narrow }: Screen,
+    destination?: string,
   ) {
     const ids = [...new Set(lines.flatMap((l) => [l.source, l.target]))];
     const nodes = ids.map((id) => {
@@ -234,6 +240,9 @@ export class Nets {
       (symbolSizes(narrow).small / 2 + 6) / zoom,
     );
     const way: Way = {
+      ...(destination && destination !== focus && ids.includes(destination)
+        ? { destination }
+        : {}),
       lines,
       told: new Set(
         recorded.filter(({ source, target }) =>
