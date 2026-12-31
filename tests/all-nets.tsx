@@ -245,7 +245,7 @@ async function open({ width, height, count }: Survey) {
   }
 
   /** Targeted diagnostic: actual zoom and bounded pan, no saved-place teleport. */
-  function namedClosest(ids: string[]) {
+  function namedClosest(ids: string[], allowEdgePan = false) {
     const poses: Record<string, CloseupWitness[]> = {};
     const passes: string[] = [];
     const sky = { recorded, own: [] };
@@ -319,7 +319,7 @@ async function open({ width, height, count }: Survey) {
         return closeupWitnesses(id, short.get(id)!, records);
       };
       let success = observe("max zoom around original position");
-      for (const [ox, oy] of [
+      const offsets: [number, number][] = [
         [0, 0],
         [-60, 0],
         [60, 0],
@@ -329,7 +329,20 @@ async function open({ width, height, count }: Survey) {
         [90, 65],
         [-90, 65],
         [90, -65],
-      ]) {
+      ];
+      // Synthetic overflow must prove every identity; an alternate name side
+      // at a real viewport edge can keep the whole symbol clear. The same
+      // strict observation still applies, not an exception for diagonal names.
+      if (allowEdgePan)
+        offsets.push(
+          [width / 2 - 35, 0],
+          [-width / 2 + 35, 0],
+          [0, height / 2 - 50],
+          [0, -height / 2 + 50],
+          [width / 2 - 35, height / 2 - 50],
+          [width / 2 - 35, -height / 2 + 50],
+        );
+      for (const [ox, oy] of offsets) {
         if (success) break;
         for (let i = 0; i < 12; i++) {
           const p = picture.look(id);
@@ -2611,7 +2624,7 @@ async function open({ width, height, count }: Survey) {
         ? full.institutions.filter((n) => !physical.has(n.id)).map((n) => n.id)
         : [];
       const fallbackPhysical = missingPhysical.length
-        ? namedClosest(missingPhysical)
+        ? namedClosest(missingPhysical, true)
         : undefined;
       for (const id of fallbackPhysical?.passes ?? []) physical.add(id);
       let binding: BindingPair | undefined;
