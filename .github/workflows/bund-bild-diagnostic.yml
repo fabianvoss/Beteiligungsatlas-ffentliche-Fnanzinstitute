@@ -1,0 +1,33 @@
+name: Bund 195 Bildgleich-Nachweis
+# Whether the map draws the same as where the branch left main. Started by hand
+# for changes that must not change the picture, or only its names. It can go with
+# `tests/same-picture` once the tickets of #159 are done.
+on:
+  push:
+    branches: [dot/qa-bund-195-bild]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kartenvergleich-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bild-gleich:
+    # The same browser and fonts as in `pages.yml`.
+    runs-on: ubuntu-24.04
+    # Took 16 minutes on 2026-12-29.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # Where the branch left main can lie far back.
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm vergleich --all --base 472f1a75e4c2f7517891db4847cc8fe41931cd1d
