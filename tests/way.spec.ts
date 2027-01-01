@@ -412,6 +412,7 @@ test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
 }) => {
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
   await sightButton(page).click();
+  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Unmittelbar");
   await expect(way(page)).toHaveCount(0);
   await expect(title(page)).toHaveText("Land Niedersachsen");
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");

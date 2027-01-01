@@ -110,9 +110,9 @@ Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben ein
 
 ## Einfluss und Vermögen
 
-Mit einer Institution im Fokus steht in der Zeile über der Karte ein Knopf, der der Reihe nach zwischen „Unmittelbar“, „Einfluss“ und „Vermögen“ durchschaltet. Er steht nur, wo sich eine der beiden berechneten Ansichten in Institutionen oder Werten von der unmittelbaren unterscheidet; entfallende Mitgliedschaften allein zählen nicht. Auch eine alleinige Trägerschaft allein zählt nicht: Sie steht unmittelbar als „Trägerschaft“ und in den Ansichten mit 100 %. Er nennt die Ansicht am Rechner als Beschriftung, für Vorleseprogramme immer als „Ansicht: …“, am Handy unter dem Namen der Institution. Die Regeln und ihre Gründe stehen in [ADR-0009](adr/0009-einfluss-und-vermoegen.md).
+Der Ansichtsknopf steht zwischen Suche und Hilfe in der Kopfzeile. Er zeigt Zeichen, Namen und Stufe. Mit einer Institution im Fokus schaltet er der Reihe nach durch „Unmittelbar“, „Einfluss“ und „Vermögen“. Auch am Handy ist der Name lesbar, Vorleseprogramme melden den Wechsel. Ohne Auswahl ist der Knopf blass und behält seinen Platz. Die Karte behält die unmittelbaren Verbindungen, wenn für die Institution keine berechnete Ansicht mit anderen Anteilen, Institutionen oder besonderen Quoten vorliegt. Die Regeln und ihre Gründe stehen in [ADR-0009](adr/0009-einfluss-und-vermoegen.md).
 
-Der Hinweis zur berechneten Ansicht nennt ausgeblendete Institutionen („Ohne BayernLB Holding AG.“) und erklärt die Quoten. Er steht neben dem Ansichtsknopf oder in schmalen Fenstern unter dem Netz. Bei vorhandenen Sonderquoten öffnet „Besondere Quoten“ das Blatt mit diesem Hinweis und den gesonderten Quoten samt Nachweisen. Ab drei Namen heißt es „Ohne … und 2 weitere.“, bei zwei langen Namen „Ohne … und eine weitere.“
+Der Hinweis an der Kurzvorschau oder in schmalen Fenstern unter dem Netz nennt ausgeblendete Institutionen („Ohne BayernLB Holding AG.“) und erklärt die Quoten. Bei vorhandenen Sonderquoten öffnet „Besondere Quoten“ das Blatt mit diesem Hinweis und den gesonderten Quoten samt Nachweisen. Ab drei Namen heißt es „Ohne … und 2 weitere.“, bei zwei langen Namen „Ohne … und eine weitere.“
 
 - **Einfluss.** Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll. Das Land Niedersachsen steht so mit 58,11 % an der NORD/LB, die Brandkasse Hannover mit 90 % an der Öffentlichen Leben Oldenburg. Das gilt auch für Anteile an Regionalverbänden: Der Landkreis Osnabrück steht mit den 2,44 % seiner beiden Kreissparkassen am SVN.
 - **Vermögen.** Die Anteile werden durchgerechnet, bei der Öffentlichen Leben Oldenburg 72 % für die Brandkasse Hannover.
@@ -124,7 +124,7 @@ Der Hinweis zur berechneten Ansicht nennt ausgeblendete Institutionen („Ohne B
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Vollständiger Bestand.** Die berechneten Ansichten verwenden alle für die Beteiligungsrechnung maßgeblichen Beziehungen des Bestands. Die Art einer Beziehung bleibt an ihrer Farbe und im Nachweis erkennbar.
 
-Die gewählte Ansicht bleibt bei Fokuswechsel und „Zurück“ erhalten. Nur wenn „Zurück“ zu einem Weg führt, steht wieder die Ansicht, aus der er stammt. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
+Die gewählte Ansicht bleibt bei Fokuswechsel, beim Lösen der Auswahl und bei „Zurück“ erhalten. Nur wenn „Zurück“ zu einem Weg führt, steht wieder die Ansicht, aus der er stammt. Die Gesamtansicht bleibt unberührt. Beim Zurückschalten und Verlassen stehen alle Institutionen wieder an ihrem vorigen Platz.
 
 ### Weg
 

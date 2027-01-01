@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, useId } from "react";
 import {
   CalendarDays,
   ArrowLeft,
@@ -23,9 +23,10 @@ import {
   filterLands,
   historical,
   hyphenated,
-  sightNames,
+  type Sight,
 } from "./model.ts";
-import { SightButton, sightNets } from "./holdings.tsx";
+import { SightNotes, sightNets } from "./holdings.tsx";
+import { SightButton } from "./sight-button.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
@@ -34,11 +35,19 @@ function Header({
   select,
   openResult,
   home,
+  sight,
+  nextSight,
+  hasFocus,
+  sightHint,
 }: {
   select: Select;
   openResult: (id: string) => void;
   /** Leaves any selection for the whole net. */
   home: () => void;
+  sight: Sight;
+  nextSight: () => void;
+  hasFocus: boolean;
+  sightHint?: string;
 }) {
   const phone = usePhone();
   const [query, setQuery] = useState("");
@@ -134,6 +143,12 @@ function Header({
           )}
         </div>
         <div className="resources">
+          <SightButton
+            sight={sight}
+            change={nextSight}
+            disabled={!hasFocus}
+            hint={sightHint}
+          />
           <button
             aria-label="Hilfe"
             title="Hilfe"
@@ -210,13 +225,13 @@ function App() {
     );
   const result = useRef<HTMLElement>(null);
   const { back } = navigation;
-  const sightButton = nets && (
-    <SightButton
-      sight={sight}
-      notes={shown?.notes ?? []}
-      change={navigation.nextSight}
+  const sightHint = useId();
+  const sightNotes = shown && (
+    <SightNotes
+      id={sightHint}
+      notes={shown.notes}
       context={
-        shown?.context && focus
+        shown.context && focus
           ? () =>
               select({
                 kind: "association-context",
@@ -235,6 +250,10 @@ function App() {
           select={select}
           openResult={navigation.focus}
           home={navigation.reset}
+          sight={sight}
+          nextSight={navigation.nextSight}
+          hasFocus={!!current}
+          sightHint={shown ? sightHint : undefined}
         />
         <main>
           <div className={"controls" + (current ? " focused" : "")}>
@@ -259,20 +278,16 @@ function App() {
                       {current.name && current.name !== current.short && (
                         <span>{current.name}</span>
                       )}
-                      {phone && sightButton && calculated ? (
-                        <span className="shown">{sightNames[calculated]}</span>
-                      ) : (
-                        <span>
-                          {current.kind} · {current.connections}{" "}
-                          {current.connections === 1
-                            ? "erfasste Verbindung"
-                            : "erfasste Verbindungen"}
-                        </span>
-                      )}
+                      <span>
+                        {current.kind} · {current.connections}{" "}
+                        {current.connections === 1
+                          ? "erfasste Verbindung"
+                          : "erfasste Verbindungen"}
+                      </span>
                     </p>
                   </div>
                   <div className="actions">
-                    {sightButton}
+                    {sightNotes}
                     <button
                       className="profile"
                       aria-label="Profil öffnen"

@@ -126,7 +126,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, node, network, panel } =
     parts(page);
-  await expect(toggle).toHaveCount(0);
+  await expect(toggle).toBeDisabled();
   await choose("BayernLB");
   await expect(toggle).toHaveAccessibleName("Ansicht: Unmittelbar");
   await expect(page.locator(".holdings p")).toHaveCount(0);
@@ -201,7 +201,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
     }
   }
   await wholeNet(page);
-  await expect(toggle).toHaveCount(0);
+  await expect(toggle).toBeDisabled();
 });
 
 test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Rechenweg", async ({
@@ -669,7 +669,7 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
     );
 });
 
-test("Der Knopf erscheint bei berechneten Beteiligungen oder besonderen Quoten", async ({
+test("Der Knopf schaltet auch ohne abweichende Beteiligungen oder besondere Quoten", async ({
   page,
 }) => {
   await page.goto(url);
@@ -678,7 +678,8 @@ test("Der Knopf erscheint bei berechneten Beteiligungen oder besonderen Quoten",
   await show(page, "Vermögen");
   for (const name of ["IB.SH", "Sparkasse Emden"]) {
     await choose(name);
-    await expect(toggle).toHaveCount(0);
+    await expect(toggle).toBeEnabled();
+    await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   }
   // The documented portion of the SVN is now followed through its owners.
   await choose("Provinzial Leben Hannover");
@@ -693,15 +694,12 @@ test("Der Knopf erscheint bei berechneten Beteiligungen oder besonderen Quoten",
   // Kusel gains indirect holdings as research expands.
   await choose("Kreissparkasse Kusel");
   const kusel = institutionId(atlas, "Kreissparkasse Kusel");
-  const differs =
-    atlas.assetsNet(kusel).differs || atlas.influenceNet(kusel).differs;
-  await expect(toggle).toHaveCount(Number(differs));
+  await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   const membership = atlas.graph.relationships.find(
     (r) => r.source === kusel && r.target === "svrp",
   );
   const membershipBp = membership?.bp ?? membership?.associationBp;
   if (membershipBp != null) {
-    await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
     const quote = (membershipBp / 100).toLocaleString("de-DE", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
@@ -721,7 +719,7 @@ test("Der Knopf erscheint bei berechneten Beteiligungen oder besonderen Quoten",
   await page.goto(historical.href);
   await choose("NORD/LB");
   await expect(figure("Land Niedersachsen", "NORD/LB")).toHaveText("9,12 %");
-  await expect(toggle).toHaveCount(0);
+  await expect(toggle).toBeEnabled();
 });
 
 test("Beim Zurückschalten und Verlassen steht jede Institution wieder an ihrem Platz", async ({
@@ -852,14 +850,12 @@ for (const names of [
       const [width, height] = sizes[screen];
       await page.goto(url);
       await page.evaluate(() => document.fonts.ready);
-      const { choose, toggle, node } = parts(page);
+      const { choose, node } = parts(page);
       await page.setViewportSize({ width, height });
       for (const name of names) {
         await choose(name);
-        const switchable = (await toggle.count()) > 0;
-        const sights = ["Unmittelbar", "Einfluss", "Vermögen"] as const;
-        for (const sight of switchable ? sights : sights.slice(0, 1)) {
-          if (switchable) await show(page, sight);
+        for (const sight of ["Unmittelbar", "Einfluss", "Vermögen"] as const) {
+          await show(page, sight);
           await expect(node(name)).toHaveAttribute("aria-pressed", "true");
           const covered = await page.evaluate((inside) => {
             const boxes = (selector: string) =>
@@ -895,7 +891,7 @@ for (const names of [
       }
     });
 
-test("Auf dem Handy ist der Knopf ein Zeichen, der Hinweis steht am unteren Rand", async ({
+test("Auf dem Handy steht die Ansicht am Knopf und der Hinweis am unteren Rand", async ({
   page,
 }) => {
   await page.goto(url);
@@ -955,12 +951,10 @@ test("Auf dem Handy ist der Knopf ein Zeichen, der Hinweis steht am unteren Rand
     const network = (await page
       .getByRole("region", { name: "Beteiligungsnetz" })
       .boundingBox())!;
-    // A round sign, so the title says what it shows.
-    expect([button.width, button.height]).toEqual([40, 40]);
+    expect(button.width).toBeGreaterThanOrEqual(44);
+    expect(button.height).toBeGreaterThanOrEqual(44);
     expect(button.x + button.width).toBeLessThanOrEqual(width);
-    await expect(
-      page.getByRole("region", { name: "Kurzvorschau" }),
-    ).toContainText("Vermögen");
+    await expect(toggle).toHaveText("Vermögen");
     // The note stands on one line at the bottom of the net, inside the window.
     expect(note.height).toBeLessThan(20);
     expect(note.x + note.width).toBeLessThanOrEqual(width);
@@ -986,12 +980,12 @@ test("Entfernte Beteiligungen rücken fließend heran", async ({ page }) => {
   const company = node("SRV Komplementär-GmbH");
   await expect(page.locator(".planet:not(.fade)")).not.toHaveCount(0);
   // Each frame of the way there is another picture.
-  const frames = await page.evaluate(async () => {
+  const frames = await sightButton(page).evaluate(async (button) => {
     const canvas =
       document.querySelectorAll<HTMLCanvasElement>(".viewport canvas")[1];
     const net = document.querySelector(".viewport")!;
     const frame = () => new Promise(requestAnimationFrame);
-    document.querySelector<HTMLElement>(".holdings button")!.click();
+    (button as HTMLButtonElement).click();
     while (net.getAttribute("aria-busy") !== "true") await frame();
     const seen = new Set<string>();
     while (net.getAttribute("aria-busy") === "true") {

@@ -1,5 +1,6 @@
 @import "./capital.css";
 @import "./share.css";
+@import "./sight-button.css";
 @import "./way.css";
 @import "./institution-filter.css";
 @font-face {
@@ -801,9 +802,6 @@ details {
     width: 40px;
     height: 40px;
     padding: 0;
-  }
-  .preview .shown {
-    color: var(--blue);
   }
 }
 .viewport canvas {

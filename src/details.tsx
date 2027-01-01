@@ -5,12 +5,10 @@ import {
   ArrowLeft,
   ArrowRight,
   CircleHelp,
-  Coins,
   Database,
   Info,
   MapPin,
   MoveRight,
-  Vote,
   X,
   ChevronRight,
 } from "lucide-react";
@@ -38,7 +36,7 @@ import {
   sightNotes,
 } from "./model.ts";
 import { useNarrow, usePhone } from "./phone.ts";
-import { Skip } from "./skip.tsx";
+import { SightIcon } from "./sight-button.tsx";
 import { Proof } from "./evidence.tsx";
 import { Countries, OverviewTotals } from "./coverage.tsx";
 import { Association } from "./association.tsx";
@@ -447,13 +445,13 @@ function Help() {
       {narrow && (
         <ul className="key">
           <li>
-            <Skip size={18} /> Ansicht: {sightNames.direct}
+            <SightIcon sight="direct" size={18} /> Ansicht: {sightNames.direct}
           </li>
           <li>
-            <Vote size={18} /> Ansicht: {sightNames.influence}
+            <SightIcon sight="influence" size={18} /> Ansicht: {sightNames.influence}
           </li>
           <li>
-            <Coins size={18} /> Ansicht: {sightNames.assets}
+            <SightIcon sight="assets" size={18} /> Ansicht: {sightNames.assets}
           </li>
           <li>
             <Info size={18} /> Profil öffnen
@@ -500,9 +498,9 @@ function Help() {
       <h3>Einfluss und Vermögen</h3>
       <p>
         Manche Anteile laufen über andere, etwa über eine Holding, einen
-        Zweckverband oder eine Bank, oder ein Treuhänder hält sie. Dann steht
-        neben dem Namen ein Knopf, der die Ansichten der Reihe nach
-        durchschaltet: {sightNames.direct}, {sightNames.influence},{" "}
+        Zweckverband oder eine Bank, oder ein Treuhänder hält sie. Der Knopf
+        in der Kopfzeile schaltet die Ansichten der Reihe nach durch:{" "}
+        {sightNames.direct}, {sightNames.influence},{" "}
         {sightNames.assets}. Beide zeigen um die gewählte Institution die
         Eigentümer und die Beteiligungen in Prozent. Der Hinweis bei der Ansicht
         nennt die ausgeblendeten Zwischenstufen.

@@ -4,7 +4,6 @@ import {
   choose,
   settled,
   show,
-  sightButton,
   zoom,
 } from "./controls.ts";
 import { collisions, named } from "./map.ts";
@@ -41,7 +40,6 @@ for (const [index, window] of ["großen", "kleinen"].entries())
     test.setTimeout(90_000);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
-    const toggle = sightButton(page);
     const [width, height] = sizes(info.project.use.hasTouch)[index];
     await page.setViewportSize({ width, height });
     for (const name of [
@@ -60,10 +58,8 @@ for (const [index, window] of ["großen", "kleinen"].entries())
       "Provinzial Kranken Hannover",
     ]) {
       await choose(page, name);
-      const switchable = (await toggle.count()) > 0;
-      const sights = ["Unmittelbar", "Einfluss", "Vermögen"] as const;
-      for (const sight of switchable ? sights : sights.slice(0, 1)) {
-        if (switchable) await show(page, sight);
+      for (const sight of ["Unmittelbar", "Einfluss", "Vermögen"] as const) {
+        await show(page, sight);
         await expect
           .poll(() => collisions(page), {
             message: `${name} ${width}×${height} ${sight}`,

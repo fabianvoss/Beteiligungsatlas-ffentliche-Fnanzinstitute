@@ -7,6 +7,7 @@ import {
   phone,
   settled,
   show,
+  sightButton,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -231,6 +232,51 @@ for (const [id, name] of releasedFocusCases) {
         contentType: "application/json",
       });
     }
+  });
+}
+
+for (const [width, height] of [
+  [393, 663],
+  [820, 650],
+  [1264, 585],
+]) {
+  test(`Die Kopfzeile hält den Ansichtsknopf sichtbar und kündigt die Ansicht an bei ${width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(atlas);
+    const header = page.getByRole("banner");
+    const button = sightButton(page);
+    const search = header.getByRole("searchbox");
+    const help = header.getByRole("button", { name: "Hilfe", exact: true });
+    const status = header.getByRole("status");
+    await expect(button).toHaveCount(1);
+    await expect(
+      header.getByRole("button", { name: "Ansicht: Unmittelbar" }),
+    ).toBeDisabled();
+    await expect(button).toHaveText("Unmittelbar");
+    const initial = (await button.boundingBox())!;
+    expect(initial.width).toBeGreaterThanOrEqual(44);
+    expect(initial.height).toBeGreaterThanOrEqual(44);
+    const searchBox = (await search.boundingBox())!;
+    const helpBox = (await help.boundingBox())!;
+    expect(searchBox.x + searchBox.width).toBeLessThanOrEqual(initial.x);
+    expect(initial.x + initial.width).toBeLessThanOrEqual(helpBox.x);
+
+    await choose(page, "Sparkasse Emden");
+    await button.press("Enter");
+    await expect(button).toHaveText("Einfluss");
+    await expect(status).toHaveText("Ansicht: Einfluss");
+    expect(await button.boundingBox()).toEqual(initial);
+
+    await choose(page, "NORD/LB");
+    await expect(button).toHaveAccessibleName("Ansicht: Einfluss");
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    await expect(button).toHaveAccessibleName("Ansicht: Einfluss");
+    await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveText("Einfluss");
+    expect(await button.boundingBox()).toEqual(initial);
   });
 }
 

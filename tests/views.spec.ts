@@ -123,7 +123,6 @@ test.describe(() => {
     const observed = observesHoldings(page, observeHoldings);
     await open(page, oldenburg);
     const button = sightButton(page);
-    const preview = page.getByRole("region", { name: "Kurzvorschau" });
     for (const [sight, shares] of [
       [
         "Einfluss",
@@ -183,11 +182,7 @@ test.describe(() => {
         await panel.getByRole("button", { name: "Schließen" }).click();
         await page.getByRole("button", { name: "Zurück", exact: true }).click();
       }
-      // On a phone the name of the view stands below the institution, on a wide
-      // screen on the button.
-      if (phone(page))
-        await expect(preview.locator(".shown")).toHaveText(sight);
-      else await expect(button).toHaveText(sight);
+      await expect(button).toHaveText(sight);
     }
     await button.click();
     await expect(button).toHaveAccessibleName("Ansicht: Unmittelbar");

@@ -1,7 +1,4 @@
-import { useId } from "react";
-import { Coins, Vote } from "lucide-react";
-import { atlas, sightNames, sightNotes, type Sight } from "./model.ts";
-import { Skip } from "./skip.tsx";
+import { atlas, sightNotes, type Sight } from "./model.ts";
 import { hasAssociationContext } from "./association-presentation.tsx";
 import { brief } from "./share-view.tsx";
 import type { RelationshipKind } from "./atlas.ts";
@@ -162,47 +159,27 @@ export function sightNets(
   };
 }
 
-const icons = { direct: Skip, influence: Vote, assets: Coins };
-
-/** One button that steps through the views. */
-export function SightButton({
-  sight,
+/** What the current figures mean, with a way to the separate reported quotas. */
+export function SightNotes({
+  id,
   notes,
-  change,
   context,
 }: {
-  sight: Sight;
-  /** Belonging to the shown view. */
+  id: string;
   notes: string[];
-  change: () => void;
   context?: () => void;
 }) {
-  const hint = useId();
-  const Icon = icons[sight];
-  const label = "Ansicht: " + sightNames[sight];
   return (
     <div className="holdings">
-      <button
-        className={sight === "direct" ? undefined : "on"}
-        aria-label={label}
-        title={label}
-        aria-describedby={notes.length ? hint : undefined}
-        onClick={change}
-      >
-        <Icon size={18} />
-        <span className="on-wide">{sightNames[sight]}</span>
-      </button>
-      {notes.length > 0 && (
-        <p id={hint}>
-          {context ? (
-            <button className="association-context" onClick={context}>
-              Besondere Quoten
-            </button>
-          ) : (
-            notes.map((note) => <span key={note}>{note} </span>)
-          )}
-        </p>
-      )}
+      <p id={id}>
+        {context ? (
+          <button className="association-context" onClick={context}>
+            Besondere Quoten
+          </button>
+        ) : (
+          notes.map((note) => <span key={note}>{note} </span>)
+        )}
+      </p>
     </div>
   );
 }
