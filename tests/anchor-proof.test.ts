@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   anchorQualification,
   integerAnchorQualification,
+  occludedAnchorQualification,
   type IntegerAnchorQualification,
   type AnchorQualification,
   type AnchorWitness,
@@ -198,4 +199,32 @@ test("Ein ganzzahliger Griff auf demselben gemalten Stern beweist nur einen echt
     defect(a);
     assert.ok(!integerAnchorQualification(a), defect.toString());
   }
+});
+
+test("Überdeckter Griff hält die Richtung und den Maßstab seines ursprünglichen Punkts", () => {
+  const proof = make();
+  const initial = {
+    ...proof.interpreted.initial,
+    offset: { x: -1.221, y: 0 },
+    k: 1,
+  };
+  const frames = proof.interpreted.frames.map((f, i) => ({
+    ...f,
+    offset: { x: -1.221 * 1.25 ** (i + 1), y: 0 },
+    k: 1.25 ** (i + 1),
+    anchorHit: "cover",
+    roundedAnchorHit: "cover",
+    paintAtAnchor: "cover",
+  }));
+  assert.equal(occludedAnchorQualification(proof, initial, frames), true);
+  assert.equal(
+    occludedAnchorQualification(
+      proof,
+      initial,
+      frames.map(({ paintAtAnchor, ...f }) => f),
+    ),
+    false,
+  );
+  frames[0].offset.y = 1;
+  assert.equal(occludedAnchorQualification(proof, initial, frames), false);
 });
