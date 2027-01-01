@@ -17,10 +17,18 @@ import {
   phone,
 } from "./controls.ts";
 import type {} from "./way-native-observer.ts";
+import type { WayStep } from "../src/views.ts";
+import {
+  associationWayRisks,
+  legacyAssociationRules,
+  originalWaySteps,
+} from "./association-way-risks.ts";
 
-let app: Promise<string> | undefined;
-async function appUrl() {
-  return (app ??= (async () => {
+const apps = new Map<boolean, Promise<string>>();
+function appUrl(legacy: boolean) {
+  const cached = apps.get(legacy);
+  if (cached) return cached;
+  const app = (async () => {
     const dir = await mkdtemp(join(tmpdir(), "atlas-way-native-"));
     const { outputFiles } = await build({
       entryPoints: ["tests/way-native-entry.ts", "src/style.css"],
@@ -31,6 +39,7 @@ async function appUrl() {
       target: "es2022",
       loader: { ".woff2": "dataurl" },
       define: { "process.env.NODE_ENV": '"production"' },
+      plugins: legacy ? [legacyAssociationRules] : [],
     });
     const text = (suffix: string) =>
       outputFiles.find((f) => f.path.endsWith(suffix))!.text;
@@ -40,7 +49,9 @@ async function appUrl() {
       `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen</title><link rel="icon" href="data:,"><style>${text(".css")}</style></head><body><div id="root"></div><script>${text(".js")}</script></body></html>`,
     );
     return pathToFileURL(file).href;
-  })());
+  })();
+  apps.set(legacy, app);
+  return app;
 }
 
 async function actualOpen(
@@ -48,11 +59,12 @@ async function actualOpen(
   source: string,
   destination: string,
   phoneHeight = 852,
+  legacy = false,
 ) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   if (phone(page))
     await page.setViewportSize({ width: 393, height: phoneHeight });
-  await page.goto(await appUrl());
+  await page.goto(await appUrl(legacy));
   await page.evaluate(async () => {
     await document.fonts.load("500 12px Plex");
     await document.fonts.load("400 11px Plex");
@@ -76,7 +88,7 @@ function route(source: string, destination: string) {
   if (!atlas.graph.institutions.some((i) => i.id === source)) return;
   return atlas.assetsNet(source).stakes.find((s) => s.target === destination);
 }
-const expectedOf = (stake: NonNullable<ReturnType<typeof route>>) => ({
+const expectedOf = (stake: { steps: WayStep[] }) => ({
   ids: [...new Set(stake.steps.flatMap((s) => [s.from, s.to]))].sort(),
   lines: stepLines(stake.steps).map((l) => l.id),
 });
@@ -84,7 +96,7 @@ function verifyIdentity(
   opening: Awaited<ReturnType<typeof actualOpen>>,
   source: string,
   destination: string,
-  stake: NonNullable<ReturnType<typeof route>>,
+  stake: { steps: WayStep[] },
 ) {
   const expected = expectedOf(stake);
   expect(opening.geometry.focus).toBe(source);
@@ -101,13 +113,12 @@ function verifyIdentity(
 test("Native ordinary Saarbrücken → BBS route remains full and readable (8/9)", async ({
   page,
 }, info) => {
-  const source = "sparkasse-saarbruecken",
-    destination = "buergschaftsbank-saarland",
-    stake = route(source, destination)!;
+  const [source, destination] = associationWayRisks.dissolve.original;
+  const stake = { steps: originalWaySteps(atlas, source, destination) };
   const expected = expectedOf(stake);
   expect(expected.ids).toHaveLength(8);
   expect(expected.lines).toHaveLength(9);
-  const opening = await actualOpen(page, source, destination);
+  const opening = await actualOpen(page, source, destination, 852, true);
   await info.attach("ordinary-opening", {
     body: JSON.stringify(opening),
     contentType: "application/json",

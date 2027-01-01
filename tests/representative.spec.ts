@@ -1,5 +1,10 @@
 import { build } from "esbuild";
-import { expect, test, type Page } from "@playwright/test";
+import {
+  expect,
+  test as base,
+  type Page,
+  type TestInfo,
+} from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import { graphDigest as digestOfGraph } from "./graph-digest.ts";
 
@@ -20,22 +25,38 @@ import {
   qualifiedSelectedName,
 } from "./selected-name.ts";
 import { namedWayTitles } from "./named-way-risks.ts";
+import {
+  associationWayRisks,
+  legacyAssociationRules,
+  originalWaySteps,
+} from "./association-way-risks.ts";
+
+const test = base.extend<{ preAssociationRules: boolean }>({
+  preAssociationRules: [false, { option: true }],
+});
 
 test.describe.configure({ mode: "parallel" });
 
-const bundle = build({
-  entryPoints: ["tests/all-nets.tsx", "src/style.css"],
-  bundle: true,
-  write: false,
-  outdir: "unused",
-  loader: { ".woff2": "dataurl" },
-  define: { "process.env.NODE_ENV": '"production"' },
-});
+const mapBundle = (legacy: boolean) =>
+  build({
+    entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+    bundle: true,
+    write: false,
+    outdir: "unused",
+    loader: { ".woff2": "dataurl" },
+    define: { "process.env.NODE_ENV": '"production"' },
+    plugins: legacy ? [legacyAssociationRules] : [],
+  });
+const bundle = mapBundle(false);
+let legacyBundle: ReturnType<typeof mapBundle> | undefined;
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, preAssociationRules }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setContent("<!doctype html><div id=root></div>");
-  for (const { path, text } of (await bundle).outputFiles)
+  const selected = preAssociationRules
+    ? (legacyBundle ??= mapBundle(true))
+    : bundle;
+  for (const { path, text } of (await selected).outputFiles)
     await (path.endsWith(".css")
       ? page.addStyleTag({ content: text })
       : page.addScriptTag({ content: text }));
@@ -84,8 +105,13 @@ for (const r of manifest.routes) {
   }, info) => {
     info.annotations.push({ type: "risk", description: r.reasons.join("; ") });
     const audit =
-      process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
-      namedWayTitles(info.project.name).includes(info.title);
+      (process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
+        namedWayTitles(info.project.name, atlas.associationEndpoints).includes(
+          info.title,
+        )) ||
+      (info.project.name === "Mobil" &&
+        r.focus === associationWayRisks.dense.active[0] &&
+        r.target === associationWayRisks.dense.active[1]);
     const resultFound = await page.evaluate(
       async ({ r, size, result, audit }) => {
         const map = await window.openMap(size);
@@ -679,17 +705,16 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
   await show(page, "Vermögen");
   await verify();
 });
-test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
-  page,
-}, info) => {
-  // The four route/step comparisons exceed 30 s across browser CI engines.
-  test.setTimeout(90_000);
+async function checkDissolve(
+  page: Page,
+  info: TestInfo,
+  routes: readonly (readonly [string, string])[],
+) {
   let others = 0;
-  for (const [from, to] of [
-    ["Sparkasse Saarbrücken", "BBS Saarland"],
-    ["Land Niedersachsen", "NORD/LB"],
-  ] as const)
+  for (const [source, target] of routes)
     for (const step of [1.05, 1.5]) {
+      const from = atlas.profile(source).short;
+      const to = atlas.profile(target).short;
       const { wrong, apart, qualified } = await page.evaluate(
         async ([size, from, to, foot, step]) => {
           const map = await window.openMap(size);
@@ -706,7 +731,75 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
       others += apart - 1;
     }
   expect(others).toBeGreaterThan(4);
+}
+
+test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
+  page,
+}, info) => {
+  // The four route/step comparisons exceed 30 s across browser CI engines.
+  test.setTimeout(90_000);
+  await checkDissolve(page, info, [
+    atlas.associationEndpoints
+      ? associationWayRisks.dissolve.active
+      : associationWayRisks.dissolve.original,
+    ["ni", "nordlb"],
+  ]);
 });
+
+if (atlas.associationEndpoints) {
+  test.describe("Originale Pflichtwege vor der Verbandsrechnung", () => {
+    test.use({ preAssociationRules: true });
+
+    for (const risk of Object.values(associationWayRisks)) {
+      const [source, target] = risk.original;
+      test(`Weg vor #190: ${source}/${target}`, async ({ page }, info) => {
+        const expectedSteps = originalWaySteps(atlas, source, target).map(
+          ({ id, from, to }) => ({ id, from, to }),
+        );
+        expect(expectedSteps).toHaveLength(risk.lines);
+        const audit =
+          risk === associationWayRisks.dense && info.project.name === "Mobil";
+        const observed = await page.evaluate(
+          async ({ size, foot, source, target, expectedSteps, audit }) =>
+            (await window.openMap(size)).ways(
+              [source],
+              "assets",
+              foot,
+              { source, target, expectedSteps },
+              audit,
+            ),
+          {
+            size: wayScreen(page),
+            foot: result(page),
+            source,
+            target,
+            expectedSteps,
+            audit,
+          },
+        );
+        if (audit) {
+          await info.attach("original-named-way-audit", {
+            body: JSON.stringify(observed.audits),
+            contentType: "application/json",
+          });
+          expect(observed.audits).toHaveLength(1);
+        }
+        expect(observed.count).toBe(1);
+        expect(observed.found).toEqual([]);
+      });
+    }
+
+    test("Der ursprüngliche Saarbrücken-Weg löst sich auf und kommt am selben Fokus zurück", async ({
+      page,
+    }, info) => {
+      test.setTimeout(90_000);
+      await checkDissolve(page, info, [
+        associationWayRisks.dissolve.original,
+        ["ni", "nordlb"],
+      ]);
+    });
+  });
+}
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,

@@ -170,6 +170,7 @@ export function netViews(core: ShareCore) {
     influenceAttribution?: InfluenceAttribution;
     unallocatedReport?: string;
     kind: RelationshipKind;
+    member?: boolean;
     trustee?: string;
     noVotingMajority?: boolean;
   };
@@ -202,6 +203,7 @@ export function netViews(core: ShareCore) {
           influenceAttribution: core.influenceAttribution(r.id),
         }),
         kind: basisKinds[basis],
+        member: r.kinds.includes("Mitgliedschaft"),
         noVotingMajority: r.noVotingMajority?.value === true,
       };
     });
@@ -696,7 +698,7 @@ export function netViews(core: ShareCore) {
       !row.unallocatedReport &&
       (!core.associationEndpoints ||
         profile(target).kind !== "Verband" ||
-        row.kind !== "Mitgliedschaft" ||
+        !row.member ||
         row.share.state === "berechnet");
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<

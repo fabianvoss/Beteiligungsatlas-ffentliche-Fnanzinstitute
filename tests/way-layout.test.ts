@@ -7,6 +7,10 @@ import { atlas, hyphenated, stepFigure } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { layoutWay } from "../src/way-layout.ts";
 import type { WayStep } from "../src/views.ts";
+import {
+  associationWayRisks,
+  originalWaySteps,
+} from "./association-way-risks.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
 const phone = { width: 393, height: 415, down: true, symbol: 28 };
@@ -591,11 +595,10 @@ test("Der NRW-Weg von Bad Oeynhausen zur Helaba lässt am Handy Platz für jeden
 });
 
 test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat keine Kreuzung", () => {
-  const way = atlas
-    .assetsNet("sparkasse-saarbruecken")
-    .stakes.find(({ target }) => target === "buergschaftsbank-saarland");
-  assert.ok(way);
-  const steps = way.steps.map((step) => ({
+  const steps = originalWaySteps(
+    atlas,
+    ...associationWayRisks.dissolve.original,
+  ).map((step) => ({
     from: step.from,
     to: step.to,
     figure: step.share ? stepFigure(step) : undefined,

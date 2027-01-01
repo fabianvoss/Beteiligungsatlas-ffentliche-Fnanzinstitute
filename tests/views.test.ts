@@ -551,7 +551,26 @@ test("Eine belegte Kapitalbeteiligung an einem Verband bleibt in beiden Richtung
     assert.equal(stake.kind, "Kapitalbeteiligung");
     assert.equal(stake.known.bp, null);
     assert.equal(stake.total.state, "offen");
-    assert.deepEqual(stake.steps.map((step) => step.id), ["sgvsh-dsgv-oek"]);
+    assert.deepEqual(
+      stake.steps.map((step) => step.id),
+      ["sgvsh-dsgv-oek"],
+    );
+  }
+});
+
+test("Eine unbezifferte Mitgliedschaft mit Kapitalbezug bleibt in beiden Einflussrichtungen beim Verband", () => {
+  const { source, target } = atlas.relationship(
+    "landessparkasse-oldenburg-svn",
+  );
+  for (const focus of [source, target]) {
+    assert.ok(
+      !atlas
+        .influenceNet(focus)
+        .stakes.some(
+          (stake) => stake.target === target && stake.holders.includes(source),
+        ),
+      focus,
+    );
   }
 });
 
@@ -587,21 +606,54 @@ test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 10
   assert.ok(checked > 80, String(checked));
 });
 
-test("Nach Einfluss zählt jeder unmittelbare Anteil genau einmal", () => {
+const separateInfluenceReports = [
+  "bayernlb-voeb-immobilienanalyse",
+  "svb-deka-erwerbsgesellschaft",
+  "svb-deutsche-leasing-kg",
+];
+
+test("Einfluss zählt unmittelbare Anteile genau einmal und weist offene Mitgliedschaften und Sonderberichte getrennt aus", () => {
+  const outgoingReports = new Map(
+    separateInfluenceReports.map((id) => {
+      const { source } = atlas.relationship(id);
+      const report = atlas
+        .influenceNet(source)
+        .reportedAggregates?.find((row) => row.id === id);
+      assert.ok(report, id);
+      return [id, report];
+    }),
+  );
+  const checkedReports = new Set<string>();
   for (const { id, short } of atlas.graph.institutions) {
-    const counted = atlas
-      .influenceNet(id)
-      .stakes.filter((s) => s.target === id)
-      .flatMap((s) => s.holders);
+    const net = atlas.influenceNet(id);
+    const counted = net.stakes.filter((stake) => stake.target === id);
+    const profile = atlas.profile(id);
+    const expected = profile.stakes.rows.filter((row) => {
+      const report = outgoingReports.get(row.id);
+      if (report) {
+        assert.deepEqual(
+          net.reportedAggregates?.find((report) => report.id === row.id),
+          report,
+          row.id,
+        );
+        assert.ok(!counted.some((stake) => stake.holders.includes(row.source)));
+        checkedReports.add(row.id);
+        return false;
+      }
+      return !(
+        profile.kind === "Verband" &&
+        row.kinds.includes("Mitgliedschaft") &&
+        row.bp === null &&
+        row.associationBp === null
+      );
+    });
     assert.deepEqual(
-      counted.toSorted(),
-      atlas
-        .profile(id)
-        .stakes.rows.map((r) => r.source)
-        .toSorted(),
+      counted.flatMap((stake) => stake.holders).sort(),
+      expected.map((row) => row.source).sort(),
       short,
     );
   }
+  assert.deepEqual(checkedReports, new Set(separateInfluenceReports));
 });
 
 test("Der Einfluss ist bei jeder Institution schnell berechnet", (t) => {
