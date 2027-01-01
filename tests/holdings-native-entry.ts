@@ -4,7 +4,7 @@ import { ends, type Frame } from "../src/frame.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { spots } from "../src/closeup.ts";
-import { rowsOf } from "../src/lines.ts";
+import { figureText, rowsOf } from "../src/lines.ts";
 import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
 import { halfSymbol } from "../src/sizes.ts";
 import { gap, overlaps, square } from "../src/point.ts";
@@ -103,7 +103,7 @@ function observed() {
   const zone = document
     .querySelector(".viewport canvas")!
     .getBoundingClientRect();
-  // Conservative room proof for a direct stake in a narrow, non-way net. Every
+  // Conservative room proof for a proven stake in a narrow, non-way net. Every
   // possible full name+quote slot must be blocked by the edge or an actual
   // painted own detail. Names and figures must have independent observed
   // paint evidence; an empty or merely planned slot is not a blocker.
@@ -111,7 +111,7 @@ function observed() {
     if (
       !frame.screen.narrow ||
       frame.selection?.way ||
-      line.style !== "recorded" ||
+      line.style === "unproven" ||
       !line.value
     )
       return [];
@@ -226,7 +226,7 @@ function observed() {
       {
         id: line.id,
         member: id,
-        value: line.value,
+        value: figureText(line),
         block: { width: block.width, height: block.height, lines: block.lines },
         slots,
         protectedDetails,
@@ -308,6 +308,7 @@ function observed() {
       target: o.line.target,
       style: o.line.style,
       quote: o.line.value,
+      label: figureText(o.line),
       name: o.line.name,
       from: o.from,
       to: o.to,

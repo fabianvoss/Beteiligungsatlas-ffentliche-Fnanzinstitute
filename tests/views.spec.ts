@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
+import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
 import type {} from "./holdings-native-entry.ts";
 import type {} from "./all-nets.tsx";
 import { build } from "esbuild";
@@ -64,6 +65,8 @@ test.beforeEach(async ({ page }) => {
 test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
   page,
 }) => {
+  const observed = !process.env.ATLAS_URL;
+  if (observed) await page.goto(await holdingsNativeUrl());
   await open(page, oldenburg);
   const button = sightButton(page);
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
@@ -82,9 +85,50 @@ test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
     ],
   ] as const) {
     await button.click();
+    await settled(page);
     await expect(button).toHaveAccessibleName(`Ansicht: ${sight}`);
-    for (const [from, share] of Object.entries(shares))
-      await expect(figure(page, from)).toHaveText(share);
+    for (const [from, share] of Object.entries(shares)) {
+      const quote = figure(page, from);
+      if (
+        !observed ||
+        !share.endsWith("Halter nicht bekannt") ||
+        (await quote.textContent())
+      ) {
+        await expect(quote).toHaveText(share);
+        continue;
+      }
+      await expect(quote).toHaveAccessibleName(
+        /Gesamtanteil 3,07 % · Halter nicht bekannt, nur mittelbar/,
+      );
+      const opening = await page.evaluate(() => window.holdingsObserved());
+      const source = institutionId(atlas, from);
+      const target = institutionId(atlas, oldenburg);
+      expect(opening.focus).toBe(target);
+      const line = opening.lines.find(
+        (l) => l.source === source && l.target === target,
+      );
+      expect(line?.label).toBe(share);
+      const near = await proveQuoteRoom(page, opening, line!, {
+        expected: share,
+      });
+      await tapPaintedHolding(page, near, line!.id);
+      const way = page.getByRole("region", {
+        name: `Weg von ${from} zu ${oldenburg}`,
+        exact: true,
+      });
+      await expect(way).toContainText("3,07 %");
+      await expect(way).toContainText("Halter nicht bekannt");
+      await page.getByRole("button", { name: "Rechenweg" }).click();
+      const panel = page.getByRole("dialog");
+      await expect(panel).toContainText(
+        "3,07 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+      );
+      await expect(panel).toContainText(
+        "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+      );
+      await panel.getByRole("button", { name: "Schließen" }).click();
+      await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    }
     // On a phone the name of the view stands below the institution, on a wide
     // screen on the button.
     if (phone(page)) await expect(preview.locator(".shown")).toHaveText(sight);
@@ -378,11 +422,16 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
 test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
   page,
 }) => {
+  const observed = !process.env.ATLAS_URL;
+  if (observed) await page.goto(await holdingsNativeUrl());
   const own =
     "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
   const panel = page.getByRole("dialog");
   await open(page, "Helaba");
   await show(page, "Vermögen");
+  const opening = observed
+    ? await page.evaluate(() => window.holdingsObserved())
+    : undefined;
   await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
   await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
   await expect(wayResult(page)).toContainText(
@@ -395,7 +444,21 @@ test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
 
   // The missing holders keep their share of the adjusted stake in the circle.
   // The legal path still starts from the original 50% tranche.
-  await link(page, "SGVHT", "Helaba").dispatchEvent("click");
+  await settled(page);
+  const sgvht = link(page, "SGVHT", "Helaba");
+  if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
+  else {
+    const restored = await page.evaluate(() => window.holdingsObserved());
+    expect(restored.focus).toBe(opening.focus);
+    expect(restored.camera).toEqual(opening.camera);
+    const source = institutionId(atlas, "SGVHT");
+    const target = institutionId(atlas, "Helaba");
+    const line = restored.lines.find(
+      (l) => l.source === source && l.target === target,
+    );
+    expect(line?.label).toBe("32,73 % Halter nicht bekannt");
+    await tapPaintedHolding(page, restored, line!.id);
+  }
   await expect(wayResult(page)).toContainText("Halter nicht bekannt");
   await expect(wayResult(page)).toContainText("32,73 %");
   await expect(wayResult(page)).toContainText(own);
