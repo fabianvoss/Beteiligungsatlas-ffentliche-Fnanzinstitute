@@ -867,7 +867,7 @@ details {
 @media (min-width: 761px) and (max-width: 1050px) {
   /* Room for three lines of the legend and a note above them. */
   .map main {
-    --below: 64px;
+    --below: 70px;
   }
 }
 .date i,
