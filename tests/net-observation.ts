@@ -25,14 +25,16 @@ const inside = (a: Rect, b: Rect) =>
   a.bottom <= b.bottom;
 
 type Tile = { kind: string; symbol: boolean; diameter?: number };
+type PaintedStroke = Stroke & { dash: number[] };
 /** The canvas and its final full render are a public output of Picture. */
 export function watchNet(
   below: HTMLCanvasElement,
   above: HTMLCanvasElement,
   sprites: Sprites,
   draw: () => void,
+  omitStroke?: (stroke: PaintedStroke) => boolean,
 ) {
-  const strokes: (Stroke & { dash: number[] })[] = [];
+  const strokes: PaintedStroke[] = [];
   const marks = new Map<string, Tile[]>();
   const words: (Point & { text: string })[] = [];
   const bottom = below.getContext("2d")!;
@@ -75,13 +77,16 @@ export function watchNet(
     this: CanvasRenderingContext2D,
     ...args: unknown[]
   ) {
-    if (!args.length && path.length === 2 && this.globalAlpha > 0)
-      strokes.push({
+    if (!args.length && path.length === 2 && this.globalAlpha > 0) {
+      const stroke = {
         from: path[0],
         to: path[1],
         width: this.lineWidth,
         dash: this.getLineDash(),
-      });
+      };
+      if (omitStroke?.(stroke)) return;
+      strokes.push(stroke);
+    }
     Reflect.apply(original.stroke, this, args);
   } as typeof bottom.stroke;
   top.clearRect = function (...args) {
@@ -124,6 +129,68 @@ export function watchNet(
     Object.assign(top, topOriginal);
   }
   return { strokes, marks, words };
+}
+
+/** A conservative label rectangle can cover pixels the glyphs have not painted. */
+export function compositedStrokePixels(
+  below: HTMLCanvasElement,
+  above: HTMLCanvasElement,
+  sprites: Sprites,
+  stroke: PaintedStroke,
+  frame: { width: number; height: number; foot: number },
+  redraw: () => void,
+) {
+  const scale = below.width / frame.width;
+  const margin = (stroke.width / 2 + 1) * scale;
+  const { from, to } = stroke;
+  const left = Math.max(0, Math.floor(Math.min(from.x, to.x) * scale - margin));
+  const top = Math.max(0, Math.floor(Math.min(from.y, to.y) * scale - margin));
+  const right = Math.min(
+    below.width,
+    Math.ceil(Math.max(from.x, to.x) * scale + margin),
+  );
+  const bottom = Math.min(
+    Math.floor((frame.height - frame.foot) * scale),
+    Math.ceil(Math.max(from.y, to.y) * scale + margin),
+  );
+  const width = right - left;
+  const height = bottom - top;
+  if (width <= 0 || height <= 0) return 0;
+  const crop = document.createElement("canvas");
+  crop.width = width;
+  crop.height = height;
+  const context = crop.getContext("2d")!;
+  const pixels = () => {
+    context.clearRect(0, 0, width, height);
+    for (const canvas of [below, above])
+      context.drawImage(canvas, left, top, width, height, 0, 0, width, height);
+    return context.getImageData(0, 0, width, height).data;
+  };
+  const before = pixels();
+  let omitted = 0;
+  let without: Uint8ClampedArray;
+  try {
+    watchNet(below, above, sprites, redraw, (candidate) => {
+      if (
+        gap(candidate.from, from) >= 1e-6 ||
+        gap(candidate.to, to) >= 1e-6 ||
+        candidate.dash.join(",") !== stroke.dash.join(",")
+      )
+        return false;
+      omitted++;
+      return true;
+    });
+    without = pixels();
+  } finally {
+    redraw();
+  }
+  if (omitted !== 1 || !pixels().every((value, i) => value === before[i]))
+    return 0;
+  let changed = 0;
+  for (let i = 0; i < before.length; i += 4)
+    if (before.subarray(i, i + 4).some((value, j) => value !== without[i + j]))
+      changed++;
+  return changed;
 }
 
 /** Count actual sprite calls by position, kind and symbol status. Overlapping

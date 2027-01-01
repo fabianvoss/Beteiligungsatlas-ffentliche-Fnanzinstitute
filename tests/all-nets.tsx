@@ -47,6 +47,7 @@ import { completeMapName } from "./selected-name.ts";
 import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
 import {
+  compositedStrokePixels,
   observeNet,
   paintedCloudMembers,
   watchNet,
@@ -573,17 +574,32 @@ async function open({ width, height, count }: Survey) {
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
           );
           const stroke = matches.length === 1 ? matches[0] : undefined;
+          const dash = stroke?.dash ?? [];
+          const expectedDash =
+            l.style === "computed"
+              ? [6, 4]
+              : l.style === "unproven"
+                ? [1, 4]
+                : [];
+          const residual = stroke ? visibleLength(stroke, ground, erased) : 0;
+          const paintedPixels =
+            stroke && residual < 1 && dash.join(",") === expectedDash.join(",")
+              ? compositedStrokePixels(
+                  below,
+                  above,
+                  sprites,
+                  stroke,
+                  { width, height, foot: shown.foot },
+                  () => rest(() => picture.draw()),
+                )
+              : undefined;
           return {
             id: l.id,
             painted: !!stroke,
-            residual: stroke ? visibleLength(stroke, ground, erased) : 0,
-            dash: stroke?.dash ?? [],
-            expectedDash:
-              l.style === "computed"
-                ? [6, 4]
-                : l.style === "unproven"
-                  ? [1, 4]
-                  : [],
+            residual,
+            paintedPixels,
+            dash,
+            expectedDash,
           };
         }),
       };

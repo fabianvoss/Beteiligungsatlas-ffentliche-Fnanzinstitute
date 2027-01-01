@@ -61,6 +61,24 @@ test("dense cloud needs all actual painted identities, full symbol hits and stro
   ])
     assert.notEqual(cloudOpeningErrors(wanted, changed).length, 0);
 });
+
+test("actual composited pixels can prove a geometrically occluded stroke", () => {
+  const witnessed = { ...opening.lines[0], residual: 0, paintedPixels: 13 };
+  assert.deepEqual(
+    cloudOpeningErrors(wanted, { ...opening, lines: [witnessed] }),
+    [],
+  );
+  for (const line of [
+    { ...witnessed, paintedPixels: 0 },
+    { ...witnessed, painted: false },
+    { ...witnessed, dash: [] },
+  ])
+    assert.deepEqual(
+      cloudOpeningErrors(wanted, { ...opening, lines: [line] }),
+      ["line:a-b"],
+    );
+});
+
 test("cloud details must be individually painted, complete and stably hit at a real pose", () => {
   const w = cloudWitnesses(wanted);
   const a = {
