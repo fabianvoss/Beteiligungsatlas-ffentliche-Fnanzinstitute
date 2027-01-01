@@ -315,6 +315,16 @@ for (const n of netCases) {
     // BSOE also needs the actual all-ID audit and a public header witness.
     if (["vbg", "bsoe"].includes(n.focus) && n.view === "assets")
       test.setTimeout(60_000);
+    // These two native network proofs exceeded 30 s on the Bund main run.
+    if (
+      (info.project.name === "Mobil" &&
+        n.view === "assets" &&
+        n.focus === "sv-holding-stuttgart") ||
+      (info.project.name === "Desktop" &&
+        n.view === "direct" &&
+        n.focus === "svb")
+    )
+      test.setTimeout(60_000);
     // Measured native all-ID audits of the largest cloud need up to 88 seconds.
     if (n.memberIds.length > 400) test.setTimeout(120_000);
     const size = screen(page);
@@ -531,9 +541,12 @@ for (const pace of [16, 90, 400]) {
 }
 for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
+    browserName,
     page,
   }, info) => {
+    // The full 1.5 gesture sweep exceeded 30 s on both Chromium profiles.
     if (step === 1.05) test.setTimeout(120_000);
+    else if (browserName === "chromium") test.setTimeout(60_000);
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
         (await window.openMap(size)).regained(ids, "assets", foot, step, true),
@@ -829,10 +842,12 @@ for (const count of [
     const stock = `, ${count ?? atlas.graph.institutions.length} Institutionen, Teil ${part + 1}`;
     test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
       page,
-    }) => {
+    }, info) => {
       // Real-stock parts cover up to 1093 institutions (synthetic parts: 667).
       // Both real-stock parts exceeded 30 s on Desktop CI.
+      // Four synthetic Desktop parts exceeded 30 s on the Bund main run.
       if (!count) test.setTimeout(90_000);
+      else if (info.project.name === "Desktop") test.setTimeout(60_000);
       const { count: symbols, nameless } = await page.evaluate(
         async ([size, part, parts]) =>
           (await window.openMap(size)).hubs(part, parts),
