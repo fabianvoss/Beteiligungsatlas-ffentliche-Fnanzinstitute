@@ -33,8 +33,11 @@ Painter.prototype.paint = function (frame, step) {
   const scale = box.width / width;
   pointEvidence = (id) => {
     const item = frame.items.find((i) => i.id === id);
-    if (!item || !picture) return;
-    const { x, y } = item;
+    // The production frame positions include even items culled outside the canvas.
+    // An absent item may prove only an outside point, never a painted hit.
+    const position = item ?? frame.positions.get(id);
+    if (!position || !picture) return;
+    const { x, y } = position;
     const at = { x: box.x + x * scale, y: box.y + y * scale };
     const identity = (p: { x: number; y: number }) => {
       const hit = picture!.hit(p);
@@ -45,7 +48,7 @@ Painter.prototype.paint = function (frame, step) {
       x: (Math.round(at.x) - box.x) / scale,
       y: (Math.round(at.y) - box.y) / scale,
     });
-    const label = frame.labels.get(item);
+    const label = item && frame.labels.get(item);
     const anchor =
       label &&
       (label.align === "left"
@@ -73,8 +76,14 @@ Painter.prototype.paint = function (frame, step) {
       screen: { width, height, foot },
       k: frame.camera.k,
       step,
+      rested:
+        (picture as unknown as { quiet: boolean; last: typeof frame }).quiet &&
+        (picture as unknown as { quiet: boolean; last: typeof frame }).last ===
+          frame,
       kind: frame.institutions.get(id)!.kind,
-      tiles: marks.get([x, y].map((n) => n.toFixed(3)).join()) ?? [],
+      tiles: item
+        ? (marks.get([x, y].map((n) => n.toFixed(3)).join()) ?? [])
+        : [],
       exact,
       rounded,
       name,

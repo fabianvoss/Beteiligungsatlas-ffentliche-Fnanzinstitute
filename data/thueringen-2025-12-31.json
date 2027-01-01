@@ -1735,7 +1735,20 @@
           "asOf": "2025-12-31"
         }
       ],
-      "context": [],
+      "context": [
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1 (PDF-S. 1) · Nr. 3",
+          "extract": "Grund- oder Stammkapital: 34.090.700,00 EUR",
+          "asOf": "2026-12-29"
+        },
+        {
+          "source": "bw-sv-sbbw-register-ad",
+          "location": "S. 1–2 (PDF-S. 1–2) · Nr. 7 a",
+          "extract": "Tag der letzten Eintragung: […] 07.11.2022",
+          "asOf": "2026-12-29"
+        }
+      ],
       "seats": {
         "value": "Stuttgart",
         "evidence": [
@@ -1746,7 +1759,101 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "vollständig",
+      "capital": {
+        "value": "3409070000",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 · 7.664.800 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 · 7.677.500 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 · 5.698.500 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 · 4.534.900 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 · 4.251.200 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Stammkapital (formelles Nominalkapital)",
+        "evidence": [
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 1",
+            "extract": "Sparkassenverband Baden-Württemberg · 25.600 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 2",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 1 · 7.664.800 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 3",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 2 · 7.677.500 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 4",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 3 · 5.698.500 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "PDF-S. 2 · Gesellschafterliste, Tabellenzeile 5",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 4 · 4.534.900 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 6",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 5 · 4.251.200 Euro",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-register-sbbw",
+            "location": "S. 2 (PDF-S. 3) · Gesellschafterliste, Tabellenzeile 7",
+            "extract": "SVB-Sparkassen-Versicherung Beteiligungs-GmbH Nr. 6 · 4.238.200 Euro",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "htsb",
@@ -3282,7 +3389,14 @@
       "id": "sv-holding-stuttgart-sv-gebaeude",
       "source": "sv-holding-stuttgart",
       "target": "sv-gebaeude",
-      "context": [],
+      "context": [
+        {
+          "source": "sn-svh-stuttgart-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 57",
+          "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
+          "asOf": "2025-12-31"
+        }
+      ],
       "capitalParticipation": {
         "value": true,
         "evidence": [
@@ -3291,31 +3405,45 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "quote": {
-        "value": 9999,
-        "evidence": [
+          },
           {
-            "source": "sn-svh-stuttgart-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 57",
-            "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "SV SparkassenVersicherung Holding AG · 9.502.638 · 99,9",
             "asOf": "2025-12-31"
           }
         ]
       },
       "note": {
-        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag. Original-Einzelabschluss 2025: 9.502.638/9.502.641 Aktien, rechnerisch rund 99,999968 %. Die gedruckten 99,9 % im Einzelabschluss und 99,99 % im Holdingabschluss sind damit nicht vereinbar. Keine numerische Quote: Rundung auf 100 % würde die zwei Minderheitsaktionäre ausschließen.",
         "evidence": [
           {
             "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "SV SparkassenVersicherung Holding AG · 9.502.638 · 99,9",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Aktionärstabelle, Summe",
+            "extract": "9.502.641 · 100,0",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "S. 61 (PDF-S. 61) · Eingefordertes Kapital",
+            "extract": "Das eingeforderte Kapital ist in 9.502.641 vinkulierte Namensaktien eingeteilt und wird zum Bilanzstichtag wie folgt gehalten:",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "open": "Exakter Aktienbruch belegt; gedruckte Prozentangaben widersprechen dem Aktienverhältnis. Keine Rundung auf 100 %."
     },
     {
       "id": "sv-holding-stuttgart-sv-leben",
@@ -3330,6 +3458,12 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "SVH · 26.768 · 99,989",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3341,16 +3475,40 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "SVH · 26.768 · 99,989",
+            "asOf": "2025-12-31"
           }
         ]
       },
       "note": {
-        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag.",
+        "value": "Die Tabelle nennt Eigenkapital und Ergebnis für das Geschäftsjahr 2024. Die Quote steht im Anhang zum 31.12.2025 ohne eigenen Stand und gilt zum Stichtag. Original-Einzelabschluss 2025: 26.768/26.771 Aktien (Tabelle), gedruckt 99,989 %, auf zwei Nachkommastellen 99,99 %. Der Fließtext nennt abweichend 26.711 Aktien; die drei Tabellenzeilen ergeben 26.771.",
         "evidence": [
           {
             "source": "sn-svh-stuttgart-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Anhang, Gezeichnetes Kapital, Aktionärstabelle",
+            "extract": "SVH · 26.768 · 99,989",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Aktionärstabelle, Summe",
+            "extract": "26.771 · 100,000",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "S. 64 (PDF-S. 64) · Gezeichnetes Kapital",
+            "extract": "Das Gezeichnete Kapital setzte sich unverändert zum Vorjahr aus 26.711 auf den Namen lautende vinkulierte Stückaktien ohne Nennwert zusammen.",
             "asOf": "2025-12-31"
           }
         ]

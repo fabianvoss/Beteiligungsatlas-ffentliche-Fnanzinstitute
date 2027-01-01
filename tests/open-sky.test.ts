@@ -113,13 +113,27 @@ test("Von Nahem ist der Himmel gleich, wie groß er auch im Ganzen ist", () => {
 
 test("Ist die Schrift da, wird neu gemessen, vorher nicht", () => {
   const { font, measure } = letters(atlas.graph);
-  const skies = new Skies(atlas.graph, measure);
+  let blocks = 0;
+  const counted = {
+    block(...args: Parameters<typeof measure.block>) {
+      blocks++;
+      return measure.block(...args);
+    },
+    row: measure.row,
+  };
+  const skies = new Skies(atlas.graph, counted);
   const before = skies.for(phone);
+  const measured = blocks;
+  assert.ok(measured > 0);
   font.letter = 8;
   assert.deepEqual(told(skies.for(phone)), told(before));
+  assert.equal(blocks, measured);
   skies.forget();
   const after = skies.for(phone);
-  assert.ok(after.near > before.near);
+  // Recomputing for wider lettering can change name sides and the binding
+  // pair, so the maximum zoom need not increase. Verify the remeasurement
+  // itself and (below) the whole independently recomputed plan instead.
+  assert.ok(blocks > measured);
   assert.deepEqual(
     told(after),
     told(new Skies(atlas.graph, measure).for(phone)),

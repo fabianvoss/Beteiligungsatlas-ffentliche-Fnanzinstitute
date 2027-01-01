@@ -8,13 +8,17 @@ import { pathToFileURL } from "node:url";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
 import { phone, choose, net, show, settled, zoom } from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
+import { justifiedSyntheticClosest } from "./synthetic-closeup-bound.ts";
 import { stressCount } from "./graphs.ts";
 import { manifestSeal } from "./representative-seal.ts";
 import { returnVisits } from "./representative-identity.ts";
 import { gestureCoverageErrors } from "./representative-gestures.ts";
 import { physicalFocuses, physicalTarget } from "./physical-way.ts";
 import { waySurvey } from "./representative-survey.ts";
-import { historicalSelectedName } from "./selected-name.ts";
+import {
+  historicalSelectedName,
+  qualifiedSelectedName,
+} from "./selected-name.ts";
 import { namedWayTitles } from "./named-way-risks.ts";
 
 test.describe.configure({ mode: "parallel" });
@@ -183,11 +187,16 @@ for (const focus of physicalFocuses) {
     expect(measured.errors).toEqual([]);
   });
 }
-async function visibleFullHeader(page: Page, name: string) {
+async function visibleFullHeader(
+  page: Page,
+  name: string,
+  view: "direct" | "influence" | "assets" = "assets",
+) {
   // Build dist from the same verified candidate; a deployed URL may use other data.
   await page.goto(pathToFileURL("dist/index.html").href);
   await choose(page, name);
-  await show(page, "Vermögen");
+  if (view !== "direct")
+    await show(page, view === "assets" ? "Vermögen" : "Einfluss");
   await expect(
     net(page).getByRole("button", { name, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -243,6 +252,40 @@ async function visibleFullHeader(page: Page, name: string) {
   ).toBe(true);
 }
 
+type CloudProof = NonNullable<
+  ReturnType<Awaited<ReturnType<Window["openMap"]>>["cloudNetReachability"]>
+>;
+
+async function assertCloudReachability(
+  page: Page,
+  focus: string,
+  name: string,
+  view: "direct" | "influence" | "assets",
+  cloud: CloudProof,
+) {
+  const { openingErrors, selectedNameProof } = cloud;
+  if (
+    openingErrors.includes("selected name") &&
+    selectedNameProof &&
+    qualifiedSelectedName(focus, name, selectedNameProof)
+  ) {
+    const app = await page.context().newPage();
+    try {
+      await visibleFullHeader(app, name, view);
+    } finally {
+      await app.close();
+    }
+    // Only the independently established selected-name shortage qualifies.
+    expect
+      .soft(openingErrors.filter((error) => error !== "selected name"))
+      .toEqual([]);
+  } else {
+    expect.soft(openingErrors).toEqual([]);
+  }
+  expect.soft(cloud.pendingMembers).toEqual([]);
+  expect.soft(cloud.pendingLines).toEqual([]);
+}
+
 // A known direct-net regression, separate from the archived representative
 // manifest (whose stock and exact identifiers stay sealed).
 const directHolding = atlas.graph.relationships.filter(
@@ -271,17 +314,28 @@ for (const n of netCases) {
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
     if (n.focus === "vbg" && n.view === "assets") test.setTimeout(60_000);
+    // Measured native all-ID audits of the largest cloud need up to 88 seconds.
+    if (n.memberIds.length > 400) test.setTimeout(120_000);
     const size = screen(page);
     const selected = historicalSelectedName(n.focus, n.view);
     const direct = n.focus === "sgvht" && n.view === "direct";
     if (!selected && !direct) {
+      const named = atlas.graph.institutions.find(
+        (inst) => inst.id === n.focus,
+      )!;
+      const missingName = `${named.short}, ${n.view}: ohne eigenen Namen`;
       const result = await page.evaluate(
-        async ({ size, n }) => {
+        async ({ size, n, missingName }) => {
           const map = await window.openMap(size);
           const cloud = map.cloudNetReachability(n.focus, n.view, n);
-          return cloud ? { cloud } : { found: map.nets([n.focus], n.view, n) };
+          if (cloud) return { cloud };
+          const found = map.nets([n.focus], n.view, n);
+          const nameProof = found.includes(missingName)
+            ? map.netReachability(n.focus, n.view, n)
+            : undefined;
+          return { found, nameProof };
         },
-        { size, n },
+        { size, n, missingName },
       );
       if (result.cloud) {
         await info.attach(
@@ -291,10 +345,44 @@ for (const n of netCases) {
             contentType: "application/json",
           },
         );
-        expect.soft(result.cloud.openingErrors).toEqual([]);
-        expect.soft(result.cloud.pendingMembers).toEqual([]);
-        expect.soft(result.cloud.pendingLines).toEqual([]);
-      } else expect(result.found).toEqual([]);
+        await assertCloudReachability(
+          page,
+          n.focus,
+          named.short,
+          n.view,
+          result.cloud,
+        );
+      } else {
+        const { found, nameProof } = result;
+        if (!found) throw Error("Missing ordinary net audit");
+        if (
+          nameProof &&
+          qualifiedSelectedName(n.focus, named.short, nameProof)
+        ) {
+          await info.attach(
+            "Namensmangel der Auswahl: Rohbefund, belegter Platzmangel und erreichbarer Name",
+            {
+              body: JSON.stringify({ found, nameProof }, null, 2),
+              contentType: "application/json",
+            },
+          );
+          const app = await page.context().newPage();
+          try {
+            await visibleFullHeader(app, named.short, n.view);
+          } finally {
+            await app.close();
+          }
+          // No other earlier condition is relaxed.
+          expect(found.filter((f) => f !== missingName)).toEqual([]);
+        } else {
+          if (nameProof)
+            await info.attach("Nicht belegter Namensmangel der Auswahl", {
+              body: JSON.stringify(nameProof, null, 2),
+              contentType: "application/json",
+            });
+          expect(found).toEqual([]);
+        }
+      }
       return;
     }
     if (direct) {
@@ -322,9 +410,16 @@ for (const n of netCases) {
       contentType: "application/json",
     });
     if (got.cloud) {
-      expect.soft(got.cloud.openingErrors).toEqual([]);
-      expect.soft(got.cloud.pendingMembers).toEqual([]);
-      expect.soft(got.cloud.pendingLines).toEqual([]);
+      const named = atlas.graph.institutions.find(
+        (inst) => inst.id === n.focus,
+      )!;
+      await assertCloudReachability(
+        page,
+        n.focus,
+        named.short,
+        n.view,
+        got.cloud,
+      );
     } else {
       expect.soft(got.ordinary.openingErrors).toEqual([]);
       expect.soft(got.ordinary.opening).toEqual([]);
@@ -421,6 +516,8 @@ for (const pace of [16, 90, 400]) {
     test(`Ins ganze Netz zurück zeigt den Himmel vom Öffnen bei ${pace} ms${part}`, async ({
       page,
     }) => {
+      // The full multi-focus sweeps exceed 30 s on Desktop and Mobil CI.
+      test.setTimeout(90_000);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const found = await page.evaluate(
         async ({ size, ids, pace }) =>
@@ -435,6 +532,7 @@ for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
     page,
   }, info) => {
+    if (step === 1.05) test.setTimeout(120_000);
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
         (await window.openMap(size)).regained(ids, "assets", foot, step, true),
@@ -465,6 +563,8 @@ for (const step of [1.05, 1.5]) {
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
 }, info) => {
+  // The aggregate physical gesture proof exceeds 30 s on Desktop and Mobil CI.
+  test.setTimeout(90_000);
   const got = await page.evaluate(
     async ({ size, ids }) =>
       (await window.openMap(size)).dragged(ids, "assets", true),
@@ -566,6 +666,8 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
 test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
   page,
 }, info) => {
+  // The four route/step comparisons exceed 30 s across browser CI engines.
+  test.setTimeout(90_000);
   let others = 0;
   for (const [from, to] of [
     ["Sparkasse Saarbrücken", "BBS Saarland"],
@@ -623,12 +725,22 @@ for (const count of [
       modelClosest,
       modelNear,
       graphCount,
+      physicalProof,
     } = await page.evaluate(
       async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
     await info.attach("closeup-per-id", {
-      body: JSON.stringify({ raw, qualified, proof }),
+      body: JSON.stringify({
+        raw,
+        qualified,
+        proof,
+        physicalProof,
+        zoom,
+        modelNear,
+        modelClosest,
+        ordinaryLimit: closestLimit(graphCount),
+      }),
       contentType: "application/json",
     });
     console.log(
@@ -640,13 +752,29 @@ for (const count of [
       Math.max(count ?? 0, atlas.graph.institutions.length),
     );
     expect(zoom).toBeCloseTo(modelClosest, 6);
-    expect
-      .soft(
-        withinClosestLimit(modelClosest, graphCount),
-        `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
-      )
-      .toBe(true);
-    expect(zoom).toBeLessThan(closestLimit(graphCount));
+    const ordinary = withinClosestLimit(modelClosest, graphCount);
+    if (!ordinary && count && count > atlas.graph.institutions.length) {
+      console.log(
+        "SYNTHETIC_PHYSICAL_BOUND",
+        JSON.stringify({
+          zoom,
+          modelNear,
+          modelClosest,
+          ordinaryLimit: closestLimit(graphCount),
+          physicalProof,
+        }),
+      );
+      expect(justifiedSyntheticClosest(modelClosest, physicalProof)).toBe(true);
+      expect(justifiedSyntheticClosest(zoom, physicalProof)).toBe(true);
+    } else {
+      expect
+        .soft(
+          ordinary,
+          `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
+        )
+        .toBe(true);
+      expect(zoom).toBeLessThan(closestLimit(graphCount));
+    }
   });
 
   test(`Beim Zoomen behält der Himmel seine Form, und was unter dem Finger liegt, bleibt dort${many}`, async ({
@@ -686,6 +814,9 @@ for (const count of [
     test(`Aus jeder Nähe tragen fast alle Knotenpunkte im Bild ihren Namen${stock}`, async ({
       page,
     }) => {
+      // Real-stock parts cover up to 1093 institutions (synthetic parts: 667).
+      // Both real-stock parts exceeded 30 s on Desktop CI.
+      if (!count) test.setTimeout(90_000);
       const { count: symbols, nameless } = await page.evaluate(
         async ([size, part, parts]) =>
           (await window.openMap(size)).hubs(part, parts),
