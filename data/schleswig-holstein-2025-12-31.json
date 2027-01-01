@@ -2117,6 +2117,28 @@
             "extract": "Die Provinzial Nord Brandkasse AG ist in Schleswig-Holstein, Hamburg und Mecklenburg-Vorpommern zu Hause."
           }
         ]
+      },
+      "capital": {
+        "value": "7500000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 61",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 75.000 Tsd. Euro ist wie im Vorjahr eingeteilt in 75.000 Tsd. Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 61",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 75.000 Tsd. Euro ist wie im Vorjahr eingeteilt in 75.000 Tsd. Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
       }
     },
     {
@@ -2151,6 +2173,28 @@
             "source": "provinzial-konzern",
             "location": "Konzernunternehmen",
             "extract": "Die Provinzial Lebensversicherung AG mit Sitz in Kiel"
+          }
+        ]
+      },
+      "capital": {
+        "value": "15000000000",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 76",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 150.000 Tsd. Euro ist wie im Vorjahr eingeteilt in 150.000 Tsd. Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Gezeichnetes Kapital",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 76",
+            "extract": "Das gezeichnete Kapital in Höhe von unverändert 150.000 Tsd. Euro ist wie im Vorjahr eingeteilt in 150.000 Tsd. Namensstückaktien mit einem rechnerischen Wert von 1 Euro.",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -3684,11 +3728,16 @@
             "location": "Eigentümer der Provinzial Holding AG · PDF-S. 14",
             "extract": "dem Sparkassen- und Giroverband für Schleswig-Holstein (ca. 10,28 %)",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "dem Sparkassen- und Giroverband für Schleswig-Holstein (ca. 10,28 %)",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 1,
-      "open": "Die weiteren Aktionäre liegen außerhalb dieses Pakets."
+      "quotePrecision": 1
     },
     {
       "id": "provinzial-holding-provinzial-nord-brandkasse",
@@ -3715,6 +3764,12 @@
             "location": "Struktur des Provinzial Konzerns · Fußnote · PDF-S. 14",
             "extract": "* Mittelbare Beteiligungen der Provinzial Holding AG",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 61",
+            "extract": "Die Aktien werden von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -3739,11 +3794,16 @@
             "location": "Struktur des Provinzial Konzerns · PDF-S. 14",
             "extract": "von der Provinzial Lebensversicherung AG mit Sitz in",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 76",
+            "extract": "Die Aktien werden von der Provinzial Holding AG gehalten.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 100,
-      "open": "Seite 14 des Konzernberichts markiert mittelbare Beteiligungen mit einem Stern; die Lebensversicherung steht dort außerhalb der Liste und ohne Markierung."
+      "quotePrecision": 100
     },
     {
       "id": "sh-buergschaftsbank-schleswig-holstein",

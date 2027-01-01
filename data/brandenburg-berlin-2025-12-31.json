@@ -3200,25 +3200,68 @@
       "id": "feuersozietaet-bb-voev-rueck",
       "source": "feuersozietaet-bb",
       "target": "voev-rueck",
-      "context": [],
-      "capitalParticipation": {
-        "value": true,
+      "context": [
+        {
+          "source": "feuersozietaet-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 54",
+          "extract": "VöV Rückversicherung KöR · Berlin und Düsseldorf · 1,92",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Feuersozietät Berlin Brandenburg Versicherung AG · Am Karlsbad 4-5 · 1,92",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
             "source": "feuersozietaet-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 54",
             "extract": "VöV Rückversicherung KöR · Berlin und Düsseldorf · 1,92",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung AG · Am Karlsbad 4-5 · 1,92",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quote": {
-        "value": 192,
+      "note": {
+        "value": "1,92 % nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
         "evidence": [
           {
             "source": "feuersozietaet-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 54",
             "extract": "VöV Rückversicherung KöR · Berlin und Düsseldorf · 1,92",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Feuersozietät Berlin Brandenburg Versicherung AG · Am Karlsbad 4-5 · 1,92",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]
@@ -3228,36 +3271,62 @@
       "id": "vkb-voev-rueck",
       "source": "vkb",
       "target": "voev-rueck",
-      "context": [],
-      "capitalParticipation": {
-        "value": true,
+      "context": [
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+          "extract": "VöV Rückversicherung KöR […] Düsseldorf · 17,82",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "vkb-aoer-gb-2025",
+          "location": "Anhang · Anteilsbesitz · PDF-S. 56",
+          "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-sfcr-2025",
+          "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+          "extract": "Versicherungskammer Bayern AöR · Maximilianstr. 53 · 0,25",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "versicherer-voev-gb-2025",
+          "location": "PDF-S. 50",
+          "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "role": {
+        "value": "Mitgliedschaft",
         "evidence": [
           {
-            "source": "vkb-aoer-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
-            "extract": "VöV Rückversicherung KöR […] Düsseldorf · 17,82",
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Versicherungskammer Bayern AöR · Maximilianstr. 53 · 0,25",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 40",
+            "extract": "seinen Mitgliedern, die zugleich Träger des Stammkapitals sind.",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "quote": {
-        "value": 1782,
+      "note": {
+        "value": "0,25 % unmittelbar; 17,82 % für die Gruppe nominales, nicht eingefordertes Stammkapital. Ein entsprechender Anteil an Überschüssen oder Liquidationsvermögen ist nicht belegt; keine Vermögensquote.",
         "evidence": [
           {
-            "source": "vkb-aoer-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
-            "extract": "VöV Rückversicherung KöR […] Düsseldorf · 17,82",
+            "source": "versicherer-voev-sfcr-2025",
+            "location": "PDF-S. 13 · Beteiligungsquote (nominal, Tabellenzeile)",
+            "extract": "Versicherungskammer Bayern AöR · Maximilianstr. 53 · 0,25",
             "asOf": "2025-12-31"
-          }
-        ]
-      },
-      "combined": {
-        "value": "zugerechnete Anteile",
-        "evidence": [
+          },
           {
-            "source": "vkb-aoer-gb-2025",
-            "location": "Anhang · Anteilsbesitz · PDF-S. 56",
-            "extract": "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 50",
+            "extract": "Das von den Mitgliedern der Körperschaft übernommene, noch nicht eingeforderte Stammkapital der VöV Rück beträgt 13.000 Tsd. €.",
             "asOf": "2025-12-31"
           }
         ]

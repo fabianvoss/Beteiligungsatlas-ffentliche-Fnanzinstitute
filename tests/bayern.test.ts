@@ -75,7 +75,8 @@ test("Förderinstitute und BayernLB: belegte direkte Wege", () => {
 test("VKB: unmittelbare und zugerechnete Beziehungen bleiben getrennt", () => {
   assert.equal(atlas.profile("vkb").capital?.value, 145489815900n);
   assert.equal(link("vkb", "consal").bp, 7140);
-  assert.equal(link("vkb", "consal").combined, undefined);
+  assert.equal(link("vkb", "consal").combined?.value, "ungeklärt");
+  assert.equal(link("stadtsparkasse-muenchen", "vbg").bp, null);
   assert.equal(link("consal", "union-krankenversicherung").bp, 9000);
   assert.equal(
     link("bayerische-beamtenkrankenkasse", "union-krankenversicherung").bp,

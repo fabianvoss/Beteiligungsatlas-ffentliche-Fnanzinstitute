@@ -275,6 +275,16 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
     targets("sparkasse-hannover"),
     expectedBelow(atlas, "sparkasse-hannover").targets,
   );
+  if (
+    existsSync(
+      new URL("../data/versicherer-lbs-2025-12-31.json", import.meta.url),
+    )
+  ) {
+    assert.equal(
+      atlas.relationship("sparkasse-hannover-neue-leben-pensionskasse").bp,
+      null,
+    );
+  }
   assert.deepEqual(exampleTargets("Sparkasse"), exampleHoldings);
   // The value counts every way behind the SVN, also over the NORD/LB.
   // Independent source arithmetic: Sparkasse -> SVN -> LBS and

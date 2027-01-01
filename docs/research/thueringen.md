@@ -2,6 +2,8 @@
 
 Stand der Recherche: 24.12.2026. Ticket #99. Die Belege mit Seite und Auszug stehen in `data/thueringen-2025-12-31.json`.
 
+**Fortschreibung #26 (29.12.2026):** Provinzial Holding → Consal 15,02 % als unmittelbare Beteiligung im Einzelabschluss belegt, VKB-Gruppe 71,40 % Umfang ungeklärt; ÖRAG-Zielaktionärsliste vollständig. Siehe [Bundesabgleich](versicherer-lbs.md).
+
 ## Grundgesamtheit
 
 16 Sparkassen, alle im SGVHT: DSGV-Rangliste 2025 und die Mitgliedssparkassen im Jahresbericht 2025 des SGVHT. Abgleich in `data/universe/sparkassen-thueringen-2025-12-31.json`. Die hessischen Sparkassen desselben Verbandes kommen mit #33.

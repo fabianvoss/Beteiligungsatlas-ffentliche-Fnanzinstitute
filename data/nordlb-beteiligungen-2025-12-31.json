@@ -223,6 +223,12 @@
             "source": "lbs-gb-2025",
             "location": "Bilanz zum 31.12.2025, Passiva · S. 47",
             "extract": "Gezeichnetes Kapital […] 520.833.332,00"
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 1 · PDF-S. 2",
+            "extract": "Die Bausparkasse ist mit einem Stammkapital in Höhe von Euro 520.833.332 ausgestattet.",
+            "asOf": "2025-12-31"
           }
         ]
       },
@@ -955,10 +961,27 @@
             "source": "lbs-gb-2025",
             "location": "Lagebericht A, Organisation und Struktur · S. 6",
             "extract": "Anteilseigner der LBS NordWest sind der Rheinische Sparkassen- und Giroverband (33,6 %), der Sparkassenverband Westfalen-Lippe (33,6 %), der Niedersächsische Sparkassen- und Giroverband (14,43 %), die Norddeutsche Landesbank – Girozentrale – (14,43 %) und die BSK 1818 AG (vormals: Landesbank Berlin AG) (3,94 %)."
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der RSGV mit Euro 175.000.000,00 (33,6 %),",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 10
+      "quotePrecision": 10,
+      "capital": {
+        "value": "17500000000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der RSGV mit Euro 175.000.000,00 (33,6 %),",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "svwl-lbs-nordwest",
@@ -981,10 +1004,27 @@
             "source": "lbs-gb-2025",
             "location": "Lagebericht A, Organisation und Struktur · S. 6",
             "extract": "Anteilseigner der LBS NordWest sind der Rheinische Sparkassen- und Giroverband (33,6 %), der Sparkassenverband Westfalen-Lippe (33,6 %), der Niedersächsische Sparkassen- und Giroverband (14,43 %), die Norddeutsche Landesbank – Girozentrale – (14,43 %) und die BSK 1818 AG (vormals: Landesbank Berlin AG) (3,94 %)."
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der SVWL mit Euro 175.000.000,00 (33,6 %),",
+            "asOf": "2025-12-31"
           }
         ]
       },
-      "quotePrecision": 10
+      "quotePrecision": 10,
+      "capital": {
+        "value": "17500000000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der SVWL mit Euro 175.000.000,00 (33,6 %),",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "svn-lbs-nordwest",
@@ -1007,9 +1047,27 @@
             "source": "lbs-gb-2025",
             "location": "Lagebericht A, Organisation und Struktur · S. 6",
             "extract": "Anteilseigner der LBS NordWest sind der Rheinische Sparkassen- und Giroverband (33,6 %), der Sparkassenverband Westfalen-Lippe (33,6 %), der Niedersächsische Sparkassen- und Giroverband (14,43 %), die Norddeutsche Landesbank – Girozentrale – (14,43 %) und die BSK 1818 AG (vormals: Landesbank Berlin AG) (3,94 %)."
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der SVN mit Euro 75.166.666,00 (14,43 %),",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "capital": {
+        "value": "7516666600",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "der SVN mit Euro 75.166.666,00 (14,43 %),",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     },
     {
       "id": "nordlb-lbs-nordwest",
@@ -1032,9 +1090,27 @@
             "source": "lbs-gb-2025",
             "location": "Lagebericht A, Organisation und Struktur · S. 6",
             "extract": "Anteilseigner der LBS NordWest sind der Rheinische Sparkassen- und Giroverband (33,6 %), der Sparkassenverband Westfalen-Lippe (33,6 %), der Niedersächsische Sparkassen- und Giroverband (14,43 %), die Norddeutsche Landesbank – Girozentrale – (14,43 %) und die BSK 1818 AG (vormals: Landesbank Berlin AG) (3,94 %)."
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "die NORD/LB mit Euro 75.166.666,00 (14,43 %) sowie",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "capital": {
+        "value": "7516666600",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "die NORD/LB mit Euro 75.166.666,00 (14,43 %) sowie",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     },
     {
       "id": "bsk1818-lbs-nordwest",
@@ -1057,9 +1133,27 @@
             "source": "lbs-gb-2025",
             "location": "Lagebericht A, Organisation und Struktur · S. 6",
             "extract": "Anteilseigner der LBS NordWest sind der Rheinische Sparkassen- und Giroverband (33,6 %), der Sparkassenverband Westfalen-Lippe (33,6 %), der Niedersächsische Sparkassen- und Giroverband (14,43 %), die Norddeutsche Landesbank – Girozentrale – (14,43 %) und die BSK 1818 AG (vormals: Landesbank Berlin AG) (3,94 %)."
+          },
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "die LBB mit Euro 20.500.000,00 (3,94 %).",
+            "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "capital": {
+        "value": "2050000000",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-nordwest-satzung-2025",
+            "location": "§ 3 Abs. 2 · PDF-S. 2",
+            "extract": "die LBB mit Euro 20.500.000,00 (3,94 %).",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "quotePrecision": 1
     },
     {
       "id": "nordlb-oevb-sach",

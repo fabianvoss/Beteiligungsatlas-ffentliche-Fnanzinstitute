@@ -37,6 +37,8 @@ Gelesen wurden jeweils die für die Angaben nötigen Stellen, gefunden per Vollt
 - **Deutsche Rück:** 20 % über die Norddeutsche Gesellschaft für Vermögensanlagen (100 % Brandkasse), 1,15 % Ostfriesische Brandkasse.
 - **Stimmen und Vermögen (NöVersG):** Stimmen in der Trägerversammlung folgen dem Trägerkapital (§ 10 Abs. 2). Das Kapital gibt keine Rechte am sonstigen Vermögen (§ 10 Abs. 1); Überschüsse bei Auflösung gehen nicht an die Träger (§ 12 Abs. 2). Das gilt für die niedersächsischen Anstalten, nicht für die ÖSA.
 
+**Fortschreibung #26 (29.12.2026):** Der frühere Schluss auf Kapitalquoten an der VöV Rück aus nominalem, nicht eingefordertem Haftungskapital ist überholt. Die sieben Beziehungen sind ausschließlich Mitgliedschaften. ÖRAG hat sieben unmittelbare Aktionäre; siehe den [Bundesabgleich](versicherer-lbs.md).
+
 ## Zusammengefasste Quoten
 
 Konzernbericht und Gruppen-SFCR nennen durchgerechnete Anteile: Provinzial Kranken und ALTE OLDENBURGER Kranken 60 %, Öffentliche Leben Oldenburg 72 %. Erfasst sind nur die unmittelbaren Glieder; die Anwendung rechnet dieselben Werte. Kein erfasster Anteil trägt `combined`.
