@@ -96,6 +96,8 @@ Beim Herauszoomen gleiten alle Institutionen an ihren Platz im immer gleichen Hi
 
 „Zurück“ führt auch danach wieder zur Auswahl. Mausrad und Knöpfe zoomen gleitend, zwei Finger unmittelbar.
 
+„Auswahl aufheben“ behält die Stelle im Kartenausschnitt und den relativen Zoom. Wo der vollständige Name Platz hat, bleibt er sichtbar. Bei nachgewiesenem Platzmangel reicht zunächst der sichtbar gemalte Stern derselben Institution an dieser Stelle. Normales Heranzoomen zeigt ihr vollständiges Symbol und ihren lesbaren Namen. Ein Tipp auf die Institution wählt sie dann wieder einzeln aus. Die Browser-Abnahme prüft den erhaltenen Ausschnitt, den Platzmangel und den exakten Treffer beim tatsächlichen Tipp. [Entscheidung vom 01.01.2027 in #236](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/236)
+
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 
 ## Einfluss und Vermögen

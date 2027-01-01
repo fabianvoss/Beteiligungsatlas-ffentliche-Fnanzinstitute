@@ -11,22 +11,17 @@ test("release name shortage requires each actual slot blocked and complete actua
   assert.deepEqual(protectedNameSlots([a, b], hubs), [hubs, []]);
   const facts = {
     painted: true,
-    hit: true,
     visible: true,
+    stable: true,
     inside: true,
     blocked: Array.from({ length: 8 }, () => hubs),
     reached: true,
   };
   assert.equal(releasedNameQualification(facts), true);
-  assert.equal(releasedNameQualification({ ...facts, hit: false }, true), true);
-  assert.equal(
-    releasedNameQualification({ ...facts, hit: false, reached: false }, true),
-    false,
-  );
   for (const field of [
     "painted",
-    "hit",
     "visible",
+    "stable",
     "inside",
     "reached",
   ] as const)

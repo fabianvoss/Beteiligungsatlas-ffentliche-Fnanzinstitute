@@ -1,10 +1,11 @@
 import { qualifyDissolveGrid } from "./dissolve-grid.ts";
-import { spots, sides as skyNameSides } from "../src/closeup.ts";
+import { spots } from "../src/closeup.ts";
 import type { Measure, Grown } from "../src/open-sky.ts";
 import type { Want } from "../src/texts.ts";
 import type { Camera, Item } from "../src/frame.ts";
 import {
   releasedNameQualification,
+  releasedNameSpace,
   protectedNameSlots,
 } from "./released-name-space.ts";
 // The map without the page around it, on a clock of its own: it comes to rest at
@@ -2647,39 +2648,23 @@ async function open({ width, height, count }: Survey) {
         .map((id) => short.get(id)!);
     },
     /** Preserve old missing-label evidence; require actual protected space and near identity. */
-    namelessAudited(ids: string[], nearOnlyIds: string[] = []) {
+    namelessAudited(ids: string[]) {
       const wrong: string[] = [];
       const qualified: unknown[] = [];
       for (const id of ids) {
         const own = recorded.filter((line) => touches(line, id));
         rest(() => picture.show({ recorded, focus: id, own }, "home"));
         const opening = (picture as unknown as { last: Frame }).last;
-        let paint = watchNet(below, above, sprites, () =>
-          rest(() => picture.show({ recorded, own: [] }, "here")),
-        );
+        rest(() => picture.show({ recorded, own: [] }, "here"));
         if (scene.institutions.find((n) => n.id === id)?.name) continue;
         const raw = short.get(id)!;
         wrong.push(raw);
         const original = (picture as unknown as { last: Frame }).last;
-        const actual = picture as unknown as {
-          last: Frame;
-          memory: { sides: ReadonlyMap<string, number> };
-          coming?: { sides: ReadonlyMap<string, number> };
-          text: Measure;
-          skyWants(
-            items: Item[],
-            camera: Camera,
-            grown: ReadonlyMap<string, Grown>,
-          ): Want[];
-        };
-        // Capture the very allocator memory and goal used for a fresh settled
-        // paint, and ensure the original missing-name picture was unchanged.
-        const kept = actual.memory.sides.get(id);
-        const goal = actual.coming?.sides.get(id);
-        paint = watchNet(below, above, sprites, () =>
+        // Use the actual canvas marks without changing the missing-name frame.
+        let paint = watchNet(below, above, sprites, () =>
           rest(() => picture.draw()),
         );
-        const frame = actual.last;
+        const frame = (picture as unknown as { last: Frame }).last;
         if (
           !same(original.camera, frame.camera) ||
           !same([...original.positions], [...frame.positions]) ||
@@ -2689,99 +2674,20 @@ async function open({ width, height, count }: Survey) {
           )
         )
           continue;
-        const want = actual
-          .skyWants(
-            [...frame.items],
-            frame.camera,
-            frame.sky.at(frame.camera.k / frame.sky.fit),
-          )
-          .find((w) => w.id === id);
-        if (
-          !want ||
-          want.role !== "left" ||
-          !Number.isFinite(want.size) ||
-          want.size < 0 ||
-          want.also ||
-          frame.active ||
-          frame.morph !== 0 ||
-          frame.selection?.id !== id
-        )
-          continue;
-        const order = [
-          ...new Set(
-            [
-              want.first,
-              want.promised,
-              kept,
-              goal,
-              ...want.sides,
-              ...skyNameSides,
-            ].filter((s): s is number => s !== undefined),
-          ),
-        ];
-        if (
-          order.length !== 8 ||
-          order.some((side) => !skyNameSides.includes(side))
-        )
-          continue;
-        const block = actual.text.block(id, want.rows);
-        const rooms = spots(
-          want,
-          Math.max(5, want.size / 2),
-          block.width,
-          block.height,
-        )
-          .slice(0, 8)
-          .map(([left, top]) => ({
-            left,
-            top,
-            right: left + block.width,
-            bottom: top + block.height,
-          }));
-        const marked = (item: Point & { id: string }) =>
-          !!paint.marks
-            .get([item.x, item.y].map((n) => n.toFixed(3)).join())
-            ?.some((m) => m.kind === frame.institutions.get(item.id)?.kind);
-        const hubs = frame.items
-          .filter(
-            (item) =>
-              item.id !== id &&
-              frame.sky.degree(item.id) >= hubDegree &&
-              marked(item),
-          )
-          .map((item) => ({ id: item.id, box: square(item, 5) }));
-        const blocked = protectedNameSlots(rooms, hubs);
-        const point = { x: want.x, y: want.y };
+        const space = releasedNameSpace(picture, frame, paint, id);
+        if (!space) continue;
+        const { point } = space;
+        const stable =
+          same(opening.camera, frame.camera) &&
+          same(opening.positions.get(id), point);
+        if (!stable || !space.painted || !space.visible) continue;
         const exactAt = (p: Point) => {
           const hit = picture.hit(p);
           return !!hit && "institution" in hit && hit.institution === id;
         };
         const both = (p: Point) =>
           exactAt(p) && exactAt({ x: Math.round(p.x), y: Math.round(p.y) });
-        const visible =
-          point.x >= 0 &&
-          point.x < width &&
-          point.y >= 0 &&
-          point.y < height - scene.foot;
-        const inside = rooms.every(
-          (r) =>
-            r.left >= 2 &&
-            r.top >= 2 &&
-            r.right <= width - 2 &&
-            r.bottom <= height - scene.foot - 2,
-        );
-        const painted = marked(want);
         const hit = both(point);
-        const nearOnly =
-          nearOnlyIds.includes(id) && same(opening.camera, frame.camera);
-        if (
-          !painted ||
-          (!hit && !nearOnly) ||
-          !visible ||
-          !inside ||
-          blocked.some((b) => !b.length)
-        )
-          continue;
         const near: unknown[] = [];
         let reached = false;
         for (let i = 0; i < 16; i++) {
@@ -2805,21 +2711,14 @@ async function open({ width, height, count }: Survey) {
             break;
           }
         }
-        if (
-          releasedNameQualification(
-            { painted, hit, visible, inside, blocked, reached },
-            nearOnly,
-          )
-        ) {
+        if (releasedNameQualification({ ...space, stable, reached })) {
           wrong.pop();
           qualified.push({
             id,
             raw,
-            point,
-            rooms,
-            blocked,
+            ...space,
             hit,
-            nearOnly,
+            stable,
             near,
           });
         }

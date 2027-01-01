@@ -1,8 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { atlas as model } from "../src/model.ts";
 import { symbolSizes } from "../src/sizes.ts";
-import { graphDigest, isBundReleaseStock } from "./bund-release-policy.ts";
 import {
   choose,
   fingers,
@@ -16,12 +14,11 @@ import {
 import { collisions } from "./map.ts";
 import { actuallyEnlarged, releaseNativeUrl } from "./release-native.ts";
 import type {} from "./release-native-entry.ts";
-import { releasePointState } from "./release-point.ts";
+import { releasePointState, type ReleasePoint } from "./release-point.ts";
+import { releasedNameQualification } from "./released-name-space.ts";
+import { completeMapName } from "./selected-name.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-const oldenburg = "Landessparkasse zu Oldenburg";
-const oldenburgId = "landessparkasse-oldenburg";
-const bundStock = isBundReleaseStock(graphDigest(model.graph));
 
 test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schritten", async ({
   page,
@@ -47,18 +44,12 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
 
 test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
   page,
-}, info) => {
-  const canCheckNear =
-    bundStock && !!info.project.use.hasTouch && !process.env.ATLAS_URL;
-  test.slow(
-    canCheckNear,
-    "Auf dem Bund-Bestand kann ein Nahnachweis hinzukommen",
-  );
-  await page.goto(canCheckNear ? await releaseNativeUrl() : atlas);
+}) => {
+  await page.goto(atlas);
   const search = page.getByRole("searchbox");
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const term of ["NORD/LB", "SVN", oldenburg]) {
+  for (const term of ["NORD/LB", "SVN"]) {
     await search.fill(term);
     await search.press("Enter");
     await expect(chosen).toContainText(term);
@@ -75,10 +66,6 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
       Math.max(Math.abs(p.x), Math.abs(p.y));
     await expect(node).toHaveAttribute("aria-pressed", "true");
     const before = await offset();
-    const scale =
-      term === oldenburg && canCheckNear
-        ? await page.evaluate(() => window.releaseZoom().relative)
-        : undefined;
     // These ordinary openings are centered. SVN can be a cloud whose
     // measured sectors put its focus away from the viewport center.
     if (term !== "SVN") expect(center(before), term).toBeLessThan(2);
@@ -102,15 +89,7 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
     // Once they have arrived, names cover neither each other nor a figure or
     // symbol.
     expect(await collisions(page), term).toEqual([]);
-    const label = node.locator("span");
-    if (scale === undefined || (await label.count())) {
-      await expect(label).toBeVisible();
-    } else {
-      await verifyOldenburgNameNear(page, scale, !!info.project.use.hasTouch);
-      await expect(chosen).toContainText(oldenburg);
-      await page.getByRole("button", { name: "Auswahl aufheben" }).click();
-      await expect(chosen).toHaveCount(0);
-    }
+    await expect(node.locator("span")).toBeVisible();
   }
   // From here the way to all institutions is one tap.
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
@@ -118,50 +97,114 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
   await expect(net.locator(".planet:not(.point)")).toHaveCount(0);
 });
 
-async function verifyOldenburgNameNear(
-  page: Page,
-  scale: number,
-  touch: boolean,
-) {
-  const see = () => page.evaluate((id) => window.releasePoint(id), oldenburgId);
-  const opening = await see();
-  const near: Awaited<ReturnType<typeof see>>[] = [];
-  try {
-    const zoomBefore = await page.evaluate(() => window.releaseZoom());
-    // The map's fitting scale can change when the phone header collapses.
-    expect(zoomBefore.relative).toBeCloseTo(scale, 6);
-    expect(opening?.name).toBeUndefined();
-    expect(releasePointState(opening, oldenburgId, true)).toBe("ready");
-    const minSymbol = symbolSizes(phone(page)).small;
-    const isReachable = (state: Awaited<ReturnType<typeof see>>) =>
-      state?.name === oldenburg &&
-      releasePointState(state, oldenburgId, true) === "ready" &&
-      state.tiles.some(
-        (tile) =>
-          tile.kind === state.kind &&
-          tile.symbol &&
-          (tile.diameter ?? 0) >= minSymbol,
-      );
-    for (let step = 0; step < 8; step++) {
-      await zoom(page, "in", opening!.at);
+// The header can collapse after release. Measure against the map, not the page.
+const offsetInMap = ({ local, screen }: ReleasePoint) => ({
+  x: local.x - screen.width / 2,
+  y: local.y - screen.height / 2,
+});
+
+for (const [id, name] of [
+  ["landessparkasse-oldenburg", "Landessparkasse zu Oldenburg"],
+  ["stadt-heppenheim", "Heppenheim"],
+]) {
+  test(`Nach dem Fokuslösen bleibt ${name} einzeln erreichbar`, async ({
+    page,
+  }, info) => {
+    test.slow(!!info.project.use.hasTouch, "Native Gesten für den Nahbereich");
+    const point = () => page.evaluate((id) => window.releasePoint(id), id);
+    const see = () => page.evaluate((id) => window.releaseName(id), id);
+    const view = () => page.evaluate(() => window.releaseZoom());
+    await page.goto(await releaseNativeUrl());
+    await choose(page, name);
+    const chosen = page.getByRole("region", { name: "Kurzvorschau" });
+    const title = chosen.getByRole("heading", { level: 1 });
+    await expect(title).toHaveText(name);
+    const focus = await point();
+    const focusZoom = (await view()).relative;
+    expect(releasePointState(focus, id, true)).toBe("ready");
+
+    const release = page.getByRole("button", { name: "Auswahl aufheben" });
+    if (info.project.use.hasTouch) await release.tap();
+    else await release.click();
+    await expect(chosen).toHaveCount(0);
+    await settled(page);
+    const opening = await see();
+    const zoomBefore = await view();
+    const near: Awaited<ReturnType<typeof see>>[] = [];
+    let tap: { x: number; y: number } | undefined;
+    try {
+      expect(opening).toBeDefined();
+      const from = offsetInMap(focus!);
+      const to = offsetInMap(opening!.point);
+      const stable =
+        Math.max(Math.abs(from.x - to.x), Math.abs(from.y - to.y)) < 2;
+      expect(zoomBefore.relative).toBeCloseTo(focusZoom, 6);
+      expect(stable).toBe(true);
+      expect(opening?.member?.painted).toBe(true);
+      expect(await collisions(page), name).toEqual([]);
+
+      if (opening!.point.name !== undefined) {
+        expect(completeMapName(opening!.name ?? [], name)).toBe(true);
+        await expect(
+          page
+            .getByRole("region", { name: "Beteiligungsnetz" })
+            .getByRole("button", { name, exact: true })
+            .locator("span"),
+        ).toBeVisible();
+        return;
+      }
+
+      const space = opening!.space;
+      expect(space).toBeDefined();
+      const minSymbol = symbolSizes(phone(page)).small;
+      const reachable = (state: Awaited<ReturnType<typeof see>>) =>
+        state?.member?.painted &&
+        state.member.hit &&
+        state.symbol?.inside &&
+        !state.symbol.covering.length &&
+        state.symbol.diameter >= minSymbol &&
+        completeMapName(state.name ?? [], name) &&
+        releasePointState(state.point, id, true) === "ready";
+      let state = opening;
+      for (let step = 0; step < 16; step++) {
+        await zoom(page, "in", state?.point.at ?? opening!.point.at);
+        await settled(page);
+        state = await see();
+        near.push(state);
+        if (reachable(state)) break;
+      }
+      expect(actuallyEnlarged(zoomBefore, await view(), name)).toBe(true);
+      expect(
+        releasedNameQualification({
+          ...space!,
+          stable,
+          reached: !!reachable(state),
+        }),
+      ).toBe(true);
+      expect(await collisions(page), name).toEqual([]);
+      tap = {
+        x: Math.round(state!.point.at.x),
+        y: Math.round(state!.point.at.y),
+      };
+      if (info.project.use.hasTouch) await page.touchscreen.tap(tap.x, tap.y);
+      else await page.mouse.click(tap.x, tap.y);
+      await expect(title).toHaveText(name);
       await settled(page);
-      const state = await see();
-      near.push(state);
-      if (isReachable(state)) break;
+      expect((await point())?.selected).toBe(id);
+    } finally {
+      await info.attach("Platz beim Aufheben und Nahbereich", {
+        body: JSON.stringify({
+          focus,
+          focusZoom,
+          opening,
+          releasedZoom: zoomBefore.relative,
+          near,
+          tap,
+        }),
+        contentType: "application/json",
+      });
     }
-    const found = near.at(-1);
-    const enlarged = await page.evaluate(() => window.releaseZoom());
-    expect(actuallyEnlarged(zoomBefore, enlarged, oldenburg)).toBe(true);
-    expect(isReachable(found)).toBe(true);
-    const at = found!.at;
-    if (touch) await page.touchscreen.tap(Math.round(at.x), Math.round(at.y));
-    else await page.mouse.click(Math.round(at.x), Math.round(at.y));
-  } finally {
-    await test.info().attach("Oldenburg · Platz beim Aufheben und Nahbereich", {
-      body: JSON.stringify({ opening, near }),
-      contentType: "application/json",
-    });
-  }
+  });
 }
 
 test("Auf dem Handy passt das Netz samt Bedienung auf einen Bildschirm", async ({

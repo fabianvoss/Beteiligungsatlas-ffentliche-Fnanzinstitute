@@ -631,12 +631,11 @@ for (const [i, ids] of chunk(manifest.skyIds, 2).entries()) {
     page,
   }, info) => {
     const { wrong, qualified } = await page.evaluate(
-      async ({ size, ids, nearOnly }) =>
-        (await window.openMap(size)).namelessAudited(ids, nearOnly),
+      async ({ size, ids }) =>
+        (await window.openMap(size)).namelessAudited(ids),
       {
         size: screen(page),
         ids,
-        nearOnly: bundStock ? ["stadt-heppenheim"] : [],
       },
     );
     if (qualified.length)

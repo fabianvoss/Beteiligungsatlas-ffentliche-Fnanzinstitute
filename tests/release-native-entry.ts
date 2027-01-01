@@ -4,8 +4,10 @@ import { lineHeight } from "../src/lettering.ts";
 import type { ReleasePoint } from "./release-point.ts";
 import { Painter } from "../src/paint.ts";
 import { hintHeight } from "../src/frame.ts";
+import { gap } from "../src/point.ts";
 import type { Sprites } from "../src/sprites.tsx";
-import { watchNet } from "./net-observation.ts";
+import { observeNet, watchNet } from "./net-observation.ts";
+import { releasedNameSpace } from "./released-name-space.ts";
 import type { ReleaseZoom } from "./release-native.ts";
 import { sceneOf } from "../src/touch.ts";
 import { geometryOf, openingWay } from "./way-observation.ts";
@@ -56,6 +58,71 @@ function observeRoute(
   };
 }
 
+function observeReleasedName(
+  id: string,
+  frame: Parameters<Painter["paint"]>[0],
+  paint: ReturnType<typeof watchNet>,
+) {
+  const point = pointEvidence(id);
+  if (!picture || !point?.rested || frame.active || frame.morph !== 0) return;
+  const [member] = observeNet(
+    picture,
+    sceneOf(frame),
+    paint,
+    [],
+    [id],
+    "released",
+  ).members;
+  const label = [...frame.labels].find(([item]) => item.id === id)?.[1];
+  const { width, height, foot } = frame.screen;
+  // The actual written lines must be in the map. A faint background star
+  // under the lettering does not cover it in the painter's top layer.
+  const name =
+    point.name &&
+    label &&
+    label.left >= 0 &&
+    label.top >= 0 &&
+    label.right <= width &&
+    label.bottom <= height - foot
+      ? label.lines
+      : undefined;
+  const diameter = point.tiles.find(
+    (tile) => tile.symbol && tile.kind === point.kind,
+  )?.diameter;
+  const symbol = diameter && {
+    diameter,
+    inside:
+      point.local.x >= diameter / 2 &&
+      point.local.x <= width - diameter / 2 &&
+      point.local.y >= diameter / 2 &&
+      point.local.y <= height - foot - diameter / 2,
+    covering: frame.items.flatMap((item) => {
+      if (item.id === id) return [];
+      const tiles = paint.marks.get(
+        [item.x, item.y].map((n) => n.toFixed(3)).join(),
+      );
+      const other = tiles?.find(
+        (tile) =>
+          tile.symbol && tile.kind === frame.institutions.get(item.id)?.kind,
+      )?.diameter;
+      return other && gap(item, point.local) < (diameter + other) / 2
+        ? [item.id]
+        : [];
+    }),
+  };
+  return {
+    point,
+    member,
+    name,
+    symbol: symbol || undefined,
+    space: point.name
+      ? undefined
+      : releasedNameSpace(picture, frame, paint, id),
+  };
+}
+
+let nameEvidence: (id: string) => ReturnType<typeof observeReleasedName> = () =>
+  undefined;
 let pointEvidence: (id: string) => ReleasePoint | undefined = () => undefined;
 const original = Painter.prototype.paint;
 Painter.prototype.paint = function (frame, step) {
@@ -71,6 +138,7 @@ Painter.prototype.paint = function (frame, step) {
   });
   const { marks, words } = paint;
   routeEvidence = () => observeRoute(frame, paint);
+  nameEvidence = (id) => observeReleasedName(id, frame, paint);
   const { width, height, foot } = frame.screen;
   const box = above.canvas.getBoundingClientRect();
   const scale = box.width / width;
@@ -161,6 +229,7 @@ declare global {
     releaseZoom(): NativeReleaseZoom;
     releaseWay(): ReturnType<typeof observeRoute>;
     releasePoint(id: string): ReleasePoint | undefined;
+    releaseName(id: string): ReturnType<typeof observeReleasedName>;
   }
 }
 window.releaseZoom = () => {
@@ -169,5 +238,7 @@ window.releaseZoom = () => {
 };
 
 window.releasePoint = (id) => pointEvidence(id);
+
+window.releaseName = (id) => nameEvidence(id);
 
 window.releaseWay = () => routeEvidence();
