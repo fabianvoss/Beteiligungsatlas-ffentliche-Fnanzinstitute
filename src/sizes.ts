@@ -25,6 +25,8 @@ export function halfSymbol(chosen: boolean, narrow: boolean) {
 export const wayPointRoom = 9;
 /** Width of a step in the fully opened way. */
 export const wayStrokeWidth = 1.6;
+/** Minimum room between text and the edge of the picture. */
+export const textScreenMargin = 2;
 
 /** So much larger is the symbol of a hub. */
 const extra = 6;

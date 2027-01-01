@@ -38,6 +38,7 @@ import {
   roomUnder,
   symbolFrom,
   symbolFull,
+  textScreenMargin as margin,
   wayPointRoom,
 } from "./sizes.ts";
 import {
@@ -155,8 +156,6 @@ const starNamed = 6;
 const star = 5;
 /** So far from its middle a hub takes up room while it is a star. */
 const hubStar = 5;
-/** So much stays free at the edge of the picture. */
-const margin = 2;
 /** How wide the name of a neighbor may get where there is room. */
 const wideName = 150;
 /** Further out than this many times the whole sky, names don't keep sides. */
