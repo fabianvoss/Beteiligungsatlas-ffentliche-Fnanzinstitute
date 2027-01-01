@@ -20,12 +20,10 @@ const observe = (page: Page, id: string) =>
   );
 
 async function openGalaxy(page: Page, info: TestInfo) {
-  const viewport =
-    info.project.name === "Desktop"
-      ? { width: 1264, height: 585 }
-      : info.project.name === "Mobil"
-        ? { width: 393, height: 663 }
-        : { width: 393, height: 852 };
+  const { hasTouch, isMobile } = info.project.use;
+  const viewport = hasTouch
+    ? { width: 393, height: isMobile ? 852 : 663 }
+    : { width: 1264, height: 585 };
   await page.setViewportSize(viewport);
   await page.goto(await releaseNativeUrl());
   await page.evaluate(async () => {

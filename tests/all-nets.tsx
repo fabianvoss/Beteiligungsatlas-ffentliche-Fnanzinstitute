@@ -4,6 +4,7 @@ import type { Measure, Grown } from "../src/open-sky.ts";
 import type { Want } from "../src/texts.ts";
 import type { Camera, Item } from "../src/frame.ts";
 import {
+  releasedFocusCases,
   releasedNameQualification,
   releasedNameSpace,
   protectedNameSlots,
@@ -2659,6 +2660,8 @@ async function open({ width, height, count }: Survey) {
         if (scene.institutions.find((n) => n.id === id)?.name) continue;
         const raw = short.get(id)!;
         wrong.push(raw);
+        // A programmatic near view alone cannot prove a physical tap.
+        if (!releasedFocusCases.some(([covered]) => covered === id)) continue;
         const original = (picture as unknown as { last: Frame }).last;
         // Use the actual canvas marks without changing the missing-name frame.
         let paint = watchNet(below, above, sprites, () =>

@@ -7,6 +7,12 @@ import { hubDegree, textScreenMargin } from "../src/sizes.ts";
 import type { Want } from "../src/texts.ts";
 import type { watchNet } from "./net-observation.ts";
 
+/** These institutions also have a native test with a physical tap. */
+export const releasedFocusCases = [
+  ["landessparkasse-oldenburg", "Landessparkasse zu Oldenburg"],
+  ["stadt-heppenheim", "Heppenheim"],
+];
+
 /** Conservative: a candidate name slot has a genuinely intersecting protected hub. */
 export function protectedNameSlots(
   rooms: readonly Rect[],

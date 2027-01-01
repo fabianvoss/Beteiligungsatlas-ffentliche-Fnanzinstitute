@@ -115,11 +115,25 @@ function observeReleasedName(
         : [];
     }),
   };
+  const plannedSize =
+    point.name && !symbol
+      ? frame.sky.at(frame.camera.k / frame.sky.fit).get(id)?.size
+      : undefined;
   return {
     point,
     member,
     name,
     symbol: symbol || undefined,
+    sizeLimit:
+      plannedSize === undefined
+        ? undefined
+        : {
+            planned: plannedSize,
+            full: fullSize(
+              frame.sky.degree(id),
+              symbolSizes(frame.screen.narrow).small,
+            ),
+          },
     space: point.name
       ? undefined
       : releasedNameSpace(picture, frame, paint, id),

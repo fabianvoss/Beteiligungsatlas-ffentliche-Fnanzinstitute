@@ -15,7 +15,10 @@ import { collisions } from "./map.ts";
 import { actuallyEnlarged, releaseNativeUrl } from "./release-native.ts";
 import type {} from "./release-native-entry.ts";
 import { releasePointState, type ReleasePoint } from "./release-point.ts";
-import { releasedNameQualification } from "./released-name-space.ts";
+import {
+  releasedFocusCases,
+  releasedNameQualification,
+} from "./released-name-space.ts";
 import { completeMapName } from "./selected-name.ts";
 
 const atlas = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -103,10 +106,7 @@ const offsetInMap = ({ local, screen }: ReleasePoint) => ({
   y: local.y - screen.height / 2,
 });
 
-for (const [id, name] of [
-  ["landessparkasse-oldenburg", "Landessparkasse zu Oldenburg"],
-  ["stadt-heppenheim", "Heppenheim"],
-]) {
+for (const [id, name] of releasedFocusCases) {
   test(`Nach dem Fokuslösen bleibt ${name} einzeln erreichbar`, async ({
     page,
   }, info) => {
@@ -123,15 +123,29 @@ for (const [id, name] of [
     const focusZoom = (await view()).relative;
     expect(releasePointState(focus, id, true)).toBe("ready");
 
-    const release = page.getByRole("button", { name: "Auswahl aufheben" });
-    if (info.project.use.hasTouch) await release.tap();
-    else await release.click();
-    await expect(chosen).toHaveCount(0);
-    await settled(page);
+    const releaseFocus = async () => {
+      const release = page.getByRole("button", { name: "Auswahl aufheben" });
+      if (info.project.use.hasTouch) await release.tap();
+      else await release.click();
+      await expect(chosen).toHaveCount(0);
+      await settled(page);
+    };
+    const chooseAt = async (position: ReleasePoint["at"]) => {
+      const x = Math.round(position.x);
+      const y = Math.round(position.y);
+      if (info.project.use.hasTouch) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      await expect(title).toHaveText(name);
+      await settled(page);
+      expect((await point())?.selected).toBe(id);
+      return { x, y };
+    };
+    await releaseFocus();
     const opening = await see();
     const zoomBefore = await view();
     const near: Awaited<ReturnType<typeof see>>[] = [];
-    let tap: { x: number; y: number } | undefined;
+    let openingTap: ReleasePoint["at"] | undefined;
+    let tap: ReleasePoint["at"] | undefined;
     try {
       expect(opening).toBeDefined();
       const from = offsetInMap(focus!);
@@ -143,19 +157,6 @@ for (const [id, name] of [
       expect(opening?.member?.painted).toBe(true);
       expect(await collisions(page), name).toEqual([]);
 
-      if (opening!.point.name !== undefined) {
-        expect(completeMapName(opening!.name ?? [], name)).toBe(true);
-        await expect(
-          page
-            .getByRole("region", { name: "Beteiligungsnetz" })
-            .getByRole("button", { name, exact: true })
-            .locator("span"),
-        ).toBeVisible();
-        return;
-      }
-
-      const space = opening!.space;
-      expect(space).toBeDefined();
       const minSymbol = symbolSizes(phone(page)).small;
       const reachable = (state: Awaited<ReturnType<typeof see>>) =>
         state?.member?.painted &&
@@ -166,31 +167,57 @@ for (const [id, name] of [
         completeMapName(state.name ?? [], name) &&
         releasePointState(state.point, id, true) === "ready";
       let state = opening;
-      for (let step = 0; step < 16; step++) {
-        await zoom(page, "in", state?.point.at ?? opening!.point.at);
-        await settled(page);
-        state = await see();
-        near.push(state);
-        if (reachable(state)) break;
+      const named = opening!.point.name !== undefined;
+      if (named) {
+        expect(completeMapName(opening!.name ?? [], name)).toBe(true);
+        expect(releasePointState(opening!.point, id, true)).toBe("ready");
+        await expect(
+          page
+            .getByRole("region", { name: "Beteiligungsnetz" })
+            .getByRole("button", { name, exact: true })
+            .locator("span"),
+        ).toBeVisible();
+        if (!opening!.symbol) {
+          const limit = opening!.sizeLimit;
+          expect(limit).toBeDefined();
+          expect(limit!.planned).toBeLessThan(limit!.full);
+          expect(opening!.point.tiles.every((tile) => !tile.symbol)).toBe(true);
+          openingTap = await chooseAt(opening!.point.at);
+          await releaseFocus();
+          state = await see();
+          const again = offsetInMap(state!.point);
+          expect(again.x).toBeCloseTo(to.x, 3);
+          expect(again.y).toBeCloseTo(to.y, 3);
+          expect((await view()).relative).toBeCloseTo(zoomBefore.relative, 6);
+        }
       }
-      expect(actuallyEnlarged(zoomBefore, await view(), name)).toBe(true);
-      expect(
-        releasedNameQualification({
-          ...space!,
-          stable,
-          reached: !!reachable(state),
-        }),
-      ).toBe(true);
-      expect(await collisions(page), name).toEqual([]);
-      tap = {
-        x: Math.round(state!.point.at.x),
-        y: Math.round(state!.point.at.y),
-      };
-      if (info.project.use.hasTouch) await page.touchscreen.tap(tap.x, tap.y);
-      else await page.mouse.click(tap.x, tap.y);
-      await expect(title).toHaveText(name);
-      await settled(page);
-      expect((await point())?.selected).toBe(id);
+
+      if (!named || !opening!.symbol) {
+        for (let step = 0; step < 16; step++) {
+          await zoom(page, "in", state?.point.at ?? opening!.point.at);
+          await settled(page);
+          state = await see();
+          near.push(state);
+          if (reachable(state)) break;
+        }
+        expect(actuallyEnlarged(zoomBefore, await view(), name)).toBe(true);
+        if (!named) {
+          const space = opening!.space;
+          expect(space).toBeDefined();
+          expect(
+            releasedNameQualification({
+              ...space!,
+              stable,
+              reached: !!reachable(state),
+            }),
+          ).toBe(true);
+        }
+        expect(await collisions(page), name).toEqual([]);
+      }
+      expect(reachable(state), `${name} mit Name, Vollsymbol und Treffer`).toBe(
+        true,
+      );
+      tap = await chooseAt(state!.point.at);
     } finally {
       await info.attach("Platz beim Aufheben und Nahbereich", {
         body: JSON.stringify({
@@ -199,6 +226,7 @@ for (const [id, name] of [
           opening,
           releasedZoom: zoomBefore.relative,
           near,
+          openingTap,
           tap,
         }),
         contentType: "application/json",
