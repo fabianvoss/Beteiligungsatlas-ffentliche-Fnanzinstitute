@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { createRoot } from "react-dom/client";
-import { counts, highlight, type Group } from "./highlight.ts";
+import { counts, highlight, type Choice } from "./highlight.ts";
 import { InstitutionFilter } from "./institution-filter.tsx";
 import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
@@ -17,13 +17,19 @@ import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import { atlas, date, historical, hyphenated, sightNames } from "./model.ts";
+import {
+  atlas,
+  date,
+  filterLands,
+  historical,
+  hyphenated,
+  sightNames,
+} from "./model.ts";
 import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
 const { graph, landsOf } = atlas;
-const filterTotals = counts(graph, landsOf);
 function Header({
   select,
   openResult,
@@ -175,13 +181,10 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
-  const [filterGroups, setFilterGroups] = useState<ReadonlySet<Group>>(
-    new Set(),
-  );
-  const filter = useMemo(
-    () => highlight(graph, landsOf, { groups: filterGroups }),
-    [filterGroups],
-  );
+  const [choice, setChoice] = useState<Choice>({ groups: new Set() });
+  const { land } = choice;
+  const filterTotals = useMemo(() => counts(graph, landsOf, land), [land]);
+  const filter = useMemo(() => highlight(graph, landsOf, choice), [choice]);
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
@@ -321,9 +324,10 @@ function App() {
             )}
             <InstitutionFilter
               totals={filterTotals}
-              selected={filterGroups}
+              lands={filterLands}
+              choice={choice}
               paused={!!(focus || way)}
-              onChange={setFilterGroups}
+              onChange={setChoice}
             />
             <Network
               full={graph}

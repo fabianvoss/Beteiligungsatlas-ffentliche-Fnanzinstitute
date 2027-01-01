@@ -10,6 +10,8 @@ const trigger = (page: Page) =>
   page.getByRole("button", { name: /^Filter(?:$|:)/ });
 const panel = (page: Page) =>
   page.getByRole("region", { name: "Institutionen filtern" });
+const region = (page: Page) =>
+  panel(page).getByRole("combobox", { name: "Bundesland" });
 const remove = (page: Page) =>
   page.getByRole("button", { name: "Alles aufheben" });
 
@@ -90,8 +92,44 @@ for (const [width, height] of [
       await expect(button).toHaveAccessibleName("Filter");
 
       await button.click();
-      await bank.press("Space");
+      await groups.first().press("Shift+Tab");
+      const land = region(page);
+      await expect(land).toBeFocused();
+      const landBox = (await land.boundingBox())!;
+      expect(landBox.height).toBeGreaterThanOrEqual(44);
+      expect(landBox.width).toBeGreaterThanOrEqual(44);
+      await land.selectOption({ label: "Niedersachsen" });
+      await insurer.press("Space");
+      await insurer.press("Escape");
+      await expect(button).toHaveText("Versicherer · Niedersachsen");
+      await expect(button).toHaveAccessibleName(
+        "Filter: Versicherer · Niedersachsen",
+      );
+      const labelFits = await button.locator("span").evaluate((label) => {
+        const { left, right, top, bottom } = label.getBoundingClientRect();
+        return (
+          label.scrollWidth <= label.clientWidth &&
+          label.scrollHeight <= label.clientHeight &&
+          left >= 0 &&
+          right <= innerWidth &&
+          top >= 0 &&
+          bottom <= innerHeight
+        );
+      });
+      expect(labelFits).toBe(true);
+      await expect(
+        page
+          .getByRole("status")
+          .filter({ hasText: "Versicherer · Niedersachsen" }),
+      ).toHaveText("Filter: Versicherer · Niedersachsen");
+      await button.press("Enter");
+      await expect(land).toHaveValue("ni");
+      await land.selectOption({ label: "Ganz Deutschland" });
+      await expect(insurer).toHaveAttribute("aria-pressed", "true");
+      await land.selectOption({ label: "Niedersachsen" });
       await remove(page).click();
+      await expect(land).toHaveValue("");
+      await expect(insurer).toHaveAttribute("aria-pressed", "false");
       await expect(bank).toHaveAttribute("aria-pressed", "false");
       await expect(panel(page)).toBeVisible();
       const net = page.getByRole("region", { name: "Beteiligungsnetz" });
@@ -129,15 +167,21 @@ test.describe("Filter und vollständige Netze", () => {
           ]),
         );
     const faded = net.getByRole("button", { name: "Bank B", exact: true });
+    const landChoice = region(page);
     const land = panel(page).getByRole("button", {
       name: /^Bund und Länder, /,
     });
     const ordinary = await stars();
     expect(ordinary).toHaveLength(5);
     await trigger(page).click();
-    await land.click();
+    await expect(landChoice).toHaveValue("");
+    await landChoice.selectOption({ label: "Land" });
     await settled(page);
     expect(await stars()).toEqual(ordinary);
+    await expect(land).toHaveAccessibleName("Bund und Länder, 1");
+    await expect(
+      panel(page).getByRole("button", { name: "Gesellschaften, 0" }),
+    ).toBeVisible();
 
     await remove(page).click();
     await page.keyboard.press("Escape");
@@ -152,6 +196,7 @@ test.describe("Filter und vollständige Netze", () => {
     const ordinaryBank = await faded.boundingBox();
 
     await trigger(page).click();
+    await landChoice.selectOption({ label: "Land" });
     await land.click();
     await page.keyboard.press("Escape");
     await settled(page);
@@ -160,10 +205,14 @@ test.describe("Filter und vollständige Netze", () => {
     expect(box).toEqual(ordinaryBank);
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page.getByRole("heading", { name: "Bank B" })).toBeVisible();
-    await expect(trigger(page)).toHaveAccessibleName(/Bund und Länder.*ruht/);
+    await expect(trigger(page)).toHaveAccessibleName(
+      /Bund und Länder · Land.*ruht/,
+    );
     await release.click();
     await settled(page);
-    await expect(trigger(page)).toHaveAccessibleName("Filter: Bund und Länder");
+    await expect(trigger(page)).toHaveAccessibleName(
+      "Filter: Bund und Länder · Land",
+    );
     await expect(faded).toBeVisible();
     await expect(faded.locator("span")).toHaveCount(0);
     await remove(page).click();
@@ -178,6 +227,7 @@ test.describe("Filter und vollständige Netze", () => {
     await settled(page);
     const button = trigger(page);
     await button.click();
+    await region(page).selectOption({ label: "Sachsen-Anhalt" });
     await panel(page)
       .getByRole("button", { name: /^Banken, / })
       .click();
@@ -187,7 +237,7 @@ test.describe("Filter und vollständige Netze", () => {
     await search.fill("Öffentliche Leben Oldenburg");
     await search.press("Enter");
     await settled(page);
-    await expect(button).toHaveAccessibleName(/Banken.*ruht/);
+    await expect(button).toHaveAccessibleName(/Banken · Sachsen-Anhalt.*ruht/);
     const net = page.getByRole("region", { name: "Beteiligungsnetz" });
     const from = (name: string) =>
       net.getByRole("button", {
@@ -202,16 +252,73 @@ test.describe("Filter und vollständige Netze", () => {
     await expect(from("SVN")).toHaveText("9,00 %");
     await from("Brandkasse Hannover").click();
     await expect(wayResult(page)).toBeVisible();
-    await expect(button).toHaveAccessibleName(/Banken.*ruht/);
+    await expect(button).toHaveAccessibleName(/Banken · Sachsen-Anhalt.*ruht/);
     for (let step = 0; step < 12 && (await wayResult(page).count()); step++) {
       await zoom(page, "out");
       await settled(page);
     }
     await expect(wayResult(page)).toHaveCount(0, { timeout: 10_000 });
-    await expect(button).toHaveAccessibleName("Filter: Banken");
+    await expect(button).toHaveAccessibleName(
+      "Filter: Banken · Sachsen-Anhalt",
+    );
     await button.click();
     await expect(
       panel(page).getByRole("button", { name: /^Banken, / }),
     ).toHaveAttribute("aria-pressed", "true");
+    await expect(region(page)).toHaveValue("st");
   });
+});
+
+test("bietet alle 16 Länder mit ihren jeweiligen Anzahlen", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const { atlas } = await import("../src/model.ts");
+  const { counts, groupNames } = await import("../src/highlight.ts");
+  const countries = [
+    ["bw", "Baden-Württemberg"],
+    ["by", "Bayern"],
+    ["be", "Berlin"],
+    ["bb", "Brandenburg"],
+    ["hb", "Bremen"],
+    ["hh", "Hamburg"],
+    ["he", "Hessen"],
+    ["mv", "Mecklenburg-Vorpommern"],
+    ["ni", "Niedersachsen"],
+    ["nw", "Nordrhein-Westfalen"],
+    ["rp", "Rheinland-Pfalz"],
+    ["sl", "Saarland"],
+    ["sn", "Sachsen"],
+    ["st", "Sachsen-Anhalt"],
+    ["sh", "Schleswig-Holstein"],
+    ["th", "Thüringen"],
+  ] as const;
+  const number = new Intl.NumberFormat("de-DE");
+  await page.goto(url);
+  await settled(page);
+  await trigger(page).click();
+  const select = region(page);
+  await expect(select.getByRole("option")).toHaveText([
+    "Ganz Deutschland",
+    ...countries.map(([, name]) => name),
+  ]);
+  const groups = panel(page).getByRole("button", { name: /, [\d.]+$/ });
+  for (const [id, name] of countries) {
+    await test.step(name, async () => {
+      await select.selectOption({ label: name });
+      await settled(page);
+      await expect(select).toHaveValue(id);
+      const totals = counts(atlas.graph, atlas.landsOf, id);
+      const labels = Object.entries(totals).map(
+        ([group, count]) =>
+          `${groupNames[group as keyof typeof groupNames]}, ${number.format(count)}`,
+      );
+      await expect(groups).toHaveCount(labels.length);
+      expect(
+        await groups.evaluateAll((buttons) =>
+          buttons.map((button) => button.getAttribute("aria-label")),
+        ),
+      ).toEqual(labels);
+    });
+  }
 });

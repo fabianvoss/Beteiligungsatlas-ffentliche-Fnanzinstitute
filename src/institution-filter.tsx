@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Check, ListFilter, X } from "lucide-react";
-import { groupNames, type Group } from "./highlight.ts";
+import { groupNames, type Choice, type Group } from "./highlight.ts";
 import { categories } from "./symbols.ts";
 
 const groups = Object.keys(groupNames) as Group[];
@@ -9,14 +9,16 @@ const number = new Intl.NumberFormat("de-DE");
 /** Disclosure, legend and controls for the same choice. */
 export function InstitutionFilter({
   totals,
-  selected,
+  lands,
+  choice,
   paused,
   onChange,
 }: {
   totals: Readonly<Record<Group, number>>;
-  selected: ReadonlySet<Group>;
+  lands: readonly { id: string; name: string }[];
+  choice: Choice;
   paused: boolean;
-  onChange: (selected: ReadonlySet<Group>) => void;
+  onChange: (choice: Choice) => void;
 }) {
   const panelId = useId();
   const opener = useRef<HTMLButtonElement>(null);
@@ -47,22 +49,28 @@ export function InstitutionFilter({
     return () => document.removeEventListener("keydown", close);
   }, [expanded]);
 
+  const { groups: selected, land } = choice;
   const chosen = groups.filter((group) => selected.has(group));
+  const landName = lands.find(({ id }) => id === land)?.name;
+  const withLand = (text: string) =>
+    [text, landName].filter(Boolean).join(" · ");
   const names = chosen.map((group) => groupNames[group]).join(", ");
-  const active = selected.size > 0;
+  const active = selected.size > 0 || land !== undefined;
   const suspended = paused && active;
   const summary = active
-    ? `Filter: ${names}${suspended ? " (ruht)" : ""}`
+    ? `Filter: ${withLand(names)}${suspended ? " (ruht)" : ""}`
     : "Filter";
-  const caption = chosen.length > 2 ? `${chosen.length} Arten` : names;
+  const caption = withLand(
+    chosen.length > 2 ? `${chosen.length} Arten` : names,
+  );
 
   function toggle(group: Group) {
     const next = new Set(selected);
     if (!next.delete(group)) next.add(group);
-    onChange(next);
+    onChange({ ...choice, groups: next });
   }
   function clear() {
-    onChange(new Set());
+    onChange({ groups: new Set() });
     (expanded ? first : opener).current?.focus({ preventScroll: true });
   }
 
@@ -120,6 +128,25 @@ export function InstitutionFilter({
             <X size={18} aria-hidden="true" />
           </button>
         </div>
+        <select
+          className="institution-filter-land"
+          aria-label="Bundesland"
+          value={land ?? ""}
+          onChange={(event) =>
+            onChange({
+              ...choice,
+              land: event.currentTarget.value || undefined,
+            })
+          }
+          data-active={land !== undefined}
+        >
+          <option value="">Ganz Deutschland</option>
+          {lands.map(({ id, name }) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </select>
         <div className="institution-filter-groups">
           {groups.map((group, i) => {
             const { Icon, color } = categories[group];

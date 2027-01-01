@@ -90,3 +90,21 @@ test("Anzahlen bündeln die Arten und zählen mehrere Sitze im selben Land einma
   });
   assert.equal(counts(graph, landsOf, "hessen").Gesellschaft, 1);
 });
+
+test("Ein Land allein wählt alle dort sitzenden Arten und berücksichtigt beide Sitze", () => {
+  const lands = new Map([
+    ["holding", ["he", "ni"]],
+    ["sparkasse", ["ni", "ni"]],
+    ["schutz", ["he"]],
+  ]);
+  const landsOf = (id: string) => lands.get(id) ?? [];
+  const groups = new Set<never>();
+  assert.deepEqual(highlight(graph, landsOf, { groups, land: "he" }), {
+    chosen: new Set(["schutz", "holding"]),
+    near: new Set(["sparkasse"]),
+  });
+  assert.deepEqual(highlight(graph, landsOf, { groups, land: "ni" }), {
+    chosen: new Set(["sparkasse", "holding"]),
+    near: new Set(["zweck", "schutz"]),
+  });
+});

@@ -38,14 +38,15 @@
   padding-right: 4px;
 }
 
-.institution-filter-button svg {
+.institution-filter-button svg,
+.institution-filter-button button:not(:first-child) {
   flex: none;
 }
 
 .institution-filter-button span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .institution-filter-panel {
@@ -74,6 +75,25 @@
   border-radius: 22px;
   padding-inline: 8px;
   font-size: 13px;
+}
+
+.institution-filter-land {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 4px;
+  border-radius: 11px;
+  border: 1px solid #ffffff2e;
+  padding-inline: 10px;
+  background: #0c0d15;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.institution-filter-land[data-active="true"] {
+  background: #ffffff1f;
+  border-color: #ffffffa6;
 }
 
 .institution-filter-groups {
@@ -158,7 +178,7 @@
 
 @media (max-width: 760px) {
   .map main {
-    --filter-sheet: calc(157px + env(safe-area-inset-bottom));
+    --filter-sheet: calc(205px + env(safe-area-inset-bottom));
   }
   .institution-filter-button {
     left: 12px;

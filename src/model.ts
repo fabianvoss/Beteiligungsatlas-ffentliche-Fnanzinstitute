@@ -157,6 +157,13 @@ const currentOverview =
         instituteUniverse,
       );
 export const regionalOverview = historical ? undefined : currentOverview;
+const landNames = new Map(
+  currentOverview?.regions.map(({ id, name }) => [id, name]),
+);
+export const filterLands = atlas.graph.institutions
+  .filter(({ kind }) => kind === "Land")
+  .map(({ id, short }) => ({ id, name: landNames.get(id) ?? short }))
+  .sort((a, b) => a.name.localeCompare(b.name, "de"));
 // Fails the build and the tests when the network and the universe drift apart.
 // The synthetic browser fixture replaces universe files with null.
 if (sparkassenUniverse !== null)
