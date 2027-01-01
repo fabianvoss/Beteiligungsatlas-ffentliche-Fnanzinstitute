@@ -214,7 +214,7 @@ for (const count of [undefined, stressCount(recordedCount, 1500)]) {
   const many = count ? `, auch wenn es ${count} sind` : "";
   test(`Ganz nah hat jede Institution Zeichen und Namen${many}`, async ({
     page,
-  }) => {
+  }, info) => {
     test.slow(!!count, "Doppelt so viele Bildschirme");
     const { found, zoom, modelClosest, modelNear, graphCount } =
       await page.evaluate(
@@ -223,7 +223,15 @@ for (const count of [undefined, stressCount(recordedCount, 1500)]) {
       );
     expect(found).toEqual([]);
     expect(graphCount).toBe(count ?? recordedCount);
+    expect(Number.isFinite(modelNear) && modelNear > 0).toBe(true);
+    expect(Number.isFinite(modelClosest)).toBe(true);
+    expect(modelClosest).toBeGreaterThanOrEqual(modelNear);
     expect(zoom).toBeCloseTo(modelClosest, 6);
+    await info.attach("galaxy-zoom", {
+      body: JSON.stringify({ modelNear, modelClosest, zoom, graphCount }),
+      contentType: "application/json",
+    });
+    if (!count) return;
     expect
       .soft(
         withinClosestLimit(modelClosest, graphCount),

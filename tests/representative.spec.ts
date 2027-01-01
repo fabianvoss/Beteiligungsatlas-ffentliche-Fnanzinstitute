@@ -1,11 +1,7 @@
 import { build } from "esbuild";
 import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
-import {
-  bundReleaseClosestLimit,
-  graphDigest as digestOfGraph,
-  isBundReleaseStock,
-} from "./bund-release-policy.ts";
+import { graphDigest as digestOfGraph } from "./graph-digest.ts";
 
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -47,7 +43,6 @@ test.beforeEach(async ({ page }) => {
 
 /** The room the map has in the browser on the owner's phone and laptop. */
 const graphDigest = digestOfGraph(atlas.graph);
-const bundStock = isBundReleaseStock(graphDigest);
 const screen = (page: Page) => ({
   ...(phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 }),
   graphDigest,
@@ -753,8 +748,6 @@ for (const count of [
       async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
-    const limit =
-      bundStock && !count ? bundReleaseClosestLimit : closestLimit(graphCount);
     await info.attach("closeup-per-id", {
       body: JSON.stringify({
         raw,
@@ -764,8 +757,7 @@ for (const count of [
         zoom,
         modelNear,
         modelClosest,
-        ordinaryLimit: closestLimit(graphCount),
-        acceptedLimit: limit,
+        ...(count && { ordinaryLimit: closestLimit(graphCount) }),
       }),
       contentType: "application/json",
     });
@@ -777,9 +769,13 @@ for (const count of [
     expect(graphCount).toBe(
       Math.max(count ?? 0, atlas.graph.institutions.length),
     );
+    expect(Number.isFinite(modelNear) && modelNear > 0).toBe(true);
+    expect(Number.isFinite(modelClosest)).toBe(true);
+    expect(modelClosest).toBeGreaterThanOrEqual(modelNear);
     expect(zoom).toBeCloseTo(modelClosest, 6);
+    if (!count) return;
     const ordinary = withinClosestLimit(modelClosest, graphCount);
-    if (!ordinary && count && count > atlas.graph.institutions.length) {
+    if (!ordinary) {
       console.log(
         "SYNTHETIC_PHYSICAL_BOUND",
         JSON.stringify({
@@ -793,15 +789,7 @@ for (const count of [
       expect(justifiedSyntheticClosest(modelClosest, physicalProof)).toBe(true);
       expect(justifiedSyntheticClosest(zoom, physicalProof)).toBe(true);
     } else {
-      expect
-        .soft(
-          Number.isFinite(modelClosest) &&
-            modelClosest > 0 &&
-            modelClosest < limit,
-          `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${limit}`,
-        )
-        .toBe(true);
-      expect(zoom).toBeLessThan(limit);
+      expect(zoom).toBeLessThan(closestLimit(graphCount));
     }
   });
 

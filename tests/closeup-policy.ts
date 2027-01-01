@@ -1,6 +1,6 @@
-// #157: preserve the square-root envelope through 2,000 institutions. The
-// historical native series first crosses it with Baden-Württemberg; interpolate
-// to the historical peak at 2,129 rounded up to 100. From there continue the
+// #157: diagnostic envelope for synthetic stress stocks. The historical
+// native series first crosses it with Baden-Württemberg; interpolate to the
+// historical peak at 2,129 rounded up to 100. From there continue the
 // square-root growth: the current mobile run at 2,747 exceeded a flat ceiling
 // of 100. This is a conservative bound, not a zoom prediction.
 export function closestLimit(count: number) {

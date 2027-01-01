@@ -3,9 +3,13 @@ import { Picture } from "../src/picture.ts";
 import { lineHeight } from "../src/lettering.ts";
 import type { ReleasePoint } from "./release-point.ts";
 import { Painter } from "../src/paint.ts";
-import { hintHeight } from "../src/frame.ts";
+import { hintHeight, loneNote, type Frame } from "../src/frame.ts";
+import { spots } from "../src/closeup.ts";
+import type { Measure } from "../src/open-sky.ts";
 import { gap } from "../src/point.ts";
+import { fullSize, symbolSizes } from "../src/sizes.ts";
 import type { Sprites } from "../src/sprites.tsx";
+import { strongestGalaxyBinding, type GalaxyPoint } from "./galaxy-gesture.ts";
 import { observeNet, watchNet } from "./net-observation.ts";
 import { releasedNameSpace } from "./released-name-space.ts";
 import type { ReleaseZoom } from "./release-native.ts";
@@ -15,6 +19,7 @@ import "../src/app.tsx";
 
 type NativeReleaseZoom = ReleaseZoom & { relative: number };
 let last: NativeReleaseZoom | undefined;
+let lastFrame: Frame | undefined;
 let picture: Picture | undefined;
 const draw = Picture.prototype.draw;
 Picture.prototype.draw = function () {
@@ -137,6 +142,7 @@ Painter.prototype.paint = function (frame, step) {
     result = original.call(this, frame, step);
   });
   const { marks, words } = paint;
+  lastFrame = frame;
   routeEvidence = () => observeRoute(frame, paint);
   nameEvidence = (id) => observeReleasedName(id, frame, paint);
   const { width, height, foot } = frame.screen;
@@ -230,6 +236,9 @@ declare global {
     releaseWay(): ReturnType<typeof observeRoute>;
     releasePoint(id: string): ReleasePoint | undefined;
     releaseName(id: string): ReturnType<typeof observeReleasedName>;
+    galaxyPoint(id: string): GalaxyPoint | undefined;
+    galaxyBinding(): ReturnType<typeof galaxyBinding>;
+    galaxyView(): ReturnType<typeof galaxyView>;
   }
 }
 window.releaseZoom = () => {
@@ -242,3 +251,49 @@ window.releasePoint = (id) => pointEvidence(id);
 window.releaseName = (id) => nameEvidence(id);
 
 window.releaseWay = () => routeEvidence();
+
+window.galaxyPoint = (id) => {
+  const point = pointEvidence(id);
+  const item = lastFrame?.items.find((member) => member.id === id);
+  const label = point?.name && item ? lastFrame?.labels.get(item) : undefined;
+  if (point) return { point, label };
+};
+
+function galaxyView() {
+  if (!lastFrame) throw Error("No painted galaxy frame");
+  const { active, camera, sky } = lastFrame;
+  return {
+    active,
+    camera,
+    zoom: camera.k / sky.fit,
+    near: sky.near,
+    closest: sky.closest,
+  };
+}
+window.galaxyView = galaxyView;
+
+function galaxyBinding() {
+  if (!lastFrame || !picture) throw Error("No painted galaxy frame");
+  const { sky, screen } = lastFrame;
+  const { text } = picture as unknown as { text: Measure };
+  const small = symbolSizes(screen.narrow).small;
+  const bodies = [...sky.places].map(([id, point]) => {
+    const degree = sky.degree(id);
+    const radius = fullSize(degree, small) / 2;
+    const { width, height } = text.block(
+      id,
+      degree ? [] : loneNote.map((word) => ({ text: word })),
+    );
+    const [left, top] = spots({ x: 0, y: 0 }, radius, width, height)[
+      sky.sides.get(id)!
+    ];
+    return {
+      id,
+      center: { x: point.x * sky.fit, y: point.y * sky.fit },
+      radius,
+      name: { left, top, right: left + width, bottom: top + height },
+    };
+  });
+  return strongestGalaxyBinding(bodies, Math.max(1, sky.near / 2), sky.closest);
+}
+window.galaxyBinding = galaxyBinding;
