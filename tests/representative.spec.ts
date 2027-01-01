@@ -169,12 +169,16 @@ function physicalOpening(
       info.project.name !== "Desktop",
       "Confirmed native Desktop regression",
     );
+    const route = previous ? archivedOevWay(focus) : active;
+    const relationships = new Set(
+      atlas.graph.relationships.map(({ id }) => id),
+    );
+    const available = route?.steps.every(({ id }) => relationships.has(id));
     test.skip(
-      !active,
+      !available && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
       "Mandatory physical route absent; full candidate coverage incomplete",
     );
-    if (!active) throw Error("Missing mandatory physical route");
-    const route = previous ? archivedOevWay(focus) : active;
+    if (!route || !available) throw Error("Missing mandatory physical route");
     const audit =
       process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
       namedWayTitles(info.project.name).includes(
