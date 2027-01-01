@@ -4,6 +4,7 @@ import { partitionEndpoint } from "./owner-partition.ts";
 import {
   classInterest,
   classPercentage,
+  validateClassAllocations,
   validateClassHoldings,
 } from "./capital-classes.ts";
 import {
@@ -175,6 +176,19 @@ const relationship = z
               .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/)
               .transform(classPercentage)
               .nullable(),
+          ),
+        }),
+      )
+      .min(1)
+      .optional(),
+    classAllocations: z
+      .array(
+        z.strictObject({
+          onward: z.array(text),
+          shares: fact(
+            z
+              .array(z.strictObject({ id: text, part: associationShare }))
+              .min(1),
           ),
         }),
       )
@@ -393,6 +407,12 @@ function validate(data: Snapshot) {
       classes,
       relationships.filter((r) => r.target === id),
     );
+  const allocations = relationships.filter((r) => r.classAllocations);
+  if (allocations.length) {
+    const byId = new Map(relationships.map((r) => [r.id, r]));
+    for (const edge of allocations)
+      validateClassAllocations(edge, classified.get(edge.source), byId);
+  }
   for (const g of groups) {
     unique(g.members);
     if (!ids.has(g.target)) throw Error("Unbekanntes Ziel: " + g.target);
@@ -445,6 +465,7 @@ function validate(data: Snapshot) {
       r.associationShare,
       r.noVotingMajority,
       ...(r.classShares?.map((row) => row.share) ?? []),
+      ...(r.classAllocations?.map((row) => row.shares) ?? []),
     ])
       checkFact(value);
     check(r.note?.evidence, true);

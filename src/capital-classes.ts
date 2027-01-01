@@ -1,5 +1,5 @@
 import type { Band } from "./owner-partition.ts";
-import { add, greater, reduce, whole } from "./shares.ts";
+import { add, equal, greater, reduce, whole } from "./shares.ts";
 
 type Ratio = Band["value"];
 type CapitalClass = {
@@ -8,6 +8,16 @@ type CapitalClass = {
   capital: { value: bigint | null };
 };
 type ClassHolding = { id: string; share: { value: Band | null } };
+type Allocation = {
+  onward: readonly string[];
+  shares: { value: readonly { id: string; part: Ratio }[] | null };
+};
+type AllocationEdge = {
+  id: string;
+  source: string;
+  target: string;
+  classAllocations?: readonly Allocation[];
+};
 
 /** Preserve every printed decimal and its rounding interval. */
 export function classPercentage(text: string): Band {
@@ -54,6 +64,39 @@ export function validateClassHoldings(
       throw Error("Anteile der Kapitalklasse übersteigen 100 %: " + id);
 }
 
+export function validateClassAllocations(
+  edge: AllocationEdge,
+  classes: readonly CapitalClass[] | undefined,
+  byId: ReadonlyMap<string, AllocationEdge>,
+) {
+  const ids = new Set(classes?.map(({ id }) => id));
+  const paths = new Set<string>();
+  for (const { onward, shares } of edge.classAllocations ?? []) {
+    if (!ids.size)
+      throw Error("Klassenzuordnung ohne Kapitalklassen: " + edge.id);
+    const key = JSON.stringify(onward);
+    if (paths.has(key)) throw Error("Doppelte Klassenzuordnung: " + edge.id);
+    paths.add(key);
+    let target = edge.target;
+    const visited = new Set([edge.source, target]);
+    for (const id of onward) {
+      const step = byId.get(id);
+      if (!step || step.source !== target || visited.has(step.target))
+        throw Error("Ungültiger Weg der Klassenzuordnung: " + edge.id);
+      target = step.target;
+      visited.add(target);
+    }
+    if (!shares.value) continue;
+    const assigned = new Set(shares.value.map(({ id }) => id));
+    if (
+      assigned.size !== shares.value.length ||
+      [...assigned].some((id) => !ids.has(id)) ||
+      !equal(add(shares.value.map(({ part }) => part)), whole)
+    )
+      throw Error("Ungültige Aufteilung der Kapitalklassen: " + edge.id);
+  }
+}
+
 /** A whole-Verband quote exists only when every class share is known. */
 export function classInterest(
   classes: readonly CapitalClass[],
@@ -65,6 +108,25 @@ export function classInterest(
     name,
     weight: reduce(capital.value!, total),
     share: holdings.find((row) => row.id === id)?.share.value ?? null,
+  }));
+  return { components, weighted: weightedClasses(components) };
+}
+
+/** Use the most specific proved onward path, with no default to an institution's overall quote. */
+export function classesOnPath(
+  edges: readonly AllocationEdge[],
+  start: number,
+  classes: ReturnType<typeof classInterest>["components"],
+) {
+  const allocation = edges[start]?.classAllocations
+    ?.filter(({ onward }) =>
+      onward.every((id, index) => edges[start + index + 1]?.id === id),
+    )
+    .sort((a, b) => b.onward.length - a.onward.length)[0]?.shares.value;
+  if (!allocation) return undefined;
+  const components = allocation.map(({ id, part }) => ({
+    ...classes.find((share) => share.id === id)!,
+    weight: part,
   }));
   return { components, weighted: weightedClasses(components) };
 }

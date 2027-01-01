@@ -1,5 +1,6 @@
 import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
 import { associationOwners } from "./association-endpoints.ts";
+import { classesOnPath } from "./capital-classes.ts";
 import type { Band, partitionEndpoint } from "./owner-partition.ts";
 
 /** What the stakes in an institution are measured by, and the Beziehungsart that carries it. */
@@ -313,13 +314,12 @@ export function capitalShares(
   const combined = (r: Connection) => r.combined?.value ?? null;
   const basisOf = (r: Connection) => profile(r.target).stakes.basis;
   const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
+  const measuredClasses = (weighted?: Band | null) =>
+    weighted
+      ? { input: "veröffentlichte Quote" as const, share: bandOf(weighted) }
+      : { input: "offen" as const, share: open };
   function measure(r: Connection) {
-    if (r.classStake) {
-      const { weighted } = r.classStake;
-      return weighted
-        ? { input: "veröffentlichte Quote" as const, share: bandOf(weighted) }
-        : { input: "offen" as const, share: open };
-    }
+    if (r.classStake) return measuredClasses(r.classStake.weighted);
     const basis = basisOf(r);
     if (basis !== "Kapitalquote") {
       const value =
@@ -445,19 +445,30 @@ export function capitalShares(
     residualSource = false,
   ) {
     const steps = chain.map((r, i) => {
-      const unallocated = !!r.classStake && i + 1 < chain.length;
-      const reason = unallocated ? "offene Quote" : openReason(r, i > 0);
+      const classes =
+        r.classStake &&
+        (i + 1 === chain.length
+          ? r.classStake
+          : classesOnPath(chain, i + 1, r.classStake.components));
+      const reason = r.classStake
+        ? classes?.weighted
+          ? null
+          : ("offene Quote" as const)
+        : openReason(r, i > 0);
+      const measured = r.classStake
+        ? measuredClasses(classes?.weighted)
+        : measure(r);
       return {
         id: r.id,
         source: r.source,
         target: r.target,
         basis: basisOf(r),
         combined: combined(r),
-        ...(unallocated || reason === "Quellenkonflikt"
+        ...(reason === "Quellenkonflikt"
           ? { input: "offen" as const, share: open }
-          : measure(r)),
-        ...(r.classStake && {
-          classes: r.classStake.components.map(({ id, name, share }) => ({
+          : measured),
+        ...(classes && {
+          classes: classes.components.map(({ id, name, share }) => ({
             id,
             name,
             share: share ? bandOf(share) : open,
