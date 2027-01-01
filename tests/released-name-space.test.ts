@@ -18,6 +18,11 @@ test("release name shortage requires each actual slot blocked and complete actua
     reached: true,
   };
   assert.equal(releasedNameQualification(facts), true);
+  assert.equal(releasedNameQualification({ ...facts, hit: false }, true), true);
+  assert.equal(
+    releasedNameQualification({ ...facts, hit: false, reached: false }, true),
+    false,
+  );
   for (const field of [
     "painted",
     "hit",

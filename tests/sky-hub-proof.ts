@@ -7,6 +7,7 @@ type Rank = {
   marks: Mark[];
   hit: Hit;
   rounded: Hit;
+  paintedNameHit?: Hit;
 };
 type Slot = {
   room: { side: number };
@@ -70,7 +71,7 @@ export function qualifiedSkyHub(
         r.id === ranks[i].id &&
         r.degree === ranks[i].degree &&
         exact(r.hit, r.id) &&
-        exact(r.rounded, r.id) &&
+        (exact(r.rounded, r.id) || exact(r.paintedNameHit, r.id)) &&
         diameter(r.marks) > 0 &&
         (i === 0 ||
           diameter(home.leaders[i - 1].marks) + 1e-6 >= diameter(r.marks)),

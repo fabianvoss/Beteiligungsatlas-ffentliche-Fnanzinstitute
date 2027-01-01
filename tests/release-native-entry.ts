@@ -11,7 +11,8 @@ import { sceneOf } from "../src/touch.ts";
 import { geometryOf, openingWay } from "./way-observation.ts";
 import "../src/app.tsx";
 
-let last: ReleaseZoom | undefined;
+type NativeReleaseZoom = ReleaseZoom & { relative: number };
+let last: NativeReleaseZoom | undefined;
 let picture: Picture | undefined;
 const draw = Picture.prototype.draw;
 Picture.prototype.draw = function () {
@@ -133,6 +134,7 @@ Painter.prototype.paint = function (frame, step) {
   };
   last = {
     k: frame.camera.k,
+    relative: frame.camera.k / frame.sky.fit,
     points: frame.items.flatMap(({ id, x, y }) => {
       if (
         x < 0 ||
@@ -156,7 +158,7 @@ Painter.prototype.paint = function (frame, step) {
 };
 declare global {
   interface Window {
-    releaseZoom(): ReleaseZoom;
+    releaseZoom(): NativeReleaseZoom;
     releaseWay(): ReturnType<typeof observeRoute>;
     releasePoint(id: string): ReleasePoint | undefined;
   }
