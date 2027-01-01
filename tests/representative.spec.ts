@@ -313,7 +313,9 @@ for (const n of netCases) {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
-    if (n.focus === "vbg" && n.view === "assets") test.setTimeout(60_000);
+    // BSOE also needs the actual all-ID audit and a public header witness.
+    if (["vbg", "bsoe"].includes(n.focus) && n.view === "assets")
+      test.setTimeout(60_000);
     // Measured native all-ID audits of the largest cloud need up to 88 seconds.
     if (n.memberIds.length > 400) test.setTimeout(120_000);
     const size = screen(page);

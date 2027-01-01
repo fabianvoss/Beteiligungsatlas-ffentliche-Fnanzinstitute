@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Member } from "../src/circle.ts";
 import type { Screen, Measure } from "../src/open-sky.ts";
-import { arrange } from "../src/star-arrangement.ts";
+import { arrange, type CloudMember } from "../src/star-arrangement.ts";
+import vbgOpeningBw from "./fixtures/vbg-opening-bw.json" with { type: "json" };
 import { check, viewLines, withRows } from "./star-arrangement-check.ts";
 
 const screen: Screen = { width: 393, height: 663, foot: 28, narrow: true };
@@ -222,26 +223,73 @@ test("In VBG Vermögen bleiben die Gruppenzahlen auch auf engem Mobilraum zugeor
   }
 });
 
-test("VBG: die dichter angeordnete Sternwolke lässt Platz für zusätzliche vollständige Namen", () => {
-  const id = "vbg";
-  const graph = atlas.graph;
-  const lines = recordedLines(graph);
-  const list = withRows(membersOf(graph, id, lines), id, lines);
-  const plan = arrange(list, screens[1], letters(graph).measure, id);
+function expectDenseVbgOpening(
+  list: readonly CloudMember[],
+  measured: Measure,
+) {
+  const plan = arrange(list, screens[1], measured, "vbg");
+  assert.deepEqual([...plan.at.keys()].sort(), list.map(({ id }) => id).sort());
+  assert.deepEqual(
+    [...plan.opens.keys()].sort(),
+    list.map(({ id }) => id).sort(),
+  );
   const full = [...plan.opens].filter(([, opens]) => opens.name === 1);
-  // The original image offered just three names; keep those and use the
-  // free space for several more, without turning every star into a symbol.
+  // The original image offered just three names; use the free space for
+  // several more, without turning every star into a symbol.
   assert.ok(full.length >= 8 && full.length < list.length);
-  for (const original of [
-    "sparkasse-eschenbach-neustadt-vohenstrauss",
-    "stadtsparkasse-muenchen",
-    "vkb",
-  ])
-    assert.equal(plan.opens.get(original)?.name, 1, original);
   const cloud = plan.clouds.find(({ sort }) => sort === "Sparkassen")!;
   const points = cloud.members.map((member) => plan.at.get(member)!);
   const width =
     Math.max(...points.map((p) => p.x)) - Math.min(...points.map((p) => p.x));
   // Measured former width: 1194px on this 1264px board.
   assert.ok(width < 1100, "Sterne bleiben im engeren Sternwolkenbereich");
+  return plan;
+}
+
+test("VBG (BW-Bestand): die dichter angeordnete Sternwolke erhält die ursprünglichen Namen", () => {
+  // Frozen layout-only input from published ac1ed0e (82 members); no
+  // historical participation figure is inserted into the current graph.
+  const list: CloudMember[] = vbgOpeningBw.map((row) => {
+    const [id, name, sort, owner, share, texts] = row as [
+      string,
+      string,
+      Member["sort"],
+      boolean,
+      number | null,
+      string[],
+    ];
+    return {
+      id,
+      name,
+      sort,
+      owner,
+      share,
+      rows: texts.map((text) => ({ text })),
+    };
+  });
+  const measured = letters({
+    institutions: [
+      { id: "vbg", short: "VBG" },
+      ...list.map(({ id, name }) => ({ id, short: name })),
+    ],
+  }).measure;
+  const plan = expectDenseVbgOpening(list, measured);
+  for (const original of [
+    "sparkasse-eschenbach-neustadt-vohenstrauss",
+    "stadtsparkasse-muenchen",
+    "vkb",
+  ])
+    assert.equal(plan.opens.get(original)?.name, 1, original);
+});
+
+test("VBG (aktueller Bestand): die dichter angeordnete Sternwolke lässt Platz für zusätzliche vollständige Namen", () => {
+  const id = "vbg";
+  const graph = atlas.graph;
+  const lines = recordedLines(graph);
+  const list = withRows(membersOf(graph, id, lines), id, lines);
+  // Current names may change with the documented ranking inputs. In #26
+  // Munich's formerly assumed 7.79% became unknown at the reference date.
+  // The all-own-nets test separately retains the near-collision checks;
+  // the native designated VBG audit retains real painted/hit identities.
+  expectDenseVbgOpening(list, letters(graph).measure);
 });

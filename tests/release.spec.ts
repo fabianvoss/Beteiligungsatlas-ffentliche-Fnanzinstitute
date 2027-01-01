@@ -160,15 +160,40 @@ async function frameRestoredWay(page: Page, before: ActualWay) {
     const y = box.y + (screen.floor * scale) / 2;
     const delta = Math.log(camera.k / before.camera.k) / 0.002;
     if (Math.abs(delta) >= 1 && (i === 0 || routeInViewport(actual!))) {
-      await page.mouse.move(x, y);
-      const wheel = await page.evaluateHandle(() => ({
-        turn: new Promise((done) =>
-          addEventListener("wheel", done, { once: true }),
-        ),
-      }));
-      await page.mouse.wheel(0, delta);
-      await wheel.evaluate(async ({ turn }) => void (await turn));
-      await wheel.dispose();
+      if (phone(page)) {
+        // Mobile WebKit cannot emit a mouse wheel event. Use the same
+        // two-finger gesture as the ordinary mobile zoom, with the exact
+        // desired scale and endpoints physically inside the visible map.
+        const factor = before.camera.k / camera.k;
+        const room = Math.min(x - box.x, box.x + box.width - x) - 2;
+        const from = Math.min(100, room / Math.max(1, factor));
+        const apart = from * factor;
+        const endpoints = [x - from, x + from, x - apart, x + apart];
+        expect(
+          await net(page).evaluate(
+            (el, { endpoints, y }) =>
+              endpoints.every((x) =>
+                el.contains(document.elementFromPoint(x, y)),
+              ),
+            { endpoints, y },
+          ),
+          "Actual restoration pinch lies on map",
+        ).toBe(true);
+        const touch = await fingers(page, net(page), y);
+        await touch("touchStart", x - from, x + from);
+        await touch("touchMove", x - apart, x + apart);
+        await touch("touchEnd");
+      } else {
+        await page.mouse.move(x, y);
+        const wheel = await page.evaluateHandle(() => ({
+          turn: new Promise((done) =>
+            addEventListener("wheel", done, { once: true }),
+          ),
+        }));
+        await page.mouse.wheel(0, delta);
+        await wheel.evaluate(async ({ turn }) => void (await turn));
+        await wheel.dispose();
+      }
       await settled(page);
       continue;
     }
