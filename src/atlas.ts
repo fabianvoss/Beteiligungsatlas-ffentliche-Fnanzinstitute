@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { netViews } from "./views.ts";
+import { partitionEndpoint } from "./owner-partition.ts";
 import {
   add,
   capitalShares,
@@ -9,6 +10,8 @@ import {
   rounded,
   whole,
   type Basis,
+  type InfluenceAttributionApproval,
+  type UnallocatedReportApproval,
 } from "./shares.ts";
 
 const text = z.string().trim().min(1);
@@ -726,7 +729,32 @@ function indexByTarget<T extends { target: string }>(rows: T[]) {
   return index;
 }
 
-export function loadAtlas(input: unknown) {
+export function loadAtlas(
+  input: unknown,
+  options: {
+    associationEndpoints?: "acyclic" | "cycles";
+    /** Separately staged proof of ordinary non-mutual voting closure in circles. */
+    influenceCycles?: boolean;
+    /** Explicitly approved relation IDs, never a blanket rule for combined quotes. */
+    nonDivisibleAttributed?: readonly string[];
+    /** Named, separately proved legal votes or reported dependent-group proxies. */
+    influenceAttributions?: readonly InfluenceAttributionApproval[];
+    /** Reported group aggregates excluded from economic ownership, on the same named source proof. */
+    reportedAggregates?: readonly string[];
+    /** Source-backed indirect or held-in-trust reports without proved allocation or voting. */
+    unallocatedReports?: readonly UnallocatedReportApproval[];
+  } = {},
+) {
+  if (options.unallocatedReports?.length && !options.associationEndpoints)
+    throw Error("#190: ungeklärte Zurechnung nur im Verbands-Opt-in");
+  if (options.reportedAggregates?.length && !options.associationEndpoints)
+    throw Error("#190: Konzernangabe nur im Verbands-Opt-in");
+  if (options.nonDivisibleAttributed?.length && !options.associationEndpoints)
+    throw Error("#190: Zurechnung nur im Verbands-Opt-in");
+  if (options.influenceCycles && !options.associationEndpoints)
+    throw Error("#190: Einfluss bei Kreisen nur im Verbands-Opt-in");
+  if (options.influenceAttributions?.length && !options.associationEndpoints)
+    throw Error("#190: Einflusszurechnung nur im Verbands-Opt-in");
   const data = schema.parse(input);
   validate(data);
   const institutions = data.institutions.map((i) => ({
@@ -847,14 +875,26 @@ export function loadAtlas(input: unknown) {
   /** The Länder of its seat, none if there is no evidence for it. */
   const landsOf = (id: string) => profiles.get(id)?.lands ?? [];
   const { asOf, updated, scope, gaps, sources, coverage } = data;
+  const endpointMode = options.associationEndpoints
+    ? {
+        partition: partitionEndpoint,
+        cycles: options.associationEndpoints === "cycles",
+        influenceCycles: options.influenceCycles,
+        nonDivisibleAttributed: options.nonDivisibleAttributed,
+        influenceAttributions: options.influenceAttributions,
+        reportedAggregates: options.reportedAggregates,
+        unallocatedReports: options.unallocatedReports,
+      }
+    : undefined;
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
-    capitalShares(connections, profile);
+    capitalShares(connections, profile, new Set(), endpointMode);
   const views = netViews(core);
   return {
     asOf,
     updated,
     scope,
     gaps,
+    associationEndpoints: !!endpointMode,
     sources,
     coverage,
     graph,
@@ -875,11 +915,18 @@ export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;
 /** An ordered collection of verified data stands. A later entry supersedes
  * an earlier entry with the same Stichtag and Recherchestand. */
 export function loadAtlasVersions(
-  entries: { id: string; snapshot: unknown }[],
+  entries: {
+    id: string;
+    snapshot: unknown;
+    options?: Parameters<typeof loadAtlas>[1];
+  }[],
 ) {
   unique(entries.map((entry) => entry.id));
   const versions = new Map(
-    entries.map(({ id, snapshot }) => [id, loadAtlas(snapshot)]),
+    entries.map(({ id, snapshot, options }) => [
+      id,
+      loadAtlas(snapshot, options),
+    ]),
   );
   const chronological = [...versions.values()].sort(
     (a, b) =>

@@ -1,8 +1,13 @@
 import type { Page } from "@playwright/test";
 import { build } from "esbuild";
+import type { loadAtlas } from "../src/atlas.ts";
 
 /** The whole application on a synthetic snapshot instead of the published data. */
-export async function renderAtlas(page: Page, fixture: object) {
+export async function renderAtlas(
+  page: Page,
+  fixture: object,
+  options?: Parameters<typeof loadAtlas>[1],
+) {
   const { outputFiles } = await build({
     entryPoints: ["src/app.tsx", "src/style.css"],
     bundle: true,
@@ -15,6 +20,13 @@ export async function renderAtlas(page: Page, fixture: object) {
       {
         name: "testbestand",
         setup(builder) {
+          builder.onLoad(
+            { filter: /[\\/]src[\\/]association-policy\.ts$/ },
+            () => ({
+              contents: `export const currentAssociationOptions = ${JSON.stringify(options)};`,
+              loader: "ts",
+            }),
+          );
           builder.onLoad({ filter: /[\\/]atlas-2025-12-31\.json$/ }, () => ({
             contents: JSON.stringify(fixture),
             loader: "json",

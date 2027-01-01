@@ -1,3 +1,4 @@
+import { AssociationContext } from "./association-presentation.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -494,8 +495,8 @@ function Help() {
         neben dem Namen ein Knopf, der die Ansichten der Reihe nach
         durchschaltet: {sightNames.direct}, {sightNames.influence},{" "}
         {sightNames.assets}. Beide zeigen um die gewählte Institution die
-        Eigentümer und die Beteiligungen in Prozent. Holdings und Zweckverbände
-        dazwischen sind ausgeblendet und beim Knopf genannt.
+        Eigentümer und die Beteiligungen in Prozent. Der Hinweis bei der Ansicht
+        nennt die ausgeblendeten Zwischenstufen.
       </p>
       <p>
         <strong>{sightNames.influence}</strong> fragt, wer über die Anteile
@@ -518,8 +519,10 @@ function Help() {
         Treuhänder nennt der Weg. Fehlt in einer Kette ein belegter Anteil,
         steht dort „mindestens“, ohne jeden belegten Anteil „offen“. Auch Träger
         ohne festgelegten Anteil stehen mit „offen“ da. Mitgliedschaften ohne
-        Anteil fehlen. Hinter einem Regionalverband wird nicht weiter nach oben
-        gerechnet.
+        Anteil fehlen.{" "}
+        {atlas.associationEndpoints
+          ? "Die Mehrheitsregel für Einfluss gilt auch an Verbänden. In Vermögen wird der belegte Teil über den Verband weitergerechnet, der Rest für unbekannte Halter bleibt beim Verband. Gemeldete besondere Quoten stehen gesondert."
+          : "Hinter einem Regionalverband wird nicht weiter nach oben gerechnet."}
       </p>
       <p>
         Durchgezogene Linien stehen für unmittelbare Anteile, gestrichelte
@@ -763,6 +766,8 @@ export function Panel({
             <Coverage select={select} />
           ) : selection.kind === "historical" ? (
             <HistoricalReference />
+          ) : selection.kind === "association-context" ? (
+            <AssociationContext {...selection} select={select} />
           ) : selection.kind === "way" ? (
             <WayCalculation {...selection} select={select} />
           ) : selection.kind === "share" ? (

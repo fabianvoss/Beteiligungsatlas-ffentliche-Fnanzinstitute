@@ -1,4 +1,6 @@
 import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
+import { associationOwners } from "./association-endpoints.ts";
+import type { Band, partitionEndpoint } from "./owner-partition.ts";
 
 /** What the stakes in an institution are measured by, and the Beziehungsart that carries it. */
 export const basisKinds = {
@@ -63,6 +65,50 @@ export type Share =
       exact: null;
       range: null;
     };
+/** Published legal aggregate, not a row of economically owned shares. */
+export type NonDivisibleAttributed = {
+  id: string;
+  source: string;
+  target: string;
+  aggregate: Share;
+  capitalCents: bigint;
+  economicOwn: Share;
+  possibleOverlap: true;
+};
+/** Explicit source-backed election for a named legal vote or group proxy. */
+export type InfluenceAttributionApproval = {
+  id: string;
+  kind: "statutory-voting" | "group-capital-proxy";
+  evidence: readonly { source: string; location: string }[];
+};
+export type InfluenceAttribution = InfluenceAttributionApproval & {
+  source: string;
+  target: string;
+  reported: Share;
+  directVoting: boolean;
+  directEconomic: "offen";
+};
+/** Reported group quote, not an immediate legal or economic owner share.
+ * Kept at its original source/target; never projected or added to known economic holdings. */
+export type UnallocatedReportApproval = {
+  id: string;
+  kind: "reported-indirect" | "reported-trust";
+  evidence: InfluenceAttributionApproval["evidence"];
+};
+export type ReportedAggregate = {
+  id: string;
+  source: string;
+  target: string;
+  reported: Share;
+  evidence: InfluenceAttributionApproval["evidence"];
+  directEconomic: "offen";
+  economicOwn: Share;
+  possibleOverlap: true;
+} & (
+  | { kind: "reported-group"; voting?: never; beneficiary?: never }
+  | { kind: "reported-indirect"; voting: "offen"; beneficiary?: never }
+  | { kind: "reported-trust"; voting: "offen"; beneficiary: "offen" }
+);
 /** Twenty thousandths, so that half a basis point is a whole number. */
 const halves = (r: Ratio) => ({ at: r.numerator * 20000n, of: r.denominator });
 function calculated(value: Ratio, min = value, max = value): Share {
@@ -236,6 +282,8 @@ export function capitalShares(
     id: string,
   ) => Pick<
     ProfileData,
+    | "id"
+    | "holders"
     | "kind"
     | "type"
     | "structure"
@@ -247,6 +295,19 @@ export function capitalShares(
   >,
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
+  /** Rules for association holdings; earlier snapshots keep their original result. */
+  endpointMode?: {
+    partition: typeof partitionEndpoint;
+    cycles?: boolean;
+    influenceCycles?: boolean;
+    nonDivisibleAttributed?: readonly string[];
+    influenceAttributions?: readonly InfluenceAttributionApproval[];
+    reportedAggregates?: readonly string[];
+    unallocatedReports?: readonly UnallocatedReportApproval[];
+  },
+  /** Internal upward solver prunes only the already validated rows. */
+  rowAllowed?: (row: Connection) => boolean,
+  guardedCycles = false,
 ) {
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
@@ -333,12 +394,12 @@ export function capitalShares(
    */
   function ownPart(
     at: string,
-    source: string,
+    source: string | undefined,
     passed: string[],
   ): OwnPart | null {
     const circle = new Set(circleOf(at));
     const except = passed.filter((id) => circle.delete(id));
-    circle.delete(source);
+    if (source !== undefined) circle.delete(source);
     if (circle.size < 2) return null;
     const within = (next: Neighbors) => (id: string) =>
       next(id).filter((other) => circle.has(other));
@@ -374,6 +435,7 @@ export function capitalShares(
     chain: Connection[],
     /** A quote may include some of the ways already, so what circles add is left out. */
     repeated = false,
+    residualSource = false,
   ) {
     const steps = chain.map((r, i) => {
       const reason = openReason(r, i > 0);
@@ -392,15 +454,39 @@ export function capitalShares(
      * Going up from the target, each circle is worked out where the path first
      * meets it. The ways back over those already passed are counted there.
      */
-    const own = chain.flatMap((r, i) => {
-      const part = ownPart(
-        r.target,
-        chain[0].source,
-        chain.slice(i + 1).map((later) => later.target),
-      );
-      if (!part) return [];
-      return repeated ? { ...part, share: nothing, open: true } : part;
-    });
+    // A residual is an external owner arriving at the Verband, not the Verband's
+    // own legal interest. Account for the entry into its circle without inventing
+    // a graph relationship or source ID; the residual factor is applied later.
+    const source = residualSource ? undefined : chain[0].source;
+    const entry = residualSource
+      ? ownPart(
+          chain[0].source,
+          undefined,
+          chain.map((r) => r.target),
+        )
+      : null;
+    const own = [
+      ...(entry ? [entry] : []),
+      ...chain.flatMap((r, i) => {
+        const part = ownPart(
+          r.target,
+          source,
+          chain.slice(i + 1).map((later) => later.target),
+        );
+        if (!part) return [];
+        return repeated ? { ...part, share: nothing, open: true } : part;
+      }),
+    ];
+    if (
+      (guardedCycles || endpointMode?.cycles) &&
+      own.some(
+        (o) =>
+          o.open ||
+          o.share.state !== "berechnet" ||
+          !greater(whole, o.share.max),
+      )
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
     /** The product of the steps alone. */
     const plain =
       steps.some((s) => s.reason) ||
@@ -478,7 +564,7 @@ export function capitalShares(
   }
   function holdings(id: string) {
     const { rows } = profile(id).stakes;
-    return ends.has(id) ? [] : rows;
+    return ends.has(id) ? [] : rowAllowed ? rows.filter(rowAllowed) : rows;
   }
   function chains(
     source: string,
@@ -565,6 +651,263 @@ export function capitalShares(
   /** From where proven relationships of any kind lead to an institution. */
   const leadingTo = remember((id): ReadonlySet<string> => reach(id, previous));
   const trustees = proven.filter((r) => r.kinds.includes("Treuhand"));
+  // Explicit per-relation policy, only for a proved legal aggregate of the
+  // selected kind. No other combined quote changes behavior. In particular
+  // do not subtract a supposed own portion or assimilate it to a Verband rest.
+  const selectedAttributions = endpointMode?.nonDivisibleAttributed ?? [];
+  if (new Set(selectedAttributions).size !== selectedAttributions.length)
+    throw Error("#190: doppelte Zurechnung in Freigabe");
+  const attributionRows: NonDivisibleAttributed[] = selectedAttributions.map(
+    (id) => {
+      const r = connections.find((r) => r.id === id);
+      if (
+        !r ||
+        combined(r) !== "zugerechnete Anteile" ||
+        !r.combined?.evidence.length ||
+        profile(r.source).kind !== "Verband" ||
+        profile(r.target).kind === "Verband" ||
+        basisOf(r) !== "Kapitalquote" ||
+        !r.kinds.includes("Trägerschaft") ||
+        r.cents === null ||
+        !r.capital?.evidence.length ||
+        openReason(r, false) ||
+        !holdings(r.target).includes(r) ||
+        circleOf(r.target).has(r.source) ||
+        profile(r.target).structure.groups.some((g) =>
+          g.members.some((m) => m.id === id),
+        ) ||
+        trustees.some(
+          (t) =>
+            [r.source, r.target].includes(t.source) ||
+            [r.source, r.target].includes(t.target),
+        )
+      )
+        throw Error(
+          "#190: nicht belegte oder komplexe nicht aufteilbare Zurechnung",
+        );
+      const aggregate = measure(r).share;
+      if (
+        aggregate.state !== "berechnet" ||
+        !aggregate.exact ||
+        !greater(aggregate.value, none) ||
+        greater(aggregate.value, whole)
+      )
+        throw Error("#190: unbelegte nicht aufteilbare Zurechnung");
+      return {
+        id,
+        source: r.source,
+        target: r.target,
+        aggregate,
+        capitalCents: r.cents,
+        economicOwn: unsettled,
+        possibleOverlap: true,
+      };
+    },
+  );
+  const selectedInfluence = endpointMode?.influenceAttributions ?? [];
+  if (
+    new Set(selectedInfluence.map((p) => p.id)).size !==
+    selectedInfluence.length
+  )
+    throw Error("#190: doppelte Einflusszurechnung in Freigabe");
+  const influenceProofs = new Map(
+    selectedInfluence.map((p) => {
+      const r = connections.find((r) => r.id === p.id);
+      if (
+        !r ||
+        !combined(r) ||
+        !r.combined?.evidence.length ||
+        !p.evidence.length ||
+        p.evidence.some(
+          (e) =>
+            !e.location.trim() ||
+            ![
+              ...(r.combined?.evidence ?? []),
+              ...(r.capital?.evidence ?? []),
+              ...(r.quote?.evidence ?? []),
+            ].some((f) => f.source === e.source),
+        ) ||
+        basisOf(r) !== "Kapitalquote" ||
+        profile(r.target).kind === "Verband" ||
+        openReason(r, false) ||
+        !holdings(r.target).includes(r) ||
+        circleOf(r.target).size > 1 ||
+        profile(r.target).structure.groups.some((g) =>
+          g.members.some((m) => m.id === r.id),
+        ) ||
+        trustees.some(
+          (t) =>
+            [r.source, r.target].includes(t.source) ||
+            [r.source, r.target].includes(t.target),
+        )
+      )
+        throw Error("#190: nicht belegte oder komplexe Einflusszurechnung");
+      const reported = measure(r).share;
+      if (
+        reported.state !== "berechnet" ||
+        !greater(reported.value, none) ||
+        greater(reported.value, whole)
+      )
+        throw Error("#190: unbelegte Einflusszurechnung");
+      if (p.kind === "statutory-voting") {
+        if (!attributionRows.some((a) => a.id === r.id) || !reported.exact)
+          throw Error(
+            "#190: gesetzliche Einflusszurechnung ohne belegtes Trägeraggregat",
+          );
+      } else if (
+        p.kind !== "group-capital-proxy" ||
+        profile(r.source).kind === "Verband" ||
+        !r.quote?.evidence.length
+      ) {
+        throw Error("#190: nicht belegte Konzern-Einflusszurechnung");
+      }
+      const proof: InfluenceAttribution = {
+        ...p,
+        source: r.source,
+        target: r.target,
+        reported,
+        directVoting: p.kind === "statutory-voting",
+        directEconomic: "offen",
+      };
+      return [p.id, proof] as const;
+    }),
+  );
+  // The explicitly approved report must be the same validated dependent-group
+  // source used for influence. Legal/voting input stays unchanged.
+  const selectedReports = endpointMode?.reportedAggregates ?? [];
+  if (new Set(selectedReports).size !== selectedReports.length)
+    throw Error("#190: doppelte Konzernangabe in Freigabe");
+  const reportedRows: ReportedAggregate[] = selectedReports.map((id) => {
+    const proof = influenceProofs.get(id);
+    if (!proof || proof.kind !== "group-capital-proxy")
+      throw Error(
+        "#190: unbelegte wirtschaftlich nicht aufteilbare Konzernangabe",
+      );
+    return {
+      id,
+      kind: "reported-group",
+      source: proof.source,
+      target: proof.target,
+      reported: proof.reported,
+      evidence: proof.evidence,
+      directEconomic: "offen",
+      economicOwn: unsettled,
+      possibleOverlap: true,
+    };
+  });
+  // A reported indirect or held-in-trust quota establishes the report, not
+  // a direct legal owner, own economic capital, voting power or beneficiary.
+  // An explicit approval identifies the exact primary evidence and its
+  // classification. Neither unknown allocation is a group-control proxy.
+  const unallocatedApprovals = endpointMode?.unallocatedReports ?? [];
+  if (
+    new Set(unallocatedApprovals.map((p) => p.id)).size !==
+    unallocatedApprovals.length
+  )
+    throw Error("#190: doppelte ungeklärte Zurechnung");
+  const unallocatedRows: ReportedAggregate[] = unallocatedApprovals.map((p) => {
+    const r = connections.find((r) => r.id === p.id);
+    const label =
+      p.kind === "reported-indirect"
+        ? /\bindirekt\b/i
+        : p.kind === "reported-trust"
+          ? /treuhänderisch gehalten/i
+          : null;
+    if (
+      !r ||
+      !label ||
+      influenceProofs.has(p.id) ||
+      selectedAttributions.includes(p.id) ||
+      combined(r) !== "zugerechnete Anteile" ||
+      !r.quote?.evidence.length ||
+      !r.combined?.evidence.length ||
+      !p.evidence.length ||
+      p.evidence.some(
+        (e) =>
+          !e.location.trim() ||
+          !r.quote!.evidence.some(
+            (f) => f.source === e.source && f.location === e.location,
+          ) ||
+          !r.combined!.evidence.some(
+            (f) =>
+              f.source === e.source &&
+              (f.location === e.location || label.test(f.extract ?? "")),
+          ),
+      ) ||
+      !r.combined.evidence.some(
+        (f) =>
+          p.evidence.some((e) => e.source === f.source) &&
+          label.test(f.extract ?? ""),
+      ) ||
+      basisOf(r) !== "Kapitalquote" ||
+      profile(r.target).kind === "Verband" ||
+      openReason(r, false) ||
+      !holdings(r.target).includes(r) ||
+      circleOf(r.target).size > 1 ||
+      profile(r.target).structure.groups.some((g) =>
+        g.members.some((m) => m.id === p.id),
+      ) ||
+      trustees.some(
+        (t) =>
+          [r.source, r.target].includes(t.source) ||
+          [r.source, r.target].includes(t.target),
+      )
+    )
+      throw Error("#190: unbelegte oder komplexe ungeklärte Zurechnung");
+    const reported = measure(r).share;
+    if (
+      reported.state !== "berechnet" ||
+      !greater(reported.value, none) ||
+      greater(reported.value, whole)
+    )
+      throw Error("#190: unbelegte ungeklärte Quote");
+    return {
+      id: p.id,
+      source: r.source,
+      target: r.target,
+      reported,
+      evidence: p.evidence,
+      directEconomic: "offen",
+      economicOwn: unsettled,
+      possibleOverlap: true,
+      voting: "offen",
+      ...(p.kind === "reported-trust"
+        ? { kind: p.kind, beneficiary: "offen" as const }
+        : { kind: p.kind }),
+    };
+  });
+  const unallocatedById = new Map(unallocatedRows.map((r) => [r.id, r]));
+  const allReportedRows = [...reportedRows, ...unallocatedRows];
+  const excludedAttributions = new Set([
+    ...attributionRows.map((r) => r.id),
+    ...allReportedRows.map((r) => r.id),
+  ]);
+  const economicRow = (r: Connection) => !excludedAttributions.has(r.id);
+  const economicAbove: Neighbors = (id) =>
+    holdings(id)
+      .filter(economicRow)
+      .map((r) => r.source);
+  const mayIncludeAttributed = (result: ReturnType<typeof calculate>) =>
+    result.paths.some((p) =>
+      p.steps.some((s) => excludedAttributions.has(s.id)),
+    );
+  // A separately proved contribution into the same target may be covered by
+  // the reported group. This does not invalidate its proved economic minimum,
+  // but no group amount is added and the aggregate allocation remains open.
+  const reportedDescendants = remember((id) => reach(id, below));
+  const possibleReportedOverlap = (result: ReturnType<typeof calculate>) =>
+    allReportedRows
+      .filter((r) =>
+        result.paths.some((p) =>
+          p.steps.some(
+            (step) =>
+              step.id === r.id ||
+              (step.target === r.target &&
+                reportedDescendants(r.source).has(step.source)),
+          ),
+        ),
+      )
+      .map((r) => r.id);
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function trusteesBetween(source: string, target: string) {
     const leading = leadingTo(target);
@@ -678,10 +1021,15 @@ export function capitalShares(
             : ("Vergleich" as const),
     }));
   }
-  function calculate(source: string, target: string, visited: string[] = []) {
+  function calculate(
+    source: string,
+    target: string,
+    visited: string[] = [],
+    residualSource = false,
+  ) {
     const ways = chains(source, target).sort((a, b) => a.length - b.length);
     const repeated = ways.some((chain) => chain.some((r) => mayRepeat(r)));
-    const recorded = ways.map((chain) => path(chain, repeated));
+    const recorded = ways.map((chain) => path(chain, repeated, residualSource));
     const mutual = circles(source, target);
     const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
     const circular = mutual.filter(
@@ -862,6 +1210,112 @@ export function capitalShares(
       !isCircular(id)
     );
   }
+  /** Verify that the association rules cover the path to be calculated. */
+  function requireSupportedNet(id: string, influenceCycle = false) {
+    if (!endpointMode) return;
+    const scope = new Set([...reach(id, above), ...reach(id, below)]);
+    // Ownership-only cycles outside the influence target's ancestor cone do
+    // not participate in its Control/openWays proof. The actual voting cone
+    // (including supported trustee links) is validated in the view solver.
+    const circleScope = influenceCycle ? reach(id, above) : scope;
+    if (
+      !endpointMode.cycles &&
+      !influenceCycle &&
+      [...circleScope].some(isCircular)
+    )
+      throw Error("#190: Kreis nicht freigegeben");
+    if (
+      (endpointMode.cycles || influenceCycle) &&
+      [...circleScope].some(
+        (at) =>
+          isCircular(at) &&
+          holdings(at).some(
+            (r) =>
+              circleOf(at).has(r.source) &&
+              (openReason(r, true) || (influenceCycle && combined(r))),
+          ),
+      )
+    )
+      throw Error("#190: unbelegter Kreis nicht freigegeben");
+    // ADR-0009: attribution stays at the upper end of a trust. The trust
+    // itself is never part of the ownership graph or the association partition.
+    const trustEnds = new Set(
+      trustees
+        .filter((r) => scope.has(r.source) || scope.has(r.target))
+        .flatMap((r) => [r.source, r.target]),
+    );
+    const trustRows = trustees.filter(
+      (r) => trustEnds.has(r.source) || trustEnds.has(r.target),
+    );
+    if (
+      trustRows.some(
+        (r) =>
+          profile(r.target).kind === "Verband" ||
+          profile(r.source).stakes.rows.length > 0 ||
+          profile(r.target).stakes.rows.length > 0 ||
+          trustees.some(
+            (other) => other.target === r.source || other.source === r.target,
+          ),
+      )
+    )
+      throw Error("#190: Treuhand nicht freigegeben");
+    // A Verband's own remainder and its entrusted interest might meet at
+    // the same target. Reject both directions until the Part-level residual
+    // attribution is unambiguous (the view's merge guard also rejects it).
+    if (
+      trustRows.some((r) => {
+        if (profile(r.source).kind !== "Verband") return false;
+        const entrustedTargets = reach(r.target, below);
+        return [...reach(r.source, below)].some(
+          (at) => at !== r.source && entrustedTargets.has(at),
+        );
+      })
+    )
+      throw Error("#190: nicht eindeutige Restzuordnung");
+    if (
+      [...scope].some(
+        (at) =>
+          profile(at).kind === "Verband" &&
+          (profile(at).structure.groups.length ||
+            holdings(at).some((r) => combined(r))),
+      )
+    )
+      throw Error("#190: Zusammenfassung oder Zurechnung nicht freigegeben");
+    return scope;
+  }
+  const partitionOf = remember((id: string) => {
+    const p = profile(id);
+    if (!endpointMode || p.kind !== "Verband") return undefined;
+    const partition = endpointMode.partition(p, (r) => ({
+      share: measure(r).share,
+      proven: !openReason(r, true) && !combined(r),
+    }));
+    if (partition.status !== "partitioned")
+      throw Error("#190: ungeklärte Rundung");
+    return {
+      ids: new Set(partition.forward.map((r) => r.id)),
+      residual: partition.terminal?.factor ?? null,
+    };
+  });
+  const throughAssociation = (row: Connection) =>
+    partitionOf(row.target)?.ids.has(row.id) ?? true;
+  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
+  function scaleResult(share: ReturnType<typeof calculate>, factor: Band) {
+    const f = bandOf(factor);
+    const by = (s: Share) => (s.state === "berechnet" ? product([s, f]) : s);
+    return {
+      ...share,
+      known: by(share.known),
+      total: by(share.total),
+      direct: by(share.direct),
+      indirect: by(share.indirect),
+      paths: share.paths.map((p) => ({
+        ...p,
+        share: by(p.share),
+        plain: by(p.plain),
+      })),
+    };
+  }
   /**
    * The holders at the end of every chain above an institution and those between, nearest first.
    * A Regionalverband keeps its own holders, behind them would stand dozens of small shares.
@@ -886,9 +1340,14 @@ export function capitalShares(
     const reached = new Set<string>();
     const open = new Set([id]);
     for (const at of open)
-      for (const held of below(at)) {
+      for (const held of endpointMode
+        ? investments(at)
+            .filter(economicRow)
+            .filter(throughAssociation)
+            .map((r) => r.target)
+        : below(at)) {
         reached.add(held);
-        if (!isRegional(held)) {
+        if (endpointMode || !isRegional(held)) {
           open.add(held);
           continue;
         }
@@ -917,11 +1376,15 @@ export function capitalShares(
    * holds in itself comes back over owners in the same circle. That part is
    * nobody's: It leaves their shares, and all grow in proportion.
    */
-  function ownersOf(id: string, shares: ReturnType<typeof calculate>[]) {
+  function ownersOf(
+    id: string,
+    shares: ReturnType<typeof calculate>[],
+    external = new Set<string>(),
+  ) {
     const circle = circleOf(id);
     const backs = new Map(
       shares
-        .filter((s) => circle.has(s.source))
+        .filter((s) => circle.has(s.source) && !external.has(s.source))
         .map((s) => {
           const back = calculate(id, s.source);
           if (!back.attributed) return [s.source, back];
@@ -1014,54 +1477,296 @@ export function capitalShares(
    * Links between them are skipped, their part remains in the shares.
    */
   function capitalNet(id: string) {
-    const { last, between } = owners(id);
-    const upwards = capitalShares(connections, profile, last);
+    const scope = requireSupportedNet(id);
+    const allowed =
+      scope &&
+      ((row: Connection) =>
+        economicRow(row) &&
+        (!scope.has(row.target) || throughAssociation(row)));
+    const partition = endpointMode
+      ? associationOwners(id, economicAbove, isEnd, (at) => {
+          const found = partitionOf(at);
+          return (
+            found && {
+              holders: holdings(at)
+                .filter(throughAssociation)
+                .map((r) => r.source),
+              residual: found.residual,
+            }
+          );
+        })
+      : undefined;
+    const { last, between } = partition ?? owners(id);
+    const upwards = capitalShares(
+      connections,
+      profile,
+      partition?.hard ?? last,
+      undefined,
+      allowed,
+      !!endpointMode?.cycles,
+    );
+    if (
+      endpointMode?.cycles &&
+      partition &&
+      [...reach(id, above)].some(
+        (at) =>
+          upwards.circleAt(at).size > 1 &&
+          [...circleOf(at)].some((other) => partition.hard.has(other)),
+      )
+    )
+      throw Error(
+        "#190: gemischter Kreis mit hartem Endpunkt nicht freigegeben",
+      );
+    const retainedReturn =
+      endpointMode?.cycles && partition ? upwards.ownerReturn(id) : null;
+    if (
+      retainedReturn &&
+      (retainedReturn.open ||
+        retainedReturn.share.state !== "berechnet" ||
+        !greater(whole, retainedReturn.share.max))
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
+    const downwards = allowed
+      ? capitalShares(
+          connections,
+          profile,
+          new Set(),
+          undefined,
+          allowed,
+          !!endpointMode?.cycles,
+        ).calculate
+      : calculate;
+    // Prove ordinary combined/group results unchanged by the association-row
+    // filter, using the same solver, hard ends and cycle setting. No second
+    // calculation model or inferred allocation; compare exact provenance too.
+    const comparison = (hard: Set<string>) =>
+      capitalShares(
+        connections,
+        profile,
+        hard,
+        undefined,
+        excludedAttributions.size ? economicRow : undefined,
+        !!endpointMode?.cycles,
+      ).calculate;
+    const beforeUp = partition ? comparison(partition.hard) : undefined;
+    const beforeDown = partition ? comparison(new Set()) : undefined;
+    const hasComplex = (result: ReturnType<typeof calculate>) =>
+      result.summaries.length > 0 ||
+      result.paths.some(
+        (p) => p.replaced || p.contained || p.steps.some((s) => s.combined),
+      );
+    const exact = (result: ReturnType<typeof calculate>) =>
+      JSON.stringify(result, (_key, value) =>
+        typeof value === "bigint" ? `${value}n` : value,
+      );
+    function verifyComplex(
+      after: ReturnType<typeof calculate>,
+      before: ReturnType<typeof calculate>,
+      residual = false,
+    ) {
+      if (!hasComplex(after) && !hasComplex(before)) return;
+      if (
+        residual &&
+        [after, before].some(
+          (result) =>
+            result.paths.some((p) => p.steps.some((s) => s.combined)) ||
+            result.summaries.some((s) => s.use === "ersetzt Einzelanteile"),
+        )
+      )
+        throw Error(
+          "#190: Rest mit Zusammenfassung oder Zurechnung nicht freigegeben",
+        );
+      if (exact(after) !== exact(before))
+        throw Error(
+          "#190: geänderte Zusammenfassung oder Zurechnung nicht freigegeben",
+        );
+    }
+    // Removing the authorized aggregate is not permission to change another
+    // combined quote or summary's overlap/weights. If it shares a legal path
+    // computation with any other complex amount, keep that scope unsupported.
+    function verifyPolicyInteractions(legal: ReturnType<typeof calculate>) {
+      if (
+        mayIncludeAttributed(legal) &&
+        (legal.summaries.length ||
+          legal.paths.some((p) =>
+            p.steps.some((s) => s.combined && !excludedAttributions.has(s.id)),
+          ))
+      )
+        throw Error(
+          "#190: weitere Zusammenfassung oder Zurechnung neben nicht aufteilbarer Zurechnung nicht freigegeben",
+        );
+    }
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
       paths.some((p) => p.steps.length > 1 || p.own.length > 0);
     const divided = ownersOf(
       id,
-      [...last].map((source) => upwards.calculate(source, id)),
-    );
-    const stakes = [
-      ...divided.map(({ share, own, deducted, isOpen }) => {
-        const { source } = share;
-        const all = calculate(source, id);
-        return {
+      [...last].map((source) => {
+        const factor = partition?.residual.get(source);
+        const measured = upwards.calculate(
           source,
-          target: id,
-          share,
-          own,
-          deducted,
-          indirect: isIndirect(share) || own.length > 0,
-          /** The holder has more or unsettled shares behind other ends. */
-          partial:
-            isOpen ||
-            (share.total.state === "berechnet" &&
-              (all.paths.length > share.paths.length ||
-                all.total.state === "offen")),
-          /** The ends that stand for the rest. */
-          elsewhere: [
-            ...new Set(
-              all.paths.flatMap((p) =>
-                p.steps
-                  .slice(1)
-                  .map((s) => s.source)
-                  .filter((other) => last.has(other)),
-              ),
-            ),
-          ],
-        };
+          id,
+          [],
+          !!(factor && endpointMode?.cycles),
+        );
+        if (beforeUp) {
+          const baseline = beforeUp(
+            source,
+            id,
+            [],
+            !!(factor && endpointMode?.cycles),
+          );
+          verifyComplex(measured, baseline, !!factor);
+          // A hard endpoint itself can hide the alternate leg of an overlapping
+          // combined quote. Compare the uncut graph as well; do not make a
+          // formerly overlapping figure definite by distributing its owners.
+          const uncut = beforeDown!(
+            source,
+            id,
+            [],
+            !!(factor && endpointMode?.cycles),
+          );
+          verifyComplex(baseline, uncut, !!factor);
+          if (excludedAttributions.size)
+            verifyPolicyInteractions(calculate(source, id));
+        }
+        return factor ? scaleResult(measured, factor) : measured;
       }),
+      endpointMode?.cycles && partition
+        ? new Set(partition.residual.keys())
+        : undefined,
+    );
+    if (endpointMode?.cycles && divided.some((s) => s.isOpen))
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
+    const hardReturn = endpointMode?.cycles
+      ? divided.flatMap((s) => s.own).find((o) => o.at === id)
+      : undefined;
+    if (retainedReturn && hardReturn)
+      throw Error("#190: gemischter Kreis nicht freigegeben");
+    if (
+      hardReturn &&
+      (hardReturn.open ||
+        hardReturn.share.state !== "berechnet" ||
+        !greater(whole, hardReturn.share.max))
+    )
+      throw Error("#190: offener oder geschlossener Kreis nicht freigegeben");
+    const returnPart = retainedReturn ?? hardReturn;
+    const ownResidual =
+      partition?.ownResidual &&
+      (returnPart
+        ? product([bandOf(partition.ownResidual), growth(returnPart.share)])
+        : bandOf(partition.ownResidual));
+    if (retainedReturn && !last.size && !ownResidual)
+      throw Error("#190: geschlossener Kreis nicht freigegeben");
+    const stakes: {
+      source: string;
+      target: string;
+      share: ReturnType<typeof calculate>;
+      own: OwnPart[];
+      deducted: boolean;
+      indirect: boolean;
+      partial: boolean;
+      elsewhere: string[];
+      unknownHolders?: Share;
+      unknownHolderFactor?: Share;
+      possibleReportedOverlap?: string[];
+    }[] = [
+      ...divided
+        .filter(
+          ({ share }) =>
+            !endpointMode?.cycles ||
+            share.known.state !== "berechnet" ||
+            share.known.max.numerator !== 0n ||
+            share.total.state !== "berechnet" ||
+            share.total.max.numerator !== 0n,
+        )
+        .map(({ share, own: dividedOwn, deducted, isOpen }) => {
+          const { source } = share;
+          const factor = partition?.residual.get(source);
+          const own = endpointMode?.cycles
+            ? [
+                ...new Map(
+                  [...dividedOwn, ...firstOwn(share.paths)].map((o) => [
+                    o.at,
+                    o,
+                  ]),
+                ).values(),
+              ]
+            : dividedOwn;
+          const all = calculate(source, id);
+          const overlapsReported = possibleReportedOverlap(all);
+          return {
+            source,
+            target: id,
+            share,
+            ...(overlapsReported.length && {
+              possibleReportedOverlap: overlapsReported,
+            }),
+            ...(factor && {
+              unknownHolders: share.known,
+              unknownHolderFactor: bandOf(factor),
+            }),
+            own,
+            deducted,
+            indirect: isIndirect(share) || own.length > 0,
+            /** The holder has more or unsettled shares behind other ends. */
+            partial:
+              isOpen ||
+              (share.total.state === "berechnet" &&
+                (all.paths.length > share.paths.length ||
+                  all.total.state === "offen" ||
+                  mayIncludeAttributed(all) ||
+                  overlapsReported.length > 0)),
+            /** The ends that stand for the rest. */
+            elsewhere: [
+              ...new Set(
+                all.paths
+                  .filter(
+                    (p) =>
+                      !partition ||
+                      !share.paths.some(
+                        (kept) =>
+                          kept.steps.length === p.steps.length &&
+                          kept.steps.every(
+                            (step, i) => step.id === p.steps[i].id,
+                          ),
+                      ),
+                  )
+                  .flatMap((p) =>
+                    p.steps
+                      .slice(1)
+                      .map((s) => s.source)
+                      .filter((other) => last.has(other)),
+                  ),
+              ),
+            ],
+          };
+        }),
       ...reached
         .filter((other) => !isLink(other))
         .map((target) => {
-          const share = calculate(id, target);
+          const reachedShare = downwards(id, target);
+          if (beforeDown) verifyComplex(reachedShare, beforeDown(id, target));
+          // An unproved association path does not get its own holding line,
+          // but cannot make a second, known path a complete economic interest.
+          const all = partition ? calculate(id, target) : reachedShare;
+          if (excludedAttributions.size) verifyPolicyInteractions(all);
+          const overlapsReported = possibleReportedOverlap(all);
+          const share =
+            reachedShare.total.state === "berechnet" &&
+            (all.total.state === "offen" ||
+              mayIncludeAttributed(all) ||
+              overlapsReported.length > 0)
+              ? { ...reachedShare, total: unsettled, open: all.open }
+              : reachedShare;
           return {
             source: id,
             target,
             share,
+            ...(overlapsReported.length && {
+              possibleReportedOverlap: overlapsReported,
+            }),
             own: firstOwn(share.paths),
             deducted: false,
             indirect: isIndirect(share),
@@ -1070,12 +1775,27 @@ export function capitalShares(
           };
         }),
     ];
+    const nonDivisibleAttributed = attributionRows.filter(
+      (r) => scope?.has(r.source) && scope.has(r.target),
+    );
+    const reportedAggregates = allReportedRows.filter(
+      (r) =>
+        (scope?.has(r.source) && scope.has(r.target)) ||
+        stakes.some((s) => s.possibleReportedOverlap?.includes(r.id)),
+    );
     return {
       stakes,
+      ...(reportedAggregates.length && { reportedAggregates }),
+      ...(nonDivisibleAttributed.length && { nonDivisibleAttributed }),
+      ...(ownResidual && { unknownOwners: ownResidual }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
       differs:
         between.size > 0 ||
         skipped.below.length > 0 ||
+        !!partition?.residual.size ||
+        !!partition?.ownResidual ||
+        nonDivisibleAttributed.length > 0 ||
+        reportedAggregates.length > 0 ||
         stakes.some((s) => s.indirect),
       skipped,
     };
@@ -1090,6 +1810,38 @@ export function capitalShares(
     trustees,
     calculate,
     capitalNet,
+    ...(endpointMode && {
+      associationEndpoints: true as const,
+      ...(endpointMode.influenceCycles && { influenceCycles: true as const }),
+      ...(influenceProofs.size && {
+        influenceAttribution: (id: string) => influenceProofs.get(id),
+      }),
+      ...(unallocatedRows.length && {
+        unallocatedReport: (id: string) => unallocatedById.get(id),
+        unallocatedReportContext(
+          id: string,
+          reached: ReadonlySet<string>,
+          steps: ReadonlySet<string>,
+        ) {
+          const scope = new Set([...reach(id, above), ...reached]);
+          return unallocatedRows.filter(
+            (r) =>
+              (scope.has(r.source) && scope.has(r.target)) || steps.has(r.id),
+          );
+        },
+      }),
+      requireAcyclicNet(id: string) {
+        // The earlier Vermögen cycle option remains independent. Only the
+        // separate influence proof flag can admit a voting ancestor cone.
+        if (endpointMode.cycles && !endpointMode.influenceCycles)
+          throw Error("#190: Einfluss bei Kreis-Opt-in nicht freigegeben");
+        requireSupportedNet(id, endpointMode.influenceCycles);
+      },
+      associationResidual(id: string) {
+        const residual = partitionOf(id)?.residual;
+        return residual ? bandOf(residual) : undefined;
+      },
+    }),
     wholeShare: wholly,
     sponsorships: connections.filter((r) => r.kinds.includes("Trägerschaft")),
     /** One step from a holder to its target. */
@@ -1111,6 +1863,8 @@ export function capitalShares(
     capitalShare,
     capitalChains,
     capitalNet,
+    circleAt: circleOf,
+    ownerReturn: (id: string) => ownPart(id, undefined, []),
     entrusted,
     calculate,
     core,
