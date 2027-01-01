@@ -197,6 +197,78 @@ for (const previous of atlas.associationEndpoints ? [true, false] : [true]) {
       foot: 103,
     });
     expect(opening.errors).toEqual([]);
+    const witnesses = opening.observation.lines.flatMap(({ id, at }) =>
+      at ? [{ id, at }] : [],
+    );
+    const observeWitnesses = () =>
+      page.evaluate(
+        (points) => window.nativeWayLineWitnesses(points),
+        witnesses,
+      );
+    const initial = previous ? [] : await observeWitnesses();
+    const sample = initial.find(
+      ({ id }) => id === "step vkb bayern-versicherung-leben",
+    );
+    const tapSample = async () => {
+      expect(sample?.hit).toBe(sample?.id);
+      expect(sample?.relationship).toBe("vkb-bayern-versicherung-leben");
+      const canvas = (await net(page).locator("canvas").first().boundingBox())!;
+      await page.touchscreen.tap(
+        canvas.x + sample!.at.x,
+        canvas.y + sample!.at.y,
+      );
+      const panel = page.getByRole("dialog");
+      const title = panel.getByRole("heading", { level: 2 });
+      await expect(title).toContainText(atlas.profile("vkb").short);
+      await expect(title).toContainText(
+        atlas.profile("bayern-versicherung-leben").short,
+      );
+      await expect(panel).toContainText("75,00 %");
+      await panel
+        .getByRole("button", { name: "Schließen", exact: true })
+        .click();
+      await settled(page);
+    };
+    if (!previous) {
+      expect(initial.every(({ id, hit, stroke }) => hit === id && stroke)).toBe(
+        true,
+      );
+      await tapSample();
+    }
+    async function compareReturn(
+      pose: string,
+      snapshot: Awaited<ReturnType<typeof actualOpen>>,
+    ) {
+      expect(snapshot.geometry).toEqual(opening.geometry);
+      expect(snapshot.camera).toEqual(opening.camera);
+      if (previous) {
+        expect(snapshot.observation).toEqual(opening.observation);
+        return [];
+      }
+      const current = await observeWitnesses();
+      await info.attach(pose, {
+        body: JSON.stringify({
+          initial,
+          current,
+          opening: opening.observation,
+          observed: snapshot.observation,
+        }),
+        contentType: "application/json",
+      });
+      expect.soft(current).toEqual(initial);
+      const withoutLineWitnesses = ({
+        lines,
+        ...observation
+      }: typeof opening.observation) => ({
+        ...observation,
+        lines: lines.map(({ at, ...line }) => line),
+      });
+      expect
+        .soft(withoutLineWitnesses(snapshot.observation))
+        .toEqual(withoutLineWitnesses(opening.observation));
+      expect.soft(snapshot.errors).toEqual([]);
+      return current;
+    }
     // An actual public tap, Back, leave the way, and reopen through the same quote.
     const station = opening.observation.members.find(
       (n) => n.id !== source && n.id !== destination && n.at,
@@ -213,9 +285,14 @@ for (const previous of atlas.associationEndpoints ? [true, false] : [true]) {
     await expect(wayResult(page)).toBeVisible();
     await settled(page);
     const restored = await page.evaluate(() => window.nativeWaySnapshot());
-    expect(restored.geometry).toEqual(opening.geometry);
-    expect(restored.camera).toEqual(opening.camera);
-    expect(restored.observation).toEqual(opening.observation);
+    const restoredWitnesses = await compareReturn("restored", restored);
+    if (
+      sample &&
+      restoredWitnesses.some(
+        ({ id, hit }) => id === sample.id && hit === sample.id,
+      )
+    )
+      await tapSample();
     await back(page).click();
     await expect(wayResult(page)).toHaveCount(0);
     await settled(page);
@@ -225,9 +302,7 @@ for (const previous of atlas.associationEndpoints ? [true, false] : [true]) {
       atlas.profile(destination).short,
     );
     const reopened = await page.evaluate(() => window.nativeWaySnapshot());
-    expect(reopened.geometry).toEqual(opening.geometry);
-    expect(reopened.camera).toEqual(opening.camera);
-    expect(reopened.observation).toEqual(opening.observation);
+    await compareReturn("reopened", reopened);
     const near = await page.evaluate(() => window.nativeWayNear());
     await info.attach("near", {
       body: JSON.stringify({ near, elapsedMs: Date.now() - start }),
