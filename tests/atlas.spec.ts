@@ -301,7 +301,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   await page.getByRole("searchbox").press("Enter");
   await expect(institutions).toHaveCount(9);
   await expect(page).toHaveTitle(
-    "Beteiligungsatlas öffentlicher Finanzinstitute",
+    "Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen",
   );
 
   await page.goto(

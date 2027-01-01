@@ -1,6 +1,8 @@
-# Beteiligungsatlas öffentlicher Finanzinstitute
+# Beteiligungsgalaxie
 
-[Atlas öffnen](https://fabianvoss.github.io/Beteiligungsatlas-ffentliche-Fnanzinstitute/) · [Einzeldatei herunterladen](https://fabianvoss.github.io/Beteiligungsatlas-ffentliche-Fnanzinstitute/index.html)
+Öffentliche Finanzinstitute und ihre Verbindungen
+
+[Beteiligungsgalaxie öffnen](https://fabianvoss.github.io/Beteiligungsgalaxie-oeffentliche-Finanzinstitute/) · [Einzeldatei herunterladen](https://fabianvoss.github.io/Beteiligungsgalaxie-oeffentliche-Finanzinstitute/index.html)
 
 Der historische Ausschnitt **NORD/LB und unmittelbare Träger** zeigt die Kapitalstruktur am 31.12.2025. Datenstand ist der 21.12.2026. Die [Satzung vom 20.06.2025, §§ 2 und 3](https://www.nordlb.de/fileadmin/redaktion/Rechtliche_Hinweise/pdf/Satzung.pdf#page=2) enthält die acht Träger und Beträge. Der [Staatsvertrag, § 3](https://www.nordlb.de/fileadmin/redaktion/Rechtliche_Hinweise/pdf/Staatsvertrag.pdf) regelt die Trägerschaft. Die Bank dokumentiert das [Inkrafttreten beider Fassungen](https://www.nordlb.de/rechtliche-hinweise/staatsvertrag-und-satzung). Weitere Ebenen, Stimm- und Organrechte bleiben außerhalb dieses historischen Referenzfalls.
 
@@ -70,7 +72,7 @@ pnpm test
 Bei einem Push auf `main` veröffentlicht GitHub Actions die geprüfte Datei über GitHub Pages (Quelle „GitHub Actions“). Für den Test der Veröffentlichung in einem frischen Browserkontext folgenden Aufruf verwenden.
 
 ```sh
-ATLAS_URL=https://fabianvoss.github.io/Beteiligungsatlas-ffentliche-Fnanzinstitute/ pnpm test:browser
+ATLAS_URL=https://fabianvoss.github.io/Beteiligungsgalaxie-oeffentliche-Finanzinstitute/ pnpm test:browser
 ```
 
 Der [Browser-Test mit 4.410 synthetischen Institutionen](docs/netztest.md) läuft lokal im Desktop-Projekt. Die Testdaten gelangen nicht in die HTML-Datei.

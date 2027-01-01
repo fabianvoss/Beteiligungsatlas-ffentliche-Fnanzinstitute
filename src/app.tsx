@@ -66,7 +66,7 @@ function Header({
       <div className="wrap">
         <button
           className="brand"
-          aria-label="Beteiligungsatlas, zur Startansicht"
+          aria-label="Beteiligungsgalaxie, zur Startansicht"
           title="Zur Startansicht"
           onClick={home}
         >
@@ -85,7 +85,7 @@ function Header({
             </g>
             <circle cx="18" cy="18" r="2.75" fill="currentColor" />
           </svg>
-          <span>Beteiligungsatlas</span>
+          <span>Beteiligungsgalaxie</span>
         </button>
         <div
           className="search"

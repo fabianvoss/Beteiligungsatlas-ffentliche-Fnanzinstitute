@@ -32,7 +32,7 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
   const overview = page.getByRole("heading", { name: "Beziehungsnetz" });
   for (const name of [
     "Auswahl aufheben",
-    "Beteiligungsatlas, zur Startansicht",
+    "Beteiligungsgalaxie, zur Startansicht",
   ]) {
     for (const term of ["BayernLB", "NORD/LB", "HanBG"]) {
       await search.fill(term);
