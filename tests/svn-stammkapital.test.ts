@@ -285,6 +285,20 @@ test("Eine Sparkasse erreicht über den SVN nur dessen eigene Beteiligungen", ()
       null,
     );
   }
+  if (
+    existsSync(
+      new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
+    )
+  ) {
+    assert.equal(
+      atlas.capitalShare("sparkasse-hannover", "nsl-leasing-kg").direct.bp,
+      5230,
+    );
+    assert.equal(
+      atlas.capitalShare("sparkasse-hannover", "siz-service").total.state,
+      "offen",
+    );
+  }
   assert.deepEqual(exampleTargets("Sparkasse"), exampleHoldings);
   // The value counts every way behind the SVN, also over the NORD/LB.
   // Independent source arithmetic: Sparkasse -> SVN -> LBS and
@@ -324,6 +338,16 @@ test("Eine Kommune erreicht sie über ihre Sparkassen", () => {
   // 1,22 % + 1,22 % + die Hälfte von 6,56 %
   assert.equal(net["landkreis-osnabrueck > svn"], 572);
   assert.equal(net["landkreis-osnabrueck > nordlb"], 51);
+  if (
+    existsSync(
+      new URL("../data/verbundunternehmen-2025-12-31.json", import.meta.url),
+    )
+  ) {
+    assert.equal(
+      atlas.capitalShare("landkreis-osnabrueck", "siz-service").total.state,
+      "offen",
+    );
+  }
   assert.deepEqual(
     targets("landkreis-osnabrueck"),
     expectedBelow(atlas, "landkreis-osnabrueck").targets,

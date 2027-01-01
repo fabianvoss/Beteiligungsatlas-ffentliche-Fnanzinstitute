@@ -279,6 +279,15 @@ export function representativeManifest() {
     "oev-online-dienste",
     "native baseline 52789848362 (Desktop, Mobil, iPhone)",
   );
+  // A later actual failure was a metric winner only until the stock grew.
+  // Keep the sealed historical manifest unchanged, not the later regression.
+  if (!exact)
+    m(
+      "assets",
+      "landkreis-mayen-koblenz",
+      "sparkassen-pensionskasse",
+      "native insurer candidate 53070199838 (Desktop, Mobil, iPhone)",
+    );
   for (const view of ["influence", "assets"] as const) {
     const pool = routes.filter((r) => r.view === view);
     for (const [name, metric] of [

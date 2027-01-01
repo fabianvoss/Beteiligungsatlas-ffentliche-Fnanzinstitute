@@ -5,7 +5,7 @@ import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { spots } from "../src/closeup.ts";
 import { rowsOf } from "../src/lines.ts";
-import { nameWidth } from "../src/lettering.ts";
+import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
 import { halfSymbol } from "../src/sizes.ts";
 import { gap, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
@@ -105,7 +105,8 @@ function observed() {
     .getBoundingClientRect();
   // Conservative room proof for a direct stake in a narrow, non-way net. Every
   // possible full name+quote slot must be blocked by the edge or an actual
-  // painted own symbol. This remains true independently of label trades.
+  // painted own detail. Names and figures must have independent observed
+  // paint evidence; an empty or merely planned slot is not a blocker.
   const room = own.flatMap(({ line }) => {
     if (
       !frame.screen.narrow ||
@@ -144,6 +145,52 @@ function observed() {
     const protectedSymbols = scene.institutions.filter(
       (p) => members.includes(p.id) && actualSymbol(p),
     );
+    const protectedDetails = [
+      ...[...frame.labels].flatMap(([owner, box]) =>
+        owner.id !== id &&
+        evidence.members.some(
+          (m) =>
+            m.id === owner.id &&
+            m.painted &&
+            m.hit &&
+            m.name?.join(" ") === box.lines.join(" "),
+        )
+          ? [
+              {
+                id: "name:" + owner.id,
+                box: {
+                  left: box.left,
+                  top: box.top,
+                  right: box.right,
+                  bottom: box.top + box.lines.length * lineHeight.name,
+                },
+              },
+              ...box.rows.flatMap((row, i) =>
+                row.line &&
+                row.line !== line &&
+                evidence.lines.some(
+                  (l) =>
+                    l.id === row.line?.id &&
+                    l.painted &&
+                    l.hit &&
+                    l.quote === row.text,
+                )
+                  ? [{ id: "quote:" + row.line.id, box: rowBox(box, i) }]
+                  : [],
+              ),
+            ]
+          : [],
+      ),
+      ...frame.figures.flatMap((box) =>
+        box.line !== line &&
+        evidence.lines.some(
+          (l) =>
+            l.id === box.line.id && l.painted && l.hit && l.quote === box.text,
+        )
+          ? [{ id: "quote:" + box.line.id, box }]
+          : [],
+      ),
+    ];
     const slots = spots(
       place,
       place.symbol ? halfSymbol(false, true) : 5,
@@ -165,9 +212,14 @@ function observed() {
           top < 2 ||
           box.right > width - 2 ||
           box.bottom > height - foot - 2,
-        blockers: protectedSymbols
-          .filter((p) => overlaps(box, square(p, p.size / 2)))
-          .map((p) => p.id),
+        blockers: [
+          ...protectedSymbols
+            .filter((p) => overlaps(box, square(p, p.size / 2)))
+            .map((p) => p.id),
+          ...protectedDetails
+            .filter((p) => overlaps(box, p.box))
+            .map((p) => p.id),
+        ],
       };
     });
     return [
@@ -177,6 +229,7 @@ function observed() {
         value: line.value,
         block: { width: block.width, height: block.height, lines: block.lines },
         slots,
+        protectedDetails,
       },
     ];
   });

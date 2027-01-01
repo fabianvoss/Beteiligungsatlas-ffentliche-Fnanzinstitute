@@ -82,17 +82,49 @@ async function proveQuoteRoom(
   );
   expect(initialMember?.painted && initialMember.hit).toBe(true);
   // Do not qualify any new missing quote unless all opening slots were
-  // blocked independently of label order by actual protected symbols.
+  // blocked by actually painted protected symbols or other visible details.
   expect(shortage).toBeDefined();
   const poses = [];
   let near = opening;
   for (let i = 0; i < 5; i++) {
     const current = near.lines.find((l) => l.id === line.id)!;
-    const x = near.zone.x + Math.round((current.from.x + current.to.x) / 2),
-      y = near.zone.y + Math.round((current.from.y + current.to.y) / 2);
+    const endpoint =
+      current.source === shortage?.member ? current.from : current.to;
+    const midpoint = {
+      x: (current.from.x + current.to.x) / 2,
+      y: (current.from.y + current.to.y) / 2,
+    };
+    // A midpoint pinch can push the member off a narrow screen. Keep the
+    // endpoint itself under the gesture if this next step would clip it.
+    const predicted = {
+      x: midpoint.x + 1.25 * (endpoint.x - midpoint.x),
+      y: midpoint.y + 1.25 * (endpoint.y - midpoint.y),
+    };
+    const nearEdge =
+      predicted.x < 32 ||
+      predicted.x > near.screen.width - 32 ||
+      predicted.y < 32 ||
+      predicted.y > near.screen.height - near.screen.foot - 32;
+    const anchor = nearEdge ? endpoint : midpoint;
+    const x = near.zone.x + Math.round(anchor.x),
+      y = near.zone.y + Math.round(anchor.y);
+    const room = Math.min(x, page.viewportSize()!.width - x) - 2;
+    const spread = Math.min(100, room / 1.25);
+    expect(
+      await parts(page).network.evaluate(
+        (el, { x, y, spread }) =>
+          [x - spread, x + spread, x - spread * 1.25, x + spread * 1.25].every(
+            (px) => el.contains(document.elementFromPoint(px, y)),
+          ),
+        { x, y, spread },
+      ),
+      "Actual pinch contacts lie on the map",
+    ).toBe(true);
     await zoom(page, "in", { x, y });
     await settled(page);
+    const previous = near.camera.k;
     near = await page.evaluate(() => window.holdingsObserved());
+    expect(near.camera.k).toBeGreaterThan(previous);
     poses.push(near);
     const found = near.evidence.lines.find((l) => l.id === line.id);
     const member = near.evidence.members.find((m) => m.id === shortage?.member);
