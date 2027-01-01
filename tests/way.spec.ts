@@ -1,5 +1,8 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import { tapPaintedHolding } from "./holdings-quote-proof.ts";
+import type {} from "./holdings-native-entry.ts";
 import {
   back,
   choose,
@@ -19,6 +22,9 @@ import {
 // lesbar steht, prüfen way-layout.test.ts und all-nets.spec.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
+const test = base.extend<{ observeWay: boolean }>({
+  observeWay: [false, { option: true }],
+});
 // The unquoted SV Saar membership no longer contributes a BBS assets way.
 // The separately tested historical BBS opening remains at 8/9.
 const saarbruecken = {
@@ -50,14 +56,17 @@ const moved = (before: Places, after: Places) =>
 /** Stands as before, up to the rounding of a pixel. */
 const still = (before: Places, after: Places) => {
   expect(after.size).toBe(before.size);
+  expect([...after.keys()].sort()).toEqual([...before.keys()].sort());
   expect(
     moved(before, after).filter(({ x, y }) => Math.hypot(x, y) > 1),
   ).toEqual([]);
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, observeWay }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(
+    observeWay && !process.env.ATLAS_URL ? await holdingsNativeUrl() : url,
+  );
 });
 
 test("Der Weg hebt nur seine Institutionen hervor, je Schritt mit dem eigenen Anteil, und nennt darunter das Ergebnis", async ({
@@ -170,52 +179,108 @@ test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern ze
   await expect(way(page)).toBeVisible();
 });
 
-test("Zurück führt zum unveränderten Netz", async ({ page }) => {
-  await choose(page, "NORD/LB");
-  await show(page, "Vermögen");
-  // Zoomed, so that the net is not simply at its usual place.
-  await zoom(page, "in");
-  const before = await places(page);
-  await link(page, "Land Niedersachsen", "NORD/LB").dispatchEvent("click");
-  await expect(way(page)).toBeVisible();
-  await back(page).click();
-  await expect(way(page)).toHaveCount(0);
-  still(before, await places(page));
-});
-
-test("Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg", async ({
-  page,
-}) => {
-  const source = "Land Niedersachsen";
-  const destination = "Öffentliche Leben Oldenburg";
-  const station = "Brandkasse Hannover";
-  await openWay(page, "Vermögen", source, destination);
-  await expect(way(page)).toHaveAccessibleName(
-    `Weg von ${source} zu ${destination}`,
-  );
-  await zoom(page, "in");
-  const before = await places(page);
-  // By keyboard, as on the map.
-  const next = net(page).getByRole("button", {
-    name: station,
-    exact: true,
+test.describe(() => {
+  test.use({ observeWay: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
   });
-  await next.press("Enter");
-  await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText(station);
-  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
-  // Another view of the next net does not lose the way.
-  await show(page, "Unmittelbar");
-  await back(page).click();
-  await expect(way(page)).toHaveAccessibleName(
-    `Weg von ${source} zu ${destination}`,
-  );
-  await expect(title(page)).toHaveText(source);
-  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
-  still(before, await places(page));
-  await back(page).click();
-  await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText(source);
+
+  test("Zurück führt zum unveränderten Netz", async ({ page }) => {
+    const local = !process.env.ATLAS_URL;
+    const source = "Land Niedersachsen";
+    const target = "NORD/LB";
+    const id = "total ni nordlb";
+    await choose(page, target);
+    await show(page, "Vermögen");
+    const share = link(page, source, target);
+    const opening = local
+      ? await page.evaluate((id) => window.holdingsObserved(id), id)
+      : undefined;
+    const point = opening?.evidence.lines.find((line) => line.id === id)?.at;
+    const box = local ? undefined : await share.boundingBox();
+    if (opening) expect(point).toBeDefined();
+    if (!local) expect(box).not.toBeNull();
+    const anchor = opening
+      ? { x: opening.zone.x + point!.x, y: opening.zone.y + point!.y }
+      : { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 };
+    // Magnify the exact relationship, so it remains under an ordinary gesture.
+    await zoom(page, "in", anchor);
+    const before = await places(page);
+    const magnified = local
+      ? await page.evaluate((id) => window.holdingsObserved(id), id)
+      : undefined;
+    if (magnified) {
+      expect(magnified.focus).toBe("nordlb");
+      expect(magnified.camera.k).toBeGreaterThan(opening!.camera.k);
+      await tapPaintedHolding(page, magnified, id);
+    } else await share.click();
+    await expect(way(page)).toHaveAccessibleName(
+      `Weg von ${source} zu ${target}`,
+    );
+    await expect(way(page).locator(".way-result strong")).toHaveText("58,11 %");
+    await back(page).click();
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(target);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    still(before, await places(page));
+    if (magnified) {
+      const restored = await page.evaluate(() => window.holdingsPaintedPose());
+      expect(restored).toEqual({
+        focus: magnified.focus,
+        camera: magnified.camera,
+        way: false,
+      });
+    }
+  });
+
+  test("Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg", async ({
+    page,
+  }) => {
+    const local = !process.env.ATLAS_URL;
+    const source = "Land Niedersachsen";
+    const destination = "NORD/LB";
+    const station = "HanBG";
+    const route = `Weg von ${source} zu ${destination}`;
+    await choose(page, source);
+    await show(page, "Vermögen");
+    await link(page, source, destination).press("Enter");
+    await expect(way(page)).toHaveAccessibleName(route);
+    await settled(page);
+    const next = onWay(page).and(
+      net(page).getByRole("button", { name: station, exact: true }),
+    );
+    await expect(next).toBeVisible();
+    const box = (await next.boundingBox())!;
+    await zoom(page, "in", {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+    });
+    const before = await places(page);
+    const pose = local
+      ? await page.evaluate(() => window.holdingsPaintedPose())
+      : undefined;
+    if (local) expect(pose).toMatchObject({ focus: "ni", way: true });
+    await next.focus();
+    await expect(next).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(station);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    await show(page, "Unmittelbar");
+    await back(page).click();
+    await expect(way(page)).toHaveAccessibleName(route);
+    await expect(title(page)).toHaveText(source);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    await expect(next).toBeVisible();
+    still(before, await places(page));
+    if (pose)
+      expect(await page.evaluate(() => window.holdingsPaintedPose())).toEqual(
+        pose,
+      );
+    await back(page).click();
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(source);
+  });
 });
 
 test("Auch das Ende des Wegs zeigt sein Netz, statt den Weg noch einmal zu öffnen", async ({
