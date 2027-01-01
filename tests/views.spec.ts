@@ -32,6 +32,8 @@ const observesHoldings = (page: Page, option: boolean | "narrow") =>
   !process.env.ATLAS_URL &&
   (option === true || (option === "narrow" && phone(page)));
 const oldenburg = "Öffentliche Leben Oldenburg";
+const helabaOwnPart =
+  "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
 
 async function open(page: Page, name: string) {
   await page.getByRole("searchbox").fill(name);
@@ -559,8 +561,6 @@ test.describe(() => {
     observeHoldings,
   }) => {
     const observed = observesHoldings(page, observeHoldings);
-    const own =
-      "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
     const panel = page.getByRole("dialog");
     const source = institutionId(atlas, "SGVHT");
     const target = institutionId(atlas, "Helaba");
@@ -568,12 +568,13 @@ test.describe(() => {
     await open(page, "Helaba");
     await show(page, "Vermögen");
     const opening = observed
-      ? await page.evaluate((id) => window.holdingsObserved(id), lineId)
+      ? await page.evaluate(() => window.holdingsPaintedPose())
       : undefined;
+    if (observed) expect(opening).toMatchObject({ focus: target, way: false });
     await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
     await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
     await expect(wayResult(page)).toContainText(
-      `${own}, das erhöht den Anteil der übrigen Eigentümer.`,
+      `${helabaOwnPart}, das erhöht den Anteil der übrigen Eigentümer.`,
     );
     await page.getByRole("button", { name: "Rechenweg" }).click();
     await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
@@ -582,7 +583,10 @@ test.describe(() => {
 
     // The missing holders keep their share of the adjusted stake in the circle.
     // The legal path still starts from the original 50% tranche.
-    if (observed) await settled(page);
+    if (opening)
+      await expect
+        .poll(() => page.evaluate(() => window.holdingsPaintedPose()))
+        .toEqual(opening);
     const sgvht = link(page, "SGVHT", "Helaba");
     if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
     else {
@@ -600,7 +604,7 @@ test.describe(() => {
     }
     await expect(wayResult(page)).toContainText("Halter nicht bekannt");
     await expect(wayResult(page)).toContainText("32,73 %");
-    await expect(wayResult(page)).toContainText(own);
+    await expect(wayResult(page)).toContainText(helabaOwnPart);
     await page.getByRole("button", { name: "Rechenweg" }).click();
     await expect(panel).toContainText(
       "32,73 % am Ziel werden für unbekannte Halter beim Verband SGVHT belassen.",
@@ -610,15 +614,17 @@ test.describe(() => {
     );
     await expect(panel).toContainText("Gesondert: rechtlicher Beteiligungsweg");
     await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
-
-    // This way passes two institutions of the same circle. One sentence is enough.
-    await page.keyboard.press("Escape");
-    await open(page, "Land Hessen");
-    await show(page, "Vermögen");
-    await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
-    await expect(wayResult(page)).toContainText(own);
-    await expect(wayResult(page)).not.toContainText("SGVHT hält");
   });
+});
+
+test("Ein Weg über zwei Kreisstationen nennt den Eigenanteil der Helaba", async ({
+  page,
+}) => {
+  await open(page, "Land Hessen");
+  await show(page, "Vermögen");
+  await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
+  await expect(wayResult(page)).toContainText(helabaOwnPart);
+  await expect(wayResult(page)).not.toContainText("SGVHT hält");
 });
 
 test("Ein Kreis ohne Eigentümer außerhalb bleibt offen und nennt den Grund", async ({

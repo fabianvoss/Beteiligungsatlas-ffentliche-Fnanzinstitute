@@ -57,18 +57,6 @@ async function fromNet(page: Page, source: string, target: string) {
   );
 }
 
-/** A legal aggregate has its own entry outside the economic lines. */
-async function lbbwAttribution(page: Page) {
-  await choose(page, "LBBW");
-  await show(page, "Vermögen");
-  await page.getByRole("button", { name: "Besondere Quoten" }).click();
-  const { panel } = parts(page);
-  await expect(panel).toContainText(
-    "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
-  );
-  await panel.getByRole("button", { name: "Beziehung und Nachweise" }).click();
-}
-
 test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehbar", async ({
   page,
 }) => {
@@ -165,11 +153,6 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
 }) => {
   await page.goto(url);
   const { panel, result, paths } = parts(page);
-  await lbbwAttribution(page);
-  const note =
-    "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu";
-  await panel.getByText("Nachweise zum Umfang der Quote").click();
-  await expect(panel).toContainText(note);
   await fromNet(page, "FIDES Gamma", "NORD/LB");
   await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
   // The Helaba and the SGVHT own shares in each other, by way of the
@@ -229,13 +212,22 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
         exact: true,
       }),
     ).toBeVisible();
-  await lbbwAttribution(page);
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await show(page, "Vermögen");
+  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  await expect(panel).toContainText(
+    "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
+  );
+  await panel.getByRole("button", { name: "Beziehung und Nachweise" }).click();
   const marker =
     "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
   await expect(panel).toContainText(marker);
   await panel.getByText("Nachweise zum Umfang der Quote").click();
   await expect(panel.getByRole("article").first()).toBeVisible();
   await expect(panel).toContainText("werden diese Anteile ihm zugerechnet");
+  await expect(panel).toContainText(
+    "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
+  );
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
   await expect(panel.getByRole("table")).toContainText("40,53 %");
   await expect(panel).toContainText(marker);

@@ -326,9 +326,24 @@ function observed(lineId?: string) {
     evidence,
   };
 }
+
+/** Use the frame that actually reached the canvas, including its way state. */
+function paintedPose() {
+  if (!last || !live || (live as unknown as { last: Frame }).last !== last.frame)
+    return undefined;
+  const { frame } = last;
+  return {
+    focus: frame.selection?.id,
+    camera: frame.camera,
+    way: Boolean(frame.selection?.way),
+  };
+}
+
 declare global {
   interface Window {
     holdingsObserved: typeof observed;
+    holdingsPaintedPose: typeof paintedPose;
   }
 }
 window.holdingsObserved = observed;
+window.holdingsPaintedPose = paintedPose;
