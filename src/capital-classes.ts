@@ -1,5 +1,6 @@
 import type { Band } from "./owner-partition.ts";
 import { add, equal, greater, reduce, whole } from "./shares.ts";
+import type { Evidence } from "./atlas.ts";
 
 type Ratio = Band["value"];
 type CapitalClass = {
@@ -7,10 +8,14 @@ type CapitalClass = {
   name: string;
   capital: { value: bigint | null };
 };
-type ClassHolding = { id: string; share: { value: Band | null } };
+type PrintedQuote = Band & { printed?: string };
+type ClassHolding = { id: string; share: { value: PrintedQuote | null } };
 type Allocation = {
   onward: readonly string[];
-  shares: { value: readonly { id: string; part: Ratio }[] | null };
+  shares: {
+    value: readonly { id: string; part: Ratio }[] | null;
+    evidence: Evidence;
+  };
 };
 type AllocationEdge = {
   id: string;
@@ -20,7 +25,7 @@ type AllocationEdge = {
 };
 
 /** Preserve every printed decimal and its rounding interval. */
-export function classPercentage(text: string): Band {
+export function classPercentage(text: string): PrintedQuote {
   const [wholePercent, decimals = ""] = text.split(".");
   const numerator = BigInt(wholePercent + decimals);
   const denominator = 100n * 10n ** BigInt(decimals.length);
@@ -32,6 +37,7 @@ export function classPercentage(text: string): Band {
     value: reduce(numerator, denominator),
     min: reduce(lower, precision),
     max: reduce(upper, precision),
+    printed: text,
   };
 }
 
@@ -122,13 +128,17 @@ export function classesOnPath(
     ?.filter(({ onward }) =>
       onward.every((id, index) => edges[start + index + 1]?.id === id),
     )
-    .sort((a, b) => b.onward.length - a.onward.length)[0]?.shares.value;
-  if (!allocation) return undefined;
-  const components = allocation.map(({ id, part }) => ({
+    .sort((a, b) => b.onward.length - a.onward.length)[0]?.shares;
+  if (!allocation?.value) return undefined;
+  const components = allocation.value.map(({ id, part }) => ({
     ...classes.find((share) => share.id === id)!,
     weight: part,
   }));
-  return { components, weighted: weightedClasses(components) };
+  return {
+    components,
+    weighted: weightedClasses(components),
+    evidence: allocation.evidence,
+  };
 }
 
 function weightedClasses(

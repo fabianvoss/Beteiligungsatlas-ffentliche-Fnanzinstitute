@@ -53,6 +53,8 @@ export type ViewStake = {
   /** The part of this interest retained because the Verband's holders are unknown (#190 opt-in). */
   unknownHolders?: Share;
   unknownHolderFactor?: Share;
+  unknownHolderClasses?: { name: string; share: Share }[];
+  openClassAllocation?: boolean;
   attributed: boolean;
   /** Named reported attribution and actual included/potentially overlapping relation IDs. */
   influenceAttributions?: {
@@ -92,6 +94,7 @@ export type NetView = {
   stakes: ViewStake[];
   /** Unknown holders of the selected Verband itself, not a self-relation. */
   unknownOwners?: Share;
+  unknownOwnerClasses?: { name: string; share: Share }[];
   /** Legal aggregate disclosed separately; never included in economic owner stakes. */
   nonDivisibleAttributed?: NonDivisibleAttributed[];
   /** Reported group context at original source/target; never economic owner rows. */
@@ -815,6 +818,8 @@ export function netViews(core: ShareCore) {
     kinds: RelationshipKind[];
     unknownHolders?: Share;
     unknownHolderFactor?: Share;
+    unknownHolderClasses?: { name: string; share: Share }[];
+    openClassAllocation?: boolean;
   };
   function merge(
     source: string,
@@ -855,6 +860,12 @@ export function netViews(core: ShareCore) {
       ...(residual[0] && {
         unknownHolders: residual[0].unknownHolders,
         unknownHolderFactor: residual[0].unknownHolderFactor,
+        ...(residual[0].unknownHolderClasses && {
+          unknownHolderClasses: residual[0].unknownHolderClasses,
+        }),
+      }),
+      ...(parts.some((p) => p.openClassAllocation) && {
+        openClassAllocation: true,
       }),
       attributed: shares.some((s) => s.attributed),
       holders: unique(paths.map((p) => p.steps.at(-1)!.source)),
@@ -917,7 +928,11 @@ export function netViews(core: ShareCore) {
               ...(s.unknownHolders && {
                 unknownHolders: s.unknownHolders,
                 unknownHolderFactor: s.unknownHolderFactor,
+                ...(s.unknownHolderClasses && {
+                  unknownHolderClasses: s.unknownHolderClasses,
+                }),
               }),
+              ...(s.openClassAllocation && { openClassAllocation: true }),
             },
           ];
         }),
@@ -999,6 +1014,9 @@ export function netViews(core: ShareCore) {
         nonDivisibleAttributed: net.nonDivisibleAttributed,
       }),
       ...(net.unknownOwners && { unknownOwners: net.unknownOwners }),
+      ...(net.unknownOwnerClasses && {
+        unknownOwnerClasses: net.unknownOwnerClasses,
+      }),
       supported: supportedBeside(id, known),
       differs:
         net.differs ||

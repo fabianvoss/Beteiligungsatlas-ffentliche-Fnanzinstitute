@@ -3,10 +3,12 @@ import {
   basisKinds,
   greater,
   reduce,
+  unsettled,
   whole,
   type Share,
 } from "./shares.ts";
 import type { Connection, ProfileData } from "./atlas.ts";
+import { classInterest } from "./capital-classes.ts";
 
 type Calculated = Extract<Share, { state: "berechnet" }>;
 /** Unrounded ratio and its uncertainty; converted to Share by the calculation. */
@@ -166,4 +168,45 @@ export function partitionEndpoint(
       return { id: r.id, share: measured.share, proven };
     }),
   });
+}
+
+/** Use the same proved-owner partition separately for every class. */
+export function partitionCapitalClasses(
+  profile: Pick<ProfileData, "capitalClasses" | "stakes" | "structure">,
+  toShare: (band: Band) => Share,
+  proven: (row: Connection) => boolean,
+) {
+  const classes = profile.capitalClasses!;
+  const holders = new Set<string>();
+  const remainders = classes.map(({ id }) => {
+    const partition = ownerPartition({
+      kind: "Verband",
+      complete: profile.structure.status === "vollständig",
+      rows: profile.stakes.rows.map((row) => {
+        const band = row.classStake?.components.find(
+          (part) => part.id === id,
+        )?.share;
+        return {
+          id: row.id,
+          proven: !!band && proven(row),
+          share: band ? toShare(band) : unsettled,
+        };
+      }),
+    });
+    if (partition.status !== "partitioned")
+      throw Error("Ungeklärte Rundung der Kapitalklasse: " + id);
+    for (const row of partition.forward) holders.add(row.id);
+    const factor = partition.terminal?.factor ?? {
+      value: zero,
+      min: zero,
+      max: zero,
+    };
+    return { id, share: { value: factor } };
+  });
+  const { components, weighted } = classInterest(classes, remainders);
+  return {
+    holders,
+    components,
+    residual: weighted?.max.numerator ? weighted : null,
+  };
 }

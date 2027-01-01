@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { netViews } from "./views.ts";
-import { partitionEndpoint } from "./owner-partition.ts";
+import {
+  partitionCapitalClasses,
+  partitionEndpoint,
+} from "./owner-partition.ts";
 import {
   classInterest,
   classPercentage,
@@ -976,6 +979,7 @@ export function loadAtlas(
   const endpointMode = options.associationEndpoints
     ? {
         partition: partitionEndpoint,
+        partitionCapitalClasses,
         cycles: options.associationEndpoints === "cycles",
         influenceCycles: options.influenceCycles,
         nonDivisibleAttributed: options.nonDivisibleAttributed,

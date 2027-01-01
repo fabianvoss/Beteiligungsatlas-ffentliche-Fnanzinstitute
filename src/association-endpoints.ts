@@ -1,7 +1,12 @@
 import type { Band } from "./owner-partition.ts";
 
 /** A Verband may be both a terminal remainder and an intermediate holder. */
-type Association = { holders: readonly string[]; residual: Band | null };
+type Association = {
+  holders: readonly string[];
+  residual: Band | null;
+  /** Class-related remainders can only be measured on each individual path. */
+  retain?: boolean;
+};
 
 /** Only finds endpoints, not their shares. The existing path solver still calculates every path. */
 export function associationOwners(
@@ -21,10 +26,8 @@ export function associationOwners(
       if (holder === id) continue;
       const next = association(holder);
       if (next) {
-        if (next.residual) {
-          last.add(holder);
-          residual.set(holder, next.residual);
-        }
+        if (next.residual || next.retain) last.add(holder);
+        if (next.residual) residual.set(holder, next.residual);
         if (next.holders.length) walked.add(holder);
         else hard.add(holder);
       } else if (ordinaryEnd(holder)) {

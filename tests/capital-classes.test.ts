@@ -149,3 +149,111 @@ test("Belegte Anteile werden pro Klasse auf höchstens 100 Prozent geprüft", ()
     /Anteile der Kapitalklasse übersteigen 100 %: I/,
   );
 });
+
+test("Vermögen rechnet belegte Klassenhalter weiter und belässt den Klassenrest beim Verband", () => {
+  const atlas = loadAtlas(
+    snapshotOf([], {
+      institution: { V: { kind: "Verband", capitalClasses: classes } },
+      relationships: [
+        member("A", "2.1", null),
+        member("B", "20.0", "25.0"),
+        {
+          id: "V-T",
+          source: "V",
+          target: "T",
+          quote: { value: 1422, evidence },
+          classAllocations: [allocation([], [["I", "1/1"]])],
+        },
+        {
+          id: "V-H",
+          source: "V",
+          target: "H",
+          quote: { value: 1983, evidence },
+        },
+      ],
+    }),
+    { associationEndpoints: "acyclic" },
+  );
+  const owners = atlas.assetsNet("T").stakes;
+  const a = owners.find((s) => s.source === "A");
+  const rest = owners.find((s) => s.source === "V");
+  assert.deepEqual(a?.known.value, {
+    numerator: 14931n,
+    denominator: 5000000n,
+  });
+  assert.deepEqual(rest?.unknownHolders?.value, {
+    numerator: 553869n,
+    denominator: 5000000n,
+  });
+  assert.deepEqual(rest?.unknownHolderFactor?.value, {
+    numerator: 779n,
+    denominator: 1000n,
+  });
+  const unknown = atlas.assetsNet("H").stakes.filter((s) => s.target === "H");
+  assert.deepEqual(
+    unknown.map((s) => s.source),
+    ["V"],
+  );
+  assert.equal(unknown[0].total.state, "offen");
+  assert.equal(unknown[0].unknownHolders, undefined);
+  assert.equal(atlas.capitalShare("V", "H").direct.bp, 1983);
+  assert.ok(!atlas.assetsNet("A").stakes.some((s) => s.target === "H"));
+});
+
+test("Klassenspezifische Reste zählen je belegtem Weg, ein dritter Weg bleibt offen", () => {
+  const atlas = loadAtlas(
+    snapshotOf(
+      [
+        ["I", "T", "2/4"],
+        ["II", "T", "1/4"],
+        ["U", "T", "1/4"],
+      ],
+      {
+        institution: {
+          V: { kind: "Verband", capitalClasses: classes },
+          I: { kind: "Verband" },
+          II: { kind: "Verband" },
+          U: { kind: "Verband" },
+        },
+        relationships: [
+          member("A", "20.0", "40.0"),
+          {
+            id: "V-I",
+            source: "V",
+            target: "I",
+            quote: { value: 2000, evidence },
+            classAllocations: [allocation(["I-T"], [["I", "1/1"]])],
+          },
+          {
+            id: "V-II",
+            source: "V",
+            target: "II",
+            quote: { value: 3000, evidence },
+            classAllocations: [allocation(["II-T"], [["II", "1/1"]])],
+          },
+          {
+            id: "V-U",
+            source: "V",
+            target: "U",
+            quote: { value: 1000, evidence },
+          },
+        ],
+      },
+    ),
+    { associationEndpoints: "acyclic" },
+  );
+  const owners = atlas.assetsNet("T").stakes;
+  const a = owners.find((s) => s.source === "A");
+  const rest = owners.find((s) => s.source === "V");
+  assert.equal(a?.total.state, "offen");
+  assert.deepEqual(a?.known.value, { numerator: 1n, denominator: 20n });
+  assert.equal(rest?.total.state, "offen");
+  assert.deepEqual(rest?.unknownHolders?.value, {
+    numerator: 1n,
+    denominator: 8n,
+  });
+  assert.equal(rest?.unknownHolderFactor, undefined);
+  const held = atlas.assetsNet("A").stakes.find((s) => s.target === "T");
+  assert.equal(held?.total.state, "offen");
+  assert.deepEqual(held?.known.value, { numerator: 1n, denominator: 20n });
+});
