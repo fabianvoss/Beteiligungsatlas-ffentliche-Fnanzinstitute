@@ -12,7 +12,7 @@ export type Camera = Point & { k: number };
 
 /** What the picture shows. */
 export type Shown = {
-  /** All recorded lines that no filter hides. */
+  /** All recorded lines. */
   recorded: Line[];
   focus?: string;
   /** The lines between the focus and its neighbors in the view shown. */

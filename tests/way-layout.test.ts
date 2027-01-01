@@ -404,8 +404,8 @@ function allWays() {
   const ways = new Map<string, { steps: WayStep[]; target: string }>();
   for (const { id } of atlas.graph.institutions)
     for (const [view, net] of Object.entries({
-      Einfluss: atlas.influenceNet(id, []),
-      Vermögen: atlas.assetsNet(id, []),
+      Einfluss: atlas.influenceNet(id),
+      Vermögen: atlas.assetsNet(id),
     }))
       for (const { source, target, steps } of net.stakes)
         ways.set(`${view} ${id}: ${source} → ${target}`, { steps, target });
@@ -556,7 +556,7 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
 
 test("Der NRW-Weg vom Kreis Paderborn zur Helaba lässt Platz für jeden Anteil", () => {
   const way = atlas
-    .assetsNet("kreis-paderborn", [])
+    .assetsNet("kreis-paderborn")
     .stakes.find(({ target }) => target === "helaba");
   assert.ok(way);
   const steps = way.steps.map((step) => ({
@@ -574,7 +574,7 @@ test("Der NRW-Weg vom Kreis Paderborn zur Helaba lässt Platz für jeden Anteil"
 
 test("Der NRW-Weg von Bad Oeynhausen zur Helaba lässt am Handy Platz für jeden Anteil", () => {
   const way = atlas
-    .assetsNet("stadt-bad-oeynhausen", [])
+    .assetsNet("stadt-bad-oeynhausen")
     .stakes.find(({ target }) => target === "helaba");
   assert.ok(way);
   const steps = way.steps.map((step) => ({
@@ -592,7 +592,7 @@ test("Der NRW-Weg von Bad Oeynhausen zur Helaba lässt am Handy Platz für jeden
 
 test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat keine Kreuzung", () => {
   const way = atlas
-    .assetsNet("sparkasse-saarbruecken", [])
+    .assetsNet("sparkasse-saarbruecken")
     .stakes.find(({ target }) => target === "buergschaftsbank-saarland");
   assert.ok(way);
   const steps = way.steps.map((step) => ({

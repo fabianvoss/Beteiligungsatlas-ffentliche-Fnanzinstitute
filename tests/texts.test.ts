@@ -75,7 +75,7 @@ function* nets(screen: Screen) {
   const around = new Nets(atlas.graph, measure);
   const steps = stepLines(
     atlas
-      .assetsNet("kreis-paderborn", [])
+      .assetsNet("kreis-paderborn")
       .stakes.find(({ target }) => target === "helaba")!.steps,
   );
   const mid = { x: screen.width / 2, y: screen.height / 2 };

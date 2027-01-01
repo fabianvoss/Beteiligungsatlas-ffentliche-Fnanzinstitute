@@ -203,7 +203,7 @@ export const hasOwn = ({ share }: OwnPart) =>
 /**
  * The same answer again without working it out twice. Only for use within one
  * calculation, never at the top of a module: The answers depend on its snapshot,
- * its hidden kinds and its ends, and are to go with them.
+ * its ends, and are to go with them.
  */
 export function remember<T>(find: (id: string) => T) {
   const known = new Map<string, T>();
@@ -245,8 +245,6 @@ export function capitalShares(
     | "stakes"
     | "collective"
   >,
-  /** Kinds of relationships that do not count. */
-  hidden: string[] = [],
   /** Institutions whose own holders do not count. */
   ends: Set<string> = new Set(),
 ) {
@@ -479,8 +477,8 @@ export function capitalShares(
     );
   }
   function holdings(id: string) {
-    const { basis, rows } = profile(id).stakes;
-    return ends.has(id) || hidden.includes(basisKinds[basis]) ? [] : rows;
+    const { rows } = profile(id).stakes;
+    return ends.has(id) ? [] : rows;
   }
   function chains(
     source: string,
@@ -566,9 +564,7 @@ export function capitalShares(
     (incoming.get(id) ?? []).map((r) => r.source);
   /** From where proven relationships of any kind lead to an institution. */
   const leadingTo = remember((id): ReadonlySet<string> => reach(id, previous));
-  const trustees = hidden.includes("Treuhand")
-    ? []
-    : proven.filter((r) => r.kinds.includes("Treuhand"));
+  const trustees = proven.filter((r) => r.kinds.includes("Treuhand"));
   /** Trustees whose own stake lies on a proven way from source to target, right after the Treuhand. */
   function trusteesBetween(source: string, target: string) {
     const leading = leadingTo(target);
@@ -1019,7 +1015,7 @@ export function capitalShares(
    */
   function capitalNet(id: string) {
     const { last, between } = owners(id);
-    const upwards = capitalShares(connections, profile, hidden, last);
+    const upwards = capitalShares(connections, profile, last);
     const reached = holdingsInNet(id);
     const skipped = { above: [...between], below: reached.filter(isLink) };
     const isIndirect = ({ paths }: ReturnType<typeof calculate>) =>
@@ -1095,9 +1091,7 @@ export function capitalShares(
     calculate,
     capitalNet,
     wholeShare: wholly,
-    sponsorships: connections.filter((r) =>
-      r.kinds.some((k) => k === "Trägerschaft" && !hidden.includes(k)),
-    ),
+    sponsorships: connections.filter((r) => r.kinds.includes("Trägerschaft")),
     /** One step from a holder to its target. */
     step(r: Connection) {
       const reason = openReason(r, false);

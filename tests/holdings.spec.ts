@@ -7,7 +7,6 @@ import {
   settled,
   show,
   sightButton,
-  toggleFilters,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -1108,7 +1107,7 @@ test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bis zur
   await expect(figure(city, bank)).toHaveText("40,00 %");
 });
 
-test("Ausgefilterte Beziehungsarten zählen für mittelbare Beteiligungen nicht mit", async ({
+test("Beziehungsarten zählen vollständig für mittelbare Beteiligungen", async ({
   page,
 }) => {
   await page.goto(url);
@@ -1117,16 +1116,7 @@ test("Ausgefilterte Beziehungsarten zählen für mittelbare Beteiligungen nicht 
   await show(page, "Vermögen");
   const share = figure("Landkreis Lüneburg", "Sparkasse Lüneburg");
   await expect(share).toBeVisible();
-  await toggleFilters(page);
-  const kind = (name: string) =>
-    page.getByRole("checkbox", { name, exact: true });
-  await kind("Kapitalbeteiligung").uncheck();
-  await expect(share).toBeVisible();
-  // Without the way to the Sparkasse nobody stands between any more.
-  await kind("Trägerschaft").uncheck();
-  await expect(share).toHaveCount(0);
-  await expect(toggle).toHaveCount(0);
-  await kind("Trägerschaft").check();
+  await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(share).toHaveText("60,00 %");
 });

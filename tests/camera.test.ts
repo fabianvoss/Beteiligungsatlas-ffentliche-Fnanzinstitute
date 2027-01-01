@@ -337,7 +337,7 @@ test("Eine geschlossene Auswahl findet niemand durch Zoomen wieder", () => {
 
 test("Ein Weg steht beim Herauszoomen zuerst ganz in der Mitte", () => {
   const focus = "kreis-paderborn";
-  const { stakes } = atlas.assetsNet(focus, []);
+  const { stakes } = atlas.assetsNet(focus);
   const { steps } = stakes.find(({ target }) => target === "helaba")!;
   const t = today(phone, focus, stepLines(steps));
   const drive = new Drive(t);

@@ -1,11 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import {
-  calculation,
-  settled,
-  show,
-  sightButton,
-  toggleFilters,
-} from "./controls.ts";
+import { calculation, settled, show, sightButton } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import {
   combinedStake,
@@ -498,7 +492,7 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   await expect(panel.locator(".open-step")).toContainText("Offene Stelle");
 });
 
-test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter", async ({
+test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis und Kreis", async ({
   page,
 }) => {
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
@@ -569,13 +563,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await choose(page, "Stadt");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
-  await toggleFilters(page);
-  await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
-  await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
-  await expect(toggle).toHaveAccessibleDescription(
-    `Ohne Firma. Ohne Mitgliedschaften gerechnet. ${hint}`,
-  );
-  // These totals rest on capital alone, so the filter changes nothing here.
+  await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
   await choose(page, "Fonds");
   await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
 });

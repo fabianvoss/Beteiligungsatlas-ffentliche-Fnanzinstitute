@@ -4,7 +4,7 @@ import { atlas, sightNames, sightNotes, type Sight } from "./model.ts";
 import { Skip } from "./skip.tsx";
 import { brief } from "./share-view.tsx";
 import type { RelationshipKind } from "./atlas.ts";
-import { basisKinds, unsettled } from "./shares.ts";
+import { unsettled } from "./shares.ts";
 import type { NetView, ViewStake, WayStep } from "./views.ts";
 
 /** The two views beside the direct net. */
@@ -91,19 +91,6 @@ function supportOf({
   };
 }
 
-const plural: Record<string, string> = {
-  Kapitalbeteiligung: "Kapitalbeteiligungen",
-  Mitgliedschaft: "Mitgliedschaften",
-  Trägerschaft: "Trägerschaften",
-};
-const kindsOf = ({ stakes }: NetView) =>
-  new Set(
-    stakes
-      .flatMap((s) => s.steps)
-      .filter((s) => s.share)
-      .map((s) => basisKinds[atlas.profile(s.to).stakes.basis]),
-  );
-
 /** Two names appear together only where they fit into one line on a phone. */
 function without(names: string[]) {
   const all = listing.format(names);
@@ -113,38 +100,19 @@ function without(names: string[]) {
     : `Ohne ${all}.`;
 }
 
-const calculate = (sight: Calculated, id: string, hidden: string[]) =>
-  sight === "influence"
-    ? atlas.influenceNet(id, hidden)
-    : atlas.assetsNet(id, hidden);
-
 type SightNet = {
   net: TotalNet;
   /** What the figures mean and, if anyone, who is left out. */
   notes: string[];
 };
-function sightNet(
-  sight: Calculated,
-  id: string,
-  hidden: string[],
-  view: NetView,
-): SightNet {
+function sightNet(sight: Calculated, view: NetView): SightNet {
   const { stakes, skipped, supported } = view;
   const between = [...skipped.above, ...skipped.below];
-  /** The hidden kinds that this net would rest on as well. */
-  const missing = hidden.length
-    ? [...kindsOf(calculate(sight, id, []))]
-        .filter((kind) => hidden.includes(kind))
-        .map((kind) => plural[kind])
-    : [];
   const lines = [
     ...stakes.map((s) => lineOf(sight, s)),
     ...supported.map(supportOf),
   ];
-  const left = [
-    ...(between.length ? [without(between.map(short))] : []),
-    ...(missing.length ? [`Ohne ${listing.format(missing)} gerechnet.`] : []),
-  ].join(" ");
+  const left = between.length ? without(between.map(short)) : "";
   return {
     notes: [...(left ? [left] : []), sightNotes[sight]],
     net: {
@@ -156,14 +124,13 @@ function sightNet(
 /** Both views of the focused institution, unless neither shows anything indirect. */
 export function sightNets(
   id: string,
-  hidden: string[],
 ): Record<Calculated, SightNet> | undefined {
-  const influence = calculate("influence", id, hidden);
-  const assets = calculate("assets", id, hidden);
+  const influence = atlas.influenceNet(id);
+  const assets = atlas.assetsNet(id);
   if (!influence.differs && !assets.differs) return undefined;
   return {
-    influence: sightNet("influence", id, hidden, influence),
-    assets: sightNet("assets", id, hidden, assets),
+    influence: sightNet("influence", influence),
+    assets: sightNet("assets", assets),
   };
 }
 

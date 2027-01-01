@@ -7,7 +7,6 @@ import {
   phone,
   settled,
   show,
-  toggleFilters,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -329,18 +328,37 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
   }
 });
 
-test("Der Filter behält seinen Namen, wenn eine Art abgewählt ist", async ({
+test("Kopfzeile und Hilfe zeigen die Beziehungsarten ohne Filter", async ({
   page,
-}) => {
+}, { project }) => {
   await page.goto(atlas);
-  const filter = page.locator(".relationship-filters summary");
-  await toggleFilters(page);
-  await page.getByRole("checkbox").first().uncheck();
-  for (const width of [393, 900, 1264]) {
-    await page.setViewportSize({ width, height: 663 });
-    await expect(filter).toHaveAccessibleName(
-      /^Beziehungen filtern, \d+ von \d+ Arten$/,
+  const native = page.viewportSize()!;
+  const sizes =
+    project.name === "Desktop"
+      ? [393, 820, 1264].map((width) => ({ width, height: 663 }))
+      : [native];
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
+    const helpButton = page.getByRole("button", { name: "Hilfe", exact: true });
+    if (project.use.hasTouch) await helpButton.tap();
+    else await helpButton.click();
+    const help = page.getByRole("dialog");
+    await expect(help).not.toContainText("Beziehungen filtern");
+    await expect(help).toContainText(
+      "Die Pfeilfarben kennzeichnen die Beziehungsarten",
     );
+    for (const kind of [
+      "Trägerschaft",
+      "Mitgliedschaft",
+      "Zentralbankfunktion",
+      "Organisatorische Zuordnung",
+      "Treuhand",
+      "Komplementärstellung",
+      "Kapitalbeteiligung",
+    ])
+      await expect(help.getByText(kind, { exact: true })).toBeVisible();
+    await help.getByRole("button", { name: "Schließen" }).click();
   }
 });
 

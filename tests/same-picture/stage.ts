@@ -244,14 +244,14 @@ export class Stage {
   /* What the page shows */
 
   /** The whole sky with nothing chosen. */
-  sky(hidden: string[] = []): Shown {
-    return { recorded: this.lines(hidden), own: [] };
+  sky(): Shown {
+    return { recorded: this.recorded, own: [] };
   }
   /** The net around an institution, if it has one in this view. */
-  net(id: string, view: View, hidden: string[] = []): Shown | undefined {
+  net(id: string, view: View): Shown | undefined {
     const { calculatedLines, sightNets, touches } = this.side;
-    const recorded = this.lines(hidden);
-    const sight = view === "direct" ? undefined : sightNets(id, hidden)?.[view];
+    const recorded = this.recorded;
+    const sight = view === "direct" ? undefined : sightNets(id)?.[view];
     if (view !== "direct" && !sight) return;
     return {
       recorded,
@@ -264,11 +264,11 @@ export class Stage {
     };
   }
   /** The longest way that opens from this net. */
-  way(id: string, view: View, hidden: string[] = []): Shown | undefined {
+  way(id: string, view: View): Shown | undefined {
     if (view === "direct") return;
-    const net = this.net(id, view, hidden);
+    const net = this.net(id, view);
     const route = this.side
-      .sightNets(id, hidden)
+      .sightNets(id)
       ?.[view].net.lines.filter((line) => line.steps)
       .sort((a, b) => b.steps!.length - a.steps!.length)[0];
     const steps = route?.steps;
@@ -281,16 +281,7 @@ export class Stage {
       way: { lines, foot: covered, destination: wayDestination(route, id) },
     };
   }
-  private filtered = new Map<string, Shown["recorded"]>();
-  /** The map notices by the list itself whether a filter changed. */
-  private lines(hidden: string[]) {
-    const key = hidden.join();
-    const lines =
-      this.filtered.get(key) ??
-      this.recorded.filter((line) => !hidden.includes(line.kind));
-    this.filtered.set(key, lines);
-    return lines;
-  }
+
   /** Shows this as the page does, and remembers it as what is chosen. */
   show(shown: Shown, aim: Aim) {
     this.focus = shown.focus;

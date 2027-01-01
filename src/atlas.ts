@@ -850,11 +850,6 @@ export function loadAtlas(input: unknown) {
   const { capitalShare, capitalChains, capitalNet, entrusted, core } =
     capitalShares(connections, profile);
   const views = netViews(core);
-  /** Relationships of a hidden kind do not count either. */
-  const viewsWithout = (hidden: string[]) =>
-    hidden.length
-      ? netViews(capitalShares(connections, profile, hidden).core)
-      : views;
   return {
     asOf,
     updated,
@@ -870,15 +865,9 @@ export function loadAtlas(input: unknown) {
     capitalShare,
     capitalChains,
     entrusted,
-    influenceNet: (id: string, hidden: string[] = []) =>
-      viewsWithout(hidden).influenceNet(id),
-    assetsNet: (id: string, hidden: string[] = []) =>
-      viewsWithout(hidden).assetsNet(id),
-    /** Relationships of a hidden kind do not count either. */
-    capitalNet: (id: string, hidden: string[] = []) =>
-      hidden.length
-        ? capitalShares(connections, profile, hidden).capitalNet(id)
-        : capitalNet(id),
+    influenceNet: views.influenceNet,
+    assetsNet: views.assetsNet,
+    capitalNet,
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;

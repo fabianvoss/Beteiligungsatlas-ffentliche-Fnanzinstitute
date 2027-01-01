@@ -47,17 +47,14 @@ const covered = (result: HTMLElement | null | undefined, map: HTMLElement) => {
 
 export function Network({
   full,
-  graph,
   navigation,
   holdings,
   way,
   result,
   select,
 }: {
-  /** The whole net. The sky shows it, whatever a filter hides. */
+  /** The whole net, unchanged in every view. */
   full: Graph;
-  /** The same without what a filter hides. */
-  graph: Graph;
   navigation: Navigation;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
@@ -80,7 +77,7 @@ export function Network({
     () => new Map(full.institutions.map((n) => [n.id, n])),
     [full],
   );
-  const recorded = useMemo(() => recordedLines(graph), [graph]);
+  const recorded = useMemo(() => recordedLines(full), [full]);
   const own = useMemo(
     () =>
       focus

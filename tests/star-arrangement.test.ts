@@ -96,8 +96,8 @@ for (const s of screens)
     for (const { id } of graph.institutions)
       for (const own of [
         lines,
-        viewLines(atlas.influenceNet(id, [])),
-        viewLines(atlas.assetsNet(id, [])),
+        viewLines(atlas.influenceNet(id)),
+        viewLines(atlas.assetsNet(id)),
       ]) {
         const list = withRows(membersOf(graph, id, own), id, own),
           a = check(list, s, measured);
@@ -203,7 +203,7 @@ test("In der dichtesten Handyansicht bleiben auch die großen Gruppen aufgefäch
 
 test("In VBG Vermögen bleiben die Gruppenzahlen auch auf engem Mobilraum zugeordnet", () => {
   const id = "vbg";
-  const own = viewLines(atlas.assetsNet(id, [])).filter(
+  const own = viewLines(atlas.assetsNet(id)).filter(
     (line) => line.source === id || line.target === id,
   );
   const list = withRows(membersOf(atlas.graph, id, own), id, own);

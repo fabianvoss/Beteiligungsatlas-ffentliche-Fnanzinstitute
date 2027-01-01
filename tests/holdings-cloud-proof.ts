@@ -19,7 +19,7 @@ export async function proveHoldingsCloud(
 ) {
   const opening = await page.evaluate(() => window.holdingsObserved());
   expect(opening.focus).toBe(id);
-  const wanted = calculatedLines(sightNets(id, [])!.assets.net);
+  const wanted = calculatedLines(sightNets(id)!.assets.net);
   const memberIds = [
     ...new Set(wanted.flatMap((l) => [l.source, l.target])),
   ].sort();

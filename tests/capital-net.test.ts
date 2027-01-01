@@ -531,13 +531,11 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
       },
     ),
   );
-  const supported = (id: string, hidden?: string[]) =>
-    assetsNet(id, hidden).supported.map((s) => s.id);
+  const supported = (id: string) => assetsNet(id).supported.map((s) => s.id);
   assert.deepEqual(supported("Anstalt"), [
     "Träger-Anstalt",
     "Anstalt-Einrichtung",
   ]);
-  assert.deepEqual(supported("Anstalt", ["Trägerschaft"]), []);
   // Behind another institution they would add nothing to its share.
   assert.deepEqual(supported("Ziel"), []);
   // Whoever has a share stands there with it, and nobody stands there twice.
