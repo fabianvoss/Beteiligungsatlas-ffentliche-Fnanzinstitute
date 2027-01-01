@@ -3192,6 +3192,18 @@
             "location": "Anhang · Liste des Anteilsbesitzes · PDF-S. 101",
             "extract": "Deutsche Factoring Bank GmbH & Co. KG, Bremen […] 12,00",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen. The limited partners of Deutsche Factoring Bank and the shareholders of Deutsche Factoring GmbH are:",
+            "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · Management report 2025 · General information about the Bank",
+            "extract": "BSK 1818 AG (formerly: “Landesbank Berlin AG”), which has its registered office in Berlin and holds 12.0%",
+            "asOf": "2025-12-31"
           }
         ]
       }
