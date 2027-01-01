@@ -311,8 +311,12 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
     const name = chosen.getByRole("heading");
     // One line, not broken into letters or words.
     expect((await name.boundingBox())!.height, `${width}`).toBeLessThan(30);
-    // Who is left out and what the figures mean.
-    await expect(page.locator(".holdings p")).toContainText(/^Ohne /);
+    // The control for the note fits below the map itself.
+    const context = page.getByRole("button", {
+      name: "Besondere Quoten",
+      exact: true,
+    });
+    await expect(context).toBeVisible();
     const note = (await page.locator(".holdings p").boundingBox())!;
     const picture = (await net.boundingBox())!;
     expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height);
@@ -325,6 +329,13 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
       expect(box.y).toBeGreaterThanOrEqual(note.y + note.height);
       expect(box.y + box.height).toBeLessThanOrEqual(600);
     }
+    await context.click();
+    const panel = page.getByRole("dialog");
+    await expect(panel.getByText(/^Ohne /)).toBeVisible();
+    await expect(
+      panel.getByText("Rechnerischer Anteil, kein Anspruch auf Auszahlung."),
+    ).toBeVisible();
+    await panel.getByRole("button", { name: "Schließen" }).click();
   }
 });
 
