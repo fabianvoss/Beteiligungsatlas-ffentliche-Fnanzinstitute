@@ -296,7 +296,7 @@
         ]
       },
       "function": {
-        "value": "Trägerin der Berliner Sparkasse, Girozentrale und Sparkassenverband Berlin in einem Rechtsträger",
+        "value": "Trägerin der Berliner Sparkasse und Girozentrale; zugleich eigener Sparkassenverband Berlin in einem Rechtsträger",
         "evidence": [
           {
             "source": "bsk-satzung",
@@ -726,16 +726,16 @@
         ]
       },
       "function": {
-        "value": "Regionalverband für Rheinland-Pfalz, Mitglieder sind die öffentlich-rechtlichen Sparkassen und ihre Träger",
+        "value": "Verband der öffentlich-rechtlichen Sparkassen und ihrer Träger in Rheinland-Pfalz",
         "evidence": [
           {
             "source": "svrp-satzung",
-            "location": "§ 2 Abs. 2",
+            "location": "PDF-S. 1 · § 2 Abs. 2",
             "extract": "Das Verbandsgebiet umfasst das Land Rheinland-Pfalz."
           },
           {
             "source": "svrp-satzung",
-            "location": "§ 3 Abs. 1",
+            "location": "PDF-S. 1 · § 3 Abs. 1",
             "extract": "Mitglieder des Verbandes sind kraft Gesetzes die öffentlich-rechtlichen Sparkassen, die in Rheinland-Pfalz ihren Sitz haben, und deren Träger."
           }
         ]
@@ -787,17 +787,22 @@
         ]
       },
       "function": {
-        "value": "Regionalverband für Schleswig-Holstein, gemeinsame Angelegenheiten seiner Mitgliedssparkassen und Prüfungen",
+        "value": "Regionalverband: vertritt und prüft Mitgliedssparkassen in Schleswig-Holstein",
         "evidence": [
           {
             "source": "sgvsh-satzung",
-            "location": "§ 2 Abs. 2",
+            "location": "PDF-S. 3 · § 2 Abs. 2",
             "extract": "Das Verbandsgebiet umfasst das Land Schleswig-Holstein."
           },
           {
             "source": "sgvsh-satzung",
-            "location": "§ 6",
+            "location": "PDF-S. 4 · § 6 Nr. 1",
             "extract": "die Vertretung der gemeinsamen Angelegenheiten der Sparkassen"
+          },
+          {
+            "source": "sgvsh-satzung",
+            "location": "PDF-S. 4 · § 6 Nr. 9",
+            "extract": "die Prüfung der Mitgliedssparkassen"
           }
         ]
       },

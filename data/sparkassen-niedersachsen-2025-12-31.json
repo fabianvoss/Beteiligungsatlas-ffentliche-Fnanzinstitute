@@ -1161,6 +1161,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-bremerhaven-stiftung-gesetz-2014",
+      "title": "Gesetz zur Errichtung der Sparkassenstiftung Bremerhaven vom 08.04.2003 (Brem.GBl. 2003, S. 168), zuletzt geändert durch Art. 2 des Gesetzes vom 22.07.2014 (Brem.GBl. S. 375), Fassung ab 05.08.2014",
+      "publisher": "Freie Hansestadt Bremen",
+      "url": "https://www.transparenz.bremen.de/metainformationen/gesetz-zur-errichtung-der-sparkassenstiftung-bremerhaven-vom-8-april-2003-69849?template=20_gp_ifg_meta_detail_d",
+      "version": "2014-08-05",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2014-08-05",
+      "to": null
     }
   ],
   "institutions": [
@@ -5868,7 +5879,27 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Dient der Sparkassenversorgung und dem Gemeinwohl in Bremerhaven; Mitglied im Sparkassenzweckverband Weser-Elbe-Sparkasse",
+        "evidence": [
+          {
+            "source": "funktion-bremerhaven-stiftung-gesetz-2014",
+            "location": "§ 1 · Aufgabe",
+            "extract": "Die Stiftung strebt als Mitglied des Sparkassenzweckverbands Weser-Elbe-Sparkasse die Sicherstellung der sparkassenmäßigen Versorgung der Bürger der Stadt Bremerhaven durch die Weser-Elbe-Sparkasse an."
+          },
+          {
+            "source": "funktion-bremerhaven-stiftung-gesetz-2014",
+            "location": "§ 3 Abs. 1 · Stiftungszweck",
+            "extract": "Die Stiftung dient dem Gemeinwohl der Bürgerinnen und Bürger der Stadt Bremerhaven durch Förderung und Pflege von Einrichtungen und Maßnahmen in Kunst und Kultur, der Jugend, der Erziehung und des Sports sowie der Aus- und Weiterbildung, im Sozialen für die Gesundheit und Pflege der Alten, der Gestaltung des Wohn- und Lebensraumes sowie der Förderung des Naturschutzes."
+          },
+          {
+            "source": "weser-elbe-geschaeftsbericht-2025",
+            "location": "PDF-S. 4 · Grundlagen der Geschäftstätigkeit der Sparkasse",
+            "extract": "Träger der Weser-Elbe Sparkasse ist der Sparkassenzweckverband Weser-Elbe Sparkasse. An diesem Träger halten die Sparkassenstiftung Bremerhaven und der Landkreis Cuxhaven jeweils 50 % der Anteile."
+          }
+        ]
+      }
     },
     {
       "id": "braunschweigische-landessparkasse",

@@ -290,6 +290,28 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-hh-hrb-133845-ad",
+      "title": "AG Hamburg HRB 133845, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:07",
+      "publisher": "Amtsgericht Hamburg, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-wfb-jahresbericht-2025",
+      "title": "Das Jahr 2025 – Ein Rückblick der WFB Wirtschaftsförderung Bremen GmbH",
+      "publisher": "WFB Wirtschaftsförderung Bremen GmbH",
+      "url": "https://www.wfb-bremen.de/sixcms/media.php/49/WFB-Jahresbericht-25_digital.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -400,7 +422,22 @@
           }
         ]
       },
-      "aliases": ["Haspa Finanzholding", "Hamburger Sparkasse Finanzholding"]
+      "aliases": ["Haspa Finanzholding", "Hamburger Sparkasse Finanzholding"],
+      "function": {
+        "value": "Hält die Hamburger Sparkasse AG und erfüllt den satzungsmäßigen Sparkassenauftrag",
+        "evidence": [
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 3 · Kurzporträt",
+            "extract": "Die HASPA Finanzholding, eine juristische Person alten hamburgischen Rechts, hält 100 Prozent der Anteile an der Hamburger Sparkasse AG."
+          },
+          {
+            "source": "haspa-gb-2025",
+            "location": "PDF-S. 3 · Kurzporträt",
+            "extract": "Die HASPA Finanzholding ist durch ihre Satzung zur Wahrnehmung des Sparkassenauftrags verpflichtet."
+          }
+        ]
+      }
     },
     {
       "id": "sparkasse-bremen",
@@ -507,6 +544,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Muttergesellschaft der Sparkasse Bremen AG; erstellt den Konzernabschluss",
+        "evidence": [
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Konzernzugehörigkeit",
+            "extract": "Die Sparkasse Bremen AG, Bremen, ist zu 100 % ein Tochterunternehmen der Finanzholding der Sparkasse in Bremen, Bremen."
+          },
+          {
+            "source": "sb-gb-2025",
+            "location": "PDF-S. 57 · Konzernzugehörigkeit",
+            "extract": "Die Finanzholding der Sparkasse in Bremen, Bremen, stellt einen Konzernabschluss auf, in den Die Sparkasse Bremen AG, Bremen, einbezogen wird."
+          }
+        ]
       }
     },
     {
@@ -607,6 +659,16 @@
             "source": "wfb-anteilsbesitz-2026",
             "location": "PDF-S. 1 · Schaubild",
             "extract": "K: 102.250 T€"
+          }
+        ]
+      },
+      "function": {
+        "value": "Wirtschaftsförderung, Flächenmanagement, Standortmarketing und Tourismus für Bremen",
+        "evidence": [
+          {
+            "source": "funktion-wfb-jahresbericht-2025",
+            "location": "PDF-S. 8 · Wer wir sind",
+            "extract": "In zwei Geschäftsbereichen bündeln wir eine Vielzahl an Aufgaben: von klassischer Wirtschaftsförderung über Flächen- und Immobilienmanagement bis hin zu Marketing und Tourismus."
           }
         ]
       }
@@ -892,6 +954,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Erwirbt und verwaltet Beteiligungen zur Unterstützung ihrer Sparkassen im Bankgeschäft",
+        "evidence": [
+          {
+            "source": "funktion-hh-hrb-133845-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "(1) Gegenstand der Gesellschaft ist der Erwerb und die Verwaltung von Beteiligungen, Unternehmen und Unternehmensteilen, die ihren Sitz im Inland oder im europäischen Ausland haben und die geeignet erscheinen, die Gesellschafter in ihrer bankmäßigen Geschäftstätigkeit zu unterstützen. Hierzu zählen insbesondere Institute, Versicherungs- und Finanzunternehmen sowie Unternehmen, die bankbezogene Hilfsdienste erbringen. (2) Zu dem Gegenstand gehört auch die Gründung von Unternehmen der in Absatz 1 bezeichneten Art. Die Gesellschaft darf auch Beteiligungen, Unternehmen und Unternehmensteile veräußern."
+          }
+        ]
       }
     },
     {
@@ -917,6 +989,21 @@
             "location": "PDF-S. 56 · Anteilsbesitz",
             "extract": "neue leben Holding AG, Hamburg 7,8",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Muttergesellschaft der neue leben Lebens- und Unfallversicherung",
+        "evidence": [
+          {
+            "source": "funktion-neue-leben-leben-gb-2025",
+            "location": "S. 2 (PDF-S. 4) · Unternehmenspolitischer Hintergrund",
+            "extract": "Die neue leben Lebensversicherung AG mit Sitz in Hamburg ist eine 100%ige Tochtergesellschaft der neue leben Holding AG."
+          },
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 2 (PDF-S. 4) · Unternehmenspolitischer Hintergrund",
+            "extract": "Die neue leben Unfallversicherung AG ist eine 100%ige Tochtergesellschaft der neue leben Holding AG."
           }
         ]
       }
@@ -997,6 +1084,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bestandsverwaltung betrieblicher Altersversorgung ohne Neugeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-nl-pk-gb-2025",
+            "location": "S. 20 (PDF-S. 22) · Entwicklung der neue leben Pensionskasse AG",
+            "extract": "Deshalb hat die neue leben Pensionskasse AG das Neugeschäft zum 1.1.2024 eingestellt. Alle bestehenden Versicherungsverträge bleiben von der Einstellung des Neugeschäfts unberührt. Die neue leben Pensionskasse wird die zugesagten Leistungen unverändert erfüllen."
+          }
+        ]
       }
     },
     {
@@ -1057,6 +1154,16 @@
             "extract": "Die Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) mit Sitz in Bremen"
           }
         ]
+      },
+      "function": {
+        "value": "Kompetenzzentrum für Factoring und Forderungsmanagement der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · General information about the Bank",
+            "extract": "Deutsche Factoring Bank GmbH & Co. KG (Deutsche Factoring Bank) has its registered office in Bremen and is the competence centre for factoring and receivables management of the Savings Banks Finance Group."
+          }
+        ]
       }
     },
     {
@@ -1115,6 +1222,21 @@
             "location": "PDF-S. 10 · Bilanz · Gezeichnetes Kapital",
             "extract": "Gezeichnetes Kapital",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stilles Beteiligungskapital für kleine und mittlere Unternehmen in Norddeutschland",
+        "evidence": [
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "S. 2 (PDF-S. 3) · Geschäftsmodell",
+            "extract": "Die MBG Mittelständische Beteiligungsgesellschaft Hamburg mbH ist eine Beteiligungsgesellschaft, die für kleine und mittlere Unternehmen Kapital über stille Beteiligungen zur Verfügung stellt."
+          },
+          {
+            "source": "mbg-hamburg-gb-2025",
+            "location": "S. 2 (PDF-S. 3) · Geschäftsmodell",
+            "extract": "die in Norddeutschland, insbesondere in Hamburg, ihren Firmen- oder Betriebssitz haben oder für Hamburg von wirtschaftlicher Bedeutung sind."
           }
         ]
       }
@@ -1249,6 +1371,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer mit eigenem Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pv-gb-2025",
+            "location": "PDF-S. 12",
+            "extract": "Die Geschäftstätigkeit der Provinzial Versicherung AG erstreckt sich auf das selbst abgeschlossene sowie das in Rückdeckung übernommene Schaden- und Unfallversicherungsgeschäft."
+          }
+        ]
       }
     },
     {
@@ -1313,6 +1445,16 @@
             "location": "PDF-S. 61",
             "extract": "Das gezeichnete Kapital in Höhe von unverändert 288.288.288 Euro ist wie im Vorjahr eingeteilt in 288.288.288 Namensstückaktien (Aktien ohne Nennbetrag) mit einem rechnerischen Wert von 1 Euro.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Managementholding und aktiver Rückversicherer des Provinzial Konzerns",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Einbindung in den Provinzial Konzern",
+            "extract": "Die Provinzial Holding AG mit Sitz in Münster ist das Mutterunternehmen des Provinzial Konzerns und fungiert als Managementholding. Sie hält die strategischen Beteiligungen an den Versicherungsunternehmen des Provinzial Konzerns und übernimmt deren Führung und Steuerung. Darüber hinaus betreibt sie das aktive Rückversicherungsgeschäft."
           }
         ]
       }

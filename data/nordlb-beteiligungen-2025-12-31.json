@@ -169,6 +169,83 @@
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "funktion-180-ni-express",
+      "title": "NBB-Express",
+      "publisher": "Bürgschaftsbank Niedersachsen GmbH",
+      "url": "https://ni.ermoeglicher.de/de/ueber-uns/service-downloads/produktliste/nbb-express/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-st-aufgaben",
+      "title": "Aufgaben",
+      "publisher": "Bürgschaftsbank Sachsen-Anhalt GmbH",
+      "url": "https://st.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-4071-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Wiesbaden HRB 4071, Abruf 29.12.2026 14:42",
+      "publisher": "Amtsgericht Wiesbaden",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ni-hrb-211055-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Hannover HRB 211055, Abruf 29.12.2026 14:43",
+      "publisher": "Amtsgericht Hannover",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-voeb-via-produkt",
+      "title": "VÖB-ImmobilienAnalyse – Qualitätsbeurteilungssoftware für Immobilien",
+      "publisher": "VÖB-Service GmbH",
+      "url": "https://www.voeb-service.de/bankensoftware/voeb-immobilienanalyse",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-voeb-via-referenzen",
+      "title": "VÖB-ImmobilienAnalyse – Kunden, Entwicklungspartner und Gesellschafter",
+      "publisher": "VÖB-Service GmbH",
+      "url": "https://www.voeb-service.de/fileadmin/user_upload/Referenzen_VIA_aktuell.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-svn-aufgaben",
+      "title": "Aufgaben des Sparkassenverbandes Niedersachsen",
+      "publisher": "Sparkassenverband Niedersachsen",
+      "url": "https://svn.sparkasse.de/verband/aufgaben.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -460,7 +537,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften für Finanzierungen kleiner und mittlerer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-ni-express",
+            "location": "NBB-Express",
+            "extract": "Mit der Express-Bürgschaft unterstützen wir gewerbliche Finanzierungsvorhaben von kleinen und mittelständischen Unternehmen (KMU) durch Übernahme von Ausfallbürgschaften"
+          }
+        ]
+      }
     },
     {
       "id": "buergschaftsbank-mv",
@@ -491,7 +578,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften und Garantien zur Absicherung von Krediten",
+        "evidence": [
+          {
+            "source": "bbmv-gb-2025",
+            "location": "S. 9 (PDF-S. 5) · Aufgaben und Ziele",
+            "extract": "übernimmt seit Gründung Ausfallbürgschaften und Garantien für kurz-, mittel- und langfristige Kredite aller Art für wirtschaftlich zukunftsträchtige Vorhaben in Mecklenburg-Vorpommern."
+          }
+        ]
+      }
     },
     {
       "id": "buergschaftsbank-sachsen-anhalt",
@@ -523,7 +620,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Ausfallbürgschaften als Kreditsicherheiten für Banken und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-180-st-aufgaben",
+            "location": "Aufgaben",
+            "extract": "Die Ausfallbürgschaften der BB sind für Banken und Sparkassen vollwertige Kreditsicherheiten und begrenzen das eigene Risiko."
+          }
+        ]
+      }
     },
     {
       "id": "nbv",
@@ -548,7 +655,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Bündelt Beteiligungen am Deutschen Sparkassenverlag für SVN, NORD/LB und SaarLB; verwaltet Beteiligungen",
+        "evidence": [
+          {
+            "source": "verbund-dsv-profil-2025-07-15",
+            "location": "Gesellschafter des Deutschen Sparkassenverlags · Fußnote * (Stand 15. Juli 2025)",
+            "extract": "* NBV Beteiligungs-GmbH: Förderungsgesellschaft des Sparkassenverbandes Niedersachsen (SVN), Norddeutsche Landesbank (Nord/LB), Landesbank Saar (SaarLB)"
+          },
+          {
+            "source": "funktion-ni-hrb-211055-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Beteiligungen zu erwerben, zu verwalten oder zu verwerten und alle hiermit zusammenhängenden Geschäfte vorzunehmen."
+          }
+        ]
+      }
     },
     {
       "id": "fl-finanz-leasing",
@@ -573,7 +695,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: Leasing und Verwertung von Wirtschaftsgütern; Registerabruf Dezember 2026: aufgelöst; aktive Tätigkeit zum Stichtag nicht belegt",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Das Leasing-Geschäft, der Erwerb von Wirtschaftsgütern oder Rechten daran sowie deren Verwertung insbesondere durch Vermietung oder Verpachtung."
+          },
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Zuletzt geändert durch Beschluss vom 21.12.1990"
+          },
+          {
+            "source": "funktion-he-hrb-4071-ad",
+            "location": "PDF-S. 1 · Nr. 6b",
+            "extract": "Die Gesellschaft ist aufgelöst."
+          }
+        ]
+      }
     },
     {
       "id": "glb-ohg",
@@ -604,7 +746,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Keine aktive Geschäftstätigkeit seit Verkauf der DekaBank-Beteiligungen 2011",
+        "evidence": [
+          {
+            "source": "nl-aoer-2025",
+            "location": "PDF-S. 39 · Anhang, Erläuterungen zur Bilanz und GuV",
+            "extract": "Nach Verkauf und Abtretung der vormals gehaltenen Direktbeteiligung und der atypisch stillen Beteiligung an der DekaBank im Jahr 2011 betreibt die Gesellschaft keine aktive Geschäftstätigkeit mehr."
+          }
+        ]
+      }
     },
     {
       "id": "voeb-immobilienanalyse",
@@ -629,7 +781,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Zusammenschluss von Entwicklungspartnern für eine Immobilienqualitätsanalyse-Software",
+        "evidence": [
+          {
+            "source": "funktion-voeb-via-referenzen",
+            "location": "PDF-S. 1 · Kunden VÖB-ImmobilienAnalyse",
+            "extract": "Entwicklungspartner und Gesellschafter der GbR VÖB-ImmobilienAnalyse"
+          },
+          {
+            "source": "funktion-voeb-via-produkt",
+            "location": "Qualitätsbeurteilungssoftware für Immobilien",
+            "extract": "Die VÖB-ImmobilienAnalyse ist eine Softwareanwendung nach dem Standard des Bundesverbandes Öffentlicher Banken Deutschlands, VÖB, für die Qualitätsbeurteilung von Immobilien und bietet Ihnen die Möglichkeit, eine Chancen- und Risikobewertung Ihrer Immobilie vorzunehmen."
+          }
+        ]
+      }
     },
     {
       "id": "galintis",
@@ -911,7 +1078,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Vertritt, berät und prüft die Sparkassen in Niedersachsen; verwaltet ihre Verbundbeteiligungen",
+        "evidence": [
+          {
+            "source": "funktion-svn-aufgaben",
+            "location": "Unterstützung in jeder Hinsicht",
+            "extract": "Gegenüber dem Land Niedersachsen sowie innerhalb der Sparkassen-Finanzgruppe tritt der SVN für die Interessen seiner Mitgliedsparkassen und ihrer Verbundpartner ein. Er verwaltet die Beteiligungen der niedersächsischen Sparkassen-Finanzgruppe und legt die strategische Ausrichtung innerhalb der Gruppe fest. Eine weitere Aufgabe des Verbandes ist die Prüfung und Beratung der niedersächsischen Sparkassen in den Bereichen Datenverarbeitung, Rechnungslegung und Unternehmensbesteuerung. Sie wird von der unabhängigen Prüfungsstelle durchgeführt."
+          }
+        ]
+      }
     },
     {
       "id": "szv",
@@ -936,7 +1113,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält als Verband der Sparkassen Mecklenburg-Vorpommerns einen Anteil an der NORD/LB",
+        "evidence": [
+          {
+            "source": "spkg-mv",
+            "location": "PDF-S. 4 · § 2 Abs. 4",
+            "extract": "Die Sparkassen sind Mitglieder des Ostdeutschen Sparkassenverbandes und des Sparkassenbeteiligungszweckverbandes Mecklenburg-Vorpommern."
+          },
+          {
+            "source": "satzung",
+            "location": "PDF-S. 2 · § 2 Abs. 1",
+            "extract": "Träger der Bank sind […] der Sparkassenbeteiligungszweckverband Mecklenburg-Vorpommern (im Folgenden SZV genannt),"
+          },
+          {
+            "source": "satzung",
+            "location": "PDF-S. 3 · § 3 Abs. 1",
+            "extract": "der SZV mit EUR 39.244.047,04 (zirka 1,23 von Hundert),"
+          }
+        ]
+      }
     }
   ],
   "relationships": [

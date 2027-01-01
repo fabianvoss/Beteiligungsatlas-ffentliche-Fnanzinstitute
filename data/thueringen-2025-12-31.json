@@ -444,6 +444,50 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-bbt-gb-2023",
+      "title": "Geschäftsbericht 2023",
+      "publisher": "Bürgschaftsbank Thüringen GmbH",
+      "url": "https://bb-thueringen.de/storage/2024/11/Geschaeftsbericht-BBT-2023.pdf",
+      "version": "2023-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-consal-lobbyregister",
+      "title": "Registereintrag der Consal Beteiligungsgesellschaft AG (R004027), Aktualisierung 30.06.2026",
+      "publisher": "Consal Beteiligungsgesellschaft AG, Lobbyregister des Deutschen Bundestags",
+      "url": "https://www.lobbyregister.bundestag.de/suche/R004027/81108",
+      "version": "2026-06-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-th-mbg-richtlinie",
+      "title": "Beteiligungsrichtlinien der MBG Thüringen (MBG-03-2023)",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Thüringen mbH",
+      "url": "https://mbg-thueringen.de/files/2023/03/MBG-Richtlinie_01-2023.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-47085-ad",
+      "title": "AG Frankfurt am Main HRB 47085, aktueller Registerabdruck (AD), Abruf 29.12.2026 15:22",
+      "publisher": "Amtsgericht Frankfurt am Main, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1638,6 +1682,16 @@
             "extract": "Bürgschaftsbank Thüringen GmbH, Erfurt"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften und Garantien für Mittelstand, freie Berufe und Agrarunternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-bbt-gb-2023",
+            "location": "S. 4 (PDF-S. 5)",
+            "extract": "Dazu übernimmt sie Bürgschaften gegenüber Banken, Sparkassen und Leasinggesellschaften sowie Garantien gegenüber privaten Kapitalbeteiligungsgesellschaften für den gewerblichen Mittelstand, Freiberufler und für Agrarunternehmen."
+          }
+        ]
       }
     },
     {
@@ -1663,7 +1717,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Stärkt das Eigenkapital mittelständischer Unternehmen in Thüringen durch Beteiligungen",
+        "evidence": [
+          {
+            "source": "funktion-th-mbg-richtlinie",
+            "location": "PDF-S. 1 · Ziel",
+            "extract": "Verbreiterung der wirtschaftlichen Eigenkapitalbasis mittelständischer Unternehmen in Thüringen mit Beteiligungskapital."
+          },
+          {
+            "source": "funktion-th-mbg-richtlinie",
+            "location": "PDF-S. 1 · Beteiligungsarten",
+            "extract": "Typisch stille Beteiligungen […] Offene Minderheitsbeteiligungen < 25 % am gezeichneten Kapital"
+          }
+        ]
+      }
     },
     {
       "id": "sv-gebaeude",
@@ -1688,6 +1757,21 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Gebäudeversicherung AG, Stuttgart 99,99 SVH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Schaden- und Unfallversicherer mit eigenem Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "PDF-S. 8",
+            "extract": "Gegenstand des Unternehmens ist der Betrieb der Schaden- und Unfallversicherung und der Rückversicherung."
+          },
+          {
+            "source": "bw-sv-gebaeude-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die im Wesentlichen als Erstversicherungsunternehmen operierende SVG ist Regionalversicherer"
           }
         ]
       }
@@ -1718,6 +1802,16 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 57",
             "extract": "SV SparkassenVersicherung Lebensversicherung Aktiengesellschaft 6, Stutt- gart 99,99 SVH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer in Baden-Württemberg, Hessen, Thüringen und Teilen von Rheinland-Pfalz",
+        "evidence": [
+          {
+            "source": "bw-sv-leben-2025",
+            "location": "PDF-S. 8",
+            "extract": "Gegenstand des Unternehmens ist der Betrieb der Lebensversicherung. Die SVL ist ein Erstversicherungsunternehmen und in Baden-Württemberg, Hessen, Thüringen sowie Teilen von Rheinland-Pfalz tätig."
           }
         ]
       }
@@ -1853,6 +1947,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Mehrheitsbeteiligung an der SV SparkassenVersicherung Holding AG",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 11 · Grundlagen der Gesellschaft",
+            "extract": "Das Aktienkapital der Gesellschaft hält die Sparkassen-Beteiligungen Baden-Württemberg GmbH zu 63,3 %."
+          }
+        ]
       }
     },
     {
@@ -1887,6 +1991,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Satzungszweck: Erwerb und Verwaltung von Beteiligungen; auch persönliche Haftung und Geschäftsführung sowie Treuhandtätigkeit",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-47085-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Der Erwerb und die Verwaltung von Beteiligungen sowie die Übernahme der persönlichen Haftung und der Geschäftsführung bei Gesellschaften jeweils im eigenen Namen für eigene Rechnung oder auch als Treuhänder für Andere."
+          },
+          {
+            "source": "funktion-he-hrb-47085-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom 04.03.1999 Zuletzt geändert durch Beschluss vom 06.02.2001"
+          }
+        ]
       }
     },
     {
@@ -1912,6 +2031,21 @@
             "location": "Anhang · Anteilsbesitz · PDF-S. 59",
             "extract": "Consal Beteiligungsgesellschaft Aktiengesellschaft, München",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zwischenholding der Versicherungskammer für Kranken- und Reiseversicherer",
+        "evidence": [
+          {
+            "source": "funktion-consal-lobbyregister",
+            "location": "Beschreibung der Tätigkeit",
+            "extract": "Wir, die Consal Beteiligungsgesellschaft AG, wurden im Jahr 2000 als Zwischenholding des Konzerns Versicherungskammer gegründet."
+          },
+          {
+            "source": "funktion-180-bbkk-gb-2025",
+            "location": "PDF-S. 7 · Porträt",
+            "extract": "Die Bayerische Beamtenkrankenkasse AG gehört zusammen mit der Union Krankenversicherung AG und der Union Reiseversicherung AG zur Consal Beteiligungsgesellschaft AG."
           }
         ]
       }
@@ -1940,6 +2074,26 @@
             "location": "Zusammengefasster Anhang · Konsolidierungskreis · PDF-S. 47",
             "extract": "Private Equity Thüringen GmbH & Co. KG i. L., Erfurt",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungsfonds für Thüringer Unternehmen in Liquidation; letzte Beteiligung 2025 veräußert bzw. übertragen",
+        "evidence": [
+          {
+            "source": "th-tab-gb",
+            "location": "S. 10 (PDF-S. 56) · Anhang",
+            "extract": "Hiervon werden die PET i. L. und PET II i. L. sowie der MFT, bei denen neben der TAB auch private Investoren beteiligt sind, im Jahresabschluss der TAB vollkonsolidiert. Die Fonds dienen dem Aufbau, Halten und Verwalten eines Portfolios von stillen und offenen Beteiligungen zur Verbesserung der Eigenkapitalausstattung von vornehmlich im Freistaat Thüringen ansässigen Unternehmen, um Gründungs- und Wachstumsinvestitionen zu finanzieren."
+          },
+          {
+            "source": "th-tab-gb",
+            "location": "S. 10 (PDF-S. 11) · Lagebericht 2.2.4",
+            "extract": "da im Geschäftsjahr die letzte durch die PET i. L. gehaltene Beteiligung veräußert bzw. übertragen wurde."
+          },
+          {
+            "source": "th-tab-gb",
+            "location": "S. 10 (PDF-S. 11) · Lagebericht 2.2.4",
+            "extract": "Der Abschluss der Liquidation der Gesellschaft steht im Jahr 2026 an."
           }
         ]
       }
