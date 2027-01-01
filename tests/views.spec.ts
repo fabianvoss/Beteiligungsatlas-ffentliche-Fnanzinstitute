@@ -335,6 +335,35 @@ test.describe(() => {
 });
 
 test.describe(() => {
+  test.use({ observeHoldings: true });
+
+  test("Die Vermögensnotiz der Sparkasse Südholstein zählt nur ausgelassene Institutionen", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const name = "Sparkasse Südholstein";
+    await open(page, name);
+    await show(page, "Vermögen");
+    const stake = link(page, name, "SGVSH");
+    if (observesHoldings(page, observeHoldings)) {
+      const id = "total sparkasse-suedholstein sgvsh";
+      const opening = await page.evaluate(
+        (id) => window.holdingsObserved(id),
+        id,
+      );
+      expect(opening.focus).toBe("sparkasse-suedholstein");
+      const line = opening.evidence.lines.find((line) => line.id === id);
+      expect(line).toMatchObject({ painted: true });
+    } else await expect(stake).toBeVisible();
+    const notes = page.locator(".holdings");
+    await expect(notes).toContainText(
+      "Ohne Zweckverband Sparkasse Südholstein und 19 weitere.",
+    );
+    await expect(notes).not.toContainText("Ohne SGVSH");
+  });
+});
+
+test.describe(() => {
   // An iPhone with the bars of its browser.
   test.use({ viewport: { width: 393, height: 659 }, observeHoldings: true });
   test.beforeAll(async () => {

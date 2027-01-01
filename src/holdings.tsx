@@ -120,12 +120,17 @@ type SightNet = {
 };
 function sightNet(sight: Calculated, view: NetView): SightNet {
   const { stakes, skipped, supported } = view;
-  const between = [...skipped.above, ...skipped.below];
   const lines = [
     ...stakes.map((s) => lineOf(sight, s)),
     ...supported.map(supportOf),
   ];
-  const left = between.length ? without(between.map(short)) : "";
+  const shown = new Set(
+    lines.flatMap(({ source, target }) => [source, target]),
+  );
+  const omitted = [...new Set([...skipped.above, ...skipped.below])].filter(
+    (id) => !shown.has(id),
+  );
+  const left = omitted.length ? without(omitted.map(short)) : "";
   return {
     notes: [...(left ? [left] : []), sightNotes[sight]],
     ...(hasAssociationContext(view) && { context: view }),
