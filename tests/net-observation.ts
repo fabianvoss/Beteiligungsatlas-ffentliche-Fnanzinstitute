@@ -156,6 +156,49 @@ export function paintedCloudMembers(
   return painted;
 }
 
+type SymbolCanvas = { canvas: HTMLCanvasElement; redraw: () => void };
+
+/** An empty corner of the own label box need not cover any part of the symbol. */
+function clearOfText(
+  { canvas, redraw }: SymbolCanvas,
+  at: Point,
+  radius: number,
+  scale: number,
+) {
+  const context = canvas.getContext("2d")!;
+  const center = { x: at.x * scale, y: at.y * scale };
+  // Include the symbol's antialiased edge and pixels that touch it.
+  const reach = (radius + 1) * scale + Math.SQRT1_2;
+  const left = Math.floor(center.x - reach);
+  const top = Math.floor(center.y - reach);
+  const width = Math.ceil(center.x + reach) - left;
+  const height = Math.ceil(center.y + reach) - top;
+  const read = () => context.getImageData(left, top, width, height).data;
+  const painted = read();
+  const { fillText, strokeText } = context;
+  let bare: Uint8ClampedArray;
+  try {
+    context.fillText = () => {};
+    context.strokeText = () => {};
+    redraw();
+    bare = read();
+  } finally {
+    context.fillText = fillText;
+    context.strokeText = strokeText;
+    redraw();
+  }
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (gap(center, { x: left + x + 0.5, y: top + y + 0.5 }) > reach)
+        continue;
+      const offset = (y * width + x) * 4;
+      for (let channel = 0; channel < 4; channel++)
+        if (painted[offset + channel] !== bare[offset + channel]) return false;
+    }
+  }
+  return true;
+}
+
 /** A line omitted from Scene can still be painted; only the real stroke counts. */
 export function observeNet(
   picture: Picture,
@@ -164,6 +207,7 @@ export function observeNet(
   own: readonly Line[],
   members: readonly string[],
   pose: string,
+  symbolCanvas?: SymbolCanvas,
 ): NetObservation {
   // The settled frame associates actual canvas strokes and text baselines with
   // exact relationship identities, as the existing physical way test does.
@@ -231,12 +275,25 @@ export function observeNet(
           return !!hit && "institution" in hit && hit.institution === id;
         }),
       );
+    const clearOfDisk = (box: Rect) => {
+      const dx = Math.max(box.left - place.x, 0, place.x - box.right);
+      const dy = Math.max(box.top - place.y, 0, place.y - box.bottom);
+      return Math.hypot(dx, dy) >= place.size / 2 - 1;
+    };
     const diskClear =
-      [...frame.labels.values(), ...frame.figures].every((box) => {
-        const dx = Math.max(box.left - place.x, 0, place.x - box.right);
-        const dy = Math.max(box.top - place.y, 0, place.y - box.bottom);
-        return Math.hypot(dx, dy) >= place.size / 2 - 1;
-      }) &&
+      frame.figures.every(clearOfDisk) &&
+      [...frame.labels].every(
+        ([owner, box]) =>
+          clearOfDisk(box) ||
+          (owner.id === id &&
+            symbolCanvas &&
+            clearOfText(
+              symbolCanvas,
+              place,
+              place.size / 2,
+              symbolCanvas.canvas.width / frame.screen.width,
+            )),
+      ) &&
       scene.institutions.every(
         (other) =>
           other.id === id ||

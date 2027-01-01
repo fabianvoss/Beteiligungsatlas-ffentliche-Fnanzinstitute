@@ -1577,20 +1577,31 @@ async function open({ width, height, count }: Survey) {
         raw: string;
         center: Point;
         rounded: Point;
+        anchor?: Point;
         witnessCount: number;
+        near?: NetObservation["members"][number];
       }[] = [];
-      const visibleStar = (member: string) => {
+      type Star = {
+        grid: Point[];
+        obscured?: {
+          center: Point;
+          rounded: Point;
+          anchor: Point;
+          witnessCount: number;
+        };
+      };
+      const visibleStar = (member: string): Star => {
         const grid = starOf(member);
-        if (grid.length) return grid;
-        // A 3px grid can miss an actual selectable star. Keep that raw
-        // observation, and only defer it when the real painted center and
-        // its browser-rounded point both select the exact institution.
+        if (grid.length) return { grid };
+        // A 3px grid can miss an actual selectable star. First check whether
+        // the painted center and its browser-rounded point select the exact
+        // institution. A crowded star needs separate evidence below.
         const paint = watchNet(below, above, sprites, () =>
           rest(() => picture.draw()),
         );
         const frame = (picture as unknown as { last: Frame }).last;
         const item = frame.items.find((item) => item.id === member);
-        if (!item) return grid;
+        if (!item) return { grid };
         const center = { x: item.x, y: item.y };
         const rounded = { x: Math.round(center.x), y: Math.round(center.y) };
         const visible = (p: Point) =>
@@ -1602,12 +1613,13 @@ async function open({ width, height, count }: Survey) {
           const hit = picture.hit(p);
           return !!hit && "institution" in hit && hit.institution === member;
         };
+        const symbol = frame.symbols.has(item);
         const mark = paint.marks
           .get([center.x, center.y].map((n) => n.toFixed(3)).join())
-          ?.some(
+          ?.find(
             (m) =>
               m.kind === frame.institutions.get(member)?.kind &&
-              m.symbol === frame.symbols.has(item),
+              m.symbol === symbol,
           );
         const pixels = starOf(member, 1).filter(visible);
         const qualifiedPoints = qualifyDissolveGrid({
@@ -1618,7 +1630,36 @@ async function open({ width, height, count }: Survey) {
           rounded,
           pixels,
         });
-        if (!qualifiedPoints.length) return grid;
+        if (!qualifiedPoints.length) {
+          const other = picture.hit(rounded);
+          if (
+            mark &&
+            !symbol &&
+            visible(center) &&
+            visible(rounded) &&
+            exact(center) &&
+            other &&
+            "institution" in other &&
+            other.institution !== member
+          ) {
+            // A nearby pixel can hit the star even though the rounded center
+            // hits its neighbor. Prefer that exact physical zoom anchor.
+            const radius = (mark.diameter ?? 0) / 2;
+            const pixel = pixels
+              .filter((p) => gap(center, p) <= radius)
+              .sort((a, b) => gap(center, a) - gap(center, b))[0];
+            return {
+              grid,
+              obscured: {
+                center,
+                rounded,
+                anchor: pixel ?? rounded,
+                witnessCount: pixels.length,
+              },
+            };
+          }
+          return { grid };
+        }
         qualified.push({
           id: member,
           raw: short.get(member)! + " ist unsichtbar",
@@ -1626,7 +1667,58 @@ async function open({ width, height, count }: Survey) {
           rounded,
           witnessCount: pixels.length,
         });
-        return qualifiedPoints;
+        return { grid: qualifiedPoints };
+      };
+      const visibleNear = (member: string) => {
+        for (let i = 0; i < 24 && !focus; i++) {
+          const at = picture.look(member)!;
+          if (gap(at, middle) > Math.min(width, height) / 4) {
+            const shift = (distance: number, size: number) =>
+              Math.max(-size / 4, Math.min(size / 4, distance));
+            rest(() =>
+              picture.move(1, middle, {
+                x: middle.x + shift(middle.x - at.x, width),
+                y: middle.y + shift(middle.y - at.y, height),
+              }),
+            );
+          }
+          const center = picture.look(member)!;
+          const previous = picture.place().zoom;
+          const paint = watchNet(below, above, sprites, () =>
+            rest(() =>
+              picture.move(1.25, {
+                x: Math.max(12, Math.min(width - 12, center.x)),
+                y: Math.max(12, Math.min(height - 12, center.y)),
+              }),
+            ),
+          );
+          const near = observeNet(picture, scene, paint, [], [member], "near")
+            .members[0];
+          if (
+            !focus &&
+            near?.painted &&
+            near.hit &&
+            near.name &&
+            completeMapName(near.name, short.get(member)!)
+          ) {
+            if (near.symbol) return near;
+            const measured = observeNet(
+              picture,
+              scene,
+              paint,
+              [],
+              [member],
+              "near",
+              {
+                canvas: above,
+                redraw: () => rest(() => picture.draw()),
+              },
+            ).members[0];
+            if (measured?.symbol) return measured;
+          }
+          if (picture.place().zoom === previous && gap(center, middle) <= 1)
+            break;
+        }
       };
       for (const member of members) {
         rest(() => picture.show(chosen, "home"));
@@ -1634,9 +1726,22 @@ async function open({ width, height, count }: Survey) {
         for (let i = 0; i < 30 && focus; i++)
           rest(() => picture.move(0.8, middle));
         if (focus) return { wrong: ["löst sich nicht auf"], apart, qualified };
-        const star = visibleStar(member);
-        const selection = visibleStar(id);
-        if (!star.length || !selection.length)
+        const { grid: star, obscured } = visibleStar(member);
+        const { grid: selection } = visibleStar(id);
+        // A drawn nearby star can lack an integer hit in a crowded sky. This
+        // only supplies a zoom anchor away from the original selection. The
+        // same station must still be readable and exactly tappable nearer in.
+        const separate =
+          member !== id &&
+          obscured &&
+          selection.every(
+            (p) =>
+              gap(obscured.center, p) >= 30 && gap(obscured.anchor, p) >= 30,
+          )
+            ? obscured
+            : undefined;
+        const anchor = star[0] ?? separate?.anchor;
+        if (!anchor || !selection.length)
           return {
             wrong: [short.get(member)! + " ist unsichtbar"],
             apart,
@@ -1652,8 +1757,20 @@ async function open({ width, height, count }: Survey) {
         };
         // A trackpad zooms in small steps, a button in large ones.
         for (let i = 0; i < 60 && !whole(); i++)
-          rest(() => picture.move(step, star[0]));
+          rest(() => picture.move(step, anchor));
         if (member === id ? !whole() : focus) wrong.push(short.get(member)!);
+        else if (separate) {
+          const raw = short.get(member)! + " ist unsichtbar";
+          const near = visibleNear(member);
+          if (near)
+            qualified.push({
+              id: member,
+              raw,
+              ...separate,
+              near,
+            });
+          else wrong.push(raw);
+        }
       }
       zoomed = () => {};
       return { wrong, apart, qualified };

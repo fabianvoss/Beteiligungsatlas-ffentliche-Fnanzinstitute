@@ -206,8 +206,8 @@ export class Journey {
   private lit = 0;
   private around = 0;
   private untouchedOpening = false;
-  // An explicit return may hit the zoom ceiling before its header is resized.
-  // Keep the requested normalized zoom for that same selection until it fits.
+  // An explicit return can arrive before its header is resized. Keep the saved
+  // normalized zoom through that resize, even when it needs no clamping.
   private returningZoom?: { id: string; zoom: number };
   // The legacy ordinary circle remains centered on the whole canvas when
   // the calculated view first adds its note to an untouched direct cloud.
@@ -269,7 +269,7 @@ export class Journey {
       const k = limit(requested, t);
       this.camera = { x, y, k };
       const net = this.chosen(t);
-      if (net && k < requested) this.returningZoom = { id: net.id, zoom };
+      if (net) this.returningZoom = { id: net.id, zoom };
     } else this.camera = this.chosen(t) ? detail(t) : wholeSky(t.sky);
     this.aimAnew(t);
   }
