@@ -19,4 +19,4 @@ Dasselbe gilt für kommunale Zweckverbände: Ist dort kein Anteil bekannt, steht
 
 „Besondere Quoten“ öffnet für den aktuellen Datenstand ein Blatt mit den gesonderten Angaben. Ein Rechenweg zeigt gegebenenfalls den Halterrest, die rechtliche Beteiligung und die zugrunde liegenden Belege getrennt. Der historische NORD/LB-Datenstand verwendet die ursprüngliche Rechnung.
 
-Die Berechnung setzt den vollständigen Beziehungsbestand voraus. Der frühere Beziehungsartenfilter wird mit [#181](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/181) spätestens vor der Aktivierung entfernt; der neue Institutionsfilter ändert nur die Darstellung, nicht die Berechnung.
+Die Berechnung setzt den vollständigen Beziehungsbestand voraus. Der frühere Beziehungsartenfilter wird mit [#181](https://github.com/fabianvoss/Beteiligungsgalaxy-oeffentliche-Finanzinstitute/issues/181) spätestens vor der Aktivierung entfernt; der neue Institutionsfilter ändert nur die Darstellung, nicht die Berechnung.
