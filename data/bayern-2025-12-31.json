@@ -1092,6 +1092,17 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitze-176-schwandorf-ortsrecht-2003",
+      "title": "9.1.1 Zweckverband Sparkasse im Landkreis Schwandorf (Überblick, Stand September 2003)",
+      "publisher": "Stadt Schwandorf",
+      "url": "https://www.schwandorf.de/media/custom/292_622_1.PDF?1418394873=",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -6172,7 +6183,17 @@
         }
       ],
       "context": [],
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Schwandorf",
+        "evidence": [
+          {
+            "source": "sitze-176-schwandorf-ortsrecht-2003",
+            "location": "Nr. 9.1.1 · PDF-S. 1 · Stand September 2003",
+            "extract": "Er hat seinen Sitz in Schwandorf."
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-schwandorf",

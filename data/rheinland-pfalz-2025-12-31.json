@@ -575,6 +575,17 @@
       "retrieved": "2026-12-28",
       "to": null,
       "from": null
+    },
+    {
+      "id": "rp-ried-2021",
+      "title": "Drucksache 2021/90, 09.04.2021",
+      "publisher": "Stadt Lampertheim",
+      "url": "https://rim.ekom21.de/lampertheim/sdnetrim/UGhVM0hpd2NXNFdFcExjZUvwzgAp9gn7U1osytsP7TM8jWz3LLz3YpcPJeHBibIp/Beschlussvorlage_2021-90.pdf",
+      "version": "2021-04-09",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1357,7 +1368,22 @@
         }
       ],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Lampertheim",
+        "evidence": [
+          {
+            "source": "rp-ried-2021",
+            "location": "PDF-S. 1 · Sachdarstellung",
+            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim"
+          },
+          {
+            "source": "rp-ried-2026",
+            "location": "PDF-S. 1 · Sachdarstellung",
+            "extract": "Sparkassenzweckverband „Mittelzentrum Ried“ mit dem Sitz in Lampertheim"
+          }
+        ]
+      }
     },
     {
       "id": "zv-sparkasse-kaiserslautern",
@@ -2819,7 +2845,18 @@
           "extract": "Sitz: Budenheim"
         }
       ],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Mainz",
+        "evidence": [
+          {
+            "source": "rp-isb-2025",
+            "location": "S. 51 (PDF-S. 51) · Anteilbesitz gemäß § 285 Nr. 11 HGB · Gesellschaft",
+            "extract": "S-Innovations-Beteiligungsfinanzierungsgesellschaft Rheinland-Pfalz mbH (S-IFG), Mainz",
+            "asOf": "2025-12-31"
+          }
+        ]
+      }
     },
     {
       "id": "vc-rhein-neckar",
@@ -3048,7 +3085,17 @@
           "asOf": "2024-12-31"
         }
       ],
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "seats": {
+        "value": "Trier",
+        "evidence": [
+          {
+            "source": "rp-tr-2025",
+            "location": "S. 59 (PDF-S. 59) · Prüfung des Jahresabschlusses zum 31.12.2024",
+            "extract": "Sparkasse Trier Beteiligungsgesellschaft mbH, Trier"
+          }
+        ]
+      }
     }
   ],
   "relationships": [

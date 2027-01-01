@@ -433,6 +433,72 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "zv-garding-spo-satzung-2014",
+      "title": "Satzung für den Zweckverband Sparkasse Garding/Sankt Peter-Ording (Stand 1. August 2014)",
+      "publisher": "Zweckverband Sparkasse Garding/Sankt Peter-Ording",
+      "url": "https://www.amt-eiderstedt.de/media/custom/1840_2410_1.PDF?1415864093=",
+      "version": "2014-08-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2014-08-01",
+      "to": null
+    },
+    {
+      "id": "sh-stiftungsdatenbank-glueckstadt-430",
+      "title": "Stiftungsdatenbank Schleswig-Holstein: Stiftungsbericht der Stiftung ehemalige Sparkasse in Glückstadt (Nr. 430)",
+      "publisher": "Land Schleswig-Holstein · Stiftungsdatenbank",
+      "url": "https://danord.gdi-sh.de/viewer/resources/reports/SDB_Stiftungsbericht/generate/Stiftungsdatenbank_Detailbericht.pdf?download=true&ids=9689&dsurl=https://service.gdi-sh.de/wss/service/ags-relay/watkipw021/guest/arcgis/rest/services/FACHDATEN/Stiftungsdatenbank/FeatureServer/0&preventcache=2625574",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sh-stiftungsdatenbank-rendsburg-364",
+      "title": "Stiftungsdatenbank Schleswig-Holstein: Stiftungsbericht der Stiftung Spar- und Leih-Kasse in Rendsburg (Nr. 364)",
+      "publisher": "Land Schleswig-Holstein · Stiftungsdatenbank",
+      "url": "https://danord.gdi-sh.de/viewer/resources/reports/SDB_Stiftungsbericht/generate/Stiftungsdatenbank_Detailbericht.pdf?download=true&ids=9860&dsurl=https://service.gdi-sh.de/wss/service/ags-relay/watkipw021/guest/arcgis/rest/services/FACHDATEN/Stiftungsdatenbank/FeatureServer/0&preventcache=2625412",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "stadtwerke-rendsburg-antrag-imsys-2025",
+      "title": "Antrag für den Einbau eines intelligenten Messsystems (Stand: Februar 2025)",
+      "publisher": "Stadtwerke Rendsburg GmbH",
+      "url": "https://www.stadtwerke-sh.de/fileadmin/redakteure/iMSys_Smart_Meter_alle/SWSH_2500_PP_001_Formular_Zaehlereinbau_intelligentes_Messsystem_barrierefrei__3_Sorten__10012025_RD_RZ.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "stadtwerke-rendsburg-impressum",
+      "title": "Impressum der Stadtwerke Rendsburg GmbH",
+      "publisher": "Stadtwerke Rendsburg GmbH",
+      "url": "https://www.stadtwerke-sh.de/impressum/rechtliches-rd",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "wirtschaftsverein-bordesholm-satzung-2024",
+      "title": "Satzung des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding (gültig seit 30.08.2024)",
+      "publisher": "Wirtschaftsverein Bordesholmer Sparkasse Finanzholding",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/allgemein/Satzung-Wirtschaftsverein-Bordesholmer-Spk-Finanzholding_30-08-2024.pdf?stref=iconbox",
+      "version": "2024-08-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2024-08-30",
+      "to": null
     }
   ],
   "institutions": [
@@ -1460,7 +1526,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Garding",
+        "evidence": [
+          {
+            "source": "zv-garding-spo-satzung-2014",
+            "location": "§ 1 Abs. 1 · S. 3 (PDF-S. 3)",
+            "extract": "Er hat seinen Sitz in Garding."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-flensburg",
@@ -1781,6 +1857,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Glückstadt",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-glueckstadt-430",
+            "location": "PDF-S. 1 · Sitz · Stiftungsnummer 430",
+            "extract": "Sitz: […] Glückstadt"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -1924,6 +2010,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-rendsburg-364",
+            "location": "PDF-S. 1 · Sitz · Stiftungsnummer 364",
+            "extract": "Sitz: […] Rendsburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2009,6 +2105,21 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "stadtwerke-rendsburg-antrag-imsys-2025",
+            "location": "PDF-S. 1 · Fußzeile",
+            "extract": "Sitz: Rendsburg"
+          },
+          {
+            "source": "stadtwerke-rendsburg-impressum",
+            "location": "Anbieterkennzeichnung · Sitz",
+            "extract": "Sitz: Rendsburg"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {
@@ -2025,6 +2136,17 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Bordesholm",
+        "evidence": [
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 1 Abs. 2 · S. 4 (PDF-S. 4)",
+            "extract": "Der Verein hat seinen Sitz in Bordesholm.",
+            "from": "2024-08-30"
+          }
+        ]
+      },
       "structure": "nicht erfasst"
     },
     {

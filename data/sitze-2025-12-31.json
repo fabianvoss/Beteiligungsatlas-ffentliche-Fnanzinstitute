@@ -4066,6 +4066,17 @@
       ]
     },
     {
+      "id": "Garding",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 331, Satzart 60",
+          "extract": "01054036 · Garding, Stadt"
+        }
+      ]
+    },
+    {
       "id": "Garmisch-Partenkirchen",
       "land": "by",
       "evidence": [
@@ -4260,6 +4271,17 @@
           "source": "gemeindeverzeichnis-gv100ad-2025",
           "location": "GV100AD_31122025.txt, Zeile 7885, Satzart 60",
           "extract": "08315041 · Glottertal"
+        }
+      ]
+    },
+    {
+      "id": "Glückstadt",
+      "land": "sh",
+      "evidence": [
+        {
+          "source": "gemeindeverzeichnis-gv100ad-2025",
+          "location": "GV100AD_31122025.txt, Zeile 1138, Satzart 60",
+          "extract": "01061029 · Glückstadt, Stadt"
         }
       ]
     },
