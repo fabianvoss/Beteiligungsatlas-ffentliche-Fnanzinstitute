@@ -74,9 +74,9 @@ test("Der Weg hebt nur seine Institutionen hervor, je Schritt mit dem eigenen An
 
 test("Der ganze Weg steht beim Öffnen über dem Ergebnis, in der Reihenfolge seiner Schritte", async ({
   page,
-}, info) => {
-  // The seven viewport/route combinations exceeded 30 s on WebKit CI.
-  if (info.project.name === "iPhone") test.setTimeout(90_000);
+}) => {
+  // The seven viewport/route combinations exceeded 30 s across native CI profiles.
+  test.setTimeout(90_000);
   for (const [width, height, sight, from, to, count] of [
     [393, 663, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland", 8],
     [1264, 585, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland", 8],

@@ -3,9 +3,12 @@ import { Picture } from "../src/picture.ts";
 import { lineHeight } from "../src/lettering.ts";
 import type { ReleasePoint } from "./release-point.ts";
 import { Painter } from "../src/paint.ts";
+import { hintHeight } from "../src/frame.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { watchNet } from "./net-observation.ts";
 import type { ReleaseZoom } from "./release-native.ts";
+import { sceneOf } from "../src/touch.ts";
+import { geometryOf, openingWay } from "./way-observation.ts";
 import "../src/app.tsx";
 
 let last: ReleaseZoom | undefined;
@@ -15,6 +18,43 @@ Picture.prototype.draw = function () {
   picture = this;
   return draw.call(this);
 };
+let routeEvidence: () => ReturnType<typeof observeRoute> | undefined = () =>
+  undefined;
+
+function observeRoute(
+  frame: Parameters<Painter["paint"]>[0],
+  paint: ReturnType<typeof watchNet>,
+) {
+  if (!picture || !frame.active || !frame.selection?.way) return;
+  if ((picture as unknown as { last: typeof frame }).last !== frame) return;
+  const scene = sceneOf(frame);
+  const { observation, errors } = openingWay(picture, scene, paint);
+  const stations = [...frame.selection.way.sides.keys()].map((id) => {
+    const position = frame.positions.get(id)!;
+    const station = scene.institutions.find((p) => p.id === id);
+    return { ...position, radius: station?.symbol ? station.size / 2 : 7 };
+  });
+  return {
+    geometry: geometryOf(frame),
+    observation,
+    errors,
+    camera: frame.camera,
+    screen: {
+      ...frame.screen,
+      floor:
+        frame.screen.height -
+        frame.screen.foot -
+        (scene.unnamed ? hintHeight : 0),
+    },
+    bounds: {
+      left: Math.min(...stations.map((p) => p.x - p.radius)),
+      right: Math.max(...stations.map((p) => p.x + p.radius)),
+      top: Math.min(...stations.map((p) => p.y - p.radius)),
+      bottom: Math.max(...stations.map((p) => p.y + p.radius)),
+    },
+  };
+}
+
 let pointEvidence: (id: string) => ReleasePoint | undefined = () => undefined;
 const original = Painter.prototype.paint;
 Painter.prototype.paint = function (frame, step) {
@@ -25,9 +65,11 @@ Painter.prototype.paint = function (frame, step) {
   };
   if (!sprites) return original.call(this, frame, step);
   let result = false;
-  const { marks, words } = watchNet(below.canvas, above.canvas, sprites, () => {
+  const paint = watchNet(below.canvas, above.canvas, sprites, () => {
     result = original.call(this, frame, step);
   });
+  const { marks, words } = paint;
+  routeEvidence = () => observeRoute(frame, paint);
   const { width, height, foot } = frame.screen;
   const box = above.canvas.getBoundingClientRect();
   const scale = box.width / width;
@@ -115,6 +157,7 @@ Painter.prototype.paint = function (frame, step) {
 declare global {
   interface Window {
     releaseZoom(): ReleaseZoom;
+    releaseWay(): ReturnType<typeof observeRoute>;
     releasePoint(id: string): ReleasePoint | undefined;
   }
 }
@@ -124,3 +167,5 @@ window.releaseZoom = () => {
 };
 
 window.releasePoint = (id) => pointEvidence(id);
+
+window.releaseWay = () => routeEvidence();

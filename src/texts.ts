@@ -38,6 +38,7 @@ import {
   roomUnder,
   symbolFrom,
   symbolFull,
+  textScreenMargin as margin,
   wayPointRoom,
 } from "./sizes.ts";
 import {
@@ -113,6 +114,8 @@ export type Ground = Readonly<{
   net?: Readonly<{
     /** The own lines are a way. No name stands on them. */
     way: boolean;
+    /** A cloud keeps the cores of its own stars free of background figures. */
+    cloud?: boolean;
     /** Other lines tell their figures as well. */
     figures: boolean;
     /** Opening of a measured whole-way alternative. */
@@ -155,8 +158,6 @@ const starNamed = 6;
 const star = 5;
 /** So far from its middle a hub takes up room while it is a star. */
 const hubStar = 5;
-/** So much stays free at the edge of the picture. */
-const margin = 2;
 /** How wide the name of a neighbor may get where there is room. */
 const wideName = 150;
 /** Further out than this many times the whole sky, names don't keep sides. */
@@ -176,7 +177,14 @@ export function placeTexts(
   const given = (ground.net ? aroundSelection : inSky)(wants, board);
   const { labels, sides, slots } = board;
   const { steps, ...stars } = given;
-  const figures = [...steps, ...looseFigures(board)];
+  const protectedCloudPoints = ground.net?.cloud
+    ? wants.filter(
+        (want) =>
+          (want.role === "chosen" || want.role === "neighbor") &&
+          !stars.symbols.has(want.id),
+      )
+    : [];
+  const figures = [...steps, ...looseFigures(board, protectedCloudPoints)];
   // A decoration never takes priority from an actual institution, number
   // or relationship target. It receives a measured room from the same Board.
   const headings: Heading[] = [];
@@ -954,7 +962,7 @@ function stepFigures(way: readonly Open[], board: Board) {
 }
 
 /** The figures on the other lines, in the middle of the picture. */
-function looseFigures(board: Board) {
+function looseFigures(board: Board, protectedPoints: readonly Point[] = []) {
   const { ground, labels, measure } = board;
   const { net, open, screen, sparse } = ground;
   const found: Figure[] = [];
@@ -987,6 +995,7 @@ function looseFigures(board: Board) {
         bottom: y + 7,
       };
       if (!board.free(box)) continue;
+      if (protectedPoints.some((p) => overlaps(box, square(p, 3)))) continue;
       // Beside a line of the selection it would be taken for its share.
       if (own.some((o) => off({ x, y }, o.from, o.to) < w / 2)) continue;
       board.take([box]);

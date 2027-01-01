@@ -119,3 +119,66 @@ export function integerAnchorQualification({
     valid(actual, false)
   );
 }
+
+type MeasuredAnchor = AnchorFrame & {
+  offset: { x: number; y: number };
+  k: number;
+  paintAtAnchor?: string;
+};
+
+/** A continuous gesture can keep its original institution even when a new
+ * pointer-down at the same pixel would hit another painted institution. */
+export function occludedAnchorQualification(
+  proof: AnchorQualification,
+  initial: MeasuredAnchor,
+  frames: readonly MeasuredAnchor[],
+) {
+  const { interpreted, actual, intended } = proof;
+  const held = initial.id;
+  return (
+    proof.replayed &&
+    Number.isFinite(proof.before) &&
+    Number.isFinite(proof.away) &&
+    proof.away > proof.before + 8 &&
+    held !== intended &&
+    initial.painted &&
+    [
+      initial.centerHit,
+      initial.roundedCenterHit,
+      initial.anchorHit,
+      initial.roundedAnchorHit,
+    ].every((hit) => hit === held) &&
+    initial.k > 0 &&
+    interpreted.released &&
+    frames.length === 8 &&
+    frames.some((f) => f.paintAtAnchor && f.paintAtAnchor !== held) &&
+    frames.every((f, i) => {
+      const scale = f.k / initial.k;
+      return (
+        f.id === held &&
+        f.painted &&
+        f.centerHit === held &&
+        f.roundedCenterHit === held &&
+        f.k > (frames[i - 1] ?? initial).k &&
+        (f.anchorHit === held || !!f.paintAtAnchor) &&
+        f.roundedAnchorHit === f.anchorHit &&
+        Math.hypot(
+          f.offset.x - initial.offset.x * scale,
+          f.offset.y - initial.offset.y * scale,
+        ) < 1e-6
+      );
+    }) &&
+    actual.initial.id === intended &&
+    actual.initial.gap < 1e-6 &&
+    actual.initial.roundedAnchorHit === intended &&
+    valid(actual)
+  );
+}
+
+export function stableCenterAnchor(witness: AnchorWitness) {
+  return (
+    witness.initial.gap === 0 &&
+    witness.initial.roundedAnchorHit === witness.initial.id &&
+    valid(witness)
+  );
+}

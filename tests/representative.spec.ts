@@ -544,7 +544,11 @@ for (const step of [1.05, 1.5]) {
       },
     );
     await info.attach("gesture coverage", {
-      body: JSON.stringify(got.observations, null, 2),
+      body: JSON.stringify(
+        { observations: got.observations, recovery: got.recovery },
+        null,
+        2,
+      ),
       contentType: "application/json",
     });
     expect
@@ -695,12 +699,14 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }, info) => {
-  const { count, slipped, rawSlipped, qualified } = await page.evaluate(
-    async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
-    screen(page),
-  );
+  const { count, slipped, rawSlipped, qualified, supplemental } =
+    await page.evaluate(
+      async (size) =>
+        (await window.openMap(size)).slipped("Brandkasse Hannover"),
+      screen(page),
+    );
   await info.attach("Actual anchor proof and original raw", {
-    body: JSON.stringify({ rawSlipped, qualified }),
+    body: JSON.stringify({ rawSlipped, qualified, supplemental }),
     contentType: "application/json",
   });
   expect(slipped).toEqual([]);

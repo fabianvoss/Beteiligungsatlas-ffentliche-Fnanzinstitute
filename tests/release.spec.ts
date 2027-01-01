@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { gap, type Point } from "../src/point.ts";
+import { clamp, gap, type Point } from "../src/point.ts";
 import {
   back,
   choose,
@@ -26,6 +26,7 @@ import {
   type ReleasePoint,
 } from "./release-point.ts";
 import { atlas } from "../src/model.ts";
+import { stepLines } from "../src/surroundings.ts";
 import { institutionId } from "./stock.ts";
 import { direction, separate, sky } from "../src/sky.ts";
 
@@ -122,6 +123,140 @@ const way = {
   },
   lit: async () => wayFixture().members,
 };
+async function observedWay(page: Page) {
+  return page.evaluate(() => window.releaseWay());
+}
+
+type ActualWay = NonNullable<Awaited<ReturnType<typeof observedWay>>>;
+
+function routeInViewport({ screen, bounds, errors }: ActualWay) {
+  return (
+    bounds.left >= 0 &&
+    bounds.top >= 0 &&
+    bounds.right <= screen.width &&
+    bounds.bottom <= screen.floor &&
+    !errors.some((error) => error.startsWith("cropped station:"))
+  );
+}
+
+/** Once the exact way is restored, take it into view with the normal controls. */
+async function frameRestoredWay(page: Page, before: ActualWay) {
+  const poses: ActualWay[] = [];
+  for (let i = 0; i < 5; i++) {
+    const actual = await observedWay(page);
+    expect(actual?.geometry).toEqual(before.geometry);
+    poses.push(actual!);
+    const { screen, bounds, camera, observation } = actual!;
+    const complete =
+      routeInViewport(actual!) &&
+      observation.members.length === before.observation.members.length &&
+      observation.members.every((p) => p.painted && p.hit) &&
+      observation.lines.length === before.observation.lines.length &&
+      observation.lines.every((l) => l.painted);
+    if (complete) break;
+    const box = (await net(page).boundingBox())!;
+    const scale = box.width / screen.width;
+    const x = box.x + box.width / 2;
+    const y = box.y + (screen.floor * scale) / 2;
+    const delta = Math.log(camera.k / before.camera.k) / 0.002;
+    if (Math.abs(delta) >= 1 && (i === 0 || routeInViewport(actual!))) {
+      await page.mouse.move(x, y);
+      const wheel = await page.evaluateHandle(() => ({
+        turn: new Promise((done) =>
+          addEventListener("wheel", done, { once: true }),
+        ),
+      }));
+      await page.mouse.wheel(0, delta);
+      await wheel.evaluate(async ({ turn }) => void (await turn));
+      await wheel.dispose();
+      await settled(page);
+      continue;
+    }
+    if (
+      bounds.right - bounds.left >= screen.width ||
+      bounds.bottom - bounds.top >= screen.floor
+    ) {
+      await steps(page, "out", 1);
+      continue;
+    }
+    const inView = routeInViewport(actual!);
+    const dx = inView
+      ? (camera.x - before.camera.x) * camera.k * scale
+      : ((screen.width - bounds.left - bounds.right) * scale) / 2;
+    const dy = inView
+      ? (camera.y - before.camera.y) * camera.k * scale
+      : ((screen.floor - bounds.top - bounds.bottom) * scale) / 2;
+    if (Math.hypot(dx, dy) < 4) break;
+    const toX = x + clamp(dx, -box.width / 2 + 12, box.width / 2 - 12);
+    const toY =
+      y + clamp(dy, box.y + 12 - y, box.y + screen.floor * scale - 12 - y);
+    const onMap = await net(page).evaluate(
+      (el, points) =>
+        points.every((p) => el.contains(document.elementFromPoint(p.x, p.y))),
+      [
+        { x, y },
+        { x: toX, y: toY },
+      ],
+    );
+    if (!onMap) break;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(toX, toY);
+    await page.mouse.up();
+    await settled(page);
+  }
+  await test.info().attach("restoration poses", {
+    body: JSON.stringify(poses),
+    contentType: "application/json",
+  });
+}
+
+async function expectActualWay(page: Page, before?: ActualWay) {
+  await expect(wayResult(page)).toBeVisible();
+  const route = wayFixture();
+  const source = institutionId(atlas, route.source);
+  const destination = institutionId(atlas, route.target);
+  const stake = atlas
+    .assetsNet(source)
+    .stakes.find(
+      (stake) => stake.source === source && stake.target === destination,
+    )!;
+  const edges = stepLines(stake.steps).map((line) => line.id);
+  const members = [
+    ...new Set(stake.steps.flatMap(({ from, to }) => [from, to])),
+  ].sort();
+  const actual = await observedWay(page);
+  expect(actual, "Actual active route after the gesture").toBeDefined();
+  expect(actual!.geometry.focus).toBe(source);
+  expect(actual!.geometry.destination).toBe(destination);
+  expect(actual!.geometry.lineIds).toEqual(edges);
+  expect(
+    actual!.observation.members
+      .filter((m) => m.painted && m.hit)
+      .map((m) => m.id)
+      .sort(),
+  ).toEqual(members);
+  expect(
+    actual!.observation.lines.filter((l) => l.painted).map((l) => l.id),
+  ).toEqual(edges);
+  expect(
+    routeInViewport(actual!),
+    JSON.stringify({
+      bounds: actual!.bounds,
+      screen: actual!.screen,
+      errors: actual!.errors,
+    }),
+  ).toBe(true);
+  if (before) expect(actual!.geometry).toEqual(before.geometry);
+  await test
+    .info()
+    .attach(before ? "actual restored route" : "actual opening route", {
+      body: JSON.stringify(actual),
+      contentType: "application/json",
+    });
+  return actual!;
+}
+
 const kinds = { Fokus: focus, Weg: way };
 const isLeft = async (page: Page) => {
   await expect(title(page)).toHaveText("Beziehungsnetz");
@@ -401,15 +536,24 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         page,
       }) => {
         await open(page);
+        const nativeWay = kind === "Weg" && !process.env.ATLAS_URL;
+        const initial = nativeWay ? await expectActualWay(page) : undefined;
         const before = await lit();
         await steps(page, "out", out);
         const place = await selection(page, source(), far === "Ganz");
         // About as far as it was at first.
         await steps(page, "in", 4, place);
-        for (let i = 4; i < out && !(await isWhole(page, before)); i++)
-          await steps(page, "in", 1, place);
-        await isOpen(page);
-        expect(await isWhole(page, before)).toBe(true);
+        if (initial) {
+          for (let i = 4; i < out && !(await observedWay(page)); i++)
+            await steps(page, "in", 1, place);
+          await frameRestoredWay(page, initial);
+          await expectActualWay(page, initial);
+        } else {
+          for (let i = 4; i < out && !(await isWhole(page, before)); i++)
+            await steps(page, "in", 1, place);
+          await isOpen(page);
+          expect(await isWhole(page, before)).toBe(true);
+        }
       });
     }
 
@@ -430,13 +574,17 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
       page,
     }, info) => {
       await open(page);
+      const initial =
+        kind === "Weg" && !process.env.ATLAS_URL
+          ? await expectActualWay(page)
+          : undefined;
       await steps(page, "out", 4);
       const { place } = await faraway(page, source());
       await steps(page, "in", 1, place);
       await isLeft(page);
       await steps(page, "out", 2);
       const raw = (await places(page)).get(source());
-      if (raw || process.env.ATLAS_URL) {
+      if ((!initial && raw) || process.env.ATLAS_URL) {
         const there = raw ?? (await selection(page, source()));
         await steps(page, "in", 6, there);
         await isOpen(page);
@@ -448,13 +596,18 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
       const out: (ReleasePoint | undefined)[] = [observed];
       const near: (ReleasePoint | undefined)[] = [];
       try {
-        expect(
-          releasePointState(observed, id),
-          "Missing release point must be geometrically offscreen",
-        ).toBe("outside");
+        if (!initial)
+          expect(
+            releasePointState(observed, id),
+            "Missing release point must be geometrically offscreen",
+          ).toBe("outside");
+        else {
+          expect(observed?.selected).toBe(id);
+          await isLeft(page);
+        }
         for (
           let i = 0;
-          releasePointState(observed, id) === "outside" && i < 7;
+          releasePointState(observed, id) !== "ready" && i < 7;
           i++
         ) {
           await steps(page, "out", 1);
@@ -483,7 +636,10 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
           near.some((p) => reopenedReleasePoint(p, id, source())),
           "Complete actual name, symbol and exact hit upon reopening",
         ).toBe(true);
-        await isOpen(page);
+        if (initial) {
+          await frameRestoredWay(page, initial);
+          await expectActualWay(page, initial);
+        } else await isOpen(page);
         await isStillChosen(page, source());
       } finally {
         await info.attach("release-point-qualification", {

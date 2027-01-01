@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { namedWayTitles } from "./named-way-risks.ts";
 import {
   deferredEndpointControl,
+  deferredWayMember,
   namedAuditErrors,
   type auditNamedWay,
 } from "./named-way-audit.ts";
@@ -230,4 +231,74 @@ test("Nur tatsächlich gemalte, durch Endpunkte blockierte Steuerung darf nach E
     defect(a);
     assert.ok(!allowed(a), defect.toString());
   }
+});
+
+test("Eine fehlende Wegstation darf nur nach gemessenem Platzmangel und vollständigem Nahbeleg qualifizieren", () => {
+  const make = () => ({
+    before: {
+      opening: {
+        expected: { members: [{ id: "station", name: "Station" }] },
+        observation: {
+          members: [{ id: "station", painted: true, hit: true, symbol: false }],
+        },
+      },
+    },
+    near: {
+      observations: [
+        {
+          pose: "near-1",
+          members: [
+            {
+              id: "station",
+              painted: true,
+              hit: true,
+              symbol: true,
+              name: ["Station"],
+            },
+          ],
+        },
+      ],
+    },
+    reopened: {},
+    errors: [] as string[],
+  });
+  const symbolSlots = [{ side: -1, by: ["symbol:another"] }];
+  const nameSlots = Array.from({ length: 8 }, (_, side) => ({
+    side,
+    by: ["line:step"],
+  }));
+  const proof = (
+    a: ReturnType<typeof make>,
+    kind: "symbol" | "name",
+    slots: typeof nameSlots,
+  ) =>
+    deferredWayMember(
+      a as unknown as Awaited<ReturnType<typeof auditNamedWay>>,
+      "station",
+      kind,
+      slots,
+    );
+  assert.ok(proof(make(), "symbol", symbolSlots));
+  assert.ok(proof(make(), "name", nameSlots));
+  assert.ok(!proof(make(), "name", nameSlots.slice(1)));
+  assert.ok(
+    !proof(
+      make(),
+      "name",
+      nameSlots.map((s, i) => (i ? s : { ...s, by: [] })),
+    ),
+  );
+  assert.ok(!proof(make(), "symbol", [{ side: -1, by: [] }]));
+  const bad = make();
+  bad.errors.push("changed reopening");
+  assert.ok(!proof(bad, "symbol", symbolSlots));
+  const noName = make();
+  noName.near.observations[0].members[0].name = ["Wrong"];
+  assert.ok(!proof(noName, "name", nameSlots));
+  const openingOnly = make();
+  openingOnly.near.observations[0].pose = "opening";
+  assert.ok(!proof(openingOnly, "name", nameSlots));
+  const noHit = make();
+  noHit.before.opening.observation.members[0].hit = false;
+  assert.ok(!proof(noHit, "symbol", symbolSlots));
 });

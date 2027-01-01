@@ -7,6 +7,8 @@ import {
   visitWay,
 } from "./way-observation.ts";
 
+import { completeMapName } from "./selected-name.ts";
+
 type Current = Parameters<typeof visitWay>[0];
 type Move = Parameters<typeof visitWay>[1];
 type Geometry = ReturnType<typeof geometryOf>;
@@ -90,6 +92,7 @@ export async function auditNamedWay(
   move: Move,
   reopen: () => void,
   expected: Identity,
+  requiredNearMembers: readonly string[] = [],
 ) {
   const before = snapshot(current);
   let near: Near | undefined, reopened: Snapshot | undefined;
@@ -101,21 +104,25 @@ export async function auditNamedWay(
   }[] = [];
   try {
     near = structuredClone(
-      await visitWay(current, async (factor, from, to) => {
-        await move(factor, from, to);
-        const { frame } = current();
-        const actual = geometryOf(frame);
-        const changed = !exact(actual, before.geometry) ? actual : undefined;
-        motions.push({
-          factor,
-          camera: { ...frame.camera },
-          ...(changed ? { changed } : {}),
-        });
-        if (changed)
-          exceptional.push(
-            "named route rearranged during gesture:" + motions.length,
-          );
-      }),
+      await visitWay(
+        current,
+        async (factor, from, to) => {
+          await move(factor, from, to);
+          const { frame } = current();
+          const actual = geometryOf(frame);
+          const changed = !exact(actual, before.geometry) ? actual : undefined;
+          motions.push({
+            factor,
+            camera: { ...frame.camera },
+            ...(changed ? { changed } : {}),
+          });
+          if (changed)
+            exceptional.push(
+              "named route rearranged during gesture:" + motions.length,
+            );
+        },
+        requiredNearMembers,
+      ),
     );
   } catch (error) {
     exceptional.push("named near error:" + String(error));
@@ -169,6 +176,50 @@ export function deferredEndpointControl(
         p.lines.some(
           (l) =>
             l.id === id && l.painted && l.hit && l.quote === expected.quote,
+        ),
+    )
+  );
+}
+
+/** The raw frame must identify a real omitted detail and all its measured
+ * slots must be occupied. Audit errors, wrong identity, missing near detail
+ * or changed reopening all prevent qualification. */
+export function deferredWayMember(
+  audit: Awaited<ReturnType<typeof auditNamedWay>>,
+  id: string,
+  kind: "symbol" | "name",
+  slots: readonly { side: number; by: readonly string[] }[],
+) {
+  if (audit.errors.length || !audit.near || !audit.reopened) return false;
+  const expected = audit.before.opening.expected.members.find(
+    (m) => m.id === id,
+  );
+  const first = audit.before.opening.observation.members.find(
+    (m) => m.id === id,
+  );
+  const sides = new Set(slots.map((s) => s.side));
+  if (
+    kind === "symbol"
+      ? slots.length !== 1 || !sides.has(-1) || first?.symbol
+      : sides.size < 8 || slots.length !== sides.size
+  )
+    return false;
+  if (!slots.every((s) => s.by.length)) return false;
+  return (
+    !!expected &&
+    !!first?.painted &&
+    first.hit &&
+    audit.near.observations.some(
+      (p) =>
+        p.pose !== "opening" &&
+        p.members.some(
+          (m) =>
+            m.id === id &&
+            m.painted &&
+            m.hit &&
+            m.symbol &&
+            !!m.name &&
+            completeMapName(m.name, expected.name),
         ),
     )
   );
