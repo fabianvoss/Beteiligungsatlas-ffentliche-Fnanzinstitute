@@ -55,27 +55,33 @@ async function openAssetsHolding(
   to: string,
   amount: RegExp,
 ) {
-  await open(page, to);
+  const search = page.getByRole("searchbox");
+  await search.fill(to);
+  await search.press("Enter");
   await show(page, "Vermögen");
   const stake = link(page, from, to);
   if (process.env.ATLAS_URL || (await stake.isVisible())) {
     await expect(stake).toHaveAccessibleName(amount);
     await stake.click();
   } else {
-    const opening = await page.evaluate(() => window.holdingsObserved());
     const source = institutionId(atlas, from);
     const target = institutionId(atlas, to);
+    const lineId = `total ${source} ${target}`;
+    const opening = await page.evaluate(
+      (id) => window.holdingsObserved(id),
+      lineId,
+    );
     expect(opening.focus).toBe(target);
     const line = opening.lines.find(
       (row) => row.source === source && row.target === target,
     );
     expect(line?.name).toMatch(amount);
-    const witness = opening.evidence.lines.find((row) => row.id === line!.id);
+    const witness = opening.evidence.lines.find((row) => row.id === lineId);
     await test.info().attach("Gezeichnete Vermögenslinie", {
       body: JSON.stringify({ line, witness }),
       contentType: "application/json",
     });
-    await tapPaintedHolding(page, opening, line!.id);
+    await tapPaintedHolding(page, opening, lineId);
   }
   await expect(
     page.getByRole("region", { name: `Weg von ${from} zu ${to}`, exact: true }),
