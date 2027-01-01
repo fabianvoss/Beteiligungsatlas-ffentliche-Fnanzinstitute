@@ -77,7 +77,7 @@ test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
       {
         "Brandkasse Hannover": "72,00 %",
         "Land Niedersachsen": "19,00 %",
-        SVN: "9,00 %",
+        SVN: "3,07 % Halter nicht bekannt",
       },
     ],
   ] as const) {
@@ -368,9 +368,11 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
     "Die Zahl im Netz gilt ohne den Teil über Landesbeteiligungen BW, der dort eigens steht.",
   );
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
-  await link(page, "SVBW", "LBBW").click();
-  await expect(wayResult(page)).toBeVisible();
-  await expect(wayResult(page)).not.toContainText("ohne den Teil");
+  await expect(link(page, "SVBW", "LBBW")).toHaveCount(0);
+  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
+  );
 });
 
 test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
@@ -391,13 +393,20 @@ test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
 
-  // An owner in the circle has less than its quote, the calculation says why.
+  // The missing holders keep their share of the adjusted stake in the circle.
+  // The legal path still starts from the original 50% tranche.
   await link(page, "SGVHT", "Helaba").dispatchEvent("click");
-  const deducted = `${own}, dieser Teil zählt bei SGVHT nicht mit und verteilt sich auf alle Eigentümer.`;
-  await expect(wayResult(page)).toContainText("Gesamtanteil45,79 %");
-  await expect(wayResult(page)).toContainText(deducted);
+  await expect(wayResult(page)).toContainText("Halter nicht bekannt");
+  await expect(wayResult(page)).toContainText("32,73 %");
+  await expect(wayResult(page)).toContainText(own);
   await page.getByRole("button", { name: "Rechenweg" }).click();
-  await expect(panel).toContainText(`Im Netz um Helaba: 45,79 %. ${deducted}`);
+  await expect(panel).toContainText(
+    "32,73 % am Ziel werden für unbekannte Halter beim Verband SGVHT belassen.",
+  );
+  await expect(panel).toContainText(
+    "60,38 % der Verbandsanteile entfallen auf unbekannte Halter.",
+  );
+  await expect(panel).toContainText("Gesondert: rechtlicher Beteiligungsweg");
   await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
 
   // This way passes two institutions of the same circle. One sentence is enough.
