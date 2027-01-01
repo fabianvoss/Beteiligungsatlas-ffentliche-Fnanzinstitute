@@ -12,28 +12,37 @@ type Touch = "touchStart" | "touchMove" | "touchEnd";
  * finger would cause are sent to the net itself.
  */
 export async function fingers(page: Page, net: Locator, y: number) {
+  const send = await pointers(page, net);
+  return (type: Touch, ...xs: number[]) =>
+    send(
+      type,
+      xs.map((x) => ({ x, y })),
+    );
+}
+
+async function pointers(page: Page, net: Locator) {
   if (page.context().browser()!.browserType().name() === "chromium") {
     const session = await page.context().newCDPSession(page);
-    return async (type: Touch, ...xs: number[]) => {
+    return async (type: Touch, points: Point[]) => {
       await session.send("Input.dispatchTouchEvent", {
         type,
-        touchPoints: xs.map((x, id) => ({ x, y, id })),
+        touchPoints: points.map((point, id) => ({ ...point, id })),
       });
     };
   }
   // Such a pointer is not active, so the net cannot capture it.
   await net.evaluate((el) => (el.setPointerCapture = () => {}));
-  let down: number[] = [];
-  return async (type: Touch, ...xs: number[]) => {
+  let down: Point[] = [];
+  return async (type: Touch, points: Point[]) => {
     const [event, at] = (
       {
-        touchStart: ["pointerdown", xs],
-        touchMove: ["pointermove", xs],
+        touchStart: ["pointerdown", points],
+        touchMove: ["pointermove", points],
         touchEnd: ["pointerup", down],
       } as const
     )[type];
     down = [...at];
-    for (const [id, x] of at.entries())
+    for (const [id, { x, y }] of at.entries())
       await net.dispatchEvent(event, {
         pointerId: id + 1,
         pointerType: "touch",
@@ -43,6 +52,22 @@ export async function fingers(page: Page, net: Locator, y: number) {
         clientY: y,
       });
   };
+}
+
+/** Drag through the map with one finger or a held mouse button. */
+export async function pan(page: Page, from: Point, to: Point) {
+  if (!phone(page)) {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 3 });
+    await page.mouse.up();
+    return;
+  }
+  const send = await pointers(page, net(page));
+  await send("touchStart", [from]);
+  await send("touchMove", [{ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }]);
+  await send("touchMove", [to]);
+  await send("touchEnd", []);
 }
 
 const steps = { in: 1.25, out: 0.8 };

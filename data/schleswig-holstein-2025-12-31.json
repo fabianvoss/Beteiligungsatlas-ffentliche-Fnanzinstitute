@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Schleswig-Holstein mit Trägern und Aktionären · Anteile am Stammkapital des SGVSH · IB.SH · öffentliche Versicherer mit Sitz in Kiel",
   "gaps": "In Schleswig-Holstein sind nachgeordnete Zweckverbände nur teilweise und mehrere Verbandssatzungen nicht gefunden.",
   "sources": [
@@ -431,6 +431,116 @@
       "version": "2026-12-28",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "zv-garding-spo-satzung-2014",
+      "title": "Satzung für den Zweckverband Sparkasse Garding/Sankt Peter-Ording (Stand 1. August 2014)",
+      "publisher": "Zweckverband Sparkasse Garding/Sankt Peter-Ording",
+      "url": "https://www.amt-eiderstedt.de/media/custom/1840_2410_1.PDF?1415864093=",
+      "version": "2014-08-01",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2014-08-01",
+      "to": null
+    },
+    {
+      "id": "sh-stiftungsdatenbank-glueckstadt-430",
+      "title": "Stiftungsdatenbank Schleswig-Holstein: Stiftungsbericht der Stiftung ehemalige Sparkasse in Glückstadt (Nr. 430)",
+      "publisher": "Land Schleswig-Holstein · Stiftungsdatenbank",
+      "url": "https://danord.gdi-sh.de/viewer/resources/reports/SDB_Stiftungsbericht/generate/Stiftungsdatenbank_Detailbericht.pdf?download=true&ids=9689&dsurl=https://service.gdi-sh.de/wss/service/ags-relay/watkipw021/guest/arcgis/rest/services/FACHDATEN/Stiftungsdatenbank/FeatureServer/0&preventcache=2625574",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sh-stiftungsdatenbank-rendsburg-364",
+      "title": "Stiftungsdatenbank Schleswig-Holstein: Stiftungsbericht der Stiftung Spar- und Leih-Kasse in Rendsburg (Nr. 364)",
+      "publisher": "Land Schleswig-Holstein · Stiftungsdatenbank",
+      "url": "https://danord.gdi-sh.de/viewer/resources/reports/SDB_Stiftungsbericht/generate/Stiftungsdatenbank_Detailbericht.pdf?download=true&ids=9860&dsurl=https://service.gdi-sh.de/wss/service/ags-relay/watkipw021/guest/arcgis/rest/services/FACHDATEN/Stiftungsdatenbank/FeatureServer/0&preventcache=2625412",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "stadtwerke-rendsburg-antrag-imsys-2025",
+      "title": "Antrag für den Einbau eines intelligenten Messsystems (Stand: Februar 2025)",
+      "publisher": "Stadtwerke Rendsburg GmbH",
+      "url": "https://www.stadtwerke-sh.de/fileadmin/redakteure/iMSys_Smart_Meter_alle/SWSH_2500_PP_001_Formular_Zaehlereinbau_intelligentes_Messsystem_barrierefrei__3_Sorten__10012025_RD_RZ.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "stadtwerke-rendsburg-impressum",
+      "title": "Impressum der Stadtwerke Rendsburg GmbH",
+      "publisher": "Stadtwerke Rendsburg GmbH",
+      "url": "https://www.stadtwerke-sh.de/impressum/rechtliches-rd",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "wirtschaftsverein-bordesholm-satzung-2024",
+      "title": "Satzung des Wirtschaftsvereins Bordesholmer Sparkasse Finanzholding (gültig seit 30.08.2024)",
+      "publisher": "Wirtschaftsverein Bordesholmer Sparkasse Finanzholding",
+      "url": "https://www.bordesholmer-sparkasse.de/content/dam/myif/bordesholmer-spk/work/dokumente/pdf/allgemein/Satzung-Wirtschaftsverein-Bordesholmer-Spk-Finanzholding_30-08-2024.pdf?stref=iconbox",
+      "version": "2024-08-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": "2024-08-30",
+      "to": null
+    },
+    {
+      "id": "funktion-sh-rendsburg-beteiligungen",
+      "title": "Eigenbetriebe & Städtische Beteiligungen – Rendsburg",
+      "publisher": "Stadt Rendsburg",
+      "url": "https://www.rendsburg.de/politik-verwaltung/stadtverwaltung/eigenbetriebe-staedtische-beteiligungen",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-luebeck-stiftung-foerderrichtlinien",
+      "title": "Förderrichtlinien der Gemeinnützigen Sparkassenstiftung zu Lübeck",
+      "publisher": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "url": "https://www.gemeinnuetzige-sparkassenstiftung-luebeck.de/foerderung/foerderrichtlinien",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-luebeck-stiftung-satzung-2014",
+      "title": "Satzung der Gemeinnützigen Sparkassenstiftung zu Lübeck, genehmigte Fassung vom 06.03.2014",
+      "publisher": "Gemeinnützige Sparkassenstiftung zu Lübeck",
+      "url": "https://www.gemeinnuetzige-sparkassenstiftung-luebeck.de/fileadmin/user_upload/Stiftungssatzung-Genehmigung-06032014.pdf",
+      "version": "2014-03-06",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-rendsburg-stiftung-aufgaben",
+      "title": "Stiftung Spar- und Leih-Kasse in Rendsburg – Die Stiftung",
+      "publisher": "Sparkasse Mittelholstein",
+      "url": "https://www.spk-mittelholstein.de/de/home/regionales/stiftungen/stiftungsseiten-spar--und-leih-kasse.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -1460,7 +1570,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Garding",
+        "evidence": [
+          {
+            "source": "zv-garding-spo-satzung-2014",
+            "location": "§ 1 Abs. 1 · S. 3 (PDF-S. 3)",
+            "extract": "Er hat seinen Sitz in Garding."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-flensburg",
@@ -1781,7 +1901,32 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst"
+      "seats": {
+        "value": "Glückstadt",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-glueckstadt-430",
+            "location": "PDF-S. 1 · Sitz · Stiftungsnummer 430",
+            "extract": "Sitz: […] Glückstadt"
+          }
+        ]
+      },
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Wirkt über ihre Zweckverbandsmitgliedschaft an der Sparkassenversorgung in Glückstadt mit",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-glueckstadt-430",
+            "location": "PDF-S. 1 · Stiftungszweck nach Satzung · Stiftungsnummer 430",
+            "extract": "Zweck der Stiftung ist es, 1. Den Betrieb einer Sparkasse in Glückstadt durch Mitgliedschaft über den Zweckverband \"Sparkasse Glückstadt-Krempe\" im Zweckverband \"Sparkasse in Steinburg\" sicherzustellen,"
+          },
+          {
+            "source": "spk-westholstein-jahresabschluss-2025",
+            "location": "S. 1 (PDF-S. 3) · Grundlagen der Sparkasse",
+            "extract": "Träger der Sparkasse ist der Zweckverband Sparkasse Westholstein, dem […] sowie die Stiftung ehemalige Sparkasse in Glückstadt als Mitglieder angehören."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-elmshorn",
@@ -1885,7 +2030,22 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Fördert gemeinnützige Projekte in Bildung, Kultur und Sozialem in der Region Lübeck",
+        "evidence": [
+          {
+            "source": "funktion-sh-luebeck-stiftung-foerderrichtlinien",
+            "location": "Förderung · Förderrichtlinien",
+            "extract": "Die Gemeinnützige Sparkassenstiftung zu Lübeck fördert ausschließlich gemeinnützige Institutionen und Körperschaften öffentlichen Rechts in der Region Lübeck."
+          },
+          {
+            "source": "funktion-sh-luebeck-stiftung-satzung-2014",
+            "location": "PDF-S. 2 · § 2 Abs. 1 Buchst. a, b, g",
+            "extract": "a) der Jugend- und der Altenhilfe, der Gesundheits- und Wohlfahrtspflege b) kultureller Zwecke, […] g) der Erziehung, Volks- und Berufsbildung sowie der Studentenhilfe,"
+          }
+        ]
+      }
     },
     {
       "id": "zv-sparkasse-hennstedt-wesselburen",
@@ -1924,7 +2084,32 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst"
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-rendsburg-364",
+            "location": "PDF-S. 1 · Sitz · Stiftungsnummer 364",
+            "extract": "Sitz: […] Rendsburg"
+          }
+        ]
+      },
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Fördert Kultur, Bildung und Soziales in Rendsburg und Umgebung; auch Sport, Natur- und Denkmalschutz",
+        "evidence": [
+          {
+            "source": "sh-stiftungsdatenbank-rendsburg-364",
+            "location": "PDF-S. 1 · Stiftungszweck nach Satzung · Stiftungsnummer 364",
+            "extract": "Die Stiftung dient dem Gemeinwohl der Bürgerinnen und Bürger der Stadt Rendsburg und ihrer Umgebung durch Förderung und Pflege a) der Kunst und Kultur, b) der Jugend- und Altenhilfe, c) der öffentlichen Gesundheitspflege, d) der Erziehung, Volks- und Berufsbildung, e) des Denkmalschutzes und der Denkmalpflege f) des Sports sowie g) des Naturschutzes."
+          },
+          {
+            "source": "funktion-sh-rendsburg-stiftung-aufgaben",
+            "location": "Die Stiftung · Stiftungszweck",
+            "extract": "Die Stiftung Spar- und Leih-Kasse in Rendsburg dient dem Gemeinwohl der Bürgerinnen und Bürger der Stadt Rendsburg und ihrer Umgebung durch Förderung und Pflege"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-buedelsdorf",
@@ -2009,7 +2194,32 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst"
+      "seats": {
+        "value": "Rendsburg",
+        "evidence": [
+          {
+            "source": "stadtwerke-rendsburg-antrag-imsys-2025",
+            "location": "PDF-S. 1 · Fußzeile",
+            "extract": "Sitz: Rendsburg"
+          },
+          {
+            "source": "stadtwerke-rendsburg-impressum",
+            "location": "Anbieterkennzeichnung · Sitz",
+            "extract": "Sitz: Rendsburg"
+          }
+        ]
+      },
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Strom-, Gas-, Wasser- und Wärmeversorgung; Betrieb von Hallen- und Freibad",
+        "evidence": [
+          {
+            "source": "funktion-sh-rendsburg-beteiligungen",
+            "location": "Stadtwerke Rendsburg GmbH · Zweck des Unternehmens",
+            "extract": "Strom-, Gas-, Wasser- und Wärmeversorgung, Betrieb v. Hallen- u. Freibad"
+          }
+        ]
+      }
     },
     {
       "id": "wirtschaftsverein-bordesholmer-sparkasse",
@@ -2025,7 +2235,33 @@
         }
       ],
       "context": [],
-      "structure": "nicht erfasst"
+      "seats": {
+        "value": "Bordesholm",
+        "evidence": [
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 1 Abs. 2 · S. 4 (PDF-S. 4)",
+            "extract": "Der Verein hat seinen Sitz in Bordesholm.",
+            "from": "2024-08-30"
+          }
+        ]
+      },
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Hält und verwaltet Anteile an der Bordesholmer Sparkasse AG; fördert die regionale kreditwirtschaftliche Versorgung",
+        "evidence": [
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "Der Verein nimmt seine Aufgabe durch das Halten und Verwalten der Anteile an der Bordesholmer Sparkasse AG wahr."
+          },
+          {
+            "source": "wirtschaftsverein-bordesholm-satzung-2024",
+            "location": "§ 3 Abs. 1 · PDF-S. 4",
+            "extract": "die angemessene und ausreichende Versorgung aller Bevölkerungskreise und insbesondere der mittelständischen Wirtschaft mit geld- und kreditwirtschaftlichen Leistungen"
+          }
+        ]
+      }
     },
     {
       "id": "ibsh",
@@ -2079,6 +2315,16 @@
             "source": "ibsh-gesetz",
             "location": "§ 2 Abs. 1 · PDF-S. 3",
             "extract": "Die Investitionsbank Schleswig-Holstein wird mit einem Stammkapital von 100 Millionen Euro aus"
+          }
+        ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Landes Schleswig-Holstein",
+        "evidence": [
+          {
+            "source": "ibsh-gesetz",
+            "location": "§ 6 Abs. 1 (PDF-S. 4)",
+            "extract": "Die Investitionsbank Schleswig-Holstein ist das zentrale Förderinstitut des Landes Schleswig-Holstein und unterstützt das Land bei der Erfüllung der öffentlichen Aufgaben in der Regel in Schleswig-Holstein."
           }
         ]
       }
@@ -2139,6 +2385,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Norden, vermittelt Lebensversicherungen",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Die Provinzial Nord Brandkasse AG betreibt das Schaden- und Unfallversicherungsgeschäft."
+          },
+          {
+            "source": "versicherer-provinzial-pnb-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Das Geschäftsgebiet mit rund 6,4 Millionen Einwohnerinnen und Einwohnern umfasst die Bundesländer Schleswig-Holstein, Mecklenburg-Vorpommern und die Freie und Hansestadt Hamburg. Im Lebensversicherungsgeschäft ist die Provinzial Nord Brandkasse AG in ihrem Geschäftsgebiet vermittelnd für die Provinzial Lebensversicherung AG tätig."
+          }
+        ]
       }
     },
     {
@@ -2197,6 +2458,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Risikoabsicherung, auch Rückversicherung",
+        "evidence": [
+          {
+            "source": "versicherer-provinzial-pl-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Die Geschäftstätigkeit erstreckt sich auf das selbst abgeschlossene sowie das in Rückdeckung übernommene Lebensversicherungsgeschäft. Unser Angebot umfasst die Produkte der privaten und betrieblichen Altersvorsorge sowie der Risikoabsicherung."
+          }
+        ]
       }
     },
     {
@@ -2253,6 +2524,16 @@
             "extract": "Das ausgegebene Kapital von T€ 3.995 (Stammkapital) ist voll eingezahlt."
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Finanzierungen und Garantien für Beteiligungen",
+        "evidence": [
+          {
+            "source": "bbsh-gb-2025",
+            "location": "S. 17 (PDF-S. 20) · Produktbereiche",
+            "extract": "Im Rahmen ihrer Aufgabe stellt die Bürgschaftsbank den Hausbanken, Leasinggesellschaften und Versicherungen Bürgschaften sowie privaten Beteiligungsgesellschaften Garantien zur Verfügung."
+          }
+        ]
       }
     },
     {
@@ -2287,6 +2568,21 @@
             "source": "mbg-sh-impressum",
             "location": "Impressum · PDF-S. 1",
             "extract": "24103 Kiel"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stärkt das Eigenkapital schleswig-holsteinischer KMU durch Beteiligungskapital",
+        "evidence": [
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "MBG",
+            "extract": "Die Aufgabe der MBG besteht darin, die Eigenkapitalbasis der mittelständischen Unternehmen in Schleswig-Holstein zu stärken"
+          },
+          {
+            "source": "mbg-sh-gesellschafter",
+            "location": "MBG",
+            "extract": "Die MBG beteiligt sich mit stillen und offenen Beteiligungen an kleinen und mittelständischen Unternehmen."
           }
         ]
       }

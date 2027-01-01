@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "VGH Versicherungen mit Trägern und verbundenen öffentlichen Versicherern",
   "gaps": "Bei der Brandkasse Hannover sind die Anteile ihrer Träger offen; Stimm- und Organrechte der Versicherer sind nur soweit erfasst, wie § 10 NöVersG sie an das Trägerkapital bindet.",
   "sources": [
@@ -444,6 +444,105 @@
       "retrieved": "2026-12-28",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-vgh-gruppe-sfcr-2025",
+      "title": "SFCR – Gruppenbericht über Solvabilität und Finanzlage 31.12.2025",
+      "publisher": "Landschaftliche Brandkasse Hannover",
+      "url": "https://www.vgh.de/vgh/export/sites/vgh/_resources/downloads/pdf/unternehmen/scfr/2026-05-20-VGH-LH-Gruppe-SFCR-2025.pdf",
+      "version": "2025-12-31",
+      "published": "2026-05-20",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-bv-landschaft-kultur",
+      "title": "Kulturförderung",
+      "publisher": "Landschaft der Herzogtümer Bremen und Verden",
+      "url": "https://bv.landschaften.de/kulturfoerderung/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-cg-landschaft-start",
+      "title": "Calenberg-Grubenhagensche Landschaft – Startseite",
+      "publisher": "Calenberg-Grubenhagensche Landschaft",
+      "url": "https://cg.landschaften.de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hi-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des vormaligen Fürstentums Hildesheim",
+      "url": "https://hi.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hoya-landschaft-kultur",
+      "title": "Kulturförderung",
+      "publisher": "Hoya-Diepholz’sche Landschaft",
+      "url": "https://hdl.landschaften.de/kulturfoerderung/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-lg-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des vormaligen Fürstentums Lüneburg",
+      "url": "https://lg.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-os-landschaft-ueber",
+      "title": "Über unsere Landschaft",
+      "publisher": "Landschaft des ehemaligen Fürstentums Osnabrück",
+      "url": "https://os.landschaften.de/ueber-unsere-landschaft/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ostfriesische-landschaft-aufgaben",
+      "title": "Aufgaben – Ziele – Leitbild",
+      "publisher": "Ostfriesische Landschaft",
+      "url": "https://www.ostfriesischelandschaft.de/beitraege/aufgaben-ziele-leitbild/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-emslaendische-landschaft-satzung",
+      "title": "Satzung der Emsländischen Landschaft e.V. für die Landkreise Emsland und Grafschaft Bentheim",
+      "publisher": "Emsländische Landschaft e.V.",
+      "url": "https://emslaendische-landschaft.de/satzung",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -516,6 +615,21 @@
             "source": "noeversg-p4",
             "location": "§ 4 Abs. 1",
             "extract": "Die Rechtsverhältnisse der öffentlich-rechtlichen Versicherungsunternehmen bestimmen sich nach diesem Gesetz und ihren Satzungen."
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentlich-rechtlicher Schaden- und Unfallversicherer und VGH-Mutterunternehmen",
+        "evidence": [
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "PDF-S. 16",
+            "extract": "Die Landschaftliche Brandkasse Hannover als Mutterunternehmen der VGH Versicherungen ist eine rechtsfähige Anstalt öffentlichen Rechts mit Sitz in Hannover."
+          },
+          {
+            "source": "vgh-lh-gb-2025",
+            "location": "PDF-S. 16",
+            "extract": "Die Brandkasse ist in ihrem Geschäftsgebiet Marktführer im Bereich der Schaden-/Unfallversicherung und betreibt das Geschäft im Interesse ihrer Versicherungsnehmer und des gemeinen Nutzens."
           }
         ]
       }
@@ -594,6 +708,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebens- und Rentenversicherer mit Absicherung biometrischer Risiken",
+        "evidence": [
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Neben dem Angebot von Rentenversicherungsprodukten wird die Absicherung biometrischer Risiken weiter forciert."
+          },
+          {
+            "source": "vgh-ph-gb-2025",
+            "location": "PDF-S. 35",
+            "extract": "Seit dem 10.5.2025 ist auch die neue Risikolebensversicherung auf den Weg gebracht worden, die einen volldigitalen Abschluss ermöglicht."
+          }
+        ]
       }
     },
     {
@@ -631,6 +760,16 @@
             "location": "S. 143 · Angaben zum Konsolidierungskreis",
             "extract": "Provinzial Krankenversicherung Hannover AG, Hannover",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Privater Kranken- und Pflegeversicherer vor allem in Niedersachsen und Bremen",
+        "evidence": [
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Produkte der privaten Kranken- und Pflegeversicherung werden hauptsächlich regional im Geschäftsgebiet Niedersachsen/Bremen mit dem Ziel einer hohen Servicequalität über die hauptberuflichen Vertretungen der VGH und die Sparkassen vertrieben."
           }
         ]
       }
@@ -672,6 +811,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Pensionskasse für betriebliche Altersversorgung in Niedersachsen und Bremen",
+        "evidence": [
+          {
+            "source": "vgh-ppk-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Provinzial Pensionskasse Hannover AG bietet Pensionskassenverträge im Rahmen der betrieblichen Altersversorgung über die Vertriebswege der VGH, die selbstständige Ausschließlichkeitsorganisation und die Sparkassen in Niedersachsen und Bremen an."
+          }
+        ]
       }
     },
     {
@@ -708,6 +857,16 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert regionale Kultur und Identität im Gebiet der historischen Landschaft",
+        "evidence": [
+          {
+            "source": "funktion-cg-landschaft-start",
+            "location": "Startseite · Calenberg-Grubenhagensche Landschaft",
+            "extract": "Heute widmet sie sich der regionalen Kulturförderung und Identitätspflege und ist – im Verbund mit den sechs anderen niedersächsischen Landschaften – u. a. Träger der VGH Versicherungen."
           }
         ]
       }
@@ -748,6 +907,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Fördert Kultur und Heimatpflege in der Region des ehemaligen Fürstentums Hildesheim",
+        "evidence": [
+          {
+            "source": "funktion-hi-landschaft-ueber",
+            "location": "Über unsere Landschaft",
+            "extract": "Die Landschaft des vormaligen Fürstentums Hildesheim ist eine historische Landschaft im ehemaligen Fürstentum Hildesheim. Als Körperschaft des öffentlichen Rechts ist sie dem Gemeinwohl verpflichtet und sieht neben ihrer Trägerschaft der Landschaftlichen Brandkasse Hannover und der Provinzial Lebensversicherung Hannover eine weitere Aufgabe in der Kultur- und Heimatpflege in der Region."
+          }
+        ]
       }
     },
     {
@@ -784,6 +953,16 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert kulturelle und soziale Projekte und bewahrt das regionale Kulturerbe",
+        "evidence": [
+          {
+            "source": "funktion-hoya-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Die Hoya-Diepholz’sche Landschaft hat sich von jeher für das kulturhistorische Erbe der Region eingesetzt, sowie kulturelle und soziale Projekte und Veranstaltungen unterstützt."
           }
         ]
       }
@@ -824,6 +1003,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Fördert Kultur, Heimatpflege und Wissenschaft im ehemaligen Fürstentum Lüneburg",
+        "evidence": [
+          {
+            "source": "funktion-lg-landschaft-ueber",
+            "location": "Über unsere Landschaft · Aufgaben",
+            "extract": "Die Landschaft des vormaligen Fürstentums Lüneburg nimmt entsprechend ihren finanziellen Möglichkeiten Aufgaben auf dem Gebiet der Kultur- und Heimatpflege und der Wissenschaftsförderung wahr."
+          }
+        ]
       }
     },
     {
@@ -850,6 +1039,16 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kultur und Heimatpflege in der Region des ehemaligen Fürstentums Osnabrück",
+        "evidence": [
+          {
+            "source": "funktion-os-landschaft-ueber",
+            "location": "Über unsere Landschaft",
+            "extract": "Die Landschaft des ehemaligen Fürstentums Osnabrück ist eine historische Landschaft im ehemaligen Fürstentum Osnabrück. Als Körperschaft des öffentlichen Rechts ist sie dem Gemeinwohl verpflichtet und sieht neben ihrer Trägerschaft der Landschaftlichen Brandkasse Hannover und der Provinzial Lebensversicherung Hannover eine weitere Aufgabe in der Kultur- und Heimatpflege in der Region."
           }
         ]
       }
@@ -888,6 +1087,21 @@
             "location": "S. 16 · Lagebericht · Geschäftsmodell",
             "extract": "Träger der Brandkasse sind die sechs historischen Landschaften des ehemaligen Königreichs Hannover als Körperschaften des öffentlichen Rechts und überkommene heimatgebundene Einrichtungen im Sinne des Art. 72 der Niedersächsischen Verfassung sowie die gemeinnützige Emsländische Landschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kultur und soziale Projekte; ist Mitträgerin des Landschaftsverbandes Stade",
+        "evidence": [
+          {
+            "source": "funktion-bv-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Als historische Landschaft sehen wir uns in der gesellschaftlichen Pflicht, kulturelle und soziale Projekte zu fördern und zu unterstützen."
+          },
+          {
+            "source": "funktion-bv-landschaft-kultur",
+            "location": "Kulturförderung",
+            "extract": "Die Landschaft der Herzogtümer Bremen und Verden widmet sich dieser Aufgabe durch ihre Mitträgerschaft des Landschaftsverbandes Stade e. V."
           }
         ]
       }
@@ -930,6 +1144,21 @@
             "source": "eml-verein-web",
             "location": "Kontakt · Anschrift",
             "extract": "49751 Sögel"
+          }
+        ]
+      },
+      "function": {
+        "value": "Fördert Kunst, Kultur und Bildung im Emsland und der Grafschaft Bentheim; auch regionale Forschung",
+        "evidence": [
+          {
+            "source": "eml-verein-web",
+            "location": "Mission",
+            "extract": "Wir fördern Kunst, Kultur, kulturelle Bildung und regionalbezogene Forschung in all ihren Facetten."
+          },
+          {
+            "source": "funktion-emslaendische-landschaft-satzung",
+            "location": "§ 2 · Zweck und Aufgaben",
+            "extract": "Zweck der Emsländischen Landschaft ist die Förderung von Kunst und Kultur, Heimatkunde und Heimatpflege sowie Erziehung und Volksbildung im Gebiet der Landkreise Emsland und Grafschaft Bentheim."
           }
         ]
       }
@@ -1000,6 +1229,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Rechtsschutzversicherer der öffentlichen Versicherer und Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "oerag-sfcr-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die ÖRAG Rechtsschutzversicherungs-Aktiengesellschaft (ÖRAG) mit Sitz in Düsseldorf ist der gemeinsame Partner für Rechtsschutzversicherungen der Gruppe öffentlicher Versicherer und der Sparkassen-Finanzgruppe."
+          }
+        ]
       }
     },
     {
@@ -1062,6 +1301,21 @@
             "location": "S. 47",
             "extract": "VöV Rückversicherung KöR, Berlin und Düsseldorf",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gruppeneigener Rückversicherer der öffentlichen Versicherer ohne Gewinnstreben",
+        "evidence": [
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die VöV Rückversicherung KöR (VöV Rück) ist der gruppeneigene Rückversicherer der öffentlichen Versicherungsunternehmen Deutschlands."
+          },
+          {
+            "source": "versicherer-voev-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die VöV Rück führt ihre Geschäfte ohne Gewinnstreben nach genossenschaftlichem Prinzip."
           }
         ]
       }
@@ -1152,6 +1406,16 @@
             "extract": "Das Trägerkapital beträgt 7 669 500 EUR."
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer einschließlich Kraftfahrtversicherung",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Neben ihrem historischen Zweig, der Gebäudefeuerversicherung, betreibt die Oldenburgische Landesbrandkasse seit 1995 auch die Schaden- und Unfallversicherung einschließlich der Kraftfahrtversicherung."
+          }
+        ]
       }
     },
     {
@@ -1236,6 +1500,16 @@
             "extract": "Das Trägerkapital beträgt 1 533 900 EUR."
           }
         ]
+      },
+      "function": {
+        "value": "Lebens- und Rentenversicherer",
+        "evidence": [
+          {
+            "source": "oevo-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Nach der zum 01.01.1995 erfolgten Umstrukturierung betreibt die Öffentliche Lebensversicherungsanstalt Oldenburg – wie zum Zeitpunkt der Gründung – wieder ausschließlich die Lebens- und Rentenversicherung."
+          }
+        ]
       }
     },
     {
@@ -1312,6 +1586,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Regionaler Schadenversicherer in Ostfriesland ohne Kraftfahrtversicherung",
+        "evidence": [
+          {
+            "source": "olbk-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "Das Geschäftsgebiet der Ostfriesischen Landschaftlichen Brandkasse ist der ehemalige Regierungsbezirk Aurich in Niedersachsen."
+          },
+          {
+            "source": "olbk-gb-2025",
+            "location": "PDF-S. 9",
+            "extract": "In ihrem Geschäftsgebiet betreibt die Ostfriesische Landschaftliche Brandkasse die Schadenversicherung mit Ausnahme der Kraftfahrtversicherung."
+          }
+        ]
       }
     },
     {
@@ -1339,7 +1628,22 @@
           }
         ]
       },
-      "structure": "entfällt"
+      "structure": "entfällt",
+      "function": {
+        "value": "Fördert Kultur, Wissenschaft und Bildung in Ostfriesland und wahrt friesische Traditionen",
+        "evidence": [
+          {
+            "source": "funktion-ostfriesische-landschaft-aufgaben",
+            "location": "Aufgaben · Nr. 1",
+            "extract": "Die Ostfriesische Landschaft erfüllt regionale Aufgaben insbesondere auf den Gebieten der Kultur, Wissenschaft und Bildung in und für Ostfriesland, unterstützt entsprechende Anliegen mit Rat und Tat und arbeitet mit den auf oben genannten Gebieten tätigen Organisationen zusammen."
+          },
+          {
+            "source": "funktion-ostfriesische-landschaft-aufgaben",
+            "location": "Aufgaben · Nr. 2",
+            "extract": "Die Ostfriesische Landschaft wahrt als Hüterin der friesischen Überlieferung zudem die geschichtlichen und kulturellen Zusammenhänge des friesischen Küstenraumes und pflegt die Verbundenheit mit allen Friesen innerhalb und außerhalb Europas."
+          }
+        ]
+      }
     },
     {
       "id": "oesa-feuer",
@@ -1393,6 +1697,21 @@
             "source": "oesa-satzung",
             "location": "Satzung ÖSA Feuer § 4 Abs. 2 · PDF-S. 9",
             "extract": "Das Trägerkapital beträgt 50.000.000,00 Euro."
+          }
+        ]
+      },
+      "function": {
+        "value": "Öffentlich-rechtlicher Schaden- und Unfallversicherer in Sachsen-Anhalt",
+        "evidence": [
+          {
+            "source": "oesa-satzung",
+            "location": "S. 6 (PDF-S. 8), § 1 Abs. 3",
+            "extract": "Die Anstalt betreibt die Schaden- und Unfallversicherung."
+          },
+          {
+            "source": "oesa-satzung",
+            "location": "S. 6 (PDF-S. 8), § 2",
+            "extract": "Das Geschäftsgebiet der Anstalt ist das Land Sachsen-Anhalt."
           }
         ]
       }
@@ -1451,6 +1770,21 @@
             "extract": "Das Trägerkapital beträgt 9.000.000,00 Euro."
           }
         ]
+      },
+      "function": {
+        "value": "Lebensversicherer und Verwalter von Versorgungseinrichtungen in Sachsen-Anhalt",
+        "evidence": [
+          {
+            "source": "oesa-satzung",
+            "location": "S. 18 (PDF-S. 20), § 1 Abs. 3",
+            "extract": "Die Anstalt betreibt alle Arten der Lebensversicherung, Kapitalisierungsgeschäfte und Geschäfte der Verwaltung von Versorgungseinrichtungen."
+          },
+          {
+            "source": "oesa-satzung",
+            "location": "S. 18 (PDF-S. 20), § 2",
+            "extract": "Das Geschäftsgebiet der Anstalt ist das Land Sachsen-Anhalt."
+          }
+        ]
       }
     },
     {
@@ -1488,6 +1822,21 @@
             "location": "S. 69 · Anhang · Anteile an verbundenen Unternehmen",
             "extract": "ALTE OLDENBURGER Beteiligungsgesellschaft AG, Vechta",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Holding der ALTE OLDENBURGER und Provinzial Krankenversicherung Hannover",
+        "evidence": [
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8 · Lagebericht · Geschäftsmodell",
+            "extract": "Die Krankenversicherungsgruppe besteht aus den drei Aktiengesellschaften ALTE OLDENBURGER Krankenversicherung AG (ALTE OLDENBURGER), Provinzial Krankenversicherung sowie deren Holdinggesellschaft ALTE OLDENBURGER Beteiligungsgesellschaft AG (Beteiligungsgesellschaft)."
+          },
+          {
+            "source": "vgh-pk-gb-2025",
+            "location": "PDF-S. 8 · Lagebericht · Geschäftsmodell",
+            "extract": "Sowohl die ALTE OLDENBURGER als auch die Provinzial Krankenversicherung sind hundertprozentige Töchter der Beteiligungsgesellschaft und betreiben das operative Krankenversicherungsgeschäft."
           }
         ]
       }
@@ -1529,6 +1878,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Privater Kranken- und Pflegeversicherer mit Schwerpunkt Krankheitskostenvollversicherung",
+        "evidence": [
+          {
+            "source": "ao-kv-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Geschäftsgegenstand der ALTE OLDENBURGER ist das private Kranken- und Pflegeversicherungsgeschäft. Den Vertriebsschwerpunkt bildet dabei die Krankheitskostenvollversicherung."
+          }
+        ]
       }
     },
     {
@@ -1568,6 +1927,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Auslandsreisekrankenversicherer mit Beteiligungen an Krankenversicherern",
+        "evidence": [
+          {
+            "source": "ao-vvag-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Der Geschäftsgegenstand des ALTE OLDENBURGER Krankenversicherung von 1927 V.V.a.G. ist das private Auslandsreisekrankenversicherungsgeschäft"
+          },
+          {
+            "source": "ao-vvag-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Weiterer Unternehmenszweck des Vereins ist das Halten und Verwalten von Beteiligungen an Krankenversicherungsunternehmen."
+          }
+        ]
       }
     },
     {
@@ -1605,6 +1979,21 @@
             "location": "S. 69 · Anhang · Anteile an verbundenen Unternehmen",
             "extract": "Norddeutsche Gesellschaft für Vermögensanlagen der Landschaftlichen Brandkasse Hannover mbH, Hannover",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält und verwaltet Beteiligungen und börsennotierte Aktien für die Brandkasse",
+        "evidence": [
+          {
+            "source": "funktion-vgh-gruppe-sfcr-2025",
+            "location": "S. 56/57 (PDF-S. 56) · Übersicht Gruppenunternehmen",
+            "extract": "Norddeutsche Ges. für Vermögensanlagen der LH mbH, Hannover […] Halten/Management von Beteiligungen und börsennotierten Aktien"
+          },
+          {
+            "source": "dr-sfcr-2025",
+            "location": "PDF-S. 13 · Qualifizierte Beteiligungen",
+            "extract": "Norddeutsche Gesellschaft für Vermögensanlagen der Landschaftlichen Brandkasse Hannover mbH · 20,00"
           }
         ]
       }
@@ -1673,6 +2062,16 @@
             "location": "PDF-S. 68",
             "extract": "Das Gezeichnete Kapital beträgt zum 31. Dezember 2025 insgesamt 25.000 Tsd. € und ist in 488.958 Stückaktien eingeteilt.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Rückversicherer für Sach- und Unfallrisiken sowie Lebens- und Gesundheitsrisiken",
+        "evidence": [
+          {
+            "source": "versicherer-dr-gb-2025",
+            "location": "PDF-S. 8",
+            "extract": "Die Deutsche Rückversicherung AG (Deutsche Rück) ist ein Multiline-Rückversicherer mit dem Schwerpunkt Property & Casualty, ergänzt um die Rückversicherung in Life & Health."
           }
         ]
       }

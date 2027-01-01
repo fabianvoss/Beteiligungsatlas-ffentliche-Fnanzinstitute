@@ -75,6 +75,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält und verwaltet Unternehmensbeteiligungen im Interesse des Landes Niedersachsen",
+        "evidence": [
+          {
+            "source": "hanbg-bericht-2025",
+            "location": "PDF-S. 4 · B. Struktur der Gesellschaft",
+            "extract": "Gegenstand des Unternehmens ist das Halten und Verwalten von Beteiligungen an Unternehmen im Interesse des Landes Niedersachsen."
+          }
+        ]
       }
     }
   ],

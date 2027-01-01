@@ -558,6 +558,31 @@ test("Zurück am Zoomlimit bewahrt die gespeicherte Nähe über eine andere Kopf
   });
 });
 
+test("Zurück über eine andere Kopfhöhe erhält den unveränderten Kartenausschnitt", () => {
+  const saved = { x: -140.5847519264995, y: 156.2250587815186, zoom: 6.875 };
+  const restored = today(laptop, "svbw");
+  const temporary = today({ ...laptop, height: laptop.height + 6 }, "svbw");
+  // The actual fits from the Desktop return, including the taller preview.
+  const original = {
+    ...restored,
+    sky: { ...restored.sky, fit: 0.6087464131179899 },
+  };
+  const intermediate = {
+    ...temporary,
+    sky: { ...temporary.sky, fit: 0.6181117425505743 },
+  };
+  const journey = new Journey();
+  journey.choose();
+  journey.open(intermediate, saved);
+  assert.equal(journey.view.k, intermediate.sky.fit * saved.zoom);
+  journey.resized(intermediate, original);
+  assert.deepEqual(journey.view, {
+    x: saved.x,
+    y: saved.y,
+    k: original.sky.fit * saved.zoom,
+  });
+});
+
 test("Eine echte Bewegung verwirft den ausstehenden Rückkehrzoom", () => {
   const original = returnTerrain(547);
   const transient = returnTerrain(552);

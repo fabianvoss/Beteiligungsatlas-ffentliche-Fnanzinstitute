@@ -1092,6 +1092,182 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitze-176-schwandorf-ortsrecht-2003",
+      "title": "9.1.1 Zweckverband Sparkasse im Landkreis Schwandorf (Überblick, Stand September 2003)",
+      "publisher": "Stadt Schwandorf",
+      "url": "https://www.schwandorf.de/media/custom/292_622_1.PDF?1418394873=",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-bayern-aufgaben",
+      "title": "Aufgaben",
+      "publisher": "Bürgschaftsbank Bayern GmbH",
+      "url": "https://by.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-bavariadirekt-gb-2025",
+      "title": "Geschäftsbericht 2025 – BavariaDirekt Versicherung AG",
+      "publisher": "BavariaDirekt Versicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/97/2e/784214/BDAG_Geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-bbkk-gb-2025",
+      "title": "Geschäftsbericht 2025 – Bayerische Beamtenkrankenkasse AG",
+      "publisher": "Bayerische Beamtenkrankenkasse AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/0c/37/794398/VKB_GB25_BK.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-blbv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Bayerische Landesbrandversicherung AG",
+      "publisher": "Bayerische Landesbrandversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/cc/59/784071/VKB_GB25_BLBV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-ukv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Union Krankenversicherung AG",
+      "publisher": "Union Krankenversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/33/53/794436/VKB_GB25_UKV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-urv-gb-2025",
+      "title": "Geschäftsbericht 2025 – Union Reiseversicherung AG",
+      "publisher": "Union Reiseversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/fb/03/794194/VKB_GB25_URV.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-vkb-rueck-gb-2025",
+      "title": "Geschäftsbericht 2025 – Versicherungskammer Bayern Konzern-Rückversicherung AG",
+      "publisher": "Versicherungskammer Bayern Konzern-Rückversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/e1/ec/784167/VKB_GB25_Rueck.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-180-vkb-pk-gb-2025",
+      "title": "Geschäftsbericht 2025 – Versicherungskammer Bayern Pensionskasse AG",
+      "publisher": "Versicherungskammer Bayern Pensionskasse AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/4d/66/793980/PK-AG_Geschaeftsbericht-2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-baybg-startseite",
+      "title": "BayBG – Bayerische Beteiligungsgesellschaft",
+      "publisher": "BayBG Bayerische Beteiligungsgesellschaft mbH",
+      "url": "https://baybg.com/de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-240788-ad",
+      "title": "AG München HRB 240788, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:05",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-3912-ad",
+      "title": "AG München HRB 3912, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:05",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-3988-ad",
+      "title": "AG München HRB 3988, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-4598-ad",
+      "title": "AG München HRB 4598, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-7310-ad",
+      "title": "AG München HRB 7310, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:04",
+      "publisher": "Amtsgericht München, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvb-portraet",
+      "title": "Über uns – Unser Porträt",
+      "publisher": "Genossenschaftsverband Bayern e.V.",
+      "url": "https://www.gv-bayern.de/verband/unser-portraet/ueberblick.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -6172,7 +6348,17 @@
         }
       ],
       "context": [],
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Schwandorf",
+        "evidence": [
+          {
+            "source": "sitze-176-schwandorf-ortsrecht-2003",
+            "location": "Nr. 9.1.1 · PDF-S. 1 · Stand September 2003",
+            "extract": "Er hat seinen Sitz in Schwandorf."
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-schwandorf",
@@ -11368,6 +11554,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Kredite zur Finanzierung gewerblicher Vorhaben",
+        "evidence": [
+          {
+            "source": "funktion-180-bayern-aufgaben",
+            "location": "Aufgaben",
+            "extract": "Grundsätzlich können wir alle Kreditarten verbürgen, die von Kreditinstituten zur Finanzierung gewerblicher Vorhaben angeboten werden."
+          }
+        ]
       }
     },
     {
@@ -11423,6 +11619,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Garantien für Beteiligungsfinanzierungen des bayerischen Mittelstands",
+        "evidence": [
+          {
+            "source": "by-bgg-2024",
+            "location": "S. 6 · Gesellschaftszweck",
+            "extract": "Übernahme von Garantien für beschränkt haftende Beteiligungen von privaten Kapitalbeteiligungsgesellschaften an mittelständischen Unternehmen der gewerblichen Wirtschaft und des Gartenbaus in Bayern."
+          }
+        ]
       }
     },
     {
@@ -11470,6 +11676,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "BayBG Bayerische Beteiligungsgesellschaft mbH, München · 33.617.050,00 · 9,35",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Beteiligungskapital und Venture Capital für den Mittelstand in Bayern",
+        "evidence": [
+          {
+            "source": "funktion-baybg-startseite",
+            "location": "Startseite · Finanzierungslösungen, die zu Ihnen passen",
+            "extract": "Ob Wachstum, Krise, Nachfolge oder Neuausrichtung – wir unterstützen mittelständische Unternehmen in Bayern mit stillen und offenen Beteiligungen sowie Venture Capital."
           }
         ]
       }
@@ -11521,6 +11737,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Gartenbau und verwandte Betriebe",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-4598-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung mittelständischer Unternehmen des Gartenbaus einschließlich der Baumschulen sowie verwandter Betriebe durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
+          }
+        ]
       }
     },
     {
@@ -11570,6 +11796,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert mittelständischen Handel und Existenzgründungen",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-3988-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung von Unternehmen des mittelständischen Handels und deren Existenzgründung durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung"
+          }
+        ]
       }
     },
     {
@@ -11617,6 +11853,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kreditgarantiegemeinschaft des Hotel- und Gaststättengewerbes in Bayern Gesellschaft mit beschränkter Haftung, München · 350.000,00 · 7,14",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Hotel- und Gaststättenbetriebe",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-7310-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung mittelständischer Unternehmen des Hotel- und Gaststättengewerbes und verwandter Betriebe durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
           }
         ]
       }
@@ -11676,6 +11922,16 @@
             "location": "PDF-S. 91 · Sonstige Beteiligungen im hoheitlichen Bereich",
             "extract": "Kredit-Garantiegemeinschaft des bayerischen Handwerks Gesellschaft mit beschränkter Haftung, München · 100.000,00 · 10,00 · 10.000,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet die Beteiligung an der Bürgschaftsbank Bayern; fördert Handwerk und handwerksähnliche Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-3912-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Förderung von Handwerksbetrieben und handwerksähnlichen Unternehmen durch Beteiligung an der Bürgschaftsbank Bayern GmbH sowie Halten und Verwaltung dieser Beteiligung."
           }
         ]
       }
@@ -11750,6 +12006,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Digitalbank für Privat- und Geschäftskunden",
+        "evidence": [
+          {
+            "source": "by-dkb-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Klare Strukturen und verständliche Prozesse unterstützen Privat- und Geschäftskund*innen dabei, ihre Bankgeschäfte einfach und effizient online zu erledigen."
+          }
+        ]
       }
     },
     {
@@ -11786,6 +12052,21 @@
             "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
             "extract": "Bayerischer Versicherungsverband Versicherungsaktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer mit konzerninternem Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "betreibt im selbst abgeschlossenen Geschäft alle Zweige der Schaden- und Unfallversicherung"
+          },
+          {
+            "source": "by-vkb-bvv-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Im in Rückdeckung übernommenen Geschäft übernimmt der Bayerischer Versicherungsverband das gesamte selbst abgeschlossene Geschäft der BavariaDirekt Versicherung AG"
           }
         ]
       }
@@ -11826,6 +12107,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt die Rückversicherung des Konzerns Versicherungskammer",
+        "evidence": [
+          {
+            "source": "funktion-180-vkb-rueck-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "bündelt die Rückversicherungsaktivitäten des Konzerns Versicherungskammer und stärkt damit die Marktposition seiner Erstversicherer am Rückversicherungsmarkt."
+          }
+        ]
       }
     },
     {
@@ -11862,6 +12153,21 @@
             "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
             "extract": "Bayerische Landesbrandversicherung Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gebäude- und Sachversicherer in Bayern und der Pfalz, Konzerndienstleistungen",
+        "evidence": [
+          {
+            "source": "funktion-180-blbv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Der in Bayern und der Pfalz regional tätige Schaden- und Unfallversicherer bietet Feuer-, Wohngebäude-, Elementarschaden- und andere Sachversicherungen an."
+          },
+          {
+            "source": "funktion-180-blbv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Neben dem Betrieb der Schaden- und Unfallversicherung übernimmt die Bayerische Landesbrandversicherung zentrale Dienstleistungsaufgaben für Unternehmen des Konzerns Versicherungskammer."
           }
         ]
       }
@@ -11902,6 +12208,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer für Privatkunden im Direktvertrieb",
+        "evidence": [
+          {
+            "source": "funktion-180-bavariadirekt-gb-2025",
+            "location": "S. 11 (PDF-S. 11) · Geschäft",
+            "extract": "Der Schaden- und Unfallversicherer bietet für private Kunden Versicherungsschutz in den Sparten Kraftfahrt-, Haftpflicht-, Unfall-, Hausrat-, Wohngebäude- und Beistandsleistungsversicherungen. Der Schwerpunkt der Geschäftstätigkeit liegt auf dem Direktvertrieb."
+          }
+        ]
       }
     },
     {
@@ -11938,6 +12254,21 @@
             "location": "S. 54 (PDF-S. 54) · Anteilsbesitz",
             "extract": "Bayerische Beamtenkrankenkasse Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Private Kranken- und Pflegeversicherung, auch Beihilfeablöseversicherung",
+        "evidence": [
+          {
+            "source": "funktion-180-bbkk-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Die Unternehmen bieten eine umfassende Produktpalette mit bedarfsorientierten und leistungsstarken Krankheitskostenvoll- und Krankheitskostenzusatzversicherungen sowie Pflegeversicherungen, Beamtenversicherungen und betrieblichen Krankenversicherungen. In der Beihilfeablöseversicherung ist die Bayerische Beamtenkrankenkasse Marktführer in Deutschland."
+          },
+          {
+            "source": "funktion-180-bbkk-gb-2025",
+            "location": "S. 21 (PDF-S. 21) · Chancenbericht",
+            "extract": "Die Beihilfeablöseversicherung ist eine Versicherung für beihilfeverpflichtete Arbeitgeber (zum Beispiel Kommunen und kirchliche Einrichtungen)."
           }
         ]
       }
@@ -11978,6 +12309,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Private Kranken- und Pflegeversicherung, auch für Auslandsreisen",
+        "evidence": [
+          {
+            "source": "funktion-180-ukv-gb-2025",
+            "location": "S. 10 (PDF-S. 10) · Geschäft",
+            "extract": "Die Unternehmen bieten eine umfassende Produktpalette mit bedarfsorientierten und leistungsstarken Krankheitskostenvoll- und Krankheitskostenzusatzversicherungen sowie mit Pflegeversicherungen und betrieblichen Krankenversicherungen. Bei der Auslandsreise-Krankenversicherung gehört die Union Krankenversicherung zu den führenden Anbietern in Deutschland."
+          }
+        ]
       }
     },
     {
@@ -12014,6 +12355,16 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Union Reiseversicherung Aktiengesellschaft · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Reiseversicherer, vor allem Reiserücktrittskostenversicherung",
+        "evidence": [
+          {
+            "source": "funktion-180-urv-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Ertragslage · Beiträge",
+            "extract": "Mit gebuchten Bruttobeiträgen von 82,2 (82,7) Mio. Euro war die Reise-Rücktrittskosten-Versicherung nach wie vor die beitragsstärkste Versicherungsart."
           }
         ]
       }
@@ -12058,6 +12409,21 @@
             "extract": "Genossenschaftsverband Bayern e.V. […] 80333 München"
           }
         ]
+      },
+      "function": {
+        "value": "Prüft, berät und vertritt die bayerischen Genossenschaften",
+        "evidence": [
+          {
+            "source": "funktion-gvb-portraet",
+            "location": "Wer wir sind",
+            "extract": "Der Genossenschaftsverband Bayern e.V. (GVB) vertritt seit mehr als 130 Jahren die Interessen bayerischer Genossenschaften."
+          },
+          {
+            "source": "funktion-gvb-portraet",
+            "location": "Welchen Auftrag wir erfüllen",
+            "extract": "Wir prüfen unsere Mitglieder, wir beraten sie betriebswirtschaftlich, steuerlich oder rechtlich und wir qualifizieren ihre Mitarbeitenden weiter."
+          }
+        ]
       }
     },
     {
@@ -12096,6 +12462,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Betriebliche Altersvorsorge mit Schutz bei Berufsunfähigkeit und für Hinterbliebene",
+        "evidence": [
+          {
+            "source": "funktion-180-vkb-pk-gb-2025",
+            "location": "S. 6 (PDF-S. 6) · Geschäft",
+            "extract": "bietet ihren Kunden im Rahmen der betrieblichen Altersvorsorge Versicherungsschutz zur Absicherung von Lebensrisiken. Die Kunden können für ihr Alter finanziell vorsorgen, sich gegen Berufsunfähigkeit absichern und Vorsorge für ihre Hinterbliebenen treffen."
+          }
+        ]
       }
     },
     {
@@ -12132,6 +12508,21 @@
             "location": "S. 56 (PDF-S. 56) · Anteilsbesitz",
             "extract": "Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH · München · 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält Beteiligungen an Versicherern und vermittelt Versicherungs- und Finanzprodukte",
+        "evidence": [
+          {
+            "source": "funktion-by-hrb-240788-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Halten, Verwaltung und Nutzung eigenen und fremden Vermögens, insbesondere durch Beteiligung an Versicherungsgesellschaften sowie Vermittlung von Versicherungs- und Finanzprodukten."
+          },
+          {
+            "source": "funktion-by-hrb-240788-ad",
+            "location": "PDF-S. 1 · Nr. 6 b) Sonstige Rechtsverhältnisse",
+            "extract": "Die Versicherungskammer Rechtsschutz Vertriebs- und Service GmbH mit dem Sitz in München (Amtsgericht München HRB 42052) ist auf Grund des Verschmelzungsvertrages vom 25.07.2025 und der Beschlüsse der Gesellschafterversammlungen vom selben Tag mit der Gesellschaft verschmolzen."
           }
         ]
       }

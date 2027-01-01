@@ -795,6 +795,281 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "sitze-176-wsl-ureg-2025",
+      "title": "Veröffentlichungsmetadaten: Jahresabschluss zum Geschäftsjahr vom 01.10.2024 bis zum 30.09.2025",
+      "publisher": "Unternehmensregister",
+      "url": "https://www.unternehmensregister.de/de/veroeffentlichung?payload=S5CnLRTYxjqNye__ADvV8z2Q-w5fZ_5RRs1xrY-BCI736GlXQdZhlWUyDh5jq5m4WzHdvlUa0I__KEy2GWBwXEZMt1WALg3cGGUFYlgP4bJ7iB38Xqw7ZwMyjzR6k3Y3oVFCLhCFsMfnqL1PrU7PlbOcPvgzvXeQP4c9AGZdkLuEYrvdZCSjEHgPUh6_g2xRzUUsAcIdOJsBsYAT7ofAsHTuRJunjvh_AG_XY104w023JtM",
+      "version": "2025-09-30",
+      "published": "2026-04-15",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitze-176-svn-ureg-2025",
+      "title": "Veröffentlichungsmetadaten: Jahresabschluss zum Geschäftsjahr vom 01.01.2025 bis zum 31.12.2025",
+      "publisher": "Unternehmensregister",
+      "url": "https://www.unternehmensregister.de/de/veroeffentlichung?payload=6qEnXAvLagqjcL9p-6Y6WuRaj3A-B4unFkEI3T7_epVwI3rijKfOcP02buHYEteVhTUYtdkCRPXkaVzBOX65dGGs-Pm-zILwtNwhFYHp7pg3l_ozNIHu9O2Xkj2dENOqVqAE5hq65mDUCojbWuOWslpsl9ILH4ApnAZRwBYFiffklVGyiHrsKudhb5wBhT79IYSQSgaUZQih3v9kaObbR8CFU_x0ugrGgNSv02xOHbHUO_Hn",
+      "version": "2025-12-31",
+      "published": "2026-08-13",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitze-176-worldline-aeb-2023",
+      "title": "Allgemeine Einkaufs- und Lieferbedingungen der Worldline Payone Holding GmbH, Stand 04/2023",
+      "publisher": "Worldline Payone Holding GmbH",
+      "url": "https://media3.payone.com/f/64176/x/cbc67d2f46/payone_aeb-holding.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-assistance-partner-rolle",
+      "title": "assistance partner – Unternehmensprofil",
+      "publisher": "assistance partner GmbH & Co. KG",
+      "url": "https://www.assistancepartner.de/assistance-partner",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-be-hrb-211584-ad",
+      "title": "Amtsgericht Charlottenburg, HRB 211584 B – aktueller Abdruck, Abruf 29.12.2026 15:31",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Charlottenburg",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-dl-ag-datenschutz",
+      "title": "Datenschutzhinweise – Deutsche Leasing AG",
+      "publisher": "Deutsche Leasing AG",
+      "url": "https://www.deutsche-leasing.com/site/DL.com/get/documents_E1547521651/cms/downloads/Gesetzliche%20Inhalte/Datenschutzhinweis%20DE-EN/15141_15375_DS_IZGV_01_20250227.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-55467-ad",
+      "title": "Amtsgericht Frankfurt am Main, HRB 55467 – aktueller Abdruck, Abruf 29.12.2026 15:30",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Frankfurt am Main",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ni-hrb-7481-ad",
+      "title": "Amtsgericht Hannover, HRB 7481 – aktueller Abdruck, Abruf 29.12.2026 15:30",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Hannover",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-da-karriere",
+      "title": "Karriere bei der Deutschen Assistance-Gruppe",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/karriere/wir-als-arbeitgeber/deutsche-assistance.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-gb-2023",
+      "title": "Geschäftsbericht 2023 – ÖRAG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/dam/jcr%3A4e74ce56-6291-4379-afe9-46b8e8cbc4be/GB_OERAG_2023_finale_Druckversion.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oerag-unternehmensgruppe",
+      "title": "Unternehmensgruppe – ÖRAG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/ueber-uns/unternehmensgruppe.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oev-ueber-uns",
+      "title": "Digitalisierungspartner für digitale Lösungen – OEV Online Dienste",
+      "publisher": "OEV Online Dienste GmbH",
+      "url": "https://oev-online.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hra-69478-ad",
+      "title": "Amtsgericht München, HRA 69478 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht München",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-hrb-104205-ad",
+      "title": "Amtsgericht München, HRB 104205 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht München",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-nw-hrb-17112-ad",
+      "title": "Amtsgericht Münster, HRB 17112 – aktueller Abdruck, Abruf 29.12.2026 15:48",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Münster",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-oevx-provinzial-pm-2025",
+      "title": "Provinzial Konzern und Konzern Versicherungskammer stärken mit der ÖVX GmbH ihre strategische Partnerschaft",
+      "publisher": "Provinzial Holding AG / Konzern Versicherungskammer",
+      "url": "https://www.provinzial-konzern.de/dam/jcr%3A17e4d031-b110-455b-bcd8-50bf82eff859/2025-12-05%20Pressemitteilung%20%C3%96VX-final.pdf",
+      "version": "2025-12-05",
+      "published": "2025-12-05",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-payone-datenschutz",
+      "title": "Datenschutzinformationen für Karteninhaber",
+      "publisher": "PAYONE GmbH",
+      "url": "https://www.payone.com/DE-de/dsgvo",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-reha-assist-privat",
+      "title": "Privatpersonen – Rehabilitation und Vorsorge",
+      "publisher": "reha assist GmbH",
+      "url": "https://www.reha-assist.com/privatpersonen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-s-schufa-osna-gb-2022",
+      "title": "Geschäftsbericht 2022 – Sparkasse Osnabrück",
+      "publisher": "Sparkasse Osnabrück",
+      "url": "https://www.sparkasse-osnabrueck.de/content/dam/myif/spk-osnabrueck/work/dokumente/pdf/allgemein/ihre%20sparkasse/berichte/geschaeftsbericht_2022.pdf?n=true",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-s-servicepartner-produkte",
+      "title": "Verlässliche Leistungen am Puls der Zeit",
+      "publisher": "S-Servicepartner Deutschland GmbH",
+      "url": "https://www.s-servicepartner.de/S-Servicepartner/Produkte/index.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-schufa-trust",
+      "title": "SCHUFA Trust Center – Sicherheitsmaßnahmen",
+      "publisher": "SCHUFA Holding AG",
+      "url": "https://trust.schufa.de/controls",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-be-hrb-258504-ad",
+      "title": "Amtsgericht Charlottenburg, HRB 258504 B – aktueller Abdruck, Abruf 29.12.2026 16:07",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Charlottenburg",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-src-ueber-uns",
+      "title": "Über uns – SRC Security Research & Consulting GmbH",
+      "publisher": "SRC Security Research & Consulting GmbH",
+      "url": "https://src-gmbh.de/ueber-uns/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sv-informatik-faq",
+      "title": "Häufige Fragen & Antworten – Über SV Informatik",
+      "publisher": "SV Informatik GmbH",
+      "url": "https://www.sv-informatik.de/karriere/faq.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hra-3330-cd",
+      "title": "Amtsgericht Bad Homburg v.d. Höhe, HRA 3330 – chronologischer Abdruck, Abruf 29.12.2026 16:18",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Bad Homburg v.d. Höhe",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -1037,6 +1312,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Vertritt die Deka Erwerbsgesellschaft (Beteiligungsvertrag 2021)",
+        "evidence": [
+          {
+            "source": "verbund-deka-beteiligungsvertrag-2021",
+            "location": "PDF-S. 1 · Vertragspartner Nr. 3",
+            "extract": "Deka Erwerbsgesellschaft mbH & Co. KG, eingetragen im Handelsregister des Amtsgerichts Frankfurt (Oder) unter HRA 2799, vertreten durch Deka Anteilseigner GmbH"
+          },
+          {
+            "source": "verbund-deka-gruppe-gb-2025",
+            "location": "PDF-S. 13 · Rechtliche Struktur",
+            "extract": "50 Prozent der Anteile werden über die Deka Erwerbsgesellschaft mbH & Co. KG gehalten."
+          }
+        ]
       }
     },
     {
@@ -1107,7 +1397,7 @@
         ]
       },
       "function": {
-        "value": "Hält einen nominellen Eigenanteil der DekaBank ohne gegenwärtige Gewinn- oder Liquidationsrechte",
+        "value": "Hält nominellen DekaBank-Eigenanteil derzeit ohne Gewinn- oder Liquidationsrechte; Ausschluss gilt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann",
         "evidence": [
           {
             "source": "verbund-deka-beteiligungsvertrag-2021",
@@ -1528,7 +1818,32 @@
       "aliases": [
         "IZB SOFT Verwaltungs-GmbH & Co. KG",
         "SBG Verwaltungs-GmbH & Co. KG"
-      ]
+      ],
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der Finanz Informatik",
+        "evidence": [
+          {
+            "source": "verbund-fi-gesellschaftsstruktur",
+            "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+            "extract": "SBG Bayern mbH & Co. KG."
+          },
+          {
+            "source": "verbund-fi-nhb-2023",
+            "location": "PDF-S. 7 · Unsere Gesellschafter",
+            "extract": "IZB SOFT Verwaltungs-GmbH & Co. KG, München"
+          },
+          {
+            "source": "svb-jahresabschluss-2025",
+            "location": "S. 3 (PDF-S. 9) · Ziffer 15",
+            "extract": "SBG Verwaltungs-GmbH & Co. KG, München (vormals IZB SOFT Verwaltungs-GmbH & Co. KG, München)"
+          },
+          {
+            "source": "funktion-by-hra-69478-ad",
+            "location": "PDF-S. 1 Nr. 5c",
+            "extract": "Kommanditist(en): Kreis- und Stadtsparkasse Erding-Dorfen, Sitz: Erding-Dorfen (AG München HRA 76084), Haftsumme: 13.293,59 EUR"
+          }
+        ]
+      }
     },
     {
       "id": "sbg-bayern-verwaltung",
@@ -1589,7 +1904,27 @@
           }
         ]
       },
-      "aliases": ["IZB Soft Verwaltungs-GmbH"]
+      "aliases": ["IZB Soft Verwaltungs-GmbH"],
+      "function": {
+        "value": "Komplementärin der SBG Bayern mbH & Co. KG; Geschäftsführungs- und Haftungsfunktion laut Satzung",
+        "evidence": [
+          {
+            "source": "funktion-by-hra-69478-ad",
+            "location": "PDF-S. 1 Nr. 3b",
+            "extract": "Persönlich haftender Gesellschafter: SBG Bayern - Verwaltungs-GmbH, Sitz: München (AG München HRB 104205)"
+          },
+          {
+            "source": "funktion-by-hrb-104205-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Übernahme der Geschäftsführungs- und Haftungsfunktion eines Vollhafters in einer Personenhandelsgesellschaft, die Erwerb und Verwaltung von Beteiligungen an Unternehmen zum Gegenstand hat."
+          },
+          {
+            "source": "funktion-by-hrb-104205-ad",
+            "location": "PDF-S. 1 Nr. 6a",
+            "extract": "Zuletzt geändert durch Beschluss vom 08.10.2025"
+          }
+        ]
+      }
     },
     {
       "id": "si-bw-kg",
@@ -1664,7 +1999,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält eine Beteiligung an der Finanz Informatik",
+        "evidence": [
+          {
+            "source": "verbund-fi-gesellschaftsstruktur",
+            "location": "Durch unsere Gesellschaftsstruktur sind wir fest in der S-Finanzgruppe verankert",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart"
+          },
+          {
+            "source": "verbund-fi-nhb-2023",
+            "location": "PDF-S. 7 · Unsere Gesellschafter",
+            "extract": "SI-BW Beteiligungsgesellschaft mbH & Co. KG, Stuttgart"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-kg",
@@ -1862,6 +2212,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Beaufsichtigtes Finanzdienstleistungsinstitut und Mutter der Deutsche Leasing Gruppe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 15 · Überblick",
+            "extract": "Die Deutsche Sparkassen Leasing AG & Co. KG mit Sitz in Bad Homburg v.d. Höhe (nachfolgend auch DL KG genannt) ist das Mutterunternehmen der Deutsche Leasing Gruppe und unterliegt als Finanzdienstleistungsinstitut der Aufsicht durch die Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) und die Deutsche Bundesbank."
+          }
+        ]
       }
     },
     {
@@ -1891,7 +2251,27 @@
           "asOf": "2025-09-30"
         }
       ],
-      "structure": "teilweise"
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 79 (PDF-S. 79) · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft, Bad Homburg v. d. Höhe, mit einem Gezeichneten Kapital von 50.000,00 Euro."
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Persönlich haftende und geschäftsführende Gesellschafterin der Deutsche Leasing KG",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 79 · Konzernanhang",
+            "extract": "Persönlich haftende und geschäftsführende Gesellschafterin des Mutterunternehmens ist die Deutsche Sparkassen Leasing Verwaltungs-Aktiengesellschaft"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-ag",
@@ -1919,7 +2299,32 @@
           "asOf": "2025-09-30"
         }
       ],
-      "structure": "teilweise"
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing AG · Bad Homburg v. d. Höhe · 100,0"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Operative Marktgesellschaft der Deutsche Leasing Gruppe; zentrale Datenverarbeitung",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 16 · Organisation und Struktur",
+            "extract": "Die Deutsche Leasing Gruppe wird am Markt über die Deutsche Leasing AG mit ihren Geschäftsfeldern"
+          },
+          {
+            "source": "funktion-dl-ag-datenschutz",
+            "location": "PDF-S. 1 · Datenverarbeitung in der Gruppe",
+            "extract": "nimmt die Deutsche Leasing AG zentral die Aufgaben der Datenverarbeitung unter Einsatz von Datenverarbeitungsanlagen für die unter obigem Link aufgeführten Unternehmen der Deutsche Leasing Gruppe wahr"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-leasing-finance",
@@ -1947,7 +2352,27 @@
           "asOf": "2025-09-30"
         }
       ],
-      "structure": "teilweise"
+      "seats": {
+        "value": "Bad Homburg v. d. Höhe",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "S. 61 (PDF-S. 61) · Wichtige Beteiligungen des Mutterunternehmens",
+            "extract": "Deutsche Leasing Finance GmbH · Bad Homburg v. d. Höhe · 100,0"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Investitionskredite, Bürgschaften und Händlereinkaufsfinanzierungen",
+        "evidence": [
+          {
+            "source": "verbund-dl-gb-2024-25",
+            "location": "PDF-S. 18",
+            "extract": "Die Deutsche Leasing Finance GmbH (DLF) erweitert das Produktangebot der Deutsche Leasing Gruppe durch verschiedene Kreditprodukte. In ihrer Eigenschaft als Kreditinstitut stellt sie den Kunden der Deutsche Leasing Gruppe hauptsächlich Investitionskredite, Bürgschaften und Händlereinkaufsfinanzierungen zur Verfügung"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-factoring-gmbh",
@@ -2004,7 +2429,17 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin der Deutsche Factoring Bank GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-dfb-lagebericht-2025",
+            "location": "S. 1 (PDF-S. 3) · General information about the Bank",
+            "extract": "Our general partner is Deutsche Factoring GmbH, Bremen."
+          }
+        ]
+      }
     },
     {
       "id": "nsl-leasing-kg",
@@ -2040,6 +2475,16 @@
             "location": "S. F-17 (PDF-S. 118) · Anteilsbesitz · Posten 7",
             "extract": "NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co. KG · Hannover · 42.551 ² · 52,3 · 0",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: NSL Niedersächsische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co KG, Hannover (Amtsgericht Hannover, HRA 25916), Haftsumme: 16.428.490,00 EUR."
           }
         ]
       }
@@ -2080,6 +2525,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: RSL Rheinische Sparkassen Leasing Beteiligungsgesellschaft mbH & Co.KG, Düsseldorf (Amtsgericht Düsseldorf, HRA 13842), Haftsumme: 52.832.822,00 EUR."
+          }
+        ]
       }
     },
     {
@@ -2107,7 +2562,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "seats": {
+        "value": "Stuttgart",
+        "evidence": [
+          {
+            "source": "sitze-176-wsl-ureg-2025",
+            "location": "Amtliche Veröffentlichungsmetadaten (Trefferliste), HRA 12779 Stuttgart; Jahresabschluss 01.10.2024–30.09.2025, Veröffentlichung 15.04.2026",
+            "extract": "WSL Württembergische Sparkassen-Leasing- Beteiligungsgesellschaft mbH & Co.KG, Stuttgart"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält als Kommanditistin eine Beteiligung an der Deutschen Leasing",
+        "evidence": [
+          {
+            "source": "funktion-he-hra-3330-cd",
+            "location": "PDF-S. 32 · Lfd. Nr. 61 vom 14.11.2025",
+            "extract": "Kommanditist/in: WSL Württembergische Sparkassen-Leasing Beteiligungsgesellschaft mbH & Co. KG, Stuttgart (Amtsgericht Stuttgart, HRA 12779), Haftsumme: 20.057.040,00 EUR."
+          }
+        ]
+      }
     },
     {
       "id": "s-kreditpartner",
@@ -2188,7 +2663,7 @@
         ]
       },
       "function": {
-        "value": "Zentraler Verbundpartner für Auto- und Konsumentenfinanzierung (Finanzinstitut, kein CRR-Kreditinstitut)",
+        "value": "Zentraler Verbundpartner für Auto- und Konsumentenfinanzierung; Finanzinstitut, kein CRR-Kreditinstitut",
         "evidence": [
           {
             "source": "verbund-skp-offenlegung-2025",
@@ -2201,6 +2676,11 @@
             "location": "PDF-S. 24 · Kein CRR-Institut",
             "extract": "Die SKP betreibt kein Einlagengeschäft, so dass es sich nicht um ein Kreditinstitut im Sinne des Artikel 4 Abs. 1 Nr. 1 CRR handelt.",
             "asOf": "2025-12-31"
+          },
+          {
+            "source": "verbund-skp-offenlegung-2025",
+            "location": "PDF-S. 24 · Kein CRR-Institut",
+            "extract": "Die Vorschriften der CRR sind insoweit nur mittelbar auf die SKP als Finanzinstitut gemäß § 1a Abs. 1 Nr. 1 KWG anwendbar."
           }
         ]
       },
@@ -2337,7 +2817,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: Geschäftsführung und persönliche Haftung für die SKP Verbund-KG",
+        "evidence": [
+          {
+            "source": "funktion-be-hrb-258504-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Die Übernahme der persönlichen Haftung und der Geschäftsführung bei der SKP Verbundgesellschaft mbH & Co. KG mit Sitz in Berlin (die \"Hauptgesellschaft\")."
+          },
+          {
+            "source": "funktion-be-hrb-258504-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom: 15.11.2023 Zuletzt geändert am: 31.01.2025"
+          }
+        ]
+      }
     },
     {
       "id": "skp-re",
@@ -2624,7 +3119,7 @@
         ]
       },
       "function": {
-        "value": "Zentraler Dienstleister für IT-Sicherheit, Compliance, Revision, Zahlungsverkehr und Standards",
+        "value": "Zentraler Dienstleister für IT-Sicherheit, Compliance und Revision; auch Zahlungsverkehr und Standards",
         "evidence": [
           {
             "source": "verbund-siz-gb-2025",
@@ -3528,7 +4023,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Private Geschäftsbank für Unternehmens- und Spezialfinanzierungen",
+        "evidence": [
+          {
+            "source": "verbund-hcob-finanzbericht-2025",
+            "location": "PDF-S. 3 · Profil",
+            "extract": "Als deutsche private Geschäftsbank und Spezialfinanzierer bietet die HCOB maßgeschneiderte Finanzierungslösungen für ihre oft langjährigen Geschäftskunden in ihrem Heimatmarkt Deutschland und in Europa an."
+          }
+        ]
+      }
     },
     {
       "id": "euro-kartensysteme",
@@ -3645,7 +4150,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Universalbank für Privat- und Unternehmenskunden",
+        "evidence": [
+          {
+            "source": "verbund-olb-finanzbericht-2025",
+            "location": "PDF-S. 7",
+            "extract": "Die Oldenburgische Landesbank AG (OLB) ist eine Universalbank für Privat- und Unternehmenskunden in Deutschland und ausgewählten europäischen Nachbarländern."
+          }
+        ]
+      }
     },
     {
       "id": "aka",
@@ -3729,6 +4244,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Spezialbank für internationale Export- und Handelsfinanzierung",
+        "evidence": [
+          {
+            "source": "verbund-aka-annual-report-2025",
+            "location": "PDF-S. 24 · Fundamentals of the business model",
+            "extract": "Since 1952, AKA has worked as a specialised credit institution for international Export and Trade Finance."
+          }
+        ]
       }
     },
     {
@@ -3780,7 +4305,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: Geschäftsführung der GLB GmbH & Co. OHG; Liquidation erwartet (LBBW 2025)",
+        "evidence": [
+          {
+            "source": "funktion-he-hrb-55467-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Die Geschäftsführung der GLB GmbH & Co OHG mit Sitz in Frankfurt am Main."
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 48 · Anhang, Sonstige Angaben, Nr. 187",
+            "extract": "GLB-Verwaltungs-GmbH"
+          },
+          {
+            "source": "lbbw-hgb2025",
+            "location": "PDF-S. 50 · Fußnote 10",
+            "extract": "Einstufung als Beteiligung, da keine relevanten Entscheidungen mehr getroffen werden und Liquidation erwartet wird."
+          }
+        ]
+      }
     },
     {
       "id": "s-payment",
@@ -3840,7 +4385,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt Lösungen für bargeldloses Bezahlen für Sparkassen und ihre Kunden",
+        "evidence": [
+          {
+            "source": "verbund-s-payment-profil",
+            "location": "Willkommen bei S-Payment",
+            "extract": "Wir entwickeln passgenaue Lösungen für Sparkassen, deren Kund:innen und Whitelabel-Partner."
+          },
+          {
+            "source": "verbund-s-payment-profil",
+            "location": "Willkommen bei S-Payment",
+            "extract": "Egal ob am Point of Sale, beim mobilen Bezahlen via Smartphone oder im digitalen Ökosystem"
+          }
+        ]
+      }
     },
     {
       "id": "bayern-card-services-beteiligungs-kg",
@@ -3872,8 +4432,34 @@
           }
         ]
       },
+      "seats": {
+        "value": "München",
+        "evidence": [
+          {
+            "source": "by-nu-2025",
+            "location": "S. 8 (PDF-S. 12) · Posten 7: Beteiligungen · Name und Sitz der Gesellschaft",
+            "extract": "Bayern Card-Services Beteiligungs GmbH & Co. KG, München",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "structure": "teilweise",
-      "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"]
+      "aliases": ["Bayerische Kartenservice Beteiligungs GmbH & Co. KG"],
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der qards GmbH",
+        "evidence": [
+          {
+            "source": "sl-qards-dkb-2024",
+            "location": "Pressemitteilung 23.07.2024",
+            "extract": "die Bayern Card-Services Beteiligungs GmbH & Co. KG, eine Beteiligungsgesellschaft der bayerischen Sparkassen."
+          },
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Bayerische Kartenservice Beteiligungs GmbH & Co. KG beteiligt mit 25,982 Prozent"
+          }
+        ]
+      }
     },
     {
       "id": "foerderungsgesellschaft-svn",
@@ -3898,7 +4484,37 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "seats": {
+        "value": "Hannover",
+        "evidence": [
+          {
+            "source": "sitze-176-svn-ureg-2025",
+            "location": "Amtliche Veröffentlichungsmetadaten (Trefferliste), HRB 7481 Hannover; Jahresabschluss 01.01.2025–31.12.2025, Veröffentlichung 13.08.2026",
+            "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH, Hannover"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Beteiligung an qards; Satzungszweck: Förderung der Sparkassen durch Kooperation",
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Förderungsgesellschaft des Sparkassenverbandes Niedersachsen mbH beteiligt mit 8,957 Prozent"
+          },
+          {
+            "source": "funktion-ni-hrb-7481-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "die Förderung der Sparkassenorganisation bei der Wahrnehmung ihrer Aufgaben durch geeignete Kooperationsmaßnahmen. Sie kann Kredite aufnehmen. Die Gesellschaft betreibt keine Bankgeschäfte."
+          },
+          {
+            "source": "funktion-ni-hrb-7481-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Die Gesellschaft kann zur Durchführung des Gesellschaftszwecks Beteiligungen übernehmen und Gesellschaften gründen."
+          }
+        ]
+      }
     },
     {
       "id": "src-security-research",
@@ -3939,7 +4555,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Berät und unterstützt die Kreditwirtschaft und andere Kunden bei IT-Sicherheit",
+        "evidence": [
+          {
+            "source": "funktion-src-ueber-uns",
+            "location": "Über uns",
+            "extract": "Getragen von der Kreditwirtschaft stellt die SRC Security Research & Consulting GmbH ein zentrales Bindeglied zwischen Forschung und Produkten bzw. Dienstleistungen dar."
+          },
+          {
+            "source": "funktion-src-ueber-uns",
+            "location": "Über uns",
+            "extract": "Wir setzen unser Know-how ein, um unsere Kunden bei der Entwicklung und Implementierung sicherer Systeme zu unterstützen."
+          }
+        ]
+      }
     },
     {
       "id": "worldline-payone-holding",
@@ -3979,7 +4610,32 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "seats": {
+        "value": "Ratingen",
+        "evidence": [
+          {
+            "source": "verbund-fi-sk-kompass-2025-2026",
+            "location": "S. 153 (PDF-S. 153) · S-Payment GmbH · Tochtergesellschaft",
+            "extract": "Worldline PAYONE Holding GmbH […] Postleitzahl/Ort: 40880 Ratingen"
+          },
+          {
+            "source": "sitze-176-worldline-aeb-2023",
+            "location": "PDF-S. 1 · Fußzeile · Stand 04/2023",
+            "extract": "Worldline Payone Holding GmbH · Daniel-Goldbach-Straße 17 – 19 · 40880 Ratingen · Deutschland"
+          }
+        ]
+      },
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält die PAYONE GmbH für den Zahlungsverkehrsverbund (Stand 01.01.2026)",
+        "evidence": [
+          {
+            "source": "verbund-dsv-organigramm-2026-01",
+            "location": "PDF-S. 1 · Unternehmensstruktur – Payment (Transkription)",
+            "extract": "Worldline PAYONE Holding GmbH · 40 % […] PAYONE GmbH · 100 %"
+          }
+        ]
+      }
     },
     {
       "id": "payone",
@@ -4026,7 +4682,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "E-Geld- und Zahlungsinstitut für bargeldlose Zahlungen und Bezahllösungen",
+        "evidence": [
+          {
+            "source": "funktion-payone-datenschutz",
+            "location": "Datenschutzinformationen für Karteninhaber",
+            "extract": "Die PAYONE GmbH (im Folgenden „PAYONE“ oder „wir“) ist ein E-Geld- und Zahlungsinstitut im Sinne des Zahlungsdiensteaufsichtsgesetzes (ZAG)"
+          },
+          {
+            "source": "funktion-payone-datenschutz",
+            "location": "Datenschutzinformationen für Karteninhaber",
+            "extract": "Insbesondere wickelt PAYONE den kartengestützten bargeldlosen Zahlungsverkehr für die Handels- und Dienstleistungsbranche im Rahmen ihrer Payment Services ab"
+          }
+        ]
+      }
     },
     {
       "id": "sparkassen-pensionsfonds",
@@ -4079,6 +4750,21 @@
             "extract": "Handelsregister Köln HRB 62141"
           }
         ]
+      },
+      "function": {
+        "value": "Übernimmt Pensionsverpflichtungen als Versorgungseinrichtung der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "verbund-spm-profil",
+            "location": "Sparkassen Pensionsfonds AG",
+            "extract": "Die Sparkassen Pensionsfonds AG ist die 100%ige Tochter der S-PensionsManagement GmbH und agiert bundesweit als selbstständige Versorgungseinrichtung der Sparkassen-Finanzgruppe."
+          },
+          {
+            "source": "verbund-spm-profil",
+            "location": "Sparkassen Pensionsfonds AG",
+            "extract": "Die Kernaufgabe des Unternehmens ist die Übernahme von Pensionsverpflichtungen."
+          }
+        ]
       }
     },
     {
@@ -4126,7 +4812,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt digitale Angebote und Kundenerlebnisse, insbesondere für Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oev-ueber-uns",
+            "location": "Wer wir sind",
+            "extract": "Die OEV Online Dienste GmbH ist Digitalisierungspartner für Unternehmen, die digitale Angebote und Kundenerlebnisse nachhaltig weiterentwickeln wollen. Unsere Wurzeln liegen im Umfeld der öffentlichen Versicherer."
+          },
+          {
+            "source": "verbund-oev-profil",
+            "location": "Über uns",
+            "extract": "Zugleich sind wir zentraler Dienstleister für die öffentlichen Versicherer."
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-assistance-service",
@@ -4170,7 +4871,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Organisiert Notfallhilfe für Kunden der Sparkassen und öffentlichen Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oerag-unternehmensgruppe",
+            "location": "Deutsche Assistance Service GmbH",
+            "extract": "Die konkreten Serviceleistungen für die Kunden der Sparkassen und öffentlichen Versicherer übernimmt die 100%ige Tochtergesellschaft Deutsche Assistance Service GmbH."
+          },
+          {
+            "source": "funktion-oerag-da-karriere",
+            "location": "Tätigkeitsbereiche bei der Deutsche Assistance Service GmbH",
+            "extract": "telefonische Kundenbetreuung, Notfall- und Schadenmanagement sowie Leistungsbearbeitung und Services rund um Assistance-Leistungen und -Versicherungen"
+          }
+        ]
+      }
     },
     {
       "id": "da-shared-service",
@@ -4215,7 +4931,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Entwickelt und koordiniert zentrale digitale Leistungen für öffentliche Versicherer",
+        "evidence": [
+          {
+            "source": "funktion-oerag-gb-2023",
+            "location": "PDF-S. 17 · DA Shared Service GmbH",
+            "extract": "Als Orchestrator und Realisierungspartner entwickelt die DA Shared Service GmbH zentrale Themen für und im Verbund der öffentlichen Versicherer."
+          },
+          {
+            "source": "funktion-oerag-da-karriere",
+            "location": "Karriere bei der Deutschen Assistance-Gruppe",
+            "extract": "Bei der Deutschen Assistance Shared Services gestalten und orchestrieren Sie zentrale, digitale Angebote und Leistungen"
+          }
+        ]
+      }
     },
     {
       "id": "cyco-cyber-competence",
@@ -4260,7 +4991,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "IT-Sicherheits- und Cyber-Risiko-Dienstleistungen für Versicherer und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-oerag-gb-2023",
+            "location": "PDF-S. 17 · CyCo Cyber Competence Center GmbH",
+            "extract": "Sie bietet den öffentlichen Versicherern und der Sparkassen-Finanzgruppe somit ganzheitliche Unterstützung im Bereich der Cyber-Risiken"
+          },
+          {
+            "source": "funktion-oerag-unternehmensgruppe",
+            "location": "CYCO Cyber Competence Center",
+            "extract": "Das CYCO Cyber Competence Center, eine Tochtergesellschaft der Deutsche Assistance Versicherung AG, hat sich auf das Thema IT-Sicherheit spezialisiert."
+          }
+        ]
+      }
     },
     {
       "id": "reha-assist",
@@ -4305,7 +5051,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Begleitet Rehabilitation nach Unfall oder schwerer Erkrankung und organisiert Pflege",
+        "evidence": [
+          {
+            "source": "funktion-reha-assist-privat",
+            "location": "Rehabilitation und Vorsorge",
+            "extract": "Seit über 20 Jahren begleitet die reha assist GmbH Menschen nach einem Unfall oder einer schweren Erkrankung auf ihrem Weg zurück in den Alltag und in den Beruf, organisiert die Pflege oder häusliche Umbauten."
+          }
+        ]
+      }
     },
     {
       "id": "assistance-partner",
@@ -4353,7 +5109,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Organisiert Pannen- und Unfallhilfe im Auftrag von Versicherern und Mobilitätsanbietern",
+        "evidence": [
+          {
+            "source": "funktion-assistance-partner-rolle",
+            "location": "assistance partner",
+            "extract": "Deutlich über 500 Partnerbetriebe sorgen mit mehr als 2.300 silbernen Einsatzfahrzeugen für mehr Sicherheit und schnelle Hilfe auf unseren Straßen und leisten Pannen- und Unfallhilfe vom Fahrrad bis zum 40-Tonner."
+          },
+          {
+            "source": "funktion-assistance-partner-rolle",
+            "location": "assistance partner",
+            "extract": "Im Auftrag und Namen renommierter Versicherungsunternehmen, großer Automobilhersteller und führender Mobilitätsanbieter sind wir täglich tausendfach"
+          }
+        ]
+      }
     },
     {
       "id": "assistance-partner-verwaltung",
@@ -4395,7 +5166,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Persönlich haftende Gesellschafterin der assistance partner GmbH & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-assistance-partner-impressum",
+            "location": "Impressum",
+            "extract": "Komplementär: assistance partner Verwaltungs-GmbH, München"
+          }
+        ]
+      }
     },
     {
       "id": "ivv",
@@ -4607,7 +5388,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "2025 gegründete Plattform für Dienstleistungen ab 2026; Nachhaltigkeit, Energie, Gebäude und Daten",
+        "evidence": [
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 1 · Presseinformation 5. Dezember 2025",
+            "extract": "fassen Mehrwert-Services unter der neugegründeten ÖVX GmbH zusammen"
+          },
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 1 · Presseinformation 5. Dezember 2025",
+            "extract": "Geschäftsmodelle in den Bereichen Nachhaltigkeit, Energie, Gebäude und Daten."
+          },
+          {
+            "source": "funktion-oevx-provinzial-pm-2025",
+            "location": "PDF-S. 2 · Synergien für nachhaltige Entwicklung",
+            "extract": "Das Unternehmen geht zu Beginn des Jahres 2026 an den Start."
+          }
+        ]
+      }
     },
     {
       "id": "idf",
@@ -4662,7 +5463,22 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Satzungszweck: digitale Lösungen erforschen, entwickeln und vermarkten",
+        "evidence": [
+          {
+            "source": "funktion-be-hrb-211584-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Forschung, Entwicklung und Vermarktung/Vertrieb von digitalen Lösungen."
+          },
+          {
+            "source": "funktion-be-hrb-211584-ad",
+            "location": "PDF-S. 1 Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom: 02.08.2019 Zuletzt geändert am: 22.12.2025"
+          }
+        ]
+      }
     },
     {
       "id": "provinzial-beteiligungsgesellschaft",
@@ -4700,7 +5516,22 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Verwaltet Unternehmensbeteiligungen; andsafe- und OCC-Anteile rückwirkend zum 1. Januar 2025 an Provinzial Next AG übertragen",
+        "evidence": [
+          {
+            "source": "funktion-nw-hrb-17112-ad",
+            "location": "PDF-S. 1 Nr. 2c",
+            "extract": "Gegenstand des Unternehmens der Gesellschaft ist der Erwerb, die Verwaltung und die Veräußerung von Beteiligungen"
+          },
+          {
+            "source": "versicherer-provinzial-ph-gb-2025",
+            "location": "PDF-S. 12 · Änderung der Konzernstruktur",
+            "extract": "hat die Provinzial Beteiligungsgesellschaft mbH sämtliche Aktien an der andsafe AG und sämtliche Geschäftsanteile an der OCC Assekuradeur GmbH rückwirkend zum 1. Januar 2025 auf die Provinzial Next AG als übernehmenden Rechtsträger übertragen."
+          }
+        ]
+      }
     },
     {
       "id": "sv-informatik",
@@ -4738,7 +5569,17 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Entwickelt und betreibt IT-Lösungen für Versicherungen",
+        "evidence": [
+          {
+            "source": "funktion-sv-informatik-faq",
+            "location": "Über SV Informatik · Was macht SV Informatik?",
+            "extract": "SV Informatik entwickelt und betreibt moderne IT-Lösungen für Versicherungen."
+          }
+        ]
+      }
     },
     {
       "id": "s-vm",
@@ -4807,7 +5648,17 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Beauftragt Betrieb und Weiterentwicklung des S-Versicherungsmanagers für Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-svm-pm-2024",
+            "location": "PDF-S. 1 · Technologiepartnerschaft",
+            "extract": "Die Inverso betreibt im Auftrag der S-VM GmbH den S-Versicherungsmanager (S-VM) und entwickelt diesen weiter."
+          }
+        ]
+      }
     },
     {
       "id": "s-broker",
@@ -4929,7 +5780,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Komplementärgesellschaft der S Broker AG & Co. KG",
+        "evidence": [
+          {
+            "source": "verbund-sbroker-profil",
+            "location": "Das ist der S Broker",
+            "extract": "Das Unternehmen wird als Personengesellschaft geführt mit der S Broker Management AG (100% DekaBank) als Komplementärgesellschaft"
+          }
+        ]
+      }
     },
     {
       "id": "swiat",
@@ -5054,7 +5915,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Marktfolge- und weitere Bankbetriebsdienstleistungen für Sparkassen; Vertrag mit BSK 2025, Übernahme deren Berliner Marktfolgegeschäfts am 1. Januar 2026",
+        "evidence": [
+          {
+            "source": "funktion-s-servicepartner-produkte",
+            "location": "Verlässliche Leistungen am Puls der Zeit",
+            "extract": "Unser Portfolio reicht von der Marktfolge Aktiv und Passiv über die Regulatorik und Banksteuerung bis zur Personalverwaltung."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 117 · Anhang",
+            "extract": "Die BSK ist im Geschäftsjahr 2025 einen langfristigen Dienstleistungsvertrag mit der S-Servicepartner Deutschland GmbH eingegangen."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Zum 1. Januar 2026 erfolgt außerdem die Übergabe des Marktfolgegeschäfts von der Gesellschaft zur S-Servicepartner Deutschland GmbH."
+          }
+        ]
+      }
     },
     {
       "id": "s-servicepartner-berlin",
@@ -5104,7 +5985,27 @@
           }
         ]
       },
-      "structure": "vollständig"
+      "structure": "vollständig",
+      "function": {
+        "value": "Marktfolge-Dienstleister der Berliner Sparkasse (2025); Marktfolgegeschäft zum 1. Januar 2026 an S-Servicepartner Deutschland übergeben",
+        "evidence": [
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 8 · Lagebericht",
+            "extract": "Die S-Servicepartner Berlin GmbH (Gesellschaft) war bis zum 31. Dezember 2025 eine 70 %ige Tochtergesellschaft der BSK."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Als Marktfolgedienstleister unterstützt die Gesellschaft die BSK dabei, ihre Kernkompetenzen im Vertrieb weiter zu stärken."
+          },
+          {
+            "source": "bsk-jahresabschluss-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Zum 1. Januar 2026 erfolgt außerdem die Übergabe des Marktfolgegeschäfts von der Gesellschaft zur S-Servicepartner Deutschland GmbH."
+          }
+        ]
+      }
     },
     {
       "id": "finmas",
@@ -5226,7 +6127,17 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Strategische und geschäftsführende Holding der Hypoport-Gruppe",
+        "evidence": [
+          {
+            "source": "verbund-finmas-hypoport-ja-2025",
+            "location": "S. 53 (PDF-S. 27) · Combined management report",
+            "extract": "Hypoport SE acts as the parent company of the Hypoport Group and focuses on its role as a strategic and management holding."
+          }
+        ]
+      }
     },
     {
       "id": "s-schufa-pooling",
@@ -5293,6 +6204,26 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt SCHUFA-Aktien und damit strategische Interessen der Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-s-schufa-osna-gb-2022",
+            "location": "PDF-S. 9 · Beteiligungen / Anteilsbesitz",
+            "extract": "SCHUFA Holding AG Aktien im Rahmen einer Sacheinbringung in die im Berichtsjahr gegründete S-Schufa Poolinggesellschaft mbH & Co. KG eingebracht."
+          },
+          {
+            "source": "funktion-s-schufa-osna-gb-2022",
+            "location": "PDF-S. 9 · Beteiligungen / Anteilsbesitz",
+            "extract": "Mit der Einbringung ist eine Bündelung der strategischen Interessen der Sparkassen-Finanzgruppe verbunden"
+          },
+          {
+            "source": "verbund-pooling-dortmund-2025",
+            "location": "S. 12 (PDF-S. 14) · Beteiligungen",
+            "extract": "24,4 Mio. EUR (7,9 %) auf die Beteiligung an der S-SCHUFA Poolinggesellschaft mbH & Co. KG"
+          }
+        ]
       }
     },
     {
@@ -5357,6 +6288,21 @@
             "location": "PDF-S. 91 · Anlage 5 · Sonstige Beteiligungen im hoheitlichen Bereich des Sparkassenverbands (HH01)",
             "extract": "SCHUFA Holding AG, Wiesbaden · 5.410.876,00 · 0,03 · 418.549,00 · 0,00 · 0,00 · 418.549,00 · 15.912,50 · 14.237,50",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Auskunftei für Bonitätsinformationen und Risikobewertungen",
+        "evidence": [
+          {
+            "source": "funktion-schufa-trust",
+            "location": "SCHUFA Holding AG",
+            "extract": "Die SCHUFA ist Deutschlands führende Auskunftei für Bonitätsinformationen."
+          },
+          {
+            "source": "funktion-schufa-trust",
+            "location": "SCHUFA Holding AG",
+            "extract": "erstellt Bonitätsscores und bietet Lösungen zum Schutz vor Betrug sowie zur Geldwäscheprävention."
           }
         ]
       }

@@ -7,6 +7,7 @@ export const segments: Record<string, [letter: string, numbers: number]> = {
   moveTo: ["M", 2],
   lineTo: ["L", 2],
   arc: ["A", 6],
+  rect: ["B", 4],
   roundRect: ["R", 5],
   closePath: ["Z", 0],
 };

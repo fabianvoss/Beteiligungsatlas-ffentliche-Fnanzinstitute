@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Mecklenburg-Vorpommern mit unmittelbaren Trägern · Anteile an OSV und SZV, soweit veröffentlicht · LFI M-V · Bürgschaftsbank und MBG",
   "gaps": "In Mecklenburg-Vorpommern sind die Anteile an zwei Sparkassenzweckverbänden und die Einzelanteile von drei Sparkassen an OSV und SZV offen.",
   "sources": [
@@ -299,6 +299,28 @@
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitz-zv-ospa-satzung-2014",
+      "title": "Verbandssatzung des Sparkassenzweckverbandes für die OstseeSparkasse Rostock",
+      "publisher": "Hansestadt Rostock",
+      "url": "https://rathaus.rostock.de/sixcms/media.php/rostock_01.a.11071.de/datei/20140924.pdf",
+      "version": "2014-05-19",
+      "published": "2014-09-24",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sh-hrb-3580-ki-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Kiel HRB 3580 KI, Abruf 29.12.2026 14:42",
+      "publisher": "Amtsgericht Kiel",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -753,6 +775,16 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Rostock",
+        "evidence": [
+          {
+            "source": "sitz-zv-ospa-satzung-2014",
+            "location": "§ 1 Abs. 2 · Städtischer Anzeiger vom 24.09.2014 · PDF-S. 9",
+            "extract": "Er hat seinen Sitz in der Hansestadt Rostock."
+          }
+        ]
+      },
       "structure": "nicht erfasst",
       "type": "Sparkassenzweckverband",
       "function": {
@@ -1234,6 +1266,16 @@
             "extract": "Die Mittelständische Beteiligungsgesellschaft Mecklenburg-Vorpommern mbH, Schwerin"
           }
         ]
+      },
+      "function": {
+        "value": "Stilles und offenes Beteiligungskapital für kleine und mittlere Unternehmen",
+        "evidence": [
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "S. 7 (PDF-S. 4) · Lagebericht, Aufgaben und Ziele",
+            "extract": "Aufgabe der MBG MV ist es, kleinen und mittleren Unternehmen der gewerblichen Wirtschaft Nachrangkapital in Form von typisch stillen Beteiligungen sowie Eigenkapital in Form von offenen Beteiligungen mit Gesellschafterdarlehen zur Verfügung zu stellen."
+          }
+        ]
       }
     },
     {
@@ -1268,6 +1310,21 @@
             "source": "pnb-gb-2025",
             "location": "Anhang · Anteilsbesitz · PDF-S. 59",
             "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel 100,00"
+          }
+        ]
+      },
+      "function": {
+        "value": "Verwaltet Unternehmensbeteiligungen; hält einen Anteil an der MBG Mecklenburg-Vorpommern",
+        "evidence": [
+          {
+            "source": "funktion-sh-hrb-3580-ki-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "der Erwerb, die Verwaltung und die Veräußerung von Beteiligungen - auch als stiller Gesellschafter oder in ähnlicher Rechtsstellung - an inländischen und ausländischen Unternehmen."
+          },
+          {
+            "source": "mbg-mv-gb-2025",
+            "location": "S. 4 (PDF-S. 3) · Gesellschafter",
+            "extract": "Provinzial Nord Brandkasse Beteiligungsgesellschaft mbH, Kiel · 5,0 %"
           }
         ]
       }

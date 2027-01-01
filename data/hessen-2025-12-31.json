@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Hessen mit Trägern, Frankfurter Sparkasse und Frankfurter Bankgesellschaft, WIBank, LBS Hessen-Thüringen, Bürgschaftsbank Hessen und MBG H, S-International Mittelhessen, Sparkassen-Marktservice mit HTSD",
   "gaps": "In Hessen sind die Anteile an zwölf Sparkassenzweckverbänden und elf Anteile am Zweckverband Langen-Seligenstadt, 24 Anteile der Sparkassen am SGVHT und acht Quoten an der S-International Mittelhessen nicht belegt.",
   "sources": [
@@ -607,6 +607,94 @@
       "version": "2025-10-01",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hs-hanau-stadt-kreisfreiheit-konzept",
+      "title": "Konzept Kreisfreiheit der Großstadt Hanau zum 01. April 2021",
+      "publisher": "Stadt Hanau",
+      "url": "https://www.hanau.de/mam/rathaus/kreisfreiheit/konzept_kreisfreiheit_inkl._anlagen.pdf",
+      "version": "2019-03-18",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "hs-viernheim-beteiligungsbericht-2016",
+      "title": "Beteiligungsbericht 2016, Sitzungspaket Stadtverordnetenversammlung 25.08.2017",
+      "publisher": "Stadt Viernheim",
+      "url": "https://rim.ekom21.de/viernheim/sdnetrim/UGhVM0hpd2NXNFdFcExjZZu5ArohVWjoCLMnmWYFkwx3GGLcq5N8in_FAdLU66bZTVeWRD1KhFuyIqlYKy6DMQ/Gesamtes_Sitzungspaket.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-hessen-faq",
+      "title": "FAQ",
+      "publisher": "Bürgschaftsbank Hessen GmbH",
+      "url": "https://bb-h.de/buergschaftsbank/faq/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-fbg-deutschland-gb-2025",
+      "title": "Geschäftsbericht 2025 Frankfurter Bankgesellschaft (Deutschland) AG",
+      "publisher": "Frankfurter Bankgesellschaft (Deutschland) AG",
+      "url": "https://www.frankfurter-bankgesellschaft.com/de/download/de/media/geschaeftsbericht-2025-frankfurter-bankgesellschaft-deutschland-ag",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-fbg-schweiz-gb-2025",
+      "title": "Geschäftsbericht 2025 Frankfurter Bankgesellschaft (Schweiz) AG",
+      "publisher": "Frankfurter Bankgesellschaft (Schweiz) AG",
+      "url": "https://www.frankfurter-bankgesellschaft.com/de/download/de/media/geschaeftsbericht-schweiz-2025",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-mbgh-beteiligungsgrundsaetze",
+      "title": "Beteiligungsgrundsätze MBG H – Ein Finanzierungsangebot an den hessischen Mittelstand",
+      "publisher": "MBG H Mittelständische Beteiligungsgesellschaft Hessen mbH",
+      "url": "https://www.mbg-hessen.de/downloads/Beteiligungsgrunds%C3%A4tze-MBG-H-2024.pdf",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sint-mittelhessen-profil",
+      "title": "Über uns – S-International Mittelhessen",
+      "publisher": "S-International Mittelhessen GmbH",
+      "url": "https://www.s-international-mittelhessen.de/ueber-uns",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-he-hrb-53039-ad",
+      "title": "AG Frankfurt am Main HRB 53039, aktueller Registerabdruck (AD), Abruf 29.12.2026 14:34",
+      "publisher": "Amtsgericht Frankfurt am Main, Gemeinsames Registerportal der Länder",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": "2026-12-29",
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -2318,7 +2406,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Hanau",
+        "evidence": [
+          {
+            "source": "hs-hanau-stadt-kreisfreiheit-konzept",
+            "location": "S. 62 (PDF-S. 63) · PDF-Dokumentstand 18.03.2019",
+            "extract": "Der Sparkassenzweckverband Hanau hat seinen Sitz in Hanau."
+          }
+        ]
+      }
     },
     {
       "id": "stadt-hanau",
@@ -4291,7 +4389,17 @@
       ],
       "context": [],
       "structure": "nicht erfasst",
-      "type": "Sparkassenzweckverband"
+      "type": "Sparkassenzweckverband",
+      "seats": {
+        "value": "Heppenheim",
+        "evidence": [
+          {
+            "source": "hs-viernheim-beteiligungsbericht-2016",
+            "location": "2.2.4.1. Sparkassenzweckverband · Rechtliche und wirtschaftliche Daten · S. 42 (PDF-S. 83) · Berichtsjahr 2016",
+            "extract": "Sitz: Heppenheim"
+          }
+        ]
+      }
     },
     {
       "id": "stadt-viernheim",
@@ -4960,6 +5068,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Steuert die Frankfurter Bankgesellschaft Gruppe als Holding ohne operatives Geschäft",
+        "evidence": [
+          {
+            "source": "funktion-180-fbg-deutschland-gb-2025",
+            "location": "PDF-S. 7 · 1.1 Geschäftsmodell der Bank, Konzerneinbindung",
+            "extract": "Die Frankfurter Bankgesellschaft Holding AG fungiert als Steuerungs- bzw. Managementholding der Frankfurter Bankgesellschaft Gruppe. Operatives Geschäft wird nur in den Tochtergesellschaften getätigt."
+          }
+        ]
       }
     },
     {
@@ -4987,6 +5105,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Betreuung vermögender Kunden über die Sparkassen in Deutschland",
+        "evidence": [
+          {
+            "source": "funktion-180-fbg-deutschland-gb-2025",
+            "location": "PDF-S. 9 · Lagebericht",
+            "extract": "Diese fokussiert sich auf die Akquisition und Betreuung von vermögenden Kundinnen und Kunden über die Sparkassen in Deutschland."
+          }
+        ]
       }
     },
     {
@@ -5012,6 +5140,16 @@
             "location": "Anteilsbesitz Nr. 75 · PDF-S. 104",
             "extract": "75 Frankfurter Bankgesellschaft (Schweiz) AG, Zürich, Schweiz 100,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Vermögensverwaltung in der Schweiz für Kunden der Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "funktion-180-fbg-schweiz-gb-2025",
+            "location": "PDF-S. 4",
+            "extract": "Die Frankfurter Bankgesellschaft (Schweiz) AG erweitert das Leistungsangebot der Sparkassen-Finanzgruppe um die exklusive Option einer Vermögensverwaltung «made in Switzerland»."
           }
         ]
       }
@@ -5147,6 +5285,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften für Kredite kleiner und mittlerer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-180-hessen-faq",
+            "location": "FAQ",
+            "extract": "Die Bürgschaftsbank Hessen gibt kleinen und mittleren Unternehmen in Hessen Bürgschaften, mit denen sie leichter und oftmals auch zinsgünstiger Kredite"
+          }
+        ]
       }
     },
     {
@@ -5180,6 +5328,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Stilles Beteiligungskapital für Gründung, Innovation und Wachstum in Hessen",
+        "evidence": [
+          {
+            "source": "funktion-mbgh-beteiligungsgrundsaetze",
+            "location": "PDF-S. 1 · A Zielsetzung",
+            "extract": "Die Gesellschafter der MBG H haben sich zum Ziel gesetzt, die gewerbliche Wirtschaft in Hessen in der Gründungs-, Innovations- und Wachstumsphase zur Stärkung ihres wirtschaftlichen Eigenkapitals finanziell mit Beteiligungskapital bzw. beteiligungsähnlichen Mitteln zu unterstützen."
+          },
+          {
+            "source": "funktion-mbgh-beteiligungsgrundsaetze",
+            "location": "PDF-S. 1 · A Zielsetzung",
+            "extract": "Zu diesem Zweck vergibt die MBG H Beteiligungskapital in Form von typisch stillen Beteiligungen."
+          }
+        ]
       }
     },
     {
@@ -5211,6 +5374,16 @@
             "location": "Anhang S. 9 (PDF-S. 13) · Anteilsbesitz",
             "extract": "S-International Mittelhessen GmbH Gießen 5,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Berät Sparkassenkunden im Auslandsgeschäft; gemeinsames Serviceunternehmen",
+        "evidence": [
+          {
+            "source": "funktion-sint-mittelhessen-profil",
+            "location": "Über uns",
+            "extract": "Als Tochtergesellschaft der Sparkassen Dillenburg, Gießen, Groß-Gerau, Grünberg, Langen-Seligenstadt, Marburg-Biedenkopf, Oberhessen, Wetzlar, der Kasseler Sparkasse und der Städtischen Sparkasse Offenbach a.M. und Serviceunternehmen für die Sparkassen Bensheim, Fulda, Laubach-Hungen, Neuwied und die Kreissparkassen Gelnhausen und Weilburg sowie die Frankfurter Sparkasse beraten wir Sie in allen Themen rund um das Auslandsgeschäft."
           }
         ]
       }
@@ -5247,6 +5420,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt Beteiligungen an der DSGF für Helaba, HTSD und hessische Sparkassen",
+        "evidence": [
+          {
+            "source": "th-sgvht-struktur",
+            "location": "PDF-S. 1 · Wichtige Beteiligungen des SGVHT (Transkription)",
+            "extract": "DSGF Deutsche Servicegesellschaft für Finanzdienstleister mbH, Köln, über: Sparkassen-Marktservice Beteiligungs GmbH & Co. KG (9,0 % HTSD, 9,0 % Helaba, 4,5 % Sparkassen in Hessen)"
+          }
+        ]
       }
     },
     {
@@ -5279,7 +5462,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Hält Beteiligungen an den Sparkassen-Marktservice-Gesellschaften; Satzungszweck: Dienstleistungen für Sparkassen und Verbundunternehmen",
+        "evidence": [
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 234 (PDF-S. 236) · Sparkassen-Marktservice Beteiligungs GmbH & Co. KG, Gesellschafter",
+            "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH"
+          },
+          {
+            "source": "helaba-he-beteiligungsbericht-2025",
+            "location": "S. 234 (PDF-S. 236) · Sparkassen-Marktservice Verwaltungs GmbH, Gesellschafter",
+            "extract": "Hessisch-Thüringische Sparkassen-Dienstleistungsgesellschaft mbH"
+          },
+          {
+            "source": "funktion-he-hrb-53039-ad",
+            "location": "PDF-S. 1 · Nr. 2 c) Gegenstand des Unternehmens",
+            "extract": "Die Erbringung von Dienstleistungen für die Sparkassen in Hessen und Thüringen sowie die Verbundunternehmen der Sparkassenorganisation. Die Gesellschaft kann alle Geschäfte betreiben, die dem Gesellschaftszweck dienen. Dazu gehören auch der Handel und das Mietgeschäft mit Hardware und Software."
+          }
+        ]
+      }
     }
   ],
   "relationships": [

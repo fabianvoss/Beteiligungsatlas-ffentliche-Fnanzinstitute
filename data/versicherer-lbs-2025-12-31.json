@@ -498,6 +498,160 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-dekabank-wertpapierhaus",
+      "title": "Schritt 1 – Vertrauen entwickeln",
+      "publisher": "DekaBank Deutsche Girozentrale",
+      "url": "https://www.deka.de/privatkunden/service-und-wissen/deka-anlageguide/geldanlage-in-5-schritten/schritt-1-vertrauen-entwickeln",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-da-unternehmensgruppe",
+      "title": "Unternehmensgruppe – Deutsche Assistance Versicherung AG",
+      "publisher": "ÖRAG Rechtsschutzversicherungs-AG",
+      "url": "https://www.oerag.de/ueber-uns/unternehmensgruppe.html",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-dr-swiss-offenlegung-2025",
+      "title": "Offenlegung – Versicherer (Public Disclosure), Bericht über die Finanzlage der DR Swiss 2025",
+      "publisher": "Deutsche Rückversicherung Schweiz AG",
+      "url": "https://www.drswiss.ch/fileadmin/user_upload/Offenlegung_Versicherer_-_Bericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-direkt-sfcr-2024",
+      "title": "Bericht über Solvabilität und Finanzlage 2024 GVV Direkt (Original in der Deutschen Nationalbibliothek)",
+      "publisher": "GVV Direktversicherung AG",
+      "url": "https://d-nb.info/136895233X/34",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-direkt-referenz",
+      "title": "GVV Direktversicherung AG – Referenzseite",
+      "publisher": "GVV Direktversicherung AG",
+      "url": "https://gvv-direkt.de/unternehmen/referenz/gvv-direktversicherung",
+      "version": "2026-09-30",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-gvv-kommunal-sfcr-2024",
+      "title": "Bericht über Solvabilität und Finanzlage 2024 GVV Kommunal (Original in der Deutschen Nationalbibliothek)",
+      "publisher": "GVV Kommunalversicherung VVaG",
+      "url": "https://d-nb.info/136903508X/34",
+      "version": "2024-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-neue-leben-leben-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Lebensversicherung AG",
+      "publisher": "neue leben Lebensversicherung AG",
+      "url": "https://www.neueleben.de/static/files/Unternehmen/NL-LV_Geschaeftsbericht_2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-neue-leben-unfall-gb-2025",
+      "title": "Geschäftsbericht 2025 neue leben Unfallversicherung AG",
+      "publisher": "neue leben Unfallversicherung AG",
+      "url": "https://www.neueleben.de/static/files/Unternehmen/NL-UV_Geschaeftsbericht_2025_final.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-ooev-gb-2025",
+      "title": "Geschäftsbericht 2025 der Oberösterreichischen Versicherung AG",
+      "publisher": "Oberösterreichische Versicherung AG",
+      "url": "https://www.versich.at/fileadmin/user_upload/Unternehmen/PDF/Geschaeftsberichte/OOEV_Geschaeftsbericht_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-bw-hrb-728974-ad",
+      "title": "Amtsgericht Stuttgart, HRB 728974 – aktueller Abdruck, Abruf 29.12.2026 16:07",
+      "publisher": "Gemeinsames Registerportal der Länder / Amtsgericht Stuttgart",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-hdi-lifestyle-protection-gb-2025",
+      "title": "Geschäftsbericht 2025 – Lifestyle Protection AG",
+      "publisher": "Lifestyle Protection AG",
+      "url": "https://www.talanx.com/media/files/investor-relations/pdf/geschaeftsberichte/tochtergesellschaften/2025_berichte/2025-lifestyle-protection-de.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-wlv-aufgaben",
+      "title": "Aufgaben – Westfälisch-Lippische Vermögensverwaltungsgesellschaft",
+      "publisher": "Westfälisch-Lippische Vermögensverwaltungsgesellschaft mbH",
+      "url": "https://wlv-gmbh.de/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-lvr-qualitaet",
+      "title": "Qualität für Menschen",
+      "publisher": "Landschaftsverband Rheinland",
+      "url": "https://www.lvr.de/lvr/ueber-uns/das-sind-wir/qualitaet-fuer-menschen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-lwl-ueberblick",
+      "title": "Was ist der LWL?",
+      "publisher": "Landschaftsverband Westfalen-Lippe",
+      "url": "https://www2.lwl.org/de/LWL/portal/der-lwl-im-ueberblick/was-ist-der-lwl/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -726,6 +880,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Erst- und Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Die Gesellschaft betreibt das selbst abgeschlossene und das in Rückdeckung übernommene Versicherungsgeschäft."
+          },
+          {
+            "source": "versicherer-bgv-ag-gb-2025",
+            "location": "PDF-S. 7",
+            "extract": "die BGV AG als Schaden- und Unfallversicherer"
+          }
+        ]
       }
     },
     {
@@ -787,6 +956,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Rechtsschutzversicherer für Privat-, Firmen- und insbesondere kommunale Kunden",
+        "evidence": [
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Wir bieten Rechtsschutz und Dienstleistungen „Rund ums Recht“ für Privat- und Firmenkunden in der Bundesrepublik Deutschland an."
+          },
+          {
+            "source": "versicherer-brv-gb-2025",
+            "location": "PDF-S. 3",
+            "extract": "Als Spezialist für die kommunale Rechtsschutzversicherung bieten wir den Städten und Gemeinden, Landkreisen, Zweckverbänden und sonstigen kommunalen Einrichtungen in Baden optimale Lösungen an."
+          }
+        ]
       }
     },
     {
@@ -832,6 +1016,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Nimmt regional Aufgaben für Inklusion, Jugendhilfe, Psychiatrie und Kultur wahr",
+        "evidence": [
+          {
+            "source": "funktion-lvr-qualitaet",
+            "location": "Qualität für Menschen",
+            "extract": "Wir unterstützen Menschen mit Behinderungen, fördern Kinder und Jugendliche, engagieren uns für psychische Gesundheit und bewahren das kulturelle Erbe des Rheinlands."
+          },
+          {
+            "source": "versicherer-nrw-lverbo-2025",
+            "location": "§ 5 Abs. 1 Buchst. a Nr. 3",
+            "extract": "Die Landschaftsverbände nehmen die Aufgaben der Landesjugendämter wahr."
+          }
+        ]
       }
     },
     {
@@ -875,6 +1074,21 @@
             "location": "PDF-S. 7",
             "extract": "den Landschaftsverband Rheinland (LVR) mit Sitz in Köln und den Landschaftsverband Westfalen-Lippe (LWL) mit Sitz in Münster",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Übernimmt regionale Sozial-, Psychiatrie-, Jugend-, Schul- und Kulturaufgaben; auch Maßregelvollzug",
+        "evidence": [
+          {
+            "source": "funktion-lwl-ueberblick",
+            "location": "Soziale Aufgaben im Fokus",
+            "extract": "Grob einteilen lässt es sich in fünf Felder: Soziales, Psychiatrie, Maßregelvollzug, Jugend und Schule und Kultur."
+          },
+          {
+            "source": "funktion-lwl-ueberblick",
+            "location": "Was ist der LWL?",
+            "extract": "Der LWL hat als Kommunalverband 27 Mitglieder, für die er im Rahmen der kommunalen Selbstverwaltung regionale Aufgaben wahrnimmt: die neun kreisfreien Städte und die 18 Kreise in Westfalen-Lippe, zu denen wiederum 231 einzelne Gemeinden gehören."
           }
         ]
       }
@@ -1041,7 +1255,32 @@
           }
         ]
       },
-      "aliases": ["Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH"]
+      "aliases": ["Westfälisch Lippische Vermögensverwaltungsgesellschaft mbH"],
+      "function": {
+        "value": "Verwaltet Beteiligungen, Immobilien und Stiftungen des LWL",
+        "evidence": [
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Unsere Aufgaben für den Landschaftsverband Westfalen-Lippe",
+            "extract": "Unsere Aufgabe ist es, das Vermögen des LWL so zu verwalten, dass es langfristig erhalten bleibt und an Wert gewinnt."
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Beteiligungsmanagement",
+            "extract": "Die WLV GmbH übernimmt als 100%ige Tochter des LWL das operative Beteiligungsmanagement für die wirtschaftlichen Beteiligungen des Verbandes"
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Professionelles Stiftungsmanagement",
+            "extract": "Wir nehmen eine zentrale und verantwortungsvolle Rolle im Stiftungsmanagement für den Landschaftsverband Westfalen-Lippe (LWL) und ihm nahestehende oder von ihm verwaltete Stiftungen ein."
+          },
+          {
+            "source": "funktion-wlv-aufgaben",
+            "location": "Entwicklung und Verwaltung von Immobilien",
+            "extract": "Wir planen und realisieren Büro- und Gewerbeflächen für den LWL sowie andere öffentlich-rechtliche und privatwirtschaftliche Mieter."
+          }
+        ]
+      }
     },
     {
       "id": "lippische-landesbrandversicherung",
@@ -1460,6 +1699,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer für Kommunen, kommunale Unternehmen und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-gvv-kommunal-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Kommunal ist ein regional tätiger Kommunalversicherer. Mitglieder sind Kommunen, kommunale Unternehmen, kommunale Sparkassen und sonstige kommunale Einrichtungen."
+          },
+          {
+            "source": "funktion-gvv-kommunal-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Kommunal zeichnet ausschließlich Risiken in der Schaden-/Unfallversicherung (mit Ausnahme der Kredit-/Kautionsversicherung und der Rechtsschutzversicherung) aus dem kommunalen Bereich beziehungsweise aus kommunaler Aufgabenstellung."
+          }
+        ]
       }
     },
     {
@@ -1502,6 +1756,16 @@
             "location": "PDF-S. 26",
             "extract": "Deutsche Assistance Versicherung AG, Düsseldorf",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schutzbriefe und Hilfeleistungen für Kunden öffentlicher Versicherer und Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-da-unternehmensgruppe",
+            "location": "Unternehmensgruppe · Deutsche Assistance Versicherung AG",
+            "extract": "Die Deutsche Assistance Versicherung AG bietet Schutzbrief-Versicherungen und verschiedene Assistance-Dienstleistungen für die Kundinnen und Kunden der öffentlichen Versicherer und Sparkassen."
           }
         ]
       }
@@ -1547,6 +1811,16 @@
             "location": "PDF-S. 3",
             "extract": "Die Deutsche Rückversicherung Schweiz AG mit Sitz in Zürich ist ein Unternehmen der Deutsche Rück Gruppe.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Rückversicherer für alle Versicherungssparten außer Leben und Kranken",
+        "evidence": [
+          {
+            "source": "funktion-dr-swiss-offenlegung-2025",
+            "location": "S. 6 (PDF-S. 7)",
+            "extract": "Die Deutsche Rück Schweiz AG zeichnet zurzeit Rückversicherungsgeschäft in allen Sparten ausser Leben und Kranken."
           }
         ]
       }
@@ -1601,6 +1875,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Steuert die strategische Ausrichtung des VHV-Konzerns und überwacht operative Einheiten",
+        "evidence": [
+          {
+            "source": "versicherer-vhv-konzern-gb-2025",
+            "location": "PDF-S. 22 · Konzernlagebericht",
+            "extract": "Die VHV Holding steuert die strategische Entwicklung und Ausrichtung des Konzerns und überwacht die Fortschritte der operativen Einheiten."
+          }
+        ]
       }
     },
     {
@@ -1637,6 +1921,21 @@
             "location": "PDF-S. 6 · Aktionäre",
             "extract": "5,00 % Oberösterreichische Versicherung AG, Linz",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Regionaler Schaden-, Unfall- und Lebensversicherer mit Schwerpunkt Oberösterreich",
+        "evidence": [
+          {
+            "source": "funktion-ooev-gb-2025",
+            "location": "S. 42 (PDF-S. 22)",
+            "extract": "Die Oberösterreichische betreibt alle wesentlichen Sparten der Schaden- und Unfall- sowie der Lebensversicherung."
+          },
+          {
+            "source": "funktion-ooev-gb-2025",
+            "location": "S. 42 (PDF-S. 22)",
+            "extract": "schwerpunktmäßig am Kernmarkt Oberösterreich sowie in den angrenzenden Bundesländern Steiermark und Salzburg tätig."
           }
         ]
       }
@@ -1697,6 +1996,21 @@
             "location": "S. 60 (PDF-S. 61)",
             "extract": "Das Aktienkapital in Höhe von 6.000.000 Euro ist zu 100 % eingezahlt.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfall-Direktversicherer für Privatkunden, besonders im öffentlichen Dienst",
+        "evidence": [
+          {
+            "source": "funktion-gvv-direkt-sfcr-2024",
+            "location": "S. 5 (PDF-S. 7)",
+            "extract": "GVV Direkt betreibt als serviceorientierter Direktversicherer das Privatkundengeschäft in der Schaden-/Unfall-Versicherung in Deutschland."
+          },
+          {
+            "source": "funktion-gvv-direkt-referenz",
+            "location": "Abschnitt GVV Direktversicherung AG",
+            "extract": "GVV Direktversicherung AG bietet schwerpunktmäßig Versicherungen für Beamte und Angestellte im öffentlichen Dienst und im öffentlichen Ehrenamt an."
           }
         ]
       }
@@ -1944,6 +2258,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung bayerischer Sparkassen an der LBS Süd",
+        "evidence": [
+          {
+            "source": "versicherer-lbs-sued-stv",
+            "location": "§ 4 Abs. 2",
+            "extract": "die LBS-Beteiligungsgesellschaft mbH & Co. KG, ein Rechtsträger, an dem direkt bzw. indirekt nur bayerische Sparkassen beteiligt sind, ist zu 41,5 %"
+          },
+          {
+            "source": "versicherer-lbs-sued-gb-2025",
+            "location": "PDF-S. 18 · Lagebericht",
+            "extract": "Anteilseigner der LBS Süd sind der SVBW (51,2 %), die LBS Beteiligungsgesellschaft mbH & Co. KG (41,5 %) und der SVRP (7,3 %)."
+          }
+        ]
       }
     },
     {
@@ -1982,6 +2311,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Konzerninterner Rückversicherer zum Risikoausgleich der SV Versicherungsgruppe",
+        "evidence": [
+          {
+            "source": "versicherer-sv-konzern-gb-2025",
+            "location": "S. 149 (PDF-S. 150)",
+            "extract": "Das Segment Rückversicherung enthält die SVR, die als Rückversicherungsunternehmen innerhalb des SV Konzerns tätig ist, um die Schwankungen des Versicherungsgeschäfts auszugleichen."
+          }
+        ]
       }
     },
     {
@@ -2018,6 +2357,21 @@
             "location": "PDF-S. 154 · Anteilsbesitz",
             "extract": "SV Kapitalanlage- und Beteiligungsgesellschaft mbH, Stuttgart · 100,00 · SVL",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Satzungszweck: eigenes Vermögen und Beteiligungen verwalten, nicht für Dritte",
+        "evidence": [
+          {
+            "source": "funktion-bw-hrb-728974-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "die Verwaltung eigenen Vermögens, insbesondere der Erwerb, das Halten und das Verwalten von Beteiligungen, und zwar im eigenen Namen für eigene Rechnung zur Anlage des Gesellschaftsvermögens und nicht als Dienstleistung für Dritte."
+          },
+          {
+            "source": "funktion-bw-hrb-728974-ad",
+            "location": "PDF-S. 1 · Nr. 6a",
+            "extract": "Gesellschaftsvertrag vom 07.08.2000 Zuletzt geändert durch Beschluss vom 19.12.2017 mit Nachtrag vom 14.02.2018"
           }
         ]
       }
@@ -2078,6 +2432,21 @@
             "location": "PDF-S. 117 · Basiseigenmittel in TEUR",
             "extract": "Grundkapital (ohne Abzug eigener Anteile) · 113.000",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Absicherung von Lebensrisiken",
+        "evidence": [
+          {
+            "source": "funktion-neue-leben-leben-gb-2025",
+            "location": "S. 32 (PDF-S. 34)",
+            "extract": "Die neue leben Lebensversicherung AG bietet ihren Kunden lebensbegleitende und flexible Vorsorgekonzepte"
+          },
+          {
+            "source": "funktion-neue-leben-leben-gb-2025",
+            "location": "S. 32 (PDF-S. 34)",
+            "extract": "Einzel-Risikoversicherung […] Einzel-Rentenversicherung […] Berufsunfähigkeitsversicherung"
           }
         ]
       }
@@ -2147,6 +2516,26 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Unfall- und Arbeitslosigkeitsversicherer, auch im Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Die neue leben Unfallversicherung AG betreibt im selbst abgeschlossenen Versicherungsgeschäft die Versicherungszweige „Unfallversicherung“ sowie „Sonstige Versicherungen“."
+          },
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Innerhalb des Versicherungszweiges „Sonstige Versicherungen“ wird eine Arbeitslosigkeitsversicherung (ALV) angeboten."
+          },
+          {
+            "source": "funktion-neue-leben-unfall-gb-2025",
+            "location": "S. 22 (PDF-S. 24)",
+            "extract": "Im übernommenen Versicherungsgeschäft wird die Versicherungsart Einzel-Unfallversicherung und ALV betrieben."
+          }
+        ]
       }
     },
     {
@@ -2183,6 +2572,21 @@
             "location": "PDF-S. 6",
             "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält Versicherungsbeteiligungen, darunter neue leben und Lifestyle Protection",
+        "evidence": [
+          {
+            "source": "neue-leben-sfcr-2025",
+            "location": "S. 5 (PDF-S. 6) · A.1.1 Gesellschaftsinformationen",
+            "extract": "Die Hauptaktionärin der neue leben Holding AG ist mit 67,5 % minus einer Aktie die HDI Deutschland Bancassurance GmbH, Hilden."
+          },
+          {
+            "source": "funktion-hdi-lifestyle-protection-gb-2025",
+            "location": "S. 2 (PDF-S. 4) · Unternehmenspolitischer Hintergrund",
+            "extract": "Die Lifestyle Protection AG ist eine Tochtergesellschaft der HDI Deutschland Bancassurance GmbH"
           }
         ]
       }
@@ -2245,6 +2649,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Pensionskasse für betriebliche Altersversorgung über die Sparkassen-Finanzgruppe",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 13 (PDF-S. 14)",
+            "extract": "Die Sparkassen Pensionskasse AG legt als Einrichtung der betrieblichen Altersversorgung besonderen Wert auf Sicherheit und die Festigung ihrer Finanzkraft."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11)",
+            "extract": "Die Landesdirektionen der regional tätigen öffentlichen Lebensversicherer und die S-PensionsManagement GmbH vermitteln über die Sparkassen bzw. die eigenen Vertriebe bundesweit die Produkte der Sparkassen Pensionskasse AG."
+          }
+        ]
       }
     },
     {
@@ -2288,6 +2707,21 @@
             "location": "S. 21 (PDF-S. 22)",
             "extract": "Die S-PensionsManagement GmbH, Köln, besitzt alle Aktien unserer Gesellschaft.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Holding und Vertriebsdienstleister für betriebliche Altersversorgung der Sparkassen",
+        "evidence": [
+          {
+            "source": "verbund-spm-profil",
+            "location": "S-PensionsManagement GmbH",
+            "extract": "Die überregional tätige Holding bildet mit ihren Tochtergesellschaften, der Sparkassen Pensionskasse AG und der Sparkassen Pensionsfonds AG die zentrale Dienstleistungsplattform für die betriebliche Altersversorgung in der Sparkassen Finanzgruppe."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Die Landesdirektionen der regional tätigen öffentlichen Lebensversicherer und die S-PensionsManagement GmbH vermitteln über die Sparkassen bzw. die eigenen Vertriebe bundesweit die Produkte der Sparkassen Pensionskasse AG."
           }
         ]
       }
@@ -2345,6 +2779,21 @@
             "location": "PDF-S. 57",
             "extract": "Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH, Düsseldorf · 35,40",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung öffentlicher Versicherer an S-PensionsManagement",
+        "evidence": [
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Die Sparkassen Pensionskasse AG mit Sitz in Köln ist eine hundertprozentige Tochter der S-PensionsManagement GmbH, eines Gemeinschaftsunternehmens für betriebliche Altersversorgung der Sparkassen-Finanzgruppe."
+          },
+          {
+            "source": "versicherer-spk-gb-2025",
+            "location": "S. 10 (PDF-S. 11) · Zusammenarbeit in der Sparkassen-Finanzgruppe",
+            "extract": "Eigentümer sind jeweils zur Hälfte die Beteiligungsgesellschaft für betriebliche Altersversorgung der öffentlichen Versicherer mbH sowie die DekaBank Deutsche Girozentrale."
           }
         ]
       }
@@ -2508,6 +2957,16 @@
             "location": "§ 6 · PDF-S. 4",
             "extract": "Die Deka Treuhand Erwerbsgesellschaft ist nicht am Liquidationserlös beteiligt, solange die DekaBank auf sie unmittelbar oder mittelbar beherrschenden Einfluss ausüben kann.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Wertpapierhaus der Sparkassen",
+        "evidence": [
+          {
+            "source": "funktion-180-dekabank-wertpapierhaus",
+            "location": "Schritt 1 – Vertrauen entwickeln",
+            "extract": "Die DekaBank ist das Wertpapierhaus der Sparkassen, gemeinsam mit ihren Tochtergesellschaften bildet sie die Deka-Gruppe."
           }
         ]
       }

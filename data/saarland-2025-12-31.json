@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen, Träger und öffentliche Finanzinstitute im Saarland.",
   "gaps": "Offen: Einzelanteile am SVSaar, vollständige Aktionärsstruktur der SIKB und VBG sowie Einzelquoten weiterer Verbundbeteiligungen; Fortgeltung historischer Anteile und weitere Mitgesellschafter.",
   "sources": [
@@ -386,6 +386,39 @@
       "version": null,
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sl-sf-gb-2025",
+      "title": "Geschäftsbericht 2025 der SAARLAND Feuerversicherung AG (Original im Lobbyregister)",
+      "publisher": "SAARLAND Feuerversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/64/05/791775/VKB_GB25_SF.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sl-bbs-aufgaben",
+      "title": "Aufgaben – Bürgschaftsbank Saarland",
+      "publisher": "Bürgschaftsbank Saarland GmbH",
+      "url": "https://sl.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-sl-hrb-7811-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Saarbrücken HRB 7811, Abruf 29.12.2026 14:58",
+      "publisher": "Amtsgericht Saarbrücken",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -926,7 +959,22 @@
           }
         ]
       },
-      "structure": "entfällt"
+      "structure": "entfällt",
+      "function": {
+        "value": "Bausparkasse der SaarLB für Bausparen und Finanzierung von Wohnimmobilien",
+        "evidence": [
+          {
+            "source": "saarlb-bericht",
+            "location": "PDF-S. 9 · LBS Landesbausparkasse Saar (LBS)",
+            "extract": "Die LBS ist organisatorisch als rechtlich unselbstständige Einrichtung in die SaarLB eingegliedert."
+          },
+          {
+            "source": "saarlb-bericht",
+            "location": "PDF-S. 9 · LBS Landesbausparkasse Saar (LBS)",
+            "extract": "Im Kerngeschäft mit Privatkunden und in einem geringen Umfang mit gewerblichen Kunden stellen das Bausparen und die Finanzierung von Wohnimmobilien (Kauf und Modernisierung/Sanierung) die zentralen Produkte dar."
+          }
+        ]
+      }
     },
     {
       "id": "sikb",
@@ -986,6 +1034,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Landesförderinstitut und Durchleitbank für Sparkassen und Genossenschaftsbanken",
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "PDF-S. 13",
+            "extract": "Die Saarländische Investitionskreditbank AG (SIKB) ist das Landesförderinstitut im Saarland und begleitet in diesem Zusammenhang verschiedene Förderprogramme im Auftrag des Landes. Zusätzlich fungiert die SIKB als Durchleitinstitut für die Sparkassen und Genossenschaftsbanken im Saarland"
+          }
+        ]
       }
     },
     {
@@ -1011,6 +1069,16 @@
             "location": "S. 3 (PDF-S. 6) · A.1.1",
             "extract": "Die SAARLAND Feuerversicherung mit Sitz in Saarbrücken gehört zum Konzern Versicherungskammer",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer vor allem im Saarland",
+        "evidence": [
+          {
+            "source": "funktion-sl-sf-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Der Schaden- und Unfallversicherer ist vorwiegend im Saarland tätig und nimmt dort eine führende Marktstellung ein."
           }
         ]
       }
@@ -1050,6 +1118,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Mitträgerin des Grundkapitals der Versicherungskammer Bayern; keine Gewährträgerin",
+        "evidence": [
+          {
+            "source": "by-vkb-dvnog",
+            "location": "§ 2 Abs. 1 Satz 2",
+            "extract": "Träger des Grundkapitals sind die VBG Versicherungsbeteiligungsgesellschaft mbH & Co. KG, der Sparkassenverband Bayern, der Sparkassenverband Rheinland-Pfalz sowie der Sparkassenverband Saar."
+          },
+          {
+            "source": "by-vkb-dvnog",
+            "location": "§ 2 Abs. 2",
+            "extract": "Alleiniger Gewährträger der Anstalt ist der Sparkassenverband Bayern."
+          }
+        ]
       }
     },
     {
@@ -1087,6 +1170,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Stärkt die Eigenkapitalbasis mittelständischer Unternehmen durch stille Beteiligungen",
+        "evidence": [
+          {
+            "source": "sl-sikb-sbeteiligung",
+            "location": "Aufgaben/Ziele",
+            "extract": "Die Sparkassen/SIKB-Beteiligungsgesellschaft mbH unterstützt Sie bei der Problemlösung durch Aufnahme einer stillen Beteiligung."
+          },
+          {
+            "source": "sl-sikb-sbeteiligung",
+            "location": "Aufgaben/Ziele",
+            "extract": "Andererseits ist insbesondere den mittelständischen Unternehmen der direkte Zugang zum Kapitalmarkt verwehrt."
+          }
+        ]
       }
     },
     {
@@ -1120,6 +1218,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Stärkt die Eigenkapitalbasis mittelständischer Unternehmen durch stille Beteiligungen",
+        "evidence": [
+          {
+            "source": "sl-sikb-kbg",
+            "location": "Aufgaben/Ziele",
+            "extract": "Die Saarländische Kapitalbeteiligungsgesellschaft mbH unterstützt Sie bei der Problemlösung durch Aufnahme einer stillen Beteiligung."
+          },
+          {
+            "source": "sl-sikb-kbg",
+            "location": "Aufgaben/Ziele",
+            "extract": "Andererseits ist insbesondere den mittelständischen Unternehmen der direkte Zugang zum Kapitalmarkt verwehrt."
+          }
+        ]
       }
     },
     {
@@ -1146,7 +1259,27 @@
           }
         ]
       },
-      "structure": "teilweise"
+      "structure": "teilweise",
+      "function": {
+        "value": "Bürgschaften und Beteiligungsgarantien für kleine und mittlere Unternehmen im Saarland",
+        "evidence": [
+          {
+            "source": "funktion-sl-bbs-aufgaben",
+            "location": "Profil · Aufgaben",
+            "extract": "Die Bürgschaftsbank Saarland GmbH unterstützt kleine und mittelständische Unternehmen im Saarland bei der Kredit- oder Beteiligungsfinanzierung."
+          },
+          {
+            "source": "funktion-sl-bbs-aufgaben",
+            "location": "Profil · Aufgaben",
+            "extract": "Die Bürgschaftsbank Saarland kann solche fehlenden Sicherheiten durch die Übernahme von Ausfallbürgschaften ersetzen."
+          },
+          {
+            "source": "funktion-sl-bbs-aufgaben",
+            "location": "Profil · Aufgaben",
+            "extract": "Des Weiteren übernimmt die Bürgschaftsbank Saarland GmbH Garantien für Beteiligungskapital zur Stärkung der Eigenkapitalbasis."
+          }
+        ]
+      }
     },
     {
       "id": "s-international-saar-pfalz",
@@ -1183,6 +1316,16 @@
             "location": "Anteilbesitz · PDF-S. 93",
             "extract": "S-International Saar Pfalz GmbH & Co. KG, Saarbrücken · 1,2 · 34 · 0,2 · 2024",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bündelt Auslandsgeschäft sowie Zins-, Währungs- und Rohstoffmanagement; für Kunden der Sparkassen und der SaarLB",
+        "evidence": [
+          {
+            "source": "sl-sip-saarlb",
+            "location": "Individuell. Kreativ. Lösungsorientiert.",
+            "extract": "Damit Kundinnen und Kunden der Sparkassen und der SaarLB von der hohen Beratungskompetenz, dem umfassenden Service und den wettbewerbsfähigen Leistungen profitieren können, bündeln wir das Know-how im Auslandsgeschäft sowie im Zins-, Währungs- und Rohstoffmanagement."
           }
         ]
       }
@@ -1325,6 +1468,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Wagniskapital für innovative Technologieunternehmen im Saarland und Umgebung",
+        "evidence": [
+          {
+            "source": "sl-sikb-swg",
+            "location": "Aufgaben/Ziele",
+            "extract": "Die SWG stellt innovativen und technologieorientierten Unternehmen im Saarland und angrenzenden Gebieten Venture Capital zur Verfügung."
+          }
+        ]
       }
     },
     {
@@ -1369,7 +1522,27 @@
           }
         ]
       },
-      "structure": "nicht erfasst"
+      "structure": "nicht erfasst",
+      "function": {
+        "value": "Hält eine Beteiligung am Kartenservice-Unternehmen qards; Satzungszweck auch Gebäude und Eigenkapitalhilfe für Mitgliedssparkassen",
+        "evidence": [
+          {
+            "source": "sl-qards-ueber",
+            "location": "Eigentümerstruktur & Aufsichtsrat",
+            "extract": "Sparkassenförderungsgesellschaft Saar mbH beteiligt mit 9,029 Prozent"
+          },
+          {
+            "source": "regionalverband-saarbruecken-bericht-2023",
+            "location": "S. 75 (PDF-S. 75) · Beteiligungen (Stand 31.12.2023)",
+            "extract": "Sparkassenförderungsgesellschaft Saar mbH, Saarbrücken · 76,00"
+          },
+          {
+            "source": "funktion-sl-hrb-7811-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "die Mitgliedssparkassen des Sparkassen- und Giroverbands Saar, Saarbrücken, bei der Wahrnehmung ihrer satzungsmäßigen Aufgaben zu fördern, insbesondere durch Errichtung von Sparkassengebäuden […] Unterstützung der Mitgliedssparkassen bei der Beschaffung von zusätzlichem Eigenkapital, z.B. durch die Unterhaltung von stillen Einlagen bei Sparkassen und die Aufnahme der hierfür erforderlichen Mittel, ohne jedoch Bankgeschäfte zu betreiben, Übernahme von Beteiligungen."
+          }
+        ]
+      }
     },
     {
       "id": "qards",
@@ -1399,6 +1572,16 @@
             "source": "sl-qards-dkb-2024",
             "location": "Pressemitteilung · Sitz",
             "extract": "Das frisch firmierte Unternehmen mit Sitz in Saarbrücken und einer Niederlassung in München"
+          }
+        ]
+      },
+      "function": {
+        "value": "Abwicklung von Kredit- und Debitkartengeschäften für Finanzinstitute",
+        "evidence": [
+          {
+            "source": "sl-qards-dkb-2024",
+            "location": "Über die qards GmbH",
+            "extract": "Das Leistungsspektrum reicht von der Entwicklung, Einführung und Ausgabe von Kredit- und Debitkarten, bis hin zu der gesamten Abwicklung des Kartengeschäfts – einschließlich Vermarktung, Kundenservice, Strategie und Beratung."
           }
         ]
       }

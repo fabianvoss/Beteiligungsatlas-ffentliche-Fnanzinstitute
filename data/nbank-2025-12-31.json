@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "scope": "NBank mit Träger und eigenen Beteiligungen",
   "gaps": "Bei der NBank sind Stimm- und Organrechte nicht erfasst.",
   "sources": [
@@ -147,6 +147,17 @@
       "retrieved": "2026-12-23",
       "to": null,
       "from": null
+    },
+    {
+      "id": "funktion-rp-hrb-54297-ad",
+      "title": "Handelsregister – aktueller Ausdruck (AD), AG Mainz HRB 54297, Abruf 29.12.2026 14:42",
+      "publisher": "Amtsgericht Mainz",
+      "url": "https://www.handelsregister.de/rp_web/normalesuche/welcome.xhtml",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -298,13 +309,17 @@
         ]
       },
       "function": {
-        "value": "Gemeinsame Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute",
+        "value": "Beschaffung von Dienstleistungen und Wirtschaftsgütern sowie Beratung für Förderbanken",
         "evidence": [
           {
             "source": "ifbhh-bericht-2025",
-            "location": "PDF-S. 82 · Anhang",
-            "extract": "deren Zweck in der gemeinsamen Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute besteht.",
-            "asOf": "2025-12-31"
+            "location": "PDF-S. 82 · Jahresabschluss",
+            "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben, deren Zweck in der gemeinsamen Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute besteht."
+          },
+          {
+            "source": "funktion-rp-hrb-54297-ad",
+            "location": "PDF-S. 1 · Nr. 2c",
+            "extract": "Die Beschaffung von Dienstleistungen und Wirtschaftsgütern sowie die Erbringung von Beratungstätigkeiten, insbesondere im Zusammenhang mit der Dienstleistungssteuerung ausgelagerter Tätigkeiten, im Auftrag der Gesellschafter."
           }
         ]
       },

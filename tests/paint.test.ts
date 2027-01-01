@@ -11,8 +11,11 @@ import type { Line } from "../src/surroundings.ts";
 /** Only the browser has paths. This one remembers where it leads. */
 class Path {
   points: [number, number][] = [];
+  rectangles: [number, number, number, number][] = [];
   moveTo = (x: number, y: number) => void this.points.push([x, y]);
   lineTo = this.moveTo;
+  rect = (x: number, y: number, w: number, h: number) =>
+    void this.rectangles.push([x, y, w, h]);
 }
 Object.assign(globalThis, { Path2D: Path });
 
@@ -129,6 +132,60 @@ test("ohne Bewegung steht alles mit dem ersten Bild", () => {
   paint(sky([lbbw], [lbbw]));
   assert.deepEqual(texts(above), [["lbbw", 1]]);
   assert.equal(paint(sky([lbbw], [lbbw])), false);
+});
+
+test("nur der nahe Namensumriss spart den eigenen Symbolkörper aus", () => {
+  const { paint, above } = painting();
+  const own = item("nah", 200, 300, { size: 28 });
+  const other = item("fern", 300, 400, { size: 28 });
+  const near: Label = { ...name(own), rows: [{ text: "Zeile" }] };
+  const far = { ...name(other), top: other.y + 20, bottom: other.y + 34 };
+  paint(
+    sky([own, other], [], {
+      labels: new Map([
+        [own, near],
+        [other, far],
+      ]),
+    }),
+  );
+  const calls = above.filter(({ op }) =>
+    ["save", "clip", "strokeText", "restore", "fillText"].includes(op),
+  );
+  assert.deepEqual(
+    calls.map(({ op }) => op),
+    [
+      "save",
+      "clip",
+      "strokeText",
+      "restore",
+      "fillText",
+      "strokeText",
+      "fillText",
+      "strokeText",
+      "fillText",
+    ],
+  );
+  const [path, rule] = calls[1].args as [Path, CanvasFillRule];
+  assert.equal(rule, "evenodd");
+  assert.deepEqual(path.rectangles[0], [0, 0, 400, 600]);
+  assert.ok(path.rectangles.length > 1);
+  assert.deepEqual(
+    calls.filter(({ op }) => op === "fillText").map(({ args }) => args[0]),
+    ["nah", "Zeile", "fern"],
+  );
+});
+
+test("ein Name am Bildrand erhält den ganzen Umriss, wenn sein Symbol ausgeblendet ist", () => {
+  const { paint, above } = painting();
+  const outside = item("außerhalb", 200, -2, { size: 28 });
+  paint(sky([outside], [outside]));
+  assert.equal(above.find(({ op }) => op === "drawImage")?.globalAlpha, 0);
+  assert.deepEqual(
+    above
+      .filter(({ op }) => ["clip", "strokeText", "fillText"].includes(op))
+      .map(({ op }) => op),
+    ["strokeText", "fillText"],
+  );
 });
 
 test("ein Stern wächst nach und nach in sein Zeichen", () => {

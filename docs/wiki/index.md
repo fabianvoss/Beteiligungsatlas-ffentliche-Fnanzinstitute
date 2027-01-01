@@ -57,3 +57,5 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [Gemeinsame Verbundunternehmen](../research/verbundunternehmen.md): DekaBank, Finanz Informatik, Deutsche Leasing, SaarLB, gemeinsame Gesellschaften und Stichtagsgrenzen (#28)
 - [Förderinstitute des Bundes und der Länder](../research/foerderinstitute.md): KfW und Rentenbank, VÖB-Abgleich aller 19 Institute, FöServ, Investitionsbank Sachsen-Anhalt und SIKB (#43)
 - [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte und offene Sitze (#102, #124)
+- [Sitznachrecherche für den Länderfilter](../research/sitze-176.md): ergänzte Sitzbelege, Auslandssitze, nachvollziehbare Nichtzuordnungen und offene Sitznachweise (#176)
+- [Funktionsbeschreibungen](../research/funktion-180.md): 245 erfasste oder gekürzte Funktionssätze mit Belegen und dokumentierter Zuordnung (#180)

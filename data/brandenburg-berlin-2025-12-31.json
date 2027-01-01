@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Brandenburg mit Trägern, ILB, IBB, Feuersozietät, Bürgschaftsbanken und MBG Berlin-Brandenburg",
   "gaps": "In Brandenburg sind die Anteile an den Zweckverbänden nicht, die Anteile am OSV zum Stichtag nur für zwei Sparkassen belegt.",
   "sources": [
@@ -320,6 +320,61 @@
       "version": "2026-12-28",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitz-zv-mbs-tf-mitgliedschaftsbericht-2017",
+      "title": "Übersicht der Mitgliedschaften des Landkreises Teltow-Fläming",
+      "publisher": "Landkreis Teltow-Fläming",
+      "url": "https://sitzungsdienst.teltow-flaeming.de/buergerinfo/getfile.asp?id=63265&type=do",
+      "version": "2017-01-26",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sitz-zv-mbs-behoerdenverzeichnis-2025",
+      "title": "Behördenverzeichnis: Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam",
+      "publisher": "Land Brandenburg",
+      "url": "https://service.brandenburg.de/service/de/adressen/behoerdenverzeichnis/ansicht/~12-121463018381256-85-zweckverband-fuer-die-mittelbrandenburgische-sparkasse-in-potsdam",
+      "version": "2025-12-15",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-berlin-unternehmen",
+      "title": "Unser Unternehmen",
+      "publisher": "BürgschaftsBank Berlin",
+      "url": "https://be.ermoeglicher.de/de/ueber-uns/profil/unser-unternehmen/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-180-ibb-gesetz-2025",
+      "title": "Gesetz über die Investitionsbank Berlin (IBB-Gesetz), Fassung vom 3. Juni 2025",
+      "publisher": "Land Berlin",
+      "url": "https://www.ibb.de/media/dokumente/ueber-die-ibb/rechtliche-grundlagen/ibb-gesetz.pdf",
+      "version": "2025-06-03",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-mbg-bb-startseite",
+      "title": "MBG Berlin-Brandenburg – Ihr Partner für Beteiligungskapital",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH",
+      "url": "https://www.mbg-bb.de/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -891,6 +946,21 @@
         }
       ],
       "context": [],
+      "seats": {
+        "value": "Potsdam",
+        "evidence": [
+          {
+            "source": "sitz-zv-mbs-tf-mitgliedschaftsbericht-2017",
+            "location": "Mitgliedschaftsübersicht · PDF-S. 1 · Stand 26.01.2017",
+            "extract": "Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam Sitz: Potsdam"
+          },
+          {
+            "source": "sitz-zv-mbs-behoerdenverzeichnis-2025",
+            "location": "Standort · PLZ Ort · Zuletzt aktualisiert: 15.12.2025",
+            "extract": "Zweckverband für die Mittelbrandenburgische Sparkasse in Potsdam […] 14478 Potsdam"
+          }
+        ]
+      },
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
       "function": {
@@ -1389,6 +1459,26 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Hält Beteiligungen an der Bürgschaftsbank Brandenburg und der MBG Berlin-Brandenburg",
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "PDF-S. 21 · Unsere Gesellschafter",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG, Potsdam"
+          },
+          {
+            "source": "mbg-bb-gb-2025",
+            "location": "PDF-S. 3 · Gesellschafter",
+            "extract": "Beteiligungsgesellschaft der Sparkassen des Landes Brandenburg mbH & Co. KG, Potsdam"
+          },
+          {
+            "source": "spk-uckermark-ja-2025",
+            "location": "S. 10 (PDF-S. 14) · Anhang, Posten 7",
+            "extract": "Beteiligungsgesellschaft des Landes Brandenburg mbH & Co. KG, Potsdam · 10.256 · 4,00 · 550"
+          }
+        ]
       }
     },
     {
@@ -1497,6 +1587,16 @@
             "extract": "mit dem Sitz in Düsseldorf und"
           }
         ]
+      },
+      "function": {
+        "value": "Förderbank für Struktur-, Wirtschafts-, Sozial- und Wohnraumpolitik in NRW",
+        "evidence": [
+          {
+            "source": "nrwbank-gesetz",
+            "location": "§ 3 Abs. 1 (PDF-S. 1)",
+            "extract": "Die NRW.BANK hat den staatlichen Auftrag, das Land und seine kommunalen Körperschaften bei der Erfüllung ihrer öffentlichen Aufgaben, insbesondere in den Bereichen der Struktur-, Wirtschafts-, Sozial- und Wohnraumpolitik, zu unterstützen und dabei Fördermaßnahmen im Einklang mit den Beihilfevorschriften der Europäischen Gemeinschaft durchzuführen und zu verwalten."
+          }
+        ]
       }
     },
     {
@@ -1533,6 +1633,16 @@
             "location": "PDF-S. 12",
             "extract": "Die IBB hat ihren Sitz in Berlin",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Struktur- und Förderbank des Landes Berlin",
+        "evidence": [
+          {
+            "source": "funktion-180-ibb-gesetz-2025",
+            "location": "§ 1 (PDF-S. 2)",
+            "extract": "Sie ist die Struktur- und Förderbank des Landes Berlin."
           }
         ]
       }
@@ -1651,6 +1761,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Konzernholding, Erstversicherer öffentlicher Einrichtungen und Rückversicherer",
+        "evidence": [
+          {
+            "source": "vkb-aoer-gb-2025",
+            "location": "S. 12 (PDF-S. 12) · Geschäft",
+            "extract": "Die Versicherungskammer Bayern Versicherungsanstalt des öffentlichen Rechts, mit Sitz in München, übt als übergeordnete Gesellschaft die Funktion der Konzernholding aus. Ferner betreibt sie in Bayern und in der Pfalz als Erstversicherer das Versicherungsgeschäft mit kommunalen Gebietskörperschaften und sonstigen öffentlich-rechtlichen Einrichtungen sowie in Rückdeckung übernommenes Geschäft im Rahmen des Naturkatastrophen-Schadenpool-Deckungskonzeptes der öffentlichen Versicherer."
+          }
+        ]
       }
     },
     {
@@ -1717,6 +1837,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer in Berlin und Brandenburg",
+        "evidence": [
+          {
+            "source": "feuersozietaet-gb-2025",
+            "location": "S. 11 (PDF-S. 11) · Geschäft",
+            "extract": "Der Versicherer ist in der Region Berlin-Brandenburg tätig und gehört zum Konzern Versicherungskammer. Die Produktpalette der Feuersozietät Berlin Brandenburg umfasst Verbundene Wohngebäude-, Kraftfahrt-, Haftpflicht-, Verbundene Hausrat-, Unfall-, Feuer- sowie weitere Sachversicherungen."
+          }
+        ]
       }
     },
     {
@@ -1752,6 +1882,16 @@
             "location": "PDF-S. 27",
             "extract": "Bürgschaftsbank Brandenburg GmbH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Bürgschaften für Gewerbekredite und Garantien für die Beteiligungsgesellschaft",
+        "evidence": [
+          {
+            "source": "bb-bbbrb-gb-2025",
+            "location": "PDF-S. 7 · Lagebericht",
+            "extract": "Aufgabe der Bürgschaftsbank Brandenburg ist die Verbürgung von gewerblichen Krediten bzw. die Gewährung von Garantien für die Mittelständische Beteiligungsgesellschaft Berlin-Brandenburg GmbH"
           }
         ]
       }
@@ -1791,6 +1931,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Ausfallbürgschaften für Unternehmensfinanzierungen",
+        "evidence": [
+          {
+            "source": "funktion-180-berlin-unternehmen",
+            "location": "Unser Unternehmen",
+            "extract": "gegenüber Banken und Leasinggesellschaften Ausfallbürgschaften für Kredite übernimmt und damit anderen Mittelständischen Unternehmen ihre Finanzierung ermöglicht."
+          }
+        ]
       }
     },
     {
@@ -1826,6 +1976,16 @@
             "location": "PDF-S. 10",
             "extract": "Berlin-Brandenburg GmbH",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stilles Beteiligungskapital für den Mittelstand in Berlin und Brandenburg",
+        "evidence": [
+          {
+            "source": "funktion-mbg-bb-startseite",
+            "location": "Startseite · Unser Boost ist maßgeschneidert",
+            "extract": "Als MBG Berlin-Brandenburg sind wir auf den Mittelstand spezialisiert und sind Kapitalgeber über stille Beteiligungen."
           }
         ]
       }

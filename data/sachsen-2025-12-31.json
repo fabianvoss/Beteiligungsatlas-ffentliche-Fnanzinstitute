@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Sparkassen in Sachsen mit Trägern, Sachsen-Finanzgruppe, Sparkassen-Versicherung Sachsen, Sächsische Aufbaubank, Bürgschaftsbank und MBG",
   "gaps": "In Sachsen sind die Anteile an Zweckverbänden, Sachsen-Finanzgruppe, OSV und Beteiligungsgesellschaft der Sparkassen nur teilweise belegt.",
   "sources": [
@@ -309,6 +309,72 @@
       "version": "2025-12-31",
       "published": null,
       "retrieved": "2026-12-28",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bautzen-bb-2024",
+      "title": "Beteiligungsbericht 2024",
+      "publisher": "Landkreis Bautzen",
+      "url": "https://www.landkreis-bautzen.de/download/Beteiligungsbericht_2024.pdf",
+      "version": "2024-12-31",
+      "published": "2025-12-17",
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "sn-bautzen-bb-2022",
+      "title": "Beteiligungsbericht 2022",
+      "publisher": "Landkreis Bautzen",
+      "url": "https://www.landkreis-bautzen.de/download/Kreisfinanzverwaltung/Beteiligungsbericht2022.pdf",
+      "version": "2022-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-by-bl-gb-2025",
+      "title": "Geschäftsbericht 2025 der Bayern-Versicherung Lebensversicherung AG (Original im Lobbyregister)",
+      "publisher": "Bayern-Versicherung Lebensversicherung AG",
+      "url": "https://www.lobbyregister.bundestag.de/media/62/d4/791826/VKB_GB25_BL.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sn-sls-gb-2025",
+      "title": "Geschäftsbericht 2025 der Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "publisher": "Sparkassen-Versicherung Sachsen Lebensversicherung AG",
+      "url": "https://www.sv-sachsen.de/dam/jcr:c811eee9-b84a-4726-a367-a5cf179c0924/GB_SLS_Final_2025.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sv-pojistovna-gb-2025",
+      "title": "Výroční zpráva 2025 – SV pojišťovna, a.s.",
+      "publisher": "SV pojišťovna, a.s.",
+      "url": "https://www.svpojistovna.cz/wp-content/uploads/2026/04/Vyrocni-zprava-2025-CJ.pdf",
+      "version": "2025-12-31",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "to": null,
+      "from": null
+    },
+    {
+      "id": "funktion-sn-mbg-aufgaben",
+      "title": "Aufgaben – MBG Sachsen",
+      "publisher": "Mittelständische Beteiligungsgesellschaft Sachsen mbH",
+      "url": "https://mbg-sn.ermoeglicher.de/de/ueber-uns/profil/aufgaben/",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
       "from": null,
       "to": null
     }
@@ -1150,7 +1216,22 @@
       ],
       "structure": "teilweise",
       "type": "Sparkassenzweckverband",
-      "aliases": ["Sparkassenzweckverband Elbtal-Westlausitz"]
+      "aliases": ["Sparkassenzweckverband Elbtal-Westlausitz"],
+      "seats": {
+        "value": "Dresden",
+        "evidence": [
+          {
+            "source": "sn-bautzen-bb-2024",
+            "location": "I Rechtliche Verhältnisse · PDF-S. 98",
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden"
+          },
+          {
+            "source": "sn-bautzen-bb-2022",
+            "location": "I Rechtliche Verhältnisse · PDF-S. 94",
+            "extract": "Firmensitz: Güntzplatz 5 - Sparkassenhaus 01305 Dresden"
+          }
+        ]
+      }
     },
     {
       "id": "landkreis-saechsische-schweiz-osterzgebirge",
@@ -1274,6 +1355,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Trägerin zweier sächsischer Sparkassen, bündelt deren Geschäftstätigkeit",
+        "evidence": [
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "PDF-S. 5 · 2.1 Öffentlicher/gesellschaftlicher Auftrag",
+            "extract": "Sie wurde im Jahr 2003 gegründet und bündelt die Geschäftstätigkeit von zwei regionalen Sparkassen (Ostsächsische Sparkasse Dresden und Sparkasse Mittelsachsen, kurz: SFG-Sparkassen)."
+          },
+          {
+            "source": "sn-sfg-nfb-2025",
+            "location": "PDF-S. 5 · 2.1 Öffentlicher/gesellschaftlicher Auftrag",
+            "extract": "Die Verbundsparkassen befinden sich jeweils zu 100 Prozent in Trägerschaft der Sachsen-Finanzgruppe."
+          }
+        ]
       }
     },
     {
@@ -1301,6 +1397,21 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bündelt die Beteiligung der sächsischen Sparkassen an S.V. Holding AG",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %."
+          },
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Aktionäre des Unternehmens sind – über Beteiligungsgesellschaften – die zwölf sächsischen Sparkassen sowie die süddeutschen Versicherungsgesellschaften SV Holding AG, Stuttgart und Bayern-Versicherung Lebensversicherung AG, München."
+          }
+        ]
       }
     },
     {
@@ -1326,6 +1437,16 @@
             "location": "Anhang · PDF-S. 43",
             "extract": "Das Aktienkapital hält mit 100 % die S.V. Holding AG, Dresden.",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Versicherungsholding für die beiden sächsischen Versicherer und SV pojišťovna",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2",
+            "extract": "Unter dem Dach der S.V. Holding AG (im weiteren Verlauf als SVH bezeichnet) bestehen die Sparkassen-Versicherung Sachsen Lebensversicherung AG (im weiteren Verlauf als SLS bezeichnet), die Sparkassen-Versicherung Sachsen Allgemeine Versicherung AG (im weiteren Verlauf als SAS bezeichnet) und die SV pojišťovna a.s. (im weiteren Verlauf als SVP bezeichnet)."
           }
         ]
       }
@@ -1356,6 +1477,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Schaden- und Unfallversicherer im Erst- und Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 7",
+            "extract": "Gemäß Satzung der SAS betreibt die Gesellschaft das selbst abgeschlossene Versicherungsgeschäft und das übernommene Geschäft im Inland. Hauptgegenstand bildet dabei der Betrieb von Nichtlebensversicherungen."
+          }
+        ]
       }
     },
     {
@@ -1382,6 +1513,16 @@
             "location": "Lagebericht · PDF-S. 7",
             "extract": "Die Sparkassen-Versicherung Sachsen Lebensversicherung AG mit Sitz in Dresden",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer für Altersvorsorge und Absicherung von Lebensrisiken",
+        "evidence": [
+          {
+            "source": "funktion-sn-sls-gb-2025",
+            "location": "PDF-S. 7",
+            "extract": "Die Sparkassen-Versicherung Sachsen Lebensversicherung AG bietet umfassende Lösungen zur Absicherung von Lebensrisiken sowie zur betrieblichen, privaten und geförderten Altersvorsorge an."
           }
         ]
       }
@@ -1411,6 +1552,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Lebens- und Nichtlebensversicherer mit Unfall-, Sach- und Krankenversicherungen",
+        "evidence": [
+          {
+            "source": "funktion-sv-pojistovna-gb-2025",
+            "location": "S. 15 (PDF-S. 16)",
+            "extract": "Společnost se specializuje na tyto druhy pojištění: životní, důchodové, životní pojištění spojené s investičním fondem, úrazové, pojištění při pobytu v nemocnici, pojištění léčebných výloh v zahraničí, zdravotní pojištění cizinců, pojištění domácnosti, pojištění nemovitostí, pojištění občanské odpovědnosti a pojištění prodloužené záruky."
+          }
+        ]
       }
     },
     {
@@ -1437,6 +1588,16 @@
             "location": "Anteilsbesitz · PDF-S. 59",
             "extract": "BSÖ Beteiligungsgesellschaft mbH München 45,00",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Hält eine Beteiligung an der S.V. Holding AG der Sparkassen-Versicherung Sachsen",
+        "evidence": [
+          {
+            "source": "sn-sfcr-sas-2025",
+            "location": "PDF-S. 6 · A.1.2 Unternehmensbeschreibung und Stellung innerhalb der Sparkassen-Versicherung Sachsen",
+            "extract": "Die Beteiligungsgesellschaft der Sparkassen des Freistaates Sachsen mbH hält an der SVH 51 %. Die restlichen 49 % werden von der BSÖ Beteiligungsgesellschaft mbH gehalten."
           }
         ]
       }
@@ -1479,7 +1640,17 @@
           }
         ]
       },
-      "aliases": ["SVH", "SV Holding AG"]
+      "aliases": ["SVH", "SV Holding AG"],
+      "function": {
+        "value": "Leitung der regionalen SV Versicherungsgruppe und eigenes Rückversicherungsgeschäft",
+        "evidence": [
+          {
+            "source": "sn-svh-stuttgart-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Hauptgegenstand der Gesellschaft ist neben dem Betrieb der Rückversicherung die Leitung der Versicherungsgruppe der Sparkassenorganisationen in Baden-Württemberg, Hessen, Thüringen und Teilen von Rheinland-Pfalz."
+          }
+        ]
+      }
     },
     {
       "id": "bayern-versicherung-leben",
@@ -1515,6 +1686,16 @@
             "location": "S. 11 (PDF-S. 11) · Konzernstruktur (Transkription)",
             "extract": "Bayern-Versicherung Lebensversicherung AG · 75,00 %",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Lebensversicherer für private, betriebliche und geförderte Altersvorsorge",
+        "evidence": [
+          {
+            "source": "funktion-by-bl-gb-2025",
+            "location": "PDF-S. 11",
+            "extract": "Das Unternehmen bietet umfassende Lösungen zur privaten, betrieblichen und geförderten Altersvorsorge an."
           }
         ]
       }
@@ -1566,6 +1747,16 @@
             "extract": "als rechtsfähige Anstalt des öffentlichen Rechts"
           }
         ]
+      },
+      "function": {
+        "value": "Zentrales Förderinstitut des Freistaats Sachsen",
+        "evidence": [
+          {
+            "source": "sn-foerdbankg",
+            "location": "§ 2 Abs. 1 (PDF-S. 2)",
+            "extract": "Die Bank ist das zentrale Förderinstitut des Freistaats."
+          }
+        ]
       }
     },
     {
@@ -1594,6 +1785,16 @@
             "asOf": "2025-12-31"
           }
         ]
+      },
+      "function": {
+        "value": "Bürgschaften und Beteiligungsgarantien für kleine und mittlere Unternehmen in Sachsen",
+        "evidence": [
+          {
+            "source": "sn-sachsen-bb-2025",
+            "location": "PDF-S. 171 · Beteiligungsgesellschaften der SAB",
+            "extract": "Übernahme von Bürgschaften und Beteiligungsgarantien an kleinen und mittleren Unternehmen im Freistaat Sachsen"
+          }
+        ]
       }
     },
     {
@@ -1619,6 +1820,21 @@
             "location": "Anhang · Anteilsbesitz Nr. 153 · S. 47 (PDF-S. 47)",
             "extract": "Mittelständische Beteiligungsgesellschaft Sachsen mbH29 · Dresden · 25,27",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Stille und direkte Beteiligungen zur Eigenkapitalstärkung sächsischer Unternehmen",
+        "evidence": [
+          {
+            "source": "funktion-sn-mbg-aufgaben",
+            "location": "Profil · Aufgaben",
+            "extract": "Dazu übernehmen wir Beteiligungen an Start-ups sowie etablierten Unternehmen mit Sitz oder Investitionsort in Sachsen."
+          },
+          {
+            "source": "funktion-sn-mbg-aufgaben",
+            "location": "Was ist die Aufgabe der Mittelständische Beteiligungsgesellschaft Sachsen mbH (MBG)?",
+            "extract": "Die MBG übernimmt stille und/oder direkte Beteiligungen zur Verbesserung der Eigenmittelbasis für Existenzgründer und bestehende Unternehmen"
           }
         ]
       }

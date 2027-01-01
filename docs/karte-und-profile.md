@@ -10,7 +10,9 @@ Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschrift
 
 Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist bei ausreichendem Platz auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Bei Platzmangel gilt die [gemeinsame Platzregel](#platz-und-erreichbarkeit). Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
 
-Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Das Netz bleibt an der Stelle: Die Institution steht weiter in der Mitte und behält ihren Namen, nun inmitten des ganzen Netzes. Für den geprüften Bund-Bestand ist bei Oldenburg und Heppenheim vorübergehend ein Stern ohne Namen zulässig. Die Kameraposition bleibt erhalten. Beim Heranzoomen müssen das vollständige Symbol und der Name sichtbar sein und zur richtigen Institution führen. Die eng begrenzte Abnahme für diesen Bestand erlaubt höchstens 106-fache Nähe. Die späteren Vorgaben werden gemeinsam in [#236](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/236) geklärt. Alle Institutionen zeigen „Gesamtansicht“ und das Zeichen des Atlas im Kopf. „Zurück“ geht dagegen nur einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
+Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte davor liegen. Die Institution bleibt an derselben Stelle im Kartenausschnitt. Wo ihr Name Platz hat, bleibt er sichtbar. Bei nachgewiesenem Platzmangel bleibt ihr Stern sichtbar. Durch normales Heranzoomen werden Name und Symbol vollständig sichtbar, und ein Tipp wählt die richtige Institution. Die Zoomtiefe wird bei der Galaxie-Abnahme als Messwert protokolliert. [Aufheben der Auswahl](#herauszoomen) · [Galaxie-Abnahme](#himmel)
+
+„Gesamtansicht“ und das Zeichen des Atlas im Kopf führen zum ganzen Netz. „Zurück“ geht einen Schritt, auch wenn zwischendurch Herauszoomen die Auswahl gelöst hat.
 
 ### Am Rechner
 
@@ -69,6 +71,8 @@ Beim Herangehen vergrößert sich der Himmel wie ein Foto. Keine Institution rü
 
 Sterne wachsen dabei stufenlos zu Symbolen, wichtige Knotenpunkte zuerst. Ein Symbol wird nie größer, als der Platz zu wichtigeren Nachbarn erlaubt. Wo es eng ist, bleibt die Institution ein Stern, verschwindet aber nie. Beim Herangehen wird kein Symbol wieder kleiner. Neben Knotenpunkten bleibt Platz für ihren Namen frei, bis dahin warten die Sterne dort mit dem Wachsen. Ein Knotenpunkt wird selbst erst zum Symbol, wo sein Name neben wichtigeren Platz hat. Namen erscheinen nach Wichtigkeit, wo Platz ist, und verdecken einander nicht. Ganz nah hat auch an der dichtesten Stelle jede Institution Symbol und Namen; wie nah das ist, berechnet die Karte aus dem Bestand. Lange Namen stehen dann über oder unter dem Symbol, damit der Bildrand sie nicht abschneidet. Das gilt auch bei 2.000 Institutionen.
 
+Für die Abnahme am tatsächlichen Bestand wird zuerst die vollständige Darstellung der Galaxie geprüft. An vorab festgelegten dichten Stellen sind der vollständig sichtbare Name, das Symbol und der Tipp auf die richtige Institution mit normalen Zoom- und Schiebegesten nachzuweisen. Die Kamera behält dabei ihren nachvollziehbaren Bezug zum Kartenort. Die gemessene Zoomtiefe wird protokolliert. [Entscheidung vom 01.01.2027 in #236](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/236)
+
 Anteile stehen ab dem Vierfachen der Gesamtansicht auf höchstens zehn Linien nahe der Bildmitte, wenn mindestens ein Ende der Linie im Bild ist. Beim Erkunden des Himmels und durch Auswählen einer Institution bleiben die einzelnen Beziehungen erreichbar; für die ausgewählten Netze gilt die [gemeinsame Platzregel](#platz-und-erreichbarkeit). Kleine Netze wie der historische Bestand zeigen Symbole, Namen und Anteile von Anfang an.
 
 ### Auswahl
@@ -95,6 +99,8 @@ Beim Herauszoomen gleiten alle Institutionen an ihren Platz im immer gleichen Hi
 - **Kleine Bewegungen.** Ein wenig heraus und wieder heran löst nichts, solange das Netz noch nicht in den Himmel übergegangen ist. Schieben löst nie etwas.
 
 „Zurück“ führt auch danach wieder zur Auswahl. Mausrad und Knöpfe zoomen gleitend, zwei Finger unmittelbar.
+
+„Auswahl aufheben“ behält die Stelle im Kartenausschnitt und den relativen Zoom. Wo der vollständige Name Platz hat, bleibt er sichtbar. Bei nachgewiesenem Platzmangel reicht zunächst der sichtbar gemalte Stern derselben Institution an dieser Stelle. Normales Heranzoomen zeigt ihr vollständiges Symbol und ihren lesbaren Namen. Ein Tipp auf die Institution wählt sie dann wieder einzeln aus. Die Browser-Abnahme prüft den erhaltenen Ausschnitt, den Platzmangel und den exakten Treffer beim tatsächlichen Tipp. [Entscheidung vom 01.01.2027 in #236](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/236)
 
 Die Karte hat keinen Gruppierungsmodus. Land Niedersachsen und HanBG bleiben einzeln auffindbar und auswählbar.
 

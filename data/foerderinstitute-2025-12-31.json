@@ -388,6 +388,39 @@
       "retrieved": "2026-12-29",
       "from": null,
       "to": null
+    },
+    {
+      "id": "funktion-180-eib-statute-2025",
+      "title": "Statute and other treaty provisions, version dated 15 March 2025",
+      "publisher": "Europäische Investitionsbank",
+      "url": "https://www.eib.org/files/publications/20250065_statute_and_other_treaty_provisions_en.pdf",
+      "version": "2025-03-15",
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-procredit-holding-rolle",
+      "title": "Die ProCredit Holding und ihre Rolle",
+      "publisher": "ProCredit Holding AG",
+      "url": "https://www.procredit-holding.com/de/wir-uber-uns/die-procredit-holding-und-ihre-rolle/?noredirect=de_DE",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
+    },
+    {
+      "id": "funktion-tsi-profil",
+      "title": "TSI – True Sale International",
+      "publisher": "True Sale International GmbH",
+      "url": "https://www.true-sale-international.de/ueber-uns/tsi",
+      "version": null,
+      "published": null,
+      "retrieved": "2026-12-29",
+      "from": null,
+      "to": null
     }
   ],
   "institutions": [
@@ -967,7 +1000,22 @@
           "extract": "True Sale International GmbH (TSI) · 7.7%",
           "asOf": "2026-09-30"
         }
-      ]
+      ],
+      "function": {
+        "value": "Fördert Verbriefungen und weitere vermögensbasierte Finanzierungen",
+        "evidence": [
+          {
+            "source": "funktion-tsi-profil",
+            "location": "TSI",
+            "extract": "Die True Sale International GmbH (TSI) entstand 2004 aus einer Bankeninitiative in Deutschland zur Förderung des deutschen Verbriefungsmarktes."
+          },
+          {
+            "source": "funktion-tsi-profil",
+            "location": "TSI",
+            "extract": "Heute gehen die Themen der TSI deutlich darüber hinaus und decken weite Bereiche des Asset Based Finance Marktes ab. Der Kern unserer Aktivitäten bleibt aber das Verbriefungsgeschäft."
+          }
+        ]
+      }
     },
     {
       "id": "eif",
@@ -1138,7 +1186,17 @@
           "extract": "As at 31 December 2025, the EIB held 59.7% (4,398) of the shares, the EU represented by the EC held 29.7% (2,190 shares) and 39 financial institutions held 10.6% (782 shares).",
           "asOf": "2025-12-31"
         }
-      ]
+      ],
+      "function": {
+        "value": "Förderung der Entwicklung des EU-Binnenmarkts durch Darlehen und Bürgschaften",
+        "evidence": [
+          {
+            "source": "funktion-180-eib-statute-2025",
+            "location": "Art. 309 AEUV (PDF-S. 27)",
+            "extract": "The task of the European Investment Bank shall be to contribute, by having recourse to the capital market and utilising its own resources, to the balanced and steady development of the internal market in the interest of the Union. For this purpose the Bank shall, operating on a non-profit-making basis, grant loans and give guarantees which facilitate the financing of the following projects in all sectors of the economy:"
+          }
+        ]
+      }
     },
     {
       "id": "eu",
@@ -1225,6 +1283,21 @@
             "location": "S. 9 (PDF-S. 9) · 1 Disclosures on recognition, measurement and presentation principles",
             "extract": "The financial statements of ProCredit Holding AG (“ProCredit Holding”), Frankfurt am Main, as of 31 December 2025, were prepared in accordance with sections 242ff and 264ff of the German Commercial Code [Handelsgesetzbuch] (HGB) as well as the German Stock Corporation Act [Aktiengesetz] (AktG).",
             "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Muttergesellschaft der ProCredit-Gruppe; steuert und finanziert ihre Tochterunternehmen",
+        "evidence": [
+          {
+            "source": "funktion-procredit-holding-rolle",
+            "location": "Die ProCredit Holding und ihre Rolle",
+            "extract": "Die ProCredit Holding AG ist die Muttergesellschaft der Gruppe und hält die Mehrheit der Anteile an allen ProCredit-Institutionen weltweit."
+          },
+          {
+            "source": "funktion-procredit-holding-rolle",
+            "location": "Die ProCredit Holding und ihre Rolle",
+            "extract": "Die Hauptfunktionen der ProCredit Holding gegenüber ihren Tochterunternehmen sind die Bereitstellung von Eigen- und Fremdkapitalfinanzierung, strategische Beratung und Aufsicht."
           }
         ]
       }
@@ -1601,7 +1674,22 @@
           "extract": "Wir sind die Entwicklungsgesellschaft für Niedersachsen mit Schwerpunkt im ländlichen Raum.",
           "asOf": null
         }
-      ]
+      ],
+      "function": {
+        "value": "Siedlungs- und Landentwicklung sowie Agrarstrukturverbesserung in Niedersachsen",
+        "evidence": [
+          {
+            "source": "foerder-nlg-profil",
+            "location": "Über uns",
+            "extract": "Wir sind die Entwicklungsgesellschaft für Niedersachsen mit Schwerpunkt im ländlichen Raum."
+          },
+          {
+            "source": "foerder-nlg-aurich-2024",
+            "location": "S. 125 (PDF-S. 126) · Unternehmensgegenstand",
+            "extract": "Die Gesellschaft führt als gemeinnütziges Siedlungsunternehmen Maßnahmen der Siedlung, der Agrarstrukturverbesserung und der Landentwicklung, der Landbeschaffung oder sonstige gesetzlich zugewiesene Aufgaben durch."
+          }
+        ]
+      }
     },
     {
       "id": "unicredit-bank-gmbh",
@@ -1640,7 +1728,17 @@
           }
         ]
       },
-      "context": []
+      "context": [],
+      "function": {
+        "value": "Universalbank mit Pfandbrief- und Finanzdienstleistungsgeschäft",
+        "evidence": [
+          {
+            "source": "foerder-hvb-ja-2025",
+            "location": "PDF-S. 12 · Rechtsgrundlagen · Art der Geschäftstätigkeit",
+            "extract": "Betrieb von Bankgeschäften jeder Art sowie der Betrieb von Geschäften einer Pfandbriefbank, die Erbringung von Finanzdienstleistungen"
+          }
+        ]
+      }
     },
     {
       "id": "deutsche-bank-ag",
@@ -1683,7 +1781,17 @@
           "extract": "Deutsche Bank AG · 611.901,34 · 11,82",
           "asOf": "2022-12-31"
         }
-      ]
+      ],
+      "function": {
+        "value": "Universalbank für Privat-, Unternehmens- und institutionelle Kunden",
+        "evidence": [
+          {
+            "source": "foerder-db-profil",
+            "location": "FAQ · Was ist die Deutsche Bank AG?",
+            "extract": "Die Deutsche Bank AG ist eine deutsche Universalbank mit Sitz in Frankfurt am Main. Die Deutsche Bank AG betreibt das Einlagen-, Kredit- und Wertpapiergeschäft und erbringt Zahlungsverkehrs- und Vermögensverwaltungsleistungen für Privatkunden, Unternehmen und institutionelle Kunden."
+          }
+        ]
+      }
     },
     {
       "id": "mbg-niedersachsen",
@@ -1743,7 +1851,17 @@
           "extract": "Eine geringe Eigenkapitalausstattung ist die häufigste Ursache für eine höhere Krisenanfälligkeit von Unternehmen oder Schwierigkeiten bei der Realisierung von Finanzierungsvorhaben.",
           "asOf": null
         }
-      ]
+      ],
+      "function": {
+        "value": "Beteiligungskapital zur Förderung mittelständischer Unternehmen in Niedersachsen",
+        "evidence": [
+          {
+            "source": "foerder-mbg-ni-gesellschafter",
+            "location": "Gesellschafter · Einleitung",
+            "extract": "Mit unseren Beteiligungen fördern wir den Mittelstand in Niedersachsen und schaffen so eine Basis für gute Ideen."
+          }
+        ]
+      }
     }
   ],
   "relationships": [
