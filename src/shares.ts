@@ -312,7 +312,14 @@ export function capitalShares(
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
   const basisOf = (r: Connection) => profile(r.target).stakes.basis;
+  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
   function measure(r: Connection) {
+    if (r.classStake) {
+      const { weighted } = r.classStake;
+      return weighted
+        ? { input: "veröffentlichte Quote" as const, share: bandOf(weighted) }
+        : { input: "offen" as const, share: open };
+    }
     const basis = basisOf(r);
     if (basis !== "Kapitalquote") {
       const value =
@@ -438,15 +445,24 @@ export function capitalShares(
     residualSource = false,
   ) {
     const steps = chain.map((r, i) => {
-      const reason = openReason(r, i > 0);
-      const conflicted = reason === "Quellenkonflikt";
+      const unallocated = !!r.classStake && i + 1 < chain.length;
+      const reason = unallocated ? "offene Quote" : openReason(r, i > 0);
       return {
         id: r.id,
         source: r.source,
         target: r.target,
         basis: basisOf(r),
         combined: combined(r),
-        ...(conflicted ? { input: "offen" as const, share: open } : measure(r)),
+        ...(unallocated || reason === "Quellenkonflikt"
+          ? { input: "offen" as const, share: open }
+          : measure(r)),
+        ...(r.classStake && {
+          classes: r.classStake.components.map(({ id, name, share }) => ({
+            id,
+            name,
+            share: share ? bandOf(share) : open,
+          })),
+        }),
         reason: reason && { reason, connection: r.id },
       };
     });
@@ -1299,7 +1315,6 @@ export function capitalShares(
   });
   const throughAssociation = (row: Connection) =>
     partitionOf(row.target)?.ids.has(row.id) ?? true;
-  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
   function scaleResult(share: ReturnType<typeof calculate>, factor: Band) {
     const f = bandOf(factor);
     const by = (s: Share) => (s.state === "berechnet" ? product([s, f]) : s);
