@@ -727,7 +727,7 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
     });
   });
 
-test(separateStationTitle, async ({ page }) => {
+test(separateStationTitle, async ({ page }, info) => {
   const [source, target] = associationWayRisks.dissolve.active.map(
     (id) => atlas.profile(id).short,
   );
@@ -739,13 +739,16 @@ test(separateStationTitle, async ({ page }) => {
   await openWay(page, "Vermögen", route.source, route.target);
   await expectWayMembers(page, route.members);
   await steps(page, "out", 4);
+  await expect(wayResult(page)).toBeVisible();
   const from = await selection(page, source);
-  let candidates: Point[];
+  let candidates: { id: string; at: Point }[];
   if (process.env.ATLAS_URL) {
     const all = await places(page);
     candidates = route.members.flatMap((name) => {
-      const point = all.get(name);
-      return name !== source && point ? [point] : [];
+      const at = all.get(name);
+      return name !== source && at
+        ? [{ id: institutionId(atlas, name), at }]
+        : [];
     });
   } else {
     const members = route.members
@@ -760,22 +763,42 @@ test(separateStationTitle, async ({ page }) => {
             point.tiles.some(
               (tile) => tile.kind === point.kind && (tile.diameter ?? 0) > 0,
             )
-            ? [{ x: Math.round(point.at.x), y: Math.round(point.at.y) }]
+            ? [
+                {
+                  id,
+                  at: { x: Math.round(point.at.x), y: Math.round(point.at.y) },
+                },
+              ]
             : [];
         }),
       members,
     );
   }
-  candidates.sort((a, b) => gap(b, from) - gap(a, from));
-  const eligible = [];
-  for (const point of candidates)
-    if (gap(point, from) > 70 && (await gestureOnMap(page, point)))
-      eligible.push(point);
+  candidates.sort((a, b) => gap(b.at, from) - gap(a.at, from));
+  let anchor: (typeof candidates)[number] | undefined;
+  for (const candidate of candidates) {
+    if (
+      gap(candidate.at, from) <= 70 ||
+      !(await gestureOnMap(page, candidate.at))
+    )
+      continue;
+    anchor = candidate;
+    break;
+  }
   expect(
-    eligible,
+    anchor,
     "A separate, actually hittable station of this way",
-  ).not.toHaveLength(0);
-  await steps(page, "in", 6, eligible[0]);
+  ).toBeDefined();
+  await info.attach("actual separate station", {
+    body: JSON.stringify({
+      route,
+      from,
+      anchor,
+      distance: gap(anchor!.at, from),
+    }),
+    contentType: "application/json",
+  });
+  await steps(page, "in", 6, anchor!.at);
   await isLeft(page);
 });
 

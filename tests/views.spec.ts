@@ -337,6 +337,9 @@ test.describe(() => {
 test.describe(() => {
   // An iPhone with the bars of its browser.
   test.use({ viewport: { width: 393, height: 659 }, observeHoldings: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
+  });
 
   test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
     page,
@@ -372,14 +375,14 @@ test.describe(() => {
         // every complete quote and exact hit at its reachable position.
         test.setTimeout(60_000);
         expect(opening.evidence.lines).toHaveLength(expected);
-        const two = await proveHoldingsCloud(
+        const nearDetails = await proveHoldingsCloud(
           page,
           id,
           { count: labels.length, expected },
           { viaDirect: true },
         );
-        expect(two.get("total ni nordlb")?.quote).toBe("58,11 %");
-        expect(two.get("total svn nordlb")?.quote).toBe(
+        expect(nearDetails.get("total ni nordlb")?.quote).toBe("58,11 %");
+        expect(nearDetails.get("total svn nordlb")?.quote).toBe(
           "3,03 % Halter nicht bekannt",
         );
         cloud = true;
