@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas, type Connection } from "../src/atlas.ts";
 import { atlas } from "../src/model.ts";
+import { add } from "../src/shares.ts";
 import type { NetView } from "../src/views.ts";
 import { evidence, snapshotOf, type Stake } from "./example.ts";
 
@@ -483,35 +484,60 @@ test("Die vier Fälle des Entwurfs", () => {
     "landschaftliche-brandkasse-hannover": 9000,
     ni: 1000,
   });
-  assert.deepEqual(owners(atlas.assetsNet(ol), ol), {
-    "landschaftliche-brandkasse-hannover": 7200,
-    ni: 1900,
-    svn: 900,
-  });
-  for (const view of [
-    atlas.influenceNet("nordlb"),
-    atlas.assetsNet("nordlb"),
-  ]) {
-    assert.equal(owners(view, "nordlb").ni, 5811);
-    assert.equal(holdings(atlas.influenceNet("ni"), "ni").nordlb, 5811);
-  }
   const brandkasse = "ostfriesische-brandkasse";
-  for (const view of [
-    atlas.influenceNet(brandkasse),
-    atlas.assetsNet(brandkasse),
-  ])
-    assert.deepEqual(owners(view, brandkasse), {
-      "ostfriesische-landschaft": 5000,
-      "landschaftliche-brandkasse-hannover": 2500,
-      svn: 2500,
-    });
-  for (const view of [
-    atlas.influenceNet("saarlb"),
-    atlas.assetsNet("saarlb"),
+  assert.deepEqual(owners(atlas.influenceNet(brandkasse), brandkasse), {
+    "ostfriesische-landschaft": 5000,
+    "landschaftliche-brandkasse-hannover": 2500,
+    svn: 2500,
+  });
+  assert.equal(owners(atlas.influenceNet("nordlb"), "nordlb").ni, 5811);
+  assert.equal(holdings(atlas.influenceNet("ni"), "ni").nordlb, 5811);
+
+  for (const { id, retained, goettingen, otherOwners } of [
+    {
+      id: ol,
+      retained: 307,
+      goettingen: 5,
+      otherOwners: { "landschaftliche-brandkasse-hannover": 7200, ni: 1900 },
+    },
+    {
+      id: brandkasse,
+      retained: 854,
+      goettingen: 14,
+      otherOwners: {
+        "ostfriesische-landschaft": 5000,
+        "landschaftliche-brandkasse-hannover": 2500,
+      },
+    },
+    { id: "nordlb", retained: 303, goettingen: 5, otherOwners: { ni: 5811 } },
   ]) {
-    const values = Object.values(owners(view, "saarlb"));
-    assert.ok(values.length && values.every((v) => v === "offen"));
+    const view = atlas.assetsNet(id);
+    const shares = owners(view, id);
+    for (const [source, bp] of Object.entries(otherOwners))
+      assert.equal(shares[source], bp, `${source} → ${id}`);
+    const rows = view.stakes.filter((stake) => stake.target === id);
+    const svn = rows.find((stake) => stake.source === "svn");
+    assert.equal(svn?.total.bp, retained, id);
+    assert.equal(svn?.unknownHolders?.bp, retained, id);
+    assert.equal(svn?.unknownHolderFactor?.bp, 3416, id);
+    // Landkreis Göttingen is known to hold 40% of the Osterode association,
+    // which holds its Sparkasse; the Sparkasse holds 1.38% of SVN.
+    assert.equal(
+      shares["landkreis-goettingen"],
+      "mindestens " + goettingen,
+      id,
+    );
+    const known = add(
+      rows.flatMap(({ known }) => (known.value ? [known.value] : [])),
+    );
+    assert.deepEqual(known, { numerator: 1n, denominator: 1n }, id);
   }
+  for (const view of [atlas.influenceNet("saarlb"), atlas.assetsNet("saarlb")])
+    assert.deepEqual(owners(view, "saarlb"), {
+      sl: "offen",
+      svsaar: "offen",
+      "srv-kg": "offen",
+    });
 });
 
 test("Hinter einem Zweckverband mit bekannten Anteilen stehen in Vermögen seine Mitglieder", () => {
