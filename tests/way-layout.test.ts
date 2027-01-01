@@ -412,21 +412,71 @@ function allWays() {
   return ways;
 }
 
-test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mittelpunkte", () => {
-  const ways = allWays();
-  assert.ok(ways.size > 5000);
-  const known = new Set<string>();
-  const diagnostic = process.env.ATLAS_LEGACY_VISUAL_DIAGNOSTIC === "1";
-  const shardValue = process.env.ATLAS_WAY_LAYOUT_SHARD;
-  const shard = shardValue === undefined ? undefined : Number(shardValue);
+const wayShardCount = 8;
+const wayShardOf = (index: number) => index % wayShardCount;
+const wayShardSize = (count: number, shard: number) =>
+  Math.floor((count + wayShardCount - 1 - shard) / wayShardCount);
+
+function parseWayShard(value: string | undefined, diagnostic: boolean) {
+  const shard = value === undefined ? undefined : Number(value);
   assert.ok(
-    shardValue === undefined || /^[0-3]$/.test(shardValue),
+    value === undefined ||
+      (shard !== undefined &&
+        String(shard) === value &&
+        Number.isInteger(shard) &&
+        shard >= 0 &&
+        shard < wayShardCount),
     "Ungültiger Weg-Prüfabschnitt",
   );
   assert.ok(
     !diagnostic || shard === undefined,
     "Vollständige visuelle Diagnose ohne Prüfabschnitt",
   );
+  return shard;
+}
+
+test("Acht Weg-Prüfabschnitte teilen alle eindeutigen Wege lückenlos auf", () => {
+  assert.equal(parseWayShard(undefined, false), undefined);
+  assert.equal(parseWayShard(undefined, true), undefined);
+  for (let shard = 0; shard < wayShardCount; shard++) {
+    assert.equal(parseWayShard(String(shard), false), shard);
+    assert.throws(
+      () => parseWayShard(String(shard), true),
+      /ohne Prüfabschnitt/,
+    );
+  }
+  for (const invalid of ["8", "-1", "1.5", "01", " 1", "", "NaN", "Infinity"])
+    assert.throws(
+      () => parseWayShard(invalid, false),
+      /Ungültiger Weg-Prüfabschnitt/,
+    );
+  // Current full stock (29,302 unique routes), plus empty/uneven small sets:
+  // enumerate all positions independently and compare the closed count formula.
+  for (const count of [0, 1, 7, 8, 9, 29_302]) {
+    const actual = Array.from({ length: wayShardCount }, () => 0);
+    for (let index = 0; index < count; index++) actual[wayShardOf(index)]++;
+    assert.deepEqual(
+      actual,
+      actual.map((_, shard) => wayShardSize(count, shard)),
+    );
+    assert.equal(
+      actual.reduce((sum, size) => sum + size, 0),
+      count,
+    );
+    if (count === 29_302)
+      assert.deepEqual(
+        actual,
+        [3663, 3663, 3663, 3663, 3663, 3663, 3662, 3662],
+      );
+  }
+});
+
+test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mittelpunkte", () => {
+  const diagnostic = process.env.ATLAS_LEGACY_VISUAL_DIAGNOSTIC === "1";
+  const shard = parseWayShard(process.env.ATLAS_WAY_LAYOUT_SHARD, diagnostic);
+  const ways = allWays();
+  assert.ok(ways.size > 5000);
+  const known = new Set<string>();
   let examined = 0;
   let crossed = 0;
   let flagged = 0;
@@ -449,7 +499,7 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
     const key = JSON.stringify(steps);
     if (known.has(key)) continue;
     known.add(key);
-    if (shard !== undefined && (known.size - 1) % 4 !== shard) continue;
+    if (shard !== undefined && wayShardOf(known.size - 1) !== shard) continue;
     examined++;
     for (const [name, screen] of Object.entries(screens)) {
       const at = `${what}, ${name}: `;
@@ -471,7 +521,7 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
   }
   assert.equal(
     examined,
-    shard === undefined ? known.size : Math.floor((known.size + 3 - shard) / 4),
+    shard === undefined ? known.size : wayShardSize(known.size, shard),
   );
   if (!diagnostic) {
     console.log(
