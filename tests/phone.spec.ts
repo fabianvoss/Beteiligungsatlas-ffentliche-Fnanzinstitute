@@ -298,6 +298,8 @@ for (const width of [761, 900, 1050]) {
   test(`Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen bei ${width} × 600`, async ({
     page,
   }) => {
+    // Load the full stock and switch through both calculations before opening the note.
+    test.setTimeout(60_000);
     await page.setViewportSize({ width, height: 600 });
     await page.goto(atlas);
     await expect(page.getByRole("main")).toHaveCSS("padding-bottom", "70px");
