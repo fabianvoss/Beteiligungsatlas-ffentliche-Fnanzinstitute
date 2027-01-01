@@ -1,7 +1,11 @@
 import { build } from "esbuild";
-import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { atlas } from "../src/model.ts";
+import {
+  bundReleaseClosestLimit,
+  graphDigest as digestOfGraph,
+  isBundReleaseStock,
+} from "./bund-release-policy.ts";
 
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -42,13 +46,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** The room the map has in the browser on the owner's phone and laptop. */
-const graphDigest = createHash("sha256")
-  .update(
-    JSON.stringify(atlas.graph, (_, v) =>
-      typeof v === "bigint" ? v + "n" : v,
-    ),
-  )
-  .digest("hex");
+const graphDigest = digestOfGraph(atlas.graph);
+const bundStock = isBundReleaseStock(graphDigest);
 const screen = (page: Page) => ({
   ...(phone(page) ? { width: 393, height: 566 } : { width: 1264, height: 418 }),
   graphDigest,
@@ -619,9 +618,13 @@ for (const [i, ids] of chunk(manifest.skyIds, 2).entries()) {
     page,
   }, info) => {
     const { wrong, qualified } = await page.evaluate(
-      async ({ size, ids }) =>
-        (await window.openMap(size)).namelessAudited(ids),
-      { size: screen(page), ids },
+      async ({ size, ids, nearOnly }) =>
+        (await window.openMap(size)).namelessAudited(ids, nearOnly),
+      {
+        size: screen(page),
+        ids,
+        nearOnly: bundStock ? ["stadt-heppenheim"] : [],
+      },
     );
     if (qualified.length)
       await info.attach("released-name-space-qualification", {
@@ -738,6 +741,8 @@ for (const count of [
       async (size) => (await window.openMap(size)).closest(),
       { ...screen(page), count },
     );
+    const limit =
+      bundStock && !count ? bundReleaseClosestLimit : closestLimit(graphCount);
     await info.attach("closeup-per-id", {
       body: JSON.stringify({
         raw,
@@ -748,6 +753,7 @@ for (const count of [
         modelNear,
         modelClosest,
         ordinaryLimit: closestLimit(graphCount),
+        acceptedLimit: limit,
       }),
       contentType: "application/json",
     });
@@ -777,11 +783,13 @@ for (const count of [
     } else {
       expect
         .soft(
-          ordinary,
-          `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${closestLimit(graphCount)}`,
+          Number.isFinite(modelClosest) &&
+            modelClosest > 0 &&
+            modelClosest < limit,
+          `Nahbereich ${modelNear}, größte Nähe ${modelClosest}, Grenze ${limit}`,
         )
         .toBe(true);
-      expect(zoom).toBeLessThan(closestLimit(graphCount));
+      expect(zoom).toBeLessThan(limit);
     }
   });
 

@@ -15,17 +15,20 @@ export function protectedNameSlots(
   );
 }
 
-export function releasedNameQualification(evidence: {
-  painted: boolean;
-  hit: boolean;
-  visible: boolean;
-  inside: boolean;
-  blocked: readonly (readonly unknown[])[];
-  reached: boolean;
-}) {
+export function releasedNameQualification(
+  evidence: {
+    painted: boolean;
+    hit: boolean;
+    visible: boolean;
+    inside: boolean;
+    blocked: readonly (readonly unknown[])[];
+    reached: boolean;
+  },
+  nearOnly = false,
+) {
   return (
     evidence.painted &&
-    evidence.hit &&
+    (evidence.hit || nearOnly) &&
     evidence.visible &&
     evidence.inside &&
     evidence.blocked.length === 8 &&

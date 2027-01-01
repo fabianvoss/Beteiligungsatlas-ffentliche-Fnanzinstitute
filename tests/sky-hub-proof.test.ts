@@ -33,6 +33,21 @@ test("sky hub: only actual all-slot shortage, ranked paint, exact hits and near 
     same = true,
   ) => qualifiedSkyHub(h, ranks, near, pixel, same);
   assert.ok(check(home));
+  const crowdedLeader = { ...leaders[0], rounded: { institution: "other" } };
+  const fromLabel = (institution: string) =>
+    check({
+      ...home,
+      leaders: [
+        { ...crowdedLeader, paintedNameHit: { institution } },
+        ...leaders.slice(1),
+      ],
+    });
+  assert.equal(
+    check({ ...home, leaders: [crowdedLeader, ...leaders.slice(1)] }),
+    false,
+  );
+  assert.equal(fromLabel("other"), false);
+  assert.equal(fromLabel("a"), true);
   assert.ok(
     check({
       ...home,

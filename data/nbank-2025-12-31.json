@@ -268,10 +268,16 @@
     {
       "id": "servicegesellschaft-foerderbanken",
       "short": "FöServ",
-      "name": "Servicegesellschaft für Förderbanken mbH",
+      "name": "FöServ Servicegesellschaft für Förderbanken mbH",
       "kind": "Gesellschaft",
-      "aliases": ["FöServ Servicegesellschaft für Förderbanken mbH"],
+      "aliases": ["Servicegesellschaft für Förderbanken mbH"],
       "identity": [
+        {
+          "source": "foerder-ifb-beteiligungsbericht-2025",
+          "location": "PDF-S. 4 · Beteiligungen des Unternehmens · Tochterunternehmen / Anteil",
+          "extract": "FöServ Servicegesellschaft für Förderbanken mbH · 20,00 %",
+          "asOf": "2025-12-31"
+        },
         {
           "source": "nbank-bericht-2025",
           "location": "S. 50 · Anhang · Beteiligungen",
@@ -280,6 +286,28 @@
         }
       ],
       "structure": "teilweise",
+      "form": {
+        "value": "Gesellschaft mit beschränkter Haftung",
+        "evidence": [
+          {
+            "source": "foerder-ifb-beteiligungsbericht-2025",
+            "location": "PDF-S. 4 · Beteiligungen des Unternehmens · Tochterunternehmen / Anteil",
+            "extract": "FöServ Servicegesellschaft für Förderbanken mbH · 20,00 %",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "function": {
+        "value": "Gemeinsame Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute",
+        "evidence": [
+          {
+            "source": "ifbhh-bericht-2025",
+            "location": "PDF-S. 82 · Anhang",
+            "extract": "deren Zweck in der gemeinsamen Beschaffung von Dienstleistungen und Wirtschaftsgütern für die beteiligten Förderinstitute besteht.",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "seats": {
         "value": "Mainz",
         "evidence": [
@@ -303,6 +331,12 @@
         ]
       },
       "context": [
+        {
+          "source": "foerder-rlp-beteiligungsbericht-2026",
+          "location": "S. 192 (PDF-S. 194) · FöServ",
+          "extract": "Gegenstand des Unternehmens ist die Beschaffung von Dienstleistungen und Wirtschaftsgütern sowie die Erbringung von Beratungsleistungen, insbesondere im Zusammenhang mit der Dienstleistungssteuerung ausgelagerter Tätigkeiten,",
+          "asOf": null
+        },
         {
           "source": "isb-bericht-2025",
           "location": "S. 51 · Anteilbesitz",
@@ -416,7 +450,7 @@
           }
         ]
       },
-      "open": "Der Geschäftsbericht nennt das Stammkapital nur in TEUR; ein centgenauer Betrag ist nicht erfasst. Die ISB hält ebenfalls 20 %. Die IFB Hamburg nennt 5 T€ an einer Servicegesellschaft von fünf Förderbanken, den Namen dort nicht; die Zuordnung ist geschlossen. Zwei Gesellschafter sind offen. Der Handelsregistereintrag erfolgte laut Drittanbieter erst im Januar 2026, das Original wurde nicht gelesen.",
+      "open": "NBank, ISB und IFB Hamburg halten je 20 %. Zwei Gesellschafter und das centgenaue Stammkapital bleiben offen. Sekundärangaben nennen eine Ersteintragung am 09.01.2026. Der amtliche Registerstand zum 31.12.2025 ist unbestätigt, möglicherweise bestand zu diesem Zeitpunkt eine Vorgesellschaft.",
       "note": {
         "value": "Aufgenommen, weil die Gesellschaft untersuchte Förderbanken verbindet: ein Zusammenschluss von fünf Förderbanken zur gemeinsamen Beschaffung.",
         "evidence": [

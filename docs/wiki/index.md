@@ -13,13 +13,13 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Planung
 
-- [Ausbaureihenfolge](ausbaureihenfolge.md): Entscheidungen zur Reihenfolge und ihre Gründe; die geltende Reihenfolge steht in der [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)
+- [Ausbaureihenfolge](ausbaureihenfolge.md): Entscheidungen zur Reihenfolge und Übergabe der vorbereiteten Daten-, Rechen- und Filterarbeiten. Die geltende Reihenfolge steht in der [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)
 
 ## Darstellung
 
 Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile.md); die Seiten hier halten den Weg dorthin fest.
 
-- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), wie sich Fokus und Weg beim Herauszoomen lösen (#133), und wie Lesbarkeit geprüft wird; Erkunden ohne Auswahl bei fester Form (#143, #146); Entscheidungen vom 30./31.12.2026 zu Beschriftung, Sternen und gemeinsamer Platz-/Erreichbarkeitsregel für Netze, Wolken und Wege (#159, #174, #216)
+- [Dichte Netze](dichte-netze.md): von Spalten und Ringen (#74) zur neuen Karte mit Himmel und geteiltem Kreis (#102, #119), der Weg einer Beteiligung darin (#128), wie sich Fokus und Weg beim Herauszoomen lösen (#133), und wie Lesbarkeit geprüft wird; Erkunden ohne Auswahl bei fester Form (#143, #146); Entscheidungen vom 30./31.12.2026 zu Beschriftung, Sternen und gemeinsamer Platz-/Erreichbarkeitsregel für Netze, Wolken und Wege (#159, #174, #216). Dazu kommen die begrenzte Abnahme des Bund-Bestands und die Fragerunde zur Kartenüberarbeitung (#236).
 - [Architektur des Kartencodes](../research/kartencode.md): Befund vom 29.12.2026 vor dem Umbau, warum Namen fehlen, Fallen im Code (#153, ADR-0012)
 - [„Bild gleich“ prüfen](../kartenvergleich.md): Vergleich zweier Stände der Karte für den Umbau, Aufruf und Lesart der Meldungen (#165, 29.12.2026)
 - [Bedienung am Handy](bedienung-am-handy.md): was dort weggelassen oder nur als Symbol gezeigt wird und warum
@@ -55,4 +55,5 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
 - [Versicherer und Landesbausparkassen](../research/versicherer-lbs.md): acht Versicherergruppen, fünf LBS, gemeinsame Versicherer und VBG (#26)
 - [Gemeinsame Verbundunternehmen](../research/verbundunternehmen.md): DekaBank, Finanz Informatik, Deutsche Leasing, SaarLB, gemeinsame Gesellschaften und Stichtagsgrenzen (#28)
+- [Förderinstitute des Bundes und der Länder](../research/foerderinstitute.md): KfW und Rentenbank, VÖB-Abgleich aller 19 Institute, FöServ, Investitionsbank Sachsen-Anhalt und SIKB (#43)
 - [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte und offene Sitze (#102, #124)

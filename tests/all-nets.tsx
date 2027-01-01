@@ -2366,22 +2366,6 @@ async function open({ width, height, count }: Survey) {
         paint.marks
           .get([item.x, item.y].map((n) => n.toFixed(3)).join())
           ?.filter((m) => m.kind === f.institutions.get(item.id)?.kind) ?? [];
-      const leaders = wants
-        .slice()
-        .sort((a, b) => b.degree - a.degree || a.id.localeCompare(b.id))
-        .filter((w) => ranks.includes(w.id))
-        .map((w) => ({
-          id: w.id,
-          degree: w.degree,
-          x: w.x,
-          y: w.y,
-          size: w.size,
-          promised: w.promised,
-          label: picture.look(w.id)?.name,
-          marks: marked(w),
-          hit: picture.hit(w),
-          rounded: picture.hit({ x: Math.round(w.x), y: Math.round(w.y) }),
-        }));
       const hubs = wants
         .filter((w) => w.id !== id && w.degree >= hubDegree && marked(w).length)
         .map((w) => ({ id: w.id, box: square(w, Math.max(5, w.size / 2)) }));
@@ -2404,6 +2388,30 @@ async function open({ width, height, count }: Survey) {
             completeMapName(m.name, short.get(i.id)!),
         ),
       }));
+      const roundedHit = ({ x, y }: Point) =>
+        picture.hit({ x: Math.round(x), y: Math.round(y) });
+      const leaders = wants
+        .slice()
+        .sort((a, b) => b.degree - a.degree || a.id.localeCompare(b.id))
+        .filter((w) => ranks.includes(w.id))
+        .map((w) => {
+          const label = labels.find((label) => label.id === w.id);
+          return {
+            id: w.id,
+            degree: w.degree,
+            x: w.x,
+            y: w.y,
+            size: w.size,
+            promised: w.promised,
+            label: label?.box,
+            marks: marked(w),
+            hit: picture.hit(w),
+            rounded: roundedHit(w),
+            paintedNameHit: label?.painted
+              ? roundedHit(center(label.box))
+              : undefined,
+          };
+        });
       const rooms = spots(
         want,
         Math.max(5, want.size / 2),
@@ -2639,12 +2647,13 @@ async function open({ width, height, count }: Survey) {
         .map((id) => short.get(id)!);
     },
     /** Preserve old missing-label evidence; require actual protected space and near identity. */
-    namelessAudited(ids: string[]) {
+    namelessAudited(ids: string[], nearOnlyIds: string[] = []) {
       const wrong: string[] = [];
       const qualified: unknown[] = [];
       for (const id of ids) {
         const own = recorded.filter((line) => touches(line, id));
         rest(() => picture.show({ recorded, focus: id, own }, "home"));
+        const opening = (picture as unknown as { last: Frame }).last;
         let paint = watchNet(below, above, sprites, () =>
           rest(() => picture.show({ recorded, own: [] }, "here")),
         );
@@ -2763,9 +2772,11 @@ async function open({ width, height, count }: Survey) {
         );
         const painted = marked(want);
         const hit = both(point);
+        const nearOnly =
+          nearOnlyIds.includes(id) && same(opening.camera, frame.camera);
         if (
           !painted ||
-          !hit ||
+          (!hit && !nearOnly) ||
           !visible ||
           !inside ||
           blocked.some((b) => !b.length)
@@ -2795,17 +2806,22 @@ async function open({ width, height, count }: Survey) {
           }
         }
         if (
-          releasedNameQualification({
-            painted,
-            hit,
-            visible,
-            inside,
-            blocked,
-            reached,
-          })
+          releasedNameQualification(
+            { painted, hit, visible, inside, blocked, reached },
+            nearOnly,
+          )
         ) {
           wrong.pop();
-          qualified.push({ id, raw, point, rooms, blocked, near });
+          qualified.push({
+            id,
+            raw,
+            point,
+            rooms,
+            blocked,
+            hit,
+            nearOnly,
+            near,
+          });
         }
       }
       return { wrong, qualified };
@@ -2815,11 +2831,17 @@ async function open({ width, height, count }: Survey) {
       const find = (short: string) =>
         full.institutions.find((n) => n.short === short)!.id;
       const sky = { recorded, own: [] };
-      const from = new Map(scene.institutions.map((n) => [n.id, n]));
+      const target = find(name);
+      const from = picture.look(target);
+      if (!from) throw Error(`Missing trace target: ${name}`);
+      // The sky can paint the target as a star without a scene entry. Bring
+      // that target to the middle, using the same camera for both samples.
+      const to = scene.institutions.some((n) => n.id === target)
+        ? from
+        : { x: width / 2, y: height / 2 };
       const close = () => {
         rest(() => picture.show(sky, "home"));
-        const { x, y } = from.get(find(name))!;
-        rest(() => picture.move(1e6, { x, y }));
+        rest(() => picture.move(1e6, from, to));
         return below
           .getContext("2d")!
           .getImageData(0, 0, below.width, below.height).data;

@@ -53,6 +53,7 @@ import badenWuerttemberg from "../data/baden-wuerttemberg-2025-12-31.json" with 
 import badenWuerttembergUniverse from "../data/universe/sparkassen-baden-wuerttemberg-2025-12-31.json" with { type: "json" };
 import versichererLbs from "../data/versicherer-lbs-2025-12-31.json" with { type: "json" };
 import verbundunternehmen from "../data/verbundunternehmen-2025-12-31.json" with { type: "json" };
+import foerderinstitute from "../data/foerderinstitute-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
@@ -134,6 +135,7 @@ const versions = loadAtlasVersions([
       badenWuerttemberg,
       versichererLbs,
       verbundunternehmen,
+      foerderinstitute,
       sitze,
     ),
   },

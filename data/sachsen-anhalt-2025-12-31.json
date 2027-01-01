@@ -1260,9 +1260,10 @@
       "kind": "Bank",
       "identity": [
         {
-          "source": "ib-errg-lexaris",
-          "location": "§ 1 Abs. 1",
-          "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 1 Abs. 1",
+          "extract": "eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit.",
+          "from": "2023-03-01"
         },
         {
           "source": "nordlb-aoer-2023",
@@ -1293,7 +1294,7 @@
           "from": "2023-03-01"
         }
       ],
-      "structure": "nicht erfasst",
+      "structure": "vollständig",
       "aliases": [
         "Investitionsbank Sachsen-Anhalt – Anstalt der Norddeutschen Landesbank – Girozentrale"
       ],
@@ -1301,9 +1302,10 @@
         "value": "Anstalt des öffentlichen Rechts",
         "evidence": [
           {
-            "source": "ib-errg-lexaris",
-            "location": "§ 1 Abs. 1",
-            "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 1 Abs. 1",
+            "extract": "eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit.",
+            "from": "2023-03-01"
           }
         ]
       },
@@ -1311,9 +1313,10 @@
         "value": "Magdeburg",
         "evidence": [
           {
-            "source": "ib-errg-lexaris",
-            "location": "§ 1 Abs. 2",
-            "extract": "Die Investitionsbank Sachsen-Anhalt hat ihren Sitz in Magdeburg."
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 1 Abs. 2",
+            "extract": "Die Investitionsbank Sachsen-Anhalt hat ihren Sitz in Magdeburg.",
+            "from": "2023-03-01"
           }
         ]
       },
@@ -1321,9 +1324,10 @@
         "value": "Zentrales Förderinstitut des Landes Sachsen-Anhalt",
         "evidence": [
           {
-            "source": "ib-errg-lexaris",
-            "location": "§ 5 Abs. 1",
-            "extract": "Die Investitionsbank Sachsen-Anhalt ist das zentrale Förderinstitut des Landes Sachsen-Anhalt"
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 5 Abs. 1",
+            "extract": "Die Investitionsbank Sachsen-Anhalt ist das zentrale Förderinstitut des Landes Sachsen-Anhalt",
+            "from": "2023-03-01"
           }
         ]
       },
@@ -1331,9 +1335,44 @@
         "value": "Gesetz zur Errichtung der Investitionsbank Sachsen-Anhalt vom 15.12.2021 (IB ErrG), GVBl. LSA S. 598",
         "evidence": [
           {
-            "source": "ib-errg-lexaris",
-            "location": "§ 1 Abs. 1",
-            "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 1 Abs. 1",
+            "extract": "eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit.",
+            "from": "2023-03-01"
+          },
+          {
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 605 (PDF-S. 9) · § 26",
+            "extract": "Im Übrigen tritt dieses Gesetz am 1. März 2023 in Kraft.",
+            "from": "2023-03-01"
+          }
+        ]
+      },
+      "capital": {
+        "value": "10000000000",
+        "evidence": [
+          {
+            "source": "foerder-ib-st-gb-2025",
+            "location": "S. 31 (PDF-S. 31) · Jahresbilanz Passiva · Eigenkapital · Gezeichnetes Kapital (EUR / Vorjahr TEUR)",
+            "extract": "GEZEICHNETES KAPITAL · 100.000.000,00 · 100.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
+      "capitalBasis": {
+        "value": "Trägerkapital",
+        "evidence": [
+          {
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+            "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten.",
+            "from": "2023-03-01"
+          },
+          {
+            "source": "foerder-ib-st-gb-2025",
+            "location": "S. 31 (PDF-S. 31) · Jahresbilanz Passiva · Eigenkapital · Gezeichnetes Kapital (EUR / Vorjahr TEUR)",
+            "extract": "GEZEICHNETES KAPITAL · 100.000.000,00 · 100.000",
+            "asOf": "2025-12-31"
           }
         ]
       }
@@ -2156,13 +2195,25 @@
         "value": "Trägerschaft",
         "evidence": [
           {
-            "source": "ib-errg-lexaris",
-            "location": "§ 2 Abs. 1",
-            "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+            "source": "foerder-ib-st-errg-gvbl-2021",
+            "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+            "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten.",
+            "from": "2023-03-01"
           }
         ]
       },
       "soleHolder": true,
+      "capital": {
+        "value": "10000000000",
+        "evidence": [
+          {
+            "source": "foerder-ib-st-gb-2025",
+            "location": "S. 31 (PDF-S. 31) · Jahresbilanz Passiva · Eigenkapital · Gezeichnetes Kapital (EUR / Vorjahr TEUR)",
+            "extract": "GEZEICHNETES KAPITAL · 100.000.000,00 · 100.000",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "note": {
         "value": "Bis 28.02.2023 war die Investitionsbank eine teilrechtsfähige Anstalt in der Anstalt der NORD/LB; seit 01.03.2023 ist sie eine eigenständige Anstalt des öffentlichen Rechts in Trägerschaft des Landes.",
         "evidence": [
@@ -2359,14 +2410,15 @@
       "group": "Investitionsbank Sachsen-Anhalt",
       "relationship": "Trägerschaft",
       "status": "geprüft",
-      "checked": "2026-12-24",
-      "universe": "IB ErrG §§ 1, 2, 3, 5 und 22 sowie Geschäftsbericht 2023 der NORD/LB",
-      "reason": "Die Investitionsbank ist seit 01.03.2023 eine eigenständige Anstalt; das Trägerkapital hält das Land. Die Wiedergabe des Gesetzes ist privat; die amtliche Fundstelle war nicht abrufbar.",
+      "checked": "2026-12-29",
+      "universe": "IB ErrG im GVBl. LSA 2021 Nr. 44 und Geschäftsbericht 2023 der NORD/LB",
+      "reason": "Die Investitionsbank ist seit 01.03.2023 eine eigenständige Anstalt. Das Land hält das Trägerkapital nach § 2 Abs. 1 des amtlichen Errichtungsgesetzes.",
       "evidence": [
         {
-          "source": "ib-errg-lexaris",
-          "location": "§ 2 Abs. 1",
-          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten.",
+          "from": "2023-03-01"
         },
         {
           "source": "nordlb-aoer-2023",

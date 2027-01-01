@@ -1765,18 +1765,26 @@
       "id": "ifb-hamburg-servicegesellschaft-foerderbanken",
       "source": "ifb-hamburg",
       "target": "servicegesellschaft-foerderbanken",
-      "capital": {
-        "value": "500000",
+      "quote": {
+        "value": 2000,
         "evidence": [
           {
-            "source": "ifbhh-bericht-2025",
-            "location": "PDF-S. 82 · Anhang",
-            "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben",
+            "source": "foerder-ifb-beteiligungsbericht-2025",
+            "location": "PDF-S. 4 · Beteiligungen des Unternehmens · Tochterunternehmen / Anteil",
+            "extract": "FöServ Servicegesellschaft für Förderbanken mbH · 20,00 %",
             "asOf": "2025-12-31"
           }
         ]
       },
-      "open": "Der Bericht nennt die Gesellschaft nicht beim Namen und keine Quote. Die Zuordnung zur FöServ ist geschlossen."
+      "context": [
+        {
+          "source": "ifbhh-bericht-2025",
+          "location": "PDF-S. 82 · Anhang",
+          "extract": "Im Geschäftsjahr 2025 wurde eine Beteiligung in Höhe von 5 T€ an einer neu gegründeten Servicegesellschaft von fünf Förderbanken erworben",
+          "asOf": "2025-12-31"
+        }
+      ],
+      "open": "Der Jahresbericht nennt den Betrag in T€. Der exakte Nominalbetrag ist offen."
     },
     {
       "id": "provinzial-versicherung-hamburger-feuerkasse",
