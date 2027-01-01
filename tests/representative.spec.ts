@@ -580,12 +580,10 @@ for (const pace of [16, 90, 400]) {
 }
 for (const step of [1.05, 1.5]) {
   test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
-    browserName,
     page,
   }, info) => {
-    // The full 1.5 gesture sweep exceeded 30 s on both Chromium profiles.
-    if (step === 1.05) test.setTimeout(120_000);
-    else if (browserName === "chromium") test.setTimeout(60_000);
+    // The full 1.5 gesture sweep exceeded 30 s on Chromium and WebKit.
+    test.setTimeout(step === 1.05 ? 120_000 : 60_000);
     const got = await page.evaluate(
       async ({ size, step, foot, ids }) =>
         (await window.openMap(size)).regained(ids, "assets", foot, step, true),
