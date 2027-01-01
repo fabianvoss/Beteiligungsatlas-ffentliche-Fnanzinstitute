@@ -251,6 +251,9 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
 
 test.describe(() => {
   test.use({ observeHoldings: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
+  });
 
   test("Der Vermögensrechenweg VBG zu Consal trennt Netzanteil und Gruppenmeldung", async ({
     page,
