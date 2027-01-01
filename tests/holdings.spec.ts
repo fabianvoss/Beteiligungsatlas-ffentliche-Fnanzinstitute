@@ -290,7 +290,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await expect(share).toHaveText("9,12 %");
 });
 
-test("Belegte Anteile gehen durch den Zweckverband, unbekannte Anteile bleiben bei ihm", async ({
+test("Belegte Anteile gehen durch den Zweckverband Osnabrück", async ({
   page,
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
@@ -357,9 +357,19 @@ test("Belegte Anteile gehen durch den Zweckverband, unbekannte Anteile bleiben b
   await verifyOpening(savingsBank);
   for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
     await verifyShare(owner, savingsBank, "50,00 %");
+});
+
+test("Beim Göttinger Zweckverband bleibt die unbekannte Quote beim Verband", async ({
+  page,
+}) => {
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
+  const { choose, toggle, figure, figures } = parts(page);
   // The sole sponsoring association stays at 100%; its members' shares are open.
   await choose("Sparkasse Göttingen");
-  await verifyOpening("Sparkasse Göttingen");
+  await show(page, "Vermögen");
+  if (process.env.ATLAS_URL)
+    await expect(figures).toHaveCount(assets("Sparkasse Göttingen").figures);
+  else await assetsOpening(page, "Sparkasse Göttingen");
   await expect(
     figure("Zweckverband Göttingen", "Sparkasse Göttingen"),
   ).toHaveAccessibleName(/100 % · Halter nicht bekannt/);
