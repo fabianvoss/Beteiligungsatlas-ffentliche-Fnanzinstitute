@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
 import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
@@ -25,6 +25,9 @@ import {
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
+const test = base.extend<{ observeHoldings: boolean }>({
+  observeHoldings: [false, { option: true }],
+});
 const oldenburg = "Öffentliche Leben Oldenburg";
 
 async function open(page: Page, name: string) {
@@ -40,6 +43,40 @@ const link = (page: Page, from: string, to: string) =>
   net(page).getByRole("button", { name: `${from} → ${to} · ` });
 const way = (page: Page) =>
   page.getByRole("region", { name: `Weg von Brandkasse Hannover zu ` });
+
+async function openAssetsHolding(
+  page: Page,
+  from: string,
+  to: string,
+  amount: RegExp,
+) {
+  await open(page, to);
+  await show(page, "Vermögen");
+  const stake = link(page, from, to);
+  if (process.env.ATLAS_URL || (await stake.isVisible())) {
+    await expect(stake).toHaveAccessibleName(amount);
+    await stake.click();
+  } else {
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    const source = institutionId(atlas, from);
+    const target = institutionId(atlas, to);
+    expect(opening.focus).toBe(target);
+    const line = opening.lines.find(
+      (row) => row.source === source && row.target === target,
+    );
+    expect(line?.name).toMatch(amount);
+    const witness = opening.evidence.lines.find((row) => row.id === line!.id);
+    await test.info().attach("Gezeichnete Vermögenslinie", {
+      body: JSON.stringify({ line, witness }),
+      contentType: "application/json",
+    });
+    await tapPaintedHolding(page, opening, line!.id);
+  }
+  await expect(
+    page.getByRole("region", { name: `Weg von ${from} zu ${to}`, exact: true }),
+  ).toBeVisible();
+}
+
 /** The institutions of the way as they stand on the map: top down or rightwards. */
 const names = async (page: Page) => {
   await settled(page);
@@ -57,9 +94,11 @@ const names = async (page: Page) => {
   );
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, observeHoldings }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(
+    observeHoldings && !process.env.ATLAS_URL ? await holdingsNativeUrl() : url,
+  );
 });
 
 test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
@@ -194,84 +233,85 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
   }
 });
 
-test("Der Vermögensrechenweg VBG zu Consal trennt Netzanteil und Gruppenmeldung", async ({
-  page,
-}, info) => {
-  await open(page, "Consal");
-  await show(page, "Vermögen");
-  const stake = link(page, "VBG", "Consal");
-  await expect(stake).toHaveAccessibleName(/mindestens 0,06 %/);
-  await stake.click();
-  await expect(wayResult(page)).toContainText("mindestens 0,06 %");
-  await page.getByRole("button", { name: "Rechenweg" }).click();
+test.describe(() => {
+  test.use({ observeHoldings: true });
 
-  const panel = page.getByRole("dialog");
-  await expect(panel).toBeVisible();
-  await info.attach("Rechenblatt VBG zu Consal", {
-    body: await panel.innerText(),
-    contentType: "text/plain",
+  test("Der Vermögensrechenweg VBG zu Consal trennt Netzanteil und Gruppenmeldung", async ({
+    page,
+  }, info) => {
+    await openAssetsHolding(page, "VBG", "Consal", /mindestens 0,06 %/);
+    await expect(wayResult(page)).toContainText("mindestens 0,06 %");
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+
+    const panel = page.getByRole("dialog");
+    await expect(panel).toBeVisible();
+    await info.attach("Rechenblatt VBG zu Consal", {
+      body: await panel.innerText(),
+      contentType: "text/plain",
+    });
+    await expect(
+      panel.getByText("Im Vermögensnetz mindestens 0,06 %."),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole("heading", {
+        name: "Beteiligungsweg mit gemeldeten Quoten",
+      }),
+    ).toBeVisible();
+    await expect(panel).toContainText(
+      /Im Vermögensnetz mindestens 0,06 %\.[\s\S]*Beteiligungsweg mit gemeldeten Quoten/,
+    );
+    await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+      "59,92 %",
+    );
+    await expect(panel).toContainText(
+      "mögliche Überschneidung: Versicherungskammer Bayern → Consal",
+    );
+    const report = panel.getByRole("button", {
+      name: "Beziehung Versicherungskammer Bayern zu Consal",
+    });
+    await expect(report).toContainText("71,40 %");
+    await report.click();
+    await expect(panel).toContainText("Veröffentlichte 71,40 %");
+    await panel
+      .getByText("Nachweise zum Umfang der Quote", { exact: true })
+      .click();
+    await expect(
+      panel.getByText(
+        "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+      ),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole("link", { name: "Geschäftsbericht 2025" }),
+    ).toHaveAttribute("href", /VKB_GB25_VKB_AoeR\.pdf#page=56$/);
   });
-  await expect(
-    panel.getByText("Im Vermögensnetz mindestens 0,06 %."),
-  ).toBeVisible();
-  await expect(
-    panel.getByRole("heading", {
-      name: "Beteiligungsweg mit gemeldeten Quoten",
-    }),
-  ).toBeVisible();
-  await expect(panel).toContainText(
-    /Im Vermögensnetz mindestens 0,06 %\.[\s\S]*Beteiligungsweg mit gemeldeten Quoten/,
-  );
-  await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
-    "59,92 %",
-  );
-  await expect(panel).toContainText(
-    "mögliche Überschneidung: Versicherungskammer Bayern → Consal",
-  );
-  const report = panel.getByRole("button", {
-    name: "Beziehung Versicherungskammer Bayern zu Consal",
+
+  test("Der Vermögensrechenweg an der NORD/LB trennt den SVN-Halterrest von seiner Rechtsquote", async ({
+    page,
+  }) => {
+    await openAssetsHolding(
+      page,
+      "SVN",
+      "NORD/LB",
+      /3,03 %.*Halter nicht bekannt/,
+    );
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+
+    const panel = page.getByRole("dialog");
+    await expect(panel).toContainText(
+      "3,03 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+    );
+    await expect(panel).toContainText(
+      "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+    );
+    await expect(
+      panel.getByRole("heading", {
+        name: "Gesondert: rechtlicher Beteiligungsweg",
+      }),
+    ).toBeVisible();
+    await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+      "8,88 %",
+    );
   });
-  await expect(report).toContainText("71,40 %");
-  await report.click();
-  await expect(panel).toContainText("Veröffentlichte 71,40 %");
-  await panel
-    .getByText("Nachweise zum Umfang der Quote", { exact: true })
-    .click();
-  await expect(
-    panel.getByText(
-      "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
-    ),
-  ).toBeVisible();
-  await expect(
-    panel.getByRole("link", { name: "Geschäftsbericht 2025" }),
-  ).toHaveAttribute("href", /VKB_GB25_VKB_AoeR\.pdf#page=56$/);
-});
-
-test("Der Vermögensrechenweg an der NORD/LB trennt den SVN-Halterrest von seiner Rechtsquote", async ({
-  page,
-}) => {
-  await open(page, "NORD/LB");
-  await show(page, "Vermögen");
-  const stake = link(page, "SVN", "NORD/LB");
-  await expect(stake).toHaveAccessibleName(/3,03 %.*Halter nicht bekannt/);
-  await stake.click();
-  await page.getByRole("button", { name: "Rechenweg" }).click();
-
-  const panel = page.getByRole("dialog");
-  await expect(panel).toContainText(
-    "3,03 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
-  );
-  await expect(panel).toContainText(
-    "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
-  );
-  await expect(
-    panel.getByRole("heading", {
-      name: "Gesondert: rechtlicher Beteiligungsweg",
-    }),
-  ).toBeVisible();
-  await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
-    "8,88 %",
-  );
 });
 
 test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
