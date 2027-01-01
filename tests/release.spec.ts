@@ -29,6 +29,10 @@ import { atlas } from "../src/model.ts";
 import { stepLines } from "../src/surroundings.ts";
 import { institutionId } from "./stock.ts";
 import { direction, separate, sky } from "../src/sky.ts";
+import {
+  associationWayRisks,
+  originalWaySteps,
+} from "./association-way-risks.ts";
 
 // Fokus und Weg lösen sich beim Herauszoomen nach derselben Regel (#133).
 
@@ -42,11 +46,7 @@ const chosen = "Brandkasse Hannover";
 // Expected names come from the public calculation, never the displayed map.
 type ReleaseWay = { source: string; target: string; members: string[] };
 
-function releaseWay(
-  from: string,
-  preferred: string,
-  required?: string,
-): ReleaseWay | undefined {
+function releaseWay(from: string, preferred: string): ReleaseWay | undefined {
   if (!atlas.graph.institutions.some((n) => n.short === from)) return undefined;
   const id = institutionId(atlas, from);
   const candidates = atlas
@@ -59,10 +59,7 @@ function releaseWay(
         .map((id) => atlas.profile(id).short)
         .sort(),
     }))
-    .filter(
-      ({ members }) =>
-        members.length >= 8 && (!required || members.includes(required)),
-    );
+    .filter(({ members }) => members.length >= 8);
   const selected =
     candidates.find(({ target }) => target === preferred) ??
     candidates.sort(
@@ -75,11 +72,10 @@ function releaseWay(
 const selectedWay =
   releaseWay(chosen, "VöV Rück") ??
   releaseWay("SV Saar", "Bayerische Beamtenkrankenkasse");
-const saarWay = releaseWay(
-  "Sparkasse Saarbrücken",
-  "BBS Saarland",
-  "SRV GmbH & Co. KG",
-);
+const separateStationTitle =
+  "An einer anderen Institution des Wegs löst er sich ebenso";
+const archivedSaarTitle =
+  "Am SRV-Stern löst sich der archivierte Saarbrücker Weg ebenso";
 
 function requireWay(route: ReleaseWay | undefined, description: string) {
   if (!route) throw new Error("No suitable release way: " + description);
@@ -485,6 +481,11 @@ test.beforeEach(async ({ page }, info) => {
     phone(page) ? { width: 393, height: 663 } : { width: 1264, height: 585 },
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const archived = info.title === archivedSaarTitle;
+  test.skip(
+    archived && !!process.env.ATLAS_URL,
+    "The earlier association rule needs the local test build",
+  );
   await page.goto(
     !process.env.ATLAS_URL &&
       (info.title.includes("herausgezoomt und anderswo heran") ||
@@ -494,8 +495,10 @@ test.beforeEach(async ({ page }, info) => {
         ) ||
         info.title.includes("Auch nach der Gesamtansicht") ||
         info.title.includes("Auch in der Bewegung entscheidet") ||
-        info.title.includes("Eine unterbrochene Gesamtansicht"))
-      ? await releaseNativeUrl()
+        info.title.includes("Eine unterbrochene Gesamtansicht") ||
+        info.title === separateStationTitle ||
+        archived)
+      ? await releaseNativeUrl(archived)
       : url,
   );
 });
@@ -724,19 +727,84 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
     });
   });
 
-test("An einer anderen Institution des Wegs löst er sich ebenso", async ({
-  page,
-}) => {
-  const route = requireWay(
-    saarWay,
-    "Sparkasse Saarbrücken via SRV GmbH & Co. KG, at least eight stations",
+test(separateStationTitle, async ({ page }) => {
+  const [source, target] = associationWayRisks.dissolve.active.map(
+    (id) => atlas.profile(id).short,
   );
+  const route = requireWay(
+    releaseWay(source, target),
+    "Sparkasse Saarbrücken → Deutsche Rück, at least eight stations",
+  );
+  expect(route.target).toBe(target);
   await openWay(page, "Vermögen", route.source, route.target);
   await expectWayMembers(page, route.members);
   await steps(page, "out", 4);
+  const from = await selection(page, source);
+  let candidates: Point[];
+  if (process.env.ATLAS_URL) {
+    const all = await places(page);
+    candidates = route.members.flatMap((name) => {
+      const point = all.get(name);
+      return name !== source && point ? [point] : [];
+    });
+  } else {
+    const members = route.members
+      .filter((name) => name !== source)
+      .map((name) => institutionId(atlas, name));
+    candidates = await page.evaluate(
+      (ids) =>
+        ids.flatMap((id) => {
+          const point = window.releasePoint(id);
+          return point?.exact === id &&
+            point.rounded === id &&
+            point.tiles.some(
+              (tile) => tile.kind === point.kind && (tile.diameter ?? 0) > 0,
+            )
+            ? [{ x: Math.round(point.at.x), y: Math.round(point.at.y) }]
+            : [];
+        }),
+      members,
+    );
+  }
+  candidates.sort((a, b) => gap(b, from) - gap(a, from));
+  const eligible = [];
+  for (const point of candidates)
+    if (gap(point, from) > 70 && (await gestureOnMap(page, point)))
+      eligible.push(point);
+  expect(
+    eligible,
+    "A separate, actually hittable station of this way",
+  ).not.toHaveLength(0);
+  await steps(page, "in", 6, eligible[0]);
+  await isLeft(page);
+});
+
+test(archivedSaarTitle, async ({ page }) => {
+  const [source, target] = associationWayRisks.dissolve.original;
+  const anchor = "SRV GmbH & Co. KG";
+  const members = [
+    ...new Set(
+      originalWaySteps(atlas, source, target).flatMap((step) => [
+        step.from,
+        step.to,
+      ]),
+    ),
+  ]
+    .map((id) => atlas.profile(id).short)
+    .sort();
+  expect(members).toHaveLength(8);
+  expect(members).toContain(anchor);
+  await openWay(
+    page,
+    "Vermögen",
+    atlas.profile(source).short,
+    atlas.profile(target).short,
+  );
+  await expectWayMembers(page, members);
+  await steps(page, "out", 4);
   const all = await places(page);
-  const place = all.get("SRV GmbH & Co. KG")!;
-  expect(gap(place, all.get(route.source)!)).toBeGreaterThan(70);
+  const place = all.get(anchor)!;
+  expect(gap(place, all.get(atlas.profile(source).short)!)).toBeGreaterThan(70);
   await steps(page, "in", 6, place);
   await isLeft(page);
 });
