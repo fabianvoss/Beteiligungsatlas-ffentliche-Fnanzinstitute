@@ -55,4 +55,5 @@ Wie sich die Karte verhält, beschreibt [Karte und Profile](../karte-und-profile
 - [Schleswig-Holstein](../research/schleswig-holstein.md): Aufnahme, Modellentscheidungen und offene Punkte mit Suchorten (#87)
 - [Versicherer und Landesbausparkassen](../research/versicherer-lbs.md): acht Versicherergruppen, fünf LBS, gemeinsame Versicherer und VBG (#26)
 - [Gemeinsame Verbundunternehmen](../research/verbundunternehmen.md): DekaBank, Finanz Informatik, Deutsche Leasing, SaarLB, gemeinsame Gesellschaften und Stichtagsgrenzen (#28)
+- [Förderinstitute des Bundes und der Länder](../research/foerderinstitute.md): KfW und Rentenbank, VÖB-Abgleich aller 19 Institute, FöServ, Investitionsbank Sachsen-Anhalt und SIKB (#43)
 - [Sitz und Land](../research/sitze.md): Zuordnung der belegten Sitze zu ihrem Land nach dem Gemeindeverzeichnis, gleichnamige Orte und offene Sitze (#102, #124)

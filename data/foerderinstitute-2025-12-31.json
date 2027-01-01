@@ -4338,7 +4338,7 @@
       "status": "geprüft",
       "checked": "2026-12-29",
       "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
-      "reason": "Magdeburg; die Bezeichnung in Förderstatistik PDF 18 ist überholt. Seit 01.03.2023 eigene rechtsfähige AöR, Trägerkapital des Landes Sachsen-Anhalt. Juli-Grafik korrekt ohne NORD/LB-Zusatz; amtliche Gesetzesfassung noch P4.",
+      "reason": "Magdeburg; die Bezeichnung in Förderstatistik PDF 18 ist überholt. Seit 01.03.2023 eigene rechtsfähige AöR mit Trägerkapital des Landes Sachsen-Anhalt nach dem amtlichen Errichtungsgesetz. Die Juli-Grafik führt die heutige Bezeichnung.",
       "evidence": [
         {
           "source": "foerder-voeb-statistik-2026",
@@ -4353,14 +4353,16 @@
           "asOf": null
         },
         {
-          "source": "ib-errg-lexaris",
-          "location": "§ 1 Abs. 1",
-          "extract": "Das Land Sachsen-Anhalt errichtet unter dem Namen „Investitionsbank Sachsen-Anhalt“ eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit."
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 1 Abs. 1",
+          "extract": "eine Anstalt des öffentlichen Rechts mit eigener Rechtspersönlichkeit.",
+          "from": "2023-03-01"
         },
         {
-          "source": "ib-errg-lexaris",
-          "location": "§ 2 Abs. 1",
-          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten."
+          "source": "foerder-ib-st-errg-gvbl-2021",
+          "location": "S. 598 (PDF-S. 2) · § 2 Abs. 1",
+          "extract": "Das Trägerkapital wird vom Land Sachsen-Anhalt gehalten.",
+          "from": "2023-03-01"
         },
         {
           "source": "nordlb-aoer-2023",
@@ -4510,7 +4512,7 @@
       "status": "geprüft",
       "checked": "2026-12-29",
       "universe": "VÖB Förderstatistik 2026 PDF-S. 18 (Datenjahr 2025) und Förderbanken-Übersicht Juli 2026, 17 Landesinstitute in 16 Ländern",
-      "reason": "Saarbrücken; AG, Land Saarland rd. 67 % nach Kapitalmaßnahme, SaarLB 13 %, weitere Einzelanteile in P4 zu prüfen.",
+      "reason": "Saarbrücken; Aktiengesellschaft. Land Saarland rund 67 % nach Kapitalmaßnahme, SaarLB 13 %, UniCredit 2,2 %. Die unmittelbare Zuordnung der publizierten 8,0 % der Deutschen Bank und weitere aktuelle Einzelanteile bleiben offen.",
       "evidence": [
         {
           "source": "foerder-voeb-statistik-2026",
@@ -4727,7 +4729,7 @@
       "status": "teilweise erfasst",
       "checked": "2026-12-29",
       "universe": "Fünf im IFB-Jahresbericht 2025 genannte Förderbanken",
-      "reason": "Drei direkte 20-%-Quoten am Stichtag belegt (NBank, ISB, IFB); TAB und BAB sind Recherchehinweise aus späteren sekundären Registerangaben, stichtagsscharfes Original fehlt. 5 T€ IFB nur als Betrag veröffentlicht, nicht als exakter Nominalbetrag nachgewiesen. Neue IFB-Quote und FöServ-Funktion bei Aktivierung im bestehenden Bestand übernehmen. Registerstand zum Stichtag unbestätigt (mögliche Vorgesellschaft).",
+      "reason": "Drei direkte 20-%-Quoten am Stichtag belegt (NBank, ISB, IFB); TAB und BAB sind Recherchehinweise aus späteren sekundären Registerangaben, stichtagsscharfes Original fehlt. Die IFB veröffentlicht einen Betrag von 5 T€. Der exakte Nominalbetrag und der Registerstand zum Stichtag bleiben offen (mögliche Vorgesellschaft).",
       "evidence": [
         {
           "source": "foerder-ifb-beteiligungsbericht-2025",
@@ -4769,7 +4771,7 @@
       "status": "geprüft",
       "checked": "2026-12-29",
       "universe": "Amtliches GVBl. LSA 2021 Nr. 44 und Jahresabschluss 2025",
-      "reason": "Eigene AöR seit 1.3.2023, Land hält Trägerkapital, aktuelle Bilanz bestätigt 100 Mio. EUR gezeichnetes Kapital. Keine bloße Ableitung des Betrags aus dem gesetzlichen Minimum. Originalquellen bei Aktivierung im vorhandenen Profil und in der Trägerkante übernehmen.",
+      "reason": "Eigene AöR seit 1.3.2023. Das Land hält das Trägerkapital nach § 2 Abs. 1 des amtlichen Errichtungsgesetzes. Die Bilanz zum 31.12.2025 weist 100 Mio. EUR gezeichnetes Kapital aus.",
       "evidence": [
         {
           "source": "foerder-ib-st-errg-gvbl-2021",

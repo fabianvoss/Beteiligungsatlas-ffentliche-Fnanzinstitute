@@ -943,6 +943,17 @@
       ],
       "context": [],
       "structure": "teilweise",
+      "form": {
+        "value": "Aktiengesellschaft",
+        "evidence": [
+          {
+            "source": "sl-sikb-gb-2025",
+            "location": "Lagebericht · PDF-S. 13 · Grundlage der SIKB",
+            "extract": "Die Saarländische Investitionskreditbank AG (SIKB) ist das Landesförderinstitut im Saarland",
+            "asOf": "2025-12-31"
+          }
+        ]
+      },
       "seats": {
         "value": "Saarbrücken",
         "evidence": [

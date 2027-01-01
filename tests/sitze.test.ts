@@ -47,6 +47,7 @@ test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
     "Linz",
     "Bertrange",
     "Luxemburg",
+    "Singapur",
   ]);
   const foreignSeats = [
     ...(versichererLbs
@@ -56,6 +57,7 @@ test("Zu jedem belegten Sitz im Inland ist das Land belegt", () => {
         ]
       : []),
     ...(verbundunternehmen ? [["skp-re", "Luxemburg"]] : []),
+    ["kfw-ipex-bank-asia", "Singapur"],
   ];
   for (const [id, seat] of foreignSeats) {
     assert.equal(atlas.profile(id).seats?.value, seat, id);
