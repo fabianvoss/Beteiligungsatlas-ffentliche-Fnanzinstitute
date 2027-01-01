@@ -2815,11 +2815,17 @@ async function open({ width, height, count }: Survey) {
       const find = (short: string) =>
         full.institutions.find((n) => n.short === short)!.id;
       const sky = { recorded, own: [] };
-      const from = new Map(scene.institutions.map((n) => [n.id, n]));
+      const target = find(name);
+      const from = picture.look(target);
+      if (!from) throw Error(`Missing trace target: ${name}`);
+      // The sky can paint the target as a star without a scene entry. Bring
+      // that target to the middle, using the same camera for both samples.
+      const to = scene.institutions.some((n) => n.id === target)
+        ? from
+        : { x: width / 2, y: height / 2 };
       const close = () => {
         rest(() => picture.show(sky, "home"));
-        const { x, y } = from.get(find(name))!;
-        rest(() => picture.move(1e6, { x, y }));
+        rest(() => picture.move(1e6, from, to));
         return below
           .getContext("2d")!
           .getImageData(0, 0, below.width, below.height).data;
