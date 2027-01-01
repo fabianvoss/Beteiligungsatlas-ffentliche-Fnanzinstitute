@@ -61,7 +61,7 @@ test("Native baseline and association route risks stay mandatory regardless of m
         row.source === focus &&
         row.target === target,
     );
-    ok(route?.reasons.includes(reason), `${focus} → ${target}`);
+    ok(route && route.reasons.includes(reason), `${focus} → ${target}`);
     ok(route.branching > 1, `${focus} → ${target}`);
   }
 });
