@@ -277,6 +277,20 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
     ph.stakes.find((s) => s.source === "svn")?.unknownHolders?.value,
     reduce(3416n, 100000n),
   );
+  // SV Saar is a recorded shareholder (BBS Gesellschafterliste), its share
+  // at the reporting date is open. The entire unknown-holder factor remains
+  // with the association; the line now explicitly says „Halter nicht bekannt“.
+  const bbs = atlas.capitalNet("buergschaftsbank-saarland");
+  const svsaar = bbs.stakes.find((s) => s.source === "svsaar");
+  assert.equal(
+    atlas.relationship("svsaar-buergschaftsbank-saarland").capitalParticipation
+      ?.evidence[0].source,
+    "sl-sikb-bbs",
+  );
+  assert.equal(svsaar?.share.total.state, "offen");
+  assert.deepEqual(svsaar?.unknownHolderFactor?.value, whole);
+  assert.equal(svsaar?.unknownHolders?.value, null);
+  assert.ok(bbs.differs);
   for (const { id } of atlas.graph.institutions) {
     const {
       stakes,
@@ -292,6 +306,7 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
       );
       return (
         !recorded ||
+        s.unknownHolders !== undefined ||
         (recorded.bp ?? recorded.associationBp) !== s.share.total.bp ||
         // Without any quote the line still shows that it is indirect as well.
         (s.indirect && s.share.total.bp === null)
