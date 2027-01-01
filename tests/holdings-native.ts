@@ -24,7 +24,7 @@ export function holdingsNativeUrl() {
     const file = join(dir, "index.html");
     await writeFile(
       file,
-      `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beteiligungsatlas öffentlicher Finanzinstitute</title><link rel="icon" href="data:,"><style>${text(".css")}</style></head><body><div id="root"></div><script>${text(".js")}</script></body></html>`,
+      `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen</title><link rel="icon" href="data:,"><style>${text(".css")}</style></head><body><div id="root"></div><script>${text(".js")}</script></body></html>`,
     );
     return pathToFileURL(file).href;
   })());

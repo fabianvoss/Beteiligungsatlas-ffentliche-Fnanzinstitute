@@ -27,7 +27,7 @@ await writeFile(
   "dist/index.html",
   `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beteiligungsatlas öffentlicher Finanzinstitute</title><link rel="icon" href="data:,">
+<title>Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen</title><link rel="icon" href="data:,">
 <style>/* ${fontLicense} */${content(".css")}</style></head>
 <body><div id="root"></div><script>${content(".js")}</script></body></html>`,
 );

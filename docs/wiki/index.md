@@ -1,6 +1,6 @@
 # Projekt-Wiki
 
-Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten halten fest, was wann galt. Was noch fehlt und in welcher Reihenfolge, zeigt die [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1), den Umfang [Umfang und Aufnahmekriterien](../umfang.md). Überholte Einträge bleiben stehen und werden als überholt markiert.
+Datierte Projektgeschichte für die Leitung der Beteiligungsgalaxie. Die Seiten halten fest, was wann galt. Was noch fehlt und in welcher Reihenfolge, zeigt die [Roadmap #1](https://github.com/fabianvoss/Beteiligungsgalaxy-oeffentliche-Finanzinstitute/issues/1), den Umfang [Umfang und Aufnahmekriterien](../umfang.md). Überholte Einträge bleiben stehen und werden als überholt markiert. [Namens- und Adressumstellung #239](https://github.com/fabianvoss/Beteiligungsgalaxy-oeffentliche-Finanzinstitute/issues/239)
 
 ## Zusammenarbeit
 
@@ -13,7 +13,7 @@ Datierte Projektgeschichte für die Leitung des Beteiligungsatlas. Die Seiten ha
 
 ## Planung
 
-- [Ausbaureihenfolge](ausbaureihenfolge.md): Entscheidungen zur Reihenfolge und Übergabe der vorbereiteten Daten-, Rechen- und Filterarbeiten. Die geltende Reihenfolge steht in der [Roadmap #1](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/1)
+- [Ausbaureihenfolge](ausbaureihenfolge.md): Entscheidungen zur Reihenfolge und Übergabe der vorbereiteten Daten-, Rechen- und Filterarbeiten. Die geltende Reihenfolge steht in der [Roadmap #1](https://github.com/fabianvoss/Beteiligungsgalaxy-oeffentliche-Finanzinstitute/issues/1)
 
 ## Darstellung
 
