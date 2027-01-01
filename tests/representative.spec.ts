@@ -28,6 +28,7 @@ import { namedWayTitles } from "./named-way-risks.ts";
 import {
   archivedOevWay,
   associationWayRisks,
+  hasArchivedWayRelationships,
   legacyAssociationRules,
   originalWaySteps,
 } from "./association-way-risks.ts";
@@ -170,10 +171,8 @@ function physicalOpening(
       "Confirmed native Desktop regression",
     );
     const route = previous ? archivedOevWay(focus) : active;
-    const relationships = new Set(
-      atlas.graph.relationships.map(({ id }) => id),
-    );
-    const available = route?.steps.every(({ id }) => relationships.has(id));
+    const available =
+      route && (!previous || hasArchivedWayRelationships(atlas, route));
     test.skip(
       !available && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
       "Mandatory physical route absent; full candidate coverage incomplete",

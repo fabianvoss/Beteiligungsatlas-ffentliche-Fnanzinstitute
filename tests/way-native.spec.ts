@@ -21,6 +21,7 @@ import type { WayStep } from "../src/views.ts";
 import {
   archivedOevWay,
   associationWayRisks,
+  hasArchivedWayRelationships,
   legacyAssociationRules,
   originalWaySteps,
 } from "./association-way-risks.ts";
@@ -157,12 +158,9 @@ for (const previous of atlas.associationEndpoints ? [true, false] : [true]) {
       destination = "oev-online-dienste";
     const legacy = previous && Boolean(atlas.associationEndpoints);
     const archived = previous ? archivedOevWay(source) : undefined;
-    if (legacy && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1") {
-      const relationships = new Set(
-        atlas.graph.relationships.map(({ id }) => id),
-      );
+    if (legacy && archived && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1") {
       test.skip(
-        !archived?.steps.every(({ id }) => relationships.has(id)),
+        !hasArchivedWayRelationships(atlas, archived),
         "Historical route absent; full candidate coverage incomplete",
       );
     }

@@ -64,6 +64,21 @@ export function archivedOevWay(source: string) {
   return route;
 }
 
+export function hasArchivedWayRelationships(
+  model: typeof atlas,
+  route: ReturnType<typeof archivedOevWay>,
+) {
+  // A way can use recorded relationships outside the visible graph.
+  return route.steps.every(({ id, from, to }) => {
+    try {
+      const { source, target } = model.relationship(id);
+      return source === from && target === to;
+    } catch {
+      return false;
+    }
+  });
+}
+
 export function originalWaySteps(
   model: typeof atlas,
   source: string,
