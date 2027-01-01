@@ -294,15 +294,15 @@ test("Auch auf einem Laptop passt das Netz samt Bedienung auf einen Bildschirm",
   }
 });
 
-test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen", async ({
-  page,
-}) => {
-  await page.goto(atlas);
-  const search = page.getByRole("searchbox");
-  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const width of [761, 900, 1050]) {
+for (const width of [761, 900, 1050]) {
+  test(`Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen bei ${width} × 600`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 600 });
+    await page.goto(atlas);
+    const search = page.getByRole("searchbox");
+    const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+    const chosen = page.getByRole("region", { name: "Kurzvorschau" });
     await search.fill("SV Saar");
     await search.press("Enter");
     await show(page, "Unmittelbar");
@@ -336,8 +336,8 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
       panel.getByText("Rechnerischer Anteil, kein Anspruch auf Auszahlung."),
     ).toBeVisible();
     await panel.getByRole("button", { name: "Schließen" }).click();
-  }
-});
+  });
+}
 
 test("Kopfzeile und Hilfe zeigen die Beziehungsarten ohne Filter", async ({
   page,
