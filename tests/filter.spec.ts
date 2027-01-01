@@ -249,7 +249,9 @@ test.describe("Filter und vollständige Netze", () => {
     await sightButton(page).click();
     await expect(from("Brandkasse Hannover")).toHaveText("72,00 %");
     await expect(from("Land Niedersachsen")).toHaveText("19,00 %");
-    await expect(from("SVN")).toHaveText("9,00 %");
+    // The known holders receive their share of the SVN's 9 %. The remainder
+    // is 34.16 % of that share, rounded to 3.07 percentage points.
+    await expect(from("SVN")).toHaveText("3,07 % Halter nicht bekannt");
     await from("Brandkasse Hannover").click();
     await expect(wayResult(page)).toBeVisible();
     await expect(button).toHaveAccessibleName(/Banken · Sachsen-Anhalt.*ruht/);
