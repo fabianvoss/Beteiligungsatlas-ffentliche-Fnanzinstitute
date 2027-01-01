@@ -523,9 +523,32 @@ const investments = (id: string) => side(id, "source", "target");
 
 test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der Kette", async () => {
   const legacy = await legacyAtlas();
-  assert.deepEqual(owners("bayernlb"), { by: 8017, svb: 1983 });
+  assert.deepEqual(owners("bayernlb"), { by: 8017, svb: "offen" });
+  const svb = atlas
+    .capitalNet("bayernlb")
+    .stakes.find(({ source }) => source === "svb");
+  assert.equal(svb?.openClassAllocation, true);
+  assert.equal(atlas.capitalShare("svb", "bayernlb-holding").direct.bp, 1983);
+  // The documented class members and their intermediate special-purpose
+  // associations stay out of the result while the allocation is open.
   assert.deepEqual(atlas.capitalNet("bayernlb").skipped.above, [
     "bayernlb-holding",
+    "kreissparkasse-traunstein-trostberg",
+    "sparkasse-ansbach",
+    "sparkasse-aschaffenburg-miltenberg",
+    "sparkasse-bamberg",
+    "sparkasse-forchheim",
+    "sparkasse-fuerstenfeldbruck",
+    "sparkasse-kulmbach-kronach",
+    "sparkasse-mittelfranken-sued",
+    "sparkasse-neu-ulm-illertissen",
+    "sparkasse-regensburg",
+    "zv-sparkasse-ansbach",
+    "zv-sparkasse-aschaffenburg-miltenberg",
+    "zv-sparkasse-fuerstenfeldbruck",
+    "zv-sparkasse-kulmbach-kronach",
+    "zv-sparkasse-mittelfranken-sued",
+    "zv-sparkasse-regensburg",
   ]);
   assert.deepEqual(owners("nordlb", legacy), {
     ni: 5811,

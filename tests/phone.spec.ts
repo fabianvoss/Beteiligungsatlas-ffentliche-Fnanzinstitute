@@ -300,6 +300,7 @@ for (const width of [761, 900, 1050]) {
   }) => {
     await page.setViewportSize({ width, height: 600 });
     await page.goto(atlas);
+    await expect(page.getByRole("main")).toHaveCSS("padding-bottom", "70px");
     const search = page.getByRole("searchbox");
     const net = page.getByRole("region", { name: "Beteiligungsnetz" });
     const chosen = page.getByRole("region", { name: "Kurzvorschau" });

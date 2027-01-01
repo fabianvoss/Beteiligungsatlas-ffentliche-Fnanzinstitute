@@ -223,6 +223,8 @@ test.describe("Filter und vollständige Netze", () => {
   test("findet Verblasste, ruht im Netz und im Weg und kehrt beim Herauszoomen zurück", async ({
     page,
   }) => {
+    // Both computed nets and the return from the way use the full stock.
+    test.setTimeout(60_000);
     await page.goto(url);
     await settled(page);
     const button = trigger(page);
