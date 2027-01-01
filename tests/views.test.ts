@@ -1,7 +1,7 @@
 // „Einfluss“ und „Vermögen“ (#94): jede Regel an kleinen Netzen, dazu der ganze Bestand.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadAtlas } from "../src/atlas.ts";
+import { loadAtlas, type Connection } from "../src/atlas.ts";
 import { atlas } from "../src/model.ts";
 import type { NetView } from "../src/views.ts";
 import { evidence, snapshotOf, type Stake } from "./example.ts";
@@ -36,6 +36,17 @@ const trust = (source: string, target: string) => ({
   role: { value: "Treuhand", evidence },
 });
 const full = "vollständig";
+const separateInfluenceReports = [
+  "bayernlb-voeb-immobilienanalyse",
+  "svb-deka-erwerbsgesellschaft",
+  "svb-deutsche-leasing-kg",
+];
+
+const unquotedMembership = (target: string, row: Connection) =>
+  atlas.profile(target).kind === "Verband" &&
+  row.kinds.includes("Mitgliedschaft") &&
+  row.bp === null &&
+  row.associationBp === null;
 
 test("Wer mehr als 50 % hat, dem zählen deren Anteile voll, zusammen mit den eigenen", () => {
   const net = load(
@@ -407,7 +418,15 @@ test("Unmittelbare Anteile am Regionalverband im Bestand", () => {
   assert.equal(holdings(atlas.assetsNet(district), district).svn, 572);
 });
 
-test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen genannt", () => {
+test("Einfluss erfasst unmittelbare Beteiligungen von der Quellseite und trennt offene Mitgliedschaften und Berichte", () => {
+  const outgoing = new Map<string, Connection[]>();
+  for (const { id } of atlas.graph.institutions) {
+    for (const row of atlas.profile(id).stakes.rows) {
+      const rows = outgoing.get(row.source) ?? [];
+      rows.push(row);
+      outgoing.set(row.source, rows);
+    }
+  }
   let checked = 0;
   for (const { id, short } of atlas.graph.institutions) {
     const view = atlas.influenceNet(id);
@@ -417,11 +436,28 @@ test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen
         .flatMap((s) => [s.target, ...s.via]),
       ...view.skipped.below,
     ]);
-    for (const other of atlas.graph.institutions)
-      if (atlas.profile(other.id).stakes.rows.some((r) => r.source === id)) {
-        checked++;
-        assert.ok(shown.has(other.id), `${short} → ${other.short}`);
+    for (const row of outgoing.get(id) ?? []) {
+      checked++;
+      if (separateInfluenceReports.includes(row.id)) {
+        assert.ok(
+          view.reportedAggregates?.some((report) => report.id === row.id),
+          row.id,
+        );
+      } else if (unquotedMembership(row.target, row)) {
+        assert.ok(
+          !view.stakes.some(
+            (stake) =>
+              stake.target === row.target && stake.holders.includes(id),
+          ),
+          row.id,
+        );
+      } else {
+        assert.ok(
+          shown.has(row.target),
+          `${short} → ${atlas.profile(row.target).short}`,
+        );
       }
+    }
   }
   assert.ok(checked > 300, String(checked));
 });
@@ -606,12 +642,6 @@ test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 10
   assert.ok(checked > 80, String(checked));
 });
 
-const separateInfluenceReports = [
-  "bayernlb-voeb-immobilienanalyse",
-  "svb-deka-erwerbsgesellschaft",
-  "svb-deutsche-leasing-kg",
-];
-
 test("Einfluss zählt unmittelbare Anteile genau einmal und weist offene Mitgliedschaften und Sonderberichte getrennt aus", () => {
   const outgoingReports = new Map(
     separateInfluenceReports.map((id) => {
@@ -640,12 +670,7 @@ test("Einfluss zählt unmittelbare Anteile genau einmal und weist offene Mitglie
         checkedReports.add(row.id);
         return false;
       }
-      return !(
-        profile.kind === "Verband" &&
-        row.kinds.includes("Mitgliedschaft") &&
-        row.bp === null &&
-        row.associationBp === null
-      );
+      return !unquotedMembership(id, row);
     });
     assert.deepEqual(
       counted.flatMap((stake) => stake.holders).sort(),
