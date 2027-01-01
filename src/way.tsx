@@ -250,6 +250,7 @@ export function WayCalculation({
   if (sight === "influence") return <Influence stake={stake} select={select} />;
   const { source, target, via } = stake;
   const { least, value } = brief(stake);
+  const reportedOverlap = !!stake.possibleReportedOverlap?.length;
   /** What the source holds itself, and what its trustees hold for it. */
   const from = [
     ...(atlas.capitalShare(source, target).paths.length ? [source] : []),
@@ -263,18 +264,22 @@ export function WayCalculation({
       {via.length > 0 && <p>{trustSentence(stake)}</p>}
       <ResidualDetails stake={stake} />
       <AttributionDetails stake={stake} />
-      {stake.unknownHolders && <h3>Gesondert: rechtlicher Beteiligungsweg</h3>}
-      {stake.deducted && (
+      {(stake.deducted || reportedOverlap) && (
         <p>
-          Im Netz um {short(target)}: {least && "mindestens "}
-          {value}. {circleSentences(stake).join(" ")}
+          {reportedOverlap
+            ? "Im Vermögensnetz "
+            : `Im Netz um ${short(target)}: `}
+          {least && "mindestens "}
+          {value}.{stake.deducted && ` ${circleSentences(stake).join(" ")}`}
         </p>
       )}
+      {stake.unknownHolders && <h3>Gesondert: rechtlicher Beteiligungsweg</h3>}
       {from.map((holder) => (
         <ShareCalculation
           key={holder}
           source={holder}
           target={target}
+          reportedOverlap={reportedOverlap}
           select={select}
         />
       ))}

@@ -185,9 +185,93 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
     await page.getByRole("button", { name: "Rechenweg" }).click();
     for (const sentence of sentences)
       await expect(panel).toContainText(sentence);
+    if (sight === "Vermögen")
+      await expect(
+        panel.getByRole("heading", { name: "Berechnete Beteiligung" }),
+      ).toBeVisible();
     await panel.getByRole("button", { name: "Schließen" }).click();
     await page.getByRole("button", { name: "Zurück", exact: true }).click();
   }
+});
+
+test("Der Vermögensrechenweg VBG zu Consal trennt Netzanteil und Gruppenmeldung", async ({
+  page,
+}, info) => {
+  await open(page, "Consal");
+  await show(page, "Vermögen");
+  const stake = link(page, "VBG", "Consal");
+  await expect(stake).toHaveAccessibleName(/mindestens 0,06 %/);
+  await stake.click();
+  await expect(wayResult(page)).toContainText("mindestens 0,06 %");
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+
+  const panel = page.getByRole("dialog");
+  await expect(panel).toBeVisible();
+  await info.attach("Rechenblatt VBG zu Consal", {
+    body: await panel.innerText(),
+    contentType: "text/plain",
+  });
+  await expect(
+    panel.getByText("Im Vermögensnetz mindestens 0,06 %."),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("heading", {
+      name: "Beteiligungsweg mit gemeldeten Quoten",
+    }),
+  ).toBeVisible();
+  await expect(panel).toContainText(
+    /Im Vermögensnetz mindestens 0,06 %\.[\s\S]*Beteiligungsweg mit gemeldeten Quoten/,
+  );
+  await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+    "59,92 %",
+  );
+  await expect(panel).toContainText(
+    "mögliche Überschneidung: Versicherungskammer Bayern → Consal",
+  );
+  const report = panel.getByRole("button", {
+    name: "Beziehung Versicherungskammer Bayern zu Consal",
+  });
+  await expect(report).toContainText("71,40 %");
+  await report.click();
+  await expect(panel).toContainText("Veröffentlichte 71,40 %");
+  await panel
+    .getByText("Nachweise zum Umfang der Quote", { exact: true })
+    .click();
+  await expect(
+    panel.getByText(
+      "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+    ),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("link", { name: "Geschäftsbericht 2025" }),
+  ).toHaveAttribute("href", /VKB_GB25_VKB_AoeR\.pdf#page=56$/);
+});
+
+test("Der Vermögensrechenweg an der NORD/LB trennt den SVN-Halterrest von seiner Rechtsquote", async ({
+  page,
+}) => {
+  await open(page, "NORD/LB");
+  await show(page, "Vermögen");
+  const stake = link(page, "SVN", "NORD/LB");
+  await expect(stake).toHaveAccessibleName(/3,03 %.*Halter nicht bekannt/);
+  await stake.click();
+  await page.getByRole("button", { name: "Rechenweg" }).click();
+
+  const panel = page.getByRole("dialog");
+  await expect(panel).toContainText(
+    "3,03 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+  );
+  await expect(panel).toContainText(
+    "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+  );
+  await expect(
+    panel.getByRole("heading", {
+      name: "Gesondert: rechtlicher Beteiligungsweg",
+    }),
+  ).toBeVisible();
+  await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+    "8,88 %",
+  );
 });
 
 test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
