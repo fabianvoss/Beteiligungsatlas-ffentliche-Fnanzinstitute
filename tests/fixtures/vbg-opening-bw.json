@@ -1,0 +1,567 @@
+[
+  [
+    "sparkasse-saarbruecken",
+    "Sparkasse Saarbrücken",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-saarlouis",
+    "Kreissparkasse Saarlouis",
+    "Sparkassen",
+    true,
+    0.41,
+    ["0,41 %"]
+  ],
+  [
+    "sparkasse-merzig-wadern",
+    "Sparkasse Merzig-Wadern",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-saarpfalz",
+    "Kreissparkasse Saarpfalz",
+    "Sparkassen",
+    true,
+    0.26,
+    ["0,26 %"]
+  ],
+  [
+    "sparkasse-neunkirchen",
+    "Sparkasse Neunkirchen",
+    "Sparkassen",
+    true,
+    0.17,
+    ["0,17 %"]
+  ],
+  [
+    "kreissparkasse-st-wendel",
+    "Kreissparkasse St. Wendel",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-kaiserslautern",
+    "Sparkasse Kaiserslautern",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-donnersberg",
+    "Sparkasse Donnersberg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-birkenfeld",
+    "Kreissparkasse Birkenfeld",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["ksk-kusel", "Kreissparkasse Kusel", "Sparkassen", true, 0.28, ["0,28 %"]],
+  [
+    "vkb",
+    "Versicherungskammer Bayern",
+    "Versicherer",
+    false,
+    83.92,
+    ["83,92 %"]
+  ],
+  [
+    "kreissparkasse-ahrweiler",
+    "Kreissparkasse Ahrweiler",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-bitburg-pruem",
+    "Kreissparkasse Bitburg-Prüm",
+    "Sparkassen",
+    true,
+    0.23,
+    ["0,23 %"]
+  ],
+  [
+    "kreissparkasse-mayen",
+    "Kreissparkasse Mayen",
+    "Sparkassen",
+    true,
+    0.3,
+    ["0,30 %"]
+  ],
+  [
+    "kreissparkasse-rhein-hunsrueck",
+    "Kreissparkasse Rhein-Hunsrück",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-vulkaneifel",
+    "Kreissparkasse Vulkaneifel",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "rheinhessen-sparkasse",
+    "Rheinhessen Sparkasse",
+    "Sparkassen",
+    true,
+    1,
+    ["1,00 %"]
+  ],
+  [
+    "sparkasse-koblenz",
+    "Sparkasse Koblenz",
+    "Sparkassen",
+    true,
+    0.7,
+    ["0,70 %"]
+  ],
+  [
+    "sparkasse-mittelmosel",
+    "Sparkasse Mittelmosel Eifel Mosel Hunsrück",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-neuwied", "Sparkasse Neuwied", "Sparkassen", true, null, []],
+  [
+    "sparkasse-rhein-haardt",
+    "Sparkasse Rhein-Haardt",
+    "Sparkassen",
+    true,
+    0.7,
+    ["0,70 %"]
+  ],
+  [
+    "sparkasse-rhein-nahe",
+    "Sparkasse Rhein-Nahe",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-suedpfalz", "Sparkasse Südpfalz", "Sparkassen", true, null, []],
+  [
+    "sparkasse-suedwestpfalz",
+    "Sparkasse Südwestpfalz",
+    "Sparkassen",
+    true,
+    0.5,
+    ["0,50 %"]
+  ],
+  ["sparkasse-trier", "Sparkasse Trier", "Sparkassen", true, 0.64, ["0,64 %"]],
+  [
+    "sparkasse-vorderpfalz",
+    "Sparkasse Vorderpfalz",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-westerwald-sieg",
+    "Sparkasse Westerwald-Sieg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreis-und-stadtsparkasse-erding-dorfen",
+    "Kreis- und Stadtsparkasse Erding - Dorfen",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreis-und-stadtsparkasse-wasserburg",
+    "Kreis- und Stadtsparkasse Wasserburg am Inn",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-kelheim",
+    "Kreissparkasse Kelheim",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-miesbach-tegernsee",
+    "Kreissparkasse Miesbach-Tegernsee",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-muenchen-starnberg-ebersberg",
+    "Kreissparkasse München Starnberg Ebersberg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "kreissparkasse-traunstein-trostberg",
+    "Kreissparkasse Traunstein-Trostberg",
+    "Sparkassen",
+    true,
+    1.01,
+    ["1,01 %"]
+  ],
+  ["sparkasse-allgaeu", "Sparkasse Allgäu", "Sparkassen", true, null, []],
+  ["sparkasse-altbayern", "Sparkasse Altbayern", "Sparkassen", true, null, []],
+  [
+    "sparkasse-altoetting-muehldorf",
+    "Sparkasse Altötting-Mühldorf",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-amberg-sulzbach",
+    "Sparkasse Amberg-Sulzbach",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-ansbach",
+    "Sparkasse Ansbach",
+    "Sparkassen",
+    true,
+    1.8,
+    ["1,80 %"]
+  ],
+  [
+    "sparkasse-aschaffenburg-miltenberg",
+    "Sparkasse Aschaffenburg Miltenberg",
+    "Sparkassen",
+    true,
+    2.24,
+    ["2,24 %"]
+  ],
+  [
+    "sparkasse-bad-kissingen",
+    "Sparkasse Bad Kissingen",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-bad-neustadt",
+    "Sparkasse Bad Neustadt a.d. Saale",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-bad-toelz-wolfratshausen",
+    "Sparkasse Bad Tölz-Wolfratshausen",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-bamberg",
+    "Sparkasse Bamberg",
+    "Sparkassen",
+    true,
+    1.6,
+    ["1,60 %"]
+  ],
+  ["sparkasse-bayreuth", "Sparkasse Bayreuth", "Sparkassen", true, null, []],
+  [
+    "sparkasse-berchtesgadener-land",
+    "Sparkasse Berchtesgadener Land",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-coburg-lichtenfels",
+    "Sparkasse Coburg-Lichtenfels",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-dachau", "Sparkasse Dachau", "Sparkassen", true, null, []],
+  [
+    "sparkasse-deggendorf",
+    "Sparkasse Deggendorf",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-forchheim",
+    "Sparkasse Forchheim",
+    "Sparkassen",
+    true,
+    0.6,
+    ["0,60 %"]
+  ],
+  [
+    "sparkasse-freising-moosburg",
+    "Sparkasse Freising Moosburg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-freyung-grafenau",
+    "Sparkasse Freyung-Grafenau",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-fuerstenfeldbruck",
+    "Sparkasse Fürstenfeldbruck",
+    "Sparkassen",
+    true,
+    1.6,
+    ["1,60 %"]
+  ],
+  ["sparkasse-fuerth", "Sparkasse Fürth", "Sparkassen", true, null, []],
+  [
+    "sparkasse-hochfranken",
+    "Sparkasse Hochfranken",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-im-landkreis-cham",
+    "Sparkasse im Landkreis Cham",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-im-landkreis-neustadt-aisch-bad-windsheim",
+    "Sparkasse im Landkreis Neustadt/Aisch-Bad Windsheim",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-im-landkreis-schwandorf",
+    "Sparkasse im Landkreis Schwandorf",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-ingolstadt-eichstaett",
+    "Sparkasse Ingolstadt Eichstätt",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-kulmbach-kronach",
+    "Sparkasse Kulmbach-Kronach",
+    "Sparkassen",
+    true,
+    1.19,
+    ["1,19 %"]
+  ],
+  [
+    "sparkasse-landsberg-diessen",
+    "Sparkasse Landsberg-Dießen",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-landshut", "Sparkasse Landshut", "Sparkassen", true, null, []],
+  [
+    "sparkasse-mainfranken-wuerzburg",
+    "Sparkasse Mainfranken Würzburg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-mittelfranken-sued",
+    "Sparkasse Mittelfranken-Süd",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-neu-ulm-illertissen",
+    "Sparkasse Neu-Ulm-Illertissen",
+    "Sparkassen",
+    true,
+    1.1,
+    ["1,10 %"]
+  ],
+  [
+    "sparkasse-neumarkt-parsberg",
+    "Sparkasse Neumarkt-Parsberg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-niederbayern-mitte",
+    "Sparkasse Niederbayern Mitte",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-nordschwaben",
+    "Sparkasse Nordschwaben",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-nuernberg", "Sparkasse Nürnberg", "Sparkassen", true, null, []],
+  ["sparkasse-oberland", "Sparkasse Oberland", "Sparkassen", true, null, []],
+  [
+    "sparkasse-oberpfalz-nord",
+    "Sparkasse Oberpfalz Nord",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-regensburg",
+    "Sparkasse Regensburg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  ["sparkasse-passau", "Sparkasse Passau", "Sparkassen", true, null, []],
+  [
+    "sparkasse-pfaffenhofen",
+    "Sparkasse Pfaffenhofen",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-regen-viechtach",
+    "Sparkasse Regen-Viechtach",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-rosenheim-bad-aibling",
+    "Sparkasse Rosenheim-Bad Aibling",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-rottal-inn",
+    "Sparkasse Rottal-Inn",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-schwaben-bodensee",
+    "Sparkasse Schwaben-Bodensee",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-schweinfurt-hassberge",
+    "Sparkasse Schweinfurt-Haßberge",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-erlangen-hoechstadt-herzogenaurach",
+    "Stadt- und Kreissparkasse Erlangen Höchstadt Herzogenaurach",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "sparkasse-augsburg",
+    "Stadtsparkasse Augsburg",
+    "Sparkassen",
+    true,
+    null,
+    []
+  ],
+  [
+    "stadtsparkasse-muenchen",
+    "Stadtsparkasse München",
+    "Sparkassen",
+    true,
+    7.79,
+    ["7,79 %"]
+  ],
+  [
+    "sparkasse-eschenbach-neustadt-vohenstrauss",
+    "Vereinigte Spk. Eschenbach Neustadt Vohenstrauß",
+    "Banken",
+    true,
+    null,
+    []
+  ]
+]

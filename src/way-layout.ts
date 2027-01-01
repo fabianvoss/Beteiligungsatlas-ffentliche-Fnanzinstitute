@@ -5,13 +5,14 @@
 // All measures are map pixels at zoom 1. There, everything has its room. A long
 // way takes as much of the map as it needs, and is seen from further away.
 import {
+  clamp,
   gap as pointGap,
   passage,
   square,
   type Point,
   type Rect,
 } from "./point.ts";
-import { wayStrokeWidth } from "./sizes.ts";
+import { textScreenMargin, wayStrokeWidth } from "./sizes.ts";
 
 /** Where a painted step enters the reserved square of a station, in screen pixels. */
 function stationPassage(
@@ -904,12 +905,27 @@ export function layoutCompactWay(
       )
       .map((i) => [ids[i], { ...points[i], side: found!.state.sides[i] }]),
   );
+  const centerX = (bounds.left + bounds.right) / 2;
+  // Keep the centered view unless a small shift brings an endpoint label
+  // inside the text allocator's edge without cropping a station.
+  const edge = textScreenMargin + 1e-6;
+  const left = Math.min(
+    ...points.map((point, i) => point.x - radii[i]),
+    ...names.flatMap((name) => (name ? [name.left - edge] : [])),
+  );
+  const right = Math.max(
+    ...points.map((point, i) => point.x + radii[i]),
+    ...names.flatMap((name) => (name ? [name.right + edge] : [])),
+  );
   return {
     places,
     box: { ...bounds },
     zoom: 1,
     middle: {
-      x: (bounds.left + bounds.right) / 2,
+      x:
+        right - left <= width
+          ? clamp(centerX, right - width / 2, left + width / 2)
+          : centerX,
       y: (bounds.top + bounds.bottom) / 2,
     },
   };

@@ -27,6 +27,8 @@ Fusionen: Zum Stichtag wurde keine gefunden (beide Listen). Belegt ist die Verei
 
 Gesellschafterlisten: Bürgschaftsbank Brandenburg (Geschäftsbericht 2025, PDF-S. 21), MBG (Geschäftsbericht 2025, PDF-S. 3), BBB (Website „Gremien“, undatiert; der Geschäftsbericht 2025 enthält keine Liste). Die Feuersozietät steht bei der MBG, nicht bei den beiden Bürgschaftsbanken.
 
+**Fortschreibung #26 (29.12.2026):** VöV Rück 0,25 % unmittelbar VKB, 17,82 % Konzern, Feuersozietät 1,92 % – sämtlich nur nominale Mitgliedschaft/Haftung, keine Vermögensquote; siehe [Bundesabgleich](versicherer-lbs.md).
+
 ## Modellentscheidungen
 
 - ILB: Die je 50 % stammen aus dem Geschäftsbericht 2025 der ILB; die NRW.BANK bestätigt ihre 50 % im Finanzbericht 2025. Der Erwerb durch das Land liegt nach dem Stichtag.

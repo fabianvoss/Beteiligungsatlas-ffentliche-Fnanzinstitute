@@ -2,12 +2,15 @@
 // Picture and Painter used by the app; no alternative layout is drawn.
 import type { Frame } from "../src/frame.ts";
 import { hintHeight } from "../src/frame.ts";
+import { spots } from "../src/closeup.ts";
+import { halfSymbol, wayPointRoom } from "../src/sizes.ts";
 import { Lettering } from "../src/lettering.ts";
 import { figureText, figureWidth, type Line } from "../src/lines.ts";
 import { hyphenated } from "../src/model.ts";
 import type { Picture, Scene } from "../src/picture.ts";
 import {
   center,
+  crosses,
   gap,
   overlaps,
   square,
@@ -237,6 +240,108 @@ export function openingWay(
       errors.push("unresolved quote space:" + s.id);
   return { observation, expected, errors, shortages };
 }
+/** Capture measured space at the exact legacy frame that emitted a raw
+ * missing-detail assertion. All ordinary way-name slots are examined; the
+ * same route has to pass the independent actual opening and near audit. */
+export function wayDetailShortage(
+  picture: Picture,
+  scene: Scene,
+  id: string,
+  kind: "symbol" | "name",
+) {
+  const frame = frameOf(picture);
+  const way = frame.selection!.way!;
+  const place = scene.institutions.find((n) => n.id === id);
+  const { width, height, foot, narrow } = frame.screen;
+  const floor = height - foot - (scene.unnamed ? hintHeight : 2);
+  if (!place || !way.sides.has(id) || place.pale) return [];
+  const labels = [...frame.labels].map(([n, box]) => ({
+    id: "name:" + n.id,
+    box,
+  }));
+  const quotes = frame.figures.map((box) => ({
+    id: "quote:" + box.line.id,
+    box,
+  }));
+  const symbols = scene.institutions.filter((n) => n.symbol);
+  const radius = halfSymbol(id === frame.selection!.id, narrow);
+  if (kind === "symbol") {
+    if (place.symbol) return [];
+    const size = radius * 2;
+    const box = square(place, radius);
+    return [
+      {
+        side: -1,
+        box,
+        by: [
+          ...symbols
+            .filter(
+              (p) =>
+                p.id !== id &&
+                gap(place, p) < Math.max(size + 2, (size + p.size) / 2),
+            )
+            .map((p) => "symbol:" + p.id),
+          ...labels.filter((l) => overlaps(box, l.box)).map((l) => l.id),
+        ],
+      },
+    ];
+  }
+  if (place.name) return [];
+  const measure = new Lettering((id) =>
+    hyphenated(frame.institutions.get(id)!.short),
+  );
+  const block = measure.block(id, []);
+  const own = frame.open.filter((o) => o.own);
+  const first = way.sides.get(id)!;
+  // Way sides are ordinary 0–7 plus the planned first side.
+  const sides = [...new Set([first, 0, 1, 2, 3, 4, 5, 6, 7])];
+  const obstacles = [
+    ...symbols.map((p) => ({
+      id: "symbol:" + p.id,
+      box: square(p, p.size / 2),
+    })),
+    ...scene.institutions
+      .filter((p) => p.id !== id && way.sides.has(p.id))
+      .map((p) => ({ id: "station:" + p.id, box: square(p, wayPointRoom) })),
+    ...labels,
+    ...quotes,
+  ];
+  return sides.map((side) => {
+    const [left, top] = spots(
+      place,
+      place.symbol ? radius : 5,
+      block.width,
+      block.height,
+    )[side];
+    const box = {
+      left,
+      top,
+      right: left + block.width,
+      bottom: top + block.height,
+    };
+    return {
+      side,
+      box,
+      by: [
+        ...(box.left < 2 ||
+        box.top < 2 ||
+        box.right > width - 2 ||
+        box.bottom > floor
+          ? ["edge"]
+          : []),
+        ...obstacles.filter((o) => overlaps(o.box, box)).map((o) => o.id),
+        ...own
+          .filter(
+            (o) =>
+              (side !== first ||
+                (o.line.source !== id && o.line.target !== id)) &&
+              crosses(o.from, o.to, box),
+          )
+          .map((o) => "line:" + o.line.id),
+      ],
+    };
+  });
+}
 export function geometryOf(frame: Frame) {
   const n = frame.selection!,
     w = n.way!;
@@ -261,6 +366,7 @@ export async function visitWay(
     scene: Scene;
   },
   move: (factor: number, from: Point, to?: Point) => void | Promise<void>,
+  requiredNearMembers: readonly string[] = [],
 ) {
   const first = current(),
     before = openingWay(first.picture, first.scene, first.paint);
@@ -306,8 +412,35 @@ export async function visitWay(
       await move(desired / z, middle);
       take();
     }
-    for (const id of tally().pendingMembers) {
-      if (!tally().pendingMembers.includes(id)) continue;
+    const namedNear = (id: string) => {
+      const expected = before.expected.members.find((m) => m.id === id);
+      return (
+        !!expected &&
+        observations
+          .slice(1)
+          .some((o) =>
+            o.members.some(
+              (m) =>
+                m.id === id &&
+                m.painted &&
+                m.hit &&
+                m.symbol &&
+                !!m.name &&
+                completeMapName(m.name, expected.name),
+            ),
+          )
+      );
+    };
+    for (const id of new Set([
+      ...tally().pendingMembers,
+      ...requiredNearMembers,
+    ])) {
+      if (!tally().pendingMembers.includes(id) && namedNear(id)) continue;
+      if (
+        !tally().pendingMembers.includes(id) &&
+        !requiredNearMembers.includes(id)
+      )
+        continue;
       await bring(() => current().frame.positions.get(id));
       take();
     }
@@ -322,7 +455,12 @@ export async function visitWay(
       });
       take();
     }
-    if (!tally().pendingMembers.length && !tally().pendingLines.length) break;
+    if (
+      !tally().pendingMembers.length &&
+      !tally().pendingLines.length &&
+      requiredNearMembers.every(namedNear)
+    )
+      break;
   }
   return {
     ...tally(),

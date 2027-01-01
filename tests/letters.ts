@@ -2,7 +2,9 @@ import type { Graph } from "../src/atlas.ts";
 import type { Measure } from "../src/open-sky.ts";
 
 /** About what a text takes up, in letters that wide. */
-export function letters(net: Graph) {
+export function letters(net: {
+  institutions: readonly Pick<Graph["institutions"][number], "id" | "short">[];
+}) {
   const names = new Map(net.institutions.map((n) => [n.id, n.short]));
   const font = { letter: 6.5 };
   const measure: Measure = {

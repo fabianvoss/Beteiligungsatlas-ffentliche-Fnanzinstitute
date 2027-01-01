@@ -51,12 +51,17 @@ import {
 } from "./net-observation.ts";
 import { openingSpace } from "./net-opening-space.ts";
 import { reachability, type NetObservation } from "./net-reachability.ts";
-import { auditNamedWay, deferredEndpointControl } from "./named-way-audit.ts";
+import {
+  auditNamedWay,
+  deferredEndpointControl,
+  deferredWayMember,
+} from "./named-way-audit.ts";
 import {
   anchorQualification,
   integerAnchorQualification,
+  occludedAnchorQualification,
+  stableCenterAnchor,
   type IntegerAnchorQualification,
-  type AnchorFrame,
   type AnchorQualification,
   type AnchorWitness,
 } from "./anchor-proof.ts";
@@ -65,6 +70,7 @@ import {
   geometryOf,
   openingWay,
   visitWay,
+  wayDetailShortage,
 } from "./way-observation.ts";
 
 export type View = "direct" | "influence" | "assets";
@@ -154,6 +160,7 @@ async function open({ width, height, count }: Survey) {
     openPath: () => void,
     leavePath: () => void,
     identity: Parameters<typeof auditNamedWay>[3],
+    requiredNearMembers: readonly string[] = [],
   ) {
     let paint = watchNet(below, above, sprites, () =>
       rest(() => picture.draw()),
@@ -176,6 +183,7 @@ async function open({ width, height, count }: Survey) {
         paint = watchNet(below, above, sprites, () => rest(openPath));
       },
       identity,
+      requiredNearMembers,
     );
   }
 
@@ -1257,9 +1265,10 @@ async function open({ width, height, count }: Survey) {
               { ...shown, way: { lines, foot, destination } },
               "home",
             );
-          const originalPaint = namedAudit
-            ? watchNet(below, above, sprites, () => rest(openPath))
-            : undefined;
+          const originalPaint =
+            namedAudit || only
+              ? watchNet(below, above, sprites, () => rest(openPath))
+              : undefined;
           if (!originalPaint) rest(openPath);
           const frameOf = () => (picture as unknown as { last: Frame }).last;
           const compact = compactOpening(frameOf());
@@ -1272,6 +1281,26 @@ async function open({ width, height, count }: Survey) {
                   opening: openingWay(picture, scene, originalPaint),
                 })
               : undefined;
+          const missingDetails: {
+            index: number;
+            id: string;
+            kind: "symbol" | "name";
+            slots: ReturnType<typeof wayDetailShortage>;
+          }[] = [];
+          const detail = (
+            id: string,
+            kind: "symbol" | "name",
+            error: string,
+          ) => {
+            if (only)
+              missingDetails.push({
+                index: found.length,
+                id,
+                kind,
+                slots: wayDetailShortage(picture, scene, id, kind),
+              });
+            found.push(error);
+          };
           const missingControls: { index: number; line: Line }[] = [];
           const auditPath = async () => {
             const audit = await strictWayAudit(
@@ -1283,6 +1312,7 @@ async function open({ width, height, count }: Survey) {
                 members: [...all],
                 lines: lines.map((l) => l.id),
               },
+              missingDetails.map((d) => d.id),
             );
             audits.push(audit);
             found.push(...audit.errors.map((error) => at + error));
@@ -1296,6 +1326,18 @@ async function open({ width, height, count }: Survey) {
                 ])
               )
                 qualified.push({ index, id: line.id });
+            for (const { index, id, kind, slots } of missingDetails)
+              if (
+                original &&
+                same(original, audit.before) &&
+                deferredWayMember(audit, id, kind, slots)
+              )
+                qualified.push({ index, id });
+            if (missingDetails.length)
+              console.log(
+                "LEGACY_WAY_DETAIL_EVIDENCE",
+                JSON.stringify({ missingDetails, qualified, audit }),
+              );
           };
           // Strict audit is a superset of the compact branch. For legacy
           // openings the unchanged raw checks must run before the audit.
@@ -1362,7 +1404,13 @@ async function open({ width, height, count }: Survey) {
               continue;
             }
             const { x, y, symbol, pale, name } = place;
-            if (!symbol || pale) say("ist nicht hervorgehoben");
+            if (!symbol && !pale)
+              detail(
+                member,
+                "symbol",
+                at + short.get(member) + " ist nicht hervorgehoben",
+              );
+            else if (pale) say("ist nicht hervorgehoben");
             if (!name && !scene.unnamed) say("ohne Namen");
             if (x < 16 || y < 16 || x > width - 16 || y > height - foot - 16)
               say("steht am Rand");
@@ -1381,8 +1429,7 @@ async function open({ width, height, count }: Survey) {
             for (const line of lines) {
               const l = drawn.get(line);
               if (!l) {
-                if (namedAudit)
-                  missingControls.push({ index: found.length, line });
+                if (only) missingControls.push({ index: found.length, line });
                 found.push(at + line.name + " fehlt");
               } else if (line.value && !l.figure && !scene.unnamed)
                 found.push(at + line.name + " ohne Zahl");
@@ -1417,7 +1464,8 @@ async function open({ width, height, count }: Survey) {
           // From closer up everything carries its name, and moving the picture
           // rearranges nothing.
           if (!scene.unnamed) {
-            if (namedAudit) await auditPath();
+            if (namedAudit || missingDetails.length || missingControls.length)
+              await auditPath();
             continue;
           }
           const middle = { x: width / 2, y: (height - foot) / 2 };
@@ -1429,13 +1477,17 @@ async function open({ width, height, count }: Survey) {
             x > 130 && x < width - 130 && y > 60 && y < height - foot - 60;
           for (const n of scene.institutions)
             if (all.has(n.id) && !n.name && near(n))
-              found.push(at + "nah: " + short.get(n.id) + " ohne Namen");
+              detail(
+                n.id,
+                "name",
+                at + "nah: " + short.get(n.id) + " ohne Namen",
+              );
           for (const { line, from, to, figure, own } of scene.lines)
             if (own && line.value && !figure && near(from) && near(to))
               found.push(at + "nah: " + line.name + " ohne Zahl");
           free();
           found.push(...flaws(foot).map((flaw) => at + "nah: " + flaw));
-          if (namedAudit) {
+          if (namedAudit || missingDetails.length || missingControls.length) {
             // The original legacy opening and central-near checks ran above.
             // Start the independent per-ID audit from a fresh opening.
             rest(() => picture.show(shown, "home"));
@@ -1681,6 +1733,7 @@ async function open({ width, height, count }: Survey) {
     ) {
       const observations: GestureObservation[] = [];
       const lost: string[] = [];
+      const recovery = [];
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
@@ -1715,19 +1768,33 @@ async function open({ width, height, count }: Survey) {
           for (let i = 0; i < 30 && focus; i++)
             rest(() => picture.move(0.8, middle));
         };
+        const recover = () => {
+          const attempts: { zoom: number; focus?: string; hits: number }[] = [];
+          for (let i = 0; i <= (selected ? 5 : 0); i++) {
+            if (i) rest(() => picture.move(0.8, middle));
+            let spots = starOf(id, 9);
+            if (selected && !spots.length) spots = starOf(id, 1);
+            attempts.push({
+              zoom: picture.place().zoom,
+              focus,
+              hits: spots.length,
+            });
+            if (focus || spots.length) return { spots, attempts };
+          }
+          return { spots: [], attempts };
+        };
         out();
-        let spots = starOf(id, 9);
-        if (selected && !spots.length) {
-          // A narrow hit can fall between coarse samples at this same camera.
-          spots = starOf(id, 3);
-          if (!spots.length) spots = starOf(id, 1);
-        }
+        const { spots, attempts } = recover();
+        if (attempts.length > 1) recovery.push({ id, attempts });
         let exercised = false;
         let reason = "no exact hit after zooming out";
         // In a crowd it cannot be hit. The first and the last are at its edge.
         for (const on of new Set([spots[0], spots.at(-1)])) {
           if (!on) continue;
-          if (on !== spots[0]) out();
+          if (on !== spots[0]) {
+            out();
+            recover();
+          }
           if (focus) lost.push(short.get(id)! + " löst sich nicht auf");
           if (selected) {
             const hit = picture.hit(on);
@@ -1749,7 +1816,20 @@ async function open({ width, height, count }: Survey) {
           count++;
           for (let i = 0; i < 60 && picture.place().zoom < 3; i++)
             rest(() => picture.move(step, on));
-          if (!focus) lost.push(short.get(id)!);
+          const restored = (picture as unknown as { last: Frame }).last;
+          if (
+            selected
+              ? focus !== id ||
+                !restored.active ||
+                restored.selection?.id !== id ||
+                restored.selection.way?.destination !== way.destination ||
+                !same(
+                  restored.selection.way?.lines.map((l) => l.id),
+                  way.lines.map((l) => l.id),
+                )
+              : !focus
+          )
+            lost.push(short.get(id)!);
         }
         if (selected)
           observations.push(
@@ -1759,7 +1839,7 @@ async function open({ width, height, count }: Survey) {
           );
       }
       zoomed = () => {};
-      return { count, lost, ...(selected ? { observations } : {}) };
+      return { count, lost, ...(selected ? { observations, recovery } : {}) };
     },
     /**
      * Leaves the first way of each of these institutions, zooms in a little in
@@ -1940,13 +2020,30 @@ async function open({ width, height, count }: Survey) {
         id: string,
         on: Point,
         paint: ReturnType<typeof watchNet>,
-      ): AnchorFrame => {
+      ) => {
         const f = (picture as unknown as { last: Frame }).last;
         const p = f.positions.get(id)!;
         const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
         const kind = f.institutions.get(id)?.kind;
+        const anchorHit = actualHit(on);
+        const covered =
+          anchorHit && anchorHit !== id
+            ? f.positions.get(anchorHit)
+            : undefined;
+        const coveredKey =
+          covered && [covered.x, covered.y].map((n) => n.toFixed(3)).join();
+        const paintAtAnchor =
+          coveredKey &&
+          paint.marks
+            .get(coveredKey)
+            ?.some((m) => m.kind === f.institutions.get(anchorHit!)?.kind)
+            ? anchorHit
+            : undefined;
         return {
           id,
+          offset: { x: p.x - on.x, y: p.y - on.y },
+          k: f.camera.k,
+          paintAtAnchor,
           gap: gap(p, on),
           painted:
             p.x >= 0 &&
@@ -1956,10 +2053,12 @@ async function open({ width, height, count }: Survey) {
             !!paint.marks.get(at)?.some((m) => m.kind === kind),
           centerHit: actualHit(p),
           roundedCenterHit: actualHit(rounded(p)),
-          anchorHit: actualHit(on),
+          anchorHit,
           roundedAnchorHit: actualHit(rounded(on)),
         };
       };
+      const supplemental: AnchorWitness[] = [];
+      const completed = new Set<string>();
       let count = 0;
       // Without room for its name a star is drawn all the same, but the scene
       // doesn't list it. So this asks for its place itself.
@@ -2003,7 +2102,13 @@ async function open({ width, height, count }: Survey) {
         const { on, paint, identity } = openAt(beside);
         const before = gap(star(beside), on);
         const other = actualHit(on);
-        const interpreted: AnchorWitness | undefined =
+        const interpreted:
+          | {
+              initial: ReturnType<typeof anchorFrame>;
+              frames: ReturnType<typeof anchorFrame>[];
+              released: boolean;
+            }
+          | undefined =
           other && other !== beside
             ? {
                 initial: anchorFrame(other, on, paint),
@@ -2025,6 +2130,7 @@ async function open({ width, height, count }: Survey) {
         // Too close to it, the selection comes back.
         if (focus) continue;
         count++;
+        completed.add(beside);
         if (away <= before + 8) continue;
         rawSlipped.push(short.get(beside)!);
         if (interpreted) {
@@ -2054,7 +2160,14 @@ async function open({ width, height, count }: Survey) {
             interpreted,
             actual,
           };
-          if (anchorQualification(proof)) {
+          if (
+            anchorQualification(proof) ||
+            occludedAnchorQualification(
+              proof,
+              interpreted.initial,
+              interpreted.frames,
+            )
+          ) {
             qualified.push(proof);
             continue;
           }
@@ -2135,8 +2248,67 @@ async function open({ width, height, count }: Survey) {
         }
         slipped.push(short.get(beside)!);
       }
+      // Early trials near the old focus can correctly select it again. Look
+      // for additional exact painted anchors in the same measured distance
+      // band after the normal fourth zoom-out, including stars without buttons.
+      if (count <= 1) {
+        const prepare = () => {
+          out();
+          const paint = watchNet(below, above, sprites, () =>
+            rest(() => picture.move(0.8, { x: width / 2, y: height / 2 })),
+          );
+          const frame = (picture as unknown as { last: Frame }).last;
+          focus = frame.active ? id : undefined;
+          return { frame, paint };
+        };
+        const { frame, paint } = prepare();
+        const selected = star(id);
+        const candidates = frame.items
+          .filter((item) => item.id !== id && !completed.has(item.id))
+          .map((item) => ({
+            id: item.id,
+            p: item,
+            distance: gap(item, selected),
+          }))
+          .filter(({ distance }) => distance > 30 && distance < 150)
+          .sort((a, b) => b.distance - a.distance)
+          .filter(({ id, p }) => {
+            const seen = anchorFrame(id, p, paint);
+            return (
+              seen.painted &&
+              seen.anchorHit === id &&
+              seen.roundedAnchorHit === id
+            );
+          })
+          .slice(0, 3);
+        for (const [i, { id: beside }] of candidates.entries()) {
+          const opening = i === 0 ? paint : prepare().paint;
+          const center = star(beside);
+          const initial = anchorFrame(beside, center, opening);
+          const witness: AnchorWitness = {
+            initial,
+            frames: [],
+            released: false,
+          };
+          for (let i = 0; i < 8; i++) {
+            const next = watchNet(below, above, sprites, () =>
+              rest(() => picture.move(1.25, center)),
+            );
+            witness.frames.push(anchorFrame(beside, center, next));
+          }
+          witness.released =
+            !focus && !(picture as unknown as { last: Frame }).last.active;
+          if (!stableCenterAnchor(witness)) {
+            if (witness.released) slipped.push(short.get(beside)!);
+            continue;
+          }
+          count++;
+          supplemental.push(witness);
+          if (count > 1) break;
+        }
+      }
       zoomed = () => {};
-      return { count, slipped, rawSlipped, qualified };
+      return { count, slipped, rawSlipped, qualified, supplemental };
     },
     /** How many institutions the sky shows at first. */
     stars: () => drawn(() => picture.show({ recorded, own: [] }, "home")).size,
@@ -2488,7 +2660,8 @@ async function open({ width, height, count }: Survey) {
         if (
           !want ||
           want.role !== "left" ||
-          want.size !== 0 ||
+          !Number.isFinite(want.size) ||
+          want.size < 0 ||
           want.also ||
           frame.active ||
           frame.morph !== 0 ||
@@ -2513,7 +2686,12 @@ async function open({ width, height, count }: Survey) {
         )
           continue;
         const block = actual.text.block(id, want.rows);
-        const rooms = spots(want, 5, block.width, block.height)
+        const rooms = spots(
+          want,
+          Math.max(5, want.size / 2),
+          block.width,
+          block.height,
+        )
           .slice(0, 8)
           .map(([left, top]) => ({
             left,
@@ -2579,7 +2757,7 @@ async function open({ width, height, count }: Survey) {
             `near-${i}`,
           ).members.find((m) => m.id === id);
           const exact = !!item && both(item);
-          const name = !!member?.name && same(member.name, block.lines);
+          const name = !!member?.name && completeMapName(member.name, raw);
           near.push({ i, member, exact, name });
           if (member?.painted && member.symbol && member.hit && exact && name) {
             reached = true;

@@ -190,3 +190,32 @@ test("A compact route never substitutes some other destination", () => {
     undefined,
   );
 });
+
+test("Compact way centering leaves room for the endpoint name at the screen edge", () => {
+  const area = { width: 90, height: 260, down: true };
+  const stations = [
+    { id: "a", width: 45, height: 28, radius: 24 },
+    { id: "b", width: 70, height: 14, radius: 14 },
+    { id: "c", width: 70, height: 14, radius: 14 },
+    { id: "d", width: 51, height: 28, radius: 14 },
+  ];
+  const steps = [
+    { from: "a", to: "b" },
+    { from: "a", to: "c" },
+    { from: "b", to: "d" },
+    { from: "c", to: "d" },
+  ];
+  const layout = layoutCompactWay(stations, steps, area, {
+    focus: "a",
+    destination: "d",
+    pointRoom: 9,
+  });
+  assert.ok(layout);
+  const offset: number = area.width / 2 - layout.middle.x;
+  for (const { id, radius, width, height } of [stations[0], stations[3]]) {
+    const place = layout.places.get(id)!;
+    const label = nameBox(place, place.side, radius, width, height);
+    assert.ok(label.left + offset >= 2, id);
+    assert.ok(label.right + offset <= area.width - 2, id);
+  }
+});

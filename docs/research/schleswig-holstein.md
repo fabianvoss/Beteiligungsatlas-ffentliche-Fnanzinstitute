@@ -2,6 +2,8 @@
 
 Stand der Recherche: 24.12.2026. Ticket #87. Die Belege mit Seite und Auszug stehen in `data/schleswig-holstein-2025-12-31.json`.
 
+**Fortschreibung #26 (29.12.2026):** Alle vier direkten PH-Aktionäre und unmittelbare 100-%-Beteiligungen an PNB und PL durch Einzelabschlüsse belegt; siehe [Bundesabgleich](versicherer-lbs.md).
+
 ## Grundgesamtheit
 
 Elf Sparkassen: die DSGV-Rangliste 2025 führt elf mit Kürzel SGVSH, die Website des SGVSH nennt dieselben elf. Abgleich in `data/universe/sparkassen-schleswig-holstein-2025-12-31.json`.

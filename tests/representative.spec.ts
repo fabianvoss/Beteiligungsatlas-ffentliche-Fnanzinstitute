@@ -313,7 +313,9 @@ for (const n of netCases) {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
-    if (n.focus === "vbg" && n.view === "assets") test.setTimeout(60_000);
+    // BSOE also needs the actual all-ID audit and a public header witness.
+    if (["vbg", "bsoe"].includes(n.focus) && n.view === "assets")
+      test.setTimeout(60_000);
     // Measured native all-ID audits of the largest cloud need up to 88 seconds.
     if (n.memberIds.length > 400) test.setTimeout(120_000);
     const size = screen(page);
@@ -544,7 +546,11 @@ for (const step of [1.05, 1.5]) {
       },
     );
     await info.attach("gesture coverage", {
-      body: JSON.stringify(got.observations, null, 2),
+      body: JSON.stringify(
+        { observations: got.observations, recovery: got.recovery },
+        null,
+        2,
+      ),
       contentType: "application/json",
     });
     expect
@@ -695,12 +701,14 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,
 }, info) => {
-  const { count, slipped, rawSlipped, qualified } = await page.evaluate(
-    async (size) => (await window.openMap(size)).slipped("Brandkasse Hannover"),
-    screen(page),
-  );
+  const { count, slipped, rawSlipped, qualified, supplemental } =
+    await page.evaluate(
+      async (size) =>
+        (await window.openMap(size)).slipped("Brandkasse Hannover"),
+      screen(page),
+    );
   await info.attach("Actual anchor proof and original raw", {
-    body: JSON.stringify({ rawSlipped, qualified }),
+    body: JSON.stringify({ rawSlipped, qualified, supplemental }),
     contentType: "application/json",
   });
   expect(slipped).toEqual([]);

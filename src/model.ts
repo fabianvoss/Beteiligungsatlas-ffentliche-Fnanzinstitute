@@ -51,6 +51,7 @@ import bayern from "../data/bayern-2025-12-31.json" with { type: "json" };
 import bayernUniverse from "../data/universe/sparkassen-bayern-2025-12-31.json" with { type: "json" };
 import badenWuerttemberg from "../data/baden-wuerttemberg-2025-12-31.json" with { type: "json" };
 import badenWuerttembergUniverse from "../data/universe/sparkassen-baden-wuerttemberg-2025-12-31.json" with { type: "json" };
+import versichererLbs from "../data/versicherer-lbs-2025-12-31.json" with { type: "json" };
 const versions = loadAtlasVersions([
   {
     id: "nordlb-2025-12-31",
@@ -130,6 +131,7 @@ const versions = loadAtlasVersions([
       rheinlandPfalz,
       bayern,
       badenWuerttemberg,
+      versichererLbs,
       sitze,
     ),
   },
