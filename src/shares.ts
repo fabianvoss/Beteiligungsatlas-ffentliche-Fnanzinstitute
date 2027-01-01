@@ -457,11 +457,11 @@ export function capitalShares(
   ) {
     const remainder = classRemainder && classesOnPath(chain, 0, classRemainder);
     const steps = chain.map((r, i) => {
-      const classes =
-        r.classStake &&
-        (i + 1 === chain.length
-          ? r.classStake
-          : classesOnPath(chain, i + 1, r.classStake.components));
+      const allocation =
+        r.classStake && i + 1 < chain.length
+          ? classesOnPath(chain, i + 1, r.classStake.components)
+          : undefined;
+      const classes = i + 1 === chain.length ? r.classStake : allocation;
       const reason =
         (i === 0 && classRemainder && !remainder) ||
         (r.classStake && i + 1 < chain.length && !classes)
@@ -491,10 +491,7 @@ export function capitalShares(
             ...(share?.printed && { printed: share.printed }),
             weight: calculated(weight),
           })),
-          ...(i + 1 < chain.length &&
-            "evidence" in classes && {
-              classAllocationEvidence: classes.evidence,
-            }),
+          ...(allocation && { classAllocationEvidence: allocation.evidence }),
         }),
         reason: reason && { reason, connection: r.id },
       };

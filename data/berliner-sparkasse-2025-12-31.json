@@ -442,9 +442,7 @@
       },
       "classAllocations": [
         {
-          "onward": [
-            "dsgv-oek-dekabank"
-          ],
+          "onward": ["dsgv-oek-dekabank"],
           "shares": {
             "value": [
               {
