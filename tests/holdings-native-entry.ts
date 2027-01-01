@@ -84,13 +84,13 @@ Painter.prototype.paint = function (frame, step) {
   }
   return result;
 };
-function observed() {
+function observed(lineId?: string) {
   if (!last || !live) throw Error("no frame");
   const { frame, paint, dashes } = last;
   if ((live as unknown as { last: Frame }).last !== frame)
     throw Error("not final");
   const scene = sceneOf(frame),
-    own = frame.open.filter((o) => o.own),
+    own = frame.open.filter((o) => o.own && (!lineId || o.line.id === lineId)),
     members = [...new Set(own.flatMap((o) => [o.line.source, o.line.target]))];
   const evidence = observeNet(
     live,
@@ -107,7 +107,7 @@ function observed() {
   // possible full name+quote slot must be blocked by the edge or an actual
   // painted own detail. Names and figures must have independent observed
   // paint evidence; an empty or merely planned slot is not a blocker.
-  const room = own.flatMap(({ line }) => {
+  const room = (lineId ? [] : own).flatMap(({ line }) => {
     if (
       !frame.screen.narrow ||
       frame.selection?.way ||
@@ -233,8 +233,9 @@ function observed() {
       },
     ];
   });
+  const cloudSelection = lineId ? undefined : frame.selection;
   const cloud =
-    frame.selection?.clouds &&
+    cloudSelection?.clouds &&
     (() => {
       const ground = {
         left: 0,
@@ -274,7 +275,7 @@ function observed() {
           symbol,
           painted: painted.has(id),
         })),
-        lines: frame.selection.lines.map((l) => {
+        lines: cloudSelection.lines.map((l) => {
           const [from, to] = ends(l, frame);
           const matches = paint.strokes.filter(
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,

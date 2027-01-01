@@ -562,10 +562,13 @@ test.describe(() => {
     const own =
       "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
     const panel = page.getByRole("dialog");
+    const source = institutionId(atlas, "SGVHT");
+    const target = institutionId(atlas, "Helaba");
+    const lineId = `total ${source} ${target}`;
     await open(page, "Helaba");
     await show(page, "Vermögen");
     const opening = observed
-      ? await page.evaluate(() => window.holdingsObserved())
+      ? await page.evaluate((id) => window.holdingsObserved(id), lineId)
       : undefined;
     await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
     await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
@@ -583,11 +586,12 @@ test.describe(() => {
     const sgvht = link(page, "SGVHT", "Helaba");
     if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
     else {
-      const restored = await page.evaluate(() => window.holdingsObserved());
+      const restored = await page.evaluate(
+        (id) => window.holdingsObserved(id),
+        lineId,
+      );
       expect(restored.focus).toBe(opening.focus);
       expect(restored.camera).toEqual(opening.camera);
-      const source = institutionId(atlas, "SGVHT");
-      const target = institutionId(atlas, "Helaba");
       const line = restored.lines.find(
         (l) => l.source === source && l.target === target,
       );
