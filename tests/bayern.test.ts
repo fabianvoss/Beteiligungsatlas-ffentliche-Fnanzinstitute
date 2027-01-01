@@ -12,6 +12,18 @@ const link = (source: string, target: string) => {
   return atlas.relationship(r.id);
 };
 test("Die 55 bayerischen Sparkassen sind zum Stichtag eindeutig belegt", () => {
+  const weightedMembers = new Map([
+    ["kreissparkasse-traunstein-trostberg", 74],
+    ["sparkasse-ansbach", 253],
+    ["sparkasse-aschaffenburg-miltenberg", 299],
+    ["sparkasse-bamberg", 144],
+    ["sparkasse-forchheim", 48],
+    ["sparkasse-fuerstenfeldbruck", 148],
+    ["sparkasse-kulmbach-kronach", 144],
+    ["sparkasse-mittelfranken-sued", 300],
+    ["sparkasse-neu-ulm-illertissen", 171],
+    ["sparkasse-regensburg", 163],
+  ]);
   const result = loadSparkassenUniverse(atlas, universe, {
     association: "svb",
     region: "Bayern",
@@ -26,9 +38,21 @@ test("Die 55 bayerischen Sparkassen sind zum Stichtag eindeutig belegt", () => {
         atlas.relationship(holder.id).roles.some((r) => r.evidence.length),
         holder.id,
       );
-    assert.ok(link(id, "svb").kinds.includes("Mitgliedschaft"));
-    assert.equal(link(id, "svb").bp, null, id);
+    const membership = link(id, "svb");
+    const weighted = weightedMembers.get(id);
+    assert.ok(membership.kinds.includes("Mitgliedschaft"));
+    assert.equal(membership.bp, weighted ?? null, id);
+    if (weighted === undefined) assert.equal(membership.classStake, undefined, id);
+    else {
+      assert.deepEqual(membership.classStake?.components.map((row) => row.id), ["I", "II"], id);
+      assert.ok(membership.classShares?.every((row) =>
+        row.share.evidence.length > 0 && row.share.evidence.every((e) => e.asOf === atlas.asOf),
+      ), id);
+    }
   }
+  assert.ok(link("stadtsparkasse-muenchen", "svb").context.some(
+    (e) => e.asOf === "2026-06-30" && e.extract.includes("8,66 %"),
+  ));
   assert.ok(universe.entries.some((e) => e.id === "sparkasse-oberpfalz-nord"));
   assert.ok(
     universe.entries.some(
@@ -41,6 +65,56 @@ test("Die 55 bayerischen Sparkassen sind zum Stichtag eindeutig belegt", () => {
     ),
     false,
   );
+});
+test("Ansbachs Wege am SVB, zur VKB, zur DekaBank und zur Holding beachten die Kapitalklassen", () => {
+  const ansbach = "sparkasse-ansbach";
+  const membership = "sparkasse-ansbach-mitglied-svb";
+  const capital = (to: string) => atlas.capitalShare(ansbach, to);
+  const exactPath = (to: string, ids: string[]) => {
+    const match = capital(to).paths.find((path) =>
+      path.steps.length === ids.length && path.steps.every((step, index) => step.id === ids[index]),
+    );
+    assert.ok(match, ids.join(" → "));
+    return match;
+  };
+  assert.deepEqual(capital("svb").total.value, {
+    numerator: 2125360363197n,
+    denominator: 83849873671000n,
+  });
+  assert.deepEqual(exactPath("vkb", [membership, "svb-vkb"]).share.value, {
+    numerator: 14931n,
+    denominator: 5000000n,
+  });
+  assert.deepEqual(exactPath("vkb", ["sparkasse-ansbach-vbg", "vbg-vkb"]).share.value, {
+    numerator: 9441n,
+    denominator: 625000n,
+  });
+  assert.deepEqual(exactPath("dekabank", [membership, "svb-dsgv-oek", "dsgv-oek-dekabank"]).share.value, {
+    numerator: 26523n,
+    denominator: 20000000n,
+  });
+  assert.equal(exactPath("dekabank", [membership, "svb-deka-erwerbsgesellschaft", "deka-erwerbsgesellschaft-dekabank"]).share.state, "offen");
+  assert.equal(capital("dsgv-oek").total.state, "offen");
+  assert.equal(capital("sondervermoegen-berlin").known.state, "nicht erfasst");
+  assert.equal(capital("bayernlb-holding").total.state, "offen");
+  assert.equal(link("svb", "bayernlb-holding").bp, 1983);
+});
+
+test("Der unbekannte SVB-Klassenrest an der VKB wird getrennt gerechnet", () => {
+  const svb = atlas.assetsNet("svb");
+  assert.deepEqual(svb.unknownOwnerClasses?.map(({ name, share }) => [name, share.value]), [
+    ["Stammkapital I", { numerator: 82653n, denominator: 100000n }],
+    ["Stammkapital II", { numerator: 82509n, denominator: 100000n }],
+  ]);
+  const rest = atlas.assetsNet("vkb").stakes.find((s) => s.source === "svb" && s.target === "vkb");
+  assert.deepEqual(rest?.unknownHolders?.value, {
+    numerator: 58766283n,
+    denominator: 500000000n,
+  });
+  const holding = atlas.assetsNet("bayernlb-holding").stakes.find((s) => s.source === "svb" && s.target === "bayernlb-holding");
+  assert.equal(holding?.total.state, "offen");
+  assert.equal(holding?.unknownHolders, undefined);
+  assert.equal(holding?.openClassAllocation, true);
 });
 test("Gewinnschlüssel sind exakt und offene Anteile bleiben offen", () => {
   const shares = data.relationships.filter(
