@@ -26,6 +26,7 @@ function sortOf({ short, kind, type }: Institution): Sort {
     {
       Versicherer: "Versicherer",
       Gesellschaft: "Gesellschaften",
+      Bund: "Bund",
       Land: "Länder",
       Stiftung: "Stiftungen",
       "Unselbstständige Einheit": "Unselbstständige Einheiten",

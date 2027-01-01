@@ -77,6 +77,7 @@ const institution = z.strictObject({
     "Bank",
     "Versicherer",
     "Gesellschaft",
+    "Bund",
     "Land",
     "Verband",
     "Kommune",
