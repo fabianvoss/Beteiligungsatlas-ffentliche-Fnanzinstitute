@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import type { Plugin } from "esbuild";
 import type { atlas } from "../src/model.ts";
+import type { RepresentativeManifest } from "./representative-manifest.ts";
 
 /** #190 removes only the economic use of these unquoted memberships. */
 export const associationWayRisks = {
@@ -39,6 +41,28 @@ export const legacyAssociationRules: Plugin = {
     }));
   },
 };
+
+/** Use the sealed relationship identities, not the candidate's new OEV paths. */
+export function archivedOevWay(source: string) {
+  const archive: RepresentativeManifest = JSON.parse(
+    readFileSync(
+      new URL(
+        "../docs/research/qa-216/representative-ec99.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const route = archive.routes.find(
+    (r) =>
+      r.view === "assets" &&
+      r.focus === source &&
+      r.source === source &&
+      r.target === "oev-online-dienste",
+  );
+  if (!route) throw Error(`Missing archived OEV way from ${source}`);
+  return route;
+}
 
 export function originalWaySteps(
   model: typeof atlas,

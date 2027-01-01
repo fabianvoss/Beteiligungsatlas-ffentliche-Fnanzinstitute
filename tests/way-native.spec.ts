@@ -19,6 +19,7 @@ import {
 import type {} from "./way-native-observer.ts";
 import type { WayStep } from "../src/views.ts";
 import {
+  archivedOevWay,
   associationWayRisks,
   legacyAssociationRules,
   originalWaySteps,
@@ -143,73 +144,90 @@ test("Native ordinary Saarbrücken → BBS route remains full and readable (8/9)
   }
 });
 
-test("Native Germersheim → OEV complete iPhone opening (21/31), near identities and Back", async ({
-  page,
-}, info) => {
-  test.skip(
-    !phone(page),
-    "Historical 393px phone regression; two Desktop OEV cases remain in representative.spec.ts",
-  );
-  const source = "landkreis-germersheim",
-    destination = "oev-online-dienste",
-    stake = route(source, destination);
-  test.skip(
-    !stake && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
-    "Historical route absent from current published stock; full candidate coverage incomplete",
-  );
-  if (!stake) throw Error("Full-stock mandatory route missing");
-  const expected = expectedOf(stake);
-  expect(expected.ids).toHaveLength(21);
-  expect(expected.lines).toHaveLength(31);
-  test.setTimeout(90_000);
-  // The pinned iPhone 15 viewport is 393 × 659; 852 is its device screen.
-  // Keep the historical actual map frame (393 × 546), not a larger one.
-  const start = Date.now(),
-    opening = await actualOpen(page, source, destination, 659);
-  await info.attach("opening", {
-    body: JSON.stringify({ opening, elapsedMs: Date.now() - start }),
-    contentType: "application/json",
-  });
-  verifyIdentity(opening, source, destination, stake);
-  expect(opening.screen).toMatchObject({ width: 393, height: 546, foot: 103 });
-  expect(opening.errors).toEqual([]);
-  // An actual public tap, Back, leave the way, and reopen through the same quote.
-  const station = opening.observation.members.find(
-    (n) => n.id !== source && n.id !== destination && n.at,
-  )!;
-  const canvas = (await net(page).locator("canvas").first().boundingBox())!;
-  await page.touchscreen.tap(
-    canvas.x + station.at!.x,
-    canvas.y + station.at!.y,
-  );
-  await expect(wayResult(page)).toHaveCount(0);
-  await settled(page);
-  expect(await page.evaluate(() => window.nativeWayFocus())).toBe(station.id);
-  await back(page).click();
-  await expect(wayResult(page)).toBeVisible();
-  await settled(page);
-  const restored = await page.evaluate(() => window.nativeWaySnapshot());
-  expect(restored.geometry).toEqual(opening.geometry);
-  expect(restored.camera).toEqual(opening.camera);
-  expect(restored.observation).toEqual(opening.observation);
-  await back(page).click();
-  await expect(wayResult(page)).toHaveCount(0);
-  await settled(page);
-  await enter(
+for (const previous of atlas.associationEndpoints ? [true, false] : [true]) {
+  const size = previous ? "21/31" : "12/14";
+  test(`Native Germersheim → OEV complete iPhone opening (${size}), near identities and Back`, async ({
     page,
-    atlas.profile(source).short,
-    atlas.profile(destination).short,
-  );
-  const reopened = await page.evaluate(() => window.nativeWaySnapshot());
-  expect(reopened.geometry).toEqual(opening.geometry);
-  expect(reopened.camera).toEqual(opening.camera);
-  expect(reopened.observation).toEqual(opening.observation);
-  const near = await page.evaluate(() => window.nativeWayNear());
-  await info.attach("near", {
-    body: JSON.stringify({ near, elapsedMs: Date.now() - start }),
-    contentType: "application/json",
+  }, info) => {
+    test.skip(
+      !phone(page),
+      "Historical 393px phone regression; two Desktop OEV cases remain in representative.spec.ts",
+    );
+    const source = "landkreis-germersheim",
+      destination = "oev-online-dienste";
+    const legacy = previous && Boolean(atlas.associationEndpoints);
+    const stake = legacy
+      ? { steps: originalWaySteps(atlas, source, destination) }
+      : route(source, destination);
+    test.skip(
+      !stake?.steps.length && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
+      "Historical route absent from current published stock; full candidate coverage incomplete",
+    );
+    if (!stake?.steps.length) throw Error("Full-stock mandatory route missing");
+    const expected = expectedOf(stake);
+    expect(expected.ids).toHaveLength(previous ? 21 : 12);
+    expect(expected.lines).toHaveLength(previous ? 31 : 14);
+    if (previous) {
+      const archived = archivedOevWay(source);
+      expect(stake.steps.map(({ id, from, to }) => ({ id, from, to }))).toEqual(
+        archived.steps,
+      );
+      expect(expected.ids).toEqual([...archived.members].sort());
+    }
+    test.setTimeout(90_000);
+    // The pinned iPhone 15 viewport is 393 × 659; 852 is its device screen.
+    // Keep the historical actual map frame (393 × 546), not a larger one.
+    const start = Date.now(),
+      opening = await actualOpen(page, source, destination, 659, legacy);
+    await info.attach("opening", {
+      body: JSON.stringify({ opening, elapsedMs: Date.now() - start }),
+      contentType: "application/json",
+    });
+    verifyIdentity(opening, source, destination, stake);
+    expect(opening.screen).toMatchObject({
+      width: 393,
+      height: 546,
+      foot: 103,
+    });
+    expect(opening.errors).toEqual([]);
+    // An actual public tap, Back, leave the way, and reopen through the same quote.
+    const station = opening.observation.members.find(
+      (n) => n.id !== source && n.id !== destination && n.at,
+    )!;
+    const canvas = (await net(page).locator("canvas").first().boundingBox())!;
+    await page.touchscreen.tap(
+      canvas.x + station.at!.x,
+      canvas.y + station.at!.y,
+    );
+    await expect(wayResult(page)).toHaveCount(0);
+    await settled(page);
+    expect(await page.evaluate(() => window.nativeWayFocus())).toBe(station.id);
+    await back(page).click();
+    await expect(wayResult(page)).toBeVisible();
+    await settled(page);
+    const restored = await page.evaluate(() => window.nativeWaySnapshot());
+    expect(restored.geometry).toEqual(opening.geometry);
+    expect(restored.camera).toEqual(opening.camera);
+    expect(restored.observation).toEqual(opening.observation);
+    await back(page).click();
+    await expect(wayResult(page)).toHaveCount(0);
+    await settled(page);
+    await enter(
+      page,
+      atlas.profile(source).short,
+      atlas.profile(destination).short,
+    );
+    const reopened = await page.evaluate(() => window.nativeWaySnapshot());
+    expect(reopened.geometry).toEqual(opening.geometry);
+    expect(reopened.camera).toEqual(opening.camera);
+    expect(reopened.observation).toEqual(opening.observation);
+    const near = await page.evaluate(() => window.nativeWayNear());
+    await info.attach("near", {
+      body: JSON.stringify({ near, elapsedMs: Date.now() - start }),
+      contentType: "application/json",
+    });
+    expect(near.geometry).toEqual(opening.geometry);
+    expect(near.pendingMembers).toEqual([]);
+    expect(near.pendingLines).toEqual([]);
   });
-  expect(near.geometry).toEqual(opening.geometry);
-  expect(near.pendingMembers).toEqual([]);
-  expect(near.pendingLines).toEqual([]);
-});
+}

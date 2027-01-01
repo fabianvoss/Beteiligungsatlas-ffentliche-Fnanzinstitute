@@ -26,6 +26,7 @@ import {
 } from "./selected-name.ts";
 import { namedWayTitles } from "./named-way-risks.ts";
 import {
+  archivedOevWay,
   associationWayRisks,
   legacyAssociationRules,
   originalWaySteps,
@@ -149,31 +150,36 @@ for (const r of manifest.routes) {
     expect(resultFound.found).toEqual([]);
   });
 }
-// These two verified native Desktop geometry regressions are mandatory even
-// when another test already opens the same route. They are not a star waiver.
-for (const focus of physicalFocuses) {
-  const route = manifest.routes.find(
+function physicalOpening(
+  focus: (typeof physicalFocuses)[number],
+  previous = false,
+) {
+  const active = manifest.routes.find(
     (r) =>
       r.view === "assets" &&
       r.focus === focus &&
       r.source === focus &&
       r.target === physicalTarget,
   );
-  test(`Physische OEV-Öffnung: ${focus} → ${physicalTarget}`, async ({
-    page,
-  }, info) => {
+  const title = previous
+    ? "Physische OEV-Öffnung vor #190"
+    : "Physische OEV-Öffnung";
+  test(`${title}: ${focus} → ${physicalTarget}`, async ({ page }, info) => {
     test.skip(
       info.project.name !== "Desktop",
       "Confirmed native Desktop regression",
     );
     test.skip(
-      !route,
+      !active,
       "Mandatory physical route absent; full candidate coverage incomplete",
     );
-    if (!route) throw Error("Missing mandatory physical route");
+    if (!active) throw Error("Missing mandatory physical route");
+    const route = previous ? archivedOevWay(focus) : active;
     const audit =
       process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
-      namedWayTitles(info.project.name).includes(info.title);
+      namedWayTitles(info.project.name).includes(
+        `Physische OEV-Öffnung: ${focus} → ${physicalTarget}`,
+      );
     const measured = await page.evaluate(
       async ({ size, route, audit }) =>
         (await window.openMap(size)).physicalWay(
@@ -205,6 +211,15 @@ for (const focus of physicalFocuses) {
     expect(measured.members).toBe(route.members.length);
     expect(measured.lines).toBe(route.steps.length);
     expect(measured.errors).toEqual([]);
+  });
+}
+
+// Keep the physical Desktop regressions even when other tests open these ways.
+for (const focus of physicalFocuses) physicalOpening(focus);
+if (atlas.associationEndpoints) {
+  test.describe("Archivierte OEV-Geometrien", () => {
+    test.use({ preAssociationRules: true });
+    for (const focus of physicalFocuses) physicalOpening(focus, true);
   });
 }
 async function visibleFullHeader(
