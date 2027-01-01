@@ -19,6 +19,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Took 16 minutes on 2026-12-29.
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [Bildschirm, Himmel, Auswahl, Wege, Verlassen, Bewegung]
+        format: ['393×566', '1264×418']
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -30,4 +35,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm vergleich --all --base 472f1a75e4c2f7517891db4847cc8fe41931cd1d
+      - run: pnpm vergleich --all --base 472f1a75e4c2f7517891db4847cc8fe41931cd1d "$SCENARIO" "$FORMAT"
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+          FORMAT: ${{ matrix.format }}
