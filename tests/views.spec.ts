@@ -216,7 +216,12 @@ test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten
       };
       const got = await audit.evaluate(
         async ({ id, view, expected, size }) =>
-          (await window.openMap(size)).netReachability(id, view, expected),
+          (await window.openMap(size)).netReachability(
+            id,
+            view,
+            expected,
+            true,
+          ),
         {
           id,
           view,

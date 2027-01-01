@@ -721,7 +721,12 @@ async function open({ width, height, count }: Survey) {
       };
     },
     /** One risk net. Every detail is observed in an actual reachable picture. */
-    netReachability(id: string, view: View, expected: NetIdentity) {
+    netReachability(
+      id: string,
+      view: View,
+      expected: NetIdentity,
+      viaDirect = false,
+    ) {
       const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
       if (view !== "direct" && !sight)
         throw Error(`Missing selected net: ${view}/${id}`);
@@ -765,10 +770,35 @@ async function open({ width, height, count }: Survey) {
           ),
         );
       };
+      // The public view switch preserves the opening camera as the note
+      // starts covering bottom space. Reproduce the actual navigation when
+      // comparing a switched view against the independent paint witness:
+      // entering a calculated view directly at "home" shifts the net by half
+      // the note height, even though its size and identities are unchanged.
+      if (viaDirect && sight) {
+        const direct = recorded.filter((l) => touches(l, id));
+        rest(() =>
+          picture.show(
+            { recorded, focus: id, own: direct, calculated: false, foot: 0 },
+            "home",
+          ),
+        );
+        if (view === "assets") {
+          const influence = calculatedLines(
+            sightNets(id, [])!.influence.net,
+          ).filter((l) => touches(l, id));
+          rest(() =>
+            picture.show(
+              { recorded, focus: id, own: influence, calculated: true, foot },
+              "here",
+            ),
+          );
+        }
+      }
       take("opening", () =>
         picture.show(
           { recorded, focus: id, own, calculated: !!sight, foot },
-          "home",
+          viaDirect && sight ? "here" : "home",
         ),
       );
       const space = openingSpace(picture, scene, observations[0], own, members);
