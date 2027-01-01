@@ -1,7 +1,7 @@
 {
   "version": 2,
   "asOf": "2025-12-31",
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "scope": "NBank mit Träger und eigenen Beteiligungen",
   "gaps": "Bei der NBank sind Stimm- und Organrechte nicht erfasst.",
   "sources": [
@@ -309,7 +309,7 @@
         ]
       },
       "function": {
-        "value": "Gemeinsame Beschaffung und Beratung für Förderbanken; auch zur Dienstleistungssteuerung ausgelagerter Tätigkeiten",
+        "value": "Beschaffung von Dienstleistungen und Wirtschaftsgütern sowie Beratung für Förderbanken",
         "evidence": [
           {
             "source": "ifbhh-bericht-2025",
