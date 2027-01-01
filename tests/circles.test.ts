@@ -2,6 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
+import { legacyAtlas } from "./legacy-atlas.ts";
+import { add, greater, reduce, whole } from "../src/shares.ts";
 import { atlas } from "../src/model.ts";
 import type { NetView } from "../src/views.ts";
 import {
@@ -283,9 +285,10 @@ test("Ist unbekannt, wie viel eines Eigentümers in den Kreis zurückfließt, gi
   });
 });
 
-test("Helaba, Frankfurter Sparkasse und SGVHT: alle Eigentümer, zusammen genau 100 %", () => {
+test("Der Helaba-Kreis erhält die vollständige historische Summe und die belegte aktive Verteilung", async () => {
+  const legacy = await legacyAtlas();
   // 100 % × 15,54 % × 50 % = 7,77 % of the Helaba belong to itself.
-  const view = atlas.assetsNet("helaba");
+  const view = legacy.assetsNet("helaba");
   assert.deepEqual(owners(view, "helaba"), {
     he: 3261,
     th: 380,
@@ -306,6 +309,33 @@ test("Helaba, Frankfurter Sparkasse und SGVHT: alle Eigentümer, zusammen genau 
     fraction(0n, 1n),
   );
   assert.equal(sum.numerator, sum.denominator);
+  const active = atlas
+    .assetsNet("helaba")
+    .stakes.filter((s) => s.target === "helaba");
+  const known = active.map((s) => {
+    assert.equal(s.known.state, "berechnet");
+    return s.known;
+  });
+  // § 13 der Steinfurt-Satzung: 23 veröffentlichte Einzelquoten ergeben 99,9 %.
+  // KSK Steinfurt hält 3,42 % des SVWL (JA 2025, PDF-S. 54); dessen Kapital
+  // an der Helaba stammt aus dem Beteiligungsbericht Hessen, PDF-S. 129.
+  const denominator = 1000n * 10000n * 77395763968n * 9223n;
+  const deficit = 1n * 342n * 3177870069n * 10000n;
+  assert.deepEqual(
+    add(known.map((s) => s.value!)),
+    reduce(denominator - deficit, denominator),
+  );
+  assert.ok(
+    !greater(add(known.map((s) => s.min)), whole) &&
+      !greater(whole, add(known.map((s) => s.max))),
+  );
+  const sg = active.find((s) => s.source === "sgvht");
+  // 60,38 % unzugeordnet × 50 % / (1 − 7,77 %). Die Naspa hält 10,40 % am SGVHT.
+  assert.deepEqual(sg?.unknownHolders?.value, reduce(3019n, 9223n));
+  assert.deepEqual(
+    active.find((s) => s.source === "zv-nassau")?.known.value,
+    reduce(520n, 9223n),
+  );
   const share = atlas.capitalShare("he", "helaba");
   assert.equal(share.total.bp, 3261);
   assert.equal(share.direct.bp, 3007);
