@@ -370,7 +370,7 @@ test.describe(() => {
     if (!process.env.ATLAS_URL) await holdingsNativeUrl();
   });
 
-  test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
+  test("Auf einem niedrigen Handy öffnen sich die berechneten Ansichten und bleiben beim Vergrößern ausgewählt", async ({
     page,
     observeHoldings,
   }) => {
@@ -399,21 +399,8 @@ test.describe(() => {
       if (sight === "Einfluss")
         await expect(link(page, "SVN", "NORD/LB")).toHaveText("8,88 %");
       if (sight === "Vermögen" && opening?.cloud) {
-        // The dense cloud paints more complete, individually reachable lines
-        // than there are buttons at this opening. Prove the same opening and
-        // every complete quote and exact hit at its reachable position.
-        test.setTimeout(60_000);
+        // The full opening and near proof has its own test at this size.
         expect(opening.evidence.lines).toHaveLength(expected);
-        const nearDetails = await proveHoldingsCloud(
-          page,
-          id,
-          { count: labels.length, expected },
-          { viaDirect: true },
-        );
-        expect(nearDetails.get("total ni nordlb")?.quote).toBe("58,11 %");
-        expect(nearDetails.get("total svn nordlb")?.quote).toBe(
-          "3,03 % Halter nicht bekannt",
-        );
         cloud = true;
       } else await expect(lines, sight).toHaveCount(expected);
       if (opening)
@@ -519,6 +506,40 @@ test.describe(() => {
     } finally {
       await audit.close();
     }
+  });
+
+  test("Auf einem niedrigen Handy bleiben alle Anteile und Namen im dichten Vermögensnetz der NORD/LB erreichbar", async ({
+    page,
+    observeHoldings,
+  }) => {
+    test.skip(
+      !observesHoldings(page, observeHoldings),
+      "Needs local paint evidence",
+    );
+    test.setTimeout(60_000);
+    const id = institutionId(atlas, "NORD/LB");
+    await open(page, "NORD/LB");
+    await show(page, "Vermögen");
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    if (!opening.cloud) {
+      await expect(net(page).locator(".quote:not(.beyond)")).toHaveCount(
+        calculatedLineCount(atlas, id, "Vermögen"),
+      );
+      return;
+    }
+    const nearDetails = await proveHoldingsCloud(
+      page,
+      id,
+      {
+        count: await net(page).locator(".quote:not(.beyond)").count(),
+        expected: calculatedLineCount(atlas, id, "Vermögen"),
+      },
+      { viaDirect: true },
+    );
+    expect(nearDetails.get("total ni nordlb")?.quote).toBe("58,11 %");
+    expect(nearDetails.get("total svn nordlb")?.quote).toBe(
+      "3,03 % Halter nicht bekannt",
+    );
   });
 });
 

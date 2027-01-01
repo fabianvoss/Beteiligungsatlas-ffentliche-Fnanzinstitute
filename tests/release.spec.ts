@@ -727,6 +727,15 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
     });
   });
 
+async function dissolveAtStation(page: Page, at: Point) {
+  for (let i = 0; i < 6; i++) {
+    await zoom(page, "in", at);
+    await settled(page);
+    if (!(await wayResult(page).count())) break;
+  }
+  await isLeft(page);
+}
+
 test(separateStationTitle, async ({ page }, info) => {
   const [source, target] = associationWayRisks.dissolve.active.map(
     (id) => atlas.profile(id).short,
@@ -798,11 +807,10 @@ test(separateStationTitle, async ({ page }, info) => {
     }),
     contentType: "application/json",
   });
-  await steps(page, "in", 6, anchor!.at);
-  await isLeft(page);
+  await dissolveAtStation(page, anchor!.at);
 });
 
-test(archivedSaarTitle, async ({ page }) => {
+test(archivedSaarTitle, async ({ page }, info) => {
   const [source, target] = associationWayRisks.dissolve.original;
   const anchor = "SRV GmbH & Co. KG";
   const members = [
@@ -825,11 +833,23 @@ test(archivedSaarTitle, async ({ page }) => {
   );
   await expectWayMembers(page, members);
   await steps(page, "out", 4);
+  await expect(wayResult(page)).toBeVisible();
   const all = await places(page);
-  const place = all.get(anchor)!;
-  expect(gap(place, all.get(atlas.profile(source).short)!)).toBeGreaterThan(70);
-  await steps(page, "in", 6, place);
-  await isLeft(page);
+  const from = all.get(atlas.profile(source).short)!;
+  const id = institutionId(atlas, anchor);
+  const point = await page.evaluate((id) => window.releasePoint(id), id);
+  expect(point?.exact).toBe(id);
+  expect(point?.rounded).toBe(id);
+  expect(point?.tiles.some((tile) => (tile.diameter ?? 0) > 0)).toBe(true);
+  const place = { x: Math.round(point!.at.x), y: Math.round(point!.at.y) };
+  const distance = gap(place, from);
+  expect(distance).toBeGreaterThan(70);
+  expect(await gestureOnMap(page, place)).toBe(true);
+  await info.attach("archived separate station", {
+    body: JSON.stringify({ source, target, from, id, place, distance }),
+    contentType: "application/json",
+  });
+  await dissolveAtStation(page, place);
 });
 
 test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({

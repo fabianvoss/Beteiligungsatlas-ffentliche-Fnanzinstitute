@@ -24,7 +24,6 @@ const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const saarbruecken = {
   source: "Sparkasse Saarbrücken",
   target: "Deutsche Rück",
-  station: "Versicherungskammer Bayern",
   members: 9,
 };
 
@@ -187,28 +186,36 @@ test("Zurück führt zum unveränderten Netz", async ({ page }) => {
 test("Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", saarbruecken.source, saarbruecken.target);
+  const source = "Land Niedersachsen";
+  const destination = "Öffentliche Leben Oldenburg";
+  const station = "Brandkasse Hannover";
+  await openWay(page, "Vermögen", source, destination);
+  await expect(way(page)).toHaveAccessibleName(
+    `Weg von ${source} zu ${destination}`,
+  );
   await zoom(page, "in");
   const before = await places(page);
   // By keyboard, as on the map.
   const next = net(page).getByRole("button", {
-    name: saarbruecken.station,
+    name: station,
     exact: true,
   });
   await next.press("Enter");
   await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText(saarbruecken.station);
+  await expect(title(page)).toHaveText(station);
   await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
   // Another view of the next net does not lose the way.
   await show(page, "Unmittelbar");
   await back(page).click();
-  await expect(way(page)).toBeVisible();
-  await expect(title(page)).toHaveText(saarbruecken.source);
+  await expect(way(page)).toHaveAccessibleName(
+    `Weg von ${source} zu ${destination}`,
+  );
+  await expect(title(page)).toHaveText(source);
   await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
   still(before, await places(page));
   await back(page).click();
   await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText(saarbruecken.source);
+  await expect(title(page)).toHaveText(source);
 });
 
 test("Auch das Ende des Wegs zeigt sein Netz, statt den Weg noch einmal zu öffnen", async ({
@@ -234,7 +241,8 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wi
   await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
     0,
   );
-  await choose(page, "Helaba");
+  await choose(page, "MBG Sachsen");
+  await expect(title(page)).toHaveText("MBG Sachsen");
   await back(page).click();
   await expect(way(page)).toBeVisible();
   await settled(page);
