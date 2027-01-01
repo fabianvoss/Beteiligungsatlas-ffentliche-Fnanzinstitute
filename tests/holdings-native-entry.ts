@@ -6,7 +6,7 @@ import { sceneOf } from "../src/touch.ts";
 import { spots } from "../src/closeup.ts";
 import { figureText, rowsOf } from "../src/lines.ts";
 import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
-import { halfSymbol } from "../src/sizes.ts";
+import { halfSymbol, wayPointRoom } from "../src/sizes.ts";
 import { gap, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
 import {
@@ -103,6 +103,15 @@ function observed(lineId?: string) {
   const zone = document
     .querySelector(".viewport canvas")!
     .getBoundingClientRect();
+  // Own names leave room for painted neighboring stars as well as symbols.
+  const hitStars = new Set(
+    evidence.members
+      .filter(({ painted, hit, symbol }) => painted && hit && !symbol)
+      .map(({ id }) => id),
+  );
+  const protectedStars = scene.institutions.filter(
+    (p) => !p.symbol && hitStars.has(p.id),
+  );
   // Conservative room proof for a proven stake in a narrow, non-way net. Every
   // possible full name+quote slot must be blocked by the edge or an actual
   // painted own detail. Names and figures must have independent observed
@@ -216,6 +225,11 @@ function observed(lineId?: string) {
           ...protectedSymbols
             .filter((p) => overlaps(box, square(p, p.size / 2)))
             .map((p) => p.id),
+          ...protectedStars
+            .filter(
+              (p) => p.id !== id && overlaps(box, square(p, wayPointRoom)),
+            )
+            .map((p) => "star:" + p.id),
           ...protectedDetails
             .filter((p) => overlaps(box, p.box))
             .map((p) => p.id),

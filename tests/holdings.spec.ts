@@ -24,7 +24,7 @@ import { renderAtlas } from "./render.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
 import { exactComputedStroke, exactRecordedStroke } from "./holdings-stroke.ts";
 import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
-import { proveQuoteRoom } from "./holdings-quote-proof.ts";
+import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
 import type {} from "./holdings-native-entry.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -300,6 +300,43 @@ test("Belegte Anteile gehen durch den Zweckverband, unbekannte Anteile bleiben b
       await expect(figures).toHaveCount(assets(name).figures);
     else await assetsOpening(page, name);
   };
+  const savingsBank = "Sparkasse Osnabrück";
+  const verifyShare = async (from: string, to: string, share: string) => {
+    const control = figure(from, to);
+    if (
+      process.env.ATLAS_URL ||
+      ((await control.count()) && (await control.textContent()))
+    ) {
+      await expect(control).toHaveText(share);
+      return;
+    }
+
+    const source = institutionId(atlas, from);
+    const target = institutionId(atlas, to);
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    const line = opening.lines.find(
+      (line) => line.source === source && line.target === target,
+    );
+    if (!line || !opening.focus)
+      throw new Error(`Missing line from ${from} to ${to}`);
+    expect(line.label).toBe(share);
+    // The full figure can be painted beside the station without a DOM label.
+    const visible = opening.evidence.lines.find(
+      (witness) => witness.id === line.id,
+    );
+    const near =
+      visible?.quote === share
+        ? opening
+        : await proveQuoteRoom(page, opening, line, { expected: share });
+    await tapPaintedHolding(page, near, line.id);
+    const way = page.getByRole("region", {
+      name: `Weg von ${from} zu ${to}`,
+      exact: true,
+    });
+    await expect(way).toContainText(share);
+    // Continue the remaining checks at the regular opening zoom.
+    await choose(atlas.profile(opening.focus).short);
+  };
   await choose("Landkreis Osnabrück");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
@@ -310,16 +347,16 @@ test("Belegte Anteile gehen durch den Zweckverband, unbekannte Anteile bleiben b
   for (const [bank, share] of [
     ["SVN", "5,72 %"],
     ["NORD/LB", "0,51 %"],
-    ["Sparkasse Osnabrück", "50,00 %"],
+    [savingsBank, "50,00 %"],
     ["Kreissparkasse Bersenbrück", "100 %"],
     ["Kreissparkasse Melle", "100 %"],
   ])
-    await expect(figure("Landkreis Osnabrück", bank)).toHaveText(share);
-  await choose("Sparkasse Osnabrück");
+    await verifyShare("Landkreis Osnabrück", bank, share);
+  await choose(savingsBank);
   // Its two owners, the SVN and its researched holdings.
-  await verifyOpening("Sparkasse Osnabrück");
+  await verifyOpening(savingsBank);
   for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
-    await expect(figure(owner, "Sparkasse Osnabrück")).toHaveText("50,00 %");
+    await verifyShare(owner, savingsBank, "50,00 %");
   // The sole sponsoring association stays at 100%; its members' shares are open.
   await choose("Sparkasse Göttingen");
   await verifyOpening("Sparkasse Göttingen");
