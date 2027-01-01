@@ -539,6 +539,22 @@ test("Treuhand zählt vollständig und der Treugeber bleibt benannt", () => {
   assert.deepEqual(held.principals, ["sparkassenstuetzungsfonds"]);
 });
 
+test("Eine belegte Kapitalbeteiligung an einem Verband bleibt in beiden Richtungen offen", () => {
+  const source = "sgvsh";
+  const target = "dsgv-oek";
+  for (const focus of [source, target]) {
+    const net = atlas.influenceNet(focus);
+    const stake = net.stakes.find(
+      (row) => row.source === source && row.target === target,
+    );
+    assert.ok(stake, focus);
+    assert.equal(stake.kind, "Kapitalbeteiligung");
+    assert.equal(stake.known.bp, null);
+    assert.equal(stake.total.state, "offen");
+    assert.deepEqual(stake.steps.map((step) => step.id), ["sgvsh-dsgv-oek"]);
+  }
+});
+
 test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 100 %", () => {
   let checked = 0;
   for (const { id, short } of atlas.graph.institutions) {

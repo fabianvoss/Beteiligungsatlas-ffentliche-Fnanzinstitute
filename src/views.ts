@@ -696,6 +696,7 @@ export function netViews(core: ShareCore) {
       !row.unallocatedReport &&
       (!core.associationEndpoints ||
         profile(target).kind !== "Verband" ||
+        row.kind !== "Mitgliedschaft" ||
         row.share.state === "berechnet");
     // Owners: each direct share of the institution counts exactly once.
     const owned = new Map<
