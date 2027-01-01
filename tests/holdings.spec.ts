@@ -563,18 +563,16 @@ test("Ohne Glied zum Ausblenden kommen die mittelbaren Beteiligungen hinzu, niem
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   test.setTimeout(120_000);
   const { choose, toggle, figure, figures, lines, dash } = parts(page);
-  // Behind the Helaba stands the Frankfurter Bankgesellschaft Holding, so the
-  // Land Schleswig-Holstein is the owner with nothing to hide.
-  await choose("Land Schleswig-Holstein");
-  await expect(figures).toHaveCount(directFigures("Land Schleswig-Holstein"));
+  // Deutsche Rück remains visible while the indirect stake in DR Swiss appears.
+  const owner = "Norddt. Ges. für Vermögensanlagen";
+  await choose(owner);
+  await expect(figures).toHaveCount(directFigures(owner));
   await show(page, "Vermögen");
   await expect(page.locator(".holdings p")).toHaveText(hint);
-  const direct = "Bürgschaftsbank Schleswig-Holstein";
-  await expect(figure("Land Schleswig-Holstein", direct)).toHaveText("28,76 %");
-  expect(await dash("Land Schleswig-Holstein", direct)).toBe("solid");
-  const mbg = "MBG Schleswig-Holstein";
-  await expect(figure("Land Schleswig-Holstein", mbg)).toHaveText("27,91 %");
-  expect(await dash("Land Schleswig-Holstein", mbg)).toBe("dashed");
+  await expect(figure(owner, "Deutsche Rück")).toHaveText("20,00 %");
+  expect(await dash(owner, "Deutsche Rück")).toBe("solid");
+  await expect(figure(owner, "DR Swiss")).toHaveText("14,25 %");
+  expect(await dash(owner, "DR Swiss")).toBe("dashed");
   await choose("SVN");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
   await expect(toggle).toHaveAccessibleDescription(assets("SVN").description);
