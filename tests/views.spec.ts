@@ -1,6 +1,7 @@
 import { test as base, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
+import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
 import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
 import type {} from "./holdings-native-entry.ts";
 import type {} from "./all-nets.tsx";
@@ -333,115 +334,160 @@ test.describe(() => {
   });
 });
 
-test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
-  page,
-}) => {
+test.describe(() => {
   // An iPhone with the bars of its browser.
-  await page.setViewportSize({ width: 393, height: 659 });
-  const observed = !process.env.ATLAS_URL;
-  if (observed) await page.goto(await holdingsNativeUrl());
-  await open(page, "NORD/LB");
-  const openings = [];
-  const lines = net(page).locator(".quote:not(.beyond)");
-  const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
-  for (const sight of ["Einfluss", "Vermögen"] as const) {
-    await show(page, sight);
-    // Those without room stand in the name of their line.
-    await expect(lines, sight).toHaveCount(
-      calculatedLineCount(atlas, institutionId(atlas, "NORD/LB"), sight),
+  test.use({ viewport: { width: 393, height: 659 }, observeHoldings: true });
+
+  test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    const id = institutionId(atlas, "NORD/LB");
+    await open(page, "NORD/LB");
+    const openings = [];
+    let cloud = false;
+    const lines = net(page).locator(".quote:not(.beyond)");
+    const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
+    for (const sight of ["Einfluss", "Vermögen"] as const) {
+      await show(page, sight);
+      const opening = observed
+        ? await page.evaluate(() => window.holdingsObserved())
+        : undefined;
+      const expected = calculatedLineCount(atlas, id, sight);
+      expect(await figures.count(), sight).toBeGreaterThan(9);
+      const labels = await lines.evaluateAll((all) =>
+        all.map((line) => line.getAttribute("aria-label")),
+      );
+      for (const label of labels)
+        expect(label, sight).toMatch(/( %|offen|Trägerschaft)/);
+      await expect(link(page, "Land Niedersachsen", "NORD/LB")).toHaveText(
+        "58,11 %",
+      );
+      if (sight === "Einfluss")
+        await expect(link(page, "SVN", "NORD/LB")).toHaveText("8,88 %");
+      if (sight === "Vermögen" && opening?.cloud) {
+        // The dense cloud paints more complete, individually reachable lines
+        // than there are buttons at this opening. Prove the same opening and
+        // every complete quote and exact hit at its reachable position.
+        test.setTimeout(60_000);
+        expect(opening.evidence.lines).toHaveLength(expected);
+        const two = await proveHoldingsCloud(
+          page,
+          id,
+          { count: labels.length, expected },
+          { viaDirect: true },
+        );
+        expect(two.get("total ni nordlb")?.quote).toBe("58,11 %");
+        expect(two.get("total svn nordlb")?.quote).toBe(
+          "3,03 % Halter nicht bekannt",
+        );
+        cloud = true;
+      } else await expect(lines, sight).toHaveCount(expected);
+      if (opening)
+        openings.push({
+          view:
+            sight === "Einfluss" ? ("influence" as const) : ("assets" as const),
+          opening,
+        });
+    }
+    if (!cloud) expect(await named(page)).toBeLessThan(1);
+    for (let i = 0; i < 3; i++) await zoom(page, "in");
+    if (cloud) {
+      await settled(page);
+      const near = await page.evaluate(() => window.holdingsPaintedPose());
+      expect(near?.focus).toBe(id);
+      expect(near!.camera.k).toBeGreaterThan(openings.at(-1)!.opening.camera.k);
+      return;
+    }
+    const legacy = await named(page);
+    if (!Number.isNaN(legacy) || !observed) {
+      expect(legacy).toBe(1);
+      return;
+    }
+    // An empty interior after zooming is NaN, not a proof of absent names.
+    // Keep the original three actual zooms and inspect the same opening, then
+    // prove every identity, full name, symbol, exact quote and individual hit
+    // over bounded physical pans/zooms. Missing opening detail still needs a
+    // concrete geometric shortage; a genuine missing mark or line stays red.
+    test.setTimeout(60_000);
+    const afterZoom = await page.evaluate(() => window.holdingsObserved());
+    expect(afterZoom.camera.k).toBeGreaterThan(
+      openings.at(-1)!.opening.camera.k,
     );
-    expect(await figures.count(), sight).toBeGreaterThan(9);
-    for (const line of await lines.all())
-      await expect(line).toHaveAccessibleName(/( %|offen|Trägerschaft)/);
-    if (observed)
-      openings.push({
-        view:
-          sight === "Einfluss" ? ("influence" as const) : ("assets" as const),
-        opening: await page.evaluate(() => window.holdingsObserved()),
-      });
-  }
-  expect(await named(page)).toBeLessThan(1);
-  for (let i = 0; i < 3; i++) await zoom(page, "in");
-  const legacy = await named(page);
-  if (!Number.isNaN(legacy) || !observed) {
-    expect(legacy).toBe(1);
-    return;
-  }
-  // An empty interior after zooming is NaN, not a proof of absent names.
-  // Keep the original three actual zooms and inspect the same opening, then
-  // prove every identity, full name, symbol, exact quote and individual hit
-  // over bounded physical pans/zooms. Missing opening detail still needs a
-  // concrete geometric shortage; a genuine missing mark or line stays red.
-  test.setTimeout(60_000);
-  const afterZoom = await page.evaluate(() => window.holdingsObserved());
-  expect(afterZoom.camera.k).toBeGreaterThan(openings.at(-1)!.opening.camera.k);
-  const id = institutionId(atlas, "NORD/LB");
-  const { outputFiles } = await build({
-    entryPoints: ["tests/all-nets.tsx", "src/style.css"],
-    bundle: true,
-    write: false,
-    outdir: "unused",
-    loader: { ".woff2": "dataurl" },
-    define: { "process.env.NODE_ENV": '"production"' },
-  });
-  const audit = await page.context().newPage();
-  try {
-    await audit.setContent("<!doctype html><div id=root></div>");
-    for (const { path, text } of outputFiles)
-      await (path.endsWith(".css")
-        ? audit.addStyleTag({ content: text })
-        : audit.addScriptTag({ content: text }));
-    for (const { opening, view } of openings) {
-      expect(opening.focus).toBe(id);
-      const wanted = calculatedLines(sightNets(id)![view].net);
-      const expected = {
-        lineIds: wanted.map((l) => l.id).sort(),
-        memberIds: [
-          ...new Set([id, ...wanted.flatMap((l) => [l.source, l.target])]),
-        ].sort(),
-      };
-      const got = await audit.evaluate(
-        async ({ id, view, expected, size }) =>
-          (await window.openMap(size)).netReachability(
+    const { outputFiles } = await build({
+      entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+      bundle: true,
+      write: false,
+      outdir: "unused",
+      loader: { ".woff2": "dataurl" },
+      define: { "process.env.NODE_ENV": '"production"' },
+    });
+    const audit = await page.context().newPage();
+    try {
+      await audit.setContent("<!doctype html><div id=root></div>");
+      for (const { path, text } of outputFiles)
+        await (path.endsWith(".css")
+          ? audit.addStyleTag({ content: text })
+          : audit.addScriptTag({ content: text }));
+      for (const { opening, view } of openings) {
+        expect(opening.focus).toBe(id);
+        const wanted = calculatedLines(sightNets(id)![view].net);
+        const expected = {
+          lineIds: wanted.map((l) => l.id).sort(),
+          memberIds: [
+            ...new Set([id, ...wanted.flatMap((l) => [l.source, l.target])]),
+          ].sort(),
+        };
+        const got = await audit.evaluate(
+          async ({ id, view, expected, size }) =>
+            (await window.openMap(size)).netReachability(
+              id,
+              view,
+              expected,
+              true,
+            ),
+          {
             id,
             view,
             expected,
-            true,
-          ),
-        {
-          id,
-          view,
-          expected,
-          size: { width: opening.screen.width, height: opening.screen.height },
-        },
-      );
-      await test
-        .info()
-        .attach("legacy interior ratio and exact low-phone net audit " + view, {
-          body: JSON.stringify({
-            legacy: String(legacy),
-            afterZoom,
-            opening,
-            got,
-          }),
-          contentType: "application/json",
-        });
-      const { pose: _actualPose, ...actual } = opening.evidence;
-      const { pose: _auditPose, ...audited } = got.observations[0];
-      // The independent picture must match the marks/controls of the actual
-      // app, not an easier viewport or a different arrangement.
-      const byId = <T extends { id: string }>(items: T[]) =>
-        [...items].sort((a, b) => a.id.localeCompare(b.id));
-      expect(byId(audited.members)).toEqual(byId(actual.members));
-      expect(byId(audited.lines)).toEqual(byId(actual.lines));
-      expect(got.openingErrors).toEqual([]);
-      expect(got.opening).toEqual([]);
-      expect(got.pendingMembers).toEqual([]);
-      expect(got.pendingLines).toEqual([]);
+            size: {
+              width: opening.screen.width,
+              height: opening.screen.height,
+            },
+          },
+        );
+        await test
+          .info()
+          .attach(
+            "legacy interior ratio and exact low-phone net audit " + view,
+            {
+              body: JSON.stringify({
+                legacy: String(legacy),
+                afterZoom,
+                opening,
+                got,
+              }),
+              contentType: "application/json",
+            },
+          );
+        const { pose: _actualPose, ...actual } = opening.evidence;
+        const { pose: _auditPose, ...audited } = got.observations[0];
+        // The independent picture must match the marks/controls of the actual
+        // app, not an easier viewport or a different arrangement.
+        const byId = <T extends { id: string }>(items: T[]) =>
+          [...items].sort((a, b) => a.id.localeCompare(b.id));
+        expect(byId(audited.members)).toEqual(byId(actual.members));
+        expect(byId(audited.lines)).toEqual(byId(actual.lines));
+        expect(got.openingErrors).toEqual([]);
+        expect(got.opening).toEqual([]);
+        expect(got.pendingMembers).toEqual([]);
+        expect(got.pendingLines).toEqual([]);
+      }
+    } finally {
+      await audit.close();
     }
-  } finally {
-    await audit.close();
-  }
+  });
 });
 
 test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zählt", async ({

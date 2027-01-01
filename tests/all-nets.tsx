@@ -134,6 +134,28 @@ async function open({ width, height, count }: Survey) {
   });
   const short = new Map(full.institutions.map((n) => [n.id, n.short]));
 
+  /** Match the camera of the app when it switches from its immediate view. */
+  function beforeCalculatedView(id: string, view: View, foot: number) {
+    const direct = recorded.filter((l) => touches(l, id));
+    rest(() =>
+      picture.show(
+        { recorded, focus: id, own: direct, calculated: false, foot: 0 },
+        "home",
+      ),
+    );
+    if (view === "assets") {
+      const influence = calculatedLines(sightNets(id)!.influence.net).filter(
+        (l) => touches(l, id),
+      );
+      rest(() =>
+        picture.show(
+          { recorded, focus: id, own: influence, calculated: true, foot },
+          "here",
+        ),
+      );
+    }
+  }
+
   /** Where stars and symbols are drawn in the picture after this. */
   function drawn(act: () => void) {
     const found = new Map<string, Point>();
@@ -452,7 +474,12 @@ async function open({ width, height, count }: Survey) {
       return found;
     },
     /** A star cloud advertises details individually, not every control at opening. */
-    cloudNetReachability(id: string, view: View, expected: NetIdentity) {
+    cloudNetReachability(
+      id: string,
+      view: View,
+      expected: NetIdentity,
+      viaDirect = false,
+    ) {
       const sight = view === "direct" ? undefined : sightNets(id)?.[view];
       if (view !== "direct" && !sight) return undefined;
       const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
@@ -469,8 +496,9 @@ async function open({ width, height, count }: Survey) {
         foot: sight && width <= 760 ? 28 : 0,
       };
       const frame = () => (picture as unknown as { last: Frame }).last;
+      if (viaDirect && sight) beforeCalculatedView(id, view, shown.foot);
       let paint = watchNet(below, above, sprites, () =>
-        rest(() => picture.show(shown, "home")),
+        rest(() => picture.show(shown, viaDirect && sight ? "here" : "home")),
       );
       const first = frame();
       if (!first.selection?.clouds) return undefined;
@@ -777,26 +805,7 @@ async function open({ width, height, count }: Survey) {
       // comparing a switched view against the independent paint witness:
       // entering a calculated view directly at "home" shifts the net by half
       // the note height, even though its size and identities are unchanged.
-      if (viaDirect && sight) {
-        const direct = recorded.filter((l) => touches(l, id));
-        rest(() =>
-          picture.show(
-            { recorded, focus: id, own: direct, calculated: false, foot: 0 },
-            "home",
-          ),
-        );
-        if (view === "assets") {
-          const influence = calculatedLines(
-            sightNets(id)!.influence.net,
-          ).filter((l) => touches(l, id));
-          rest(() =>
-            picture.show(
-              { recorded, focus: id, own: influence, calculated: true, foot },
-              "here",
-            ),
-          );
-        }
-      }
+      if (viaDirect && sight) beforeCalculatedView(id, view, foot);
       take("opening", () =>
         picture.show(
           { recorded, focus: id, own, calculated: !!sight, foot },
