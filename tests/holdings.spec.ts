@@ -403,7 +403,6 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures } = parts(page);
-  await expect(page.locator(".legend")).toContainText("Stiftung");
   await choose("Weser-Elbe Sparkasse");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
@@ -471,7 +470,6 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, panel } = parts(page);
-  await expect(page.locator(".legend")).toContainText("Versicherer");
   await choose("Brandkasse Hannover");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(

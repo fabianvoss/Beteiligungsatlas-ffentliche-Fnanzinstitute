@@ -9,6 +9,8 @@ import {
   X,
 } from "lucide-react";
 import { createRoot } from "react-dom/client";
+import { counts, highlight, type Group } from "./highlight.ts";
+import { InstitutionFilter } from "./institution-filter.tsx";
 import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
@@ -20,7 +22,8 @@ import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
-const { graph } = atlas;
+const { graph, landsOf } = atlas;
+const filterTotals = counts(graph, landsOf);
 function Header({
   select,
   openResult,
@@ -172,6 +175,13 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
+  const [filterGroups, setFilterGroups] = useState<ReadonlySet<Group>>(
+    new Set(),
+  );
+  const filter = useMemo(
+    () => highlight(graph, landsOf, { groups: filterGroups }),
+    [filterGroups],
+  );
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
@@ -309,8 +319,15 @@ function App() {
                 }}
               />
             )}
+            <InstitutionFilter
+              totals={filterTotals}
+              selected={filterGroups}
+              paused={!!(focus || way)}
+              onChange={setFilterGroups}
+            />
             <Network
               full={graph}
+              highlight={filter}
               navigation={navigation}
               holdings={shown?.net}
               way={wayLine}

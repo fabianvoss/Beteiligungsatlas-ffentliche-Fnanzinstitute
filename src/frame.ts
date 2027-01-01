@@ -10,10 +10,23 @@ export type { Selection };
 
 export type Camera = Point & { k: number };
 
+/** The visual result of a filter. The map only knows institution IDs. */
+export type Highlight = {
+  chosen: ReadonlySet<string>;
+  near: ReadonlySet<string>;
+};
+export type HighlightRank = "chosen" | "near" | "faded";
+
+export const highlightedLine = (
+  { source, target }: Line,
+  highlight: Highlight,
+) => highlight.chosen.has(source) || highlight.chosen.has(target);
+
 /** What the picture shows. */
 export type Shown = {
   /** All recorded lines. */
   recorded: Line[];
+  highlight?: Highlight;
   focus?: string;
   /** The lines between the focus and its neighbors in the view shown. */
   own: Line[];
@@ -58,6 +71,7 @@ export type Item = Point & {
   id: string;
   alpha: number;
   rank: number;
+  highlight?: HighlightRank;
   /** How much of the net around it is told, when it is not a neighbor. */
   clear: number;
   /** The diameter of its symbol, 0 for a mere star. */
@@ -75,6 +89,8 @@ export type Frame = Readonly<{
   /** All institutions of the map, by id. */
   institutions: ReadonlyMap<string, Institution>;
   shown: Readonly<Shown>;
+  /** Only while no selection or way takes precedence. */
+  highlight?: Highlight;
   /** Lines between the same two run side by side, so far beside the middle. */
   lanes: ReadonlyMap<Line, number>;
 

@@ -1,0 +1,198 @@
+.institution-filter-button,
+.institution-filter-panel {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  background: #0c0d15f5;
+  border: 1px solid #ffffff2e;
+  color: #d9dbe8;
+}
+
+.institution-filter-button {
+  bottom: 8px;
+  display: flex;
+  border-radius: 24px;
+  max-width: calc(100% - 130px);
+}
+
+.institution-filter-button[data-active="true"] {
+  border-color: #ffffffa6;
+}
+
+.institution-filter-button button,
+.institution-filter-panel button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.institution-filter-button button {
+  border-radius: 22px;
+}
+
+.institution-filter-button button:first-child {
+  padding: 0 15px;
+  justify-content: flex-start;
+}
+
+.institution-filter-button[data-active="true"] button:first-child {
+  padding-right: 4px;
+}
+
+.institution-filter-button svg {
+  flex: none;
+}
+
+.institution-filter-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.institution-filter-panel {
+  top: 67px;
+  width: 246px;
+  border-radius: 16px;
+  padding: 8px;
+  max-height: calc(100% - 70px);
+  overflow: auto;
+}
+
+.institution-filter-heading {
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.institution-filter-heading span {
+  flex: 1;
+  font-weight: 500;
+}
+
+.institution-filter-heading button {
+  border-radius: 22px;
+  padding-inline: 8px;
+  font-size: 13px;
+}
+
+.institution-filter-groups {
+  display: grid;
+  gap: 4px;
+}
+
+.institution-filter-groups button {
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  padding: 0 10px 0 7px;
+  line-height: 1.15;
+}
+
+.institution-filter-groups small {
+  margin-left: auto;
+  color: #adb1c4;
+  font-size: 12px;
+}
+
+.institution-filter-groups button[aria-pressed="true"] {
+  background: #ffffff1f;
+  border-color: #ffffffa6;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .institution-filter-button button:hover,
+  .institution-filter-heading button:hover,
+  .institution-filter-groups button:hover {
+    background: #ffffff14;
+  }
+  .institution-filter-groups button[aria-pressed="true"]:hover {
+    background: #ffffff29;
+  }
+}
+
+.institution-filter-symbol {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: #0c1020;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.institution-filter-check {
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  background: #fff;
+  color: #0b0e1c;
+  border-radius: 50%;
+  padding: 2px;
+  stroke-width: 4;
+}
+
+.institution-filter-button[hidden],
+.institution-filter-panel[hidden] {
+  display: none;
+}
+
+.institution-filter-status {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  /* The note about the calculated view ends 46px above this edge. */
+  .institution-filter-button {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .map main {
+    --filter-sheet: calc(157px + env(safe-area-inset-bottom));
+  }
+  .institution-filter-button {
+    left: 12px;
+    bottom: calc(var(--below) + 12px);
+    max-width: calc(100% - 80px);
+  }
+  .institution-filter-panel {
+    inset: auto 0 var(--below);
+    width: auto;
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  .institution-filter-groups {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1.24fr);
+  }
+  .institution-filter-groups button {
+    display: grid;
+    grid-template: auto auto / 28px 1fr;
+    align-content: center;
+    column-gap: 5px;
+    row-gap: 0;
+    padding: 0 2px 0 4px;
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+  .institution-filter-symbol {
+    grid-row: span 2;
+  }
+  .institution-filter-groups small {
+    margin: 0;
+    font-size: 11.5px;
+  }
+  .map main:has(.institution-filter-panel:not([hidden])) .zoom.moved {
+    bottom: calc(var(--below) + var(--filter-sheet) + 10px);
+  }
+}

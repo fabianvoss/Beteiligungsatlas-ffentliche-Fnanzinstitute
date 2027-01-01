@@ -20,7 +20,7 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 
 - Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
 - Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Unter dem Netz stehen Legende, Datenstand und Zoom in einer Leiste, der Datenstand auch mit Auswahl.
+- Unten links öffnet der Filter eine schmale Spalte mit Zeichen, Farben und Anzahl je Institutionenart. Datenstand und Zoom stehen rechts unter dem Netz.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
 
 ### Auf dem Handy
@@ -28,12 +28,16 @@ Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
 - Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Alle Schalter sind Symbole ohne Beschriftung. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
+- Die Schalter im Kopf und in der Auswahlzeile zeigen Symbole. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
 - Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
-- Die Legende steht in der Hilfe unter „Farben und Zeichen“.
+- Der Filter öffnet ein flaches Feld am unteren Rand. Die Hilfe erklärt die Farben und einzelnen Zeichen.
 - Der Hinweis auf den historischen Datenstand hat eine eigene Zeile unter dem Netz.
 - Das Suchfeld hat 16 px Schrift, weil ein iPhone sonst beim Antippen in die Seite zoomt.
+
+## Filter
+
+Eine Wahl hebt alle Institutionen der gewählten Arten hervor. Direkt verbundene Institutionen bleiben zurückhaltend sichtbar, die übrigen verblassen an ihrem Platz. Sie bleiben antippbar und über die Suche erreichbar. Bei einer ausgewählten Institution oder einem geöffneten Weg ruht der Filter. In der Gesamtansicht gilt die Wahl wieder. „Alles aufheben“ ist am Filterknopf und im offenen Feld verfügbar.
 
 ## Anordnung
 
@@ -116,7 +120,7 @@ Der Hinweis zur berechneten Ansicht nennt ausgeblendete Institutionen („Ohne B
 - **Eigentümer und Beteiligungen.** Beide stehen gemeinsam um die Auswahl. Im aktuellen Datenstand wird der belegte Teil einer Verbandsbeteiligung in „Vermögen“ über den Verband weitergerechnet. Der Rest für unbekannte Halter bleibt beim Verband. „Unmittelbar“ zeigt die erfassten Mitgliedschaften. „Besondere Quoten“ zeigt gesonderte rechtliche oder gemeldete Gesamtquoten und ihre Nachweise. [ADR-0013](adr/0013-regionalverbaende-durchrechnen.md)
 - **Träger ohne Anteil** bleiben mit „offen“ stehen. Mitgliedschaften ohne Anteil und Komplementärstellungen ohne Anteil erscheinen nicht. Unselbstständige Einheiten wie die Berliner Sparkasse stehen ohne „offen“, weil an ihnen keine Anteile bestehen können.
 - **Treuhand.** Der Anteil steht beim Treugeber, auch wenn dieser ein Sammelknoten ist wie der Sparkassenstützungsfonds. Hat ein Treuhänder mehrere einzeln erfasste Treugeber, bleibt der Anteil bei ihm. An der Zahl steht kein Vermerk, die Linie behält Farbe und Strichart der Treuhand. Weg, Rechenweg und der zugängliche Name der Linie nennen den Treuhänder.
-- **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Legende erklärt das, am Handy die Hilfe.
+- **Linien.** Deutlich sind nur die Linien zur gewählten Institution. Durchgezogen ist ein unmittelbarer Anteil, gestrichelt einer, der ganz oder teilweise über Zwischenstufen läuft, gepunktet eine zum Stichtag nicht belegte Beteiligung. Die Hilfe erklärt die Linienarten.
 - **Zahlen.** Zusätze sind „mindestens“ und „inkl. zugerechneter“. Ohne belegten Teil steht dort „offen“.
 - **Vollständiger Bestand.** Die berechneten Ansichten verwenden alle für die Beteiligungsrechnung maßgeblichen Beziehungen des Bestands. Die Art einer Beziehung bleibt an ihrer Farbe und im Nachweis erkennbar.
 

@@ -73,6 +73,8 @@ export type Want = Readonly<
     size: number;
     /** Whether it wants a name at all. */
     name: boolean;
+    /** In a filtered sky, chosen institutions ask before their neighbors. */
+    priority?: 1 | 2;
     /** What stands under its name. */
     rows: readonly Row[];
     /** Where its name may stand, as one of the `spots`, the best first. */
@@ -444,10 +446,11 @@ function inSky(all: readonly Want[], board: Board): Given {
   const { ground, measure } = board;
   // Most are mere stars, without a name and in nobody's way.
   const wants = all.filter(
-    ({ size, also, degree, role }) =>
+    ({ size, also, degree, role, priority }) =>
       Math.max(size, also?.size ?? 0) > symbolFrom ||
       degree >= starNamed ||
-      role === "left",
+      role === "left" ||
+      priority === 2,
   );
   /** How large the symbols are by now, here and a step closer. */
   const sizes = new Map(
@@ -531,34 +534,46 @@ function inSky(all: readonly Want[], board: Board): Given {
     if (!isSymbol(want)) board.take([square(want, star)]);
     return true;
   };
-  // What was just the selection keeps its name, whatever is promised there.
-  const last = wants.filter(({ role }) => role === "left");
-  const free: Want[] = [];
-  for (const want of new Set([...last, ...wants])) {
-    const { promised } = want;
-    const order = promised === undefined ? [] : [promised];
-    if (want.role === "left") order.push(...board.order(want, keeps));
-    if (order.length && place(want, order)) settled.add(want);
-    else free.push(want);
-  }
-  // Of the rest, those come first that lost what was promised, to the edge or to
-  // the last selection.
-  const hubs = new Set(
-    free.filter((want) => want.degree >= hubDegree && isSymbol(want)),
-  );
-  for (const want of new Set([...hubs, ...free])) {
-    settled.add(want);
-    if (!want.name) continue;
-    const symbol = isSymbol(want);
-    if (!symbol) {
-      if (board.spare <= 0 || want.degree < starNamed) continue;
-      if (board.hides(want)) continue;
+  const giveNames = (group: readonly Want[]) => {
+    // What was just the selection keeps its name, whatever is promised there.
+    const last = group.filter(({ role }) => role === "left");
+    const free: Want[] = [];
+    for (const want of new Set([...last, ...group])) {
+      const { promised } = want;
+      const order = promised === undefined ? [] : [promised];
+      if (want.role === "left") order.push(...board.order(want, keeps));
+      if (order.length && place(want, order)) settled.add(want);
+      else free.push(want);
     }
-    if (place(want)) {
-      if (!symbol) board.spare--;
-    } else if (hubs.has(want) && !board.trade(want, free, place))
-      // The plan leaves a star where there is no room for its name.
-      if (ground.growing) shrink(want, [symbolFrom, Infinity]);
+    // Of the rest, those come first that lost what was promised, to the edge or to
+    // the last selection.
+    const hubs = new Set(
+      free.filter((want) => want.degree >= hubDegree && isSymbol(want)),
+    );
+    for (const want of new Set([...hubs, ...free])) {
+      settled.add(want);
+      if (!want.name) continue;
+      const symbol = isSymbol(want);
+      if (!symbol) {
+        if (
+          board.spare <= 0 ||
+          (want.priority !== 2 && want.degree < starNamed)
+        )
+          continue;
+        if (board.hides(want)) continue;
+      }
+      if (place(want)) {
+        if (!symbol) board.spare--;
+      } else if (hubs.has(want) && !board.trade(want, free, place))
+        // The plan leaves a star where there is no room for its name.
+        if (ground.growing) shrink(want, [symbolFrom, Infinity]);
+    }
+  };
+  if (wants.some(({ priority }) => priority !== undefined)) {
+    giveNames(wants.filter(({ priority }) => priority === 2));
+    giveNames(wants.filter(({ priority }) => priority === 1));
+  } else {
+    giveNames(wants);
   }
   const shrunk = new Map<string, number[]>();
   for (const [want, [size, closer]] of sizes) {
