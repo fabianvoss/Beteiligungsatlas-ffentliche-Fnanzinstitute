@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "scope": "LBBW und ihre satzungsmäßigen Träger, Landesbeteiligungen BW, BW-Bank, Berlin Hyp und Sparkasse Leipzig; gemeinsame Beteiligungen von LBBW und L-Bank an Austria Beteiligungsgesellschaft und BWK",
   "gaps": "Einzelne Beiträge der SVBW-Mitgliedssparkassen zum LBBW-Stammkapital, die exakten Beteiligungsbeträge bei der Landesbeteiligungen BW GmbH und die Vollerhebung der Sparkassen- und Beteiligungsbeziehungen bleiben offen.",
   "sources": [
@@ -68,6 +68,17 @@
       "retrieved": "2026-12-21",
       "from": "2025-12-31",
       "to": "2025-12-31"
+    },
+    {
+      "id": "bwk-gesellschafterstruktur",
+      "title": "Historie · Stabile Gesellschafterstruktur",
+      "publisher": "BWK",
+      "url": "https://www.bwk.de/unternehmen/historie",
+      "version": null,
+      "published": null,
+      "retrieved": "2027-01-01",
+      "from": null,
+      "to": null
     },
     {
       "id": "lbbw-osv-mitglieder",
@@ -1309,13 +1320,21 @@
         "evidence": [
           {
             "source": "lbbw-lbank-bericht2025",
-            "location": "S. 219 · Nr. 4",
+            "location": "PDF-S. 219 · Nr. 4",
             "extract": "BWK GmbH Unternehmensbeteiligungsgesellschaft · Stuttgart · 10,00 [Anteile in %]"
           }
         ]
       },
-      "combined": {
-        "value": "ungeklärt"
+      "note": {
+        "value": "Die L-Bank führt die Quote im Geschäftsbericht 2025 zum 31.12.2025 auf. Die BWK nennt L-Bank und LBBW als getrennte Gesellschafter. Ihre Erläuterung zur Gesellschafterstruktur hat keinen eigenen Stichtag.",
+        "evidence": [
+          {
+            "source": "bwk-gesellschafterstruktur",
+            "location": "Seit Gründung · Stabile Gesellschafterstruktur",
+            "extract": "Kapitalstarke Partner aus Bank, Versicherung, Stiftung und Förderbank: Landesbank Baden-Württemberg (40 %), Wüstenrot & Württembergische (35 %), Gemeinnützige Hertie-Stiftung (15 %) und L-Bank (10 %).",
+            "asOf": null
+          }
+        ]
       },
       "open": "Exakter Beteiligungsbetrag und das Stammkapital sind nicht erfasst."
     }
