@@ -611,3 +611,32 @@ test("Ein Zwischenzeichen bleibt ein Stern, wenn sein Vollsymbol den Schritt ver
   assert.ok(actual.symbols.has(from.id));
   assert.ok(!actual.symbols.has(to.id));
 });
+
+test("Eine fremde Quote bleibt neben einem Stern der Wolke frei", () => {
+  const star = want("Stern", 224, 200, {
+    role: "neighbor",
+    size: 0,
+    name: false,
+  });
+  const open: Open[] = [
+    {
+      line: { ...line("Mitte", "Stern"), value: undefined },
+      own: true,
+      from: { x: 224, y: 400 },
+      to: star,
+    },
+    {
+      line: { ...line("West", "Ost"), value: "17,00 %" },
+      own: false,
+      from: { x: 96.5, y: 200 },
+      to: { x: 296.5, y: 200 },
+    },
+  ];
+  const ground = { screen: phone, open, net: { ...net, cloud: true } };
+  const [figure] = place([star], ground).figures;
+  assert.ok(figure);
+  assert.ok(!overlaps(figure, square(star, 3)));
+  assert.equal(figure.text, "17,00 %");
+  const [ordinary] = place([star], { ...ground, net }).figures;
+  assert.ok(overlaps(ordinary, square(star, 3)));
+});

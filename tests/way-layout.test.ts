@@ -417,6 +417,17 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
   assert.ok(ways.size > 5000);
   const known = new Set<string>();
   const diagnostic = process.env.ATLAS_LEGACY_VISUAL_DIAGNOSTIC === "1";
+  const shardValue = process.env.ATLAS_WAY_LAYOUT_SHARD;
+  const shard = shardValue === undefined ? undefined : Number(shardValue);
+  assert.ok(
+    shardValue === undefined || /^[0-3]$/.test(shardValue),
+    "Ungültiger Weg-Prüfabschnitt",
+  );
+  assert.ok(
+    !diagnostic || shard === undefined,
+    "Vollständige visuelle Diagnose ohne Prüfabschnitt",
+  );
+  let examined = 0;
   let crossed = 0;
   let flagged = 0;
   const raw: {
@@ -438,6 +449,8 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
     const key = JSON.stringify(steps);
     if (known.has(key)) continue;
     known.add(key);
+    if (shard !== undefined && (known.size - 1) % 4 !== shard) continue;
+    examined++;
     for (const [name, screen] of Object.entries(screens)) {
       const at = `${what}, ${name}: `;
       const way = arrange(steps, screen, (id) =>
@@ -456,10 +469,14 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
       }
     }
   }
+  assert.equal(
+    examined,
+    shard === undefined ? known.size : Math.floor((known.size + 3 - shard) / 4),
+  );
   if (!diagnostic) {
     console.log(
       "LEGACY_VISUAL_ESTIMATE_OMITTED: run with ATLAS_LEGACY_VISUAL_DIAGNOSTIC=1; not a visual pass",
-      { uniqueWays: known.size },
+      { uniqueWays: known.size, examined, shard: shard ?? "all" },
     );
     return;
   }

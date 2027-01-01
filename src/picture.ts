@@ -832,6 +832,7 @@ export class Picture {
           ),
         net: active && {
           way: !!active.way,
+          cloud: !!active.clouds,
           figures: explore >= 0.5,
           ...(active.way?.compact &&
             active.way.destination &&
