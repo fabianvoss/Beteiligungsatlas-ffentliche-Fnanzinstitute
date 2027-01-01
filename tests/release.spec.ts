@@ -179,10 +179,6 @@ async function frameRestoredWay(page: Page, before: ActualWay) {
       await steps(page, "out", 1);
       continue;
     }
-    const box = (await net(page).boundingBox())!;
-    const scale = box.width / screen.width;
-    const x = box.x + box.width / 2;
-    const y = box.y + (screen.floor * scale) / 2;
     const inView = routeInViewport(actual!);
     const dx = inView
       ? (camera.x - before.camera.x) * camera.k * scale
