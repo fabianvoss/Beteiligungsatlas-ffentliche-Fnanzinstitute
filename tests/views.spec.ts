@@ -25,9 +25,12 @@ import {
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
-const test = base.extend<{ observeHoldings: boolean }>({
+const test = base.extend<{ observeHoldings: boolean | "narrow" }>({
   observeHoldings: [false, { option: true }],
 });
+const observesHoldings = (page: Page, option: boolean | "narrow") =>
+  !process.env.ATLAS_URL &&
+  (option === true || (option === "narrow" && phone(page)));
 const oldenburg = "Öffentliche Leben Oldenburg";
 
 async function open(page: Page, name: string) {
@@ -97,84 +100,89 @@ const names = async (page: Page) => {
 test.beforeEach(async ({ page, observeHoldings }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
-    observeHoldings && !process.env.ATLAS_URL ? await holdingsNativeUrl() : url,
+    observesHoldings(page, observeHoldings) ? await holdingsNativeUrl() : url,
   );
 });
 
-test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
-  page,
-}) => {
-  const observed = !process.env.ATLAS_URL;
-  if (observed) await page.goto(await holdingsNativeUrl());
-  await open(page, oldenburg);
-  const button = sightButton(page);
-  const preview = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const [sight, shares] of [
-    [
-      "Einfluss",
-      { "Brandkasse Hannover": "90,00 %", "Land Niedersachsen": "10,00 %" },
-    ],
-    [
-      "Vermögen",
-      {
-        "Brandkasse Hannover": "72,00 %",
-        "Land Niedersachsen": "19,00 %",
-        SVN: "3,07 % Halter nicht bekannt",
-      },
-    ],
-  ] as const) {
-    await button.click();
-    await settled(page);
-    await expect(button).toHaveAccessibleName(`Ansicht: ${sight}`);
-    for (const [from, share] of Object.entries(shares)) {
-      const quote = figure(page, from);
-      if (
-        !observed ||
-        !share.endsWith("Halter nicht bekannt") ||
-        (await quote.textContent())
-      ) {
-        await expect(quote).toHaveText(share);
-        continue;
+test.describe(() => {
+  test.use({ observeHoldings: "narrow" });
+
+  test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    await open(page, oldenburg);
+    const button = sightButton(page);
+    const preview = page.getByRole("region", { name: "Kurzvorschau" });
+    for (const [sight, shares] of [
+      [
+        "Einfluss",
+        { "Brandkasse Hannover": "90,00 %", "Land Niedersachsen": "10,00 %" },
+      ],
+      [
+        "Vermögen",
+        {
+          "Brandkasse Hannover": "72,00 %",
+          "Land Niedersachsen": "19,00 %",
+          SVN: "3,07 % Halter nicht bekannt",
+        },
+      ],
+    ] as const) {
+      await button.click();
+      if (observed) await settled(page);
+      await expect(button).toHaveAccessibleName(`Ansicht: ${sight}`);
+      for (const [from, share] of Object.entries(shares)) {
+        const quote = figure(page, from);
+        if (
+          !observed ||
+          !share.endsWith("Halter nicht bekannt") ||
+          (await quote.textContent())
+        ) {
+          await expect(quote).toHaveText(share);
+          continue;
+        }
+        await expect(quote).toHaveAccessibleName(
+          /Gesamtanteil 3,07 % · Halter nicht bekannt, nur mittelbar/,
+        );
+        const opening = await page.evaluate(() => window.holdingsObserved());
+        const source = institutionId(atlas, from);
+        const target = institutionId(atlas, oldenburg);
+        expect(opening.focus).toBe(target);
+        const line = opening.lines.find(
+          (l) => l.source === source && l.target === target,
+        );
+        expect(line?.label).toBe(share);
+        const near = await proveQuoteRoom(page, opening, line!, {
+          expected: share,
+        });
+        await tapPaintedHolding(page, near, line!.id);
+        const way = page.getByRole("region", {
+          name: `Weg von ${from} zu ${oldenburg}`,
+          exact: true,
+        });
+        await expect(way).toContainText("3,07 %");
+        await expect(way).toContainText("Halter nicht bekannt");
+        await page.getByRole("button", { name: "Rechenweg" }).click();
+        const panel = page.getByRole("dialog");
+        await expect(panel).toContainText(
+          "3,07 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+        );
+        await expect(panel).toContainText(
+          "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+        );
+        await panel.getByRole("button", { name: "Schließen" }).click();
+        await page.getByRole("button", { name: "Zurück", exact: true }).click();
       }
-      await expect(quote).toHaveAccessibleName(
-        /Gesamtanteil 3,07 % · Halter nicht bekannt, nur mittelbar/,
-      );
-      const opening = await page.evaluate(() => window.holdingsObserved());
-      const source = institutionId(atlas, from);
-      const target = institutionId(atlas, oldenburg);
-      expect(opening.focus).toBe(target);
-      const line = opening.lines.find(
-        (l) => l.source === source && l.target === target,
-      );
-      expect(line?.label).toBe(share);
-      const near = await proveQuoteRoom(page, opening, line!, {
-        expected: share,
-      });
-      await tapPaintedHolding(page, near, line!.id);
-      const way = page.getByRole("region", {
-        name: `Weg von ${from} zu ${oldenburg}`,
-        exact: true,
-      });
-      await expect(way).toContainText("3,07 %");
-      await expect(way).toContainText("Halter nicht bekannt");
-      await page.getByRole("button", { name: "Rechenweg" }).click();
-      const panel = page.getByRole("dialog");
-      await expect(panel).toContainText(
-        "3,07 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
-      );
-      await expect(panel).toContainText(
-        "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
-      );
-      await panel.getByRole("button", { name: "Schließen" }).click();
-      await page.getByRole("button", { name: "Zurück", exact: true }).click();
+      // On a phone the name of the view stands below the institution, on a wide
+      // screen on the button.
+      if (phone(page))
+        await expect(preview.locator(".shown")).toHaveText(sight);
+      else await expect(button).toHaveText(sight);
     }
-    // On a phone the name of the view stands below the institution, on a wide
-    // screen on the button.
-    if (phone(page)) await expect(preview.locator(".shown")).toHaveText(sight);
-    else await expect(button).toHaveText(sight);
-  }
-  await button.click();
-  await expect(button).toHaveAccessibleName("Ansicht: Unmittelbar");
+    await button.click();
+    await expect(button).toHaveAccessibleName("Ansicht: Unmittelbar");
+  });
 });
 
 test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", async ({
@@ -543,66 +551,70 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
   );
 });
 
-test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
-  page,
-}) => {
-  const observed = !process.env.ATLAS_URL;
-  if (observed) await page.goto(await holdingsNativeUrl());
-  const own =
-    "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
-  const panel = page.getByRole("dialog");
-  await open(page, "Helaba");
-  await show(page, "Vermögen");
-  const opening = observed
-    ? await page.evaluate(() => window.holdingsObserved())
-    : undefined;
-  await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
-  await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
-  await expect(wayResult(page)).toContainText(
-    `${own}, das erhöht den Anteil der übrigen Eigentümer.`,
-  );
-  await page.getByRole("button", { name: "Rechenweg" }).click();
-  await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Zurück", exact: true }).click();
+test.describe(() => {
+  test.use({ observeHoldings: "narrow" });
 
-  // The missing holders keep their share of the adjusted stake in the circle.
-  // The legal path still starts from the original 50% tranche.
-  await settled(page);
-  const sgvht = link(page, "SGVHT", "Helaba");
-  if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
-  else {
-    const restored = await page.evaluate(() => window.holdingsObserved());
-    expect(restored.focus).toBe(opening.focus);
-    expect(restored.camera).toEqual(opening.camera);
-    const source = institutionId(atlas, "SGVHT");
-    const target = institutionId(atlas, "Helaba");
-    const line = restored.lines.find(
-      (l) => l.source === source && l.target === target,
+  test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    const own =
+      "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
+    const panel = page.getByRole("dialog");
+    await open(page, "Helaba");
+    await show(page, "Vermögen");
+    const opening = observed
+      ? await page.evaluate(() => window.holdingsObserved())
+      : undefined;
+    await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
+    await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
+    await expect(wayResult(page)).toContainText(
+      `${own}, das erhöht den Anteil der übrigen Eigentümer.`,
     );
-    expect(line?.label).toBe("32,73 % Halter nicht bekannt");
-    await tapPaintedHolding(page, restored, line!.id);
-  }
-  await expect(wayResult(page)).toContainText("Halter nicht bekannt");
-  await expect(wayResult(page)).toContainText("32,73 %");
-  await expect(wayResult(page)).toContainText(own);
-  await page.getByRole("button", { name: "Rechenweg" }).click();
-  await expect(panel).toContainText(
-    "32,73 % am Ziel werden für unbekannte Halter beim Verband SGVHT belassen.",
-  );
-  await expect(panel).toContainText(
-    "60,38 % der Verbandsanteile entfallen auf unbekannte Halter.",
-  );
-  await expect(panel).toContainText("Gesondert: rechtlicher Beteiligungsweg");
-  await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
 
-  // This way passes two institutions of the same circle. One sentence is enough.
-  await page.keyboard.press("Escape");
-  await open(page, "Land Hessen");
-  await show(page, "Vermögen");
-  await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
-  await expect(wayResult(page)).toContainText(own);
-  await expect(wayResult(page)).not.toContainText("SGVHT hält");
+    // The missing holders keep their share of the adjusted stake in the circle.
+    // The legal path still starts from the original 50% tranche.
+    if (observed) await settled(page);
+    const sgvht = link(page, "SGVHT", "Helaba");
+    if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
+    else {
+      const restored = await page.evaluate(() => window.holdingsObserved());
+      expect(restored.focus).toBe(opening.focus);
+      expect(restored.camera).toEqual(opening.camera);
+      const source = institutionId(atlas, "SGVHT");
+      const target = institutionId(atlas, "Helaba");
+      const line = restored.lines.find(
+        (l) => l.source === source && l.target === target,
+      );
+      expect(line?.label).toBe("32,73 % Halter nicht bekannt");
+      await tapPaintedHolding(page, restored, line!.id);
+    }
+    await expect(wayResult(page)).toContainText("Halter nicht bekannt");
+    await expect(wayResult(page)).toContainText("32,73 %");
+    await expect(wayResult(page)).toContainText(own);
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText(
+      "32,73 % am Ziel werden für unbekannte Halter beim Verband SGVHT belassen.",
+    );
+    await expect(panel).toContainText(
+      "60,38 % der Verbandsanteile entfallen auf unbekannte Halter.",
+    );
+    await expect(panel).toContainText("Gesondert: rechtlicher Beteiligungsweg");
+    await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
+
+    // This way passes two institutions of the same circle. One sentence is enough.
+    await page.keyboard.press("Escape");
+    await open(page, "Land Hessen");
+    await show(page, "Vermögen");
+    await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
+    await expect(wayResult(page)).toContainText(own);
+    await expect(wayResult(page)).not.toContainText("SGVHT hält");
+  });
 });
 
 test("Ein Kreis ohne Eigentümer außerhalb bleibt offen und nennt den Grund", async ({
