@@ -21,7 +21,7 @@ const commands: Record<string, string[]> = {
 /** These only read or change what `state` and `transform` tell. */
 const harmless = new Set(
   (
-    "constructor save restore setTransform resetTransform transform scale " +
+    "constructor setTransform resetTransform transform scale " +
     "rotate translate getTransform setLineDash getLineDash measureText " +
     "isContextLost getContextAttributes createLinearGradient"
   ).split(" "),
@@ -35,7 +35,7 @@ const color = (style: Context["fillStyle"]) =>
 function state(ctx: Context, op: string): Item {
   const { a, b, c, d, e, f } = ctx.getTransform();
   const all: Item = { transform: [a, b, c, d, e, f] };
-  if (op === "clearRect") return all;
+  if (op === "clearRect" || op === "clip") return all;
   all.alpha = ctx.globalAlpha;
   all.blend = ctx.globalCompositeOperation;
   all.effects = [ctx.filter, ctx.shadowBlur, ctx.shadowColor];
@@ -93,8 +93,29 @@ export function record(
   report: (command: Item) => void,
 ) {
   const ctx = canvas.getContext("2d")!;
+  const clipped: boolean[] = [];
   const own: Record<string, unknown> = {
     beginPath: () => paths.delete(ctx),
+    save() {
+      prototype.save.call(ctx);
+      clipped.push(false);
+    },
+    restore() {
+      prototype.restore.call(ctx);
+      if (clipped.pop()) report({ op: "restore", layer });
+    },
+    clip(path: Path2D, rule: CanvasFillRule) {
+      if (!(path instanceof Path2D) || rule !== "evenodd") unknown("clip")();
+      if (clipped.length) clipped[clipped.length - 1] = true;
+      const { ops, at } = pathOf(path);
+      report({
+        op: "clip",
+        layer,
+        path: { ops, at: [...at] },
+        rule,
+        ...state(ctx, "clip"),
+      });
+    },
     createLinearGradient(...at: [number, number, number, number]) {
       const fade = prototype.createLinearGradient.apply(ctx, at);
       fades.set(fade, at);

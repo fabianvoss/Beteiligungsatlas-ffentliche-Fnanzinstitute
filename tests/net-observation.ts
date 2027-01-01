@@ -12,6 +12,7 @@ import {
   type Rect,
 } from "../src/point.ts";
 import type { Sprites } from "../src/sprites.tsx";
+import { symbolBodyRadius } from "../src/symbols.ts";
 import type { NetObservation } from "./net-reachability.ts";
 import { visibleLength, type Stroke } from "./physical-way.ts";
 
@@ -167,8 +168,7 @@ function clearOfText(
 ) {
   const context = canvas.getContext("2d")!;
   const center = { x: at.x * scale, y: at.y * scale };
-  // Include the symbol's antialiased edge and pixels that touch it.
-  const reach = (radius + 1) * scale + Math.SQRT1_2;
+  const reach = radius * scale;
   const left = Math.floor(center.x - reach);
   const top = Math.floor(center.y - reach);
   const width = Math.ceil(center.x + reach) - left;
@@ -188,9 +188,11 @@ function clearOfText(
     redraw();
   }
   for (let y = 0; y < height; y++) {
+    const dy = Math.max(top + y - center.y, center.y - (top + y + 1), 0);
     for (let x = 0; x < width; x++) {
-      if (gap(center, { x: left + x + 0.5, y: top + y + 0.5 }) > reach)
-        continue;
+      // Check the whole pixel square against the symbol's painted ring.
+      const dx = Math.max(left + x - center.x, center.x - (left + x + 1), 0);
+      if (Math.hypot(dx, dy) > reach) continue;
       const offset = (y * width + x) * 4;
       for (let channel = 0; channel < 4; channel++)
         if (painted[offset + channel] !== bare[offset + channel]) return false;
@@ -290,7 +292,7 @@ export function observeNet(
             clearOfText(
               symbolCanvas,
               place,
-              place.size / 2,
+              symbolBodyRadius(place.size),
               symbolCanvas.canvas.width / frame.screen.width,
             )),
       ) &&

@@ -3,10 +3,10 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import type { Institution } from "./atlas.ts";
-import { categories, glow } from "./symbols.ts";
+import { categories, glow, symbolRimWidth, symbolTileSize } from "./symbols.ts";
 
 type Kind = Institution["kind"];
-const size = 128;
+const size = symbolTileSize;
 const middle = size / 2;
 
 export type Sprites = {
@@ -88,7 +88,7 @@ async function symbol({ color, Icon }: (typeof categories)[Kind]) {
   ctx.arc(middle, middle, radius, 0, 2 * Math.PI);
   ctx.fillStyle = "#0c1020";
   ctx.fill();
-  ctx.lineWidth = 3.5;
+  ctx.lineWidth = symbolRimWidth;
   ctx.strokeStyle = color;
   ctx.stroke();
   const icon = radius * 1.12;

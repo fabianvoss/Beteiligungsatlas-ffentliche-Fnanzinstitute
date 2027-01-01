@@ -29,6 +29,13 @@ export const categories = {
 
 /** How many times as wide as its symbol its tile is, to leave room for its glow. */
 export const glow = 1.5;
+export const symbolTileSize = 128;
+export const symbolRimWidth = 3.5;
+
+/** Outer edge of the painted symbol ring, without its glow. */
+export const symbolBodyRadius = (diameter: number) =>
+  (symbolTileSize / glow + symbolRimWidth) *
+  ((diameter * glow) / (2 * symbolTileSize));
 
 /** The color of an arrow by what it stands for. */
 export const relationshipColors: Record<RelationshipKind, string> = {

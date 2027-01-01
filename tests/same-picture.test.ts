@@ -69,6 +69,19 @@ test("eine verschobene Strecke wird mit ihrer Stelle genannt", () => {
   ]);
 });
 
+test("eine andere rechteckige Aussparung wird beim Beschneiden genannt", () => {
+  const clip = (width: number): Entry =>
+    picture({
+      op: "clip",
+      layer: "oben",
+      rule: "evenodd",
+      path: { ops: "BB", at: [0, 0, 100, 100, 60, 10, width, 1] },
+    });
+  assert.deepEqual(difference([clip(4)], [clip(5)], who)?.first, [
+    "1. clip (oben), bei DEKA: Punkt 2 (60, 10, 4, 1) → (60, 10, 5, 1)",
+  ]);
+});
+
 test("nennt die Art, wenn andere Meldungen kommen", () => {
   const found = difference(
     [{ kind: "Auswahl", items: [{ id: "lbbw" }] }],

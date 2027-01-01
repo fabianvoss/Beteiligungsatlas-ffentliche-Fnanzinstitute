@@ -30,7 +30,7 @@ import {
   symbolSizes,
   wayStrokeWidth,
 } from "./sizes.ts";
-import { glow, relationshipColors } from "./symbols.ts";
+import { glow, relationshipColors, symbolBodyRadius } from "./symbols.ts";
 
 /** A figure takes the color of its line, a little lighter. */
 const figureColors = Object.fromEntries(
@@ -47,6 +47,32 @@ const figureColors = Object.fromEntries(
 );
 
 const minimumArrowLength = 70;
+const textOutlineWidth = 3.5;
+/** Fade both the star and the symbol into the top and bottom edges. */
+const starOpacity = ({ y, alpha }: Item, height: number) =>
+  alpha * smooth(Math.min(y, height - y) / 22);
+
+/** The part of the canvas outside the device pixels touched by a symbol body. */
+function outsideSymbol(
+  { x, y }: Point,
+  radius: number,
+  ratio: number,
+  { width, height }: Frame["screen"],
+) {
+  const clip = new Path2D();
+  clip.rect(0, 0, width, height);
+  const cx = x * ratio;
+  const cy = y * ratio;
+  const r = radius * ratio;
+  for (let row = Math.floor(cy - r); row < Math.ceil(cy + r); row++) {
+    const dy = Math.max(row - cy, cy - row - 1, 0);
+    const half = Math.sqrt(r * r - dy * dy);
+    const left = Math.floor(cx - half);
+    const right = Math.ceil(cx + half);
+    clip.rect(left / ratio, row / ratio, (right - left) / ratio, 1 / ratio);
+  }
+  return clip;
+}
 
 /**
  * The head of an arrow that ends so many pixels before `to`, and before the
@@ -244,19 +270,31 @@ export class Painter {
   }
 
   /** Names and figures. */
-  private texts({ labels, figures, headings }: Frame) {
+  private texts({ labels, figures, headings, screen }: Frame) {
     const { above: ctx } = this;
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
-    const write = (text: string, x: number, y: number, color: string) => {
+    const write = (
+      text: string,
+      x: number,
+      y: number,
+      color: string,
+      outline?: Path2D,
+    ) => {
       ctx.strokeStyle = "#06070ce6";
-      ctx.lineWidth = 3.5;
+      ctx.lineWidth = textOutlineWidth;
+      if (outline) {
+        ctx.save();
+        ctx.clip(outline, "evenodd");
+      }
       ctx.strokeText(text, x, y);
+      if (outline) ctx.restore();
       ctx.fillStyle = color;
       ctx.fillText(text, x, y);
     };
     for (const [item, box] of labels) {
-      ctx.globalAlpha = item.alpha * this.seen.get(item.id)!.name;
+      const { name, size } = this.seen.get(item.id)!;
+      ctx.globalAlpha = item.alpha * name;
       ctx.textAlign = box.align;
       const x =
         box.align === "left"
@@ -264,9 +302,19 @@ export class Painter {
           : box.align === "right"
             ? box.right - 2
             : (box.left + box.right) / 2;
+      const radius = symbolBodyRadius(size);
+      const outline =
+        size >= symbolFull &&
+        starOpacity(item, screen.height) > 0 &&
+        overlaps(square(item, radius + textOutlineWidth / 2), {
+          ...box,
+          bottom: box.top + box.lines.length * lineHeight.name,
+        })
+          ? outsideSymbol(item, radius, this.ratio, screen)
+          : undefined;
       ctx.font = nameFont;
       box.lines.forEach((line, i) =>
-        write(line, x, box.top + (i + 0.5) * lineHeight.name, "#fff"),
+        write(line, x, box.top + (i + 0.5) * lineHeight.name, "#fff", outline),
       );
       ctx.font = figureFont;
       box.rows.forEach(({ text, line }, i) =>
@@ -321,8 +369,7 @@ export class Painter {
     const { width, height } = frame.screen;
     const active = chosen(frame);
     const { x, y, id } = item;
-    // Nothing is cut off hard at the top and bottom.
-    const alpha = item.alpha * smooth(Math.min(y, height - y) / 22);
+    const alpha = starOpacity(item, height);
     const { size } = this.seen.get(id)!;
     // Growing, the light of a star turns into its symbol.
     const symbol = smooth((size - symbolFrom) / (symbolFull - symbolFrom));
