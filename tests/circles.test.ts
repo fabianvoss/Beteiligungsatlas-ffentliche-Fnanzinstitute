@@ -320,7 +320,7 @@ test("Der Helaba-Kreis erhält die vollständige historische Summe und die beleg
   // KSK Steinfurt hält 3,42 % des SVWL (JA 2025, PDF-S. 54); dessen Kapital
   // an der Helaba stammt aus dem Beteiligungsbericht Hessen, PDF-S. 129.
   const denominator = 1000n * 10000n * 77395763968n * 9223n;
-  const deficit = 1n * 342n * 3177870069n * 10000n;
+  const deficit = 342n * 3177870069n * 10000n;
   assert.deepEqual(
     add(known.map((s) => s.value!)),
     reduce(denominator - deficit, denominator),
@@ -336,14 +336,16 @@ test("Der Helaba-Kreis erhält die vollständige historische Summe und die beleg
     active.find((s) => s.source === "zv-nassau")?.known.value,
     reduce(520n, 9223n),
   );
-  const share = atlas.capitalShare("he", "helaba");
-  assert.equal(share.total.bp, 3261);
-  assert.equal(share.direct.bp, 3007);
-  assert.deepEqual(share.open, []);
-  assert.deepEqual(
-    share.paths[0].own.map((o) => [o.at, o.through, o.share.bp]),
-    [["helaba", ["frankfurter-sparkasse", "sgvht"], 777]],
-  );
+  for (const stock of [legacy, atlas]) {
+    const share = stock.capitalShare("he", "helaba");
+    assert.equal(share.total.bp, 3261);
+    assert.equal(share.direct.bp, 3007);
+    assert.deepEqual(share.open, []);
+    assert.deepEqual(
+      share.paths[0].own.map((o) => [o.at, o.through, o.share.value]),
+      [["helaba", ["frankfurter-sparkasse", "sgvht"], reduce(777n, 10000n)]],
+    );
+  }
 });
 
 test("Im ganzen Bestand steht kein Mindestwert mehr allein wegen eines Kreises", () => {
