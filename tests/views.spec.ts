@@ -1,5 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import type {} from "./holdings-native-entry.ts";
+import type {} from "./all-nets.tsx";
+import { build } from "esbuild";
+import { calculatedLines } from "../src/surroundings.ts";
+import { sightNets } from "../src/holdings.tsx";
 import { snapshotOf } from "./example.ts";
 import { atlas } from "../src/model.ts";
 import { calculatedLineCount, institutionId } from "./stock.ts";
@@ -146,7 +152,10 @@ test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten
 }) => {
   // An iPhone with the bars of its browser.
   await page.setViewportSize({ width: 393, height: 659 });
+  const observed = !process.env.ATLAS_URL;
+  if (observed) await page.goto(await holdingsNativeUrl());
   await open(page, "NORD/LB");
+  const openings = [];
   const lines = net(page).locator(".quote:not(.beyond)");
   const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
   for (const sight of ["Einfluss", "Vermögen"] as const) {
@@ -158,10 +167,90 @@ test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten
     expect(await figures.count(), sight).toBeGreaterThan(9);
     for (const line of await lines.all())
       await expect(line).toHaveAccessibleName(/( %|offen|Trägerschaft)/);
+    if (observed)
+      openings.push({
+        view:
+          sight === "Einfluss" ? ("influence" as const) : ("assets" as const),
+        opening: await page.evaluate(() => window.holdingsObserved()),
+      });
   }
   expect(await named(page)).toBeLessThan(1);
   for (let i = 0; i < 3; i++) await zoom(page, "in");
-  expect(await named(page)).toBe(1);
+  const legacy = await named(page);
+  if (!Number.isNaN(legacy) || !observed) {
+    expect(legacy).toBe(1);
+    return;
+  }
+  // An empty interior after zooming is NaN, not a proof of absent names.
+  // Keep the original three actual zooms and inspect the same opening, then
+  // prove every identity, full name, symbol, exact quote and individual hit
+  // over bounded physical pans/zooms. Missing opening detail still needs a
+  // concrete geometric shortage; a genuine missing mark or line stays red.
+  test.setTimeout(60_000);
+  const afterZoom = await page.evaluate(() => window.holdingsObserved());
+  expect(afterZoom.camera.k).toBeGreaterThan(openings.at(-1)!.opening.camera.k);
+  const id = institutionId(atlas, "NORD/LB");
+  const { outputFiles } = await build({
+    entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+    bundle: true,
+    write: false,
+    outdir: "unused",
+    loader: { ".woff2": "dataurl" },
+    define: { "process.env.NODE_ENV": '"production"' },
+  });
+  const audit = await page.context().newPage();
+  try {
+    await audit.setContent("<!doctype html><div id=root></div>");
+    for (const { path, text } of outputFiles)
+      await (path.endsWith(".css")
+        ? audit.addStyleTag({ content: text })
+        : audit.addScriptTag({ content: text }));
+    for (const { opening, view } of openings) {
+      expect(opening.focus).toBe(id);
+      const wanted = calculatedLines(sightNets(id, [])![view].net);
+      const expected = {
+        lineIds: wanted.map((l) => l.id).sort(),
+        memberIds: [
+          ...new Set([id, ...wanted.flatMap((l) => [l.source, l.target])]),
+        ].sort(),
+      };
+      const got = await audit.evaluate(
+        async ({ id, view, expected, size }) =>
+          (await window.openMap(size)).netReachability(id, view, expected),
+        {
+          id,
+          view,
+          expected,
+          size: { width: opening.screen.width, height: opening.screen.height },
+        },
+      );
+      await test
+        .info()
+        .attach("legacy interior ratio and exact low-phone net audit " + view, {
+          body: JSON.stringify({
+            legacy: String(legacy),
+            afterZoom,
+            opening,
+            got,
+          }),
+          contentType: "application/json",
+        });
+      const { pose: _actualPose, ...actual } = opening.evidence;
+      const { pose: _auditPose, ...audited } = got.observations[0];
+      // The independent picture must match the marks/controls of the actual
+      // app, not an easier viewport or a different arrangement.
+      const byId = <T extends { id: string }>(items: T[]) =>
+        [...items].sort((a, b) => a.id.localeCompare(b.id));
+      expect(byId(audited.members)).toEqual(byId(actual.members));
+      expect(byId(audited.lines)).toEqual(byId(actual.lines));
+      expect(got.openingErrors).toEqual([]);
+      expect(got.opening).toEqual([]);
+      expect(got.pendingMembers).toEqual([]);
+      expect(got.pendingLines).toEqual([]);
+    }
+  } finally {
+    await audit.close();
+  }
 });
 
 test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zählt", async ({

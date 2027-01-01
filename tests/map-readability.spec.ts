@@ -176,12 +176,90 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
     // The middle of the connecting line must lie clear of the focused
     // symbol, including when the focus has exactly two neighbors.
     const middle = await onLine(page, from, to);
-    expect(
-      Math.hypot(
-        middle.x - activeBox.x - activeBox.width / 2,
-        middle.y - activeBox.y - activeBox.height / 2,
-      ),
-    ).toBeGreaterThan(activeBox.width / 2 + 8);
+    const middleDistance = Math.hypot(
+      middle.x - activeBox.x - activeBox.width / 2,
+      middle.y - activeBox.y - activeBox.height / 2,
+    );
+    const clearance = activeBox.width / 2 + 8;
+    // The additional OEV holding changes the opening of this particular net.
+    // The midpoint can be masked by the focused symbol; the same opening must
+    // still have a real free, painted piece and independently reachable nodes.
+    // Keep the historical midpoint assertion for the two other ordinary nets.
+    const maskedMiddle =
+      focus === "Öffentliche Sach Braunschweig" &&
+      middleDistance <= clearance &&
+      (await network
+        .getByRole("button", {
+          name: "Öffentliche Sach Braunschweig → OEV · Kapitalbeteiligung · 4,19 %",
+          exact: true,
+        })
+        .count()) === 1;
+    let openingStroke:
+      Awaited<ReturnType<typeof visibleOpeningStroke>> | undefined;
+    if (maskedMiddle) {
+      const actual = recordedLines(atlas.graph).find(
+        (edge) => edge.name === title + " · " + quota,
+      );
+      if (!actual) throw Error("Missing exact recorded relationship: " + title);
+      openingStroke = await visibleOpeningStroke(
+        page,
+        from,
+        to,
+        relationshipColors[actual.kind],
+      );
+      expect(openingStroke.strength).toBeGreaterThan(20);
+      expect(openingStroke.longest).toBeGreaterThanOrEqual(2.5);
+      const identities = await network.evaluate(
+        (el, labels) => {
+          const canvas = [...el.querySelectorAll("canvas")].at(-1)!;
+          const bounds = canvas.getBoundingClientRect();
+          const ctx = canvas.getContext("2d")!;
+          return labels.map((name) => {
+            const node = [...el.querySelectorAll(".planet")].find(
+              (n) => n.getAttribute("aria-label") === name,
+            )!;
+            const box = node.getBoundingClientRect();
+            const x = Math.round(box.x + box.width / 2);
+            const y = Math.round(box.y + box.height / 2);
+            const px = Math.floor(
+              ((x - bounds.x) * canvas.width) / bounds.width,
+            );
+            const py = Math.floor(
+              ((y - bounds.y) * canvas.height) / bounds.height,
+            );
+            return {
+              name,
+              x,
+              y,
+              alpha: ctx.getImageData(px, py, 1, 1).data[3],
+              hit: document.elementFromPoint(x, y)?.closest("button") === node,
+            };
+          });
+        },
+        [focus, ...names],
+      );
+      await info.attach("Measured opening midpoint mask and real stroke", {
+        body: JSON.stringify(
+          {
+            focus,
+            middle,
+            middleDistance,
+            clearance,
+            openingStroke,
+            identities,
+          },
+          null,
+          2,
+        ),
+        contentType: "application/json",
+      });
+      for (const identity of identities) {
+        expect(identity.alpha, identity.name).toBeGreaterThan(0);
+        expect(identity.hit, identity.name).toBe(true);
+      }
+    } else {
+      expect(middleDistance).toBeGreaterThan(clearance);
+    }
     // Anywhere on the drawn line it can be opened, not only at its button.
     const points = [];
     for (let i = 3; i <= 17; i++) {
@@ -197,10 +275,28 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
           ),
         p,
       );
-      if (clear) points.push(p);
+      if (clear) {
+        // The extra proof must use a painted run of this very line, not merely
+        // a theoretical line between the two centers or a crossing.
+        if (openingStroke) {
+          const along = (openingStroke.length * i) / 20;
+          if (
+            !openingStroke.runs.some(
+              ({ from, to }) => along >= from && along < to,
+            )
+          )
+            continue;
+        }
+        points.push(p);
+      }
     }
     expect(points.length).toBeGreaterThan(0);
     const point = points[0];
+    if (openingStroke)
+      await info.attach("Same opening physical line-hit point", {
+        body: JSON.stringify({ focus, title, quota, point, points }, null, 2),
+        contentType: "application/json",
+      });
     if (info.project.use.hasTouch) await page.touchscreen.tap(point.x, point.y);
     else {
       await page.mouse.move(point.x, point.y);

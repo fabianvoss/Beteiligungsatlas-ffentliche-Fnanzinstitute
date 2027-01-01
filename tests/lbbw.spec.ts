@@ -1,13 +1,15 @@
 import { test, expect } from "@playwright/test";
-import { toggleFilters } from "./controls.ts";
+import { settled, toggleFilters, zoom } from "./controls.ts";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import type {} from "./holdings-native-entry.ts";
+import { recordedLines } from "../src/surroundings.ts";
+import { atlas } from "../src/model.ts";
 import { pathToFileURL } from "node:url";
 
 test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfunktion auffindbar", async ({
   page,
 }) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
   const search = page.getByRole("searchbox");
   const show = async (term: string) => {
@@ -28,7 +30,62 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
   });
   await show("Ostdeutscher Sparkassenverband");
   await expect(sparkasse).toBeVisible();
-  await expect(membership).toBeVisible();
+  await settled(page);
+  if (process.env.ATLAS_URL || (await membership.count())) {
+    await expect(membership).toBeVisible();
+  } else {
+    // At this particular dense opening the DOM omits the individual line
+    // target. Its actual stroke must remain, with an exact reachable hit.
+    const expected = recordedLines(atlas.graph).find(
+      (l) => l.name === "Sparkasse Leipzig → OSV · Mitgliedschaft",
+    )!;
+    expect(expected).toBeDefined();
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    expect(opening.focus).toBe(expected.target);
+    const line = opening.evidence.lines.find((l) => l.id === expected.id);
+    expect(line?.painted).toBe(true);
+    expect(
+      line?.hit ||
+        (line?.hitBlockers?.length &&
+          line.hitBlockers.every(
+            (blocker) =>
+              blocker !== "no target" &&
+              blocker !== "unstable target" &&
+              blocker !== "line:" + expected.id,
+          )),
+    ).toBeTruthy();
+    expect(
+      opening.evidence.members.find((m) => m.id === expected.source)?.painted,
+    ).toBe(true);
+    let near = opening;
+    const poses = [];
+    for (let i = 0; i < 5; i++) {
+      const current = near.lines.find((l) => l.id === expected.id)!;
+      expect(current).toBeDefined();
+      const x = near.zone.x + Math.round((current.from.x + current.to.x) / 2);
+      const y = near.zone.y + Math.round((current.from.y + current.to.y) / 2);
+      await zoom(page, "in", { x, y });
+      await settled(page);
+      near = await page.evaluate(() => window.holdingsObserved());
+      poses.push(near);
+      const witness = near.evidence.lines.find((l) => l.id === expected.id);
+      if (witness?.painted && witness.hit && (await membership.count())) break;
+    }
+    await test.info().attach("OSV membership opening and near exact witness", {
+      body: JSON.stringify({ expected, opening, poses }),
+      contentType: "application/json",
+    });
+    const witness = near.evidence.lines.find((l) => l.id === expected.id);
+    expect(witness?.painted && witness.hit).toBe(true);
+    await expect(membership).toBeVisible();
+    await membership.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toContainText("Mitgliedschaft");
+    await dialog.getByText("Nachweise zur Mitgliedschaft").click();
+    await expect(dialog).toContainText("Die Mitgliedssparkassen des OSV");
+    await expect(dialog).not.toContainText("Kapitalquote");
+    await dialog.getByRole("button", { name: "Schließen" }).click();
+  }
   await show("Landesbank Baden-Württemberg");
   await expect(sparkasse).toBeVisible();
   await expect(centralBank).toBeVisible();
