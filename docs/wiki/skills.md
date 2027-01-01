@@ -8,4 +8,6 @@
   - `setup-ts-deep-modules`: verlangt eine Paketstruktur unter `src/packages/`, für die der Code zu klein war.
   - `perfect-docs`, `writing-*`, `migrate-to-shoehorn`, `scaffold-exercises`: kein Bezug zum Projekt.
 
+- **2027-01-01**: Die 29 Repo-Skills sind auch für Codex verfügbar. Ein symbolischer Link `.agents/skills` zeigt auf `.claude/skills`; die Inhalte werden nur einmal gepflegt. Für `software-factory` wurde die fehlende Codex-Aufrufregel ergänzt (nur ausdrücklich, wie bei Claude). Der lokale Skill-Scanner von Codex erkannte alle 29 ohne Modellaufruf.
+
 Herkunft und Aktualisierung: [`.claude/skills/README.md`](../../.claude/skills/README.md).
