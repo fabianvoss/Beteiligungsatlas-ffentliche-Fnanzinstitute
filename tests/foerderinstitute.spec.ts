@@ -68,6 +68,9 @@ test("Der Bund trägt die KfW und hält 80 Prozent ihres Grundkapitals", async (
     sheet.getByRole("heading", { name: "KfW", exact: true }),
   ).toBeVisible();
   const table = sheet.getByRole("region", { name: "Eigentümer" });
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   const federalShare = table.getByRole("listitem").filter({
     has: page.getByRole("button", { name: "Bund", exact: true }),
   });

@@ -82,6 +82,11 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
   await expect(sheet).toContainText("Eigentümer");
   await expect(sheet).toContainText(zv);
+  const ownerList = sheet.getByRole("button", {
+    name: "Alle Eigentümer als Liste",
+  });
+  const hasRing = await ownerList.isVisible();
+  if (hasRing) await ownerList.click();
   // „Trägerschaft“ bleibt in einer Zeile.
   const lines = await sheet
     .getByRole("button", { name: "Beziehung zu " + zv })
@@ -91,6 +96,8 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
       return range.getClientRects().length;
     });
   expect(lines).toBe(1);
+  if (hasRing)
+    await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(
     sheet.getByText("teilweise erfasst", { exact: true }).first(),

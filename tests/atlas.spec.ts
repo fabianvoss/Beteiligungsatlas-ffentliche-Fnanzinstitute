@@ -72,7 +72,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     ).toBeVisible();
   await panel.getByText(/^Nachweise \d+ Quellen/).click();
   await owners
-    .getByRole("button", { name: "Alle Eigentümer anzeigen" })
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
     .click();
   for (const name of [
     "HanBG",
@@ -591,7 +591,9 @@ test("Datenblatt und Karte folgen derselben Auswahl", async ({ page }) => {
   await expect(panel).toContainText("Kapitalstruktur noch nicht erfasst");
   await panel.getByRole("button", { name: "NORD/LB", exact: true }).click();
   await expect(preview).toContainText("NORD/LB");
-  await panel.getByRole("button", { name: "Alle Eigentümer anzeigen" }).click();
+  await panel
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await panel
     .getByRole("region", { name: "Eigentümer" })
     .getByRole("button", { name: "Land Niedersachsen", exact: true })
@@ -654,12 +656,15 @@ test("HanBG zeigt das Stammkapital des Landes Niedersachsen im aktuellen Profil"
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const panel = page.getByRole("dialog");
   const owners = panel.getByRole("region", { name: "Eigentümer" });
+  await expect(panel).toContainText("48,99 %");
+  await panel
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   const share = owners.getByRole("button", {
     name: "Beziehung zu Land Niedersachsen",
   });
   await expect(share).toContainText("315.978.000,00 €");
   await expect(share).toContainText("100,00 %");
-  await expect(panel).toContainText("48,99 %");
   await share.click();
   const detail = page.getByRole("dialog", { name: "Detailansicht" });
   await expect(detail).toContainText(
