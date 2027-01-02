@@ -239,6 +239,7 @@ for (const name of ["S.V. Holding Dresden", "DSGV ö. K.", "BSK 1818 AG"])
         clearRect.apply(this, args);
       };
       CanvasRenderingContext2D.prototype.drawImage = function (
+        this: CanvasRenderingContext2D,
         ...args: unknown[]
       ) {
         // Sample the erased line layer before background light is added to it.
