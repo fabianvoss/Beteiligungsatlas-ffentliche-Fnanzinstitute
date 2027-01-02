@@ -637,6 +637,47 @@ test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn ers
   );
 });
 
+test("Bei einer unbenannten Institution passt der vollständige belegte Anteil auf die freie Linie", () => {
+  const owned = {
+    ...line("focus", "a", "12,00 %"),
+    after: "inkl. zugerechneter",
+  };
+  const selection = {
+    ...chosenOf("focus", { own: [owned] }),
+    clouds: {
+      at: new Map([["a", { x: 290, y: 0 }]]),
+      middle: { x: 0, y: 0 },
+      clouds: [],
+      opens: new Map([["a", { sign: 1, name: 2 }]]),
+    },
+  };
+  const opening = frame(
+    { focus: [51, 160], a: [341, 160] },
+    {
+      active: true,
+      morph: 1,
+      selection,
+      open: [{ line: owned, own: true }],
+      shown: { recorded: [owned], own: [owned] },
+    },
+  );
+  const base = { ...opening, symbols: new Set(opening.items) };
+  const measure = letters({ institutions: [] }).measure;
+  assert.ok(sceneOf(base).lines.some(({ line }) => line === owned));
+  const figures = cloudRelationFigures(base, measure);
+  assert.deepEqual(figures, cloudRelationFiguresReference(base, measure));
+  assert.equal(figures.length, 1);
+  assert.equal(figures[0].text, "12,00 % inkl. zugerechneter");
+  assert.equal(center(figures[0]).y, 160);
+  const display = { ...base, figures };
+  const target = sceneOf(display).lines.find(({ line }) => line === owned)!;
+  const point = center(target.box);
+  assert.equal(
+    told(hit(display, { x: Math.round(point.x), y: Math.round(point.y) })),
+    owned,
+  );
+});
+
 test("Mehrere echte Ausstanzungen dürfen zusammen keinen ganzen vorher sichtbaren Strich verdecken", () => {
   const edge = {
     line: line("a", "b"),

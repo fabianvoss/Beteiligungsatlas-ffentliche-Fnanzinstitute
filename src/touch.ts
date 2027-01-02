@@ -489,9 +489,9 @@ function scene(frame: Tappable, reuse: boolean): Scene {
   return scene;
 }
 
-/** At a resting cloud frame, request a real visible marker only for an
- * opened named neighbor whose own line has no independently robust scene
- * target. The original hit oracle and all strokes stay unchanged. */
+/** In a resting cloud, an opened neighbor can reveal a missing share on
+ * its line. Named neighbors without an independently robust scene target
+ * can also ask for a relationship marker. */
 export function cloudRelationFigures(
   frame: Tappable,
   measure: Measure,
@@ -524,17 +524,28 @@ function relationFigures(
   measure: Measure,
   probes?: CloudTapProbes<Tappable>,
 ): Frame["figures"] {
-  if (!chosen(frame)?.clouds || frame.morph < 0.99) return [];
+  const active = chosen(frame);
+  if (!active?.clouds || frame.morph < 0.99) return [];
+  const atOpening = Math.abs(frame.camera.k / active.opens - 1) <= 1e-6;
+  const written = new Set(frame.figures.map(({ line }) => line));
   const candidates = frame.open.flatMap((o) => {
     const cloud = cloudNeighbor(frame, o);
     if (!cloud || !openedCloudNeighbor(frame, cloud)) return [];
     const item = frame.items.find((i) => i.id === cloud)!;
     const label = frame.labels.get(item);
-    if (!label) return [];
+    const along =
+      atOpening &&
+      o.line.value &&
+      !written.has(o.line) &&
+      !label?.rows.some(({ line }) => line === o.line)
+        ? o
+        : undefined;
+    if (!label && !along) return [];
     return [
       {
         line: o.line,
         label,
+        along,
         text: o.line.value ? figureText(o.line) : o.line.kind,
       },
     ];
@@ -542,7 +553,9 @@ function relationFigures(
   if (!candidates.length) return [];
   const targets = (probes ? sceneOf(frame) : sceneReference(frame)).lines;
   const given = new Set(targets.map((t) => t.line));
-  const requests = candidates.filter((r) => !given.has(r.line));
+  const requests = candidates.flatMap((r) =>
+    !given.has(r.line) ? [r] : r.along ? [{ ...r, label: undefined }] : [],
+  );
   if (!requests.length) return [];
   const protectedTargets = targets.flatMap((target) => {
     const p = center(target.box),

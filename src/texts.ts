@@ -1132,9 +1132,8 @@ export function visibleStrokeLength(
   );
 }
 
-/** An otherwise untappable own ray may receive an actual measured
- * relationship-kind row beside its named, opened neighbor. Re-use the
- * ordinary Board's room oracle with the real finished frame's reservations;
+/** An own ray may receive a missing value on the line or a marker beside
+ * its named neighbor. Re-use the Board with the finished frame's reservations;
  * a marker takes no symbol/name, existing figure or verified target. */
 export function reserveCloudFigures(
   frame: Pick<
@@ -1153,7 +1152,12 @@ export function reserveCloudFigures(
     | "open"
   >,
   measure: Measure,
-  requests: readonly { line: Line; label: Label; text: string }[],
+  requests: readonly {
+    line: Line;
+    label?: Label;
+    along?: Open;
+    text: string;
+  }[],
   protectedTargets: readonly Point[],
   keepsTargets: (
     figures: readonly Figure[],
@@ -1216,10 +1220,9 @@ export function reserveCloudFigures(
     ...(frame.headings ?? []),
   ];
   const figures: Figure[] = [];
-  for (const { line, label, text } of requests) {
+  for (const { line, label, along, text } of requests) {
     const w = measure.row({ text }) + 6,
       h = 14,
-      mid = center(label),
       space = 3;
     const at = (x: number, y: number): Rect => ({
       left: x - w / 2,
@@ -1227,23 +1230,33 @@ export function reserveCloudFigures(
       top: y - h / 2,
       bottom: y + h / 2,
     });
-    const options = [
-      at(mid.x, label.bottom + space + h / 2),
-      at(mid.x, label.top - space - h / 2),
-      at(label.right + space + w / 2, mid.y),
-      at(label.left - space - w / 2, mid.y),
-      // Just as with a row above/below, use the actual first/last visual
-      // name row on either side. Centering alone can cover an existing
-      // neighboring line target in the middle of a multi-row name.
-      at(label.right + space + w / 2, label.top + h / 2),
-      at(label.right + space + w / 2, label.bottom - h / 2),
-      at(label.left - space - w / 2, label.top + h / 2),
-      at(label.left - space - w / 2, label.bottom - h / 2),
-      at(label.left + w / 2, label.bottom + space + h / 2),
-      at(label.right - w / 2, label.bottom + space + h / 2),
-      at(label.left + w / 2, label.top - space - h / 2),
-      at(label.right - w / 2, label.top - space - h / 2),
-    ];
+    const options = along
+      ? [0.5, 0.4, 0.6, 0.3, 0.7].map((t) =>
+          at(
+            mix(along.from.x, along.to.x, t),
+            mix(along.from.y, along.to.y, t),
+          ),
+        )
+      : [];
+    const mid = label && center(label);
+    if (label && mid)
+      options.push(
+        at(mid.x, label.bottom + space + h / 2),
+        at(mid.x, label.top - space - h / 2),
+        at(label.right + space + w / 2, mid.y),
+        at(label.left - space - w / 2, mid.y),
+        // Just as with a row above/below, use the actual first/last visual
+        // name row on either side. Centering alone can cover an existing
+        // neighboring line target in the middle of a multi-row name.
+        at(label.right + space + w / 2, label.top + h / 2),
+        at(label.right + space + w / 2, label.bottom - h / 2),
+        at(label.left - space - w / 2, label.top + h / 2),
+        at(label.left - space - w / 2, label.bottom - h / 2),
+        at(label.left + w / 2, label.bottom + space + h / 2),
+        at(label.right - w / 2, label.bottom + space + h / 2),
+        at(label.left + w / 2, label.top - space - h / 2),
+        at(label.right - w / 2, label.top - space - h / 2),
+      );
     const possible: { box: Rect; affected: number; crossings: number }[] = [];
     for (const box of options) {
       if (!board.inside(box) || !board.free(box)) continue;

@@ -8,6 +8,7 @@ import {
   cloudCaption,
   shapeClouds,
 } from "./cloud-shape.ts";
+import { cloudFullAt } from "./cloud-symbols.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
 import { gap, overlaps, square, type Point, type Rect } from "./point.ts";
@@ -733,6 +734,9 @@ export function arrange(
         ),
       );
     }
+    // A neighbor-only estimate can be 1 even when a caption, the focus or
+    // the screen edge leaves no opening slot. It is still a growing star.
+    if (sign === 1 && !symbols.has(id)) sign = cloudFullAt;
     opens.set(id, {
       sign: symbols.has(id) ? 1 : sign,
       name: Math.max(symbols.has(id) ? 1.05 : sign * 1.05, name),

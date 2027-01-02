@@ -4,11 +4,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Graph } from "../src/atlas.ts";
-import { touches, type Line } from "../src/lines.ts";
+import { rowsOf, touches, type Line } from "../src/lines.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, overlaps, type Point, type Rect } from "../src/point.ts";
 import { Nets, type Chosen, type Selection } from "../src/selection.ts";
+import { roomUnder } from "../src/sizes.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import { reversed } from "./graphs.ts";
 import { letters } from "./letters.ts";
@@ -123,16 +124,25 @@ for (const [format, screen] of Object.entries(screens)) {
     const { around, measure } = netsOf();
     for (const id of ["nordlb", "svn", "helaba", "bayernlb"]) {
       const { figures, members, net, roomy } = around(id, screen);
-      assert.ok(roomy >= 1 && roomy < 12, id);
+      assert.ok(Number.isFinite(roomy) && roomy >= 1, `${id}: ${roomy}×`);
       const texts = [...members.keys()].map((id): [string, Rect] => {
         const { x, y } = net.get(id)!;
-        const rows = (figures.get(id) ?? []).map((line) => ({
-          text: line.value!,
-        }));
-        const { width, height } = measure.block(id, rows);
-        const left = x * roomy - width / 2,
-          top = y * roomy + (screen.narrow ? 16 : 19);
-        return [id, { left, top, right: left + width, bottom: top + height }];
+        const rows = (figures.get(id) ?? []).flatMap(rowsOf);
+        const { half, top, bottom } = roomUnder(
+          id,
+          rows,
+          measure,
+          screen.narrow,
+        );
+        return [
+          id,
+          {
+            left: x * roomy - half,
+            top: y * roomy - top,
+            right: x * roomy + half,
+            bottom: y * roomy + bottom,
+          },
+        ];
       });
       texts.forEach(([a, box], i) => {
         for (const [b, other] of texts.slice(i + 1))

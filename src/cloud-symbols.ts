@@ -5,6 +5,8 @@ import { symbolBodyRadius } from "./symbols.ts";
 
 /** The bright part of a cloud star; its light can shine into adjacent light. */
 export const cloudCore = 3;
+/** Relative zoom where a growing cloud symbol can reach its usual size. */
+export const cloudFullAt = 1.25;
 
 export function cloudSymbolSize(
   at: Point,
@@ -17,7 +19,7 @@ export function cloudSymbolSize(
   // gesture already adds visible ink, and a quarter step makes a full sign.
   const wanted = Math.min(
     usual,
-    symbolFrom + ((usual - symbolFrom) * (zoom - 1)) / 0.25,
+    symbolFrom + ((usual - symbolFrom) * (zoom - 1)) / (cloudFullAt - 1),
   );
   let room = symbolBodyRadius(wanted);
   for (const body of bodies) room = Math.min(room, gap(at, body) - body.radius);

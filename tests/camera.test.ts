@@ -182,6 +182,8 @@ for (const [stock, map] of [
     test(`Wer an der Auswahl heranzoomt, hat sie wieder: ${stock}, ${format}`, () => {
       const drive = new Drive(chosen);
       const { zooms } = chosen.sky;
+      const openingZoom = drive.times;
+      const opening = [drive.where(id), drive.where("hanbg")];
       drive.zoomTo(zooms.left * 1.1, () => middle(chosen));
       assert.deepEqual(drive.focused, []);
       drive.zoomTo(zooms.left * 0.9, () => middle(chosen));
@@ -193,9 +195,12 @@ for (const [stock, map] of [
       drive.zoomTo(zooms.sky * 1.2, () => drive.where(id));
       assert.deepEqual(drive.focused, [undefined, id]);
       assert.equal(drive.journey.active, true);
-      // All of it comes back into the picture.
-      drive.zoomTo(zooms.opens * 1.05, () => drive.where(id));
-      near(drive.where(id), middle(chosen), 1);
+      // Bring the same measured arrangement back at its opening scale.
+      drive.zoomTo(openingZoom, () => drive.where(id));
+      drive.zoom(openingZoom / drive.times, drive.where(id));
+      assert.ok(Math.abs(drive.times / openingZoom - 1) < 1e-9);
+      near(drive.where(id), opening[0]);
+      near(drive.where("hanbg"), opening[1]);
       assert.equal(drive.journey.focusing, 1);
     });
 
