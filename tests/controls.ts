@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import type { Point } from "../src/point.ts";
+import { clamp, type Point } from "../src/point.ts";
 
 /** Up to this width the atlas shows its controls for a phone. */
 export const phone = (page: Page) => page.viewportSize()!.width <= 760;
@@ -179,7 +179,70 @@ export const back = (page: Page) =>
   page.getByRole("button", { name: "Zurück", exact: true });
 export const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
-/** Opens the way of a line in a calculated view. */
+async function findLine(
+  page: Page,
+  focus: string,
+  from: string,
+  to: string,
+  numbered: boolean,
+) {
+  const network = net(page);
+  const control = link(page, from, to).and(
+    network.locator(
+      numbered ? ".quote:not(.beyond,.unlabeled)" : ".quote:not(.beyond)",
+    ),
+  );
+  const endpoint = network.getByRole("button", {
+    name: focus === from ? to : from,
+    exact: true,
+  });
+  const center = ({
+    x,
+    y,
+    width,
+    height,
+  }: Point & { width: number; height: number }) => ({
+    x: x + width / 2,
+    y: y + height / 2,
+  });
+  for (let step = 0; step < 8; step++) {
+    if (await control.count()) return control;
+    const area = (await network.boundingBox())!;
+    const point = await endpoint.boundingBox();
+    if (!point) break;
+    const middle = center(area);
+    const anchor = center(point);
+    const dx = middle.x - anchor.x;
+    const dy = middle.y - anchor.y;
+    if (Math.abs(dx) > area.width / 3 || Math.abs(dy) > area.height / 3)
+      await pan(page, middle, {
+        x: middle.x + clamp(dx, -area.width / 3, area.width / 3),
+        y: middle.y + clamp(dy, -area.height / 3, area.height / 3),
+      });
+    else await zoom(page, "in", anchor);
+    await settled(page);
+  }
+  if (await control.count()) return control;
+}
+
+/** Brings the named relationship into view through the map's own gestures. */
+export async function approachLine(
+  page: Page,
+  focus: string,
+  from: string,
+  to: string,
+  numbered = false,
+) {
+  const control = await findLine(page, focus, from, to, numbered);
+  expect(
+    control,
+    `Reachable map relationship ${from} → ${to} at ${focus}`,
+  ).toBeDefined();
+  await expect(control!).toHaveCount(1);
+  return control!;
+}
+
+/** Opens the exact relationship from the focused institution's map. */
 export async function openWay(
   page: Page,
   sight: "Einfluss" | "Vermögen",
@@ -188,14 +251,17 @@ export async function openWay(
 ) {
   await choose(page, from);
   await show(page, sight);
-  // Where many lines meet, only the net at its other end offers this one.
-  if (!(await link(page, from, to).count())) {
+  let control = await findLine(page, from, from, to, false);
+  if (!control) {
     await choose(page, to);
     await show(page, sight);
+    control = await approachLine(page, to, from, to);
   }
-  // In a dense net another figure may lie above it.
-  await link(page, from, to).dispatchEvent("click");
-  await expect(wayResult(page)).toBeVisible();
+  await expect(control).toHaveCount(1);
+  await control.press("Enter");
+  await expect(
+    page.getByRole("region", { name: `Weg von ${from} zu ${to}`, exact: true }),
+  ).toBeVisible();
   await settled(page);
 }
 

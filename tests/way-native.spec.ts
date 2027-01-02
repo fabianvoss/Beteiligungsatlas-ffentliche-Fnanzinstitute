@@ -7,9 +7,9 @@ import { pathToFileURL } from "node:url";
 import { atlas } from "../src/model.ts";
 import { stepLines } from "../src/surroundings.ts";
 import {
+  approachLine,
   back,
   choose,
-  link,
   net,
   settled,
   show,
@@ -79,8 +79,7 @@ async function actualOpen(
   return page.evaluate(() => window.nativeWaySnapshot());
 }
 async function enter(page: Page, from: string, to: string) {
-  const quote = link(page, from, to);
-  await expect(quote).toHaveCount(1);
+  const quote = await approachLine(page, from, from, to);
   await quote.focus();
   await quote.press("Enter");
   await expect(wayResult(page)).toBeVisible();
