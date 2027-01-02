@@ -42,7 +42,11 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   const desktop = info.project.name === "Desktop";
   await openMap(page, desktop);
   await choose(page, "VBG");
-  const id = "sparkasse-suedwestpfalz";
+  // The measured Chromium touch opening leaves an early gap at Rhein-Haardt.
+  const id =
+    info.project.name === "Mobil"
+      ? "sparkasse-rhein-haardt"
+      : "sparkasse-suedwestpfalz";
   const sample = () => page.evaluate((id) => window.cloudTarget(id), id);
   const before = await sample();
   expect(before.target.symbol).toBe(false);
