@@ -195,6 +195,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
         .sort(),
     ).toEqual(quotes.map(({ id }) => id).sort());
     expect(opening.evidence.lines.every((l) => l.painted && l.hit)).toBe(true);
+    let atOpening = true;
     for (const quote of quotes) {
       const line = opening.lines.find(({ id }) => id === quote.id)!;
       const witness = opening.evidence.lines.find(({ id }) => id === quote.id)!;
@@ -203,10 +204,17 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
       if (witness.quote !== undefined)
         expect(witness.quote, quote.id).toBe(text);
       else {
-        await choose("BayernLB");
-        const start = await page.evaluate(() => window.holdingsObserved());
-        expect(start.camera).toEqual(opening.camera);
-        await proveQuoteRoom(page, start, line, { expected, count });
+        if (!atOpening) {
+          await choose("BayernLB");
+          const start = await page.evaluate(() => window.holdingsPaintedPose());
+          expect(start).toMatchObject({
+            focus: institution,
+            camera: opening.camera,
+            way: false,
+          });
+        }
+        await proveQuoteRoom(page, opening, line, { expected, count });
+        atOpening = false;
       }
     }
   }

@@ -61,7 +61,7 @@ export async function proveQuoteRoom(
     await zoom(page, "in", { x, y });
     await settled(page);
     const previous = near.camera.k;
-    near = await page.evaluate(() => window.holdingsObserved());
+    near = await page.evaluate((id) => window.holdingsObserved(id), line.id);
     expect(near.camera.k).toBeGreaterThan(previous);
     poses.push(near);
     const found = near.evidence.lines.find((l) => l.id === line.id);
