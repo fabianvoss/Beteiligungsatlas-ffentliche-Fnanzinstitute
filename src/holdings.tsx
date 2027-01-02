@@ -51,9 +51,11 @@ function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
     before: least ? "mindestens" : undefined,
     after: stake.unknownHolders
       ? "Halter nicht bekannt"
-      : attributed
-        ? "inkl. zugerechneter"
-        : undefined,
+      : stake.openClassAllocation
+        ? "Klassenzuordnung offen"
+        : attributed
+          ? "inkl. zugerechneter"
+          : undefined,
     title:
       `${short(source)} → ${short(target)} · ` +
       (sight === "influence" ? "Einfluss " : "Gesamtanteil ") +
@@ -64,6 +66,7 @@ function lineOf(sight: Calculated, stake: ViewStake): TotalLine {
         : attributed
           ? " inkl. zugerechneter Anteile"
           : "") +
+      (stake.openClassAllocation ? " · Klassenzuordnung offen" : "") +
       (!indirect
         ? ", nur unmittelbar"
         : direct

@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-28",
+  "updated": "2027-01-01",
   "scope": "BayernLB und mittelbare Träger über die BayernLB Holding AG",
   "gaps": "Nennbeträge des Grundkapitals und der Anteile an der BayernLB Holding AG zum Stichtag sind offen. Die unmittelbare Bankbeteiligung ist exakt belegt.",
   "sources": [
@@ -296,7 +296,7 @@
       "short": "SVB",
       "name": "Sparkassenverband Bayern",
       "kind": "Verband",
-      "structure": "nicht erfasst",
+      "structure": "teilweise",
       "identity": [
         {
           "source": "bayernlb-satzung",
@@ -333,7 +333,39 @@
             "extract": "zentraler Dienstleister und Interessenvertreter"
           }
         ]
-      }
+      },
+      "capitalClasses": [
+        {
+          "id": "I",
+          "name": "Stammkapital I",
+          "capital": {
+            "value": "23097704320",
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 45 · Bilanz · Passiva · A. Eigenmittel",
+                "extract": "I. Stammkapital I · 1. Nennbetrag · 230.977.043,20",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "name": "Stammkapital II",
+          "capital": {
+            "value": "60752169351",
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 45 · Bilanz · Passiva · A. Eigenmittel",
+                "extract": "II. Stammkapital II · 1. Nennbetrag · 607.521.693,51",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "relationships": [
@@ -452,7 +484,21 @@
           }
         ]
       },
-      "open": "Exakter Nennbetrag und Grundkapital der Holding zum Stichtag bleiben offen."
+      "open": "Exakter Nennbetrag und Grundkapital der Holding zum Stichtag bleiben offen. Der BayernLB-Konzernabschluss belegt nach dem Aktientransfer 19,83 %. Die im SVB-Abschluss getrennt genannten 2,92 % und 22,08 % ergeben 25,00 %. Die Aufteilung der belegten 19,83 % auf die Kapitalklassen ist offen.",
+      "context": [
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen /Stammkapital I",
+          "extract": "Bayerische Landesbank Holding AG, München · 1.201.139.487,00 · 2,92",
+          "asOf": "2025-12-31"
+        },
+        {
+          "source": "svb-jahresabschluss-2025",
+          "location": "PDF-S. 91 · Anlage 5 · Stammkapitalfinanzierte Beteiligungen /Stammkapital II",
+          "extract": "Bayerische Landesbank Holding AG, München · 1.201.139.487,00 · 22,08",
+          "asOf": "2025-12-31"
+        }
+      ]
     }
   ],
   "coverage": [

@@ -366,6 +366,25 @@ test("Zugesagte Namen stehen, bevor andere wählen", () => {
   assert.equal(sideOf(placed, "Nord"), 1);
 });
 
+test("Im Filter bekommt die gewählte Institution den Platz vor der verbundenen", () => {
+  const chosen = want("Nord", 600, 200, { sides: [0], priority: 2 });
+  const neighbor = want("Ost", 675, 200, {
+    sides: [1],
+    promised: 1,
+    priority: 1,
+  });
+  const { labels, symbols, shrunk } = placeTexts(
+    [neighbor, chosen],
+    { screen: laptop, zoom: 2, sparse: false, open: [] },
+    nowhere,
+    measure,
+  );
+  assert.ok(labels.has(chosen.id));
+  assert.ok(!labels.has(neighbor.id));
+  assert.deepEqual(symbols, new Set([neighbor.id, chosen.id]));
+  assert.equal(shrunk.size, 0);
+});
+
 test("Die Planung nimmt nur eine Seite, die bis zur nächsten Stufe frei bleibt", () => {
   const nord = want("Nord", 600, 200, { sides: [0, 1], size: 20 });
   // Free right of it now, but a step closer the other symbol stands there.

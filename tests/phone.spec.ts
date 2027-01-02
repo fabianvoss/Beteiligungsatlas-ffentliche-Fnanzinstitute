@@ -298,8 +298,11 @@ for (const width of [761, 900, 1050]) {
   test(`Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen bei ${width} × 600`, async ({
     page,
   }) => {
+    // Load the full stock and switch through both calculations before opening the note.
+    test.setTimeout(60_000);
     await page.setViewportSize({ width, height: 600 });
     await page.goto(atlas);
+    await expect(page.getByRole("main")).toHaveCSS("padding-bottom", "70px");
     const search = page.getByRole("searchbox");
     const net = page.getByRole("region", { name: "Beteiligungsnetz" });
     const chosen = page.getByRole("region", { name: "Kurzvorschau" });
@@ -324,11 +327,11 @@ for (const width of [761, 900, 1050]) {
     expect(picture).toEqual(before);
     const zoomBox = (await page.locator(".zoom").boundingBox())!;
     expect(note.x + note.width).toBeLessThanOrEqual(zoomBox.x);
-    for (const entry of await page.locator(".legend span").all()) {
-      const box = (await entry.boundingBox())!;
-      expect(box.y).toBeGreaterThanOrEqual(note.y + note.height);
-      expect(box.y + box.height).toBeLessThanOrEqual(600);
-    }
+    const filter = (await page
+      .getByRole("button", { name: "Filter", exact: true })
+      .boundingBox())!;
+    expect(filter.y).toBeGreaterThanOrEqual(note.y + note.height);
+    expect(filter.y + filter.height).toBeLessThanOrEqual(600);
     await context.click();
     const panel = page.getByRole("dialog");
     await expect(panel.getByText(/^Ohne /)).toBeVisible();
@@ -371,21 +374,6 @@ test("Kopfzeile und Hilfe zeigen die Beziehungsarten ohne Filter", async ({
       await expect(help.getByText(kind, { exact: true })).toBeVisible();
     await help.getByRole("button", { name: "Schließen" }).click();
   }
-});
-
-test("Auch beim Verkleinern nennt die Legende eines dichten Netzes nur seine Arten", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1264, height: 585 });
-  await page.goto(atlas);
-  const search = page.getByRole("searchbox");
-  await search.fill("NORD/LB");
-  await search.press("Enter");
-  const legend = page.locator(".legend span");
-  await expect(legend.first()).toBeVisible();
-  const kinds = await legend.allTextContents();
-  await zoom(page, "out");
-  await expect(legend).toHaveText(kinds);
 });
 
 test("Am Handy steht der Name dicht neben dem Pfeil zurück", async ({

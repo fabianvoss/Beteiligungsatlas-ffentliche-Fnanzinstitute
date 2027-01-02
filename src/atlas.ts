@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { netViews } from "./views.ts";
-import { partitionEndpoint } from "./owner-partition.ts";
+import {
+  partitionCapitalClasses,
+  partitionEndpoint,
+} from "./owner-partition.ts";
+import {
+  classInterest,
+  classPercentage,
+  validateClassAllocations,
+  validateClassHoldings,
+} from "./capital-classes.ts";
 import {
   add,
   capitalShares,
@@ -101,6 +110,10 @@ const institution = z.strictObject({
   structure: z.enum(["vollständig", "teilweise", "nicht erfasst", "entfällt"]),
   capital: money.optional(),
   capitalBasis: fact(text).optional(),
+  capitalClasses: z
+    .array(z.strictObject({ id: text, name: text, capital: money }))
+    .min(1)
+    .optional(),
 });
 const role = z.enum([
   "Trägerschaft",
@@ -156,6 +169,34 @@ const relationship = z
       .optional(),
     /** The member's share laid down by the Verband. Null states that one exists but is unknown. */
     associationShare: fact(associationShare.nullable()).optional(),
+    classShares: z
+      .array(
+        z.strictObject({
+          id: text,
+          share: fact(
+            z
+              .string()
+              .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/)
+              .transform(classPercentage)
+              .nullable(),
+          ),
+        }),
+      )
+      .min(1)
+      .optional(),
+    classAllocations: z
+      .array(
+        z.strictObject({
+          onward: z.array(text),
+          shares: fact(
+            z
+              .array(z.strictObject({ id: text, part: associationShare }))
+              .min(1),
+          ),
+        }),
+      )
+      .min(1)
+      .optional(),
     /** The source prints the Verbandsanteil rounded to the given quotePrecision. */
     roundedShare: z.literal(true).optional(),
     /** A documented financial majority in a Sparkassenzweckverband without a majority of votes (ADR-0009). */
@@ -249,6 +290,11 @@ function validate(data: Snapshot) {
   unique(sources.map((s) => s.id));
   unique(relationships.map((r) => JSON.stringify([r.source, r.target])));
   const ids = new Set(institutions.map((i) => i.id));
+  const classified = new Map(
+    institutions.flatMap((i) =>
+      i.capitalClasses ? [[i.id, i.capitalClasses] as const] : [],
+    ),
+  );
   const units = new Set(
     institutions
       .filter((i) => i.kind === "Unselbstständige Einheit")
@@ -257,6 +303,11 @@ function validate(data: Snapshot) {
   for (const i of institutions) {
     if (i.type && i.kind !== "Verband")
       throw Error(i.type + " ohne Verband: " + i.id);
+    if (
+      i.capitalClasses &&
+      (i.kind !== "Verband" || i.capital || i.capitalBasis)
+    )
+      throw Error("Kapitalklassen mit anderer Anteilsgrundlage: " + i.id);
     if (
       units.has(i.id) &&
       (i.structure !== "entfällt" || i.capital || i.capitalBasis)
@@ -289,6 +340,18 @@ function validate(data: Snapshot) {
       throw Error("Beziehungsart fehlt: " + r.id);
     if (r.combined && !r.capital && !r.quote)
       throw Error("Zusammengefasste Quote ohne Quote oder Betrag: " + r.id);
+    if (r.classShares && !classified.has(r.target))
+      throw Error("Klassenanteil ohne Kapitalklassen: " + r.id);
+    if (
+      classified.has(r.target) &&
+      (r.capital || r.quote || r.capitalParticipation || r.associationShare)
+    )
+      throw Error("Kapitalklassen mit anderer Anteilsgrundlage: " + r.id);
+    if (
+      r.classShares &&
+      !r.roles.some((role) => role.value === "Mitgliedschaft")
+    )
+      throw Error("Klassenanteil ohne belegte Mitgliedschaft: " + r.id);
     unique(
       r.roles.flatMap((role) => (role.value === null ? [] : [role.value])),
     );
@@ -342,6 +405,17 @@ function validate(data: Snapshot) {
         throw Error("Weiterer oder ungeklärter Träger neben: " + r.id);
     }
   }
+  for (const [id, classes] of classified)
+    validateClassHoldings(
+      classes,
+      relationships.filter((r) => r.target === id),
+    );
+  const allocations = relationships.filter((r) => r.classAllocations);
+  if (allocations.length) {
+    const byId = new Map(relationships.map((r) => [r.id, r]));
+    for (const edge of allocations)
+      validateClassAllocations(edge, classified.get(edge.source), byId);
+  }
   for (const g of groups) {
     unique(g.members);
     if (!ids.has(g.target)) throw Error("Unbekanntes Ziel: " + g.target);
@@ -380,6 +454,7 @@ function validate(data: Snapshot) {
       i.basis,
       i.capital,
       i.capitalBasis,
+      ...(i.capitalClasses?.map((row) => row.capital) ?? []),
     ])
       checkFact(value);
   }
@@ -392,6 +467,8 @@ function validate(data: Snapshot) {
       r.combined,
       r.associationShare,
       r.noVotingMajority,
+      ...(r.classShares?.map((row) => row.share) ?? []),
+      ...(r.classAllocations?.map((row) => row.shares) ?? []),
     ])
       checkFact(value);
     check(r.note?.evidence, true);
@@ -482,20 +559,38 @@ function matches(cents: bigint, base: bigint, bp: number, precision: number) {
   return cents * 20000n >= min * base && cents * 20000n <= max * base;
 }
 function resolvedBasis(
-  target: Pick<Snapshot["institutions"][number], "capital" | "capitalBasis">,
+  target: Pick<
+    Snapshot["institutions"][number],
+    "capital" | "capitalBasis" | "capitalClasses"
+  >,
 ) {
   const open =
     target.capitalBasis !== undefined && target.capitalBasis.value === null;
-  return { open, base: open ? null : (target.capital?.value ?? null) };
+  const classCapital = target.capitalClasses?.reduce(
+    (sum, { capital }) => sum + capital.value!,
+    0n,
+  );
+  return {
+    open,
+    base: open ? null : (classCapital ?? target.capital?.value ?? null),
+  };
 }
 function resolve(
   r: Snapshot["relationships"][number],
-  target: Pick<Snapshot["institutions"][number], "capital" | "capitalBasis">,
+  target: Pick<
+    Snapshot["institutions"][number],
+    "capital" | "capitalBasis" | "capitalClasses"
+  >,
 ) {
   const { open, base } = resolvedBasis(target);
   const cents = r.capital?.value ?? null;
   const published = r.quote?.value ?? null;
   const computed = quote(cents, base);
+  const classStake =
+    target.capitalClasses && r.classShares
+      ? classInterest(target.capitalClasses, r.classShares)
+      : undefined;
+  const weighted = classStake?.weighted?.value;
   if (
     base !== null &&
     cents !== null &&
@@ -505,11 +600,16 @@ function resolve(
     throw Error("Abweichung von der veröffentlichten Kapitalquote: " + r.id);
   if (published !== null && published % r.quotePrecision !== 0)
     throw Error("Ungültige Rundungsgenauigkeit der Kapitalquote: " + r.id);
-  const bp = open ? null : (computed ?? published);
+  const bp = open
+    ? null
+    : weighted
+      ? quote(weighted.numerator, weighted.denominator)
+      : (computed ?? published);
   const hasCapital =
     r.capitalParticipation?.value === true ||
     cents !== null ||
-    published !== null;
+    published !== null ||
+    !!classStake?.components.some(({ share }) => share);
   const kinds: RelationshipKind[] = r.roles.flatMap((role) =>
     role.value === null ? [] : [role.value],
   );
@@ -523,6 +623,7 @@ function resolve(
     cents,
     bp,
     associationBp: share && quote(share.numerator, share.denominator),
+    ...(classStake && { classStake }),
   };
 }
 export type Connection = ReturnType<typeof resolve>;
@@ -592,7 +693,7 @@ function measuredBy(
 function capitalStructure(
   target: Pick<
     Snapshot["institutions"][number],
-    "structure" | "capital" | "capitalBasis" | "id"
+    "structure" | "capital" | "capitalBasis" | "capitalClasses" | "id"
   >,
   incoming: Connection[],
   summaries: Snapshot["groups"],
@@ -602,7 +703,7 @@ function capitalStructure(
     ? (target.capitalBasis.value ?? "Kapital (Bezugsgröße offen)")
     : "Stammkapital";
   const rows = incoming.filter(
-    (r) => r.capital || r.quote || r.capitalParticipation,
+    (r) => r.capital || r.quote || r.capitalParticipation || r.classStake,
   );
   const status = target.structure;
   if (
@@ -878,6 +979,7 @@ export function loadAtlas(
   const endpointMode = options.associationEndpoints
     ? {
         partition: partitionEndpoint,
+        partitionCapitalClasses,
         cycles: options.associationEndpoints === "cycles",
         influenceCycles: options.influenceCycles,
         nonDivisibleAttributed: options.nonDivisibleAttributed,

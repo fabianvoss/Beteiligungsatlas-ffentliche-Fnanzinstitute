@@ -27,18 +27,6 @@
 .holdings p span {
   display: block;
 }
-.legend .dashes {
-  width: 22px;
-  height: 0;
-  border-radius: 0;
-  border-top: 2px dashed #76b8ff;
-}
-.legend .solid {
-  border-top-style: solid;
-}
-.legend .dots {
-  border-top-style: dotted;
-}
 @media (max-width: 760px) {
   .holdings button {
     padding: 0;
@@ -62,7 +50,7 @@
   }
 }
 /* Up to here the row has no room for the note beside the name. It moves into
-   the bar below the net, above the legend and beside the zoom. The bar is high
+   the bar below the net, above the filter and beside the zoom. The bar is high
    enough for it in every view, so that switching never moves the net. */
 @media (min-width: 761px) and (max-width: 1050px) {
   /* Also .preview, or its own lines of text would set the size. */
@@ -76,14 +64,9 @@
     font-size: 12px;
     line-height: 16px;
   }
-  /* Side by side, the legend below keeps its lines. */
+  /* The two parts of the note can share a line on wider screens. */
   .preview .holdings p span {
     display: inline;
-  }
-  .map .legend {
-    bottom: 3px;
-    height: 42px;
-    line-height: 14px;
   }
   .map .zoom {
     bottom: 14px;

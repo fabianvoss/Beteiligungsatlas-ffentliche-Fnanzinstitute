@@ -1,3 +1,4 @@
+import { ClassEvidence } from "./class-evidence.tsx";
 import { AssociationContext } from "./association-presentation.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -250,6 +251,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           )}
         </div>
       )}
+      <ClassEvidence row={r} />
       {r.associationShare && (
         <>
           <div
@@ -418,7 +420,7 @@ function Help() {
         am Rechner mit Plus und Minus. „Zurück“ stellt den vorigen Ausschnitt
         wieder her. Das Kreuz neben dem Profil hebt die Auswahl auf, das Netz
         bleibt an derselben Stelle. „Gesamtansicht“ und das Zeichen des Atlas
-        zeigen wieder alle Institutionen.
+        führen zur Gesamtansicht.
       </p>
       <p>
         In der Gesamtansicht sind alle Institutionen als Lichter zu sehen. Je
@@ -433,6 +435,13 @@ function Help() {
         kommt, wird deutlich und zeigt Namen und Anteile. Weit herausgezoomt
         führt das Netz in die Gesamtansicht zurück. Dort leuchtet die letzte
         Auswahl noch etwas heller.
+      </p>
+      <p>
+        „Filter“ hebt eine oder mehrere Arten hervor. Direkt verbundene
+        Institutionen bleiben sichtbar, die übrigen verblassen an ihrem Platz.
+        Bei ausgewählter Institution oder geöffnetem Weg ruht der Filter. Bund
+        und Länder bilden eine Art. Gesellschaften umfassen auch Stiftungen und
+        unselbstständige Einheiten.
       </p>
       <h3>Farben und Zeichen</h3>
       {narrow && (

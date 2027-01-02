@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
 import type { Graph } from "./atlas.ts";
+import type { Highlight } from "./frame.ts";
 import { listen } from "./gestures.ts";
 import type { TotalLine, TotalNet } from "./holdings.tsx";
 import { wayDestination } from "./lines.ts";
@@ -16,7 +17,6 @@ import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
-import { categories } from "./symbols.ts";
 import {
   calculatedLines,
   recordedLines,
@@ -47,6 +47,7 @@ const covered = (result: HTMLElement | null | undefined, map: HTMLElement) => {
 
 export function Network({
   full,
+  highlight,
   navigation,
   holdings,
   way,
@@ -55,6 +56,7 @@ export function Network({
 }: {
   /** The whole net, unchanged in every view. */
   full: Graph;
+  highlight?: Highlight;
   navigation: Navigation;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
@@ -242,6 +244,7 @@ export function Network({
     picture.current!.show(
       {
         recorded,
+        highlight,
         focus,
         own,
         calculated: !!holdings,
@@ -259,7 +262,7 @@ export function Network({
       },
       aim,
     );
-  }, [view, recorded, own, history, holdings, steps, way]);
+  }, [view, recorded, highlight, own, history, holdings, steps, way]);
   useEffect(
     () => () => {
       known.current = undefined;
@@ -376,34 +379,6 @@ export function Network({
               ? "Vergrößern zeigt alle Namen und Anteile."
               : "Vergrößern zeigt mehr Namen, das Profil alle Verbindungen."}
           </p>
-        )}
-      </div>
-      <div className="legend">
-        {Object.entries(categories)
-          .filter(([kind]) => full.institutions.some((n) => n.kind === kind))
-          .map(([, c]) => (
-            <span key={c.label}>
-              <i style={{ background: c.color }} />
-              {c.label}
-            </span>
-          ))}
-        {holdings && !way && (
-          <span>
-            <i className="dashes solid" />
-            Durchgezogen: unmittelbar
-          </span>
-        )}
-        {holdings && !way && (
-          <span>
-            <i className="dashes" />
-            Gestrichelt: ganz oder teilweise mittelbar
-          </span>
-        )}
-        {!way && own.some((line) => line.style === "unproven") && (
-          <span>
-            <i className="dashes dots" />
-            Gepunktet: nicht belegt
-          </span>
         )}
       </div>
       <div className={"zoom glass" + (!focus && scene?.away ? " moved" : "")}>

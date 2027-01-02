@@ -9,18 +9,27 @@ import {
   X,
 } from "lucide-react";
 import { createRoot } from "react-dom/client";
+import { counts, highlight, type Choice } from "./highlight.ts";
+import { InstitutionFilter } from "./institution-filter.tsx";
 import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import { atlas, date, historical, hyphenated, sightNames } from "./model.ts";
+import {
+  atlas,
+  date,
+  filterLands,
+  historical,
+  hyphenated,
+  sightNames,
+} from "./model.ts";
 import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
-const { graph } = atlas;
+const { graph, landsOf } = atlas;
 function Header({
   select,
   openResult,
@@ -172,6 +181,10 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
+  const [choice, setChoice] = useState<Choice>({ groups: new Set() });
+  const { land } = choice;
+  const filterTotals = useMemo(() => counts(graph, landsOf, land), [land]);
+  const filter = useMemo(() => highlight(graph, landsOf, choice), [choice]);
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
@@ -294,6 +307,13 @@ function App() {
             {!warned && !current && <CoverageButton select={select} />}
           </div>
           <div className="net-area">
+            <InstitutionFilter
+              totals={filterTotals}
+              lands={filterLands}
+              choice={choice}
+              paused={!!(focus || way)}
+              onChange={setChoice}
+            />
             {/* Before the map, so that Tab leads on into the way. */}
             {calculated && wayLine && (
               <WayResult
@@ -311,6 +331,7 @@ function App() {
             )}
             <Network
               full={graph}
+              highlight={filter}
               navigation={navigation}
               holdings={shown?.net}
               way={wayLine}

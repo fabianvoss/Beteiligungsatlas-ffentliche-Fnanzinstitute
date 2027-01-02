@@ -297,3 +297,57 @@ test("solange die Zeichen fehlen, stehen nur die Linien da", () => {
   painter.paint(frame, 1);
   assert.equal(texts(above.calls).length, 2);
 });
+
+test("der Filter dimmt Sterne am Platz und zeichnet nur Linien zur Wahl", () => {
+  const { paint, below, above } = painting();
+  const bank = item("bank", 70, 165, { highlight: "chosen" });
+  const neighbor = item("nachbar", 190, 160, { highlight: "near" });
+  const rest = item("rest", 315, 160, { highlight: "faded" });
+  const recorded = [
+    { id: "sichtbar", source: "bank", target: "nachbar", kind: "Trägerschaft" },
+    {
+      id: "ausgeblendet",
+      source: "nachbar",
+      target: "rest",
+      kind: "Trägerschaft",
+    },
+  ] as Line[];
+  const items = [bank, neighbor, rest];
+  const plain = sky(
+    items.map(({ highlight: _, ...star }) => star),
+    [],
+    {
+      shown: { recorded, own: [] },
+    },
+  );
+  const stars = () =>
+    above
+      .filter(({ op }) => op === "drawImage")
+      .map(({ args, globalAlpha }) => ({
+        args,
+        globalAlpha: Number(globalAlpha),
+      }));
+  paint(plain);
+  const ordinary = stars();
+  paint(
+    sky(items, [], {
+      shown: plain.shown,
+      highlight: {
+        chosen: new Set(["bank"]),
+        near: new Set(["nachbar"]),
+      },
+    }),
+  );
+  const filtered = stars();
+  assert.deepEqual(
+    filtered.map(({ args }) => args),
+    ordinary.map(({ args }) => args),
+  );
+  assert.ok(filtered[0].globalAlpha < filtered[1].globalAlpha);
+  assert.ok(filtered[1].globalAlpha < filtered[2].globalAlpha);
+  const strokes = below.filter(({ op }) => op === "stroke");
+  assert.deepEqual((strokes[0].args[0] as Path).points, [
+    [bank.x, bank.y],
+    [neighbor.x, neighbor.y],
+  ]);
+});

@@ -3,7 +3,6 @@ import {
   backToNet,
   calculation,
   choose,
-  phone,
   settled,
   show,
   sightButton,
@@ -144,7 +143,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   await expect(figures).toHaveCount(assets("BayernLB").figures);
   await expect(figure("Freistaat Bayern", "BayernLB")).toHaveText("80,17 %");
   await expect(figure("SVB", "BayernLB")).toHaveText(
-    "19,83 % Halter nicht bekannt",
+    "offen Klassenzuordnung offen",
   );
   await expect(node("Freistaat Bayern")).toBeInViewport();
   await expect(network.locator(".planet:not(.fade)")).toHaveCount(
@@ -153,16 +152,11 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   // Only lines to the chosen institution remain.
   await expect(lines).toHaveCount(assets("BayernLB").lines);
   expect(await dash("SVB", "BayernLB")).toBe("dashed");
-  // A phone has no room for the key below the net and explains it in the help.
-  const key = page.getByText("Gestrichelt: ganz oder teilweise mittelbar");
-  if (phone(page)) {
-    await expect(key).toBeHidden();
-    await page.getByRole("button", { name: "Hilfe" }).click();
-    await expect(panel).toContainText(
-      "gestrichelte laufen ganz oder teilweise",
-    );
-    await panel.getByRole("button", { name: "Schließen" }).click();
-  } else await expect(key).toBeVisible();
+  await page.getByRole("button", { name: "Hilfe", exact: true }).click();
+  await expect(
+    panel.getByText(/gestrichelte laufen ganz oder teilweise über andere/),
+  ).toBeVisible();
+  await panel.getByRole("button", { name: "Schließen" }).click();
 
   await calculation(page, figure("Freistaat Bayern", "BayernLB"));
   const path = panel.getByRole("listitem", {
@@ -403,7 +397,6 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures } = parts(page);
-  await expect(page.locator(".legend")).toContainText("Stiftung");
   await choose("Weser-Elbe Sparkasse");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
@@ -471,7 +464,6 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, panel } = parts(page);
-  await expect(page.locator(".legend")).toContainText("Versicherer");
   await choose("Brandkasse Hannover");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
@@ -1035,11 +1027,10 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
     "offen",
   );
   expect(await dash("Land Saarland", "SRV Beteiligungs-GmbH")).toBe("dotted");
-  const key = page.getByText("Gepunktet: nicht belegt");
-  if (phone(page)) {
-    await page.getByRole("button", { name: "Hilfe" }).click();
-    await expect(panel).toContainText("Gepunktete Beteiligungen sind");
-  } else await expect(key).toBeVisible();
+  await page.getByRole("button", { name: "Hilfe", exact: true }).click();
+  await expect(
+    panel.getByText(/Gepunktete Beteiligungen sind zum Stichtag nicht belegt/),
+  ).toBeVisible();
 });
 
 test("Ein nur teilweise erfasster Halter steht selbst da, der Rechenweg nennt den Teil dahinter", async ({

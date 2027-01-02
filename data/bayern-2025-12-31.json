@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "scope": "Bayern – Sparkassen, Förderinstitute, BayernLB-Töchter unabhängig geprüft; Versicherungskammer Bayern Paket 11 erfasst",
   "gaps": "Unabhängige Belegprüfung VKB ausstehend; offene Stichtagsanteile insbesondere BayBG/BGG/KGG, VBG, getrennte Bezugsgrößen SVB. Siehe Recherchenotiz.",
   "sources": [
@@ -12648,20 +12648,7 @@
       "id": "kreissparkasse-traunstein-trostberg-mitglied-svb",
       "source": "kreissparkasse-traunstein-trostberg",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-traun-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,13",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-traun-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,59",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -12678,7 +12665,37 @@
           }
         ]
       },
-      "open": "1,13 % Stammkapital I und 0,59 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "1.13",
+            "evidence": [
+              {
+                "source": "by-traun-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,13",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "0.59",
+            "evidence": [
+              {
+                "source": "by-traun-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,59",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "sparkasse-allgaeu-mitglied-svb",
@@ -13972,20 +13989,7 @@
       "id": "sparkasse-ansbach-mitglied-svb",
       "source": "sparkasse-ansbach",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-ans-2025",
-          "location": "S. 8 (PDF-S. 12)",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,1",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-ans-2025",
-          "location": "S. 8 (PDF-S. 12)",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 2,7",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -14002,7 +14006,37 @@
           }
         ]
       },
-      "open": "2,1 % Stammkapital I und 2,7 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "2.1",
+            "evidence": [
+              {
+                "source": "by-ans-2025",
+                "location": "S. 8 (PDF-S. 12)",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,1",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "2.7",
+            "evidence": [
+              {
+                "source": "by-ans-2025",
+                "location": "S. 8 (PDF-S. 12)",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 2,7",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-ansbach-sparkasse-ansbach",
@@ -14280,20 +14314,7 @@
       "id": "sparkasse-aschaffenburg-miltenberg-mitglied-svb",
       "source": "sparkasse-aschaffenburg-miltenberg",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-abmil-2025",
-          "location": "S. 8 (PDF-S. 12)",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,53",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-abmil-2025",
-          "location": "S. 8 (PDF-S. 12)",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,17",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -14310,7 +14331,37 @@
           }
         ]
       },
-      "open": "2,53 % Stammkapital I und 3,17 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "2.53",
+            "evidence": [
+              {
+                "source": "by-abmil-2025",
+                "location": "S. 8 (PDF-S. 12)",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,53",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "3.17",
+            "evidence": [
+              {
+                "source": "by-abmil-2025",
+                "location": "S. 8 (PDF-S. 12)",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,17",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-aschaffenburg-miltenberg-sparkasse-aschaffenburg-miltenberg",
@@ -14831,20 +14882,7 @@
       "id": "sparkasse-bamberg-mitglied-svb",
       "source": "sparkasse-bamberg",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-bam-2025",
-          "location": "PDF-S. 13",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,8",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-bam-2025",
-          "location": "PDF-S. 13",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,3",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -14861,7 +14899,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "1.8",
+            "evidence": [
+              {
+                "source": "by-bam-2025",
+                "location": "PDF-S. 13",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,8",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "1.3",
+            "evidence": [
+              {
+                "source": "by-bam-2025",
+                "location": "PDF-S. 13",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,3",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-bamberg-sparkasse-bamberg",
@@ -15835,20 +15903,7 @@
       "id": "sparkasse-forchheim-mitglied-svb",
       "source": "sparkasse-forchheim",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-fo-2025",
-          "location": "PDF-S. 9",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 0,7",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-fo-2025",
-          "location": "PDF-S. 9",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,4",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -15865,7 +15920,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "0.7",
+            "evidence": [
+              {
+                "source": "by-fo-2025",
+                "location": "PDF-S. 9",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 0,7",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "0.4",
+            "evidence": [
+              {
+                "source": "by-fo-2025",
+                "location": "PDF-S. 9",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 0,4",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-forchheim-sparkasse-forchheim",
@@ -16259,20 +16344,7 @@
       "id": "sparkasse-fuerstenfeldbruck-mitglied-svb",
       "source": "sparkasse-fuerstenfeldbruck",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-ffb-2025",
-          "location": "PDF-S. 38",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,7",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-ffb-2025",
-          "location": "PDF-S. 38",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,4",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -16289,7 +16361,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "1.7",
+            "evidence": [
+              {
+                "source": "by-ffb-2025",
+                "location": "PDF-S. 38",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,7",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "1.4",
+            "evidence": [
+              {
+                "source": "by-ffb-2025",
+                "location": "PDF-S. 38",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,4",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-fuerstenfeldbruck-sparkasse-fuerstenfeldbruck",
@@ -18090,20 +18192,7 @@
       "id": "sparkasse-kulmbach-kronach-mitglied-svb",
       "source": "sparkasse-kulmbach-kronach",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-kukc-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,346",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-kukc-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,482",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -18120,7 +18209,37 @@
           }
         ]
       },
-      "open": "1,346 % Stammkapital I und 1,482 % Stammkapital II 2025; keine Gesamtquote, unterschiedliche Bezugsgrößen."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "1.346",
+            "evidence": [
+              {
+                "source": "by-kukc-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,346",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "1.482",
+            "evidence": [
+              {
+                "source": "by-kukc-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,482",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-kulmbach-kronach-sparkasse-kulmbach-kronach",
@@ -19006,20 +19125,7 @@
       "id": "sparkasse-mittelfranken-sued-mitglied-svb",
       "source": "sparkasse-mittelfranken-sued",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-mfs-2025",
-          "location": "Anhang, PDF-S. 13",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,557",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-mfs-2025",
-          "location": "Anhang, PDF-S. 13",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,163",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -19036,7 +19142,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "2.557",
+            "evidence": [
+              {
+                "source": "by-mfs-2025",
+                "location": "Anhang, PDF-S. 13",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 2,557",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "3.163",
+            "evidence": [
+              {
+                "source": "by-mfs-2025",
+                "location": "Anhang, PDF-S. 13",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 3,163",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-mittelfranken-sued-sparkasse-mittelfranken-sued",
@@ -19444,20 +19580,7 @@
       "id": "sparkasse-neu-ulm-illertissen-mitglied-svb",
       "source": "sparkasse-neu-ulm-illertissen",
       "target": "svb",
-      "context": [
-        {
-          "source": "by-nu-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,2",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-nu-2025",
-          "location": "Anhang, PDF-S. 12",
-          "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,9",
-          "asOf": "2025-12-31"
-        }
-      ],
+      "context": [],
       "role": {
         "value": "Mitgliedschaft",
         "evidence": [
@@ -19474,7 +19597,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "1.2",
+            "evidence": [
+              {
+                "source": "by-nu-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital I) · 1,2",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "1.9",
+            "evidence": [
+              {
+                "source": "by-nu-2025",
+                "location": "Anhang, PDF-S. 12",
+                "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München (Stammkapital II) · 1,9",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-neu-ulm-illertissen-sparkasse-neu-ulm-illertissen",
@@ -21018,18 +21171,6 @@
       "target": "svb",
       "context": [
         {
-          "source": "by-reg-nf-2025",
-          "location": "PDF-S. 10",
-          "extract": "Sparkassenverband Bayern, Stammkapital I […] · 2,284",
-          "asOf": "2025-12-31"
-        },
-        {
-          "source": "by-reg-nf-2025",
-          "location": "PDF-S. 10",
-          "extract": "Sparkassenverband Bayern, Stammkapital II (BayernLB Holding AG) · 1,386",
-          "asOf": "2025-12-31"
-        },
-        {
           "source": "by-reg-ja-2025",
           "location": "PDF-S. 11",
           "extract": "Sparkassenverband Bayern Körperschaft des öffentlichen Rechts, München ( Stammkapital I ) · 2,28",
@@ -21058,7 +21199,37 @@
           }
         ]
       },
-      "open": "Klassenquoten I/II 2025 im Kontext; keine Gesamtquote (#161)."
+      "open": "Eine veröffentlichte Gesamtquote ist nicht belegt. Der Anteil am gesamten Stammkapital wird aus den Klassenanteilen und den Nennbeträgen gewichtet. Für die Weiterrechnung gilt die jeweils belegte Klassenzuordnung.",
+      "classShares": [
+        {
+          "id": "I",
+          "share": {
+            "value": "2.284",
+            "evidence": [
+              {
+                "source": "by-reg-nf-2025",
+                "location": "PDF-S. 10",
+                "extract": "Sparkassenverband Bayern, Stammkapital I […] · 2,284",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        },
+        {
+          "id": "II",
+          "share": {
+            "value": "1.386",
+            "evidence": [
+              {
+                "source": "by-reg-nf-2025",
+                "location": "PDF-S. 10",
+                "extract": "Sparkassenverband Bayern, Stammkapital II (BayernLB Holding AG) · 1,386",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "zv-sparkasse-regensburg-sparkasse-regensburg",

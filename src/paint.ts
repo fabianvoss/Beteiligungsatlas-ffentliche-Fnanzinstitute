@@ -3,6 +3,7 @@
 import {
   chosen,
   ends,
+  highlightedLine,
   isOwn,
   remote,
   visible,
@@ -48,6 +49,8 @@ const figureColors = Object.fromEntries(
 
 const minimumArrowLength = 70;
 const textOutlineWidth = 3.5;
+const filterOpacity = (item: Item) =>
+  item.highlight === "faded" ? 0.18 : item.highlight === "near" ? 0.55 : 1;
 /** Fade both the star and the symbol into the top and bottom edges. */
 const starOpacity = ({ y, alpha }: Item, height: number) =>
   alpha * smooth(Math.min(y, height - y) / 22);
@@ -180,7 +183,10 @@ export class Painter {
       below.fill();
     };
     for (const [item, box] of labels)
-      erase(box, item.alpha * this.seen.get(item.id)!.name);
+      erase(
+        box,
+        item.alpha * filterOpacity(item) * this.seen.get(item.id)!.name,
+      );
     for (const box of figures) erase(box, 1);
     for (const box of frame.headings ?? []) erase(box, box.alpha);
     if (!sprites) {
@@ -214,7 +220,10 @@ export class Painter {
   }
 
   /** Clouds where the sky is dense, fading as one comes closer. */
-  private haze({ camera, screen, sky, morph }: Frame, { clouds }: Sprites) {
+  private haze(
+    { camera, screen, sky, morph, highlight }: Frame,
+    { clouds }: Sprites,
+  ) {
     const { below } = this;
     const zoom = camera.k / sky.fit;
     const haze = sky.sparse
@@ -230,7 +239,7 @@ export class Painter {
       const x = (cloud.x - camera.x) * camera.k + middle.x,
         y = (cloud.y - camera.y) * camera.k + middle.y;
       const r = cloud.r * camera.k;
-      below.globalAlpha = cloud.alpha * haze;
+      below.globalAlpha = cloud.alpha * haze * (highlight ? 0.45 : 1);
       below.drawImage(clouds[cloud.warm ? 1 : 0], x - r, y - r, 2 * r, 2 * r);
     }
   }
@@ -294,7 +303,7 @@ export class Painter {
     };
     for (const [item, box] of labels) {
       const { name, size } = this.seen.get(item.id)!;
-      ctx.globalAlpha = item.alpha * name;
+      ctx.globalAlpha = item.alpha * name * filterOpacity(item);
       ctx.textAlign = box.align;
       const x =
         box.align === "left"
@@ -369,7 +378,8 @@ export class Painter {
     const { width, height } = frame.screen;
     const active = chosen(frame);
     const { x, y, id } = item;
-    const alpha = starOpacity(item, height);
+    const opacity = filterOpacity(item);
+    const alpha = opacity * starOpacity(item, height);
     const { size } = this.seen.get(id)!;
     // Growing, the light of a star turns into its symbol.
     const symbol = smooth((size - symbolFrom) / (symbolFull - symbolFrom));
@@ -407,7 +417,7 @@ export class Painter {
       ctx.globalAlpha = alpha * dot * (degree <= 1 && !own ? 0.75 : 1);
       ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
       if (lit > 0.01) {
-        ctx.globalAlpha = lit * dot * 0.8;
+        ctx.globalAlpha = opacity * lit * dot * 0.8;
         ctx.drawImage(light, x - r, y - r, 2 * r, 2 * r);
       }
     }
@@ -438,7 +448,7 @@ export class Painter {
     const { below: ctx } = this;
     const { camera, clear, labels, morph, positions, screen, shown, sky } =
       frame;
-    const { focusing, light, selection } = frame;
+    const { focusing, light, selection, highlight } = frame;
     const active = chosen(frame);
     const near = sky.sparse
       ? 1
@@ -460,6 +470,7 @@ export class Painter {
     const focus = selection && positions.get(selection.id)!;
     for (const line of shown.recorded) {
       const { source, target } = line;
+      if (highlight && !highlightedLine(line, highlight)) continue;
       // The lines of the selection are drawn on top.
       if (active && isOwn(line, active)) continue;
       const [a, b] = ends(line, frame);
@@ -509,11 +520,13 @@ export class Painter {
       ? morph * (1 - smooth((camera.k / active.k0 - 1) / 2))
       : 0;
     for (const { role, line, path } of paths.values()) {
-      ctx.globalAlpha = alphas[role] * mix(1, 0.1, cloud);
+      ctx.globalAlpha = highlight
+        ? Math.min(0.55, alphas[role] * 2.3)
+        : alphas[role] * mix(1, 0.1, cloud);
       ctx.strokeStyle = relationshipColors[line.kind];
       ctx.stroke(path);
     }
-    if (!selection) return;
+    if (!selection || highlight) return;
 
     // The lines of the selection shine, and faintly still after leaving it.
     const alpha = mix(0.65 * light, 0.85, focusing);

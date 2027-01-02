@@ -8,6 +8,7 @@ import {
   combinedQuote,
   euro,
   percent,
+  printedPercent,
   stakeOf,
 } from "./model.ts";
 import {
@@ -175,6 +176,8 @@ function reasonText(open: OpenReason) {
     return `${names(open.institutions)} sind wechselseitig aneinander beteiligt: ${listing.format(stakes)}. Nicht jeder Anteil darin ist belegt oder eindeutig zuzurechnen, deshalb ist die Kette nur so weit gerechnet, wie die Belege reichen.`;
   }
   const r = atlas.relationship(open.connection);
+  if (open.reason === "Kapitalklassenzuordnung offen")
+    return `Für diesen Beteiligungsweg ist die Zuordnung zu den Kapitalklassen offen: ${stake(r)}.`;
   if (!isCapital(r))
     return {
       "offene Quote": `Der ${associationLabel(r.target)} ist nicht belegt: ${stake(r)}.`,
@@ -193,6 +196,8 @@ function reasonText(open: OpenReason) {
 /** Where a reason applies on the listed paths. */
 function isOpenAt(open: OpenReason, path: Path, step: Path["steps"][number]) {
   if (path.replaced) return false;
+  if (open.reason === "Kapitalklassenzuordnung offen")
+    return step.id === open.connection && step.reason?.reason === open.reason;
   return open.reason === "Kreis"
     ? step.circular &&
         [step.source, step.target].some((id) => open.institutions.includes(id))
@@ -535,7 +540,16 @@ function PathCard({
                 {reasonText(open)}
               </small>
             ))}
-            {step.input === "Betrag" ? (
+            {step.classes ? (
+              <ul>
+                {step.classes.map(({ id, name, share, printed, weight }) => (
+                  <li key={id}>
+                    {name}: {printed ? printedPercent(printed) : figure(share)}
+                    {weight.bp !== 10000 && `, Gewicht ${figure(weight)}`}
+                  </li>
+                ))}
+              </ul>
+            ) : step.input === "Betrag" ? (
               <small>
                 Kapitalquote: {euro(r.cents)} von {euro(target.structure.base)}{" "}
                 {target.structure.basisLabel}
@@ -579,18 +593,31 @@ function PathCard({
             {step.input !== "offen" && (
               <Proof
                 items={[
-                  ...(step.input === "Betrag"
+                  ...(step.classes
                     ? [
-                        ...(r.capital?.evidence ?? []),
-                        ...(target.capital?.evidence ?? []),
+                        ...(r.classShares?.flatMap(({ id, share }) =>
+                          step.classes!.some((row) => row.id === id)
+                            ? share.evidence
+                            : [],
+                        ) ?? []),
+                        ...(step.classAllocationEvidence ??
+                          target.capitalClasses?.flatMap(
+                            ({ capital }) => capital.evidence,
+                          ) ??
+                          []),
                       ]
-                    : step.basis === "Verbandsanteil"
-                      ? (r.associationShare?.evidence ?? [])
-                      : step.basis === "Alleinige Trägerschaft"
-                        ? r.roles
-                            .filter((role) => role.value === "Trägerschaft")
-                            .flatMap((role) => role.evidence)
-                        : (r.quote?.evidence ?? [])),
+                    : step.input === "Betrag"
+                      ? [
+                          ...(r.capital?.evidence ?? []),
+                          ...(target.capital?.evidence ?? []),
+                        ]
+                      : step.basis === "Verbandsanteil"
+                        ? (r.associationShare?.evidence ?? [])
+                        : step.basis === "Alleinige Trägerschaft"
+                          ? r.roles
+                              .filter((role) => role.value === "Trägerschaft")
+                              .flatMap((role) => role.evidence)
+                          : (r.quote?.evidence ?? [])),
                   ...(r.combined?.evidence ?? []),
                 ]}
               />

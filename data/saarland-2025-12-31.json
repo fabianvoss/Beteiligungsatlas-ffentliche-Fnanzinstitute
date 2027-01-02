@@ -1,6 +1,6 @@
 {
   "asOf": "2025-12-31",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "scope": "Sparkassen, Träger und öffentliche Finanzinstitute im Saarland.",
   "gaps": "Offen: Einzelanteile am SVSaar, vollständige Aktionärsstruktur der SIKB und VBG sowie Einzelquoten weiterer Verbundbeteiligungen; Fortgeltung historischer Anteile und weitere Mitgesellschafter.",
   "sources": [
@@ -2591,7 +2591,28 @@
             "asOf": "2025-12-31"
           }
         ]
-      }
+      },
+      "classAllocations": [
+        {
+          "onward": [],
+          "shares": {
+            "value": [
+              {
+                "id": "I",
+                "part": "1/1"
+              }
+            ],
+            "evidence": [
+              {
+                "source": "svb-jahresabschluss-2025",
+                "location": "PDF-S. 68 · Fußnote 8",
+                "extract": "Die über den DSGV gehaltene Anteile an der DekaBank sowie die Anteile an der VKB wurden dem Stammkapital I zugeordnet.",
+                "asOf": "2025-12-31"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "svrp-vkb",

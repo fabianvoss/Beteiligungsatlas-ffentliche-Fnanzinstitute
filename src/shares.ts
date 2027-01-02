@@ -1,6 +1,25 @@
 import type { Connection, ProfileData, RelationshipKind } from "./atlas.ts";
 import { associationOwners } from "./association-endpoints.ts";
-import type { Band, partitionEndpoint } from "./owner-partition.ts";
+import { classesOnPath } from "./capital-classes.ts";
+import type {
+  Band,
+  partitionCapitalClasses,
+  partitionEndpoint,
+} from "./owner-partition.ts";
+
+import {
+  add,
+  equal,
+  greater,
+  half,
+  multiply,
+  none,
+  reduce,
+  whole,
+  type Ratio,
+} from "./ratio.ts";
+
+export { add, equal, greater, half, reduce, whole } from "./ratio.ts";
 
 /** What the stakes in an institution are measured by, and the Beziehungsart that carries it. */
 export const basisKinds = {
@@ -9,40 +28,6 @@ export const basisKinds = {
   "Alleinige Trägerschaft": "Trägerschaft",
 } as const satisfies Record<string, RelationshipKind>;
 export type Basis = keyof typeof basisKinds;
-
-type Ratio = { numerator: bigint; denominator: bigint };
-const none: Ratio = { numerator: 0n, denominator: 1n };
-export const whole: Ratio = { numerator: 1n, denominator: 1n };
-export const half: Ratio = { numerator: 1n, denominator: 2n };
-export function reduce(numerator: bigint, denominator: bigint): Ratio {
-  let [a, b] = [numerator, denominator];
-  while (b) [a, b] = [b, a % b];
-  return { numerator: numerator / a, denominator: denominator / a };
-}
-/** Equal denominators first, because shortening every step is slow with many paths. */
-export function add(ratios: Ratio[]) {
-  const parts = new Map<bigint, bigint>();
-  for (const { numerator, denominator } of ratios)
-    parts.set(denominator, (parts.get(denominator) ?? 0n) + numerator);
-  return [...parts].reduce(
-    (total, [denominator, numerator]) =>
-      reduce(
-        total.numerator * denominator + numerator * total.denominator,
-        total.denominator * denominator,
-      ),
-    none,
-  );
-}
-const multiply = (ratios: Ratio[]) =>
-  reduce(
-    ratios.reduce((all, r) => all * r.numerator, 1n),
-    ratios.reduce((all, r) => all * r.denominator, 1n),
-  );
-
-export const equal = (a: Ratio, b: Ratio) =>
-  a.numerator === b.numerator && a.denominator === b.denominator;
-export const greater = (a: Ratio, b: Ratio) =>
-  a.numerator * b.denominator > b.numerator * a.denominator;
 
 export type Share =
   | {
@@ -223,6 +208,7 @@ export type OpenReason =
         | "Beteiligung nicht belegt"
         | "Quellenkonflikt"
         | "Quellenkonflikt zur Bezugsgröße"
+        | "Kapitalklassenzuordnung offen"
         | "zusammengefasste Quote"
         | "Überschneidung";
       connection: string;
@@ -241,6 +227,8 @@ export type OwnPart = {
   /** Whether more than the stated part is possible. */
   open: boolean;
 };
+
+type ClassRemainder = ReturnType<typeof partitionCapitalClasses>["components"];
 
 /** Whether a circle changes anything, given what is proven. */
 export const hasOwn = ({ share }: OwnPart) =>
@@ -289,6 +277,7 @@ export function capitalShares(
     | "structure"
     | "capital"
     | "capitalBasis"
+    | "capitalClasses"
     | "association"
     | "stakes"
     | "collective"
@@ -298,6 +287,7 @@ export function capitalShares(
   /** Rules for association holdings; earlier snapshots keep their original result. */
   endpointMode?: {
     partition: typeof partitionEndpoint;
+    partitionCapitalClasses: typeof partitionCapitalClasses;
     cycles?: boolean;
     influenceCycles?: boolean;
     nonDivisibleAttributed?: readonly string[];
@@ -312,7 +302,13 @@ export function capitalShares(
   /** What the published figure contains besides the holder's own direct stake. */
   const combined = (r: Connection) => r.combined?.value ?? null;
   const basisOf = (r: Connection) => profile(r.target).stakes.basis;
+  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
+  const measuredClasses = (weighted?: Band | null) =>
+    weighted
+      ? { input: "veröffentlichte Quote" as const, share: bandOf(weighted) }
+      : { input: "offen" as const, share: open };
   function measure(r: Connection) {
+    if (r.classStake) return measuredClasses(r.classStake.weighted);
     const basis = basisOf(r);
     if (basis !== "Kapitalquote") {
       const value =
@@ -409,7 +405,8 @@ export function capitalShares(
     const among = stakes.filter(
       (r) => ids.includes(r.source) && ids.includes(r.target),
     );
-    const isCertain = (r: Connection) => !openReason(r, true) && !mayRepeat(r);
+    const isCertain = (r: Connection) =>
+      !r.classStake && !openReason(r, true) && !mayRepeat(r);
     const certain = among.filter(isCertain);
     const back = (bound: "value" | "min" | "max") =>
       returning(
@@ -436,17 +433,46 @@ export function capitalShares(
     /** A quote may include some of the ways already, so what circles add is left out. */
     repeated = false,
     residualSource = false,
+    classRemainder?: ClassRemainder,
   ) {
+    const remainder = classRemainder && classesOnPath(chain, 0, classRemainder);
     const steps = chain.map((r, i) => {
-      const reason = openReason(r, i > 0);
-      const conflicted = reason === "Quellenkonflikt";
+      const allocation =
+        r.classStake && i + 1 < chain.length
+          ? classesOnPath(chain, i + 1, r.classStake.components)
+          : undefined;
+      const classes = i + 1 === chain.length ? r.classStake : allocation;
+      const reason =
+        (i === 0 && classRemainder && !remainder) ||
+        (r.classStake && i + 1 < chain.length && !classes)
+          ? ("Kapitalklassenzuordnung offen" as const)
+          : r.classStake
+            ? classes?.weighted
+              ? null
+              : ("offene Quote" as const)
+            : openReason(r, i > 0);
+      const measured = r.classStake
+        ? measuredClasses(classes?.weighted)
+        : measure(r);
       return {
         id: r.id,
         source: r.source,
         target: r.target,
         basis: basisOf(r),
         combined: combined(r),
-        ...(conflicted ? { input: "offen" as const, share: open } : measure(r)),
+        ...(reason === "Quellenkonflikt"
+          ? { input: "offen" as const, share: open }
+          : measured),
+        ...(classes && {
+          classes: classes.components.map(({ id, name, share, weight }) => ({
+            id,
+            name,
+            share: share ? bandOf(share) : open,
+            ...(share?.printed && { printed: share.printed }),
+            weight: calculated(weight),
+          })),
+          ...(allocation && { classAllocationEvidence: allocation.evidence }),
+        }),
         reason: reason && { reason, connection: r.id },
       };
     });
@@ -492,10 +518,21 @@ export function capitalShares(
       steps.some((s) => s.reason) ||
       chain.slice(1).some((r) => mayRepeat(r, chain[0].source))
         ? open
-        : product(steps.map((s) => s.share));
+        : product([
+            ...steps.map((s) => s.share),
+            ...(remainder?.weighted ? [bandOf(remainder.weighted)] : []),
+          ]);
     return {
       steps,
       own,
+      ...(remainder?.weighted && {
+        classRemainder: remainder.weighted,
+        remainderClasses: remainder.components.map(({ id, name, share }) => ({
+          id,
+          name,
+          share: share ? bandOf(share) : open,
+        })),
+      }),
       plain,
       share: own.length
         ? product([plain, ...own.map((o) => growth(o.share))])
@@ -1026,10 +1063,13 @@ export function capitalShares(
     target: string,
     visited: string[] = [],
     residualSource = false,
+    classRemainder?: ClassRemainder,
   ) {
     const ways = chains(source, target).sort((a, b) => a.length - b.length);
     const repeated = ways.some((chain) => chain.some((r) => mayRepeat(r)));
-    const recorded = ways.map((chain) => path(chain, repeated, residualSource));
+    const recorded = ways.map((chain) =>
+      path(chain, repeated, residualSource, classRemainder),
+    );
     const mutual = circles(source, target);
     const openParts = recorded.flatMap((p) => p.own.filter((o) => o.open));
     const circular = mutual.filter(
@@ -1286,6 +1326,18 @@ export function capitalShares(
   const partitionOf = remember((id: string) => {
     const p = profile(id);
     if (!endpointMode || p.kind !== "Verband") return undefined;
+    if (p.capitalClasses) {
+      const partition = endpointMode.partitionCapitalClasses(
+        p,
+        bandOf,
+        (r) => r.kinds.includes("Kapitalbeteiligung") && !combined(r),
+      );
+      return {
+        ids: partition.holders,
+        residual: partition.residual,
+        classes: partition.components,
+      };
+    }
     const partition = endpointMode.partition(p, (r) => ({
       share: measure(r).share,
       proven: !openReason(r, true) && !combined(r),
@@ -1299,7 +1351,20 @@ export function capitalShares(
   });
   const throughAssociation = (row: Connection) =>
     partitionOf(row.target)?.ids.has(row.id) ?? true;
-  const bandOf = (b: Band) => calculated(b.value, b.min, b.max);
+  const classesOf = (id: string) =>
+    profile(id).capitalClasses ? partitionOf(id)?.classes : undefined;
+  const lacksClassProof = (share: ReturnType<typeof calculate>) =>
+    share.known.state !== "berechnet" &&
+    share.paths.length > 0 &&
+    share.paths.every((path) =>
+      path.steps.some(
+        (step, index) =>
+          step.reason?.reason === "Kapitalklassenzuordnung offen" ||
+          (index < path.steps.length - 1 &&
+            !!step.classes &&
+            step.share.state !== "berechnet"),
+      ),
+    );
   function scaleResult(share: ReturnType<typeof calculate>, factor: Band) {
     const f = bandOf(factor);
     const by = (s: Share) => (s.state === "berechnet" ? product([s, f]) : s);
@@ -1492,6 +1557,7 @@ export function capitalShares(
                 .filter(throughAssociation)
                 .map((r) => r.source),
               residual: found.residual,
+              ...(found.classes && { retain: true }),
             }
           );
         })
@@ -1603,38 +1669,37 @@ export function capitalShares(
     const divided = ownersOf(
       id,
       [...last].map((source) => {
-        const factor = partition?.residual.get(source);
+        const classRemainder = classesOf(source);
+        const factor = classRemainder
+          ? undefined
+          : partition?.residual.get(source);
+        const external = !!((factor || classRemainder) && endpointMode?.cycles);
         const measured = upwards.calculate(
           source,
           id,
           [],
-          !!(factor && endpointMode?.cycles),
+          external,
+          classRemainder,
         );
         if (beforeUp) {
-          const baseline = beforeUp(
-            source,
-            id,
-            [],
-            !!(factor && endpointMode?.cycles),
-          );
-          verifyComplex(measured, baseline, !!factor);
+          const baseline = beforeUp(source, id, [], external, classRemainder);
+          verifyComplex(measured, baseline, !!(factor || classRemainder));
           // A hard endpoint itself can hide the alternate leg of an overlapping
           // combined quote. Compare the uncut graph as well; do not make a
           // formerly overlapping figure definite by distributing its owners.
-          const uncut = beforeDown!(
-            source,
-            id,
-            [],
-            !!(factor && endpointMode?.cycles),
-          );
-          verifyComplex(baseline, uncut, !!factor);
+          const uncut = beforeDown!(source, id, [], external, classRemainder);
+          verifyComplex(baseline, uncut, !!(factor || classRemainder));
           if (excludedAttributions.size)
             verifyPolicyInteractions(calculate(source, id));
         }
         return factor ? scaleResult(measured, factor) : measured;
       }),
       endpointMode?.cycles && partition
-        ? new Set(partition.residual.keys())
+        ? new Set(
+            [...last].filter(
+              (source) => partition.residual.has(source) || classesOf(source),
+            ),
+          )
         : undefined,
     );
     if (endpointMode?.cycles && divided.some((s) => s.isOpen))
@@ -1670,9 +1735,14 @@ export function capitalShares(
       elsewhere: string[];
       unknownHolders?: Share;
       unknownHolderFactor?: Share;
+      unknownHolderClasses?: { name: string; share: Share }[];
+      openClassAllocation?: boolean;
       possibleReportedOverlap?: string[];
     }[] = [
       ...divided
+        .filter(
+          ({ share }) => classesOf(share.source) || !lacksClassProof(share),
+        )
         .filter(
           ({ share }) =>
             !endpointMode?.cycles ||
@@ -1683,7 +1753,12 @@ export function capitalShares(
         )
         .map(({ share, own: dividedOwn, deducted, isOpen }) => {
           const { source } = share;
-          const factor = partition?.residual.get(source);
+          const classRemainder = classesOf(source);
+          const factor = classRemainder
+            ? share.paths.length === 1
+              ? share.paths[0].classRemainder
+              : undefined
+            : partition?.residual.get(source);
           const own = endpointMode?.cycles
             ? [
                 ...new Map(
@@ -1696,6 +1771,13 @@ export function capitalShares(
             : dividedOwn;
           const all = calculate(source, id);
           const overlapsReported = possibleReportedOverlap(all);
+          const retainedClasses = classRemainder && [
+            ...new Map(
+              share.paths
+                .flatMap((p) => p.remainderClasses ?? [])
+                .map((part) => [part.id, part]),
+            ).values(),
+          ];
           return {
             source,
             target: id,
@@ -1703,9 +1785,19 @@ export function capitalShares(
             ...(overlapsReported.length && {
               possibleReportedOverlap: overlapsReported,
             }),
-            ...(factor && {
+            ...((factor ||
+              (classRemainder && share.known.state === "berechnet")) && {
               unknownHolders: share.known,
-              unknownHolderFactor: bandOf(factor),
+              ...(factor && { unknownHolderFactor: bandOf(factor) }),
+            }),
+            ...(classRemainder &&
+              share.open.some(
+                (item) => item.reason === "Kapitalklassenzuordnung offen",
+              ) && {
+                openClassAllocation: true,
+              }),
+            ...(retainedClasses?.length && {
+              unknownHolderClasses: retainedClasses,
             }),
             own,
             deducted,
@@ -1773,7 +1865,8 @@ export function capitalShares(
             partial: false,
             elsewhere: [] as string[],
           };
-        }),
+        })
+        .filter(({ share }) => !lacksClassProof(share)),
     ];
     const nonDivisibleAttributed = attributionRows.filter(
       (r) => scope?.has(r.source) && scope.has(r.target),
@@ -1783,11 +1876,19 @@ export function capitalShares(
         (scope?.has(r.source) && scope.has(r.target)) ||
         stakes.some((s) => s.possibleReportedOverlap?.includes(r.id)),
     );
+    const ownClasses = classesOf(id);
     return {
       stakes,
       ...(reportedAggregates.length && { reportedAggregates }),
       ...(nonDivisibleAttributed.length && { nonDivisibleAttributed }),
       ...(ownResidual && { unknownOwners: ownResidual }),
+      ...(ownResidual &&
+        ownClasses && {
+          unknownOwnerClasses: ownClasses.map(({ name, share }) => ({
+            name,
+            share: share ? bandOf(share) : open,
+          })),
+        }),
       /** Whether anything is indirect, so that the net shows more than the direct shares. */
       differs:
         between.size > 0 ||
@@ -1796,7 +1897,7 @@ export function capitalShares(
         !!partition?.ownResidual ||
         nonDivisibleAttributed.length > 0 ||
         reportedAggregates.length > 0 ||
-        stakes.some((s) => s.indirect),
+        stakes.some((s) => s.indirect || s.openClassAllocation),
       skipped,
     };
   }

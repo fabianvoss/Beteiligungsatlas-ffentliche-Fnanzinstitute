@@ -34,6 +34,7 @@ import {
 } from "./point.ts";
 import {
   ends,
+  highlightedLine,
   isOwn,
   lone,
   loneNote,
@@ -41,6 +42,7 @@ import {
   visible,
   type Camera,
   type Frame,
+  type Highlight,
   type Item,
   type Open,
   type Row,
@@ -694,6 +696,8 @@ export class Picture {
    */
   private compose(view: View): { frame: Frame; memory: Memory } {
     const { camera, active, focusing, glide, memory, goal } = view;
+    const highlight =
+      active || this.shown.way ? undefined : this.shown.highlight;
     const { width, height, mid, screen, sky } = this;
     const small = Math.min(width, height);
 
@@ -771,7 +775,22 @@ export class Picture {
           : member !== undefined
             ? 2e6 + member * 1000 + this.sky.degree(id)
             : this.sky.degree(id) + told * 1000;
-      items.push({ id, alpha, rank, clear: told, size: 0, ...p });
+      const mark =
+        highlight &&
+        (highlight.chosen.has(id)
+          ? "chosen"
+          : highlight.near.has(id)
+            ? "near"
+            : "faded");
+      items.push({
+        id,
+        alpha,
+        rank,
+        clear: told,
+        size: 0,
+        ...p,
+        ...(mark && { highlight: mark }),
+      });
     }
 
     // Away from the selection, what one has brought to the middle tells its
@@ -806,49 +825,55 @@ export class Picture {
 
     const cloudPart = morph * (glide?.part ?? 1);
     const lanes = cloudLanes(active, this.lanes, cloudPart);
-    const open = this.openLines(active, camera, positions, clear, morph, lanes);
+    const open = this.openLines(
+      active,
+      camera,
+      positions,
+      clear,
+      morph,
+      lanes,
+      highlight,
+    );
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
       ? this.netWants(active, items, camera, standings, shares, hub)
       : this.skyWants(items, camera, grown);
-    const placed = placeTexts(
-      wants,
-      {
-        screen: this.screen,
-        zoom: camera.k / this.sky.fit,
-        sparse: this.sky.sparse,
-        open,
-        headings:
-          active &&
-          focus &&
-          cloudHeadings(
-            active,
-            positions.get(active.id)!,
-            z,
-            cloudPart,
-            this.text,
-            this.narrow,
-            this.byId,
-          ),
-        net: active && {
-          way: !!active.way,
-          cloud: !!active.clouds,
-          figures: explore >= 0.5,
-          ...(active.way?.compact &&
-            active.way.destination &&
-            morph === 1 &&
-            z + 1e-6 < active.way.compact.detailAt && {
-              compact: {
-                destination: active.way.destination,
-                protectedFigures: active.way.compact.protectedFigures,
-              },
-            }),
-        },
-        goal,
+    const ground: Ground = {
+      screen: this.screen,
+      zoom: camera.k / this.sky.fit,
+      sparse: this.sky.sparse,
+      open,
+      headings:
+        active &&
+        focus &&
+        cloudHeadings(
+          active,
+          positions.get(active.id)!,
+          z,
+          cloudPart,
+          this.text,
+          this.narrow,
+          this.byId,
+        ),
+      net: active && {
+        way: !!active.way,
+        cloud: !!active.clouds,
+        figures: explore >= 0.5,
+        ...(active.way?.compact &&
+          active.way.destination &&
+          morph === 1 &&
+          z + 1e-6 < active.way.compact.detailAt && {
+            compact: {
+              destination: active.way.destination,
+              protectedFigures: active.way.compact.protectedFigures,
+            },
+          }),
       },
-      memory,
-      this.text,
-    );
+      goal,
+    };
+    const placed = highlight
+      ? this.highlightedNames(items, wants, ground, memory)
+      : placeTexts(wants, ground, memory, this.text);
     const byItem = new Map(items.map((item) => [item.id, item]));
     const { large, small: usual } = symbolSizes(this.narrow);
     for (const item of items) {
@@ -870,6 +895,7 @@ export class Picture {
       sky,
       institutions: byId,
       shown,
+      ...(highlight && { highlight }),
       lanes,
       // Showing something else moves it in place.
       camera: { ...camera },
@@ -931,6 +957,32 @@ export class Picture {
       };
     });
   }
+  private highlightedNames(
+    items: readonly Item[],
+    wants: readonly Want[],
+    ground: Ground,
+    memory: Memory,
+  ) {
+    // The last selection can make room for its own name by shrinking symbols.
+    // Keep that ordinary geometry even if the filter chooses different names.
+    const shrunk = wants.some(({ role }) => role === "left")
+      ? placeTexts(wants, ground, memory, this.text).shrunk
+      : new Map<string, readonly number[]>();
+    const marked = wants.map((want, i): Want => {
+      const mark = items[i].highlight;
+      return {
+        ...want,
+        role: undefined,
+        size: shrunk.get(want.id)?.[0] ?? want.size,
+        name: mark !== "faded",
+        promised: mark === "faded" ? undefined : want.promised,
+        priority: mark === "chosen" ? 2 : mark === "near" ? 1 : undefined,
+      };
+    });
+    const placed = placeTexts(marked, ground, memory, this.text);
+    return { ...placed, shrunk };
+  }
+
   /** Who asks for them around a selection. */
   private netWants(
     active: Selection,
@@ -1040,6 +1092,7 @@ export class Picture {
     clear: Map<string, number>,
     morph: number,
     lanes: ReadonlyMap<Line, number>,
+    highlight: Highlight | undefined,
   ): Open[] {
     const { screen } = this;
     const found: Open[] = [];
@@ -1063,7 +1116,8 @@ export class Picture {
             add(line, false);
         }
     } else if (this.sky.sparse || camera.k >= this.sky.fit * tellsLines)
-      for (const line of this.shown.recorded) add(line, true);
+      for (const line of this.shown.recorded)
+        if (!highlight || highlightedLine(line, highlight)) add(line, true);
     return found;
   }
 }

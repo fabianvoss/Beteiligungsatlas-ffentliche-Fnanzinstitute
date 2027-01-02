@@ -103,18 +103,35 @@ export function AttributionDetails({ stake }: { stake: ViewStake }) {
 }
 
 export function ResidualDetails({ stake }: { stake: ViewStake }) {
-  if (!stake.unknownHolders) return null;
+  if (!stake.unknownHolders && !stake.openClassAllocation) return null;
   return (
     <section>
-      <p>
-        {figure(stake.unknownHolders)} am Ziel werden für unbekannte Halter beim
-        Verband {atlas.profile(stake.source).short} belassen.
-      </p>
-      {stake.unknownHolderFactor && (
+      {stake.unknownHolders && (
+        <p>
+          {figure(stake.unknownHolders)} am Ziel werden für unbekannte Halter
+          beim Verband {atlas.profile(stake.source).short} belassen.
+        </p>
+      )}
+      {stake.unknownHolderFactor && !stake.unknownHolderClasses && (
         <p>
           {figure(stake.unknownHolderFactor)} der Verbandsanteile entfallen auf
           unbekannte Halter. Nur dieser Rest wird auf dessen Beteiligungsweg
           angewandt.
+        </p>
+      )}
+      {stake.unknownHolderClasses && (
+        <ul>
+          {stake.unknownHolderClasses.map(({ name, share }) => (
+            <li key={name}>
+              {name}: {figure(share)} für unbekannte Halter
+            </li>
+          ))}
+        </ul>
+      )}
+      {stake.openClassAllocation && (
+        <p>
+          Die Zuordnung zu den Kapitalklassen bleibt offen. Der unmittelbare
+          Rechtswert steht im gesonderten Beteiligungsweg.
         </p>
       )}
     </section>
@@ -148,6 +165,15 @@ export function AssociationContext({
           unbekannte Halter. Dieser Rest bleibt beim Verband; er ist keine
           Beteiligung an sich selbst.
         </p>
+      )}
+      {view.unknownOwnerClasses && (
+        <ul>
+          {view.unknownOwnerClasses.map(({ name, share }) => (
+            <li key={name}>
+              {name}: {figure(share)} für unbekannte Halter
+            </li>
+          ))}
+        </ul>
       )}
       {view.nonDivisibleAttributed?.map((row) => (
         <section key={row.id}>

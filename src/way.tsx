@@ -8,6 +8,7 @@ import {
   atlas,
   date,
   percent,
+  printedPercent,
   sightNames,
   sightNotes,
   stepFigure,
@@ -195,6 +196,17 @@ function reasons(stake: ViewStake) {
     sentences.push(
       `Der Weg über ${short(id)} ist nicht belegt und bleibt offen.`,
     );
+  for (const step of stake.steps) {
+    const classes = atlas.relationship(step.id).classStake?.components;
+    if (!classes) continue;
+    const values = classes.map(
+      ({ name, share }) =>
+        `${name}: ${share?.printed ? printedPercent(share.printed) : "offen"}`,
+    );
+    sentences.push(
+      `${short(step.from)} an ${short(step.to)}: ${values.join(", ")}. Für Einfluss zählen die Anteile gewichtet nach den Beträgen der Kapitalklassen.`,
+    );
+  }
   return sentences;
 }
 
@@ -273,7 +285,9 @@ export function WayCalculation({
           {value}.{stake.deducted && ` ${circleSentences(stake).join(" ")}`}
         </p>
       )}
-      {stake.unknownHolders && <h3>Gesondert: rechtlicher Beteiligungsweg</h3>}
+      {(stake.unknownHolders || stake.openClassAllocation) && (
+        <h3>Gesondert: rechtlicher Beteiligungsweg</h3>
+      )}
       {from.map((holder) => (
         <ShareCalculation
           key={holder}

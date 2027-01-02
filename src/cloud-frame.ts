@@ -29,6 +29,7 @@ const item = (a: Item, b: Item) =>
   point(a, b) &&
   same(a.alpha, b.alpha) &&
   same(a.rank, b.rank) &&
+  a.highlight === b.highlight &&
   same(a.clear, b.clear) &&
   same(a.size, b.size);
 const label = (a: Label, b: Label) =>
@@ -65,6 +66,7 @@ export function sameCloudFrame(a: Frame, b: Frame) {
   // All fields deliberately enumerated; a new Frame field needs review.
   const compared = {
     selection: true,
+    highlight: a.highlight === b.highlight,
     shown: true,
     sky: true,
     institutions: true,
