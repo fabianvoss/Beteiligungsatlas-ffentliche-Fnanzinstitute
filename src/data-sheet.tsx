@@ -22,9 +22,21 @@ const labels: Record<List, string> = {
 };
 type Page = { list: List } | { group: number; item: number };
 
+function openRecordedRelationship(id: string, sight: Sight, select: Select) {
+  const row = atlas.relationship(id);
+  select({
+    kind: "relationship",
+    id,
+    ...(sight === "assets" &&
+      atlas.profile(row.target).stakes.rows.includes(row) && {
+        offerCapitalCalculation: true,
+      }),
+  });
+}
+
 function openRelationship(entry: SheetEntry, sight: Sight, select: Select) {
   if ("relationship" in entry.opens)
-    select({ kind: "relationship", id: entry.opens.relationship });
+    openRecordedRelationship(entry.opens.relationship, sight, select);
   else if (sight !== "direct")
     select({ kind: "way", sight, stake: entry.opens.stake });
 }
@@ -302,7 +314,11 @@ export function DataSheet({
                         <button
                           aria-label={`Beziehung zu ${name} · ${figure} · ${amount}`}
                           onClick={() =>
-                            select({ kind: "relationship", id: relationship })
+                            openRecordedRelationship(
+                              relationship,
+                              sight,
+                              select,
+                            )
                           }
                         >
                           <span>
@@ -344,7 +360,11 @@ export function DataSheet({
                           <button
                             aria-label={"Beziehung zu " + name + " · " + figure}
                             onClick={() =>
-                              select({ kind: "relationship", id: relationship })
+                              openRecordedRelationship(
+                                relationship,
+                                sight,
+                                select,
+                              )
                             }
                           >
                             {figure} <ChevronRight size={16} />

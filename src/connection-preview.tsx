@@ -97,6 +97,26 @@ export function ConnectionPreview({
           Alle Fundstellen <ChevronRight size={16} aria-hidden="true" />
         </button>
       )}
+      {selection.kind === "relationship" &&
+        selection.offerCapitalCalculation && (
+          <button
+            className="outline"
+            type="button"
+            onClick={(event) =>
+              select(
+                {
+                  kind: "share",
+                  source: view.source,
+                  target: view.target,
+                  expanded: true,
+                },
+                event.currentTarget,
+              )
+            }
+          >
+            Rechenweg <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        )}
       <button
         className="outline"
         type="button"

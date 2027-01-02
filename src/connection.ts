@@ -60,7 +60,7 @@ export function relationshipSources(atlas: Atlas, row: Connection) {
 }
 
 export type ConnectionSelection =
-  | { kind: "relationship"; id: string }
+  | { kind: "relationship"; id: string; offerCapitalCalculation?: true }
   | { kind: "share"; source: string; target: string }
   | { kind: "way"; sight: Calculated; stake: ViewStake };
 
