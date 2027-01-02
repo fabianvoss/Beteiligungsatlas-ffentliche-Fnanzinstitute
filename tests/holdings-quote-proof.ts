@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { net, phone, settled, zoom } from "./controls.ts";
+import { hasTouch, net, settled, zoom } from "./controls.ts";
 import type {} from "./holdings-native-entry.ts";
 import { exactQuoteShortage } from "./holdings-quote-room.ts";
 
@@ -111,6 +111,6 @@ export async function tapPaintedHolding(
   expect(line?.at).toBeDefined();
   const { x, y } = line!.at!;
   const target = { x: opening.zone.x + x, y: opening.zone.y + y };
-  if (phone(page)) await page.touchscreen.tap(target.x, target.y);
+  if (await hasTouch(page)) await page.touchscreen.tap(target.x, target.y);
   else await page.mouse.click(target.x, target.y);
 }

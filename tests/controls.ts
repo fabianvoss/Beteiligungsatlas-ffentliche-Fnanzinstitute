@@ -3,8 +3,12 @@ import { clamp, type Point } from "../src/point.ts";
 
 /** Up to this width the atlas shows its controls for a phone. */
 export const phone = (page: Page) => page.viewportSize()!.width <= 760;
-const hasTouch = (page: Page) =>
-  page.evaluate(() => navigator.maxTouchPoints > 0);
+export const hasTouch = (page: Page) =>
+  // iPhone emulation on WebKit GTK reports zero maxTouchPoints at any width.
+  page.evaluate(
+    () =>
+      navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches,
+  );
 
 type Touch = "touchStart" | "touchMove" | "touchEnd";
 
@@ -100,13 +104,13 @@ export async function zoom(
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
     return page.getByRole("button", { name }).click();
   }
-  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const box = (await net.boundingBox())!;
+  const network = net(page);
+  const box = (await network.boundingBox())!;
   const { x, y } = place ?? {
     x: box.x + box.width / 2,
     y: box.y + box.height / 2,
   };
-  const touch = await fingers(page, net, y);
+  const touch = await fingers(page, network, y);
   // At the edge of the screen both fingers still have to be on it.
   const room = Math.min(x, page.viewportSize()!.width - x) - 2;
   const from = Math.min(100, room / Math.max(1, steps[direction]));
