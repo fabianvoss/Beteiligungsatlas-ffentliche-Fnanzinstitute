@@ -307,6 +307,13 @@ function App() {
             {!warned && !current && <CoverageButton select={select} />}
           </div>
           <div className="net-area">
+            <InstitutionFilter
+              totals={filterTotals}
+              lands={filterLands}
+              choice={choice}
+              paused={!!(focus || way)}
+              onChange={setChoice}
+            />
             {/* Before the map, so that Tab leads on into the way. */}
             {calculated && wayLine && (
               <WayResult
@@ -322,13 +329,6 @@ function App() {
                 }}
               />
             )}
-            <InstitutionFilter
-              totals={filterTotals}
-              lands={filterLands}
-              choice={choice}
-              paused={!!(focus || way)}
-              onChange={setChoice}
-            />
             <Network
               full={graph}
               highlight={filter}

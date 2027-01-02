@@ -450,7 +450,12 @@ test("Mit der Tastatur führt Tab vom Knopf zu den Institutionen und den Zahlen 
   page,
   browserName,
 }) => {
+  const filter = page.getByRole("button", { name: /^Filter(?:$|:)/ });
+  await filter.click();
+  await page.getByRole("combobox", { name: "Bundesland" }).selectOption("ni");
+  await page.keyboard.press("Escape");
   await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
+  await expect(filter).toHaveAccessibleName("Filter: Niedersachsen (ruht)");
   await expect(
     way(page).getByRole("button", { name: "Rechenweg" }),
   ).toBeFocused();
