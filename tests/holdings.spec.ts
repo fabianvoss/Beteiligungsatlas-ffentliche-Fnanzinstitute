@@ -5,9 +5,11 @@ import {
   backToNet,
   calculation,
   choose,
+  pan,
   settled,
   show,
   sightButton,
+  title,
   wayResult,
   wholeNet,
   zoom,
@@ -17,6 +19,7 @@ import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
 import { figureText } from "../src/lines.ts";
 import { recordedLinesOf } from "../src/net-of.ts";
+import { clamp } from "../src/point.ts";
 import { assetExpectation, assetStakeValue, institutionId } from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
@@ -411,15 +414,50 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await expect(panel).toContainText("9,12 % + 48,99 % ≈ 58,11 %");
   await backToNet(page);
   await show(page, "Unmittelbar");
-  const direct = await approachLine(
-    page,
-    "Land Niedersachsen",
-    "Land Niedersachsen",
-    "NORD/LB",
-    true,
-  );
+  await expect(title(page)).toHaveText("Land Niedersachsen");
+  await expect(share).toHaveAccessibleName(/9,12 %/);
+  const direct = share.and(network.locator(".quote:not(.beyond,.unlabeled)"));
+  const returned = process.env.ATLAS_URL
+    ? undefined
+    : await page.evaluate(() => window.holdingsObserved("ni-nordlb"));
+  if (returned) {
+    const [line] = returned.lines;
+    expect(returned.focus).toBe("ni");
+    expect(line).toMatchObject({ id: "ni-nordlb", label: "9,12 %" });
+    expect(exactRecordedStroke(line, returned.evidence.lines[0])).toBe(true);
+    if (!(await direct.count())) {
+      const { width, height, foot } = returned.screen;
+      const x = width / 2;
+      const y = (height - foot) / 2;
+      const middle = { x: returned.zone.x + x, y: returned.zone.y + y };
+      await pan(page, middle, {
+        x: middle.x + clamp(x - line.to.x, -width / 3, width / 3),
+        y: middle.y + clamp(y - line.to.y, -height / 3, height / 3),
+      });
+      await settled(page);
+    }
+  }
+  // Reopen the same focus if the pan stops short of the painted quote.
+  const reopened = !(await direct.count());
+  if (reopened) await choose("Land Niedersachsen");
   await expect(direct).toBeInViewport({ ratio: 1 });
   await expect(direct).toHaveText("9,12 %");
+  if (returned) {
+    const near = await page.evaluate(() =>
+      window.holdingsObserved("ni-nordlb"),
+    );
+    expect(near.focus).toBe("ni");
+    expect(near.evidence.lines[0]).toMatchObject({
+      id: "ni-nordlb",
+      painted: true,
+      hit: true,
+      quote: "9,12 %",
+    });
+    await test.info().attach("Direktanteil nach der Rückkehr zur Karte", {
+      body: JSON.stringify({ returned, reopened, near }),
+      contentType: "application/json",
+    });
+  }
 });
 
 async function verifyAssetOpening(page: Page, name: string) {
