@@ -656,14 +656,16 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
   const opening = process.env.ATLAS_URL
     ? undefined
     : await assetsOpening(page, "Brandkasse Hannover");
-  if (opening?.cloud && count < expected)
-    await proveHoldingsCloud(
-      page,
-      opening.focus!,
-      { count, expected },
-      { viaDirect: true },
-    );
-  else await expect(lines).toHaveCount(expected);
+  const nearDetails =
+    opening?.cloud && count < expected
+      ? await proveHoldingsCloud(
+          page,
+          opening.focus!,
+          { count, expected },
+          { viaDirect: true },
+        )
+      : undefined;
+  if (!nearDetails) await expect(lines).toHaveCount(expected);
   // On a phone the smallest wait for more room.
   expect(await figures.count()).toBeGreaterThan(9);
   // The actual stock may add or remove a capital entitlement at Consal.
@@ -713,12 +715,65 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     "Provinzial Leben Hannover",
     "90,00 %",
   );
-  await verifyAssetQuote(
-    page,
-    "Brandkasse Hannover",
-    "Provinzial Kranken Hannover",
-    "60,00 %",
-  );
+  const source = "Brandkasse Hannover";
+  const target = "Provinzial Kranken Hannover";
+  const targetId = institutionId(atlas, target);
+  const healthId = `total ${institutionId(atlas, source)} ${targetId}`;
+  if (nearDetails) {
+    const witness = nearDetails.get(healthId);
+    expect(witness?.quote).toBe("60,00 %");
+    expect(witness?.at).toBeDefined();
+    const from = await page.evaluate(() => window.holdingsObserved());
+    if (witness!.pose.startsWith("near:")) {
+      // Reproduce the independently witnessed anchor and factor with inputs
+      // on the app's map. This quote opens near Provinzial Leben.
+      const [, anchorId, factor, destination] = witness!.pose.split(":");
+      const anchor = from.cloud?.positions.find(({ id }) => id === anchorId);
+      expect(anchor?.painted).toBe(true);
+      const [x, y] = destination.split(",").map(Number);
+      const middle = { x: from.zone.x + x, y: from.zone.y + y };
+      await pan(
+        page,
+        { x: from.zone.x + anchor!.x, y: from.zone.y + anchor!.y },
+        middle,
+      );
+      await settled(page);
+      await zoom(page, "in", middle, Number(factor));
+      await settled(page);
+    }
+    const near = await page.evaluate(
+      (id) => window.holdingsObserved(id),
+      healthId,
+    );
+    expect(near.focus).toBe(institutionId(atlas, source));
+    const painted = near.evidence.lines.find(({ id }) => id === healthId);
+    expect(painted).toMatchObject({
+      painted: true,
+      hit: true,
+      quote: "60,00 %",
+    });
+    const member = near.evidence.members.find(({ id }) => id === targetId);
+    expect(member).toMatchObject({ painted: true, symbol: true, hit: true });
+    expect(completeMapName(member?.name ?? [], target)).toBe(true);
+    await test
+      .info()
+      .attach("Provinzial Kranken: gemalte und treffbare Nahquote", {
+        body: JSON.stringify({
+          witness,
+          from: from.camera,
+          near: near.camera,
+          painted,
+          member,
+        }),
+        contentType: "application/json",
+      });
+    await tapPaintedHolding(page, near, healthId);
+    await expect(wayResult(page)).toHaveAccessibleName(
+      `Weg von ${source} zu ${target}`,
+    );
+    await expect(wayResult(page)).toContainText("60,00 %");
+    await choose(source);
+  } else await verifyAssetQuote(page, source, target, "60,00 %");
   if (process.env.ATLAS_URL) {
     expect(await dash("Lüneburgische Landschaft", "Brandkasse Hannover")).toBe(
       "solid",

@@ -79,16 +79,17 @@ export async function pan(page: Page, from: Point, to: Point) {
 const steps = { in: 1.25, out: 0.8 };
 
 /**
- * One step of the zoom: two fingers on a touch device, otherwise the mouse
- * wheel at a point or the zoom button when it is available.
+ * Zoom with two fingers on a touch device, otherwise with the mouse wheel
+ * at a point or the zoom button for a standard step.
  */
 export async function zoom(
   page: Page,
   direction: keyof typeof steps,
   place?: Point,
+  factor?: number,
 ) {
   if (!(await hasTouch(page))) {
-    if (place || phone(page)) {
+    if (place || phone(page) || factor !== undefined) {
       const { x, y, width, height } = (await net(page).boundingBox())!;
       const point = place ?? { x: x + width / 2, y: y + height / 2 };
       await page.mouse.move(point.x, point.y);
@@ -98,7 +99,13 @@ export async function zoom(
           addEventListener("wheel", done, { once: true }),
         ),
       }));
-      await page.mouse.wheel(0, direction === "in" ? -100 : 100);
+      const delta =
+        factor === undefined
+          ? direction === "in"
+            ? -100
+            : 100
+          : -Math.log(factor) / 0.002;
+      await page.mouse.wheel(0, delta);
       return next.evaluate(async ({ turn }) => void (await turn));
     }
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
@@ -113,8 +120,9 @@ export async function zoom(
   const touch = await fingers(page, network, y);
   // At the edge of the screen both fingers still have to be on it.
   const room = Math.min(x, page.viewportSize()!.width - x) - 2;
-  const from = Math.min(100, room / Math.max(1, steps[direction]));
-  const apart = from * steps[direction];
+  const scale = factor ?? steps[direction];
+  const from = Math.min(100, room / Math.max(1, scale));
+  const apart = from * scale;
   await touch("touchStart", x - from, x + from);
   await touch("touchMove", x - apart, x + apart);
   await touch("touchEnd");
