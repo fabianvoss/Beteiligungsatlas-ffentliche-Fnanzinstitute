@@ -840,6 +840,24 @@ test.describe(() => {
   const relationId = "lueneburgische-landschaft-lbk";
   const pair = "lueneburgische-landschaft landschaftliche-brandkasse-hannover";
 
+  const landscape = (page: Page) =>
+    net(page).getByRole("button", { name: owner, exact: true });
+
+  /** A dense opening may show the star and stroke before their labels fit. */
+  async function revealLandscapeLabel(page: Page, label: Locator) {
+    const institution = landscape(page);
+    for (let notch = 0; notch < 8 && !(await label.isVisible()); notch++) {
+      await expect(institution).toBeInViewport();
+      const box = (await institution.boundingBox())!;
+      await zoom(page, "in", {
+        x: box.x + box.width / 2,
+        y: box.y + box.height / 2,
+      });
+      await settled(page);
+    }
+    await expect(label).toBeInViewport({ ratio: 1 });
+  }
+
   async function tapStroke(page: Page, id: string) {
     await settled(page);
     const point = process.env.ATLAS_URL
@@ -874,28 +892,10 @@ test.describe(() => {
     }) => {
       await open(page, brandkasse);
       await show(page, sight);
-      const institution = net(page).getByRole("button", {
-        name: owner,
-        exact: true,
-      });
+      const institution = landscape(page);
       const label = institution.locator("span");
       for (const target of [institution, label]) {
-        if (target === label) {
-          // In a dense opening the star may be reachable before its name fits.
-          for (
-            let notch = 0;
-            notch < 8 && !(await label.isVisible());
-            notch++
-          ) {
-            await expect(institution).toBeInViewport();
-            const box = (await institution.boundingBox())!;
-            await zoom(page, "in", {
-              x: box.x + box.width / 2,
-              y: box.y + box.height / 2,
-            });
-            await settled(page);
-          }
-        }
+        if (target === label) await revealLandscapeLabel(page, label);
         await expect(target).toBeInViewport({ ratio: 1 });
         await tap(page, target);
         await expect(title(page)).toHaveText(owner);
@@ -912,16 +912,19 @@ test.describe(() => {
       }
     });
 
-    test(`Offene Trägerschaft in „${sight}“: Weg über Linie und „offen“`, async ({
-      page,
-    }) => {
-      await open(page, brandkasse);
-      await show(page, sight);
-      const quote = link(page, owner, brandkasse);
-      for (const target of ["stroke", "quote"] as const) {
-        await expect(quote).toHaveText("offen");
-        if (target === "stroke") await tapStroke(page, `total ${pair}`);
-        else await tap(page, quote);
+    for (const entry of ["Linie", "„offen“"] as const) {
+      test(`Offene Trägerschaft in „${sight}“: Weg über ${entry}`, async ({
+        page,
+      }) => {
+        await open(page, brandkasse);
+        await show(page, sight);
+        const quote = link(page, owner, brandkasse);
+        if (entry === "Linie") await tapStroke(page, `total ${pair}`);
+        else {
+          const openQuote = quote.filter({ hasText: /^offen$/ });
+          await revealLandscapeLabel(page, openQuote);
+          await tap(page, openQuote);
+        }
         await expect(wayResult(page)).toHaveAccessibleName(
           `Weg von ${owner} zu ${brandkasse}`,
         );
@@ -929,7 +932,7 @@ test.describe(() => {
         expect(await names(page)).toEqual([owner, brandkasse]);
         await expect(net(page).locator(".quote:not(.beyond)")).toHaveCount(1);
         await expect(quote).toHaveText("offen");
-        if (target === "stroke") await tapStroke(page, `step ${pair}`);
+        if (entry === "Linie") await tapStroke(page, `step ${pair}`);
         else await tap(page, quote);
         await expectTrägerschaft(page);
         await wayResult(page)
@@ -939,8 +942,8 @@ test.describe(() => {
         await back(page).click();
         await expect(wayResult(page)).toHaveCount(0);
         await settled(page);
-      }
-    });
+      });
+    }
   }
 
   test("In „Unmittelbar“ wechselt die Institution den Fokus, ihre Linie öffnet die Beziehung", async ({
