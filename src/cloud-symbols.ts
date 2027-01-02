@@ -29,6 +29,28 @@ export function cloudSymbolSize(
         Math.max(0, top - at.y, at.y - bottom),
       ),
     );
-  const size = room / symbolBodyRadius(1);
+  return diameter(room);
+}
+
+/** Two symbols growing together each keep their share of the current gap.
+ * If one is already limited by a body or text, the other can use the rest. */
+export function shareCloudRoom(
+  at: Point,
+  size: number,
+  peers: Iterable<Readonly<Point & { size: number }>>,
+) {
+  let room = symbolBodyRadius(size);
+  for (const peer of peers) {
+    const apart = gap(at, peer);
+    room = Math.min(
+      room,
+      Math.max(apart / 2, apart - symbolBodyRadius(peer.size)),
+    );
+  }
+  return diameter(room);
+}
+
+function diameter(radius: number) {
+  const size = radius / symbolBodyRadius(1);
   return size > symbolFrom ? size : 0;
 }

@@ -1038,6 +1038,7 @@ export class Picture {
         degree: sky.degree(id),
         role,
         cloudOpening,
+        cloudLeader: opening?.leader,
         size:
           alpha <= 0.2 || (stars && !own) || !signReady
             ? 0

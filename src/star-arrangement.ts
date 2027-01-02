@@ -27,8 +27,10 @@ export type Arrangement = Readonly<{
       leader?: Point;
     }>;
   }>[];
-  opens: ReadonlyMap<string, Readonly<{ sign: number; name: number }>>;
+  opens: ReadonlyMap<string, OpeningDetail>;
 }>;
+
+type OpeningDetail = Readonly<{ sign: number; name: number; leader?: true }>;
 
 export type CloudMember = Readonly<
   Member & { rows?: readonly Row[]; quotes?: readonly CloudQuote[] }
@@ -636,7 +638,7 @@ export function arrange(
         : { ...heading, hidden: true },
     };
   }
-  const opens = new Map<string, { sign: number; name: number }>();
+  const opens = new Map<string, OpeningDetail>();
   for (const a of all) {
     const id = a.member.id;
     if (shown.has(id)) {
@@ -666,6 +668,7 @@ export function arrange(
     opens.set(id, {
       sign: symbols.has(id) ? 1 : sign,
       name: Math.max(symbols.has(id) ? 1.05 : sign * 1.05, name),
+      ...(leaders.has(id) && !symbols.has(id) && { leader: true }),
     });
   }
   return {

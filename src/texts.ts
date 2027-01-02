@@ -4,7 +4,7 @@
 // where they stand now comes out: nothing is kept in between. The plan of the sky
 // asks here as well, before there is any picture, so what it promises holds.
 import { nameGap, spots } from "./closeup.ts";
-import { cloudCore, cloudSymbolSize } from "./cloud-symbols.ts";
+import { cloudCore, cloudSymbolSize, shareCloudRoom } from "./cloud-symbols.ts";
 import {
   hintHeight,
   ends,
@@ -76,6 +76,8 @@ export type Want = Readonly<
     size: number;
     /** The detail given to a cloud neighbor in its opening view. */
     cloudOpening?: "star" | "symbol" | "name";
+    /** A locally exceptional share that had no symbol slot at opening. */
+    cloudLeader?: true;
     /** Whether it wants a name at all. */
     name: boolean;
     /** In a filtered sky, chosen institutions ask before their neighbors. */
@@ -892,11 +894,17 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       if (want.role === "chosen" || want.cloudOpening === "name")
         labelOwn(want);
     const usual = symbolSizes(narrow).small;
-    for (const want of own) {
-      if (want.cloudOpening !== "star") continue;
-      const nearby = [...all.near([square(want, 48)])]
-        .filter((other) => other !== want && isOwn(other))
-        .map((other) => ({
+    const stars = own.filter((want) => want.cloudOpening === "star");
+    const nearby = (want: Want) =>
+      [...all.near([square(want, 48)])].filter(
+        (other) => other !== want && isOwn(other),
+      );
+    const proposed = (want: Want) =>
+      cloudSymbolSize(
+        want,
+        usual,
+        cloudZoom,
+        nearby(want).map((other) => ({
           x: other.x,
           y: other.y,
           radius: !symbols.has(other)
@@ -904,18 +912,28 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
             : other.role === "chosen"
               ? halfSymbol(true, narrow)
               : symbolBodyRadius(sizeOf(other)),
-        }));
-      const size = cloudSymbolSize(
-        want,
-        usual,
-        cloudZoom,
-        nearby,
+        })),
         labels.values(),
       );
-      if (!size) continue;
+    const grow = (want: Want, size: number) => {
+      if (!size) return;
       symbols.add(want);
       grown.set(want.id, [size]);
       board.take([square(want, symbolBodyRadius(size))]);
+    };
+    for (const want of stars) if (want.cloudLeader) grow(want, proposed(want));
+    const peers = new Map(
+      stars
+        .filter((want) => !symbols.has(want))
+        .map((want) => [want, proposed(want)]),
+    );
+    for (const [want, size] of peers) {
+      if (!size) continue;
+      const competing = nearby(want).flatMap((other) => {
+        const size = peers.get(other);
+        return size ? [{ x: other.x, y: other.y, size }] : [];
+      });
+      grow(want, shareCloudRoom(want, size, competing));
     }
   } else {
     for (const want of lead) {

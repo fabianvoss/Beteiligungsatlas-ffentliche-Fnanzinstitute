@@ -42,7 +42,7 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   const desktop = info.project.name === "Desktop";
   await openMap(page, desktop);
   await choose(page, "VBG");
-  const id = "sparkasse-im-landkreis-schwandorf";
+  const id = "kreis-und-stadtsparkasse-erding-dorfen";
   const sample = async () => {
     const frame = await page.evaluate(() => window.cloudSnapshot());
     return {
