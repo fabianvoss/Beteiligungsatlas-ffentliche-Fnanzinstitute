@@ -11,7 +11,15 @@ import { graphDigest as digestOfGraph } from "./graph-digest.ts";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { RepresentativeManifest } from "./representative-manifest.ts";
-import { phone, choose, net, show, settled, zoom } from "./controls.ts";
+import {
+  phone,
+  choose,
+  net,
+  show,
+  settled,
+  zoom,
+  expectFullMapHeader,
+} from "./controls.ts";
 import { closestLimit, withinClosestLimit } from "./closeup-policy.ts";
 import { justifiedSyntheticClosest } from "./synthetic-closeup-bound.ts";
 import { stressCount } from "./graphs.ts";
@@ -235,59 +243,7 @@ async function visibleFullHeader(
   await choose(page, name);
   if (view !== "direct")
     await show(page, view === "assets" ? "Vermögen" : "Einfluss");
-  await expect(
-    net(page).getByRole("button", { name, exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  const title = page
-    .getByRole("region", { name: "Kurzvorschau" })
-    .getByRole("heading", { level: 1 });
-  await expect(title).toBeVisible();
-  expect(
-    (await title.innerText())
-      .replaceAll("\u00ad", "")
-      .replace(/\s+/g, " ")
-      .trim(),
-  ).toBe(name);
-  expect(
-    await title.evaluate((heading) => {
-      const range = document.createRange();
-      range.selectNodeContents(heading);
-      const lines = [...range.getClientRects()].filter(
-        (r) => r.width && r.height,
-      );
-      return (
-        lines.length > 0 &&
-        lines.every((line) => {
-          if (
-            line.left < -0.5 ||
-            line.right > innerWidth + 0.5 ||
-            line.top < -0.5 ||
-            line.bottom > innerHeight + 0.5
-          )
-            return false;
-          for (
-            let ancestor: Element | null = heading;
-            ancestor;
-            ancestor = ancestor.parentElement
-          ) {
-            const { overflowX, overflowY } = getComputedStyle(ancestor);
-            const box = ancestor.getBoundingClientRect();
-            if (
-              overflowX !== "visible" &&
-              (line.left < box.left - 0.5 || line.right > box.right + 0.5)
-            )
-              return false;
-            if (
-              overflowY !== "visible" &&
-              (line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)
-            )
-              return false;
-          }
-          return true;
-        })
-      );
-    }),
-  ).toBe(true);
+  await expectFullMapHeader(page, name);
 }
 
 type CloudProof = NonNullable<

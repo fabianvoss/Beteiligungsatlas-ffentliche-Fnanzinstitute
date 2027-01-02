@@ -242,6 +242,63 @@ export async function approachLine(
   return control!;
 }
 
+/** The selected name is complete and all of its text is visibly inside the preview. */
+export async function expectFullMapHeader(page: Page, name: string) {
+  await expect(
+    net(page).getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const title = page
+    .getByRole("region", { name: "Kurzvorschau" })
+    .getByRole("heading", { level: 1 });
+  await expect(title).toBeVisible();
+  expect(
+    (await title.innerText())
+      .replaceAll("\u00ad", "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  ).toBe(name);
+  expect(
+    await title.evaluate((heading) => {
+      const range = document.createRange();
+      range.selectNodeContents(heading);
+      const lines = [...range.getClientRects()].filter(
+        (r) => r.width && r.height,
+      );
+      return (
+        lines.length > 0 &&
+        lines.every((line) => {
+          if (
+            line.left < -0.5 ||
+            line.right > innerWidth + 0.5 ||
+            line.top < -0.5 ||
+            line.bottom > innerHeight + 0.5
+          )
+            return false;
+          for (
+            let ancestor: Element | null = heading;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const { overflowX, overflowY } = getComputedStyle(ancestor);
+            const box = ancestor.getBoundingClientRect();
+            if (
+              overflowX !== "visible" &&
+              (line.left < box.left - 0.5 || line.right > box.right + 0.5)
+            )
+              return false;
+            if (
+              overflowY !== "visible" &&
+              (line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)
+            )
+              return false;
+          }
+          return true;
+        })
+      );
+    }),
+  ).toBe(true);
+}
+
 /** Opens the exact relationship from the focused institution's map. */
 export async function openWay(
   page: Page,
