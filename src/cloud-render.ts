@@ -32,8 +32,8 @@ const glowCache = new WeakMap<Arrangement, readonly Glow[]>();
 export function cloudGlows(plan: Arrangement): readonly Glow[] {
   const cached = glowCache.get(plan);
   if (cached) return cached;
-  const glows = plan.clouds.map(({ members }) => {
-    const points = members.map((id) => plan.at.get(id)!);
+  const glows = plan.clouds.map(({ members, anchors = members }) => {
+    const points = anchors.map((id) => plan.at.get(id)!);
     const mean = (axis: keyof Point) =>
       points.reduce((sum, p) => sum + p[axis], 0) / points.length;
     const at = { x: mean("x"), y: mean("y") };
@@ -44,7 +44,7 @@ export function cloudGlows(plan: Arrangement): readonly Glow[] {
           points.reduce((sum, p) => sum + (p[axis] - at[axis]) ** 2, 0) /
             points.length,
         );
-    return { id: members[0], at, rx: radius("x"), ry: radius("y") };
+    return { id: anchors[0], at, rx: radius("x"), ry: radius("y") };
   });
   glowCache.set(plan, glows);
   return glows;
@@ -73,38 +73,42 @@ export function cloudHeadings(
       ),
     }));
     const visible = clouds.clouds.filter(({ heading }) => !heading.hidden);
-    plans = visible.map(({ heading: { text, at, leader }, members }) => {
-      const half = measure.row({ text }) / 2 + 2;
-      const room = { left: -half, right: half, top: -7, bottom: 7 };
-      let until = Math.max(...members.map((id) => clouds.opens.get(id)!.name));
-      // At the instant a new symbol/name opens, the relative distances are
-      // already at their smallest for that enlarged object. The heading yields
-      // BEFORE a competing own reserved block first opens.
-      for (const { p, opens, block } of all) {
-        const atZoom = (zoom: number) => ({
-          x: (p.x - at.x) * zoom,
-          y: (p.y - at.y) * zoom,
-        });
-        if (
-          opens.sign > 1 &&
-          overlaps(room, square(atZoom(opens.sign), radius))
-        )
-          until = Math.min(until, opens.sign);
-        const point = atZoom(opens.name);
-        if (
-          opens.name > 1 &&
-          overlaps(room, {
-            left: point.x - block.width / 2,
-            right: point.x + block.width / 2,
-            top: point.y + radius + 3,
-            bottom: point.y + radius + 3 + block.height,
-          })
-        )
-          until = Math.min(until, opens.name);
-      }
-      const color = categories[institutions.get(members[0])!.kind].color;
-      return { text, at, half, until, color, leader };
-    });
+    plans = visible.map(
+      ({ heading: { text, at, leader }, members, anchors = members }) => {
+        const half = measure.row({ text }) / 2 + 2;
+        const room = { left: -half, right: half, top: -7, bottom: 7 };
+        let until = Math.max(
+          ...members.map((id) => clouds.opens.get(id)!.name),
+        );
+        // At the instant a new symbol/name opens, the relative distances are
+        // already at their smallest for that enlarged object. The heading yields
+        // BEFORE a competing own reserved block first opens.
+        for (const { p, opens, block } of all) {
+          const atZoom = (zoom: number) => ({
+            x: (p.x - at.x) * zoom,
+            y: (p.y - at.y) * zoom,
+          });
+          if (
+            opens.sign > 1 &&
+            overlaps(room, square(atZoom(opens.sign), radius))
+          )
+            until = Math.min(until, opens.sign);
+          const point = atZoom(opens.name);
+          if (
+            opens.name > 1 &&
+            overlaps(room, {
+              left: point.x - block.width / 2,
+              right: point.x + block.width / 2,
+              top: point.y + radius + 3,
+              bottom: point.y + radius + 3 + block.height,
+            })
+          )
+            until = Math.min(until, opens.name);
+        }
+        const color = categories[institutions.get(anchors[0])!.kind].color;
+        return { text, at, half, until, color, leader };
+      },
+    );
     planCache.set(clouds, plans);
   }
   return plans.flatMap(({ text, at, half, until, color, leader }) => {

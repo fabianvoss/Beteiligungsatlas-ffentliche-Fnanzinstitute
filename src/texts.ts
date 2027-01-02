@@ -695,6 +695,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       return;
     const own = isOwn(want);
     const symbol = symbols.has(want);
+    if (want.cloudOpening === "symbol" && !symbol) return;
     /** Beside its symbol, room was made for its name. */
     const paired = !own && symbol && promised !== undefined;
     if (!own && !paired && role !== "middle" && role !== "share") {
@@ -732,7 +733,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       if (!own && !paired && role !== "share") board.spare--;
     };
     const counts = [want.rows.length];
-    if (cloudZoom && want.cloudOpening && want.cloudOpening !== "name") {
+    if (want.cloudOpening) {
       // A value and its qualification describe the same relationship. They
       // either fit together or give the room to the name and earlier values.
       for (let count = want.rows.length - 1; count >= 0; count--)
@@ -942,12 +943,13 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   } else {
     for (const want of lead) {
       if (!sure) symbol(want);
-      labelOwn(want);
+      if (want.cloudOpening !== "symbol") labelOwn(want);
     }
     // Neighbors before the rest: nothing pale stands on their names.
     for (const want of own.slice(lead.length)) symbol(want);
   }
-  for (const want of own) labelOwn(want);
+  for (const want of own) if (want.cloudOpening !== "symbol") labelOwn(want);
+  for (const want of own) if (want.cloudOpening === "symbol") labelOwn(want);
   const missing = own.filter(({ id, name }) => name && !labels.has(id));
   if (missing.length <= 8)
     for (const want of missing)

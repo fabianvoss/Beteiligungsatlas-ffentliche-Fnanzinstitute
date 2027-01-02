@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Member } from "../src/circle.ts";
 import type { Measure } from "../src/open-sky.ts";
+import { overlaps, square } from "../src/point.ts";
+import { halfSymbol } from "../src/sizes.ts";
 import { arrange } from "../src/star-arrangement.ts";
 
 const measure: Measure = {
@@ -66,4 +68,43 @@ test("Ein belegter Anteil von 3 % hat im engen Raum Platz als Symbol auch ohne s
     narrow,
     arrange([...group].reverse(), opening, names, "focus"),
   );
+});
+
+test("Ein gewöhnlicher Wolkenstern nutzt den freien Platz für sein vollständiges Zeichen", () => {
+  const screen = { width: 1264, height: 585, foot: 28, narrow: false };
+  const names: Measure = {
+    ...measure,
+    block(id, rows = []) {
+      const block = measure.block(id, rows);
+      return id.startsWith("lang-")
+        ? { ...block, width: 110, height: 180 }
+        : block;
+    },
+  };
+  const groups = [
+    { count: 12, owner: true, sort: "Sparkassen" },
+    { count: 12, owner: false, sort: "Weitere Kommunen" },
+    { count: 8, owner: true, sort: "Kreise" },
+  ] as const;
+  const members = groups.flatMap(({ count, owner, sort }, group) =>
+    Array.from({ length: count }, (_, i) =>
+      one(`lang-${group}-${i}`, owner, sort, 3),
+    ),
+  );
+  const plan = arrange(members, screen, names, "focus");
+  const id = "lang-0-11";
+  const point = plan.at.get(id)!;
+  const radius = halfSymbol(false, screen.narrow);
+  const body = square(point, radius + 1);
+  assert.ok(
+    [...plan.at].every(
+      ([other, at]) => id === other || !overlaps(body, square(at, 4)),
+    ),
+    "Im Sternfeld ist das ganze Zeichen frei",
+  );
+  assert.equal(plan.opens.get(id)?.sign, 1);
+  assert.ok(plan.opens.get(id)!.name > 1);
+  const cloud = plan.clouds.find(({ sort }) => sort === "Sparkassen")!;
+  assert.ok(!cloud.members.includes(id));
+  assert.equal(cloud.heading.text, `${cloud.members.length} Sparkassen`);
 });

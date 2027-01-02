@@ -1047,7 +1047,8 @@ export class Picture {
               : small,
         // Around a selection, only what one looks at is told.
         name:
-          (nameReady || (cloudZoom !== undefined && !!opening)) &&
+          (nameReady ||
+            (!!opening && (signReady || cloudZoom !== undefined))) &&
           alpha >= 0.5 &&
           (!!role || morph <= 0.5 || clear >= 0.5),
         rows:

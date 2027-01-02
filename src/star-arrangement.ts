@@ -10,8 +10,9 @@ import {
 } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
-import { overlaps, square, type Point, type Rect } from "./point.ts";
-import { halfSymbol, wayPointRoom } from "./sizes.ts";
+import { gap, overlaps, square, type Point, type Rect } from "./point.ts";
+import { halfSymbol, textScreenMargin, wayPointRoom } from "./sizes.ts";
+import { symbolBodyRadius } from "./symbols.ts";
 
 export type Arrangement = Readonly<{
   at: ReadonlyMap<string, Point>;
@@ -20,6 +21,8 @@ export type Arrangement = Readonly<{
     sort: Sort;
     above: boolean;
     members: readonly string[];
+    /** The original fan still gives the cloud its shape and color. */
+    anchors?: readonly string[];
     heading: Readonly<{
       text: string;
       at: Point;
@@ -637,6 +640,71 @@ export function arrange(
         ? { ...heading, at: point, ...(leader && { leader }) }
         : { ...heading, hidden: true },
     };
+  }
+  // Keep the accepted cloud geometry. A star with room at its own anchor can
+  // already show a whole symbol, even if its measured name and rows did not
+  // fit as a block. Labels themselves still go through placeTexts.
+  if (clouds.length) {
+    const body = symbolBodyRadius(2 * radius);
+    const room = {
+      left: -screen.width / 2 + textScreenMargin,
+      right: screen.width / 2 - textScreenMargin,
+      top: textScreenMargin - top,
+      bottom: height - top - textScreenMargin,
+    };
+    const focusHalf = Math.max(
+      focus,
+      focusId ? measure.block(focusId).width / 2 : 0,
+    );
+    const focusRoom = {
+      left: -focusHalf,
+      right: focusHalf,
+      top: -topFocus,
+      bottom: bottomFocus,
+    };
+    const occupied = [
+      ...fixed,
+      ...visibleCaptions.filter((box) => box !== undefined),
+      focusRoom,
+    ];
+    const full = [...shown, ...symbols].map((id) => at.get(id)!);
+    const stars = [...at].filter(([id]) => !shown.has(id) && !symbols.has(id));
+    stars.sort(([a], [b]) => Number(leaders.has(b)) - Number(leaders.has(a)));
+    for (const [id, point] of stars) {
+      const box = square(point, body);
+      if (
+        leadersAt.has(point) ||
+        box.left < room.left ||
+        box.right > room.right ||
+        box.top < room.top ||
+        box.bottom > room.bottom ||
+        occupied.some((other) => overlaps(other, box)) ||
+        full.some((other) => gap(point, other) < 2 * radius + 2) ||
+        stars.some(
+          ([other, at]) => other !== id && overlaps(box, square(at, 4)),
+        )
+      )
+        continue;
+      symbols.add(id);
+      full.push(point);
+      occupied.push(box);
+    }
+    for (let i = clouds.length - 1; i >= 0; i--) {
+      const cloud = clouds[i];
+      const members = cloud.members.filter((id) => !symbols.has(id));
+      if (members.length === cloud.members.length) continue;
+      if (!members.length) clouds.splice(i, 1);
+      else
+        clouds[i] = {
+          ...cloud,
+          members,
+          anchors: cloud.members,
+          heading: {
+            ...cloud.heading,
+            text: `${members.length} ${cloud.sort}`,
+          },
+        };
+    }
   }
   const opens = new Map<string, OpeningDetail>();
   for (const a of all) {

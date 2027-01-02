@@ -697,7 +697,7 @@ test("Wachsende Wolkenzeichen teilen ihre Lücke und geben dem örtlichen Spitze
   );
 });
 
-test("Eine Wolkenbeschriftung wartet mit einer Quote, bis auch ihr Hinweis hineinpasst", () => {
+test("Eine Wolkenbeschriftung zeigt schon beim Öffnen den Namen und nur vollständige Anteilsangaben", () => {
   const id = "Verband";
   const { measure } = letters(graph([id], []));
   const line = recorded[0];
@@ -719,10 +719,10 @@ test("Eine Wolkenbeschriftung wartet mit einer Quote, bis auch ihr Hinweis hinei
   };
   const ground: Ground = {
     screen: { ...phone, height: 115 },
-    zoom: 5.8,
+    zoom: 5,
     sparse: false,
     open: [],
-    net: { way: false, cloud: true, figures: false, cloudZoom: 1.16 },
+    net: { way: false, cloud: true, figures: false },
   };
   const narrow = placeTexts([want], ground, nowhere, measure);
   assert.deepEqual(narrow.labels.get(id)?.lines, [id]);
@@ -734,4 +734,12 @@ test("Eine Wolkenbeschriftung wartet mit einer Quote, bis auch ihr Hinweis hinei
     measure,
   );
   assert.deepEqual(roomy.labels.get(id)?.rows, want.rows);
+  const nearer = placeTexts(
+    [want],
+    { ...ground, zoom: 5.8, net: { ...ground.net!, cloudZoom: 1.16 } },
+    nowhere,
+    measure,
+  );
+  assert.deepEqual(nearer.labels.get(id)?.lines, [id]);
+  assert.deepEqual(nearer.labels.get(id)?.rows, []);
 });
