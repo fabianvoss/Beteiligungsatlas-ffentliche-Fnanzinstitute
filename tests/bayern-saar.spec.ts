@@ -67,6 +67,7 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
 test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );

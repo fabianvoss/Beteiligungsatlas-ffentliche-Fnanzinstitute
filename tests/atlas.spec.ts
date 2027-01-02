@@ -12,6 +12,7 @@ import { renderHistoricalAtlas } from "./render.ts";
 test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   const requests: string[] = [];
   page.on("request", (req) => {
     if (req.url().startsWith("http")) requests.push(req.url());

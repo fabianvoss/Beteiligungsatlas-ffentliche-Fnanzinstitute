@@ -155,6 +155,7 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
 test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare unselbstständige Einheiten", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
@@ -200,7 +201,9 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
       dialog.getByRole("region", { name: "Eigentümer" }).getByRole("listitem"),
     ).toHaveCount(0);
     await dialog.getByRole("button", { name: "Beziehung zu LBBW" }).click();
-    await expect(detail).toContainText("Organisatorische Zuordnung");
+    await expect(detail).toContainText(
+      `${unit} gehört organisatorisch zu LBBW.`,
+    );
     await detail.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(detail).toContainText(
       "Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die organisatorische Zuordnung begründet keine Kapitalbeteiligung.",

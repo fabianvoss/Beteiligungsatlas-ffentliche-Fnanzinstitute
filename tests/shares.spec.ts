@@ -396,6 +396,12 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await expect(openStep).toContainText("Gruppe B an Gruppe C ist nicht belegt");
   await openStep.getByRole("button", { name: "Gruppe C", exact: true }).click();
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  if (
+    await sheet
+      .getByRole("heading", { name: "Eigentümer", level: 2, exact: true })
+      .isVisible()
+  )
+    await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(
     sheet.getByRole("region", { name: "Gruppe gesamt" }),
@@ -572,7 +578,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis und Kreis", async 
   );
   await expect(panel).not.toContainText("mit 100 %");
 
-  await fromProfile(page, "Tochter", "Stadt");
+  await fromProfile(page, "Stadt", "Tochter");
   await expect(result).toContainText(
     "Tochter an Verband (Anteil am Verband 33,33 %)",
   );
