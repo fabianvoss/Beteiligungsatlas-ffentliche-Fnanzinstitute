@@ -1,10 +1,9 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, useId } from "react";
 import {
   CalendarDays,
   ArrowLeft,
   CircleHelp,
   Search,
-  Database,
   Info,
   X,
 } from "lucide-react";
@@ -15,17 +14,13 @@ import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
+import { DataSheet } from "./data-sheet.tsx";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import {
-  atlas,
-  date,
-  filterLands,
-  historical,
-  hyphenated,
-  sightNames,
-} from "./model.ts";
-import { SightButton, sightNets } from "./holdings.tsx";
+import { atlas, date, filterLands, hyphenated, type Sight } from "./model.ts";
+import { SightNotes } from "./holdings.tsx";
+import { netOf, recordedNetLines } from "./net-of.ts";
+import { SightButton } from "./sight-button.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
 
@@ -34,11 +29,19 @@ function Header({
   select,
   openResult,
   home,
+  sight,
+  nextSight,
+  hasFocus,
+  sightHint,
 }: {
   select: Select;
   openResult: (id: string) => void;
   /** Leaves any selection for the whole net. */
   home: () => void;
+  sight: Sight;
+  nextSight: () => void;
+  hasFocus: boolean;
+  sightHint?: string;
 }) {
   const phone = usePhone();
   const [query, setQuery] = useState("");
@@ -134,6 +137,12 @@ function Header({
           )}
         </div>
         <div className="resources">
+          <SightButton
+            sight={sight}
+            change={nextSight}
+            disabled={!hasFocus}
+            hint={sightHint}
+          />
           <button
             aria-label="Hilfe"
             title="Hilfe"
@@ -147,40 +156,37 @@ function Header({
   );
 }
 
-function CoverageButton({
-  select,
-  below,
-}: {
-  select: Select;
-  /** Beside the zoom, as the row above belongs to the selection. */
-  below?: boolean;
-}) {
-  return (
-    <button
-      className={
-        "coverage" + (historical ? " historical" : "") + (below ? " below" : "")
-      }
-      title={
-        (historical ? "Historischer Datenstand" : "Datenstand") +
-        " und Abdeckung"
-      }
-      onClick={() => select({ kind: "coverage" })}
-    >
-      <Database size={18} />
-      <span className="on-wide">
-        {historical ? "Historischer Datenstand" : "Datenstand"}{" "}
-        <span>{date(atlas.updated)}</span>
-      </span>
-    </button>
-  );
-}
-
 function App() {
   const phone = usePhone();
-  /** A phone keeps a line below the net for this warning. */
-  const warned = phone && historical;
-  const [selected, select] = useState<Selection>();
+  const [selected, setSelected] =
+    useState<Exclude<Selection, { kind: "profile" }>>();
+  const [profileShown, showProfile] = useState(false);
+  const [panelSuspended, suspendPanel] = useState(false);
+  const [panelKey, setPanelKey] = useState(0);
+  const profileButton = useRef<HTMLButtonElement>(null);
   const navigation = useNavigation();
+  function openProfile(id: string, fromPanel = false) {
+    if (id !== navigation.view.focus) navigation.focus(id);
+    if (fromPanel) suspendPanel(true);
+    showProfile(true);
+  }
+  function select(selection: Selection) {
+    if (selection.kind === "profile") openProfile(selection.id);
+    else {
+      suspendPanel(false);
+      setPanelKey((key) => key + 1);
+      setSelected(selection);
+    }
+  }
+  function closeProfile() {
+    showProfile(false);
+    if (panelSuspended) {
+      suspendPanel(false);
+      setSelected(undefined);
+    }
+    profileButton.current?.focus({ preventScroll: true });
+  }
+
   const [choice, setChoice] = useState<Choice>({ groups: new Set() });
   const { land } = choice;
   const filterTotals = useMemo(() => counts(graph, landsOf, land), [land]);
@@ -197,26 +203,39 @@ function App() {
         ? "zum Netz"
         : "zu " + atlas.profile(last.focus).short);
   const { focus } = navigation.view;
-  const nets = useMemo(() => (focus ? sightNets(focus) : undefined), [focus]);
+  useEffect(() => {
+    if (!focus) {
+      showProfile(false);
+      if (panelSuspended) {
+        setSelected(undefined);
+        suspendPanel(false);
+      }
+    }
+  }, [focus, panelSuspended]);
   const { sight } = navigation;
+  const focused = useMemo(
+    () => (focus ? netOf(atlas, focus, sight) : undefined),
+    [focus, sight],
+  );
   const { way } = navigation.view;
   /** The calculated view shown, if the focus has one and it is chosen. */
-  const calculated = sight === "direct" || !nets ? undefined : sight;
-  const shown = calculated && nets![calculated];
+  const calculated =
+    sight !== "direct" && focused?.calculated ? sight : undefined;
+  const shown = calculated ? focused : undefined;
   const wayLine =
     way &&
-    shown?.net.lines.find(
+    shown?.calculated?.lines.find(
       (l) => l.source === way.source && l.target === way.target,
     );
   const result = useRef<HTMLElement>(null);
   const { back } = navigation;
-  const sightButton = nets && (
-    <SightButton
-      sight={sight}
-      notes={shown?.notes ?? []}
-      change={navigation.nextSight}
+  const sightHint = useId();
+  const sightNotes = shown && (
+    <SightNotes
+      id={sightHint}
+      notes={shown.notes}
       context={
-        shown?.context && focus
+        shown.context && focus
           ? () =>
               select({
                 kind: "association-context",
@@ -235,118 +254,147 @@ function App() {
           select={select}
           openResult={navigation.focus}
           home={navigation.reset}
+          sight={sight}
+          nextSight={navigation.nextSight}
+          hasFocus={!!current}
+          sightHint={shown ? sightHint : undefined}
         />
-        <main>
-          <div className={"controls" + (current ? " focused" : "")}>
-            <div className="heading">
-              {current ? (
-                <div
-                  className="preview"
-                  role="region"
-                  aria-label="Kurzvorschau"
-                >
-                  <button
-                    className="back"
-                    onClick={navigation.back}
-                    aria-label="Zurück"
-                    title={"Zurück" + (previous ? " " + previous : "")}
+        <div className="map-content">
+          <main>
+            <div className={"controls" + (current ? " focused" : "")}>
+              <div className="heading">
+                {current ? (
+                  <div
+                    className="preview"
+                    role="region"
+                    aria-label="Kurzvorschau"
                   >
-                    <ArrowLeft size={18} />
-                  </button>
-                  <div className="title">
-                    <h1>{hyphenated(current.short)}</h1>
-                    <p>
-                      {current.name && current.name !== current.short && (
-                        <span>{current.name}</span>
-                      )}
-                      {phone && sightButton && calculated ? (
-                        <span className="shown">{sightNames[calculated]}</span>
-                      ) : (
+                    <button
+                      className="back"
+                      onClick={navigation.back}
+                      aria-label="Zurück"
+                      title={"Zurück" + (previous ? " " + previous : "")}
+                    >
+                      <ArrowLeft size={18} />
+                    </button>
+                    <div className="title">
+                      <h1>{hyphenated(current.short)}</h1>
+                      <p>
+                        {current.name && current.name !== current.short && (
+                          <span>{current.name}</span>
+                        )}
                         <span>
                           {current.kind} · {current.connections}{" "}
                           {current.connections === 1
                             ? "erfasste Verbindung"
                             : "erfasste Verbindungen"}
                         </span>
-                      )}
-                    </p>
+                      </p>
+                    </div>
+                    <div className="actions">
+                      {sightNotes}
+                      <button
+                        ref={profileButton}
+                        className="profile"
+                        aria-label="Profil öffnen"
+                        title="Profil öffnen"
+                        onClick={() =>
+                          select({ kind: "profile", id: current.id })
+                        }
+                      >
+                        <Info size={phone ? 20 : 17} />
+                        <span className="on-wide">Profil</span>
+                      </button>
+                      <button
+                        className="release"
+                        aria-label="Auswahl aufheben"
+                        title="Auswahl aufheben"
+                        onClick={navigation.release}
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
                   </div>
-                  <div className="actions">
-                    {sightButton}
-                    <button
-                      className="profile"
-                      aria-label="Profil öffnen"
-                      title="Profil öffnen"
-                      onClick={() =>
-                        select({ kind: "profile", id: current.id })
-                      }
-                    >
-                      <Info size={phone ? 20 : 17} />
-                      <span className="on-wide">Profil</span>
-                    </button>
-                    <button
-                      className="release"
-                      aria-label="Auswahl aufheben"
-                      title="Auswahl aufheben"
-                      onClick={navigation.release}
-                    >
-                      <X size={18} />
-                    </button>
+                ) : (
+                  <div>
+                    <h1>Beziehungsnetz</h1>
+                    <div className="date">
+                      <CalendarDays size={14} /> Stichtag {date(atlas.asOf)}{" "}
+                      <i />
+                      {graph.institutions.length} Institutionen
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div>
-                  <h1>Beziehungsnetz</h1>
-                  <div className="date">
-                    <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
-                    {graph.institutions.length} Institutionen
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-            {!warned && !current && <CoverageButton select={select} />}
-          </div>
-          <div className="net-area">
-            <InstitutionFilter
-              totals={filterTotals}
-              lands={filterLands}
-              choice={choice}
-              paused={!!(focus || way)}
-              onChange={setChoice}
-            />
-            {/* Before the map, so that Tab leads on into the way. */}
-            {calculated && wayLine && (
-              <WayResult
-                key={wayLine.source + " " + wayLine.target}
-                sight={calculated}
-                line={wayLine}
-                ref={result}
-                close={back}
-                open={() => {
-                  const { stake, recorded } = wayLine;
-                  if (stake) select({ kind: "way", sight: calculated, stake });
-                  else select({ kind: "relationship", id: recorded! });
-                }}
+            <div className="net-area">
+              <InstitutionFilter
+                totals={filterTotals}
+                lands={filterLands}
+                choice={choice}
+                paused={!!(focus || way)}
+                onChange={setChoice}
               />
-            )}
-            <Network
-              full={graph}
-              highlight={filter}
-              navigation={navigation}
-              holdings={shown?.net}
-              way={wayLine}
-              result={result}
-              select={(id) => select({ kind: "relationship", id })}
+              {/* Before the map, so that Tab leads on into the way. */}
+              {calculated && wayLine && (
+                <WayResult
+                  key={wayLine.source + " " + wayLine.target}
+                  sight={calculated}
+                  line={wayLine}
+                  ref={result}
+                  close={back}
+                  open={() => {
+                    const { stake, recorded } = wayLine;
+                    if (stake)
+                      select({
+                        kind: "way",
+                        sight: calculated,
+                        stake,
+                        expanded: true,
+                      });
+                    else select({ kind: "relationship", id: recorded! });
+                  }}
+                />
+              )}
+              <Network
+                full={graph}
+                highlight={filter}
+                navigation={navigation}
+                holdings={shown?.calculated}
+                backgroundLines={recordedNetLines(atlas)}
+                focusedLines={focused?.lines}
+                way={wayLine}
+                result={result}
+                select={(id) => select({ kind: "relationship", id })}
+              />
+            </div>
+          </main>
+          {profileShown && focus && (
+            <DataSheet
+              key={focus}
+              id={focus}
+              sight={sight}
+              close={closeProfile}
+              returnToDetails={
+                panelSuspended
+                  ? () => {
+                      showProfile(false);
+                      suspendPanel(false);
+                    }
+                  : undefined
+              }
+              select={select}
             />
-            {(warned || current) && <CoverageButton select={select} below />}
-          </div>
-        </main>
+          )}
+        </div>
       </div>
       {selected && (
         <Panel
+          key={panelKey}
+          suspended={panelSuspended}
           initial={selected}
-          close={() => select(undefined)}
-          focus={navigation.focus}
+          close={() => setSelected(undefined)}
+          openProfile={(id) => openProfile(id, true)}
         />
       )}
     </>

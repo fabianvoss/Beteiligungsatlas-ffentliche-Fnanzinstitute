@@ -659,3 +659,95 @@ test("Eine fremde Quote bleibt neben einem Stern der Wolke frei", () => {
   const [ordinary] = place([star], { ...ground, net }).figures;
   assert.ok(overlaps(ordinary, square(star, 3)));
 });
+
+test("Wachsende Wolkenzeichen teilen ihre Lücke und geben dem örtlichen Spitzenreiter Vorrang", () => {
+  const ids = ["Nachbar", "Spitzenreiter"];
+  const { measure } = letters(graph(ids, []));
+  const [neighbor, leader] = ids.map((id, i): Want => ({
+    id,
+    x: 150 + 14 * i,
+    y: 120,
+    degree: 2,
+    role: "neighbor",
+    alpha: 1,
+    size: 0,
+    name: false,
+    rows: [],
+    sides: anySide,
+    cloudOpening: "star",
+  }));
+  const ground: Ground = {
+    screen: phone,
+    zoom: 5.8,
+    sparse: false,
+    open: [],
+    net: { way: false, cloud: true, figures: false, cloudZoom: 1.16 },
+  };
+  const peers = placeTexts([neighbor, leader], ground, nowhere, measure);
+  assert.deepEqual([...peers.symbols], ids);
+  const priority = placeTexts(
+    [neighbor, { ...leader, cloudLeader: true }],
+    ground,
+    nowhere,
+    measure,
+  );
+  assert.deepEqual([...priority.symbols], [leader.id]);
+  assert.ok(
+    priority.shrunk.get(leader.id)![0] > peers.shrunk.get(leader.id)![0],
+  );
+});
+
+test("Eine Wolkenbeschriftung zeigt schon beim Öffnen den Namen und nur vollständige Anteilsangaben", () => {
+  const id = "Verband";
+  const { measure } = letters(graph([id], []));
+  const line = recorded[0];
+  const want: Want = {
+    id,
+    x: 150,
+    y: 42,
+    degree: 2,
+    role: "neighbor",
+    alpha: 1,
+    size: 28,
+    name: true,
+    rows: [
+      { text: "12 %", line },
+      { text: "davon zugerechnet", line },
+    ],
+    sides: [2],
+    cloudOpening: "symbol",
+  };
+  const ground: Ground = {
+    screen: { ...phone, height: 115 },
+    zoom: 5,
+    sparse: false,
+    open: [],
+    net: { way: false, cloud: true, figures: false },
+  };
+  const narrow = placeTexts([want], ground, nowhere, measure);
+  assert.deepEqual(narrow.labels.get(id)?.lines, [id]);
+  assert.deepEqual(narrow.labels.get(id)?.rows, []);
+  const earlier = { text: "4 %", line: recorded[1] };
+  const partial = placeTexts(
+    [{ ...want, rows: [earlier, ...want.rows] }],
+    ground,
+    nowhere,
+    measure,
+  );
+  assert.deepEqual(partial.labels.get(id)?.rows, [earlier]);
+  const roomy = placeTexts(
+    [want],
+    { ...ground, screen: { ...phone, height: 140 } },
+    nowhere,
+    measure,
+  );
+  assert.deepEqual(roomy.labels.get(id)?.rows, want.rows);
+  const nearer = placeTexts(
+    [want],
+    { ...ground, zoom: 5.8, net: { ...ground.net!, cloudZoom: 1.16 } },
+    nowhere,
+    measure,
+  );
+  assert.deepEqual(nearer.labels.get(id)?.lines, [id]);
+  assert.deepEqual(nearer.labels.get(id)?.rows, []);
+});

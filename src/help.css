@@ -1,0 +1,94 @@
+dialog.help-dialog .panel {
+  padding-bottom: 12px;
+}
+
+.help-dialog .panelBar {
+  margin-bottom: 10px;
+  padding-block: 4px;
+}
+
+.help-dialog .panelBar button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.help-dialog .panelBar button:last-child {
+  margin-inline-start: auto;
+}
+
+.atlas-help {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.atlas-help h3 {
+  margin: 8px 0 3px;
+  font-size: 14px;
+}
+
+.panel .atlas-help p {
+  margin: 3px 0;
+  line-height: inherit;
+}
+
+.help-key,
+.help-strokes,
+.help-sights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.help-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.help-key li,
+.help-strokes li,
+.help-sights li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.atlas-help svg {
+  flex: none;
+}
+
+.help-strokes {
+  display: grid;
+  gap: 2px;
+  margin-block-start: 5px;
+}
+
+.help-strokes i {
+  flex: none;
+  width: 20px;
+  border-top: 2px solid currentColor;
+}
+
+.help-strokes li:nth-child(2) i {
+  border-top-style: dashed;
+}
+
+.help-strokes li:nth-child(3) i {
+  border-top-style: dotted;
+}
+
+.help-sights {
+  display: grid;
+  gap: 3px;
+}
+
+.atlas-help .outline {
+  min-height: 44px;
+  margin: 7px 0;
+}
+
+.atlas-help footer {
+  border-top: 1px solid var(--line);
+  padding-top: 3px;
+}

@@ -105,6 +105,17 @@ for (const s of screens)
       }
   });
 
+test("Im mobilen SGVHT-Einfluss zählt die Wolke nur sternförmige Zweckverbände", () => {
+  const focus = "sgvht";
+  const own = viewLines(atlas.influenceNet(focus));
+  const list = withRows(membersOf(atlas.graph, focus, own), focus, own);
+  const plan = check(list, screen, letters(atlas.graph).measure);
+  const id = "zv-sparkasse-mittelthueringen";
+  assert.equal(plan.opens.get(id)?.sign, 1);
+  assert.ok(plan.clouds.some(({ sort }) => sort === "Zweckverbände"));
+  assert.ok(plan.clouds.every(({ members }) => !members.includes(id)));
+});
+
 test("Eine mittige Randkorrektur opfert keine vorhandene Aufschrift am echten Board-Rand", () => {
   const tiny: Screen = { width: 393, height: 208, foot: 0, narrow: true };
   const fixed: Measure = {

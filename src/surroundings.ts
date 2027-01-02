@@ -2,11 +2,11 @@
 // way in it, taken from the recorded relationships or the finished calculations.
 import type { Graph, Institution } from "./atlas.ts";
 import type { Member, Sort } from "./circle.ts";
-import type { TotalNet } from "./holdings.tsx";
 import type { Line } from "./lines.ts";
-import { associationLabel, atlas, percent, stepFigure } from "./model.ts";
+import { associationLabel, atlas, stepFigure } from "./model.ts";
 import { basisKinds } from "./shares.ts";
-import { lineKind } from "./symbols.ts";
+import { lineKind, recordedLinesOf } from "./net-of.ts";
+export { calculatedLines } from "./net-of.ts";
 import type { WayStep } from "./views.ts";
 
 export { touches, type Line } from "./lines.ts";
@@ -34,46 +34,9 @@ function sortOf({ short, kind, type }: Institution): Sort {
   )[kind];
 }
 
+/** The comparison adapter for recorded lines in the complete graph. */
 export function recordedLines(graph: Graph): Line[] {
-  const short = new Map(graph.institutions.map((n) => [n.id, n.short]));
-  return graph.relationships.map((edge) => {
-    const { id, source, target } = edge;
-    const bp = edge.bp ?? edge.associationBp ?? null;
-    const value = bp === null ? undefined : percent(bp);
-    const association =
-      edge.bp === null && bp !== null ? associationLabel(target) + " " : "";
-    const name = `${short.get(source)} → ${short.get(target)} · ${edge.kind}`;
-    return {
-      id,
-      source,
-      target,
-      kind: lineKind(edge),
-      style: "recorded",
-      value,
-      name: name + (value ? " · " + association + value : ""),
-      recorded: id,
-      share: bp === null ? null : bp / 100,
-    };
-  });
-}
-
-export function calculatedLines({ lines }: TotalNet): Line[] {
-  return lines.map((line) => {
-    const { source, target, kind, style, value, before, after, share } = line;
-    return {
-      id: "total " + source + " " + target,
-      source,
-      target,
-      kind,
-      style,
-      value,
-      before,
-      after,
-      name: line.title,
-      recorded: line.recorded,
-      share,
-    };
-  });
+  return recordedLinesOf(graph, associationLabel);
 }
 
 /** The steps of a way, each with the share it rests on. */

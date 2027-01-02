@@ -3,7 +3,11 @@ import { sights, type Sight } from "./model.ts";
 import type { Aim, Place } from "./picture.ts";
 
 /** A way opened in one of the calculated views. */
-export type Way = { source: string; target: string };
+type Way = {
+  source: string;
+  target: string;
+  sight: Sight;
+};
 /** What is chosen: an institution, and maybe a way that stands in its net. */
 type Choice = { focus?: string; way?: Way };
 export type View = Choice & {
@@ -11,7 +15,7 @@ export type View = Choice & {
   aim: Aim;
 };
 /** Where "Zurück" leads. A way belongs to the view of the net it stands in. */
-type Stop = Choice & { place?: Place; sight?: Sight };
+type Stop = Choice & { place?: Place };
 const overview: View = { aim: "home" };
 
 export function useNavigation() {
@@ -36,7 +40,6 @@ export function useNavigation() {
     focus,
     way,
     place,
-    sight: way && sight,
   });
   function focus(id: string) {
     const { current } = standing;
@@ -48,15 +51,19 @@ export function useNavigation() {
     visit({ focus: id, aim: "home" });
   }
   /** Opens a way in the net around the focus. */
-  function openWay({ source, target }: Way) {
+  function openWay({ source, target }: Pick<Way, "source" | "target">) {
     setHistory([...history, stop(view, standing.current?.place)]);
-    visit({ focus: view.focus, way: { source, target }, aim: "home" });
+    visit({ focus: view.focus, way: { source, target, sight }, aim: "home" });
+  }
+  function leaveStop(restoreWay: boolean) {
+    const last = history.at(-1);
+    const way = restoreWay ? last?.way : undefined;
+    visit({ focus: last?.focus, way, aim: last?.place ?? "home" });
+    if (way) setSight(way.sight);
+    setHistory(history.slice(0, -1));
   }
   function back() {
-    const last = history.at(-1);
-    visit({ focus: last?.focus, way: last?.way, aim: last?.place ?? "home" });
-    if (last?.sight) setSight(last.sight);
-    setHistory(history.slice(0, -1));
+    leaveStop(true);
   }
   /** Gives up the focus, but stays at its place in the net. */
   function release() {
@@ -78,11 +85,12 @@ export function useNavigation() {
     const way = last?.focus === focus ? last.way : undefined;
     // "Zurück" leads from a way to the net it stands in.
     if (way && !history.length) setHistory([{ focus }]);
+    if (way) setSight(way.sight);
     visit({ focus, way, aim: "here" });
   }
   function nextSight() {
     // In another view, the way is another one.
-    if (view.way) back();
+    if (view.way) leaveStop(false);
     setSight(sights[(sights.indexOf(sight) + 1) % sights.length]);
   }
   return {

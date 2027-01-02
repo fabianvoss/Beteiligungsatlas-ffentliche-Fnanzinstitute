@@ -164,7 +164,9 @@ export class Painter {
     for (const item of items) {
       let state = this.seen.get(item.id);
       if (!state) this.seen.set(item.id, (state = { size: 0, name: 0 }));
-      state.size = fade(state.size, item.size, step * large);
+      state.size = item.growing
+        ? item.size
+        : fade(state.size, item.size, step * large);
       state.name = fade(state.name, labels.has(item) ? 1 : 0);
     }
 
@@ -540,7 +542,8 @@ export class Painter {
     // In a cloud overview, neighboring heads at the focus would overprint
     // each other. Their strokes all remain visible, and close views show
     // the head of every individual relationship again.
-    const overview = active?.clouds && camera.k / active.k0 < 1.7;
+    const overview =
+      active?.clouds?.clouds.length && camera.k / active.k0 < 1.7;
     const shownHeads: number[] = [];
     const headSpace = Math.cos(0.3);
     for (const line of selection.lines) {

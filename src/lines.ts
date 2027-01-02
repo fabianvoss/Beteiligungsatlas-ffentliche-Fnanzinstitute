@@ -3,7 +3,7 @@
 // or touches lines doesn't load them.
 import type { RelationshipKind } from "./atlas.ts";
 import type { Row } from "./frame.ts";
-import type { TotalLine } from "./holdings.tsx";
+import type { TotalLine } from "./net-of.ts";
 import type { Measure } from "./open-sky.ts";
 
 /** A line between two institutions, with all it says and opens. */
@@ -19,8 +19,10 @@ export type Line = {
   after?: string;
   /** Who, whom, how and how much. */
   name: string;
-  /** The recorded relationship to open, otherwise the way. */
+  /** The recorded relationship behind the line, if there is one. */
   recorded?: string;
+  /** This line opens a way, even if it represents a single recorded relationship. */
+  opensWay?: boolean;
   /** How high the share is, to put the highest first. */
   share: number | null;
 };

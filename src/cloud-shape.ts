@@ -31,6 +31,7 @@ function cells(
   inner: number,
   step: number,
   blocked: readonly Rect[],
+  roundness = 3.2,
 ) {
   const available: Cell[] = [];
   let index = 0;
@@ -40,7 +41,8 @@ function cells(
       const py = y + (chance(index + 137) - 0.5) * step;
       const point = { x: px, y: py * dir };
       const angle = Math.atan2(px, py);
-      const reach = (Math.abs(px) / halfWidth) ** 3.2 + (py / depth) ** 3.2;
+      const reach =
+        (Math.abs(px) / halfWidth) ** roundness + (py / depth) ** roundness;
       if (
         Math.abs(px) > halfWidth ||
         py < 12 ||
@@ -134,13 +136,38 @@ export function shapeClouds(
   // Prefer the same rounded fan with less empty space between its stars.
   const halfWidth = width / 2 - 12;
   const availableDepth = depth - 12;
-  for (const [rim, lane, reach, rayGap, w, h] of [
+  // Start with a footprint scaled to its kernels. When the measured marks
+  // or neighboring sectors take real room, expand to the available fan.
+  const span = 42 + 7.5 * Math.sqrt(count);
+  const widthFit = Math.min(halfWidth, span * (width < 550 ? 1 : 1.3));
+  const depthFit = Math.min(availableDepth, span * 0.9);
+  for (const [rim, lane, reach, rayGap, w, h, roundness] of [
+    [1, 5, sweep, 0.0025, widthFit, depthFit, 2.4],
+    [
+      1,
+      4,
+      sweep,
+      0.0015,
+      Math.min(halfWidth, widthFit * 1.5),
+      availableDepth,
+      2.65,
+    ],
     [1, 5, sweep, 0.0025, halfWidth * 0.8, availableDepth * 0.8],
     [1, 5, sweep, 0.0025, halfWidth, availableDepth],
     [1, 3, 1.56, 0.0015, halfWidth, availableDepth],
     [1.32, 0, 1.57, 0.0008, halfWidth, availableDepth],
   ]) {
-    const area = cells(w, h, above ? -1 : 1, rim, reach, inner, 5, blocked);
+    const area = cells(
+      w,
+      h,
+      above ? -1 : 1,
+      rim,
+      reach,
+      inner,
+      5,
+      blocked,
+      roundness,
+    );
     const result = new Map<string, Point>();
     const placed = [...fixed];
     let used = 0;
@@ -209,6 +236,7 @@ export function cloudCaption(
   board: Rect,
   original: Point,
   guide = false,
+  clearCores = false,
 ): Point | undefined {
   const middle = stars.reduce(
     ({ x, y }, p) => ({ x: x + p.x / stars.length, y: y + p.y / stars.length }),
@@ -240,20 +268,31 @@ export function cloudCaption(
       box.top < board.top ||
       box.bottom > board.bottom ||
       blocked.some((b) => overlaps(box, b)) ||
-      ownCores.some((core) => overlaps(box, core)) ||
-      otherCores.some((core) => overlaps(box, core))
+      (!clearCores &&
+        (ownCores.some((core) => overlaps(box, core)) ||
+          otherCores.some((core) => overlaps(box, core))))
     )
       return;
     const toCenter = (star: Point) => Math.hypot(star.x - x, star.y - y);
     const ownCenter = Math.min(...stars.map(toCenter));
     const foreignCenter = Math.min(...other.map(toCenter));
     const own = Math.min(...stars.map((star) => distance(point, star)));
-    if (guide ? ownCenter > 72 : ownCenter > foreignCenter || own > 24) return;
+    if (
+      guide
+        ? ownCenter > Math.max(96, half + 70)
+        : ownCenter > foreignCenter || own > 24
+    )
+      return;
+    const cores = clearCores
+      ? [...ownCores, ...otherCores].filter((core) => overlaps(box, core))
+          .length
+      : 0;
     const score =
       fromMiddle * 0.22 +
       own +
       ownCenter * 0.35 +
-      Math.max(0, ownCenter - foreignCenter);
+      Math.max(0, ownCenter - foreignCenter) +
+      cores * 10;
     if (score >= cost) return;
     best = point;
     cost = score;
@@ -308,4 +347,73 @@ export function bendReserve(
     }
   }
   return points;
+}
+
+/** Make room for a measured caption by moving only the stars it covers.
+ * An attempted reservation never changes the arrangement if a core has no
+ * free nearby position within its original radial sector. */
+export function clearCaption(
+  caption: Rect,
+  clouds: readonly Cloud[],
+  positions: ReadonlyMap<string, Point>,
+  board: Rect,
+  blocked: readonly Rect[],
+  pinned: ReadonlySet<Point>,
+): Map<string, Point> | undefined {
+  const angleOf = ({ x, y }: Point) => Math.atan2(x, Math.abs(y));
+  const cores = new Map(
+    clouds.flatMap(({ members }) =>
+      members.map((id) => [id, positions.get(id)!] as const),
+    ),
+  );
+  const moved = new Map<string, Point>();
+  for (const { members } of clouds) {
+    const angles = members.map((id) => angleOf(cores.get(id)!));
+    const lo = Math.min(...angles);
+    const hi = Math.max(...angles);
+    for (const id of members) {
+      const origin = cores.get(id)!;
+      if (!overlaps(square(origin, starCore), caption)) continue;
+      if (pinned.has(origin)) return;
+      let slot: Point | undefined;
+      for (let distance = 4; distance <= 32 && !slot; distance += 4) {
+        const steps = Math.ceil(distance / 2);
+        for (let step = 0; step < steps; step++) {
+          const a = (step * Math.PI * 2) / steps;
+          const p = {
+            x: origin.x + Math.cos(a) * distance,
+            y: origin.y + Math.sin(a) * distance,
+          };
+          const angle = angleOf(p);
+          if (
+            p.y * origin.y <= 0 ||
+            p.x < board.left ||
+            p.x > board.right ||
+            p.y < board.top ||
+            p.y > board.bottom ||
+            angle < lo ||
+            angle > hi ||
+            !clear(p, [caption, ...blocked])
+          )
+            continue;
+          if (
+            [...cores].some(
+              ([other, q]) =>
+                id !== other &&
+                (Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) <
+                  separation ||
+                  (q.y * p.y > 0 && Math.abs(angleOf(q) - angle) < 0.001)),
+            )
+          )
+            continue;
+          slot = p;
+          break;
+        }
+      }
+      if (!slot) return;
+      cores.set(id, slot);
+      moved.set(id, slot);
+    }
+  }
+  return moved;
 }

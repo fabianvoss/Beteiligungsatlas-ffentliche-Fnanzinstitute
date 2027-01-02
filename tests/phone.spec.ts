@@ -7,6 +7,7 @@ import {
   phone,
   settled,
   show,
+  sightButton,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -47,11 +48,14 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
 test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
   page,
 }) => {
-  await page.goto(atlas);
+  await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   const search = page.getByRole("searchbox");
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const term of ["NORD/LB", "SVN"]) {
+  for (const [id, term] of [
+    ["nordlb", "NORD/LB"],
+    ["svn", "SVN"],
+  ] as const) {
     await search.fill(term);
     await search.press("Enter");
     await expect(chosen).toContainText(term);
@@ -64,13 +68,9 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
         y: a.y + a.height / 2 - b.y - b.height / 2,
       };
     };
-    const center = (p: { x: number; y: number }) =>
-      Math.max(Math.abs(p.x), Math.abs(p.y));
     await expect(node).toHaveAttribute("aria-pressed", "true");
     const before = await offset();
-    // These ordinary openings are centered. SVN can be a cloud whose
-    // measured sectors put its focus away from the viewport center.
-    if (term !== "SVN") expect(center(before), term).toBeLessThan(2);
+    await expect(node).toBeInViewport({ ratio: 1 });
     await page.getByRole("button", { name: "Auswahl aufheben" }).click();
     await expect(chosen).toHaveCount(0);
     // Nothing is chosen; the institution remains at its opening location.
@@ -86,12 +86,24 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
         );
       })
       .toBeLessThan(2);
-    if (center(before) < 2)
-      await expect.poll(async () => center(await offset())).toBeLessThan(2);
     // Once they have arrived, names cover neither each other nor a figure or
     // symbol.
     expect(await collisions(page), term).toEqual([]);
     await expect(node.locator("span")).toBeVisible();
+    if (!process.env.ATLAS_URL) {
+      const point = await page.evaluate((id) => window.releasePoint(id), id);
+      expect(point?.tiles.some((tile) => tile.kind === point.kind)).toBe(true);
+      expect(point?.rounded).toBe(id);
+      const x = Math.round(point!.at.x),
+        y = Math.round(point!.at.y);
+      if (phone(page)) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      await expect(chosen.getByRole("heading")).toHaveText(term);
+      await expect(node).toHaveAttribute("aria-pressed", "true");
+      await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+      await expect(chosen).toHaveCount(0);
+      await settled(page);
+    }
   }
   // From here the way to all institutions is one tap.
   await page.getByRole("button", { name: "Gesamtansicht" }).click();
@@ -231,6 +243,53 @@ for (const [id, name] of releasedFocusCases) {
         contentType: "application/json",
       });
     }
+  });
+}
+
+for (const [width, height] of [
+  [393, 663],
+  [820, 650],
+  [1264, 585],
+]) {
+  test(`Die Kopfzeile hält den Ansichtsknopf sichtbar und kündigt die Ansicht an bei ${width} px`, async ({
+    page,
+  }) => {
+    // The full stock boots and opens two nets at each width.
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height });
+    await page.goto(atlas);
+    const header = page.getByRole("banner");
+    const button = sightButton(page);
+    const search = header.getByRole("searchbox");
+    const help = header.getByRole("button", { name: "Hilfe", exact: true });
+    const status = header.getByRole("status");
+    await expect(button).toHaveCount(1);
+    await expect(
+      header.getByRole("button", { name: "Ansicht: Unmittelbar" }),
+    ).toBeDisabled();
+    await expect(button).toHaveText("Unmittelbar");
+    const initial = (await button.boundingBox())!;
+    expect(initial.width).toBeGreaterThanOrEqual(44);
+    expect(initial.height).toBeGreaterThanOrEqual(44);
+    const searchBox = (await search.boundingBox())!;
+    const helpBox = (await help.boundingBox())!;
+    expect(searchBox.x + searchBox.width).toBeLessThanOrEqual(initial.x);
+    expect(initial.x + initial.width).toBeLessThanOrEqual(helpBox.x);
+
+    await choose(page, "Sparkasse Emden");
+    await button.press("Enter");
+    await expect(button).toHaveText("Einfluss");
+    await expect(status).toHaveText("Ansicht: Einfluss");
+    expect(await button.boundingBox()).toEqual(initial);
+
+    await choose(page, "NORD/LB");
+    await expect(button).toHaveAccessibleName("Ansicht: Einfluss");
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    await expect(button).toHaveAccessibleName("Ansicht: Einfluss");
+    await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveText("Einfluss");
+    expect(await button.boundingBox()).toEqual(initial);
   });
 }
 

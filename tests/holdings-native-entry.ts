@@ -7,9 +7,10 @@ import { spots } from "../src/closeup.ts";
 import { figureText, rowsOf } from "../src/lines.ts";
 import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
 import { halfSymbol, wayPointRoom } from "../src/sizes.ts";
-import { gap, overlaps, square } from "../src/point.ts";
+import { gap, holds, mix, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
 import {
+  compositedStrokePixels,
   watchNet,
   observeNet,
   paintedCloudMembers,
@@ -26,6 +27,9 @@ const original = Painter.prototype.paint;
 let last:
   | {
       frame: Frame;
+      canvases: { below: HTMLCanvasElement; above: HTMLCanvasElement };
+      sprites: Sprites;
+      redraw: () => void;
       paint: ReturnType<typeof watchNet>;
       dashes: { x: number; y: number; a: number; b: number; dash: number[] }[];
     }
@@ -78,7 +82,14 @@ Painter.prototype.paint = function (frame, step) {
     const paint = watchNet(below.canvas, above.canvas, sprites, () => {
       result = original.call(this, frame, step);
     });
-    last = { frame, paint, dashes };
+    last = {
+      frame,
+      canvases: { below: below.canvas, above: above.canvas },
+      sprites,
+      redraw: () => original.call(this, frame, step),
+      paint,
+      dashes,
+    };
   } finally {
     Object.assign(below, old);
   }
@@ -86,12 +97,27 @@ Painter.prototype.paint = function (frame, step) {
 };
 function observed(lineId?: string) {
   if (!last || !live) throw Error("no frame");
-  const { frame, paint, dashes } = last;
+  const { frame, paint, dashes, canvases, sprites, redraw } = last;
   if ((live as unknown as { last: Frame }).last !== frame)
     throw Error("not final");
   const scene = sceneOf(frame),
     own = frame.open.filter((o) => o.own && (!lineId || o.line.id === lineId)),
     members = [...new Set(own.flatMap((o) => [o.line.source, o.line.target]))];
+  const pixelCounts = new Map<(typeof paint.strokes)[number], number>();
+  const visibleStrokePixels = (stroke: (typeof paint.strokes)[number]) => {
+    const known = pixelCounts.get(stroke);
+    if (known !== undefined) return known;
+    const pixels = compositedStrokePixels(
+      canvases.below,
+      canvases.above,
+      sprites,
+      stroke,
+      frame.screen,
+      redraw,
+    );
+    pixelCounts.set(stroke, pixels);
+    return pixels;
+  };
   const evidence = observeNet(
     live,
     scene,
@@ -99,6 +125,8 @@ function observed(lineId?: string) {
     own.map((o) => o.line),
     members,
     "opening",
+    undefined,
+    visibleStrokePixels,
   );
   const zone = document
     .querySelector(".viewport canvas")!
@@ -281,6 +309,7 @@ function observed(lineId?: string) {
         paint.marks,
       );
       return {
+        groups: cloudSelection.clouds.clouds.length,
         controls: scene.lines.filter((l) => l.own).map((l) => l.line.id),
         positions: cloudPoints.map(({ id, x, y, symbol }) => ({
           id,
@@ -295,10 +324,13 @@ function observed(lineId?: string) {
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
           );
           const stroke = matches.length === 1 ? matches[0] : undefined;
+          const residual = stroke ? visibleLength(stroke, ground, erased) : 0;
           return {
             id: l.id,
             painted: !!stroke,
-            residual: stroke ? visibleLength(stroke, ground, erased) : 0,
+            residual,
+            paintedPixels:
+              stroke && residual < 1 ? visibleStrokePixels(stroke) : undefined,
             dash: stroke?.dash ?? [],
             expectedDash:
               l.style === "computed"
@@ -357,11 +389,47 @@ function paintedPose() {
   };
 }
 
+/** Find a native pointer position on the painted stroke, clear of its label. */
+function holdingsStrokePoint(id: string) {
+  if (!last || !live || !paintedPose()) throw Error("not final");
+  const { frame, paint } = last;
+  const open = frame.open.find((row) => row.own && row.line.id === id);
+  if (!open) return;
+  const stroke = paint.strokes.find(
+    ({ from, to }) => gap(from, open.from) < 1e-6 && gap(to, open.to) < 1e-6,
+  );
+  if (!stroke) return;
+  const zone = document
+    .querySelector(".viewport canvas")!
+    .getBoundingClientRect();
+  const { width, height, foot } = frame.screen;
+  const scale = zone.width / width;
+  const screen = {
+    left: 1,
+    top: 1,
+    right: width - 1,
+    bottom: height - foot - 1,
+  };
+  const labels = [...frame.labels.values(), ...frame.figures];
+  const length = Math.ceil(gap(stroke.from, stroke.to));
+  for (let i = 1; i < length; i++) {
+    const t = i / length;
+    const x = Math.round(zone.x + mix(stroke.from.x, stroke.to.x, t) * scale);
+    const y = Math.round(zone.y + mix(stroke.from.y, stroke.to.y, t) * scale);
+    const p = { x: (x - zone.x) / scale, y: (y - zone.y) / scale };
+    if (!holds(screen, p) || labels.some((label) => holds(label, p))) continue;
+    const found = live.hit(p);
+    if (found && "line" in found && found.line === open.line) return { x, y };
+  }
+}
+
 declare global {
   interface Window {
     holdingsObserved: typeof observed;
     holdingsPaintedPose: typeof paintedPose;
+    holdingsStrokePoint: typeof holdingsStrokePoint;
   }
 }
 window.holdingsObserved = observed;
 window.holdingsPaintedPose = paintedPose;
+window.holdingsStrokePoint = holdingsStrokePoint;

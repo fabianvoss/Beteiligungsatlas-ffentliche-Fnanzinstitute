@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef } from "react";
+import { brief, figure } from "./share-figure.ts";
+import { useId, useRef } from "react";
 import { ArrowRight, ChevronRight, CircleAlert } from "lucide-react";
 import {
   associationFigure,
@@ -27,29 +28,8 @@ type Path = CapitalShare["paths"][number];
 const short = (id: string) => atlas.profile(id).short;
 const listing = new Intl.ListFormat("de");
 const names = (ids: string[]) => listing.format(ids.map(short));
-/** A proven share below the displayed precision must not read as zero. */
-const figure = (share: Share) =>
-  share.state !== "berechnet"
-    ? share.state
-    : share.exact && share.value.numerator === share.value.denominator
-      ? "100 %"
-      : share.bp === 0 && share.value.numerator > 0n
-        ? "unter 0,01 %"
-        : percent(share.bp);
 const alphabetical = (a: string, b: string) =>
   short(a).localeCompare(short(b), "de");
-
-/** The total or, while it is open, the proven part of it. */
-export function brief({
-  total,
-  known,
-  attributed,
-}: Pick<CapitalShare, "total" | "known" | "attributed">) {
-  const least = total.state === "offen" && known.state === "berechnet";
-  const share = least ? known : total;
-  const bp = share.state === "berechnet" ? share.bp : null;
-  return { least, value: figure(share), bp, attributed };
-}
 
 function ShareRow({
   source,
@@ -79,52 +59,6 @@ function ShareRow({
         {value} <ChevronRight size={15} />
       </span>
     </button>
-  );
-}
-
-export function IndirectShares({ id, select }: { id: string; select: Select }) {
-  const heading = useId();
-  const { holders, investments } = useMemo(() => atlas.capitalChains(id), [id]);
-  if (!holders.length && !investments.length) return null;
-  const indirect = (list: typeof holders) =>
-    list
-      .filter((other) => other.indirect)
-      .map((other) => other.id)
-      .sort(alphabetical);
-  const above = indirect(holders);
-  const below = indirect(investments);
-  return (
-    <section aria-labelledby={heading}>
-      <h3 id={heading}>Mittelbare Beteiligungen</h3>
-      {above.length + below.length > 0 ? (
-        <p>
-          Angegeben ist der Gesamtanteil, unmittelbar und über
-          Zwischengesellschaften oder Zweckverbände, soweit erfasst.
-        </p>
-      ) : (
-        <p>Keine mittelbare Beteiligung erfasst.</p>
-      )}
-      {above.length > 0 && <h4>Beteiligt an {short(id)}</h4>}
-      {above.map((other) => (
-        <ShareRow
-          key={other}
-          source={other}
-          target={id}
-          label={short(other)}
-          select={select}
-        />
-      ))}
-      {below.length > 0 && <h4>{short(id)} ist beteiligt an</h4>}
-      {below.map((other) => (
-        <ShareRow
-          key={other}
-          source={id}
-          target={other}
-          label={short(other)}
-          select={select}
-        />
-      ))}
-    </section>
   );
 }
 

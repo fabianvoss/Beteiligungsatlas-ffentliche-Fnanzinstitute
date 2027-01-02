@@ -1,11 +1,19 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
 import { sorts, type Member, type Sort } from "./circle.ts";
-import { bendReserve, cloudCaption, shapeClouds } from "./cloud-shape.ts";
+import { type CloudQuote, leadingMembers } from "./cloud-quotas.ts";
+import {
+  bendReserve,
+  clearCaption,
+  cloudCaption,
+  shapeClouds,
+} from "./cloud-shape.ts";
+import { cloudFullAt } from "./cloud-symbols.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
-import { overlaps, square, type Point, type Rect } from "./point.ts";
-import { halfSymbol, wayPointRoom } from "./sizes.ts";
+import { gap, overlaps, square, type Point, type Rect } from "./point.ts";
+import { halfSymbol, textScreenMargin, wayPointRoom } from "./sizes.ts";
+import { symbolBodyRadius } from "./symbols.ts";
 
 export type Arrangement = Readonly<{
   at: ReadonlyMap<string, Point>;
@@ -14,6 +22,8 @@ export type Arrangement = Readonly<{
     sort: Sort;
     above: boolean;
     members: readonly string[];
+    /** The original fan still gives the cloud its shape and color. */
+    anchors?: readonly string[];
     heading: Readonly<{
       text: string;
       at: Point;
@@ -21,10 +31,14 @@ export type Arrangement = Readonly<{
       leader?: Point;
     }>;
   }>[];
-  opens: ReadonlyMap<string, Readonly<{ sign: number; name: number }>>;
+  opens: ReadonlyMap<string, OpeningDetail>;
 }>;
 
-export type CloudMember = Readonly<Member & { rows?: readonly Row[] }>;
+type OpeningDetail = Readonly<{ sign: number; name: number; leader?: true }>;
+
+export type CloudMember = Readonly<
+  Member & { rows?: readonly Row[]; quotes?: readonly CloudQuote[] }
+>;
 type Item = Readonly<{ member: CloudMember; width: number; height: number }>;
 type Group = Readonly<{ above: boolean; sort: Sort; items: readonly Item[] }>;
 type GroupPlan = {
@@ -50,30 +64,35 @@ function pack(
   group: Group,
   width: number,
   shown: ReadonlySet<string>,
+  symbols: ReadonlySet<string>,
   radius: number,
   measure: Measure,
   pitch: number,
 ): GroupPlan | undefined {
   const points = new Map<string, Point>();
   const stars = group.items
-    .filter((i) => !shown.has(i.member.id))
+    .filter((i) => !shown.has(i.member.id) && !symbols.has(i.member.id))
     .map((i) => i.member.id);
   let x = padding,
     y = padding,
     rowHeight = 0,
     textBottom = 0;
   for (const item of group.items) {
-    if (!shown.has(item.member.id)) continue;
-    if (item.width + 2 * padding > width) return;
-    if (x + item.width + padding > width) {
+    const named = shown.has(item.member.id);
+    if (!named && !symbols.has(item.member.id)) continue;
+    const markWidth = named ? item.width : radius * 2 + 2 * padding;
+    const markHeight = named ? item.height : radius * 2 + 2 * padding;
+    if (markWidth + 2 * padding > width) return;
+    if (x + markWidth + padding > width) {
       x = padding;
       y += rowHeight;
       rowHeight = 0;
     }
-    points.set(item.member.id, { x: x + item.width / 2, y: y + radius + 2 });
-    x += item.width;
-    rowHeight = Math.max(rowHeight, item.height);
-    textBottom = Math.max(textBottom, y + item.height - 2 * padding + 2);
+    points.set(item.member.id, { x: x + markWidth / 2, y: y + radius + 2 });
+    x += markWidth;
+    rowHeight = Math.max(rowHeight, markHeight);
+    if (named)
+      textBottom = Math.max(textBottom, y + item.height - 2 * padding + 2);
   }
   y += rowHeight;
   let heading: GroupPlan["heading"];
@@ -107,6 +126,7 @@ function side(
   groups: readonly Group[],
   width: number,
   shown: ReadonlySet<string>,
+  symbols: ReadonlySet<string>,
   radius: number,
   measure: Measure,
   pitch: number,
@@ -116,7 +136,7 @@ function side(
   const variants = groups.map((g) =>
     Array.from({ length: units + 1 }, (_, u) =>
       u
-        ? pack(g, (width * u) / units, shown, radius, measure, pitch)
+        ? pack(g, (width * u) / units, shown, symbols, radius, measure, pitch)
         : undefined,
     ),
   );
@@ -167,8 +187,20 @@ export function arrange(
   measure: Measure,
   focusId?: string,
 ): Arrangement {
+  return arrangeOnBoard(members, screen, measure, focusId, false);
+}
+
+function arrangeOnBoard(
+  members: readonly CloudMember[],
+  screen: Screen,
+  measure: Measure,
+  focusId: string | undefined,
+  reservedHint: boolean,
+): Arrangement {
+  const pictureHeight = screen.height - screen.foot;
+  const hint = reservedHint ? 0 : hintHeight;
   const width = screen.width - 2 * padding,
-    height = screen.height - screen.foot;
+    height = pictureHeight - (reservedHint ? hintHeight : 0);
   const radius = halfSymbol(false, screen.narrow),
     // Reserve the actual selected name on either side of the selection's
     // ring. A short name need not pay for an unneeded second line.
@@ -212,71 +244,113 @@ export function arrange(
   const upper = groups.filter((g) => g.above),
     lower = groups.filter((g) => !g.above);
   const shown = new Set(members.map((m) => m.id));
-  const attempt = (pitch = minimumPitch) => {
-    const up = side(upper, width, shown, radius, measure, pitch),
+  const symbols = new Set<string>();
+  const leaders = new Set(
+    groups.flatMap(({ items }) => [
+      ...leadingMembers(
+        items.map(({ member }) => ({
+          id: member.id,
+          quotes:
+            member.quotes ??
+            (member.share === null ? [] : [{ basis: "", share: member.share }]),
+        })),
+      ),
+    ]),
+  );
+  const starCount = (plan: Plan) =>
+    plan.rows.flat().reduce((n, group) => n + group.stars.length, 0);
+  const attempt = () => {
+    const up = side(
+        upper,
+        width,
+        shown,
+        symbols,
+        radius,
+        measure,
+        minimumPitch,
+      ),
       down = side(
         lower,
         width,
         shown,
+        symbols,
         radius,
         measure,
-        pitch,
-        focusId !== undefined && shown.size < members.length ? hintHeight : 0,
+        minimumPitch,
+        focusId !== undefined && shown.size < members.length ? hint : 0,
       );
-    return up &&
-      down &&
-      up.height + down.height + topFocus + bottomFocus <= height
-      ? { up, down }
-      : undefined;
+    if (!up || !down) return;
+    if (up.height + down.height + topFocus + bottomFocus <= height)
+      return { up, down };
   };
   let planned = attempt();
   if (!planned) {
+    // Measured group footprints compete for room. Prefer retaining full
+    // groups in ascending size and keep exceptional symbol slots in the rest.
     shown.clear();
-    // Small groups have first claim on room. Large owners are then protected
-    // before promoting whole remaining groups in order of size.
-    const priority = [...groups].sort(
-      (a, b) =>
-        a.items.length - b.items.length || a.sort.localeCompare(b.sort, "de"),
-    );
     planned = attempt();
     if (!planned)
       throw new Error("Sternwolken passen nicht in den verfügbaren Raum");
-    const add = (list: readonly Item[]) => {
-      const ids = list.map((i) => i.member.id).filter((id) => !shown.has(id));
-      if (!ids.length) return;
-      ids.forEach((id) => shown.add(id));
-      const candidate = attempt();
-      if (candidate) planned = candidate;
-      else ids.forEach((id) => shown.delete(id));
+    const smallest = [...groups].sort(
+      (a, b) =>
+        a.items.length - b.items.length || a.sort.localeCompare(b.sort, "de"),
+    );
+    const name = (items: readonly Item[]) => {
+      const ids = items
+        .map(({ member }) => member.id)
+        .filter((id) => !shown.has(id));
+      for (const id of ids) shown.add(id);
+      const full = attempt();
+      if (full) planned = full;
+      else for (const id of ids) shown.delete(id);
     };
-    for (const g of priority.filter((g) => g.items.length <= 3)) add(g.items);
-    for (const item of all
-      .filter((i) => (i.member.share ?? -1) >= 5)
-      .sort((a, b) => order(a.member, b.member)))
-      add([item]);
-    for (const g of priority.filter((g) => g.items.length > 3)) add(g.items);
+    for (const { items } of smallest.filter((g) => g.items.length <= 3))
+      name(items);
+    for (const id of leaders) {
+      if (shown.has(id)) continue;
+      symbols.add(id);
+      const withSymbol = attempt();
+      if (withSymbol) planned = withSymbol;
+      else symbols.delete(id);
+    }
+    for (const { items } of smallest.filter((g) => g.items.length > 3))
+      name(items);
+    for (const id of symbols)
+      name(all.filter(({ member }) => member.id === id));
   }
   const { up, down } = planned;
   const spare = height - topFocus - bottomFocus - up.height - down.height;
-  const starCount = (plan: Plan) =>
-    plan.rows.flat().reduce((n, group) => n + group.stars.length, 0);
-  const upperStars = starCount(up);
-  const lowerStars = starCount(down);
+  const upperStars = Math.sqrt(starCount(up));
+  const lowerStars = Math.sqrt(starCount(down));
   const extra =
     upperStars + lowerStars
       ? (spare * upperStars) / (upperStars + lowerStars)
       : up.height + down.height
         ? (spare * up.height) / (up.height + down.height)
         : spare / 2;
-  let top = topFocus + up.height + extra;
+  // Keep the side with fewer stars eligible for its own detail slots. A
+  // radial fan shares spare room with a measured row of neighboring text.
+  const lowerHeights = lower
+    .flatMap(({ items }) => items)
+    .filter(({ member }) => !shown.has(member.id))
+    .map(({ height }) => height)
+    .sort((a, b) => a - b);
+  const localRoom =
+    screen.narrow && upperStars && lowerStars
+      ? Math.min(
+          spare / 2,
+          2 * lowerHeights[Math.floor(lowerHeights.length / 2)],
+        )
+      : 0;
+  let top = topFocus + up.height + Math.min(extra, spare - localRoom);
   if (
     screen.narrow &&
     focusId !== undefined &&
     shown.size < members.length &&
     !down.height &&
-    spare >= hintHeight
+    spare >= hint
   )
-    top -= hintHeight;
+    top -= hint;
   const at = new Map<string, Point>();
   const clouds: Arrangement["clouds"][number][] = [];
   const put = (plan: Plan, y0: number, above: boolean) => {
@@ -319,10 +393,13 @@ export function arrange(
     bottom: point.y + item.height - radius - 2 * padding + reach,
   });
   for (const item of all) {
-    if (!shown.has(item.member.id)) continue;
-    const point = at.get(item.member.id)!;
+    const id = item.member.id;
+    if (!shown.has(id) && !symbols.has(id)) continue;
+    const point = at.get(id)!;
     fixedPoints.push(point);
-    fixed.push(boxOf(item, point));
+    fixed.push(
+      shown.has(id) ? boxOf(item, point) : square(point, radius + reach),
+    );
   }
   const captionBox = (text: string, point: Point) => {
     const half = measure.row({ text }) / 2 + 2;
@@ -358,7 +435,9 @@ export function arrange(
   if (clouds.length) {
     const starBoxes = new Map(
       all
-        .filter((item) => !shown.has(item.member.id))
+        .filter(
+          (item) => !shown.has(item.member.id) && !symbols.has(item.member.id),
+        )
         .map(({ member }) => [member.id, square(at.get(member.id)!, 4)]),
     );
     // An index of painted star cores makes compound-space tests local,
@@ -385,14 +464,13 @@ export function arrange(
       box.left >= -screen.width / 2 + 2 &&
       box.right <= screen.width / 2 - 2 &&
       box.top >= (above ? -top + 2 : bottomFocus) &&
-      box.bottom <= (above ? -topFocus : height - top - hintHeight - 2) &&
+      box.bottom <= (above ? -topFocus : height - top - hint - 2) &&
       clearOfStars(box, ignore) &&
       !captions.some((caption) => overlaps(box, caption));
-    // Promote the strongest individual star wherever its existing real
-    // location can support the entire symbol, name and figures. Do not need
-    // a whole group's names to fit at once.
+    // Fill an individual name slot wherever there is room for the measured
+    // symbol, name and figures. This does not require the entire group to fit.
     for (const item of all
-      .filter((i) => !shown.has(i.member.id))
+      .filter((i) => !shown.has(i.member.id) && !symbols.has(i.member.id))
       .sort((a, b) => order(a.member, b.member))) {
       const id = item.member.id;
       const origin = at.get(id)!;
@@ -400,7 +478,9 @@ export function arrange(
       // inherited from the size of the symbol/name block, not a layout quota.
       // A point converted on the edge of a group remains in that angular fan.
       const angle = Math.atan2(origin.x, Math.abs(origin.y));
-      const max = screen.narrow ? 48 : Math.max(100, item.width + 55);
+      const max = screen.narrow
+        ? Math.min(width / 3, Math.max(48, item.height + item.width / 2))
+        : Math.max(110, item.width + item.height);
       let best: Point | undefined;
       for (let distance = 0; distance <= max && !best; distance += 12) {
         const count = distance ? Math.ceil(distance / 8) * 4 : 1;
@@ -450,35 +530,59 @@ export function arrange(
   if (clouds.length && at.size) {
     const epsilon = 0.000001;
     const minY = Math.min(...[...at.values()].map((p) => p.y));
-    const maxY = Math.max(...[...at.values()].map((p) => p.y));
     const rimLow = 12 - minY + epsilon;
-    const rimHigh = height - 12 - maxY - epsilon;
+    // The hint covers the bottom of the canvas. Leave the actual bodies of
+    // both stars and symbols above it while retaining every relative anchor.
+    const rimHigh = Math.min(
+      ...[...at].map(
+        ([id, p]) =>
+          height -
+          hint -
+          p.y -
+          (shown.has(id) || symbols.has(id)
+            ? symbolBodyRadius(2 * radius)
+            : 7) -
+          epsilon,
+      ),
+    );
     if (top < rimLow || top > rimHigh) {
       let low = rimLow,
         high = rimHigh;
       for (const { heading } of clouds) {
         // Board.inside keeps two actual pixels at the top.
         low = Math.max(low, 9 - heading.at.y);
-        high = Math.min(high, height - hintHeight - 7 - heading.at.y);
+        high = Math.min(high, height - hint - 7 - heading.at.y);
       }
       for (const item of all) {
         if (!shown.has(item.member.id)) continue;
         const p = at.get(item.member.id)!;
         const blockHeight = item.height - radius * 2 - 3 - 2 * padding;
         low = Math.max(low, radius - p.y);
-        high = Math.min(
-          high,
-          height - hintHeight - p.y - radius - 3 - blockHeight,
-        );
+        high = Math.min(high, height - hint - p.y - radius - 3 - blockHeight);
       }
       // Never squeeze/reshuffle an arrangement or sacrifice a name merely
       // to move the opening. Use only a demonstrably free interval.
       if (low <= high) top = Math.max(low, Math.min(high, top));
+      else if (top > rimHigh && !reservedHint) {
+        // Both rims are occupied. Pack this opening once more on the actually
+        // usable board instead of clipping the lower institutions with the hint.
+        try {
+          return arrangeOnBoard(members, screen, measure, focusId, true);
+        } catch (reason) {
+          if (
+            !(reason instanceof Error) ||
+            reason.message !==
+              "Sternwolken passen nicht in den verfügbaren Raum"
+          )
+            throw reason;
+        }
+      }
     }
   }
   const visibleCaptions: (Rect | undefined)[] = clouds.map(({ heading }) =>
     captionBox(heading.text, heading.at),
   );
+  const leadersAt = new Set<Point>();
   for (let i = 0; i < clouds.length; i++) {
     const cloud = clouds[i];
     const { heading } = cloud;
@@ -487,7 +591,7 @@ export function arrange(
       left: -screen.width / 2 + 2,
       right: screen.width / 2 - 2,
       top: cloud.above ? 2 - top : bottomFocus,
-      bottom: cloud.above ? -topFocus : height - top - hintHeight - 2,
+      bottom: cloud.above ? -topFocus : height - top - hint - 2,
     };
     const ownStars = cloud.members.map((id) => at.get(id)!);
     const otherStars = clouds.flatMap((other) =>
@@ -509,7 +613,7 @@ export function arrange(
         bottom: bottomFocus,
       },
     ];
-    const here = (space: Rect, guide = false) =>
+    const here = (space: Rect, guide = false, clearCores = false) =>
       cloudCaption(
         ownStars,
         otherStars,
@@ -518,6 +622,7 @@ export function arrange(
         space,
         heading.at,
         guide,
+        clearCores,
       );
     // Edge sectors may have their nearest room beside the focus. If all
     // nearby free positions would be ambiguous, point back to an own star.
@@ -525,20 +630,45 @@ export function arrange(
       ...board,
       top: cloud.above ? board.top : -topFocus,
       bottom: cloud.above
-        ? Math.min(bottomFocus, height - top - hintHeight - 2)
+        ? Math.min(bottomFocus, height - top - hint - 2)
         : board.bottom,
     };
     const nearby = here(board) ?? here(wider);
-    const point = nearby ?? here(wider, true);
+    let point = nearby ?? here(wider, true);
+    if (!point) {
+      const withSlot = here(wider, true, true);
+      const shifted =
+        withSlot &&
+        clearCaption(
+          captionBox(heading.text, withSlot),
+          clouds,
+          at,
+          {
+            left: -screen.width / 2 + 12,
+            right: screen.width / 2 - 12,
+            top: 12 - top,
+            bottom: height - top - 12,
+          },
+          reserved,
+          leadersAt,
+        );
+      if (shifted) {
+        for (const [id, p] of shifted) at.set(id, p);
+        point = withSlot;
+      }
+    }
     const leader =
       point && !nearby
-        ? ownStars.reduce((a, b) =>
-            Math.hypot(point.x - a.x, point.y - a.y) <
-            Math.hypot(point.x - b.x, point.y - b.y)
-              ? a
-              : b,
-          )
+        ? cloud.members
+            .map((id) => at.get(id)!)
+            .reduce((a, b) =>
+              Math.hypot(point.x - a.x, point.y - a.y) <
+              Math.hypot(point.x - b.x, point.y - b.y)
+                ? a
+                : b,
+            )
         : undefined;
+    if (leader) leadersAt.add(leader);
     visibleCaptions[i] = point && captionBox(heading.text, point);
     clouds[i] = {
       ...cloud,
@@ -547,7 +677,72 @@ export function arrange(
         : { ...heading, hidden: true },
     };
   }
-  const opens = new Map<string, { sign: number; name: number }>();
+  // Keep the accepted cloud geometry. A star with room at its own anchor can
+  // already show a whole symbol, even if its measured name and rows did not
+  // fit as a block. Labels themselves still go through placeTexts.
+  if (clouds.length) {
+    const body = symbolBodyRadius(2 * radius);
+    const room = {
+      left: -screen.width / 2 + textScreenMargin,
+      right: screen.width / 2 - textScreenMargin,
+      top: textScreenMargin - top,
+      bottom: height - top - hint - textScreenMargin,
+    };
+    const focusHalf = Math.max(
+      focus,
+      focusId ? measure.block(focusId).width / 2 : 0,
+    );
+    const focusRoom = {
+      left: -focusHalf,
+      right: focusHalf,
+      top: -topFocus,
+      bottom: bottomFocus,
+    };
+    const occupied = [
+      ...fixed,
+      ...visibleCaptions.filter((box) => box !== undefined),
+      focusRoom,
+    ];
+    const full = [...shown, ...symbols].map((id) => at.get(id)!);
+    const stars = [...at].filter(([id]) => !shown.has(id) && !symbols.has(id));
+    stars.sort(([a], [b]) => Number(leaders.has(b)) - Number(leaders.has(a)));
+    for (const [id, point] of stars) {
+      const box = square(point, body);
+      if (
+        leadersAt.has(point) ||
+        box.left < room.left ||
+        box.right > room.right ||
+        box.top < room.top ||
+        box.bottom > room.bottom ||
+        occupied.some((other) => overlaps(other, box)) ||
+        full.some((other) => gap(point, other) < 2 * radius + 2) ||
+        stars.some(
+          ([other, at]) => other !== id && overlaps(box, square(at, 4)),
+        )
+      )
+        continue;
+      symbols.add(id);
+      full.push(point);
+      occupied.push(box);
+    }
+    for (let i = clouds.length - 1; i >= 0; i--) {
+      const cloud = clouds[i];
+      const members = cloud.members.filter((id) => !symbols.has(id));
+      if (members.length === cloud.members.length) continue;
+      if (!members.length) clouds.splice(i, 1);
+      else
+        clouds[i] = {
+          ...cloud,
+          members,
+          anchors: cloud.members,
+          heading: {
+            ...cloud.heading,
+            text: `${members.length} ${cloud.sort}`,
+          },
+        };
+    }
+  }
+  const opens = new Map<string, OpeningDetail>();
   for (const a of all) {
     const id = a.member.id;
     if (shown.has(id)) {
@@ -574,11 +769,18 @@ export function arrange(
         ),
       );
     }
-    opens.set(id, { sign, name: Math.max(sign * 1.05, name) });
+    // A neighbor-only estimate can be 1 even when a caption, the focus or
+    // the screen edge leaves no opening slot. It is still a growing star.
+    if (sign === 1 && !symbols.has(id)) sign = cloudFullAt;
+    opens.set(id, {
+      sign: symbols.has(id) ? 1 : sign,
+      name: Math.max(symbols.has(id) ? 1.05 : sign * 1.05, name),
+      ...(leaders.has(id) && !symbols.has(id) && { leader: true }),
+    });
   }
   return {
     at,
-    middle: { x: 0, y: height / 2 - top },
+    middle: { x: 0, y: pictureHeight / 2 - top },
     clouds,
     opens: new Map([...at.keys()].map((id) => [id, opens.get(id)!])),
   };

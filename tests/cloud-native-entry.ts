@@ -2,6 +2,7 @@ import { Picture } from "../src/picture.ts";
 import { Painter } from "../src/paint.ts";
 import { ends, type Frame } from "../src/frame.ts";
 import { center, gap } from "../src/point.ts";
+import { glow } from "../src/symbols.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { watchNet, paintedCloudMembers } from "./net-observation.ts";
@@ -30,6 +31,35 @@ Painter.prototype.paint = function (frame, step) {
   last = { frame, paint };
   return moving;
 };
+
+function tileDiameter(
+  frame: Frame,
+  paint: ReturnType<typeof watchNet>,
+  p: { id: string; x: number; y: number },
+) {
+  const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
+  const kind = frame.institutions.get(p.id)!.kind;
+  return (
+    (paint.marks.get(at)?.find((tile) => tile.symbol && tile.kind === kind)
+      ?.diameter ?? 0) / glow
+  );
+}
+
+function cloudTarget(id: string) {
+  if (!last || !picture) throw Error("No painted selection");
+  const { frame, paint } = last;
+  const item = frame.items.find((p) => p.id === id)!;
+  return {
+    camera: frame.camera,
+    target: {
+      x: Math.round(item.x),
+      y: Math.round(item.y),
+      symbol: frame.symbols.has(item),
+      diameter: tileDiameter(frame, paint, item),
+      name: frame.labels.get(item)?.lines,
+    },
+  };
+}
 
 function cloudSnapshot() {
   if (!last || !picture) throw Error("No painted selection");
@@ -60,6 +90,7 @@ function cloudSnapshot() {
       x: Math.round(p.x),
       y: Math.round(p.y),
       symbol: p.symbol,
+      diameter: tileDiameter(frame, paint, p),
       name: p.name?.lines,
       painted: painted.has(p.id),
       exact: picture!.hit(p),
@@ -90,6 +121,8 @@ function cloudSnapshot() {
 declare global {
   interface Window {
     cloudSnapshot: typeof cloudSnapshot;
+    cloudTarget: typeof cloudTarget;
   }
 }
 window.cloudSnapshot = cloudSnapshot;
+window.cloudTarget = cloudTarget;

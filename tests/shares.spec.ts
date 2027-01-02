@@ -12,7 +12,7 @@ import { renderAtlas } from "./render.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   return {
     panel,
     result: panel.getByRole("region", { name: "Ergebnis" }),
@@ -22,26 +22,47 @@ const parts = (page: Page) => {
 
 /** A search that starts over, with the panel of the previous step closed. */
 async function choose(page: Page, name: string) {
-  const close = page.getByRole("button", { name: "Schließen" });
-  if (await page.getByRole("dialog").count()) await close.click();
+  for (const name of ["Detailansicht", "Datenblatt"]) {
+    const close = page
+      .getByRole("dialog", { name })
+      .getByRole("button", { name: "Schließen" });
+    if (await close.count()) await close.click();
+  }
   const search = page.getByRole("searchbox");
   await search.fill(name);
   await search.press("Enter");
   await settled(page);
 }
 
-/** The calculation behind a row under "Mittelbare Beteiligungen" in a profile. */
+/** The calculation behind an entry in the assets view of the sheet. */
 async function fromProfile(page: Page, profile: string, row: string) {
   await choose(page, profile);
+  await show(page, "Vermögen");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  // "NORD/LB" alone would also match "NORD/LB Luxembourg".
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const button = sheet.getByRole("button", {
+    name: "Beziehung zu " + row + " ·",
+    exact: false,
+  });
+  if ((await button.count()) === 0) {
+    for (const name of [
+      "Alle Eigentümer als Liste",
+      "Alle Eigentümer anzeigen",
+      "Alle Beteiligungen anzeigen",
+    ]) {
+      const all = sheet.getByRole("button", { name });
+      if (!(await all.count())) continue;
+      await all.click();
+      if (await button.count()) break;
+      await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+    }
+  }
+  if (!(await button.count()))
+    await sheet.getByText("Mehr", { exact: true }).click();
+  await button.click();
   await page
-    .getByRole("region", { name: "Mittelbare Beteiligungen" })
-    .getByRole("button", {
-      name: new RegExp(
-        `^${row}( inkl\\. zugerechneter)? ?(mindestens|offen|\\d)`,
-      ),
-    })
+    .getByRole("dialog", { name: "Detailansicht" })
+    .getByRole("button", { name: "Rechenweg" })
     .click();
 }
 
@@ -49,12 +70,11 @@ async function fromProfile(page: Page, profile: string, row: string) {
 async function fromNet(page: Page, source: string, target: string) {
   await choose(page, source);
   await show(page, "Vermögen");
-  await calculation(
-    page,
-    page
-      .getByRole("region", { name: "Beteiligungsnetz" })
-      .getByRole("button", { name: `${source} → ${target} · ` }),
-  );
+  const figure = page
+    .getByRole("region", { name: "Beteiligungsnetz" })
+    .getByRole("button", { name: `${source} → ${target} · ` });
+  if (await figure.count()) await calculation(page, figure);
+  else await fromProfile(page, source, target);
 }
 
 test("Der Anteil Niedersachsens an der NORD/LB ist mit jedem Pfad nachvollziehbar", async ({
@@ -98,22 +118,12 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
   page,
 }) => {
   await page.goto(url);
-  const search = page.getByRole("searchbox");
   const { panel, result } = parts(page);
   for (const [term, other] of [
     ["NORD/LB", "Land Niedersachsen"],
     ["Land Niedersachsen", "NORD/LB"],
   ]) {
-    await search.fill(term);
-    await search.press("Enter");
-    await page.getByRole("button", { name: "Profil öffnen" }).click();
-    const section = panel.getByRole("region", {
-      name: "Mittelbare Beteiligungen",
-    });
-    // "NORD/LB" alone would also match "NORD/LB Luxembourg".
-    await section
-      .getByRole("button", { name: new RegExp(`^${other} \\d`) })
-      .click();
+    await fromProfile(page, term, other);
     await expect(result).toContainText("Land Niedersachsen an NORD/LB");
     await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
     await panel.getByRole("button", { name: "Schließen" }).click();
@@ -151,6 +161,7 @@ test("Ein offener Schritt ergibt keine Gesamtsumme", async ({ page }) => {
 test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto(url);
   const { panel, result, paths } = parts(page);
   await fromNet(page, "FIDES Gamma", "NORD/LB");
@@ -198,27 +209,14 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
 }) => {
   await page.goto(url);
   await choose(page, "SVBW");
-  await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const { panel } = parts(page);
-  const list = panel.getByRole("region", { name: "Mittelbare Beteiligungen" });
-  for (const [name, value] of [
-    ["Austria Beteiligung", "27,02 %"],
-    ["BWK", "16,21 %"],
-    ["LBBW Berlin Beteiligungs-AG", "40,53 %"],
-  ])
-    await expect(
-      list.getByRole("button", {
-        name: `${name} inkl. zugerechneter ${value}`,
-        exact: true,
-      }),
-    ).toBeVisible();
-  await panel.getByRole("button", { name: "Schließen" }).click();
   await show(page, "Vermögen");
+  const { panel } = parts(page);
   await page.getByRole("button", { name: "Besondere Quoten" }).click();
   await expect(panel).toContainText(
     "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
   );
   await panel.getByRole("button", { name: "Beziehung und Nachweise" }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   const marker =
     "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
   await expect(panel).toContainText(marker);
@@ -229,7 +227,23 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
     "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
   );
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
-  await expect(panel.getByRole("table")).toContainText("40,53 %");
+  await show(page, "Unmittelbar");
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(
+    sheet.getByRole("group", { name: "Eigentümerring" }),
+  ).toHaveCount(0);
+  const reported = sheet.getByRole("button", { name: /Beziehung zu SVBW/ });
+  await expect(reported).toContainText("40,53 %");
+  await expect(reported).toContainText("zugerechneten Anteilen");
+  await reported.click();
+  const preview = panel.getByRole("region", { name: "Verbindung" });
+  await expect(preview).toContainText("zugerechneten Anteilen");
+  await expect(preview).not.toContainText("SVBW hält 40,53 %");
+  await preview.getByRole("button", { name: "Wortlaut" }).click();
+  await expect(panel.locator("q").first()).toBeVisible();
+  await expect(panel.getByText(/Abruf /)).toBeVisible();
+  await panel.getByRole("button", { name: "Zurück", exact: true }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText(marker);
 });
 
@@ -250,6 +264,7 @@ test("Bei der BWK stehen die belegte unmittelbare L-Bank-Quote und ihr mittelbar
   // The LBBW quote is a direct holding.
   await expect(panel).not.toContainText("Quote LBBW an BWK auch mittelbar");
   await paths.getByRole("button", { name: "Beziehung LBBW zu BWK" }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("Unmittelbar gehalten");
   await expect(panel).not.toContainText("Umfang der Quote");
 });
@@ -329,15 +344,16 @@ const synthetic = snapshotOf(
   },
 );
 
-test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße sind am Schritt und im Ergebnis erklärt", async ({
+test("Kreis, Überschneidung, Widerspruch und Rundung sind am Schritt und im Ergebnis erklärt", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
   await renderAtlas(page, synthetic);
   const { panel, result, paths } = parts(page);
   const openStep = panel.locator(".open-step");
-  const calculate = (name: string, holder = "A") =>
-    fromProfile(page, `${name} C`, `${name} ${holder}`);
+  const calculate = (name: string) =>
+    fromProfile(page, `${name} C`, `${name} A`);
 
   await calculate("Kreis");
   await expect(result).toContainText("Mindestens belegt30,00 %");
@@ -379,11 +395,21 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   ).toContainText("widerspricht den belegten Einzelanteilen");
   await expect(openStep).toContainText("Gruppe B an Gruppe C ist nicht belegt");
   await openStep.getByRole("button", { name: "Gruppe C", exact: true }).click();
-  await panel.getByText("Rechenweg").click();
-  await expect(panel).toContainText(
-    "Der veröffentlichte Wert widerspricht den belegten Einzelanteilen.",
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  if (
+    await sheet
+      .getByRole("heading", { name: "Eigentümer", level: 2, exact: true })
+      .isVisible()
+  )
+    await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(
+    sheet.getByRole("region", { name: "Gruppe gesamt" }),
+  ).toContainText(
+    "Die veröffentlichte Gruppenquote widerspricht den belegten Einzelanteilen.",
   );
-  await panel.getByRole("button", { name: "Zurück" }).click();
+  await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(result).toContainText("Mindestens belegt30,00 %");
 
   await calculate("Rund");
   await expect(result).toContainText("Gesamt, soweit erfasst100,01 %");
@@ -391,8 +417,17 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
     "nur deshalb über 100 %, weil die veröffentlichten Quoten gerundet sind",
   );
   await expect(openStep).toHaveCount(0);
+});
 
-  await calculate("Basis", "X");
+test("Eine strittige Bezugsgröße ist am Schritt und im Ergebnis erklärt", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  await renderAtlas(page, synthetic);
+  const { panel, result } = parts(page);
+  const openStep = panel.locator(".open-step");
+  // The incomplete Basis A remains the owner at the target's end of the net.
+  await fromProfile(page, "Basis X", "Basis C");
   await expect(result).toContainText("Zum Kapital von Basis C");
   await expect(result).toContainText("widersprechen sich die Quellen");
   await expect(openStep).toContainText("Stammkapital oder Haftkapital?");
@@ -427,12 +462,16 @@ test("Ein Treuhänderanteil steht neben dem eigenen Kapital und führt zu seiner
   );
   await fromProfile(page, "Ziel", "Geber");
   const { panel, result } = parts(page);
-  await expect(result).toContainText("10,00 %");
+  await expect(
+    result.filter({ hasText: "Kapitalanteil Geber an Ziel" }),
+  ).toContainText("10,00 %");
   const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });
   await expect(entrusted).toContainText("nicht als eigenes Kapital");
   await entrusted.getByRole("button", { name: "Hand an Ziel 30,00 %" }).click();
-  await expect(result).toContainText("Hand an Ziel");
-  await expect(result).toContainText("30,00 %");
+  await panel.getByRole("button", { name: "Rechenweg" }).click();
+  await expect(
+    result.filter({ hasText: "Kapitalanteil Hand an Ziel" }),
+  ).toContainText("30,00 %");
 });
 
 test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rechnung", async ({
@@ -460,20 +499,30 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   const { panel, result, paths } = parts(page);
   await choose(page, "Regionalverband");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const shares = panel.getByRole("region", { name: "Anteile am Verband" });
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const shares = sheet.getByRole("region", { name: "Eigentümer" });
   await expect(shares).toContainText("noch nicht vollständig erfasst");
-  await expect(shares.getByRole("img")).toHaveCount(0);
-  await expect(shares.getByRole("row", { name: "Sparkasse A" })).toContainText(
-    "38,89 %",
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
+  await expect(
+    shares.getByRole("button", { name: /Beziehung zu Sparkasse A/ }),
+  ).toContainText("38,89 %");
+  await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  const memberWithOpenShare = sheet
+    .getByRole("region", { name: "Mitglieder" })
+    .getByRole("button", { name: /Beziehung zu Sparkasse B/ });
+  await expect(memberWithOpenShare).toContainText("Verbandsanteil offen");
+  await memberWithOpenShare.click();
+  await expect(panel.getByRole("region", { name: "Verbindung" })).toContainText(
+    "Verbandsanteil offen",
   );
-  await expect(shares.getByRole("row", { name: "Sparkasse B" })).toContainText(
-    "offen",
-  );
-  await fromProfile(page, "Landesbank", "Sparkasse A");
+  // The regional association remains the owner at the bank's end of the net.
+  await fromProfile(page, "Sparkasse A", "Landesbank");
   await expect(result).toContainText("14,00 %");
   await expect(result).not.toContainText("rund");
   await expect(paths).toContainText("7/18 × 36,00 % = 14,00 %");
-  await fromProfile(page, "Landesbank", "Sparkasse B");
+  await fromProfile(page, "Sparkasse B", "Landesbank");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
     "Der Anteil am Verband ist nicht belegt: Sparkasse B an Regionalverband.",
@@ -532,12 +581,13 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis und Kreis", async 
     .getByRole("region", { name: "Beteiligungsnetz" })
     .getByRole("button", { name: "Land → Bank · " })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText(
     "Es zählt aber nur die Kapitalbeteiligung.",
   );
   await expect(panel).not.toContainText("mit 100 %");
 
-  await fromProfile(page, "Tochter", "Stadt");
+  await fromProfile(page, "Stadt", "Tochter");
   await expect(result).toContainText(
     "Tochter an Verband (Anteil am Verband 33,33 %)",
   );

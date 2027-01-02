@@ -14,8 +14,9 @@ import {
   stepFigure,
 } from "./model.ts";
 import { Name, type Select } from "./links.tsx";
-import { ShareCalculation, brief, ownSentence } from "./share-view.tsx";
-import type { Calculated, TotalLine } from "./holdings.tsx";
+import { ShareCalculation, ownSentence } from "./share-view.tsx";
+import { brief } from "./share-figure.ts";
+import type { Calculated, TotalLine } from "./net-of.ts";
 import { equal, half, type Share } from "./shares.ts";
 import type { ViewStake } from "./views.ts";
 
@@ -58,7 +59,8 @@ export function WayResult({
       // A sheet above closes itself, and the search clears what was typed.
       if (
         e.key === "Escape" &&
-        !document.querySelector("dialog") &&
+        !e.defaultPrevented &&
+        !document.querySelector("dialog[open], .data-sheet") &&
         !(e.target as Element).closest(".search")
       )
         leave.current();

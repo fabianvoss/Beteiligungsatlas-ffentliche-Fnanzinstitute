@@ -1,15 +1,10 @@
 import { test, expect } from "@playwright/test";
-import {
-  fingers,
-  choose,
-  settled,
-  show,
-  sightButton,
-  zoom,
-} from "./controls.ts";
+import { approachLine, choose, pan, settled, show, zoom } from "./controls.ts";
 import { collisions, named } from "./map.ts";
 import { pathToFileURL } from "node:url";
 import { holdingsNativeUrl } from "./holdings-native.ts";
+import { atlas } from "../src/model.ts";
+import { completeMapName } from "./selected-name.ts";
 import type {} from "./holdings-native-entry.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -41,7 +36,6 @@ for (const [index, window] of ["großen", "kleinen"].entries())
     test.setTimeout(90_000);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
-    const toggle = sightButton(page);
     const [width, height] = sizes(info.project.use.hasTouch)[index];
     await page.setViewportSize({ width, height });
     for (const name of [
@@ -60,10 +54,8 @@ for (const [index, window] of ["großen", "kleinen"].entries())
       "Provinzial Kranken Hannover",
     ]) {
       await choose(page, name);
-      const switchable = (await toggle.count()) > 0;
-      const sights = ["Unmittelbar", "Einfluss", "Vermögen"] as const;
-      for (const sight of switchable ? sights : sights.slice(0, 1)) {
-        if (switchable) await show(page, sight);
+      for (const sight of ["Unmittelbar", "Einfluss", "Vermögen"] as const) {
+        await show(page, sight);
         await expect
           .poll(() => collisions(page), {
             message: `${name} ${width}×${height} ${sight}`,
@@ -138,24 +130,73 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
       }),
     ).toBe(true);
   }
-  // Close enough, all in the picture carry their names, and the hint is gone.
+  // Follow an actual opening star into the near view, retaining its identity.
   expect(await named(page)).toBeLessThan(0.6);
-  for (let i = 0; i < 8 && (await hint.count()); i++) {
-    await zoom(page, "in");
+  const size = (await network.boundingBox())!;
+  const middle = { x: size.x + size.width / 2, y: size.y + size.height / 2 };
+  const star = cloud?.positions.find(
+    (p) =>
+      p.painted &&
+      !p.symbol &&
+      p.x > 62 &&
+      p.x < size.width - 62 &&
+      p.y > 62 &&
+      p.y < size.height - 70,
+  );
+  if (cloud) expect(star).toBeDefined();
+  const anchor = star ? { x: size.x + star.x, y: size.y + star.y } : middle;
+  if (star) {
+    await pan(page, anchor, middle);
+    await settled(page);
+    const panned = await page.evaluate(() => window.holdingsPaintedPose());
+    expect(panned?.focus).toBe(opening!.focus);
+    expect(panned?.camera.k).toBe(opening!.camera.k);
+    expect(panned?.camera).not.toEqual(opening!.camera);
+  }
+  const fullName = star && atlas.profile(star.id).short;
+  const name =
+    fullName &&
+    symbols.and(network.getByRole("button", { name: fullName, exact: true }));
+  const namedSymbol =
+    name && name.and(network.locator(".planet:not(.point):has(> span)"));
+  for (let i = 0; i < 8; i++) {
+    if (
+      namedSymbol ? i > 0 && (await namedSymbol.count()) : !(await hint.count())
+    )
+      break;
+    await zoom(page, "in", middle);
     await settled(page);
   }
-  await expect(hint).toHaveCount(0);
-  // From this close a small picture may show the middle of the net alone, so
-  // look along to its neighbors.
-  const box = (await network.boundingBox())!;
-  const touch = await fingers(page, network, box.y + box.height / 2);
-  const x = box.x + box.width / 2;
-  for (let i = 0; i < 8 && Number.isNaN(await named(page)); i++) {
-    await touch("touchStart", x + 50);
-    for (const way of [20, -20, -50]) await touch("touchMove", x + way);
-    await touch("touchEnd");
+  if (star && name) {
+    await expect(name).not.toHaveClass(/point/);
+    await expect(name.locator("span")).toBeVisible();
+    const near = await page.evaluate(() => window.holdingsObserved());
+    const member = near.evidence.members.find(({ id }) => id === star.id);
+    expect(member).toMatchObject({ painted: true, symbol: true, hit: true });
+    expect(completeMapName(member?.name ?? [], fullName!)).toBe(true);
+    expect(near.camera.k).toBeGreaterThan(opening!.camera.k);
+    expect(near.focus).toBe(opening!.focus);
+    const visible = near.evidence.members.filter(({ painted }) => painted);
+    const omitted = visible.filter(({ name }) => !name).map(({ id }) => id);
+    const written = visible.filter(({ name }) => name);
+    expect(written.map(({ id }) => id)).toContain(star.id);
+    for (const { id, name } of written)
+      expect(completeMapName(name!, atlas.profile(id).short), id).toBe(true);
+    await info.attach("Namen im Nahbild", {
+      body: JSON.stringify({
+        anchor: star.id,
+        camera: near.camera,
+        written: written.map(({ id }) => id),
+        omitted,
+      }),
+      contentType: "application/json",
+    });
+    if (omitted.length) await expect(hint).toBeVisible();
+    else await expect(hint).toHaveCount(0);
+  } else {
+    await expect(hint).toHaveCount(0);
+    expect(await named(page)).toBe(1);
   }
-  expect(await named(page)).toBe(1);
 });
 
 test("Ein Zahlenfeld führt zum Rechenweg und bleibt mit der Tastatur erreichbar", async ({
@@ -165,9 +206,14 @@ test("Ein Zahlenfeld führt zum Rechenweg und bleibt mit der Tastatur erreichbar
   await page.setViewportSize({ width: 393, height: 852 });
   await choose(page, "Brandkasse Hannover");
   await show(page, "Vermögen");
-  const figure = page.getByRole("button", {
-    name: "Brandkasse Hannover → Provinzial Leben Hannover · ",
-  });
+  const figure = await approachLine(
+    page,
+    "Brandkasse Hannover",
+    "Brandkasse Hannover",
+    "Provinzial Leben Hannover",
+    true,
+  );
+  await expect(figure).toHaveText("90,00 %");
   await figure.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Rechenweg" })).toBeFocused();

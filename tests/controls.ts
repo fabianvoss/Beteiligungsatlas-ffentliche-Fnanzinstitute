@@ -1,8 +1,14 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import type { Point } from "../src/point.ts";
+import { clamp, type Point } from "../src/point.ts";
 
 /** Up to this width the atlas shows its controls for a phone. */
 export const phone = (page: Page) => page.viewportSize()!.width <= 760;
+export const hasTouch = (page: Page) =>
+  // iPhone emulation on WebKit GTK reports zero maxTouchPoints at any width.
+  page.evaluate(
+    () =>
+      navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches,
+  );
 
 type Touch = "touchStart" | "touchMove" | "touchEnd";
 
@@ -56,7 +62,7 @@ async function pointers(page: Page, net: Locator) {
 
 /** Drag through the map with one finger or a held mouse button. */
 export async function pan(page: Page, from: Point, to: Point) {
-  if (!phone(page)) {
+  if (!(await hasTouch(page))) {
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     await page.mouse.move(to.x, to.y, { steps: 3 });
@@ -73,40 +79,50 @@ export async function pan(page: Page, from: Point, to: Point) {
 const steps = { in: 1.25, out: 0.8 };
 
 /**
- * One step of the zoom: a button on a wide screen, two fingers on a phone. Toward
- * a place in the net it takes the mouse wheel instead of the button.
+ * Zoom with two fingers on a touch device, otherwise with the mouse wheel
+ * at a point or the zoom button for a standard step.
  */
 export async function zoom(
   page: Page,
   direction: keyof typeof steps,
   place?: Point,
+  factor?: number,
 ) {
-  if (!phone(page)) {
-    if (place) {
-      await page.mouse.move(place.x, place.y);
+  if (!(await hasTouch(page))) {
+    if (place || phone(page) || factor !== undefined) {
+      const { x, y, width, height } = (await net(page).boundingBox())!;
+      const point = place ?? { x: x + width / 2, y: y + height / 2 };
+      await page.mouse.move(point.x, point.y);
       // The call returns before the page has the turn of the wheel.
       const next = await page.evaluateHandle(() => ({
         turn: new Promise((done) =>
           addEventListener("wheel", done, { once: true }),
         ),
       }));
-      await page.mouse.wheel(0, direction === "in" ? -100 : 100);
+      const delta =
+        factor === undefined
+          ? direction === "in"
+            ? -100
+            : 100
+          : -Math.log(factor) / 0.002;
+      await page.mouse.wheel(0, delta);
       return next.evaluate(async ({ turn }) => void (await turn));
     }
     const name = direction === "in" ? "Vergrößern" : "Verkleinern";
     return page.getByRole("button", { name }).click();
   }
-  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const box = (await net.boundingBox())!;
+  const network = net(page);
+  const box = (await network.boundingBox())!;
   const { x, y } = place ?? {
     x: box.x + box.width / 2,
     y: box.y + box.height / 2,
   };
-  const touch = await fingers(page, net, y);
+  const touch = await fingers(page, network, y);
   // At the edge of the screen both fingers still have to be on it.
   const room = Math.min(x, page.viewportSize()!.width - x) - 2;
-  const from = Math.min(100, room / Math.max(1, steps[direction]));
-  const apart = from * steps[direction];
+  const scale = factor ?? steps[direction];
+  const from = Math.min(100, room / Math.max(1, scale));
+  const apart = from * scale;
   await touch("touchStart", x - from, x + from);
   await touch("touchMove", x - apart, x + apart);
   await touch("touchEnd");
@@ -179,23 +195,161 @@ export const back = (page: Page) =>
   page.getByRole("button", { name: "Zurück", exact: true });
 export const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
-/** Opens the way of a line in a calculated view. */
+async function findLine(
+  page: Page,
+  focus: string,
+  from: string,
+  to: string,
+  numbered: boolean,
+) {
+  const network = net(page);
+  const control = link(page, from, to).and(
+    network.locator(
+      numbered ? ".quote:not(.beyond,.unlabeled)" : ".quote:not(.beyond)",
+    ),
+  );
+  const endpoint = network.getByRole("button", {
+    name: focus === from ? to : from,
+    exact: true,
+  });
+  const center = ({
+    x,
+    y,
+    width,
+    height,
+  }: Point & { width: number; height: number }) => ({
+    x: x + width / 2,
+    y: y + height / 2,
+  });
+  for (let step = 0; step < 8; step++) {
+    if (await control.count()) return control;
+    if (!(await endpoint.count())) break;
+    const area = (await network.boundingBox())!;
+    const point = await endpoint.boundingBox();
+    if (!point) break;
+    const middle = center(area);
+    const anchor = center(point);
+    const dx = middle.x - anchor.x;
+    const dy = middle.y - anchor.y;
+    if (Math.abs(dx) > area.width / 3 || Math.abs(dy) > area.height / 3)
+      await pan(page, middle, {
+        x: middle.x + clamp(dx, -area.width / 3, area.width / 3),
+        y: middle.y + clamp(dy, -area.height / 3, area.height / 3),
+      });
+    else await zoom(page, "in", anchor);
+    await settled(page);
+  }
+  if (await control.count()) return control;
+}
+
+/** Brings the named relationship into view through the map's own gestures. */
+export async function approachLine(
+  page: Page,
+  focus: string,
+  from: string,
+  to: string,
+  numbered = false,
+) {
+  const control = await findLine(page, focus, from, to, numbered);
+  expect(
+    control,
+    `Reachable map relationship ${from} → ${to} at ${focus}`,
+  ).toBeDefined();
+  await expect(control!).toHaveCount(1);
+  return control!;
+}
+
+/** Brings the same directed relation into reach from either of its endpoints. */
+export async function approachLineAtEitherEnd(
+  page: Page,
+  sight: "Einfluss" | "Vermögen",
+  from: string,
+  to: string,
+  first = from,
+  numbered = false,
+) {
+  await choose(page, first);
+  await show(page, sight);
+  const control = await findLine(page, first, from, to, numbered);
+  if (control) {
+    await expect(control).toHaveCount(1);
+    return control;
+  }
+  const other = first === from ? to : from;
+  await choose(page, other);
+  await show(page, sight);
+  return approachLine(page, other, from, to, numbered);
+}
+
+/** The selected name is complete and all of its text is visibly inside the preview. */
+export async function expectFullMapHeader(page: Page, name: string) {
+  await expect(
+    net(page).getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const title = page
+    .getByRole("region", { name: "Kurzvorschau" })
+    .getByRole("heading", { level: 1 });
+  await expect(title).toBeVisible();
+  expect(
+    (await title.innerText())
+      .replaceAll("\u00ad", "")
+      .replace(/\s+/g, " ")
+      .trim(),
+  ).toBe(name);
+  expect(
+    await title.evaluate((heading) => {
+      const range = document.createRange();
+      range.selectNodeContents(heading);
+      const lines = [...range.getClientRects()].filter(
+        (r) => r.width && r.height,
+      );
+      return (
+        lines.length > 0 &&
+        lines.every((line) => {
+          if (
+            line.left < -0.5 ||
+            line.right > innerWidth + 0.5 ||
+            line.top < -0.5 ||
+            line.bottom > innerHeight + 0.5
+          )
+            return false;
+          for (
+            let ancestor: Element | null = heading;
+            ancestor;
+            ancestor = ancestor.parentElement
+          ) {
+            const { overflowX, overflowY } = getComputedStyle(ancestor);
+            const box = ancestor.getBoundingClientRect();
+            if (
+              overflowX !== "visible" &&
+              (line.left < box.left - 0.5 || line.right > box.right + 0.5)
+            )
+              return false;
+            if (
+              overflowY !== "visible" &&
+              (line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)
+            )
+              return false;
+          }
+          return true;
+        })
+      );
+    }),
+  ).toBe(true);
+}
+
+/** Opens the exact relationship from the focused institution's map. */
 export async function openWay(
   page: Page,
   sight: "Einfluss" | "Vermögen",
   from: string,
   to: string,
 ) {
-  await choose(page, from);
-  await show(page, sight);
-  // Where many lines meet, only the net at its other end offers this one.
-  if (!(await link(page, from, to).count())) {
-    await choose(page, to);
-    await show(page, sight);
-  }
-  // In a dense net another figure may lie above it.
-  await link(page, from, to).dispatchEvent("click");
-  await expect(wayResult(page)).toBeVisible();
+  const control = await approachLineAtEitherEnd(page, sight, from, to);
+  await control.press("Enter");
+  await expect(
+    page.getByRole("region", { name: `Weg von ${from} zu ${to}`, exact: true }),
+  ).toBeVisible();
   await settled(page);
 }
 

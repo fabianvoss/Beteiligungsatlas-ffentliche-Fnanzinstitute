@@ -1,4 +1,12 @@
 import {
+  associationFigure,
+  associationLabelOf,
+  associationNoteText,
+  euro,
+  isZweckverbandName,
+  percent,
+} from "./share-figure.ts";
+import {
   composeSnapshot,
   loadAtlasVersions,
   type Connection,
@@ -55,19 +63,17 @@ import badenWuerttembergUniverse from "../data/universe/sparkassen-baden-wuertte
 import versichererLbs from "../data/versicherer-lbs-2025-12-31.json" with { type: "json" };
 import verbundunternehmen from "../data/verbundunternehmen-2025-12-31.json" with { type: "json" };
 import foerderinstitute from "../data/foerderinstitute-2025-12-31.json" with { type: "json" };
+// The reference records no shares in the SVN or SZV.
+export const referenceSnapshot = {
+  ...snapshot,
+  institutions: snapshot.institutions.map((institution) =>
+    institution.id === "svn" || institution.id === "szv"
+      ? { ...institution, structure: "entfällt" }
+      : institution,
+  ),
+};
 const versions = loadAtlasVersions([
-  {
-    id: "nordlb-2025-12-31",
-    // The historical stand records no shares in the SVN or SZV, so none are open there.
-    snapshot: {
-      ...snapshot,
-      institutions: snapshot.institutions.map((institution) =>
-        institution.id === "svn" || institution.id === "szv"
-          ? { ...institution, structure: "entfällt" }
-          : institution,
-      ),
-    },
-  },
+  { id: "nordlb-2025-12-31", snapshot: referenceSnapshot },
   {
     id: "aktuell",
     options: currentAssociationOptions,
@@ -143,11 +149,7 @@ const versions = loadAtlasVersions([
   },
 ]);
 export const reference = versions.at("nordlb-2025-12-31");
-export const historical =
-  typeof window !== "undefined" &&
-  new URLSearchParams(window.location.search).get("datenstand") ===
-    "nordlb-2025-12-31";
-export const atlas = historical ? reference : versions.current;
+export const atlas = versions.current;
 const currentOverview =
   laenderUniverse === null && instituteUniverse === null
     ? undefined
@@ -156,7 +158,7 @@ const currentOverview =
         laenderUniverse,
         instituteUniverse,
       );
-export const regionalOverview = historical ? undefined : currentOverview;
+export const regionalOverview = currentOverview;
 const landNames = new Map(
   currentOverview?.regions.map(({ id, name }) => [id, name]),
 );
@@ -255,16 +257,6 @@ if (badenWuerttembergUniverse !== null)
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
-export const euro = (cents: bigint | null) =>
-  cents === null
-    ? "offen"
-    : (cents / 100n).toLocaleString("de-DE") +
-      "," +
-      String(cents % 100n).padStart(2, "0") +
-      " €";
-export const percent = (bp: number | null) =>
-  bp === null ? "offen" : (bp / 100).toFixed(2).replace(".", ",") + " %";
-
 export const printedPercent = (text: string) => text.replace(".", ",") + " %";
 
 export function connectionLabel({
@@ -283,9 +275,6 @@ export function connectionLabel({
   return associationBp == null ? kind : percent(associationBp);
 }
 
-/** The views on the net around an institution, in the order the button steps through them. */
-export const sights = ["direct", "influence", "assets"] as const;
-export type Sight = (typeof sights)[number];
 /** Where a long name may break, instead of wherever the browser would. */
 export const hyphenated = (name: string) =>
   name
@@ -297,40 +286,13 @@ export const hyphenated = (name: string) =>
       (word, first, last) =>
         word.length > 18 ? first + "\u00ad" + last : word,
     );
-export const sightNames: Record<Sight, string> = {
-  direct: "Unmittelbar",
-  influence: "Einfluss",
-  assets: "Vermögen",
-};
-/** What a view's figures mean, shown with it. */
-export const sightNotes: Record<Sight, string> = {
-  direct: "",
-  influence: "Mehr als 50 % an einer Gesellschaft: Deren Anteile zählen voll.",
-  assets: "Rechnerischer Anteil, kein Anspruch auf Auszahlung.",
-};
-
-const isZweckverband = (id: string) => {
-  const { name, short } = atlas.profile(id);
-  return /zweckverband/i.test(name ?? short);
-};
+const isZweckverband = (id: string) => isZweckverbandName(atlas.profile(id));
 /** What the Verbandsanteil is called at this Verband. */
 export const associationLabel = (id: string) =>
-  isZweckverband(id) ? "Anteil am Zweckverband" : "Anteil am Verband";
+  associationLabelOf(atlas.profile(id));
 /** What the Verbandsanteil decides, as far as that holds for all of these Verbände. */
 export const associationNote = (...ids: string[]) =>
-  ids.every(isZweckverband)
-    ? "Den Anteil legt die Verbandsordnung oder Satzung fest. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden."
-    : "Den Anteil legt die Satzung fest. Die Stimmen können davon abweichen.";
-/** A Verbandsanteil in percent, after the fraction that the statutes lay down. */
-export function associationFigure({
-  associationShare,
-  associationBp,
-}: Pick<Connection, "associationShare" | "associationBp">) {
-  const fraction = associationShare?.value?.fraction;
-  return fraction
-    ? `${fraction} (${percent(associationBp)})`
-    : percent(associationBp);
-}
+  associationNoteText(ids.every(isZweckverband));
 
 /**
  * What stands on a step of a way: its share, "offen" if not proven, after the
@@ -385,3 +347,6 @@ export function combinedQuote({
     ? `Ungeklärt ist, ob die veröffentlichte ${quote} auch mittelbar gehaltene Anteile enthält.`
     : `Die veröffentlichte ${quote} kann Anteile anderer enthalten, die nur zugerechnet sind.`;
 }
+
+export { associationFigure, euro, percent } from "./share-figure.ts";
+export { sights, sightNames, sightNotes, type Sight } from "./sights.ts";

@@ -52,7 +52,7 @@ export type Tappable = Pick<
 /** An institution as it stands there. */
 export type Placed = Point & {
   id: string;
-  /** Full symbol or only a point of light. */
+  /** A symbol is visible, possibly still growing out of its point of light. */
   symbol: boolean;
   size: number;
   /** Neither the focus nor one of its neighbors or its way, and not looked at. */
@@ -85,7 +85,7 @@ export type Scene = {
   foot: number;
 };
 
-type Hit = { institution: string } | { line: Line };
+export type Hit = { institution: string } | { line: Line };
 
 // For a dense cloud the same immutable frame is queried hundreds of times
 // while its real near targets are measured. Exclude only geometry that is
@@ -403,7 +403,8 @@ function scene(frame: Tappable, reuse: boolean): Scene {
       figureOf.set(line, { ...box, top: known?.top ?? box.top });
     });
   const lines: Drawn[] = [];
-  const set = tapPlaces(cloud && !active?.way);
+  const grouped = !!active?.clouds?.clouds.length && !active?.way;
+  const set = tapPlaces(grouped);
   for (const { line, own, from, to } of open) {
     const box = figureOf.get(line);
     if (!box) continue;
@@ -424,7 +425,7 @@ function scene(frame: Tappable, reuse: boolean): Scene {
   const bare = open
     .filter(({ line }) => !figureOf.has(line))
     .flatMap((o) => {
-      const cloud = cloudNeighbor(frame, o);
+      const cloud = grouped ? cloudNeighbor(frame, o) : undefined;
       if (cloud && !openedCloudNeighbor(frame, cloud)) return [];
       return [
         {
@@ -489,9 +490,9 @@ function scene(frame: Tappable, reuse: boolean): Scene {
   return scene;
 }
 
-/** At a resting cloud frame, request a real visible marker only for an
- * opened named neighbor whose own line has no independently robust scene
- * target. The original hit oracle and all strokes stay unchanged. */
+/** In a resting cloud, an opened neighbor can reveal a missing share on
+ * its line. Named neighbors without an independently robust scene target
+ * can also ask for a relationship marker. */
 export function cloudRelationFigures(
   frame: Tappable,
   measure: Measure,
@@ -524,17 +525,28 @@ function relationFigures(
   measure: Measure,
   probes?: CloudTapProbes<Tappable>,
 ): Frame["figures"] {
-  if (!chosen(frame)?.clouds || frame.morph < 0.99) return [];
+  const active = chosen(frame);
+  if (!active?.clouds || frame.morph < 0.99) return [];
+  const atOpening = Math.abs(frame.camera.k / active.opens - 1) <= 1e-6;
+  const written = new Set(frame.figures.map(({ line }) => line));
   const candidates = frame.open.flatMap((o) => {
     const cloud = cloudNeighbor(frame, o);
     if (!cloud || !openedCloudNeighbor(frame, cloud)) return [];
-    const item = frame.items.find((i) => i.id === cloud.id)!;
+    const item = frame.items.find((i) => i.id === cloud)!;
     const label = frame.labels.get(item);
-    if (!label) return [];
+    const along =
+      atOpening &&
+      o.line.value &&
+      !written.has(o.line) &&
+      !label?.rows.some(({ line }) => line === o.line)
+        ? o
+        : undefined;
+    if (!label && !along) return [];
     return [
       {
         line: o.line,
         label,
+        along,
         text: o.line.value ? figureText(o.line) : o.line.kind,
       },
     ];
@@ -542,7 +554,9 @@ function relationFigures(
   if (!candidates.length) return [];
   const targets = (probes ? sceneOf(frame) : sceneReference(frame)).lines;
   const given = new Set(targets.map((t) => t.line));
-  const requests = candidates.filter((r) => !given.has(r.line));
+  const requests = candidates.flatMap((r) =>
+    !given.has(r.line) ? [r] : r.along ? [{ ...r, label: undefined }] : [],
+  );
   if (!requests.length) return [];
   const protectedTargets = targets.flatMap((target) => {
     const p = center(target.box),
@@ -624,18 +638,12 @@ function cloudNeighbor(frame: Tappable, { line, own }: Open) {
   const active = chosen(frame);
   if (!own || !active?.clouds || active.way) return;
   const id = line.source === active.id ? line.target : line.source;
-  const opening = active.clouds.opens.get(id);
-  if (opening) return { id, opening };
+  if (active.clouds.opens.has(id)) return id;
 }
-function openedCloudNeighbor(
-  frame: Tappable,
-  cloud: NonNullable<ReturnType<typeof cloudNeighbor>>,
-) {
-  const selection = chosen(frame)!;
-  const item = frame.items.find((i) => i.id === cloud.id);
+function openedCloudNeighbor(frame: Tappable, id: string) {
+  const item = frame.items.find((i) => i.id === id);
   return (
     frame.morph >= 0.99 &&
-    frame.camera.k / selection.k0 + 1e-6 >= cloud.opening.sign &&
     !!item &&
     frame.symbols.has(item) &&
     item.x >= 0 &&

@@ -1,0 +1,386 @@
+.map-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.map-content > main {
+  min-width: 0;
+}
+
+.data-sheet {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 3;
+  width: clamp(310px, 30vw, 430px);
+  flex: none;
+  background: #101927;
+  color: #f0f3f8;
+  border-inline-start: 1px solid var(--line);
+}
+
+.data-sheet h2,
+.data-sheet h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.data-sheet h3 {
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.data-sheet p {
+  margin: 5px 0;
+}
+
+.sheet-content {
+  position: absolute;
+  inset: 44px 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px 16px 24px;
+  scrollbar-gutter: stable;
+}
+
+.sheet-content section {
+  margin: 14px 0;
+}
+
+.sheet-content .sheet-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-top {
+  position: relative;
+  height: 44px;
+}
+
+.sheet-grip {
+  display: none;
+}
+
+.data-sheet .sheet-close {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 6px;
+}
+
+.sheet-return {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 10px;
+  min-height: 44px;
+  gap: 5px;
+}
+
+.sheet-content button,
+.sheet-content summary {
+  min-height: 44px;
+}
+
+.sheet-content button {
+  min-width: 44px;
+  text-align: start;
+  border-radius: 6px;
+}
+
+.sheet-content button:hover {
+  background: #ffffff10;
+}
+
+.sheet-content button:focus-visible,
+.sheet-content summary:focus-visible {
+  outline: 2px solid #8fc5ff;
+  outline-offset: -2px;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(60%);
+  gap: 8px;
+}
+
+.sheet-row button {
+  padding: 3px 4px;
+  overflow-wrap: anywhere;
+}
+
+.sheet-row button:last-child {
+  min-width: 80px;
+  justify-content: flex-end;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-link {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+}
+
+.sheet-content small {
+  display: block;
+}
+
+.sheet-track {
+  display: block;
+  background: #294159;
+  border-radius: 3px;
+  height: 4px;
+  margin-block-end: 3px;
+  overflow: hidden;
+}
+
+.sheet-track > span {
+  display: block;
+  height: 100%;
+  background: #83b9fc;
+}
+
+.sheet-content details {
+  margin-block-start: 12px;
+}
+
+.sheet-content summary {
+  align-content: center;
+  cursor: pointer;
+}
+
+.sheet-content summary span {
+  color: var(--muted);
+  padding-inline-start: 5px;
+}
+
+.sheet-note {
+  color: var(--muted);
+}
+
+.sheet-content dt {
+  color: var(--muted);
+}
+
+.sheet-content dd {
+  margin: 0 0 6px;
+}
+
+.sheet-proof article {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sheet-proof q {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .data-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: auto;
+    height: 50dvh;
+    border: 1px solid var(--line);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .data-sheet.sheet-expanded {
+    height: max(50dvh, calc(100dvh - 118px));
+  }
+
+  /* Keep the map's controls above the edge of the half-open sheet. */
+  .map-content:has(.data-sheet:not(.sheet-expanded))
+    .institution-filter-button {
+    position: fixed;
+    bottom: calc(50dvh + 8px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)) .institution-filter-panel {
+    position: fixed;
+    bottom: 50dvh;
+    max-height: calc(50dvh - 100px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)) .way {
+    position: fixed;
+    bottom: calc(50dvh + 8px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)):has(
+      .institution-filter-button[data-active="true"]:not([hidden])
+    )
+    .way {
+    bottom: calc(50dvh + 62px);
+  }
+
+  .map-content:has(.data-sheet.sheet-expanded) .institution-filter-button,
+  .map-content:has(.data-sheet.sheet-expanded) .institution-filter-panel {
+    visibility: hidden;
+  }
+
+  .sheet-grip {
+    display: flex;
+    min-width: 66px;
+    height: 44px;
+    margin: 0 auto;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  .sheet-grip span {
+    display: block;
+    width: 36px;
+    height: 5px;
+    border-radius: 6px;
+    background: #a0afc3;
+    pointer-events: none;
+  }
+}
+
+.owner-chart {
+  position: relative;
+}
+
+.owner-chart > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.owner-arc {
+  fill: none;
+  stroke-width: 20;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.owner-lead {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.owner-label,
+.owner-center,
+.owner-actions {
+  position: absolute;
+}
+
+.owner-label,
+.owner-center {
+  flex-direction: column;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1.15;
+  gap: 1px;
+}
+
+.owner-label {
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 1px 3px 1px 5px;
+  border-inline-start: 2px solid;
+  background: #101927;
+}
+
+.owner-label[hidden],
+.owner-center[hidden] {
+  display: none;
+}
+
+.owner-label span,
+.owner-center span {
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-content .owner-center {
+  padding: 1px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.owner-center small {
+  font-size: 10px;
+}
+
+.owner-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sheet-content .owner-action {
+  display: flex;
+  width: var(--owner-action-width);
+  padding: 3px;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  font-size: 11px;
+  pointer-events: auto;
+}
+
+.owner-action svg {
+  flex: none;
+}
+
+.sheet-citation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: start;
+}
+
+.sheet-citation > a {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+}
+
+.connection-preview .outline {
+  margin: 4px 8px 4px 0;
+  min-height: 44px;
+}
+
+.connection-citation {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.connection-citation .outline {
+  min-height: 44px;
+}
+
+.connection-meter {
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #294159;
+}
+
+.connection-meter > div {
+  height: 100%;
+  background: #83b9fc;
+}

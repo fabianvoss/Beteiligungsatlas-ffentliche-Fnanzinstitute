@@ -16,6 +16,7 @@ import {
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
 import { cloudHeadings, cloudLanes } from "./cloud-render.ts";
+import { neighborNameSides } from "./cloud-opening-room.ts";
 import { CloudFrameMemo } from "./cloud-frame.ts";
 import {
   compactWayFits,
@@ -570,14 +571,6 @@ export class Picture {
   hit(p: Point) {
     return this.last && hit(this.touched(this.last), p);
   }
-  /** A cloud star leads to its institution even in a calculated view. */
-  isCloudStar(id: string) {
-    const { last, active } = this;
-    if (!last || !active?.clouds?.opens.has(id) || last.selection !== active)
-      return false;
-    const item = last.items.find((item) => item.id === id);
-    return !!item && !last.symbols.has(item);
-  }
   /** What a pointer on an institution tells, if the picture doesn't. */
   hint(id: string) {
     return this.last && hintAt(this.touched(this.last), id);
@@ -707,7 +700,7 @@ export class Picture {
     if (active && focus) {
       // Away from the selection, what is in the middle gets told. A way stays
       // alone, however close one comes to it.
-      const { way } = active;
+      const { way, clouds } = active;
       const beyond =
         way &&
         Math.hypot(
@@ -723,14 +716,17 @@ export class Picture {
           ),
         );
       if (way) explore = smooth((beyond! / small - 0.08) / 0.25);
-      else
+      else {
+        // A cloud can open with its selection off-center. The middle of the
+        // arranged net, rather than its focus alone, measures a later pan.
+        const middle = clouds?.middle;
+        const dx = focus.x + (middle?.x ?? 0) * z * morph - mid.x;
+        const dy = focus.y + (middle?.y ?? 0) * z * morph - mid.y;
         explore = Math.max(
-          smooth(
-            (Math.hypot(focus.x - mid.x, focus.y - mid.y) / small - 0.08) /
-              0.25,
-          ),
+          smooth((Math.hypot(dx, dy) / small - 0.08) / 0.25),
           smooth((z - 1.3) / 0.7),
         );
+      }
     }
 
     const positions = new Map(this.ids.map((id) => [id, stand(id)]));
@@ -824,6 +820,8 @@ export class Picture {
     items.sort((a, b) => b.rank - a.rank);
 
     const cloudPart = morph * (glide?.part ?? 1);
+    const cloudZoom =
+      active?.clouds && cloudPart >= 0.99 && z > 1 + 1e-6 ? z : undefined;
     const lanes = cloudLanes(active, this.lanes, cloudPart);
     const open = this.openLines(
       active,
@@ -836,7 +834,7 @@ export class Picture {
     );
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
-      ? this.netWants(active, items, camera, standings, shares, hub)
+      ? this.netWants(active, items, camera, standings, shares, hub, cloudZoom)
       : this.skyWants(items, camera, grown);
     const ground: Ground = {
       screen: this.screen,
@@ -858,6 +856,7 @@ export class Picture {
       net: active && {
         way: !!active.way,
         cloud: !!active.clouds,
+        cloudZoom,
         figures: explore >= 0.5,
         ...(active.way?.compact &&
           active.way.destination &&
@@ -876,9 +875,14 @@ export class Picture {
       : placeTexts(wants, ground, memory, this.text);
     const byItem = new Map(items.map((item) => [item.id, item]));
     const { large, small: usual } = symbolSizes(this.narrow);
-    for (const item of items) {
+    for (const [i, item] of items.entries()) {
       const { id } = item;
       const { size } = grown.get(id)!;
+      if (cloudZoom && wants[i].cloudOpening === "star") {
+        item.growing = true;
+        item.size = placed.shrunk.get(id)?.[0] ?? 0;
+        continue;
+      }
       if (!active) item.size = placed.shrunk.get(id)?.[0] ?? size;
       else if (placed.symbols.has(id))
         item.size =
@@ -990,7 +994,8 @@ export class Picture {
     camera: Camera,
     { morph, z, focus }: Standing,
     shares: ReadonlyMap<string, Line>,
-    hub?: Item,
+    hub: Item | undefined,
+    cloudZoom: number | undefined,
   ): Want[] {
     const { sky, narrow } = this;
     const { small, large } = symbolSizes(narrow);
@@ -1011,8 +1016,15 @@ export class Picture {
       /** On which side of its symbol the name stands on the way. */
       const beside = active.way?.sides.get(id);
       const opening = active.clouds?.opens.get(id);
-      const nameReady = !opening || z + 1e-6 >= opening.name;
-      const signReady = !opening || z + 1e-6 >= opening.sign;
+      const cloudOpening =
+        opening &&
+        (opening.name === 1 ? "name" : opening.sign === 1 ? "symbol" : "star");
+      const nameReady =
+        !opening ||
+        (cloudZoom ? cloudOpening === "name" : z + 1e-6 >= opening.name);
+      const signReady =
+        !opening ||
+        (cloudZoom ? cloudOpening !== "star" : z + 1e-6 >= opening.sign);
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
         morph === 1 &&
@@ -1028,6 +1040,8 @@ export class Picture {
         alpha,
         degree: sky.degree(id),
         role,
+        cloudOpening,
+        cloudLeader: opening?.leader,
         size:
           alpha <= 0.2 || (stars && !own) || !signReady
             ? 0
@@ -1036,7 +1050,10 @@ export class Picture {
               : small,
         // Around a selection, only what one looks at is told.
         name:
-          nameReady && alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
+          (nameReady ||
+            (!!opening && (signReady || cloudZoom !== undefined))) &&
+          alpha >= 0.5 &&
+          (!!role || morph <= 0.5 || clear >= 0.5),
         rows:
           beside !== undefined
             ? []
@@ -1048,9 +1065,7 @@ export class Picture {
               ),
         first:
           beside ??
-          (opening || (active.clouds && narrow && role === "chosen")
-            ? 2
-            : undefined),
+          (opening || (active.clouds && role === "chosen") ? 2 : undefined),
         promised: certain ? (beside ?? 2) : undefined,
         sides: this.sidesFor(active, item, focus!, morph),
       };
@@ -1066,20 +1081,11 @@ export class Picture {
   ) {
     if (morph > 0.5 && !active.way?.sides.has(id)) {
       if (id === active.id) return active.sides;
-      if (active.members.has(id)) {
-        // Outward from the selection.
-        const dx = x - focus.x,
-          dy = y - focus.y;
-        const order =
-          Math.abs(dx) < (this.narrow ? 45 : 70)
-            ? dy < 0
-              ? [3, 0, 1, 6, 7, 2]
-              : [2, 0, 1, 4, 5, 3]
-            : dx > 0
-              ? [0, 2, 3, 4, 6, 1, 5, 7]
-              : [1, 2, 3, 5, 7, 0, 4, 6];
-        return [...order, 8, 9, 10, 11, 12, 13, 14, 15];
-      }
+      if (active.members.has(id))
+        return neighborNameSides(
+          { x: x - focus.x, y: y - focus.y },
+          this.narrow,
+        );
     }
     return [0, 1, 2, 3, 4, 5, 6, 7];
   }

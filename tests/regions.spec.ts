@@ -1,82 +1,10 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { drawn } from "./map.ts";
-import countries from "../data/universe/laender-2025-12-31.json" with { type: "json" };
 import { pathToFileURL } from "node:url";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 
-/** The entry of one Land under „Datenstand und Abdeckung“. */
-const land = (panel: Locator, name: string) =>
-  panel.getByRole("group", { name, exact: true });
-
-for (const [width, height] of [
-  [393, 663],
-  [1264, 585],
-])
-  test(`Der Datenstand zeigt für jedes Land Zuordnung und Abdeckung, bei ${width} × ${height}`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto(url);
-    await expect(
-      page.getByRole("button", { name: "Länderübersicht" }),
-    ).toHaveCount(0);
-    await page.getByRole("button", { name: /Datenstand/ }).click();
-    const panel = page.getByRole("dialog");
-    await expect(panel).toContainText(
-      "Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz.",
-    );
-    const lands = panel.locator("details.land");
-    await expect(lands).toHaveCount(16);
-    for (const [i, { name, associations }] of countries.regions.entries()) {
-      const entry = lands.nth(i);
-      const summary = entry.locator(":scope > summary");
-      await expect(summary).toContainText(name);
-      await expect(summary).toContainText(
-        /\d+ geprüft · \d+ teilweise erfasst · \d+ offen/,
-      );
-      await summary.click();
-      await expect(
-        entry.getByRole("button", { name: `Profil ${name} öffnen` }),
-      ).toBeVisible();
-      await expect(
-        entry.getByText("Fundstellen zur Zuordnung", { exact: true }),
-      ).toHaveCount(associations.length);
-      await expect(
-        entry.locator(".region-association small").first(),
-      ).toContainText(associations[0].label);
-      // Scope, date and reason of each line of the coverage.
-      const rows = entry.locator(".region-coverage > li");
-      expect(await rows.count()).toBeGreaterThan(3);
-      await expect(rows.first()).toContainText(/Prüfbereich .+ · \d\d\./);
-      await expect(rows.first()).toBeVisible();
-      expect(
-        await panel.evaluate((el) => el.scrollWidth <= el.clientWidth),
-      ).toBe(true);
-      await summary.click();
-    }
-    const bremen = land(panel, "Bremen");
-    await expect(bremen.locator(":scope > summary")).toContainText(
-      "Landesbankzuständigkeit offen",
-    );
-    const hesse = land(panel, "Hessen");
-    await hesse.locator(":scope > summary").click();
-    await expect(hesse).not.toContainText("Landesbankzuständigkeit offen");
-    await expect(hesse).toContainText("Regionalverband");
-    await expect(hesse).toContainText(/Abdeckung: .*teilweise erfasst/);
-    const sources = hesse.locator(".region-association .proof").first();
-    await sources.locator(":scope > summary").click();
-    await expect(sources.getByRole("link").first()).toBeVisible();
-    // Coming back from a profile, the Land is still open.
-    await hesse.getByRole("button", { name: "Helaba", exact: true }).click();
-    await expect(
-      panel.getByRole("heading", { name: "Helaba", exact: true }),
-    ).toBeVisible();
-    await panel.getByRole("button", { name: "Zurück" }).click();
-    await expect(sources.getByRole("link").first()).toBeVisible();
-  });
-
-test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den Datenstand erhalten", async ({
+test("Die länderübergreifende Identität und Auswahl bleiben mit dem Datenblatt erhalten", async ({
   page,
 }) => {
   await page.goto(url);
@@ -91,7 +19,8 @@ test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den
   await search.press("Enter");
   await expect(helaba).toHaveCount(1);
   await network.getByRole("button", { name: /Land Hessen → Helaba/ }).click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await panel.getByText("Nachweise zur Trägerschaft", { exact: true }).click();
   await expect(panel.getByText("§ 4 Abs. 1, S. 7").first()).toBeVisible();
   await panel
@@ -104,21 +33,13 @@ test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den
   ).toHaveAttribute("href", /#page=129$/);
   await panel.getByRole("button", { name: "Schließen" }).click();
 
-  // A phone leads to the record from the profile, not while one is chosen.
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await panel.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
-  for (const name of ["Hessen", "Thüringen"]) {
-    const entry = land(panel, name);
-    await entry.locator(":scope > summary").click();
-    await expect(
-      entry.getByRole("button", { name: "Helaba", exact: true }),
-    ).toBeVisible();
-  }
-  // The Helaba of Thüringen is the institution chosen on the map.
-  await land(panel, "Thüringen")
-    .getByRole("button", { name: "Helaba", exact: true })
-    .click();
-  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(
+    sheet.getByRole("heading", { name: "Helaba", exact: true }),
+  ).toBeVisible();
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await sheet.getByRole("button", { name: "Auf Karte zeigen" }).click();
   await expect(panel).toHaveCount(0);
   await expect(helaba).toHaveCount(1);
   await expect(helaba).toHaveAttribute("aria-pressed", "true");
@@ -147,7 +68,8 @@ test("Trägerschaft und Kapitalbeteiligung bleiben gemeinsam im Netz und Nachwei
     /Trägerschaft und Kapitalbeteiligung/,
   );
   await shared.click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(
     panel.getByText("Nachweise zur Trägerschaft", { exact: true }),
   ).toBeVisible();

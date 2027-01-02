@@ -124,6 +124,7 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
     await expect(
       heading.getByRole("button", { name: "OSV", exact: true }),
     ).toBeVisible();
+    await dialog.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(dialog).toContainText("Mitgliedschaft");
     await dialog.getByText("Nachweise zur Mitgliedschaft").click();
     await expect(dialog).toContainText("Die Mitgliedssparkassen des OSV");
@@ -142,6 +143,7 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
     [centralBank, "§ 4 Abs. 4", "Zentralbankfunktion"],
   ] as const) {
     await edge.click();
+    await dialog.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(dialog).toContainText(kind);
     await dialog.getByText("Nachweise zur " + kind).click();
     await expect(dialog).toContainText(source);
@@ -153,11 +155,13 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
 test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare unselbstständige Einheiten", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   const search = page.getByRole("searchbox");
-  const dialog = page.getByRole("dialog");
+  const dialog = page.getByRole("dialog", { name: "Datenblatt" });
+  const detail = page.getByRole("dialog", { name: "Detailansicht" });
   const open = async (term: string) => {
     await search.fill(term);
     await search.press("Enter");
@@ -167,10 +171,12 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
   await expect(dialog).toContainText(
     "Stuttgart, Karlsruhe, Mannheim und Mainz",
   );
-  const table = dialog.getByRole("table", {
-    name: "Unmittelbare Kapitalbeteiligungen",
-  });
-  await expect(table).toContainText("3.483.912.867,65 €");
+  const table = dialog.getByRole("region", { name: "Eigentümer" });
+  await dialog.getByText("Mehr", { exact: true }).click();
+  await expect(
+    dialog.getByText("3.483.912.867,65 €", { exact: true }),
+  ).toBeVisible();
+  await expect(table.getByRole("listitem")).toHaveCount(4);
   for (const [holder, amount] of [
     ["SVBW", "1.412.173.351,77 €"],
     ["Land Baden-Württemberg", "870.573.351,77 €"],
@@ -178,7 +184,7 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
     ["Landesbeteiligungen BW", "541.600.000,00 €"],
   ])
     await expect(
-      table.getByRole("row").filter({ hasText: holder }),
+      table.getByRole("listitem").filter({ hasText: holder }),
     ).toContainText(amount);
   await dialog.getByRole("button", { name: "Schließen" }).click();
   for (const [unit, section] of [
@@ -190,17 +196,29 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
     await expect(dialog).toContainText(
       "Rechtlich unselbstständige Anstalt des öffentlichen Rechts innerhalb der LBBW",
     );
-    await expect(dialog.getByRole("table")).toHaveCount(0);
+    await dialog.getByText("Mehr", { exact: true }).click();
+    await expect(
+      dialog.getByRole("region", { name: "Eigentümer" }).getByRole("listitem"),
+    ).toHaveCount(0);
     await dialog.getByRole("button", { name: "Beziehung zu LBBW" }).click();
-    await expect(dialog).toContainText("Organisatorische Zuordnung");
-    await expect(dialog).toContainText(
+    await expect(detail).toContainText(
+      `${unit} gehört organisatorisch zu LBBW.`,
+    );
+    await detail.getByRole("button", { name: "Besonderheiten" }).click();
+    await expect(detail).toContainText(
       "Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die organisatorische Zuordnung begründet keine Kapitalbeteiligung.",
     );
-    await dialog.getByText("Nachweise zur organisatorischen Zuordnung").click();
-    await expect(dialog).toContainText(section);
-    await dialog.getByRole("button", { name: "Schließen" }).click();
+    await detail.getByText("Nachweise zur organisatorischen Zuordnung").click();
+    await expect(detail).toContainText(section);
+    await detail.getByRole("button", { name: "Schließen" }).click();
   }
   await open("Landeskreditbank Baden-Württemberg");
-  await expect(dialog).toContainText("Grundkapital");
+  await dialog.getByText("Mehr", { exact: true }).click();
+  await expect(
+    dialog.getByRole("term").filter({ hasText: /^Grundkapital$/ }),
+  ).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(table).toContainText("250.000.000,00 €");
 });

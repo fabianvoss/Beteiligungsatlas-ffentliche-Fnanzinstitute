@@ -1,5 +1,8 @@
+@import "./help.css";
+@import "./data-sheet.css";
 @import "./capital.css";
 @import "./share.css";
+@import "./sight-button.css";
 @import "./way.css";
 @import "./institution-filter.css";
 @font-face {
@@ -802,9 +805,6 @@ details {
     height: 40px;
     padding: 0;
   }
-  .preview .shown {
-    color: var(--blue);
-  }
 }
 .viewport canvas {
   position: absolute;
@@ -849,11 +849,6 @@ details {
   flex: none;
   border-radius: 50%;
 }
-.coverage {
-  color: var(--muted);
-  font-size: 13px;
-  gap: 7px;
-}
 .panel {
   container-type: inline-size;
   overflow-wrap: anywhere;
@@ -882,16 +877,6 @@ details {
 .outline {
   font-size: 14px;
   margin: 14px 0;
-}
-.coverageEntry {
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-}
-.coverageEntry h3 {
-  margin: 0 0 6px;
-}
-.coverageEntry p {
-  margin: 5px 0;
 }
 .conflict {
   border: 1px solid var(--line);
@@ -964,89 +949,6 @@ h2 .name {
   }
 }
 
-.key {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 7px 14px;
-  font-size: 14px;
-  color: #d5d6e2;
-}
-.key li {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.land {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-.land > summary {
-  font-size: 14px;
-  line-height: 1.45;
-}
-.land > summary b {
-  color: #e6e7f0;
-  font-size: 15px;
-  margin-right: 8px;
-}
-.land > summary .status {
-  margin: 3px 0 0;
-}
-.land h4 {
-  margin: 16px 0 0;
-  color: #e6e7f0;
-  font-size: 14px;
-  font-weight: 600;
-}
-.region-association {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-}
-.region-association small,
-.region-coverage small {
-  display: block;
-  color: var(--muted);
-  margin-top: 3px;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.region-coverage {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  margin-top: 10px;
-  font-size: 13px;
-}
-.region-coverage li {
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-}
-.region-coverage p {
-  margin: 5px 0;
-  line-height: 1.45;
-  color: #c6c7d4;
-}
-.status {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  margin: 0 0 5px;
-  color: #b8d7bf;
-}
-.status[data-status="teilweise erfasst"] {
-  color: #f0ca80;
-}
-.status[data-status="offen"] {
-  color: #f2a6a6;
-}
-.universe-totals ul {
-  padding-left: 18px;
-}
 .map-tooltip {
   position: absolute;
   z-index: 4;
@@ -1064,54 +966,10 @@ h2 .name {
   color: #fff;
   pointer-events: none;
 }
-/* With a selection it stands beside the zoom. */
-.coverage.below {
-  position: absolute;
-  right: calc(var(--pad) + 137px);
-  bottom: 7px;
-  height: 38px;
-}
-.coverage.historical {
-  color: #f0ca80;
-}
-@media (min-width: 761px) and (max-width: 1200px) {
-  .coverage.below:not(.historical) .on-wide {
-    display: none;
-  }
-}
-@media (min-width: 761px) and (max-width: 1050px) {
-  .coverage.below {
-    bottom: 14px;
-  }
-  .coverage.below.historical .on-wide {
-    display: inline;
-  }
-}
 @media (max-width: 760px) {
   /* Zoom controls are overlaid on phones. */
   .map main {
     --below: 0px;
-  }
-  .coverage {
-    width: 44px;
-    height: 44px;
-  }
-  /* The profile leads to it as well. Only the warning has to be seen. */
-  .coverage.below:not(.historical) {
-    display: none;
-  }
-  .map main:has(.coverage.historical) {
-    --below: 44px;
-  }
-  .coverage.below {
-    left: 12px;
-    right: auto;
-    bottom: 0;
-    width: auto;
-    font-size: 12px;
-  }
-  .coverage.below .on-wide {
-    display: inline;
   }
 }
 
@@ -1125,7 +983,6 @@ h2 .name {
   header,
   .controls,
   .zoom,
-  .coverage.below,
   .way,
   .panel {
     zoom: var(--large);

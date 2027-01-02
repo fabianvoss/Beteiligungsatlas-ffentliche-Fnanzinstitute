@@ -228,7 +228,8 @@ export class Nets {
           old,
           { ...screen, foot },
           this.measure,
-          () => this.roomFor(id, old, figuresOf(id, own), screen) >= 12,
+          () => this.freeSides(id, old, screen),
+          (member) => sky.degree(member),
         )
       : undefined;
     const circle = clouds ? new Map(clouds.at) : old;

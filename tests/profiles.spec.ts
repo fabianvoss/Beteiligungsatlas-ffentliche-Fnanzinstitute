@@ -81,63 +81,72 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
     ],
   };
   await renderAtlas(page, fixture);
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Datenblatt" });
   const search = page.getByRole("searchbox");
   const open = async (term: string) => {
     await search.fill(term);
     await search.press("Enter");
     await page.getByRole("button", { name: "Profil öffnen" }).click();
   };
+  const owners = panel.getByRole("region", { name: "Eigentümer" });
+  const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  const preview = page.getByRole("region", { name: "Kurzvorschau" });
   await open("Holding");
-  const table = panel.getByRole("table");
-  await expect(table).toContainText("100,00 €");
-  await panel.getByRole("button", { name: "Bank A", exact: true }).click();
-  await expect(panel).toContainText("teilweise");
+  await panel.getByText("Mehr", { exact: true }).click();
   await expect(
-    panel.getByRole("button", { name: "Beziehung zu Land" }).first(),
-  ).toHaveText("Trägerschaft");
-  await expect(table).toContainText("offen");
-  await expect(table).toContainText("75,00 %");
-  await expect(table).not.toContainText("100,00 %");
-  await expect(panel.getByRole("img")).toHaveCount(0);
-  await panel.getByRole("button", { name: "Zurück" }).click();
+    panel.getByRole("definition").filter({ hasText: "100,00 €" }),
+  ).toBeVisible();
+  await panel.getByRole("button", { name: "Bank A", exact: true }).click();
+  await expect(preview.getByRole("heading")).toHaveText("Bank A");
+  await expect(panel).toContainText("teilweise");
+  await panel
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
+  await expect(
+    owners.getByRole("button", { name: /Beziehung zu Land/ }),
+  ).toContainText("Trägerschaft");
+  await expect(owners).toContainText("offen");
+  await expect(owners).toContainText("75,00 %");
+  await expect(owners).not.toContainText("100,00 %");
+  await preview.getByRole("button", { name: "Zurück" }).click();
   await panel.getByRole("button", { name: "Bank B", exact: true }).click();
-  await expect(table).toContainText("200,00 €");
-  await expect(panel.getByRole("img")).toHaveCount(1);
-  await table.getByRole("button", { name: "Beziehung zu Holding" }).click();
-  await expect(panel).toContainText("200,00 € von 200,00 €");
-  await expect(panel).not.toContainText("Trägerschaft");
-  await page.keyboard.press("Escape");
+  await panel
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
+  await expect(owners).toContainText("200,00 €");
+  await owners.getByRole("button", { name: "Beziehung zu Holding" }).click();
+  await detail.getByRole("button", { name: "Besonderheiten" }).click();
+  await expect(detail).toContainText("200,00 € von 200,00 €");
+  await expect(detail).not.toContainText("Trägerschaft");
+  await detail.getByRole("button", { name: "Schließen" }).click();
   await open("Verband");
+  await expect(
+    panel.getByRole("group", { name: "Eigentümerring" }),
+  ).toHaveCount(0);
   await expect(panel).toContainText("Kapitalstruktur noch nicht erfasst");
-  await expect(table).toHaveCount(0);
-  await page.keyboard.press("Escape");
+  await expect(owners.getByRole("listitem")).toHaveCount(0);
   await open("Quote");
-  const ring = panel.getByRole("img", { name: /Kapitalstruktur/ });
-  await expect(ring.locator("circle")).toHaveCount(2);
-  await expect(table).toContainText("75,01 %");
-  await expect(table).toContainText("25,00 %");
-  await expect(table).toContainText("100,01 %");
+  await panel
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
+  await expect(owners).toContainText("75,01 %");
+  await expect(owners).toContainText("25,00 %");
+  await panel.getByRole("button", { name: "Zurück", exact: true }).click();
+  await panel.getByText("Mehr", { exact: true }).click();
+  await expect(panel.getByText("100,01 %", { exact: true })).toBeVisible();
   await expect(panel).toContainText(
-    "weicht nur deshalb von 100 % ab, weil die veröffentlichten Quoten gerundet sind",
+    "Die veröffentlichten Quoten sind gerundet.",
   );
-  await expect(table).toContainText("offen");
-  const dashes = await ring
-    .locator("circle")
-    .evaluateAll((circles) =>
-      circles.map((c) =>
-        Number(c.getAttribute("stroke-dasharray")!.split(" ")[0]),
-      ),
-    );
-  expect(dashes[0]).toBeCloseTo((7501 / 10001) * 100 - 0.35, 6);
-  expect(dashes[1]).toBeCloseTo((2500 / 10001) * 100 - 0.35, 6);
-  await page.keyboard.press("Escape");
   await open("Konflikt");
   await expect(panel).toContainText("Quellenkonflikt in der Kapitalstruktur");
-  await expect(ring).toHaveCount(0);
-  await expect(table.locator("i")).toHaveCount(0);
-  await page.keyboard.press("Escape");
   await open("Teilweise");
-  await expect(table).toContainText("100,00 %");
-  await expect(ring).toHaveCount(0);
+  if (
+    await panel
+      .getByRole("button", { name: "Alle Eigentümer als Liste" })
+      .isVisible()
+  )
+    await panel
+      .getByRole("button", { name: "Alle Eigentümer als Liste" })
+      .click();
+  await expect(owners).toContainText("100,00 %");
 });

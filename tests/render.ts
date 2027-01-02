@@ -1,12 +1,14 @@
 import type { Page } from "@playwright/test";
 import { build } from "esbuild";
 import type { loadAtlas } from "../src/atlas.ts";
+import { referenceSnapshot } from "../src/model.ts";
 
 /** The whole application on a synthetic snapshot instead of the published data. */
 export async function renderAtlas(
   page: Page,
   fixture: object,
   options?: Parameters<typeof loadAtlas>[1],
+  style?: (css: string) => string,
 ) {
   const { outputFiles } = await build({
     entryPoints: ["src/app.tsx", "src/style.css"],
@@ -43,7 +45,18 @@ export async function renderAtlas(
       },
     ],
   });
-  await mount(page, outputFiles);
+  await mount(page, outputFiles, { style });
+}
+
+/** Reproduce the original reference map and the mobile room its footer left. */
+export function renderHistoricalAtlas(page: Page) {
+  return renderAtlas(
+    page,
+    referenceSnapshot,
+    undefined,
+    (css) =>
+      css + "\n@media (max-width: 760px) { .map main { --below: 44px; } }",
+  );
 }
 
 /** The bundled styles and script on a page set up like the built one. */
