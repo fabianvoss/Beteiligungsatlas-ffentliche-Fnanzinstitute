@@ -4,7 +4,8 @@ import { isolatedSkyComparison, qualifiedSkyHub } from "./sky-hub-proof.ts";
 import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import { atlas } from "../src/model.ts";
-import { direction, separate, sky } from "../src/sky.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
+import { separate, sky } from "../src/sky.ts";
 import { gap } from "../src/point.ts";
 
 import { renderHistoricalAtlas } from "./render.ts";
@@ -437,9 +438,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   // before reaching a smaller isolated hub. Project the whole current sky
   // into the actual canvas, and pick a genuinely isolated lower-ranked star
   // independent of which names fit. Sample the rendered canvas, not the model.
-  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
-    direction(atlas.landsOf(id)),
-  );
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, seatDirection);
   const { left, right, top, bottom } = map.box;
   const fit = Math.min(
     (width - 28) / (right - left),

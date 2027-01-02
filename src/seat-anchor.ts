@@ -1,7 +1,8 @@
 import officialPoints from "../data/ortspunkte-2025-12-31.json" with { type: "json" };
 import type { loadAtlas } from "./atlas.ts";
+import { atlas } from "./model.ts";
 import type { Point } from "./point.ts";
-import { direction, projectDirection } from "./sky.ts";
+import { direction, projectDirection, type SeatDirection } from "./sky.ts";
 
 // Synthetic builds can replace the imported data with an empty object.
 const points = new Map(Object.entries(officialPoints.places ?? {}));
@@ -12,10 +13,10 @@ type SeatAnchor =
 
 /** A direction only uses the official points if all recorded seats resolve. */
 export function seatAnchor(
-  atlas: Pick<ReturnType<typeof loadAtlas>, "landsOf" | "profile">,
+  model: Pick<ReturnType<typeof loadAtlas>, "landsOf" | "profile">,
   id: string,
 ): SeatAnchor {
-  const { kind, seats } = atlas.profile(id);
+  const { kind, seats } = model.profile(id);
   const missing: string[] = [];
   if (kind !== "Land" && seats?.value) {
     const municipalities = new Set<string>();
@@ -40,5 +41,8 @@ export function seatAnchor(
         places,
       };
   }
-  return { kind: "fallback", point: direction(atlas.landsOf(id)), missing };
+  return { kind: "fallback", point: direction(model.landsOf(id)), missing };
 }
+
+/** The seat directions of the active atlas, including the Länder fallback. */
+export const seatDirection: SeatDirection = (id) => seatAnchor(atlas, id).point;

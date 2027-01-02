@@ -320,8 +320,11 @@ function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   return clouds;
 }
 
+/** The stable direction of an institution's seat, if one is known. */
+export type SeatDirection = (id: string) => Point | undefined;
+
 /** The mean direction of those whose seat is known. */
-function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
+function meanSeat(ids: Set<string>, seat: SeatDirection) {
   const known = [...ids].flatMap((id) => seat(id) ?? []);
   if (!known.length) return;
   const mean = (axis: "x" | "y") =>
@@ -330,11 +333,7 @@ function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
 }
 
 /** `seat` gives the direction in which an institution has its seat. */
-export function sky(
-  graph: Graph,
-  aspect: number,
-  seat: (id: string) => Point | undefined,
-): Sky {
+export function sky(graph: Graph, aspect: number, seat: SeatDirection): Sky {
   const neighbors = neighborsOf(graph);
   const all = systems(graph, neighbors, aspect);
   // Who has no connection at all drifts at the edge.

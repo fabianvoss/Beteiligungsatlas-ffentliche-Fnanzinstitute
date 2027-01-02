@@ -62,6 +62,11 @@ const side = (name: string, sources: string) =>
         setup(builder) {
           builder.onResolve({ filter: /^\.\.?\// }, ({ path, resolveDir }) => {
             const wanted = resolve(resolveDir, path);
+            if (
+              wanted === join(root, "src/seat-anchor.ts") &&
+              !existsSync(join(sources, "src/seat-anchor.ts"))
+            )
+              return { path: wanted, namespace: "without-seat-anchor" };
             for (const [from, to] of [
               ...(options.daten
                 ? [root, sources].map((of) => [
@@ -76,6 +81,12 @@ const side = (name: string, sources: string) =>
               if (wanted.startsWith(from))
                 return { path: wanted.replace(from, to) };
           });
+          builder.onLoad(
+            { filter: /.*/, namespace: "without-seat-anchor" },
+            () => ({
+              contents: "",
+            }),
+          );
         },
       },
     ],

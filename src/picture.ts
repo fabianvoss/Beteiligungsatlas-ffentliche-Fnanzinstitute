@@ -54,6 +54,7 @@ import { lanesOf, rowsOf, wording, type Line } from "./lines.ts";
 import { hyphenated } from "./model.ts";
 import { Nets, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
+import type { SeatDirection } from "./sky.ts";
 import { symbolFrom, symbolSizes } from "./sizes.ts";
 import {
   completeCloudFrame,
@@ -176,6 +177,7 @@ export class Picture {
     /** All institutions with all their relationships. The sky never changes. */
     graph: Graph,
     report: Report,
+    seat?: SeatDirection,
   ) {
     this.report = report;
     this.painter = new Painter(
@@ -185,7 +187,7 @@ export class Picture {
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
     this.ids = [...this.byId.keys()].sort();
     this.text = new Lettering((id) => hyphenated(this.byId.get(id)!.short));
-    this.skies = new Skies(graph, this.text);
+    this.skies = new Skies(graph, this.text, seat);
     this.nets = new Nets(graph, this.text);
     // WebKit neither loads a font for a canvas nor reports one that is there.
     for (const font of [nameFont, figureFont])

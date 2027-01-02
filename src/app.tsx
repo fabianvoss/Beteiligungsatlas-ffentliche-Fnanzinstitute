@@ -20,6 +20,7 @@ import type { Select, Selection } from "./links.tsx";
 import { atlas, date, filterLands, hyphenated, type Sight } from "./model.ts";
 import { SightNotes } from "./holdings.tsx";
 import { netOf, recordedNetLines } from "./net-of.ts";
+import { seatDirection } from "./seat-anchor.ts";
 import { SightButton } from "./sight-button.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
@@ -358,6 +359,7 @@ function App() {
               )}
               <Network
                 full={graph}
+                seat={seatDirection}
                 highlight={filter}
                 navigation={navigation}
                 holdings={shown?.calculated}

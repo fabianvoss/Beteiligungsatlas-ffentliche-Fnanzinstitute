@@ -27,9 +27,10 @@ import {
   type ReleasePoint,
 } from "./release-point.ts";
 import { atlas } from "../src/model.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { stepLines } from "../src/surroundings.ts";
 import { institutionId } from "./stock.ts";
-import { direction, separate, sky } from "../src/sky.ts";
+import { separate, sky } from "../src/sky.ts";
 import {
   associationWayRisks,
   originalWaySteps,
@@ -315,9 +316,7 @@ async function skyStar(page: Page, source: string): Promise<Point> {
   const view = net(page);
   const { x, y, width, height } = (await view.boundingBox())!;
   // The screens in this spec use scale 1, as in the sky measurement in atlas.spec.
-  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
-    direction(atlas.landsOf(id)),
-  );
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, seatDirection);
   const { left, right, top, bottom } = map.box;
   const fit = Math.min(
     (width - 28) / (right - left),

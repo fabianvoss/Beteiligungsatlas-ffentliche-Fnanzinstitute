@@ -3,6 +3,7 @@
 // gezeichneten Bildes prüfen es tests/movement.spec.ts und tests/way.spec.ts.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import type { Graph } from "../src/atlas.ts";
 import {
   Journey,
   standing,
@@ -14,7 +15,9 @@ import { touches } from "../src/lines.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, type Point } from "../src/point.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { Nets } from "../src/selection.ts";
+import type { SeatDirection } from "../src/sky.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import { plain, stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
@@ -24,9 +27,9 @@ const laptop = { width: 1264, height: 418, foot: 0, narrow: false };
 const id = "nordlb";
 
 /** What the camera is told of a map on which this institution was chosen. */
-function mapOf(graph = atlas.graph) {
+function mapOf(graph: Graph, seat?: SeatDirection) {
   const { measure } = letters(graph);
-  const skies = new Skies(graph, measure);
+  const skies = new Skies(graph, measure, seat);
   const nets = new Nets(graph, measure);
   const recorded = recordedLines(graph);
   return (
@@ -52,7 +55,7 @@ function mapOf(graph = atlas.graph) {
     return { sky, net, screen, calm: true, meant: () => undefined };
   };
 }
-const today = mapOf();
+const today = mapOf(atlas.graph, seatDirection);
 const middle = ({ screen }: Terrain) => ({
   x: screen.width / 2,
   y: screen.height / 2,

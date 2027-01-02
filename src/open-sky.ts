@@ -5,7 +5,6 @@ import { closeUp } from "./closeup.ts";
 import { loneNote, type Row } from "./frame.ts";
 import { atlas } from "./model.ts";
 import type { Point, Rect } from "./point.ts";
-import { seatAnchor } from "./seat-anchor.ts";
 import { fullSize, symbolSizes } from "./sizes.ts";
 import {
   boxOf,
@@ -13,6 +12,7 @@ import {
   separate,
   sky as arrange,
   type Cloud,
+  type SeatDirection,
   type Sky,
 } from "./sky.ts";
 import { makeRoom, type Extent } from "./spread.ts";
@@ -106,6 +106,7 @@ export function extentOf(
 export class Skies {
   private graph: Graph;
   private measure: Measure;
+  private readonly seat: SeatDirection;
   /** Arranged once for upright and once for wide screens. */
   private shape?: Sky & { upright: boolean };
   /** From close up all needs the same room, however large the whole sky is. */
@@ -114,10 +115,15 @@ export class Skies {
   private last?: { narrow: boolean; sky: OpenSky };
   private recent = new Map<number, OpenSky>();
 
-  /** All institutions with all their relationships. */
-  constructor(graph: Graph, measure: Measure) {
+  /** All institutions with their relationships and the seat directions for this stock. */
+  constructor(
+    graph: Graph,
+    measure: Measure,
+    seat: SeatDirection = (id) => direction(atlas.landsOf(id)),
+  ) {
     this.graph = graph;
     this.measure = measure;
+    this.seat = seat;
   }
 
   /** Measures all texts anew, once the font is there. */
@@ -129,12 +135,7 @@ export class Skies {
   for(screen: Screen): OpenSky {
     const upright = screen.width <= screen.height;
     if (this.shape?.upright !== upright) {
-      // Only the active graph has the matching seat profiles.
-      const seat =
-        this.graph === atlas.graph
-          ? (id: string) => seatAnchor(atlas, id).point
-          : (id: string) => direction(atlas.landsOf(id));
-      const shape = arrange(this.graph, upright ? 0.75 : 1.8, seat);
+      const shape = arrange(this.graph, upright ? 0.75 : 1.8, this.seat);
       this.shape = { ...shape, upright };
       this.forget();
     }

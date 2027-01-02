@@ -92,8 +92,8 @@ export class Stage {
     });
     this.enter();
     const { graph } = side.atlas;
-    const full =
-      count === graph.institutions.length ? graph : grown(plain(graph), count);
+    const recordedStock = count === graph.institutions.length;
+    const full = recordedStock ? graph : grown(plain(graph), count);
     this.ids = full.institutions.map((n) => n.id);
     this.short = Object.fromEntries(
       full.institutions.map((n) => [n.id, n.short]),
@@ -131,20 +131,26 @@ export class Stage {
       return canvas;
     });
     const [below, above] = this.layers;
-    this.picture = new side.Picture(below, above, full, {
-      moving: () => this.tell("Unterwegs", []),
-      rest: (scene) => {
-        this.scene = scene;
-        const { institutions, lines, ...rest } = scene;
-        this.tell("Szene", [rest, ...institutions, ...lines]);
+    this.picture = new side.Picture(
+      below,
+      above,
+      full,
+      {
+        moving: () => this.tell("Unterwegs", []),
+        rest: (scene) => {
+          this.scene = scene;
+          const { institutions, lines, ...rest } = scene;
+          this.tell("Szene", [rest, ...institutions, ...lines]);
+        },
+        focused: (id) => {
+          this.tell("Auswahl", [{ id }]);
+          this.focus = id;
+          this.answer = () =>
+            this.picture.show(id ? this.last : this.sky(), "here");
+        },
       },
-      focused: (id) => {
-        this.tell("Auswahl", [{ id }]);
-        this.focus = id;
-        this.answer = () =>
-          this.picture.show(id ? this.last : this.sky(), "here");
-      },
-    });
+      recordedStock ? side.seatDirection : undefined,
+    );
     const { picture } = this;
     const { move } = picture;
     picture.move = (...[factor, from, to]) => {

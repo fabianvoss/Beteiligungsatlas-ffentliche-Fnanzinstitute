@@ -18,6 +18,7 @@ import type { Hit } from "./touch.ts";
 import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
+import type { SeatDirection } from "./sky.ts";
 import { loadSprites } from "./sprites.tsx";
 import {
   recordedLines,
@@ -48,6 +49,7 @@ const covered = (result: HTMLElement | null | undefined, map: HTMLElement) => {
 
 export function Network({
   full,
+  seat,
   highlight,
   navigation,
   holdings,
@@ -59,6 +61,8 @@ export function Network({
 }: {
   /** The whole net, unchanged in every view. */
   full: Graph;
+  /** The stable seat directions for the whole net. */
+  seat?: SeatDirection;
   highlight?: Highlight;
   navigation: Navigation;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
@@ -148,18 +152,24 @@ export function Network({
 
   useLayoutEffect(() => {
     const el = viewport.current!;
-    const drawn = new Picture(below.current!, above.current!, full, {
-      moving() {
-        el.setAttribute("aria-busy", "true");
-        setHint(undefined);
+    const drawn = new Picture(
+      below.current!,
+      above.current!,
+      full,
+      {
+        moving() {
+          el.setAttribute("aria-busy", "true");
+          setHint(undefined);
+        },
+        rest(scene) {
+          el.setAttribute("aria-busy", "false");
+          standing.current = { place: drawn.place(), away: scene.away };
+          setScene(scene);
+        },
+        focused: (id) => act.current.zoomed(id),
       },
-      rest(scene) {
-        el.setAttribute("aria-busy", "false");
-        standing.current = { place: drawn.place(), away: scene.away };
-        setScene(scene);
-      },
-      focused: (id) => act.current.zoomed(id),
-    });
+      seat,
+    );
     picture.current = drawn;
     loadSprites().then((sprites) => drawn.dress(sprites));
     let scale = 1;
@@ -221,7 +231,7 @@ export function Network({
       drawn.destroy();
       standing.current = { place: drawn.place(), away: drawn.away };
     };
-  }, [full]);
+  }, [full, seat]);
 
   const known = useRef<Navigation["view"]>(undefined);
   useLayoutEffect(() => {
@@ -252,7 +262,18 @@ export function Network({
       },
       aim,
     );
-  }, [view, recorded, highlight, own, history, holdings, steps, way]);
+  }, [
+    full,
+    seat,
+    view,
+    recorded,
+    highlight,
+    own,
+    history,
+    holdings,
+    steps,
+    way,
+  ]);
   useEffect(
     () => () => {
       known.current = undefined;

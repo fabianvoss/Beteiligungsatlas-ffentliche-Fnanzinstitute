@@ -9,8 +9,10 @@ import { rowsOf, touches, type Line } from "../src/lines.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { crosses, overlaps, square, type Point } from "../src/point.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { Nets } from "../src/selection.ts";
 import { halfSymbol, symbolFrom } from "../src/sizes.ts";
+import type { SeatDirection } from "../src/sky.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
 import {
   placeTexts,
@@ -36,9 +38,9 @@ const byDegree = (a: Want, b: Want) =>
 /* The recorded stock */
 
 /** The open sky at several places and zooms, as the map asks for its names. */
-function* skies(net: Graph, screen: Screen) {
+function* skies(net: Graph, screen: Screen, seat?: SeatDirection) {
   const { measure } = letters(net);
-  const sky = new Skies(net, measure).for(screen);
+  const sky = new Skies(net, measure, seat).for(screen);
   const hubs = [...sky.places.keys()].sort(
     (a, b) => sky.degree(b) - sky.degree(a),
   );
@@ -71,7 +73,7 @@ const recorded = recordedLines(atlas.graph);
 /** Nets and a way at several zooms, as the map asks for their names. */
 function* nets(screen: Screen) {
   const { measure } = letters(atlas.graph);
-  const sky = new Skies(atlas.graph, measure).for(screen);
+  const sky = new Skies(atlas.graph, measure, seatDirection).for(screen);
   const around = new Nets(atlas.graph, measure);
   const steps = stepLines(
     atlas
@@ -192,7 +194,7 @@ const order = ({ symbols, labels }: Placed) => [[...symbols], [...labels]];
 const stress = stressGraph(atlas.graph, 2000);
 for (const [format, screen] of Object.entries(screens)) {
   const stocks = {
-    "Himmel, heute": () => skies(atlas.graph, screen),
+    "Himmel, heute": () => skies(atlas.graph, screen, seatDirection),
     [`Himmel, ${stress.institutions.length} Institutionen`]: () =>
       skies(stress, screen),
     "Netze und ein Weg": () => nets(screen),
