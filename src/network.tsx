@@ -13,6 +13,8 @@ import type { Highlight } from "./frame.ts";
 import { listen } from "./gestures.ts";
 import type { TotalLine, TotalNet } from "./net-of.ts";
 import { wayDestination } from "./lines.ts";
+import { activateMapHit } from "./map-activation.ts";
+import type { Hit } from "./touch.ts";
 import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
@@ -133,26 +135,15 @@ export function Network({
     // Only once the net rests, not already when the way closes.
   }, [scene]);
 
-  const openLine = (line: Line) =>
-    line.recorded ? select(line.recorded) : openWay(line);
-  /**
-   * A neighbor in a calculated view opens its way instead of taking the focus.
-   * Stars in a cloud and stations on a way take the focus.
-   */
-  const choose = (id: string) => {
-    const onward =
-      !way &&
-      id !== focus &&
-      !picture.current?.isCloudStar(id) &&
-      holdings?.lines.find(
-        (l) => l.steps && (l.source === id || l.target === id),
-      );
-    if (onward) openWay(onward);
-    else navigation.focus(id);
-  };
-  const act = useRef({ openLine, choose, zoomed: navigation.zoomed });
+  const activate = (hit: Hit) =>
+    activateMapHit(hit, {
+      focus: navigation.focus,
+      openWay,
+      openRelationship: select,
+    });
+  const act = useRef({ activate, zoomed: navigation.zoomed });
   useLayoutEffect(() => {
-    act.current = { openLine, choose, zoomed: navigation.zoomed };
+    act.current = { activate, zoomed: navigation.zoomed };
   });
 
   useLayoutEffect(() => {
@@ -208,11 +199,7 @@ export function Network({
       press(at, target) {
         if (covers(at)) return () => {};
         const hit = drawn.hit(inside(at));
-        if (hit)
-          return () =>
-            "line" in hit
-              ? act.current.openLine(hit.line)
-              : act.current.choose(hit.institution);
+        if (hit) return () => act.current.activate(hit);
         const button = target.closest<HTMLElement>(".overlay button");
         return button ? () => button.click() : undefined;
       },
@@ -303,7 +290,7 @@ export function Network({
         (linked.has(id) ? "" : ", noch ohne erfasste Beziehungen")
       }
       aria-pressed={id === scene!.focus}
-      onClick={() => choose(id)}
+      onClick={() => activate({ institution: id })}
       onFocus={() => setHint(picture.current!.hint(id))}
       onBlur={() => setHint(undefined)}
     >
@@ -329,7 +316,7 @@ export function Network({
       }
       style={style(box)}
       aria-label={line.name}
-      onClick={() => openLine(line)}
+      onClick={() => activate({ line })}
       onFocus={() =>
         setHint({
           x: (box.left + box.right) / 2,

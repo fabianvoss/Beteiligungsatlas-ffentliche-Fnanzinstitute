@@ -85,7 +85,7 @@ export type Scene = {
   foot: number;
 };
 
-type Hit = { institution: string } | { line: Line };
+export type Hit = { institution: string } | { line: Line };
 
 // For a dense cloud the same immutable frame is queried hundreds of times
 // while its real near targets are measured. Exclude only geometry that is

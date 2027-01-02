@@ -19,8 +19,10 @@ export type Line = {
   after?: string;
   /** Who, whom, how and how much. */
   name: string;
-  /** The recorded relationship to open, otherwise the way. */
+  /** The recorded relationship behind the line, if there is one. */
   recorded?: string;
+  /** This line opens a way, even if it represents a single recorded relationship. */
+  opensWay?: boolean;
   /** How high the share is, to put the highest first. */
   share: number | null;
 };

@@ -127,7 +127,7 @@ Die gewählte Ansicht bleibt bei Fokuswechsel, beim Lösen der Auswahl und bei �
 
 ### Weg
 
-In „Einfluss“ und „Vermögen“ öffnet ein Tipp auf Linie, Wert oder Institution den Weg in der Karte. Sie fährt so weit heraus, dass der ganze Weg zu sehen ist. Seine Institutionen gleiten in die Reihenfolge der Schritte und leuchten, das übrige Netz bleibt blass dahinter und macht dem Weg Platz.
+Ein Klick oder Tipp auf Symbol, Stern oder Namen macht die Institution zur Auswahl. Das gilt auch bei Tastaturbedienung und die Ansicht bleibt erhalten. „Zurück“ führt zur vorigen Auswahl. In „Einfluss“ und „Vermögen“ öffnen Linie und Wert einer berechneten Beteiligung den Weg in der Karte. Sie fährt so weit heraus, dass der ganze Weg zu sehen ist. Seine Institutionen gleiten in die Reihenfolge der Schritte und leuchten, das übrige Netz bleibt blass dahinter und macht dem Weg Platz.
 
 - **Reihenfolge.** Jeder Schritt führt am Handy nach unten und am Rechner nach rechts, auch in verzweigten Wegen. Linien laufen kurz und kreuzen sich nur, wo es nicht anders geht.
 - **Schritte.** Jede Linie ist ein einzelner Schritt mit seinem eigenen Anteil, durchgezogen wie in der unmittelbaren Ansicht. Eine Treuhand hat keine Zahl, ein nicht belegter Schritt heißt „offen“. Ein Tipp auf Linie oder Zahl öffnet die Beziehung.
@@ -140,7 +140,7 @@ Die Browser-Abnahme nach [#216](https://github.com/fabianvoss/Beteiligungsatlas-
 
 „Rechenweg“ öffnet ein eigenes Blatt, bei „Einfluss“ mit der 50-%-Regel und dem Grund, warum etwas zählt oder nicht, bei „Vermögen“ mit der Berechnung. Weicht bei „Vermögen“ der Rechenweg von der Zahl im Netz ab, weil ein Teil dort bei einem anderen Endpunkt steht, sagt der Weg das. Bei einem Eigentümer im Kreis nennt der Rechenweg zuerst die Zahl im Netz und warum sie unter seiner Quote liegt. Mit der Aktivierung von ADR-0013 unterscheidet der Rechenweg zudem den im Netz ausgewiesenen unbekannten Halterrest von der vollen rechtlichen Beteiligung des Verbandes. Bei Einfluss nennt er belegte gesetzliche Stimmrechte, ausdrücklich qualifizierte Gruppenquoten und enthaltene bzw. möglicherweise überlappende Einzelquoten getrennt. Festgelegte Brüche stehen mit ihrem gerundeten Prozentwert („7/18 (38,89 %)“).
 
-Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg.
+Bei einer offenen Trägerschaft öffnen die Linie und die Beschriftung „offen“ den einschrittigen Weg. Der Wegschritt und der Knopf „Beziehung“ führen zu den Beziehungsdetails. In „Unmittelbar“ öffnet die Linie direkt die Beziehungsdetails. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ oder „Beziehung“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg.
 
 <a id="datenstand-und-abdeckung"></a>
 

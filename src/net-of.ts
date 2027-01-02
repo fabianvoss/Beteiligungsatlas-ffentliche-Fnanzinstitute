@@ -227,6 +227,7 @@ export function calculatedLines({ lines }: TotalNet): Line[] {
       after,
       name: line.title,
       recorded: line.recorded,
+      opensWay: !!line.steps,
       share,
     };
   });
