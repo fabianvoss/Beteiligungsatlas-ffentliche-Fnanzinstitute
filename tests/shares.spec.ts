@@ -45,10 +45,12 @@ async function fromProfile(page: Page, profile: string, row: string) {
     exact: false,
   });
   if ((await button.count()) === 0) {
-    for (const list of ["Eigentümer", "Beteiligungen"]) {
-      const all = sheet.getByRole("button", {
-        name: "Alle " + list + " anzeigen",
-      });
+    for (const name of [
+      "Alle Eigentümer als Liste",
+      "Alle Eigentümer anzeigen",
+      "Alle Beteiligungen anzeigen",
+    ]) {
+      const all = sheet.getByRole("button", { name });
       if (!(await all.count())) continue;
       await all.click();
       if (await button.count()) break;
@@ -220,6 +222,9 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
   await show(page, "Unmittelbar");
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(
     sheet.getByRole("button", { name: /Beziehung zu SVBW/ }),
   ).toContainText("40,53 %");
@@ -457,9 +462,13 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
   const shares = sheet.getByRole("region", { name: "Eigentümer" });
   await expect(shares).toContainText("noch nicht vollständig erfasst");
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(
     shares.getByRole("button", { name: /Beziehung zu Sparkasse A/ }),
   ).toContainText("38,89 %");
+  await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(
     sheet
       .getByRole("region", { name: "Mitglieder" })

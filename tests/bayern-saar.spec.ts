@@ -16,6 +16,9 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(sheet.getByText("Grundkapital", { exact: true })).toBeVisible();
   const owners = sheet.getByRole("region", { name: "Eigentümer" });
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(owners).toContainText("2.800.000.000,00 €");
   await owners
     .getByRole("button", { name: "Beziehung zu BayernLB Holding AG" })
@@ -36,6 +39,9 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await expect(owners).toContainText("19,83 %");
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(sheet.getByText("100,00 %", { exact: true })).toBeVisible();
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await owners
     .getByRole("button", { name: /Beziehung zu Freistaat Bayern/ })
     .click();

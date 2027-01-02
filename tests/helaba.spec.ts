@@ -29,7 +29,7 @@ test("Helaba aus Hessen und Thüringen: gemeinsames Profil und getrennte Fundste
     ).toBeVisible();
     await expect(panel.getByText("100,00 %", { exact: true })).toBeVisible();
     await table
-      .getByRole("button", { name: "Alle Eigentümer anzeigen" })
+      .getByRole("button", { name: "Alle Eigentümer als Liste" })
       .click();
     await expect(table).toContainText("FIDES Alpha");
     await expect(table).toContainText("FIDES Beta");

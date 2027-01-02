@@ -13,6 +13,7 @@ import {
   percent,
 } from "./share-figure.ts";
 import type { Sight } from "./sights.ts";
+import type { RingOwner } from "./owner-ring.ts";
 
 type Atlas = ReturnType<typeof loadAtlas>;
 
@@ -86,6 +87,42 @@ function entries(atlas: Atlas, list: Entry[]): SheetEntry[] {
       };
     })
     .sort((a, b) => (b.share ?? -1) - (a.share ?? -1));
+}
+
+function ringOwner(
+  atlas: Atlas,
+  owners: SheetEntry[],
+  owner: SheetEntry,
+  base: bigint | null,
+): RingOwner {
+  const name = atlas.profile(owner.id).short;
+  const { opens, share, unknown } = owner;
+  if ("stake" in opens) {
+    const { total, known, openClassAllocation } = opens.stake;
+    if (openClassAllocation && share === null) return { name, share: null };
+    const exact = total.state === "berechnet" ? total : known;
+    const geometry =
+      exact.state === "berechnet"
+        ? (100 * Number(exact.value.numerator)) /
+          Number(exact.value.denominator)
+        : undefined;
+    return {
+      name,
+      share,
+      unknown,
+      geometry: Number.isFinite(geometry) ? geometry : undefined,
+    };
+  }
+  const row = atlas.relationship(opens.relationship);
+  if (owners.length === 1 && row.soleHolder && share === null)
+    return { name, share: 100 };
+  const association = row.bp === null ? row.associationShare?.value : undefined;
+  const geometry = association
+    ? (100 * Number(association.numerator)) / Number(association.denominator)
+    : base && row.cents !== null
+      ? (100 * Number(row.cents)) / Number(base)
+      : undefined;
+  return { name, share, geometry };
 }
 
 /** The contents of the sheet, from the same relations as the selected map. */
@@ -232,6 +269,23 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     seat: p.seats ? (p.seats.value ?? "Sitz offen") : undefined,
     purpose,
     owners,
+    ownerRing:
+      !net.calculated && (p.structure.overlapping || p.structure.conflicted)
+        ? undefined
+        : {
+            rows: owners.map((owner) =>
+              ringOwner(
+                atlas,
+                owners,
+                owner,
+                p.structure.complete ? p.structure.base : null,
+              ),
+            ),
+            complete:
+              !net.calculated &&
+              (p.structure.quoteTotal !== null ||
+                Boolean(p.association?.complete)),
+          },
     members,
     holdings,
     memberCount: direct.members.length,

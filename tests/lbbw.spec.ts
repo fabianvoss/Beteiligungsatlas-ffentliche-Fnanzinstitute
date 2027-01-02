@@ -173,6 +173,9 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
   await expect(
     dialog.getByText("3.483.912.867,65 €", { exact: true }),
   ).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   for (const [holder, amount] of [
     ["SVBW", "1.412.173.351,77 €"],
     ["Land Baden-Württemberg", "870.573.351,77 €"],
@@ -208,5 +211,8 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
   await open("Landeskreditbank Baden-Württemberg");
   await dialog.getByText("Mehr", { exact: true }).click();
   await expect(dialog.getByText("Grundkapital", { exact: true })).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(table).toContainText("250.000.000,00 €");
 });

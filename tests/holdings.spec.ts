@@ -1130,13 +1130,17 @@ test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bis zur
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
   const shares = sheet.getByRole("region", { name: "Eigentümer" });
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(shares.getByRole("listitem")).toHaveCount(2);
   await expect(
     shares.getByRole("button", { name: "Beziehung zu " + district }),
   ).toContainText("60,00 %");
+  await expect(shares).not.toContainText(/Kapital(?!beteiligung)|€/);
+  await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(sheet).toContainText("Die Stimmen können davon abweichen");
-  await expect(shares).not.toContainText(/Kapital(?!beteiligung)|€/);
   await sheet.getByRole("button", { name: "Schließen" }).click();
 
   await choose(district);
@@ -1202,6 +1206,9 @@ test("Als Bruch festgelegte Anteile stehen im Profil und im Rechenweg im Wortlau
   await expect(figure(city, zv)).toHaveText("33,33 %");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(
     sheet.getByRole("button", { name: "Beziehung zu " + city }),
   ).toContainText("6/18 (33,33 %)");

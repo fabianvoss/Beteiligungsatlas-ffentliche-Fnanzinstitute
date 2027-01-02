@@ -2,6 +2,7 @@ import { ArrowLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { EvidenceConflict, EvidenceReference } from "./evidence.tsx";
 import type { Select } from "./links.tsx";
+import { OwnerChart } from "./owner-chart.tsx";
 import { atlas, date } from "./model.ts";
 import { sheet, type SheetEntry } from "./sheet.ts";
 import { sightNames, type Sight } from "./sights.ts";
@@ -17,6 +18,13 @@ const labels: Record<List, string> = {
 };
 type Page = { list: List } | { group: number; item: number };
 
+function openRelationship(entry: SheetEntry, sight: Sight, select: Select) {
+  if ("relationship" in entry.opens)
+    select({ kind: "relationship", id: entry.opens.relationship });
+  else if (sight !== "direct")
+    select({ kind: "way", sight, stake: entry.opens.stake });
+}
+
 function ListRows({
   rows,
   sight,
@@ -28,7 +36,8 @@ function ListRows({
 }) {
   return (
     <ul className="sheet-rows">
-      {rows.map(({ id, figure, share, opens, amount, notice }) => {
+      {rows.map((entry) => {
+        const { id, figure, share, opens, amount, notice } = entry;
         const name = atlas.profile(id).short;
         return (
           <li key={"relationship" in opens ? opens.relationship : id}>
@@ -38,12 +47,7 @@ function ListRows({
               </button>
               <button
                 aria-label={"Beziehung zu " + name + " · " + figure}
-                onClick={() => {
-                  if ("relationship" in opens)
-                    select({ kind: "relationship", id: opens.relationship });
-                  else if (sight !== "direct")
-                    select({ kind: "way", sight, stake: opens.stake });
-                }}
+                onClick={() => openRelationship(entry, sight, select)}
               >
                 <span>
                   {figure}
@@ -210,9 +214,8 @@ export function DataSheet({
             const gap = list === "members" ? undefined : view.gaps[list];
             if (list === "members" && !rows.length) return null;
             if (hideEmpty && !gap) return null;
-            return (
-              <section key={list} aria-label={labels[list]}>
-                <h3>{labels[list]}</h3>
+            const preview = (
+              <>
                 <ListRows
                   rows={rows.slice(0, 5)}
                   sight={sight}
@@ -225,6 +228,28 @@ export function DataSheet({
                   >
                     Alle {labels[list]} anzeigen <ChevronRight size={16} />
                   </button>
+                )}
+              </>
+            );
+            return (
+              <section key={list} aria-label={labels[list]}>
+                <h3>{labels[list]}</h3>
+                {list === "owners" ? (
+                  <OwnerChart
+                    key={sight}
+                    model={view.ownerRing}
+                    owners={view.owners}
+                    viewport={contents}
+                    expanded={expanded}
+                    openList={(opener) => open({ list }, opener)}
+                    openRelationship={(entry) =>
+                      openRelationship(entry, sight, select)
+                    }
+                    openProfile={(id) => select({ kind: "profile", id })}
+                    fallback={preview}
+                  />
+                ) : (
+                  preview
                 )}
                 {gap && <p className="sheet-note">{gap}</p>}
                 {!rows.length && !gap && (
