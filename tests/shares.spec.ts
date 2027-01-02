@@ -227,13 +227,20 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
   await show(page, "Unmittelbar");
   const sheet = page.getByRole("dialog", { name: "Datenblatt" });
-  await sheet
-    .getByRole("button", { name: "Alle Eigentümer als Liste" })
-    .click();
   await expect(
-    sheet.getByRole("button", { name: /Beziehung zu SVBW/ }),
-  ).toContainText("40,53 %");
-  await sheet.getByRole("button", { name: /Beziehung zu SVBW/ }).click();
+    sheet.getByRole("group", { name: "Eigentümerring" }),
+  ).toHaveCount(0);
+  const reported = sheet.getByRole("button", { name: /Beziehung zu SVBW/ });
+  await expect(reported).toContainText("40,53 %");
+  await expect(reported).toContainText("zugerechneten Anteilen");
+  await reported.click();
+  const preview = panel.getByRole("region", { name: "Verbindung" });
+  await expect(preview).toContainText("zugerechneten Anteilen");
+  await expect(preview).not.toContainText("SVBW hält 40,53 %");
+  await preview.getByRole("button", { name: "Wortlaut" }).click();
+  await expect(panel.locator("q").first()).toBeVisible();
+  await expect(panel.getByText(/Abruf /)).toBeVisible();
+  await panel.getByRole("button", { name: "Zurück", exact: true }).click();
   await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText(marker);
 });

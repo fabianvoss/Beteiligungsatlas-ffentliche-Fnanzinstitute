@@ -50,3 +50,23 @@ test("Die direkte KfW-Quote nennt den Anteilsnachweis vor der Trägerschaft", ()
     ),
   );
 });
+
+test("Gemeldete und zugerechnete Quoten erscheinen nicht als unmittelbar gehalten", () => {
+  for (const [id, marker] of [
+    ["svbw-lbbw", /40,53 %.*zugerechnet/i],
+    ["bayernlb-voeb-immobilienanalyse", /20,00 %.*mittelbar gemeldet/i],
+    ["svb-deka-erwerbsgesellschaft", /16,80 %.*treuhänderisch gemeldet/i],
+  ] as const) {
+    const view = connection(atlas, { kind: "relationship", id });
+    assert.match(view.sentence, marker);
+    assert.doesNotMatch(view.sentence, / hält /);
+  }
+  const stake = atlas
+    .influenceNet("lbbw")
+    .stakes.find(({ source }) => source === "svbw");
+  assert.ok(stake?.attributed);
+  assert.match(
+    connection(atlas, { kind: "way", sight: "influence", stake }).sentence,
+    /zugerechneter Anteile/,
+  );
+});

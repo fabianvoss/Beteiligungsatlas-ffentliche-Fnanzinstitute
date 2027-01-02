@@ -158,7 +158,8 @@ export function OwnerChart({
   function figure(piece: Piece) {
     if (piece.kind !== "owner") return format(piece.share);
     const row = owners[piece.owner];
-    return model?.rows[piece.owner].share === piece.share && row.share !== null
+    if (row.share === null) return row.figure;
+    return model?.rows[piece.owner].share === piece.share
       ? row.figure.replace(",00 %", " %")
       : format(piece.share);
   }

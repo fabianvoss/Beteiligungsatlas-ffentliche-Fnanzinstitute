@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight, MapPin, X } from "lucide-react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   EvidenceConflict,
   EvidenceLink,
@@ -159,6 +159,23 @@ export function DataSheet({
     if (page && "list" in page && page.list === "members" && sight !== "direct")
       setPage(undefined);
   }, [page, sight]);
+  useEffect(() => {
+    function escape(event: KeyboardEvent) {
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        document.querySelector("dialog[open]") ||
+        (event.target instanceof Element && event.target.closest(".search"))
+      )
+        return;
+      if (page) setPage(undefined);
+      else if (returnToDetails) returnToDetails();
+      else close();
+    }
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [page, returnToDetails, close]);
+
   function open(next: Page, opener: HTMLElement) {
     previous.current = {
       button: opener,
@@ -174,14 +191,6 @@ export function DataSheet({
       role="dialog"
       aria-label="Datenblatt"
       className={"data-sheet" + (expanded ? " sheet-expanded" : "")}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          event.stopPropagation();
-          if (page) setPage(undefined);
-          else if (returnToDetails) returnToDetails();
-          else close();
-        }
-      }}
     >
       <div className="sheet-top">
         <Grip expanded={expanded} setExpanded={setExpanded} />
@@ -279,6 +288,43 @@ export function DataSheet({
                 ))}
               </dl>
             )}
+            {view.groups.map((group) => (
+              <section key={group.name} aria-label={group.name}>
+                <h3>{group.name}</h3>
+                <ul className="sheet-rows">
+                  {group.members.map(({ id, relationship, amount, figure }) => {
+                    const name = atlas.profile(id).short;
+                    return (
+                      <li key={relationship} className="sheet-row">
+                        <button onClick={() => select({ kind: "profile", id })}>
+                          {name}
+                        </button>
+                        <button
+                          aria-label={`Beziehung zu ${name} · ${figure} · ${amount}`}
+                          onClick={() =>
+                            select({ kind: "relationship", id: relationship })
+                          }
+                        >
+                          <span>
+                            {figure}
+                            <small>{amount}</small>
+                          </span>
+                          <ChevronRight size={16} aria-hidden="true" />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p>{group.calculation}</p>
+                <p>Veröffentlichte Gruppenquote: {group.published}</p>
+                {group.contradicted && (
+                  <p className="sheet-note">
+                    Die veröffentlichte Gruppenquote widerspricht den belegten
+                    Einzelanteilen.
+                  </p>
+                )}
+              </section>
+            ))}
             {view.additional.length > 0 && (
               <section aria-label="Weitere Beziehungen">
                 <h3>Weitere Beziehungen</h3>

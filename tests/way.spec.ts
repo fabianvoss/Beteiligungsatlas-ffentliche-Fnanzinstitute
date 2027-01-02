@@ -473,3 +473,46 @@ test("Mit der Tastatur führt Tab vom Knopf zu den Institutionen und den Zahlen 
     await expect(next).toBeFocused();
   }
 });
+
+test("Beim halben Datenblatt bleiben aktiver Filter und Rechenweg auf dem Handy erreichbar", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 393, height: 663 });
+  await page.getByRole("button", { name: "Filter", exact: true }).click();
+  const filterPanel = page.getByRole("region", {
+    name: "Institutionen filtern",
+  });
+  await filterPanel
+    .getByRole("combobox", { name: "Bundesland" })
+    .selectOption({ label: "Niedersachsen" });
+  await filterPanel.getByRole("button", { name: "Filter schließen" }).click();
+
+  await openWay(page, "Vermögen", "Land Niedersachsen", "NORD/LB");
+  const opener = page.getByRole("button", { name: "Profil öffnen" });
+  await opener.click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const filter = page.getByRole("button", {
+    name: /^Filter: Niedersachsen.*ruht/,
+  });
+  await filter.click();
+  await expect(
+    filterPanel
+      .getByRole("combobox", { name: "Bundesland" })
+      .locator("option:checked"),
+  ).toHaveText("Niedersachsen");
+  await filterPanel.getByRole("button", { name: "Filter schließen" }).click();
+
+  const result = way(page).getByRole("button", { name: "Rechenweg" });
+  await result.click();
+  const calculation = page.getByRole("dialog", { name: "Detailansicht" });
+  await expect(calculation).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(calculation).not.toBeVisible();
+  await expect(sheet).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).not.toBeVisible();
+  await expect(way(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(way(page)).not.toBeVisible();
+});

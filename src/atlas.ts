@@ -1010,6 +1010,7 @@ export function loadAtlas(
     influenceNet: views.influenceNet,
     assetsNet: views.assetsNet,
     capitalNet,
+    unallocatedReport: core.unallocatedReport,
   };
 }
 export type ProfileData = ReturnType<ReturnType<typeof loadAtlas>["profile"]>;

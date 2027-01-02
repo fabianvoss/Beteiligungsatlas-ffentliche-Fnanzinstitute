@@ -64,9 +64,23 @@ export type ConnectionSelection =
   | { kind: "share"; source: string; target: string }
   | { kind: "way"; sight: Calculated; stake: ViewStake };
 
+/** Wording for a published figure whose scope differs from direct ownership. */
+export function reportedQuote(atlas: Atlas, row: Connection) {
+  if (!row.combined) return;
+  const report = atlas.unallocatedReport?.(row.id);
+  if (report?.kind === "reported-indirect")
+    return "mittelbar gemeldet, unmittelbarer Halter unbekannt";
+  if (report?.kind === "reported-trust")
+    return "treuhänderisch gemeldet, wirtschaftlicher Halter unbekannt";
+  return row.combined.value === "zugerechnete Anteile"
+    ? "veröffentlichte Gesamtquote mit zugerechneten Anteilen"
+    : "Umfang der veröffentlichten Quote ungeklärt";
+}
+
 type Roles = Pick<Connection, "kinds" | "bp" | "associationBp"> & {
   soleHolder?: boolean;
   capitalOpen?: boolean;
+  reportedQuote?: string;
 };
 
 /** The source and target are in the same direction as the recorded relationship. */
@@ -85,7 +99,9 @@ export function relationshipSentence(
     Kapitalbeteiligung:
       row.bp === null
         ? `${source} ist mit offenem Anteil am Kapital von ${target} beteiligt`
-        : `${source} hält ${percent(row.bp)} am Kapital von ${target}`,
+        : row.reportedQuote
+          ? `Für ${source} sind an ${target} ${percent(row.bp)} ausgewiesen (${row.reportedQuote})`
+          : `${source} hält ${percent(row.bp)} am Kapital von ${target}`,
   };
   const statements = row.kinds.map((kind) => role[kind]);
   if (row.capitalOpen && !row.kinds.includes("Kapitalbeteiligung")) {
@@ -130,6 +146,7 @@ export function connection(atlas: Atlas, selection: ConnectionSelection) {
       target,
       sentence: relationshipSentence(from, to, {
         ...direct,
+        reportedQuote: reportedQuote(atlas, direct),
         capitalOpen: !!(
           direct.capital ||
           direct.quote ||
@@ -147,8 +164,11 @@ export function connection(atlas: Atlas, selection: ConnectionSelection) {
     selection.kind === "way"
       ? selection.stake
       : atlas.capitalShare(source, target);
-  const { bp, least, value } = brief(calculation);
-  const figure = least ? "mindestens " + value : value;
+  const { bp, least, value, attributed } = brief(calculation);
+  const figure =
+    (least ? "mindestens " : "") +
+    value +
+    (attributed ? " einschließlich zugerechneter Anteile" : "");
   const ids =
     selection.kind === "way"
       ? selection.stake.steps.map(({ id }) => id)

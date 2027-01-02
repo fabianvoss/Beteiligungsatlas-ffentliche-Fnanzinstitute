@@ -202,6 +202,36 @@
     height: max(50dvh, calc(100dvh - 118px));
   }
 
+  /* Keep the map's controls above the edge of the half-open sheet. */
+  .map-content:has(.data-sheet:not(.sheet-expanded))
+    .institution-filter-button {
+    position: fixed;
+    bottom: calc(50dvh + 8px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)) .institution-filter-panel {
+    position: fixed;
+    bottom: 50dvh;
+    max-height: calc(50dvh - 100px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)) .way {
+    position: fixed;
+    bottom: calc(50dvh + 8px);
+  }
+
+  .map-content:has(.data-sheet:not(.sheet-expanded)):has(
+      .institution-filter-button[data-active="true"]:not([hidden])
+    )
+    .way {
+    bottom: calc(50dvh + 62px);
+  }
+
+  .map-content:has(.data-sheet.sheet-expanded) .institution-filter-button,
+  .map-content:has(.data-sheet.sheet-expanded) .institution-filter-panel {
+    visibility: hidden;
+  }
+
   .sheet-grip {
     display: flex;
     min-width: 66px;

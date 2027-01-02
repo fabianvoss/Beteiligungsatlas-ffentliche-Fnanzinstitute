@@ -1,6 +1,7 @@
 import type { loadAtlas } from "./atlas.ts";
 import {
   relationshipSources,
+  reportedQuote,
   type SourceGroup,
   type Sourced,
 } from "./connection.ts";
@@ -23,14 +24,24 @@ type Fact = { label: string; value: string };
 function entries(atlas: Atlas, list: Entry[]): SheetEntry[] {
   return list
     .map((entry) => {
-      if (!("relationship" in entry.opens)) return entry;
+      if (!("relationship" in entry.opens)) {
+        const { attributed } = entry.opens.stake;
+        return attributed && !entry.figure.includes("zugerechneter")
+          ? {
+              ...entry,
+              figure: entry.figure + " einschließlich zugerechneter Anteile",
+            }
+          : entry;
+      }
       const row = atlas.relationship(entry.opens.relationship);
+      const reported = reportedQuote(atlas, row);
+      const figure =
+        row.associationShare && row.bp === null
+          ? associationFigure(row)
+          : entry.figure;
       return {
         ...entry,
-        figure:
-          row.associationShare && row.bp === null
-            ? associationFigure(row)
-            : entry.figure,
+        figure: reported ? `${figure} · ${reported}` : figure,
         ...(row.cents !== null && { amount: euro(row.cents) }),
         ...(row.capital && row.bp === null && entry.figure !== "offen"
           ? { notice: "Kapitalquote offen" }
@@ -149,24 +160,25 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     fact("Kapitalquoten", "Die veröffentlichten Quoten sind gerundet.");
   for (const row of p.capitalClasses ?? [])
     fact(row.name, euro(row.capital.value));
-  for (const group of p.structure.groups) {
-    fact(
-      group.short,
+  const groups = p.structure.groups.map((group) => ({
+    name: group.short,
+    members: group.members.map((row) => ({
+      id: row.source,
+      relationship: row.id,
+      figure: percent(row.bp),
+      amount: euro(row.cents),
+    })),
+    calculation:
       group.bp === null
-        ? "Berechnung offen"
+        ? "Berechnung offen: Betrag, Bezugsgröße oder Umfang der Quote nicht belegt."
         : euro(group.cents) +
-            " ÷ " +
-            euro(p.structure.base) +
-            " × 100 ≈ " +
-            percent(group.bp),
-    );
-    fact("Veröffentlichte Gruppenquote", percent(group.published.value));
-    if (group.contradicted)
-      fact(
-        "Quellenkonflikt",
-        "Die veröffentlichte Gruppenquote widerspricht den belegten Einzelanteilen.",
-      );
-  }
+          " ÷ " +
+          euro(p.structure.base) +
+          " × 100 ≈ " +
+          percent(group.bp),
+    published: percent(group.published.value),
+    contradicted: group.contradicted,
+  }));
 
   const fields: [string, Sourced | undefined][] = [
     ["Identität", { evidence: p.identity }],
@@ -211,6 +223,14 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
   if (!holdings.length && (sight === "direct" || owners.length))
     gaps.holdings = "Für diese Ansicht sind keine Beteiligungen erfasst.";
 
+  const sourceIds = new Set(
+    sources.flatMap(({ items }) => items.map(({ source }) => source)),
+  );
+  const ownsReportedQuote = owners.some(({ opens }) =>
+    "stake" in opens
+      ? opens.stake.attributed
+      : !!atlas.relationship(opens.relationship).combined,
+  );
   return {
     id,
     title: p.short,
@@ -220,7 +240,8 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     purpose,
     owners,
     ownerRing:
-      !net.calculated && (p.structure.overlapping || p.structure.conflicted)
+      ownsReportedQuote ||
+      (!net.calculated && (p.structure.overlapping || p.structure.conflicted))
         ? undefined
         : {
             rows: owners.map((owner) =>
@@ -241,10 +262,13 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     memberCount: direct.members.length,
     gaps,
     more,
+    groups,
     additional,
     sources,
     sourceCount: new Set(
-      sources.flatMap(({ items }) => items.map(({ source }) => source)),
+      atlas.sources
+        .filter(({ id }) => sourceIds.has(id))
+        .map(({ url }) => url.split("#", 1)[0]),
     ).size,
     asOf: atlas.asOf,
   };

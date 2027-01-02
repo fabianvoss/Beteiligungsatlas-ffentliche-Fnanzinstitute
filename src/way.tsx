@@ -59,7 +59,8 @@ export function WayResult({
       // A sheet above closes itself, and the search clears what was typed.
       if (
         e.key === "Escape" &&
-        !document.querySelector("dialog") &&
+        !e.defaultPrevented &&
+        !document.querySelector("dialog[open], .data-sheet") &&
         !(e.target as Element).closest(".search")
       )
         leave.current();

@@ -111,3 +111,25 @@ test("Das Blatt bewahrt die Netzeinträge und alten Belegfundstellen im ganzen B
     }
   }
 });
+
+test("Gemeldete Quoten bleiben beschriftet und ergeben keinen Eigentümerring", () => {
+  for (const [id, owner, marker] of [
+    ["lbbw", "svbw", /zugerechnet/i],
+    ["voeb-immobilienanalyse", "bayernlb", /mittelbar gemeldet/i],
+    ["deka-erwerbsgesellschaft", "svb", /treuhänderisch gemeldet/i],
+  ] as const) {
+    const view = sheet(atlas, id, "direct");
+    assert.match(view.owners.find(({ id }) => id === owner)!.figure, marker);
+    assert.equal(view.ownerRing, undefined);
+  }
+});
+
+test("Das Blatt zählt ein mehrfach zitiertes Dokument einmal", () => {
+  const view = sheet(atlas, "svsaar", "direct");
+  const sourceIds = new Set(
+    view.sources.flatMap(({ items }) => items.map(({ source }) => source)),
+  );
+  assert.ok(sourceIds.has("svsaar-bericht-2025"));
+  assert.ok(sourceIds.has("svsaar-mitglied-jahresbericht-2025"));
+  assert.equal(view.sourceCount, 23);
+});

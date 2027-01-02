@@ -204,3 +204,43 @@ test("Sonstige öffnet aus dem Ring die vollständige Textliste", async ({
   await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(list).toBeFocused();
 });
+
+test("Das Blatt unterscheidet Trägerschaft und bewahrt die Aufschlüsselung einer Gruppenquote", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 1264, height: 585 });
+  await page.goto(url);
+  await choose(page, "Sparkasse Ostprignitz-Ruppin");
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const ring = sheet.getByRole("group", { name: "Eigentümerring" });
+  await expect(ring).toContainText("Trägerschaft");
+  await expect(ring).not.toContainText("100 %");
+  await expect(
+    ring.getByRole("button", {
+      name: /Landkreis Ostprignitz-Ruppin.*Trägerschaft/,
+    }),
+  ).toBeVisible();
+
+  await choose(page, "NORD/LB");
+  await expect(
+    sheet.getByRole("heading", { name: "NORD/LB", exact: true }),
+  ).toBeVisible();
+  await sheet.getByText("Mehr", { exact: true }).click();
+  const group = sheet.getByRole("region", { name: "Niedersachsen gesamt" });
+  await expect(
+    group.getByRole("button", { name: /Beziehung zu HanBG · 48,99 %/ }),
+  ).toBeVisible();
+  await expect(
+    group.getByRole("button", {
+      name: /Beziehung zu Land Niedersachsen · 9,12 %/,
+    }),
+  ).toBeVisible();
+  await expect(group).toContainText("58,11 %");
+  await group.getByRole("button", { name: /Beziehung zu HanBG/ }).click();
+  const connection = page.getByRole("dialog", { name: "Detailansicht" });
+  await expect(
+    connection.getByRole("region", { name: "Verbindung" }),
+  ).toContainText("48,99 %");
+});
