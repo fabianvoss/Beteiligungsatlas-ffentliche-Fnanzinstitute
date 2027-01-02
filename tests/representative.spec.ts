@@ -347,8 +347,11 @@ const netCases = manifest.nets.some(
   ? manifest.nets
   : [...manifest.nets, historicalDirect];
 for (const n of netCases) {
-  test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
+  test(`Netz: ${n.view}/${n.focus}`, async ({ page, browserName }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
+    // Computed net proofs on WebKit can exceed 30s before reaching assertions.
+    if (browserName === "webkit" && n.view !== "direct")
+      test.setTimeout(60_000);
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
     // BSOE also needs the actual all-ID audit and a public header witness.
