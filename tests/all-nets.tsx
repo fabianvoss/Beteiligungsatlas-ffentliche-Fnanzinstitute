@@ -19,6 +19,7 @@ import {
 } from "../src/surroundings.ts";
 import { sightNets } from "../src/holdings.tsx";
 import { atlas } from "../src/model.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { Picture, type Scene } from "../src/picture.ts";
 import { hubDegree, fullSize, symbolSizes } from "../src/sizes.ts";
 import { loneNote } from "../src/frame.ts";
@@ -117,14 +118,21 @@ async function open({ width, height, count }: Survey) {
   await document.fonts.load("500 12px Plex");
   await document.fonts.load("400 11px Plex");
   const full = count ? grown(plain(atlas.graph), count) : atlas.graph;
+  const seat = count ? undefined : seatDirection;
   const recorded = recordedLines(full);
   const [below, above] = [0, 1].map(() => document.createElement("canvas"));
   let scene!: Scene;
-  const picture = new Picture(below, above, full, {
-    moving() {},
-    rest: (next) => (scene = next),
-    focused: (id) => zoomed(id),
-  });
+  const picture = new Picture(
+    below,
+    above,
+    full,
+    {
+      moving() {},
+      rest: (next) => (scene = next),
+      focused: (id) => zoomed(id),
+    },
+    seat,
+  );
   /** What the page does when zooming leaves the selection or finds it again. */
   let zoomed: (id?: string) => void = () => {};
   const sprites = await loadSprites();
@@ -3169,7 +3177,7 @@ async function open({ width, height, count }: Survey) {
           (_, index) => !qualified.some((o) => o.index === index),
         ),
         zoom: zoom / home.zoom,
-        ...measureClosest(full, width, height),
+        ...measureClosest(full, width, height, seat),
         graphCount: full.institutions.length,
       };
     },

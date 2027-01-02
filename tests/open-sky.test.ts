@@ -9,14 +9,17 @@ import { loneNote } from "../src/frame.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type OpenSky } from "../src/open-sky.ts";
 import { overlaps, square } from "../src/point.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { symbolFrom, symbolFull } from "../src/sizes.ts";
+import type { SeatDirection } from "../src/sky.ts";
 import { graph, stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
 
 const phone = { width: 393, height: 566, foot: 0, narrow: true };
 const laptop = { width: 1264, height: 418, foot: 0, narrow: false };
 
-const skiesOf = (net: Graph) => new Skies(net, letters(net).measure);
+const skiesOf = (net: Graph, seat?: SeatDirection) =>
+  new Skies(net, letters(net).measure, seat);
 
 /** From the whole sky to as close as one gets. */
 function* zooms({ closest }: OpenSky) {
@@ -34,15 +37,15 @@ const told = (sky: OpenSky) => {
 };
 
 const stress = stressGraph(atlas.graph, 2000);
-for (const [stock, net] of [
-  ["heute", atlas.graph],
-  [`${stress.institutions.length} Institutionen`, stress],
+for (const [stock, net, seat] of [
+  ["heute", atlas.graph, seatDirection],
+  [`${stress.institutions.length} Institutionen`, stress, undefined],
 ] as const)
   for (const [format, screen] of [
     ["Handy", phone],
     ["Rechner", laptop],
   ] as const) {
-    const skies = skiesOf(net);
+    const skies = skiesOf(net, seat);
     const sky = skies.for(screen);
 
     test(`Kein Zeichen ragt in ein anderes: ${stock}, ${format}`, () => {
@@ -88,13 +91,13 @@ for (const [stock, net] of [
   }
 
 test("Ein Himmel bleibt, wie er ist, auch wenn der Bildschirm ein anderer wird", () => {
-  const skies = skiesOf(atlas.graph);
+  const skies = skiesOf(atlas.graph, seatDirection);
   const lower = { ...phone, height: 500 };
   const first = skies.for(phone);
   const before = structuredClone(told(first));
   for (const screen of [lower, laptop, { ...phone, narrow: false }]) {
     // Whatever was asked before, it is the same as if nothing had been.
-    const fresh = skiesOf(atlas.graph).for(screen);
+    const fresh = skiesOf(atlas.graph, seatDirection).for(screen);
     assert.deepEqual(told(skies.for(screen)), told(fresh));
     assert.deepEqual(told(first), before);
   }
@@ -102,7 +105,7 @@ test("Ein Himmel bleibt, wie er ist, auch wenn der Bildschirm ein anderer wird",
 });
 
 test("Von Nahem ist der Himmel gleich, wie groß er auch im Ganzen ist", () => {
-  const skies = skiesOf(atlas.graph);
+  const skies = skiesOf(atlas.graph, seatDirection);
   const all = skies.for(phone),
     lower = skies.for({ ...phone, height: 400, foot: 96 });
   assert.ok(lower.fit < all.fit);
@@ -121,7 +124,7 @@ test("Ist die Schrift da, wird neu gemessen, vorher nicht", () => {
     },
     row: measure.row,
   };
-  const skies = new Skies(atlas.graph, counted);
+  const skies = new Skies(atlas.graph, counted, seatDirection);
   const before = skies.for(phone);
   const measured = blocks;
   assert.ok(measured > 0);
@@ -136,7 +139,7 @@ test("Ist die Schrift da, wird neu gemessen, vorher nicht", () => {
   assert.ok(blocks > measured);
   assert.deepEqual(
     told(after),
-    told(new Skies(atlas.graph, measure).for(phone)),
+    told(new Skies(atlas.graph, measure, seatDirection).for(phone)),
   );
 });
 

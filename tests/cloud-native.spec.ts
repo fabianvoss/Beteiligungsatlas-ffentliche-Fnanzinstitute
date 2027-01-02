@@ -80,6 +80,108 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   expect(halfway.target.name).toBeUndefined();
 });
 
+test("Beim Herauszoomen behalten auch unbeschriftete Wolkenzeichen ihren Platz", async ({
+  page,
+}, info) => {
+  const desktop = info.project.name === "Desktop";
+  if (!desktop) test.setTimeout(60_000);
+  await openMap(page, desktop);
+  await choose(page, "VBG");
+  const id = desktop
+    ? "sparkasse-aschaffenburg-miltenberg"
+    : "sparkasse-eschenbach-neustadt-vohenstrauss";
+  const snapshot = () => page.evaluate(() => window.cloudSnapshot());
+  const sample = async () => {
+    const { camera, focus, points } = await snapshot();
+    return {
+      k: camera.k,
+      focus,
+      target: points.find((point) => point.id === id),
+    };
+  };
+  const paintedTarget = ({
+    focus,
+    target,
+  }: Awaited<ReturnType<typeof sample>>) => {
+    expect(focus).toBe("vbg");
+    expect(target?.painted).toBe(true);
+    expect(target?.exact).toEqual({ institution: id });
+    expect(target?.hit).toEqual({ institution: id });
+    return target!;
+  };
+  const before = await sample();
+  const opening = paintedTarget(before);
+  expect(opening.diameter).toBeCloseTo(desktop ? 34 : 28);
+  expect(opening.name).toBeDefined();
+  const net = (await page.locator(".viewport").boundingBox())!;
+  const center = { x: net.x + net.width / 2, y: net.y + net.height / 2 };
+  const samples = [before];
+  const move = async (factor: number) => {
+    await zoom(page, "out", center, factor);
+    await settled(page);
+    const current = await sample();
+    const previous = samples.at(-1)!;
+    samples.push(current);
+    expect(current.k).toBeLessThan(previous.k);
+    return paintedTarget(current);
+  };
+  try {
+    const first = await move(0.98);
+    expect(first.diameter).toBeCloseTo(opening.diameter);
+    await move(0.93);
+    await move(0.88);
+    const further = await move(0.8);
+    const unlabelled = desktop ? further : first;
+    expect(unlabelled.name).toBeUndefined();
+    expect(unlabelled.symbol).toBe(true);
+    if (desktop) {
+      const shrunk = await move(0.8);
+      expect(shrunk.symbol).toBe(true);
+      expect(shrunk.diameter).toBeGreaterThan(0);
+      expect(shrunk.diameter).toBeLessThan(opening.diameter);
+    } else {
+      // One full pinch already reaches the star. Sample its preceding symbols.
+      const count = 8;
+      const factor = Math.pow(0.8, 1 / count);
+      let previous = further;
+      let shrinking = false;
+      let star = false;
+      for (let step = 0; step < count; step++) {
+        const current = await move(factor);
+        if (!current.symbol) {
+          expect(current.diameter).toBe(0);
+          star = true;
+          break;
+        }
+        expect(current.diameter).toBeGreaterThan(0);
+        shrinking ||=
+          previous.symbol &&
+          previous.diameter < opening.diameter &&
+          current.diameter < previous.diameter;
+        previous = current;
+      }
+      expect(
+        shrinking,
+        "Consecutive smaller painted symbols before the star",
+      ).toBe(true);
+      expect(star, "The same institution later paints as a hittable star").toBe(
+        true,
+      );
+    }
+  } finally {
+    await info.attach("cloud-zoom-symbols", {
+      body: JSON.stringify({ id, samples }),
+      contentType: "application/json",
+    });
+  }
+
+  for (let notch = 0; notch < 5; notch++) await zoom(page, "out", center);
+  await settled(page);
+  await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
+    0,
+  );
+});
+
 test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar", async ({
   page,
 }, info) => {

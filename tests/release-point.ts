@@ -1,4 +1,4 @@
-import type { Point } from "../src/point.ts";
+import { gap, type Point } from "../src/point.ts";
 
 export type ReleasePoint = {
   id: string;
@@ -16,7 +16,20 @@ export type ReleasePoint = {
   name?: string;
 };
 
-/** A missing DOM button may result from the remembered point being off screen. */
+/** Integer input coordinates no farther than the diagonal of one CSS pixel. */
+export function releaseGrid(at: Point) {
+  const radius = Math.SQRT2;
+  const points: { at: Point; distance: number }[] = [];
+  for (let x = Math.ceil(at.x - radius); x <= at.x + radius; x++) {
+    for (let y = Math.ceil(at.y - radius); y <= at.y + radius; y++) {
+      const distance = gap(at, { x, y });
+      if (distance <= radius) points.push({ at: { x, y }, distance });
+    }
+  }
+  return points.sort((a, b) => a.distance - b.distance);
+}
+
+/** A visible star can need another nearby input point when rounding misses it. */
 export function releasePointState(
   point: ReleasePoint | undefined,
   id: string,
@@ -42,10 +55,9 @@ export function releasePointState(
   if (x < 0 || x >= width || y < 0 || y >= height - foot) return "outside";
   if (
     point.exact === id &&
-    point.rounded === id &&
     point.tiles.some((t) => t.kind === point.kind && (t.diameter ?? 0) > 0)
   )
-    return "ready";
+    return point.rounded === id ? "ready" : "visible";
   return "invalid";
 }
 
@@ -69,8 +81,9 @@ export function releaseOpeningStar(
   id: string,
   name: string,
 ) {
+  const state = releasePointState(point, id);
   return (
-    releasePointState(point, id) === "ready" &&
+    (state === "ready" || state === "visible") &&
     (point?.name === name ||
       (point?.name === undefined &&
         point?.tiles.some(

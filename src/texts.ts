@@ -125,7 +125,7 @@ export type Ground = Readonly<{
     way: boolean;
     /** A cloud keeps the cores of its own stars free of background figures. */
     cloud?: boolean;
-    /** The scale relative to the cloud opening, while zoomed into it. */
+    /** The scale relative to the cloud opening while its signs grow or shrink. */
     cloudZoom?: number;
     /** Other lines tell their figures as well. */
     figures: boolean;
@@ -899,7 +899,11 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       if (want.role === "chosen" || want.cloudOpening === "name")
         labelOwn(want);
     const usual = symbolSizes(narrow).small;
-    const stars = own.filter((want) => want.cloudOpening === "star");
+    const stars = own.filter((want) =>
+      cloudZoom < 1
+        ? want.cloudOpening && want.size && !symbols.has(want)
+        : want.cloudOpening === "star",
+    );
     const nearby = (want: Want) =>
       [...all.near([square(want, 48)])].filter(
         (other) => other !== want && isOwn(other),
@@ -907,7 +911,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     const proposed = (want: Want) =>
       cloudSymbolSize(
         want,
-        usual,
+        cloudZoom < 1 ? want.size : usual,
         cloudZoom,
         nearby(want).map((other) => ({
           x: other.x,

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atlas } from "../src/model.ts";
 import { Skies, type OpenSky } from "../src/open-sky.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { letters } from "./letters.ts";
 
 const screens = [553, 533, 513, 493].map((height) => ({
@@ -23,7 +24,7 @@ const snapshots = (sky: OpenSky) => ({
 
 test("Drei genaue Bildschirmgrößen bleiben bekannt, ohne ihr Bild zu ändern", () => {
   const { measure } = letters(atlas.graph);
-  const skies = new Skies(atlas.graph, measure);
+  const skies = new Skies(atlas.graph, measure, seatDirection);
   const first = skies.for(screens[0]),
     pictured = structuredClone(snapshots(first));
   const second = skies.for(screens[1]),
@@ -34,7 +35,7 @@ test("Drei genaue Bildschirmgrößen bleiben bekannt, ohne ihr Bild zu ändern",
   assert.deepEqual(snapshots(first), pictured);
   assert.deepEqual(
     snapshots(skies.for(screens[1])),
-    snapshots(new Skies(atlas.graph, measure).for(screens[1])),
+    snapshots(new Skies(atlas.graph, measure, seatDirection).for(screens[1])),
   );
   assert.equal(skies.for(screens[2]), third);
   // Refresh two entries, then the fourth must evict the least recent fit.
@@ -44,7 +45,7 @@ test("Drei genaue Bildschirmgrößen bleiben bekannt, ohne ihr Bild zu ändern",
 
 test("Neue Schrift, Ausrichtung oder Symbolgröße räumt den Höhencache", () => {
   const { font, measure } = letters(atlas.graph);
-  const skies = new Skies(atlas.graph, measure);
+  const skies = new Skies(atlas.graph, measure, seatDirection);
   const first = skies.for(screens[0]);
   const second = skies.for(screens[1]);
   font.letter = 8;

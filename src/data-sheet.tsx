@@ -1,5 +1,13 @@
 import { ArrowLeft, ChevronRight, MapPin, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
+import { flushSync } from "react-dom";
 import {
   EvidenceConflict,
   EvidenceLink,
@@ -88,12 +96,32 @@ function ListRows({
 function Grip({
   expanded,
   setExpanded,
+  panel,
 }: {
   expanded: boolean;
   setExpanded: (next: boolean) => void;
+  panel: RefObject<HTMLElement | null>;
 }) {
-  const start = useRef<number | null>(null);
+  const drag = useRef<{
+    pointer: number;
+    y: number;
+    height: number;
+    container: HTMLElement;
+  }>(null);
   const dragged = useRef(false);
+
+  function stopDrag() {
+    const active = drag.current;
+    if (!active) return;
+    drag.current = null;
+    active.container.removeAttribute("data-sheet-dragging");
+    // Let WebKit apply the transition while the last drag height still holds.
+    panel.current?.getBoundingClientRect();
+    active.container.style.removeProperty("--sheet-drag-height");
+  }
+
+  useLayoutEffect(() => stopDrag, []);
+
   return (
     <button
       className="sheet-grip"
@@ -101,28 +129,55 @@ function Grip({
       aria-expanded={expanded}
       aria-controls="sheet-content"
       onPointerDown={(event) => {
-        if (event.button !== 0) return;
-        start.current = event.clientY;
+        const sheet = panel.current;
+        const container = sheet?.parentElement;
+        if (event.button !== 0 || drag.current || !sheet || !container) return;
+        // A new drag takes over at the current height, even during a snap.
+        const height = sheet.getBoundingClientRect().height;
+        drag.current = {
+          pointer: event.pointerId,
+          y: event.clientY,
+          height,
+          container,
+        };
         dragged.current = false;
         event.currentTarget.setPointerCapture(event.pointerId);
+        container.setAttribute("data-sheet-dragging", "");
+        container.style.setProperty("--sheet-drag-height", `${height}px`);
       }}
-      onPointerCancel={() => {
-        start.current = null;
-        dragged.current = false;
+      onPointerMove={(event) => {
+        const active = drag.current;
+        if (!active || active.pointer !== event.pointerId) return;
+        const distance = event.clientY - active.y;
+        if (Math.abs(distance) >= 18) dragged.current = true;
+        active.container.style.setProperty(
+          "--sheet-drag-height",
+          `${active.height - distance}px`,
+        );
+      }}
+      onPointerCancel={(event) => {
+        if (drag.current?.pointer === event.pointerId) stopDrag();
+      }}
+      onLostPointerCapture={(event) => {
+        if (drag.current?.pointer === event.pointerId) stopDrag();
       }}
       onPointerUp={(event) => {
-        if (start.current === null) return;
-        const distance = event.clientY - start.current;
-        start.current = null;
-        if (Math.abs(distance) < 18) return;
-        dragged.current = true;
-        setExpanded(distance < 0);
+        const active = drag.current;
+        if (!active || active.pointer !== event.pointerId) return;
+        const distance = event.clientY - active.y;
+        if (Math.abs(distance) >= 18) {
+          dragged.current = true;
+          // Commit the new target while the sheet still holds the drag height.
+          flushSync(() => setExpanded(distance < 0));
+        }
+        stopDrag();
       }}
       onClick={(event) => {
         if (dragged.current && event.detail > 0) {
           dragged.current = false;
           return;
         }
+        stopDrag();
         setExpanded(!expanded);
       }}
     >
@@ -148,6 +203,7 @@ export function DataSheet({
   const { Icon, color } = categories[view.kind];
   const [expanded, setExpanded] = useState(false);
   const [page, setPage] = useState<Page>();
+  const panel = useRef<HTMLElement>(null);
   const contents = useRef<HTMLDivElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const previous = useRef<{ button: HTMLElement | null; scroll: number }>(null);
@@ -200,12 +256,13 @@ export function DataSheet({
 
   return (
     <aside
+      ref={panel}
       role="dialog"
       aria-label="Datenblatt"
       className={"data-sheet" + (expanded ? " sheet-expanded" : "")}
     >
       <div className="sheet-top">
-        <Grip expanded={expanded} setExpanded={setExpanded} />
+        <Grip expanded={expanded} setExpanded={setExpanded} panel={panel} />
         {returnToDetails && !page && (
           <button className="sheet-return" onClick={returnToDetails}>
             <ArrowLeft size={16} /> Zurück

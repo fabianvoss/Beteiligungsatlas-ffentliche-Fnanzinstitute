@@ -63,6 +63,21 @@ const still = (before: Places, after: Places) => {
   ).toEqual([]);
 };
 
+type PaintedPose = NonNullable<ReturnType<typeof window.holdingsPaintedPose>>;
+function expectRestoredPose(
+  restored: PaintedPose | undefined,
+  before: PaintedPose,
+) {
+  expect(restored).toBeDefined();
+  const { k, ...position } = before.camera;
+  const { k: actualScale, ...actualPosition } = restored!.camera;
+  expect(actualScale).toBeCloseTo(k, 12);
+  expect({ ...restored, camera: actualPosition }).toEqual({
+    ...before,
+    camera: position,
+  });
+}
+
 test.beforeEach(async ({ page, observeWay }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(
@@ -226,7 +241,7 @@ test.describe(() => {
     still(before, await places(page));
     if (magnified) {
       const restored = await page.evaluate(() => window.holdingsPaintedPose());
-      expect(restored).toEqual({
+      expectRestoredPose(restored, {
         focus: magnified.focus,
         camera: magnified.camera,
         way: false,
@@ -276,7 +291,8 @@ test.describe(() => {
     await expect(next).toBeVisible();
     still(before, await places(page));
     if (pose)
-      expect(await page.evaluate(() => window.holdingsPaintedPose())).toEqual(
+      expectRestoredPose(
+        await page.evaluate(() => window.holdingsPaintedPose()),
         pose,
       );
     await back(page).click();

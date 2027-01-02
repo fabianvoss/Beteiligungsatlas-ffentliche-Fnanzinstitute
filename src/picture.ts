@@ -54,7 +54,8 @@ import { lanesOf, rowsOf, wording, type Line } from "./lines.ts";
 import { hyphenated } from "./model.ts";
 import { Nets, type Selection } from "./selection.ts";
 import type { Sprites } from "./sprites.tsx";
-import { symbolSizes } from "./sizes.ts";
+import type { SeatDirection } from "./sky.ts";
+import { symbolFrom, symbolSizes } from "./sizes.ts";
 import {
   completeCloudFrame,
   hintAt,
@@ -176,6 +177,7 @@ export class Picture {
     /** All institutions with all their relationships. The sky never changes. */
     graph: Graph,
     report: Report,
+    seat?: SeatDirection,
   ) {
     this.report = report;
     this.painter = new Painter(
@@ -185,7 +187,7 @@ export class Picture {
     this.byId = new Map(graph.institutions.map((n) => [n.id, n]));
     this.ids = [...this.byId.keys()].sort();
     this.text = new Lettering((id) => hyphenated(this.byId.get(id)!.short));
-    this.skies = new Skies(graph, this.text);
+    this.skies = new Skies(graph, this.text, seat);
     this.nets = new Nets(graph, this.text);
     // WebKit neither loads a font for a canvas nor reports one that is there.
     for (const font of [nameFont, figureFont])
@@ -820,8 +822,14 @@ export class Picture {
     items.sort((a, b) => b.rank - a.rank);
 
     const cloudPart = morph * (glide?.part ?? 1);
+    // On the way out, keep measuring the room until the cloud has folded
+    // into the sky. The opening scale alone doesn't close every symbol.
+    const closingCloud =
+      active?.clouds?.clouds.length && z < 1 - 1e-6 && !glide;
     const cloudZoom =
-      active?.clouds && cloudPart >= 0.99 && z > 1 + 1e-6 ? z : undefined;
+      closingCloud || (active?.clouds && cloudPart >= 0.99 && z > 1 + 1e-6)
+        ? z
+        : undefined;
     const lanes = cloudLanes(active, this.lanes, cloudPart);
     const open = this.openLines(
       active,
@@ -834,7 +842,16 @@ export class Picture {
     );
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
-      ? this.netWants(active, items, camera, standings, shares, hub, cloudZoom)
+      ? this.netWants(
+          active,
+          items,
+          camera,
+          standings,
+          shares,
+          hub,
+          cloudZoom,
+          grown,
+        )
       : this.skyWants(items, camera, grown);
     const ground: Ground = {
       screen: this.screen,
@@ -878,9 +895,16 @@ export class Picture {
     for (const [i, item] of items.entries()) {
       const { id } = item;
       const { size } = grown.get(id)!;
-      if (cloudZoom && wants[i].cloudOpening === "star") {
+      const want = wants[i];
+      if (
+        cloudZoom &&
+        want.cloudOpening &&
+        (closingCloud || want.cloudOpening === "star")
+      ) {
         item.growing = true;
-        item.size = placed.shrunk.get(id)?.[0] ?? 0;
+        item.size =
+          placed.shrunk.get(id)?.[0] ??
+          (placed.symbols.has(id) ? want.size : 0);
         continue;
       }
       if (!active) item.size = placed.shrunk.get(id)?.[0] ?? size;
@@ -996,6 +1020,7 @@ export class Picture {
     shares: ReadonlyMap<string, Line>,
     hub: Item | undefined,
     cloudZoom: number | undefined,
+    grown: ReadonlyMap<string, Grown>,
   ): Want[] {
     const { sky, narrow } = this;
     const { small, large } = symbolSizes(narrow);
@@ -1025,6 +1050,11 @@ export class Picture {
       const signReady =
         !opening ||
         (cloudZoom ? cloudOpening !== "star" : z + 1e-6 >= opening.sign);
+      const openSize = signReady ? (role === "chosen" ? large : small) : 0;
+      const size =
+        opening && cloudZoom !== undefined && cloudZoom < 1
+          ? mix(grown.get(id)!.size, openSize, morph)
+          : openSize;
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
         morph === 1 &&
@@ -1042,12 +1072,7 @@ export class Picture {
         role,
         cloudOpening,
         cloudLeader: opening?.leader,
-        size:
-          alpha <= 0.2 || (stars && !own) || !signReady
-            ? 0
-            : role === "chosen"
-              ? large
-              : small,
+        size: alpha <= 0.2 || (stars && !own) || size <= symbolFrom ? 0 : size,
         // Around a selection, only what one looks at is told.
         name:
           (nameReady ||

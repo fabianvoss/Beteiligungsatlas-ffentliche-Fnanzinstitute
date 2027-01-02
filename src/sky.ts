@@ -1,6 +1,6 @@
 // The sky of all institutions. No shape is given: where each one stands follows
-// from the connections, and the Land of its seat gently pulls it its way. Without
-// a seat it goes the way of those it is connected with.
+// from the connections, with a gentle pull toward its seat. Without a seat it
+// goes the way of those it is connected with.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
 import type { Point, Rect } from "./point.ts";
@@ -48,8 +48,13 @@ export function direction(lands: string[]): Point | undefined {
   if (!known.length) return;
   const mean = (i: 0 | 1) =>
     known.reduce((sum, at) => sum + at[i], 0) / known.length;
+  return projectDirection(mean(0), mean(1));
+}
+
+/** Projects the geographic direction from the middle of the country. */
+export function projectDirection(longitude: number, latitude: number): Point {
   // A degree of longitude is shorter here than one of latitude.
-  return { x: (mean(0) - 10.2) * 0.63, y: 51.3 - mean(1) };
+  return { x: (longitude - 10.2) * 0.63, y: 51.3 - latitude };
 }
 
 /** Who is connected with whom, in both directions and in a fixed order. */
@@ -315,8 +320,11 @@ function mist(positions: Map<string, Point>, radius: number): Cloud[] {
   return clouds;
 }
 
+/** The stable direction of an institution's seat, if one is known. */
+export type SeatDirection = (id: string) => Point | undefined;
+
 /** The mean direction of those whose seat is known. */
-function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
+function meanSeat(ids: Set<string>, seat: SeatDirection) {
   const known = [...ids].flatMap((id) => seat(id) ?? []);
   if (!known.length) return;
   const mean = (axis: "x" | "y") =>
@@ -325,11 +333,7 @@ function meanSeat(ids: Set<string>, seat: (id: string) => Point | undefined) {
 }
 
 /** `seat` gives the direction in which an institution has its seat. */
-export function sky(
-  graph: Graph,
-  aspect: number,
-  seat: (id: string) => Point | undefined,
-): Sky {
+export function sky(graph: Graph, aspect: number, seat: SeatDirection): Sky {
   const neighbors = neighborsOf(graph);
   const all = systems(graph, neighbors, aspect);
   // Who has no connection at all drifts at the edge.

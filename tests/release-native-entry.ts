@@ -1,7 +1,7 @@
 // A real painted star need not have an accessible button at this zoom.
 import { Picture } from "../src/picture.ts";
 import { lineHeight } from "../src/lettering.ts";
-import type { ReleasePoint } from "./release-point.ts";
+import { releaseGrid, type ReleasePoint } from "./release-point.ts";
 import { Painter } from "../src/paint.ts";
 import { hintHeight, loneNote, type Frame } from "../src/frame.ts";
 import { spots } from "../src/closeup.ts";
@@ -143,6 +143,8 @@ function observeReleasedName(
 let nameEvidence: (id: string) => ReturnType<typeof observeReleasedName> = () =>
   undefined;
 let pointEvidence: (id: string) => ReleasePoint | undefined = () => undefined;
+type ReleaseGridHit = ReturnType<typeof releaseGrid>[number] & { hit?: string };
+let gridEvidence: (id: string) => ReleaseGridHit[] = () => [];
 const original = Painter.prototype.paint;
 Painter.prototype.paint = function (frame, step) {
   const { below, above, sprites } = this as unknown as {
@@ -162,6 +164,12 @@ Painter.prototype.paint = function (frame, step) {
   const { width, height, foot } = frame.screen;
   const box = above.canvas.getBoundingClientRect();
   const scale = box.width / width;
+  const identity = (p: { x: number; y: number }) => {
+    const hit = picture?.hit(p);
+    return hit && "institution" in hit ? hit.institution : undefined;
+  };
+  const screenIdentity = ({ x, y }: { x: number; y: number }) =>
+    identity({ x: (x - box.x) / scale, y: (y - box.y) / scale });
   pointEvidence = (id) => {
     const item = frame.items.find((i) => i.id === id);
     // The production frame positions include even items culled outside the canvas.
@@ -170,14 +178,10 @@ Painter.prototype.paint = function (frame, step) {
     if (!position || !picture) return;
     const { x, y } = position;
     const at = { x: box.x + x * scale, y: box.y + y * scale };
-    const identity = (p: { x: number; y: number }) => {
-      const hit = picture!.hit(p);
-      return hit && "institution" in hit ? hit.institution : undefined;
-    };
     const exact = identity({ x, y });
-    const rounded = identity({
-      x: (Math.round(at.x) - box.x) / scale,
-      y: (Math.round(at.y) - box.y) / scale,
+    const rounded = screenIdentity({
+      x: Math.round(at.x),
+      y: Math.round(at.y),
     });
     const label = item && frame.labels.get(item);
     const anchor =
@@ -220,6 +224,15 @@ Painter.prototype.paint = function (frame, step) {
       name,
     };
   };
+  gridEvidence = (id) => {
+    const point = pointEvidence(id);
+    return point
+      ? releaseGrid(point.at).map((candidate) => ({
+          ...candidate,
+          hit: screenIdentity(candidate.at),
+        }))
+      : [];
+  };
   last = {
     k: frame.camera.k,
     relative: frame.camera.k / frame.sky.fit,
@@ -249,6 +262,7 @@ declare global {
     releaseZoom(): NativeReleaseZoom;
     releaseWay(): ReturnType<typeof observeRoute>;
     releasePoint(id: string): ReleasePoint | undefined;
+    releaseGridHits(id: string): ReleaseGridHit[];
     releaseName(id: string): ReturnType<typeof observeReleasedName>;
     galaxyPoint(id: string): GalaxyPoint | undefined;
     galaxyBinding(): ReturnType<typeof galaxyBinding>;
@@ -261,6 +275,7 @@ window.releaseZoom = () => {
 };
 
 window.releasePoint = (id) => pointEvidence(id);
+window.releaseGridHits = (id) => gridEvidence(id);
 
 window.releaseName = (id) => nameEvidence(id);
 

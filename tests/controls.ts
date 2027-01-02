@@ -10,7 +10,7 @@ export const hasTouch = (page: Page) =>
       navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches,
   );
 
-type Touch = "touchStart" | "touchMove" | "touchEnd";
+type Touch = "touchStart" | "touchMove" | "touchEnd" | "touchCancel";
 
 /**
  * Fingers on a horizontal line through the net. Chromium takes real touches.
@@ -26,7 +26,7 @@ export async function fingers(page: Page, net: Locator, y: number) {
     );
 }
 
-async function pointers(page: Page, net: Locator) {
+export async function pointers(page: Page, net: Locator) {
   if (page.context().browser()!.browserType().name() === "chromium") {
     const session = await page.context().newCDPSession(page);
     return async (type: Touch, points: Point[]) => {
@@ -45,6 +45,7 @@ async function pointers(page: Page, net: Locator) {
         touchStart: ["pointerdown", points],
         touchMove: ["pointermove", points],
         touchEnd: ["pointerup", down],
+        touchCancel: ["pointercancel", down],
       } as const
     )[type];
     down = [...at];

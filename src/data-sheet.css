@@ -190,42 +190,53 @@
 }
 
 @media (max-width: 760px) {
+  .map-content:has(.data-sheet) {
+    --sheet-half: 50dvh;
+    --sheet-full: max(var(--sheet-half), calc(100dvh - 118px));
+    --sheet-target-height: var(--sheet-half);
+    --sheet-height: clamp(
+      var(--sheet-half),
+      var(--sheet-drag-height, var(--sheet-target-height)),
+      var(--sheet-full)
+    );
+  }
+
+  .map-content:has(.sheet-expanded) {
+    --sheet-target-height: var(--sheet-full);
+  }
+
   .data-sheet {
     position: fixed;
     inset: auto 0 0;
     width: auto;
-    height: 50dvh;
+    height: var(--sheet-height);
     border: 1px solid var(--line);
     border-radius: 16px 16px 0 0;
   }
 
-  .data-sheet.sheet-expanded {
-    height: max(50dvh, calc(100dvh - 118px));
-  }
-
-  /* Keep the map's controls above the edge of the half-open sheet. */
+  /* Keep the map's controls above the edge of the sheet while it is half open or grows from there. */
   .map-content:has(.data-sheet:not(.sheet-expanded))
     .institution-filter-button {
     position: fixed;
-    bottom: calc(50dvh + 8px);
+    bottom: calc(var(--sheet-height) + 8px);
   }
 
   .map-content:has(.data-sheet:not(.sheet-expanded)) .institution-filter-panel {
     position: fixed;
-    bottom: 50dvh;
-    max-height: calc(50dvh - 100px);
+    bottom: var(--sheet-height);
+    max-height: max(0px, calc(100dvh - var(--sheet-height) - 100px));
   }
 
   .map-content:has(.data-sheet:not(.sheet-expanded)) .way {
     position: fixed;
-    bottom: calc(50dvh + 8px);
+    bottom: calc(var(--sheet-height) + 8px);
   }
 
   .map-content:has(.data-sheet:not(.sheet-expanded)):has(
       .institution-filter-button[data-active="true"]:not([hidden])
     )
     .way {
-    bottom: calc(50dvh + 62px);
+    bottom: calc(var(--sheet-height) + 62px);
   }
 
   .map-content:has(.data-sheet.sheet-expanded) .institution-filter-button,
@@ -249,6 +260,17 @@
     border-radius: 6px;
     background: #a0afc3;
     pointer-events: none;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .map-content:not([data-sheet-dragging]) .data-sheet {
+    transition: height 0.24s ease-out;
+  }
+
+  .map-content:not([data-sheet-dragging]):has(.data-sheet:not(.sheet-expanded))
+    :is(.institution-filter-button, .institution-filter-panel, .way) {
+    transition: bottom 0.24s ease-out;
   }
 }
 

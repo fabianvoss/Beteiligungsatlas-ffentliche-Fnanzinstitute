@@ -416,7 +416,7 @@ function allWays() {
   return ways;
 }
 
-const wayShardCount = 8;
+const wayShardCount = 10;
 const wayShardOf = (index: number) => index % wayShardCount;
 const wayShardSize = (count: number, shard: number) =>
   Math.floor((count + wayShardCount - 1 - shard) / wayShardCount);
@@ -439,24 +439,24 @@ function parseWayShard(value: string | undefined, diagnostic: boolean) {
   return shard;
 }
 
-test("Acht Weg-Prüfabschnitte teilen alle eindeutigen Wege lückenlos auf", () => {
+test("Zehn Weg-Prüfabschnitte teilen alle eindeutigen Wege lückenlos auf", () => {
   assert.equal(parseWayShard(undefined, false), undefined);
   assert.equal(parseWayShard(undefined, true), undefined);
-  for (let shard = 0; shard < wayShardCount; shard++) {
+  for (let shard = 0; shard <= 9; shard++) {
     assert.equal(parseWayShard(String(shard), false), shard);
     assert.throws(
       () => parseWayShard(String(shard), true),
       /ohne Prüfabschnitt/,
     );
   }
-  for (const invalid of ["8", "-1", "1.5", "01", " 1", "", "NaN", "Infinity"])
+  for (const invalid of ["10", "-1", "1.5", "01", " 1", "", "NaN", "Infinity"])
     assert.throws(
       () => parseWayShard(invalid, false),
       /Ungültiger Weg-Prüfabschnitt/,
     );
   // Current full stock (29,302 unique routes), plus empty/uneven small sets:
   // enumerate all positions independently and compare the closed count formula.
-  for (const count of [0, 1, 7, 8, 9, 29_302]) {
+  for (const count of [0, 1, 9, 10, 11, 29_302]) {
     const actual = Array.from({ length: wayShardCount }, () => 0);
     for (let index = 0; index < count; index++) actual[wayShardOf(index)]++;
     assert.deepEqual(
@@ -470,7 +470,7 @@ test("Acht Weg-Prüfabschnitte teilen alle eindeutigen Wege lückenlos auf", () 
     if (count === 29_302)
       assert.deepEqual(
         actual,
-        [3663, 3663, 3663, 3663, 3663, 3663, 3662, 3662],
+        [2931, 2931, 2930, 2930, 2930, 2930, 2930, 2930, 2930, 2930],
       );
   }
 });

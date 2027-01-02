@@ -9,7 +9,9 @@ import { pathToFileURL } from "node:url";
 import { spots } from "../src/closeup.ts";
 import { atlas } from "../src/model.ts";
 import { Skies } from "../src/open-sky.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { hubDegree, symbolFull } from "../src/sizes.ts";
+import type { SeatDirection } from "../src/sky.ts";
 import { placeTexts, type Memory, type Want } from "../src/texts.ts";
 import { stressGraph } from "./graphs.ts";
 import { letters } from "./letters.ts";
@@ -30,9 +32,9 @@ const known = [
 
 const stress = stressGraph(atlas.graph, 2000);
 const stocks = [
-  ["heute", atlas.graph],
+  ["heute", atlas.graph, seatDirection],
   [`${stress.institutions.length} Institutionen`, stress],
-] as [string, typeof atlas.graph][];
+] as [string, typeof atlas.graph, SeatDirection?][];
 const other = process.env.BESTAND;
 if (other) {
   const model = pathToFileURL(resolve(other, "src/model.ts")).href;
@@ -42,10 +44,10 @@ if (other) {
   ]);
 }
 
-for (const [stock, net] of stocks)
+for (const [stock, net, seat] of stocks)
   for (const [format, screen] of Object.entries(formats)) {
     const { measure } = letters(net);
-    const sky = new Skies(net, measure).for(screen);
+    const sky = new Skies(net, measure, seat).for(screen);
 
     /** All who are in the picture around one place, the important first. */
     const wantsAt = (zoom: number, mid: { x: number; y: number }) => {

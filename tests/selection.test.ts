@@ -8,6 +8,7 @@ import { rowsOf, touches, type Line } from "../src/lines.ts";
 import { atlas } from "../src/model.ts";
 import { Skies, type Screen } from "../src/open-sky.ts";
 import { gap, overlaps, type Point, type Rect } from "../src/point.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { Nets, type Chosen, type Selection } from "../src/selection.ts";
 import { roomUnder } from "../src/sizes.ts";
 import { recordedLines, stepLines } from "../src/surroundings.ts";
@@ -22,7 +23,7 @@ const recorded = recordedLines(atlas.graph);
 /** Nets as the map asks for them: each with the sky on its screen. */
 function netsOf(graph: Graph = atlas.graph, lines = recorded) {
   const { font, measure } = letters(graph);
-  const skies = new Skies(graph, measure);
+  const skies = new Skies(graph, measure, seatDirection);
   const nets = new Nets(graph, measure);
   const chosen = (id: string, more: Partial<Chosen> = {}): Chosen => ({
     id,

@@ -4,7 +4,8 @@ import { isolatedSkyComparison, qualifiedSkyHub } from "./sky-hub-proof.ts";
 import { fingers, phone, settled, wholeNet, zoom } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import { atlas } from "../src/model.ts";
-import { direction, separate, sky } from "../src/sky.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
+import { separate, sky } from "../src/sky.ts";
 import { gap } from "../src/point.ts";
 
 import { renderHistoricalAtlas } from "./render.ts";
@@ -293,6 +294,8 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
 }, info) => {
+  // The pixel check can build and open a second page with the map.
+  test.setTimeout(75_000);
   await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
@@ -307,9 +310,9 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   await expect(graph.locator(".point")).toHaveCount(0);
   await page.getByRole("searchbox").press("Enter");
   await expect(institutions).toHaveCount(9);
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  const atlasUrl =
+    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
+  await page.goto(atlasUrl);
   await expect(page).toHaveTitle(
     "Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen",
   );
@@ -321,16 +324,21 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   );
   expect(hubs.length).toBeGreaterThan(4);
   // The number of names depends on the usable area, not on a fixed dataset.
-  const screen = await graph.evaluate((el) => ({
-    width: el.clientWidth,
-    height: el.clientHeight,
-  }));
-  const scale = Math.min(
-    2,
-    Math.max(1, Math.min(screen.width / 1500, screen.height / 800)),
-  );
-  const width = screen.width / scale,
-    height = screen.height / scale;
+  const viewport = () =>
+    graph.evaluate((el) => ({
+      width: el.clientWidth,
+      height: el.clientHeight,
+    }));
+  const mapSize = ({ width, height }: { width: number; height: number }) => {
+    const scale = Math.min(
+      2,
+      Math.max(1, Math.min(width / 1500, height / 800)),
+    );
+    return { width: width / scale, height: height / scale, scale };
+  };
+  const screen = await viewport();
+  const opening = mapSize(screen);
+  const { width, height, scale } = opening;
   expect(hubs.length).toBeLessThanOrEqual(Math.round((width * height) / 17000));
   await expect(graph.locator(".planet.point")).toHaveCount(hubs.length);
   // Count distinct neighbours directly from the researched relationships,
@@ -432,25 +440,21 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
       "Absent top-ranked hub name lacks actual room/near evidence: " + id,
     ).toBe(true);
   }
-  // The largest shines widest. Next to the middle of a star all are bright.
-  // Stars need not carry names: growing data can use the entire name budget
-  // before reaching a smaller isolated hub. Project the whole current sky
-  // into the actual canvas, and pick a genuinely isolated lower-ranked star
-  // independent of which names fit. Sample the rendered canvas, not the model.
-  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
-    direction(atlas.landsOf(id)),
-  );
-  const { left, right, top, bottom } = map.box;
-  const fit = Math.min(
-    (width - 28) / (right - left),
-    (height - 28) / (bottom - top),
-  );
-  const all = [...separate(map.positions)].map(([id, p]) => ({
-    id,
-    degree: degree.get(id)!.size,
-    x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
-    y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
-  }));
+  const openingStars = ({ width, height, scale }: typeof opening) => {
+    const map = sky(atlas.graph, width > height ? 1.8 : 0.75, seatDirection);
+    const { left, right, top, bottom } = map.box;
+    const fit = Math.min(
+      (width - 28) / (right - left),
+      (height - 28) / (bottom - top),
+    );
+    return [...separate(map.positions)].map(([id, p]) => ({
+      id,
+      degree: degree.get(id)!.size,
+      x: ((p.x - (left + right) / 2) * fit + width / 2) * scale,
+      y: ((p.y - (top + bottom) / 2) * fit + height / 2) * scale,
+    }));
+  };
+  const all = openingStars(opening);
   for (const [id, p] of qualified)
     expect(
       gap(
@@ -465,9 +469,8 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   // assertion whenever the largest has its name.
   if (!qualified.has(largest.id))
     expect(hubs[0]).toBe(atlas.profile(largest.id).short);
-  const center =
-    qualified.get(largest.id) ??
-    (await named.first().evaluate((el) => {
+  const paintedCenter = (star: Locator) =>
+    star.evaluate((el) => {
       const box = el.getBoundingClientRect();
       const canvas = el
         .closest(".viewport")!
@@ -477,17 +480,55 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
         x: box.x + box.width / 2 - canvas.x,
         y: box.y + box.height / 2 - canvas.y,
       };
-    }));
+    });
+  const center =
+    qualified.get(largest.id) ?? (await paintedCenter(named.first()));
   expect(gap(center, largest)).toBeLessThan(1);
-  const apart = (star: typeof largest) =>
-    Math.min(...all.filter((s) => s.id !== star.id).map((s) => gap(s, star)));
+  const apart = (stars: typeof all, star: typeof largest) =>
+    Math.min(...stars.filter((s) => s.id !== star.id).map((s) => gap(s, star)));
+  // Give the full portrait sky room to isolate both stars for the pixel
+  // comparison after checking names, positions and near evidence above.
+  const widePortrait = phone(page) || apart(all, largest) <= 28;
+  if (widePortrait) {
+    await page.setViewportSize({ width: 1120, height: 1480 });
+    await page.goto(atlasUrl);
+    await settled(page);
+  }
+  const comparisonScreen = widePortrait ? await viewport() : screen;
+  const stars = widePortrait ? openingStars(mapSize(comparisonScreen)) : all;
+  const brightStar = stars.find((s) => s.id === largest.id)!;
+  const brightApart = apart(stars, brightStar);
+  expect(brightApart, "The highest-ranked star is isolated").toBeGreaterThan(
+    28,
+  );
+  let brightCenter = center;
+  if (widePortrait) {
+    brightCenter = brightStar;
+    const brightName = graph.locator(".planet.point").and(
+      graph.getByRole("button", {
+        name: atlas.profile(brightStar.id).short,
+        exact: true,
+      }),
+    );
+    if (await brightName.count()) {
+      brightCenter = await paintedCenter(brightName);
+      expect(gap(brightCenter, brightStar)).toBeLessThan(1);
+    }
+  }
+  expect(
+    Math.min(brightCenter.x, comparisonScreen.width - brightCenter.x),
+  ).toBeGreaterThan(14);
+  expect(
+    Math.min(brightCenter.y, comparisonScreen.height - brightCenter.y),
+  ).toBeGreaterThan(22);
+  // Pick lower-ranked stars independently of which names fit.
   const comparison = isolatedSkyComparison(
-    all
+    stars
       .filter((s) => s.degree > 1 && s.degree * 2 <= largest.degree)
-      .map((s) => ({ ...s, apart: apart(s) })),
+      .map((s) => ({ ...s, apart: apart(stars, s) })),
     largest.degree,
-    screen.width,
-    screen.height,
+    comparisonScreen.width,
+    comparisonScreen.height,
     !process.env.ATLAS_URL,
   );
   const lone = comparison.chosen;
@@ -499,7 +540,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   expect(lone, "A lower-ranked, isolated star in the picture").toBeDefined();
   if (!lone) throw Error("No isolated comparison star");
   expect(lone.degree).toBeLessThan(largest.degree);
-  expect(apart(lone)).toBeGreaterThan(28);
+  expect(apart(stars, lone)).toBeGreaterThan(28);
   const contrast = comparison.contrast;
   expect(
     contrast,
@@ -507,7 +548,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   ).toBeDefined();
   if (!contrast) throw Error("No comparable isolated contrast star");
   expect(contrast.degree).toBeLessThan(largest.degree);
-  expect(apart(contrast)).toBeGreaterThan(28);
+  expect(apart(stars, contrast)).toBeGreaterThan(28);
   const light = (at: { x: number; y: number }) =>
     graph.evaluate((net, at) => {
       const canvas = net.querySelectorAll("canvas")[1];
@@ -535,7 +576,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
       };
     }, at);
   const faint = await light(lone);
-  const bright = await light(center);
+  const bright = await light(brightCenter);
   const comparable = contrast === lone ? faint : await light(contrast);
   for (const mark of [bright, faint, comparable]) {
     expect(mark.center, "Actual painted star at its center").toBeGreaterThan(0);
@@ -543,7 +584,9 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   }
   await info.attach("actual-isolated-star-brightness", {
     body: JSON.stringify({
-      largest,
+      screen: comparisonScreen,
+      largest: { ...brightStar, apart: brightApart },
+      brightCenter,
       lower: lone,
       contrast,
       bright,

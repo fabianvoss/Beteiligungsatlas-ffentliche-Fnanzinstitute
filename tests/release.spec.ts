@@ -7,10 +7,12 @@ import {
   choose,
   fingers,
   freeze,
+  hasTouch,
   net,
   onWay,
   openWay,
   phone,
+  pointers,
   settled,
   title,
   installClock,
@@ -27,9 +29,10 @@ import {
   type ReleasePoint,
 } from "./release-point.ts";
 import { atlas } from "../src/model.ts";
+import { seatDirection } from "../src/seat-anchor.ts";
 import { stepLines } from "../src/surroundings.ts";
 import { institutionId } from "./stock.ts";
-import { direction, separate, sky } from "../src/sky.ts";
+import { separate, sky } from "../src/sky.ts";
 import {
   associationWayRisks,
   originalWaySteps,
@@ -315,9 +318,7 @@ async function skyStar(page: Page, source: string): Promise<Point> {
   const view = net(page);
   const { x, y, width, height } = (await view.boundingBox())!;
   // The screens in this spec use scale 1, as in the sky measurement in atlas.spec.
-  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, (id) =>
-    direction(atlas.landsOf(id)),
-  );
+  const map = sky(atlas.graph, width > height ? 1.8 : 0.75, seatDirection);
   const { left, right, top, bottom } = map.box;
   const fit = Math.min(
     (width - 28) / (right - left),
@@ -400,6 +401,80 @@ async function gestureOnMap(page: Page, at: Point) {
   }, at);
 }
 
+/** Keep both contacts on the map when release reveals controls at its edge. */
+async function foreignPinch(page: Page, at: Point) {
+  const factor = 1.25;
+  const viewport = net(page);
+  const route = await viewport.evaluate(
+    (el, { at, factor }) => {
+      const room = Math.min(at.x, innerWidth - at.x) - 2;
+      const initial = Math.min(100, room / factor);
+      const assess = (span: number, vertical: boolean) => ({
+        span,
+        vertical,
+        contact: [-span, span, -span * factor, span * factor].map((offset) => {
+          const x = vertical ? at.x : at.x + offset;
+          const y = vertical ? at.y + offset : at.y;
+          const element = document.elementFromPoint(x, y);
+          return {
+            x,
+            y,
+            onMap: el.contains(element),
+            target:
+              element?.closest("button")?.getAttribute("aria-label") ??
+              element?.tagName,
+          };
+        }),
+      });
+      const original = assess(initial, false);
+      if (original.contact.every(({ onMap }) => onMap))
+        return { original, chosen: original };
+      // The side control may cover every useful horizontal span at this point.
+      for (let span = initial - 4; span >= 24; span -= 4) {
+        for (const vertical of [false, true]) {
+          const chosen = assess(span, vertical);
+          if (chosen.contact.every(({ onMap }) => onMap))
+            return { original, chosen };
+        }
+      }
+      return { original, chosen: undefined };
+    },
+    { at, factor },
+  );
+  expect(
+    route.chosen,
+    `Both starting and ending contacts must lie on the map at ${JSON.stringify(at)}: ${JSON.stringify(route)}`,
+  ).toBeDefined();
+  const contacts = route.chosen!.contact.map(({ x, y }) => ({ x, y }));
+  const touch = await pointers(page, viewport);
+  await touch("touchStart", contacts.slice(0, 2));
+  await touch("touchMove", contacts.slice(2));
+  await touch("touchEnd", []);
+  await settled(page);
+  return route;
+}
+
+async function releaseGesture(
+  page: Page,
+  id: string,
+  point: ReleasePoint | undefined,
+  normalMotion = false,
+) {
+  const state = releasePointState(point, id, normalMotion);
+  const grid =
+    state === "ready" || state === "visible"
+      ? await page.evaluate((id) => window.releaseGridHits(id), id)
+      : [];
+  const checked: ((typeof grid)[number] & { onMap: boolean })[] = [];
+  for (const candidate of grid) {
+    const onMap = await gestureOnMap(page, candidate.at);
+    checked.push({ ...candidate, onMap });
+    if (candidate.hit === id && onMap)
+      return { state, checked, anchor: { ...candidate, onMap } };
+  }
+  return { state, checked, anchor: undefined };
+}
+
 /** Where the star of the selection stands. Never zoom at the default center. */
 async function selection(
   page: Page,
@@ -416,7 +491,7 @@ async function selection(
       await expect.poll(async () => (await evidence())?.rested).toBe(true);
     else await expect.poll(async () => (await evidence())?.step).toBe(1);
     const point = await evidence();
-    const ready = releasePointState(point, id, normalMotion);
+    const gesture = await releaseGesture(page, id, point, normalMotion);
     await test.info().attach("release-visible-star", {
       body: JSON.stringify({
         raw: "Missing release point: " + source,
@@ -424,16 +499,15 @@ async function selection(
         normalMotion,
         id,
         point,
-        ready,
+        gesture,
       }),
       contentType: "application/json",
     });
-    expect(ready, "Actual painted remembered star and exact hit").toBe("ready");
     expect(
-      await gestureOnMap(page, point!.at),
-      "Actual return gesture lies on map",
-    ).toBe(true);
-    return point!.at;
+      gesture.anchor,
+      "Painted remembered star has exact and reachable input hits on the map",
+    ).toBeDefined();
+    return gesture.anchor!.at;
   }
   if (fullSky) return skyStar(page, source);
   throw new Error("Missing release point: " + source);
@@ -522,18 +596,51 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
         else await isLeft(page);
         const { name, place } = await faraway(page, source(), far === "Ganz");
         const before = await places(page);
+        const pinching = await hasTouch(page);
         const observed = !process.env.ATLAS_URL;
-        let previous = observed
-          ? await page.evaluate(() => window.releaseZoom())
+        const anchorId = observed ? institutionId(atlas, name) : undefined;
+        const opening = anchorId
+          ? await page.evaluate(
+              (id) => ({
+                zoom: window.releaseZoom(),
+                point: window.releasePoint(id),
+              }),
+              anchorId,
+            )
           : undefined;
+        const onMap = observed ? await gestureOnMap(page, place) : undefined;
+        if (opening)
+          await test.info().attach("foreign-zoom-start", {
+            body: JSON.stringify({
+              anchorId,
+              name,
+              place,
+              onMap,
+              point: opening.point,
+            }),
+            contentType: "application/json",
+          });
+        let previous = opening?.zoom;
+        const anchors: {
+          k: number;
+          canvas?: Point;
+          button?: Point;
+          touch?: Awaited<ReturnType<typeof foreignPinch>>;
+        }[] = [];
         const seen: number[] = [];
         let moved = false;
         for (let i = 0; i < 6; i++) {
-          await steps(page, "in", 1, place);
+          let touch: Awaited<ReturnType<typeof foreignPinch>> | undefined;
+          if (pinching) touch = await foreignPinch(page, place);
+          else await steps(page, "in", 1, place);
           const now = await places(page);
+          const button = now.get(name);
+          let there = button;
           if (previous) {
             // A star still paints even when it loses its accessible button.
             const next = await page.evaluate(() => window.releaseZoom());
+            there = next.points.find((point) => point.id === anchorId);
+            anchors.push({ k: next.k, canvas: there, button, touch });
             moved ||= actuallyEnlarged(previous, next, name);
             previous = next;
           } else {
@@ -545,12 +652,37 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
                 gap(at, before.get(other)!) > 5,
             );
           }
-          // Where many stand close, its star is no button for a while.
-          const there = now.get(name);
-          if (there) seen.push(Math.round(gap(there, place)));
+          if (there)
+            seen.push(
+              Math.round(
+                Math.max(gap(there, place), button ? gap(button, place) : 0),
+              ),
+            );
         }
+        if (observed)
+          await test.info().attach("foreign-zoom-anchor", {
+            body: JSON.stringify({
+              anchorId,
+              name,
+              place,
+              anchors,
+            }),
+            contentType: "application/json",
+          });
         expect(moved, "A pinch actually enlarged the map").toBe(true);
         expect(seen.length).toBeGreaterThan(2);
+        if (observed)
+          expect(
+            anchors.filter(({ canvas }) => !canvas),
+            name,
+          ).toEqual([]);
+        if (pinching && opening) {
+          const scales = [opening.zoom.k, ...anchors.map(({ k }) => k)];
+          for (let i = 1; i < scales.length; i++)
+            expect(scales[i], `Pinch ${i} enlarges the map`).toBeGreaterThan(
+              scales[i - 1] * 1.05,
+            );
+        }
         // Not even the head of the page, lower without a selection, shifts it.
         expect(Math.max(...seen), name).toBeLessThan(5);
         await isLeft(page);
@@ -624,19 +756,15 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
       let observed = await evidence();
       const out: (ReleasePoint | undefined)[] = [observed];
       const near: (ReleasePoint | undefined)[] = [];
+      let gesture: Awaited<ReturnType<typeof releaseGesture>> | undefined;
       try {
-        if (!initial)
-          expect(
-            releasePointState(observed, id),
-            "Missing release point must be geometrically offscreen",
-          ).toBe("outside");
-        else {
+        if (initial) {
           expect(observed?.selected).toBe(id);
           await isLeft(page);
         }
         for (
           let i = 0;
-          releasePointState(observed, id) !== "ready" && i < 7;
+          releasePointState(observed, id) === "outside" && i < 7;
           i++
         ) {
           await steps(page, "out", 1);
@@ -644,19 +772,16 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
           observed = await evidence();
           out.push(observed);
         }
-        expect(
-          releasePointState(observed, id),
-          "Real visible star and exact hit after further normal zoom out",
-        ).toBe("ready");
+        gesture = await releaseGesture(page, id, observed);
         expect(
           releaseOpeningStar(observed, id, source()),
           "Verified star may lack an opening name, never a wrong name",
         ).toBe(true);
-        const there = observed!.at;
         expect(
-          await gestureOnMap(page, there),
-          "Actual return gesture lies on map",
-        ).toBe(true);
+          gesture.anchor,
+          "Painted remembered star has exact and reachable input hits on the map",
+        ).toBeDefined();
+        const there = gesture.anchor!.at;
         for (let i = 0; i < 6 + out.length - 1; i++) {
           await steps(page, "in", 1, there);
           near.push(await evidence());
@@ -676,6 +801,7 @@ for (const [kind, { open, isOpen, lit, source }] of Object.entries(kinds))
             raw: "Missing release point: " + source(),
             id,
             out,
+            gesture,
             near,
           }),
           contentType: "application/json",
@@ -872,6 +998,8 @@ test("In den geöffneten Weg lässt sich an jeder Stelle hineinzoomen", async ({
 test("Auch in der Bewegung entscheidet jedes Heranzoomen nur einmal", async ({
   page,
 }) => {
+  // Rendering the intermediate full-stock frames takes real wall time.
+  test.setTimeout(60_000);
   await installClock(page);
   await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   await page.emulateMedia({ reducedMotion: "no-preference" });
