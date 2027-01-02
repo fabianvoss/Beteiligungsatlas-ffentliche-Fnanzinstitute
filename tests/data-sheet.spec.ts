@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
 import { pathToFileURL } from "node:url";
-import { choose, settled, show } from "./controls.ts";
+import { choose, pointers, settled, show } from "./controls.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 
@@ -102,6 +102,103 @@ for (const [width, height] of [
     ).toContainText("Helaba");
   });
 }
+
+test.describe("Mobiler Datenblattgriff", () => {
+  test.use({ hasTouch: true });
+
+  test("Das Datenblatt folgt dem Finger und gleitet in beide Höhen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 393, height: 663 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(url);
+    await choose(page, "Helaba");
+    await page.getByRole("button", { name: "Profil öffnen" }).click();
+    const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+    const grip = sheet.getByRole("button", {
+      name: /Datenblatt (verkleinern|vergrößern)/,
+    });
+    const height = async () => (await sheet.boundingBox())!.height;
+    const half = 331.5;
+    const full = 545;
+    const touch = await pointers(page, grip);
+
+    for (const [expanded, start, target] of [
+      [false, half, full],
+      [true, full, half],
+    ] as const) {
+      const bounds = (await grip.boundingBox())!;
+      const x = bounds.x + bounds.width / 2;
+      const y = bounds.y + bounds.height / 2;
+      const offset = expanded ? 75 : -75;
+      await touch("touchStart", [{ x, y }]);
+      await touch("touchMove", [{ x, y: y + offset }]);
+      await expect.poll(height).toBeCloseTo(start - offset, 0);
+      await expect(grip).toHaveAttribute("aria-expanded", String(expanded));
+
+      const intermediate = start - offset;
+      const animation = await sheet.evaluateHandle((panel) => ({
+        midpoint: new Promise<number | null>((resolve) => {
+          window.addEventListener(
+            "pointerup",
+            () => {
+              const motion = panel
+                .getAnimations()
+                .find(
+                  (animation) =>
+                    "transitionProperty" in animation &&
+                    animation.transitionProperty === "height",
+                );
+              const duration = motion?.effect?.getComputedTiming().duration;
+              if (!motion || typeof duration !== "number" || duration <= 0) {
+                resolve(null);
+                return;
+              }
+              // Read the browser's interpolated height even if its first frame is stalled.
+              motion.pause();
+              motion.currentTime = duration / 2;
+              resolve(panel.getBoundingClientRect().height);
+              motion.play();
+            },
+            { once: true },
+          );
+        }),
+      }));
+      await touch("touchEnd", []);
+      await expect.poll(height).toBeCloseTo(target, 0);
+      await expect(grip).toHaveAttribute("aria-expanded", String(!expanded));
+      const midpoint = await animation.evaluate(({ midpoint }) => midpoint);
+      expect(
+        midpoint,
+        "Das Einrasten startet eine Höhenanimation",
+      ).not.toBeNull();
+      expect(midpoint).toBeGreaterThan(Math.min(intermediate, target) + 2);
+      expect(midpoint).toBeLessThan(Math.max(intermediate, target) - 2);
+      await animation.dispose();
+    }
+
+    const bounds = (await grip.boundingBox())!;
+    const start = {
+      x: bounds.x + bounds.width / 2,
+      y: bounds.y + bounds.height / 2,
+    };
+    await touch("touchStart", [start]);
+    await touch("touchMove", [{ ...start, y: start.y - 60 }]);
+    await expect.poll(height).toBeCloseTo(half + 60, 0);
+    await touch("touchCancel", []);
+    await expect.poll(height).toBeCloseTo(half, 0);
+    await expect(grip).toHaveAttribute("aria-expanded", "false");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await grip.tap();
+    await expect(grip).toHaveAttribute("aria-expanded", "true");
+    expect(await height()).toBeCloseTo(full, 0);
+    await grip.press("Enter");
+    await expect(grip).toHaveAttribute("aria-expanded", "false");
+    expect(await height()).toBeCloseTo(half, 0);
+    await expect(sheet.getByRole("heading", { name: "Helaba" })).toBeVisible();
+  });
+});
 
 async function ringFits(ring: Locator, sheet: Locator) {
   await expect

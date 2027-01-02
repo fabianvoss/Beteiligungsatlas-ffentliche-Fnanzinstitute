@@ -152,7 +152,7 @@ Die datierten Länderabgleiche, Abdeckungsdaten und der historische NORD/LB-Refe
 
 ## Im Datenblatt
 
-Am Rechner steht das Datenblatt neben der Karte. Am Handy öffnet es sich von unten bis zur halben Höhe. Ziehen oder Antippen des Griffs vergrößert oder verkleinert es. Kurzname, gegebenenfalls voller Name, Art, Sitz und ein kurzer Funktionssatz stehen am Anfang.
+Am Rechner steht das Datenblatt neben der Karte. Am Handy öffnet es sich von unten bis zur halben Höhe. Beim Ziehen folgt es dem Griff und gleitet nach dem Loslassen in die Zielhöhe. Antippen und Tastatur wechseln dieselben Höhen. Bei reduzierter Bewegung erreicht das Blatt die Zielhöhe sofort. Kurzname, gegebenenfalls voller Name, Art, Sitz und ein kurzer Funktionssatz stehen am Anfang.
 
 Der Ring zeigt Eigentümeranteile. Ein Segment öffnet Name, Anteil und belegten Betrag sowie den Zugang zu Beziehung und Profil. Kleine und nicht beschriftbare Segmente fasst „Sonstige“ zusammen. Der unbekannte Rest ist grau. Ohne bekannte Anteile steht eine Liste an der Stelle des Rings. Beteiligungen und die Listen zeigen Balken je Anteil. Die Karte und das Datenblatt wechseln die Ansicht gemeinsam. Mitglieder ohne Anteil stehen in „Unmittelbar“ unter „Mitglieder“, sonst nennt das Blatt nur ihre Zahl. Eine Liste zeigt zuerst bis zu fünf Einträge und lässt sich vollständig öffnen.
 
