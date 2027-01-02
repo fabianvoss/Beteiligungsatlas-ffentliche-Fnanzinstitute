@@ -6,6 +6,7 @@ import {
   cloudOpeningControlErrors,
   cloudOpeningErrors,
 } from "./cloud-net-proof.ts";
+import { completeMapName, qualifiedSelectedName } from "./selected-name.ts";
 import { atlas } from "../src/model.ts";
 import type {} from "./all-nets.tsx";
 import type {} from "./holdings-native-entry.ts";
@@ -16,11 +17,14 @@ export async function proveHoldingsCloud(
   page: Page,
   id: string,
   raw: { count: number; expected: number },
-  { viaDirect = false } = {},
+  {
+    viaDirect = false,
+    view = "assets",
+  }: { viaDirect?: boolean; view?: "assets" | "influence" } = {},
 ) {
   const opening = await page.evaluate(() => window.holdingsObserved());
   expect(opening.focus).toBe(id);
-  const wanted = calculatedLines(sightNets(id)!.assets.net);
+  const wanted = calculatedLines(sightNets(id)![view].net);
   const memberIds = [
     ...new Set(wanted.flatMap((l) => [l.source, l.target])),
   ].sort();
@@ -92,10 +96,10 @@ export async function proveHoldingsCloud(
         ? auditPage.addStyleTag({ content: text })
         : auditPage.addScriptTag({ content: text }));
     const got = await auditPage.evaluate(
-      async ({ size, expected, id, viaDirect }) =>
+      async ({ size, expected, id, viaDirect, view }) =>
         (await window.openMap(size)).cloudNetReachability(
           id,
-          "assets",
+          view,
           expected,
           viaDirect,
         ),
@@ -104,6 +108,7 @@ export async function proveHoldingsCloud(
         expected,
         id,
         viaDirect,
+        view,
       },
     );
     await test.info().attach("every actual near cloud detail", {
@@ -111,7 +116,22 @@ export async function proveHoldingsCloud(
       contentType: "application/json",
     });
     expect(got).toBeDefined();
-    expect(got!.openingErrors).toEqual([]);
+    const name = atlas.profile(id).short;
+    const proof = got!.selectedNameProof;
+    if (
+      got!.openingErrors.includes("selected name") &&
+      proof &&
+      qualifiedSelectedName(id, name, proof)
+    ) {
+      const heading = page
+        .getByRole("region", { name: "Kurzvorschau" })
+        .getByRole("heading");
+      await expect(heading).toBeVisible();
+      expect(completeMapName([await heading.innerText()], name)).toBe(true);
+      expect(
+        got!.openingErrors.filter((error) => error !== "selected name"),
+      ).toEqual([]);
+    } else expect(got!.openingErrors).toEqual([]);
     expect(got!.camera.k).toBeCloseTo(opening.camera.k, 5);
     expect(got!.camera.x).toBeCloseTo(opening.camera.x, 5);
     expect(got!.camera.y).toBeCloseTo(opening.camera.y, 5);

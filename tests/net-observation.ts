@@ -277,6 +277,7 @@ export function observeNet(
   members: readonly string[],
   pose: string,
   symbolCanvas?: SymbolCanvas,
+  visibleStrokePixels?: (stroke: PaintedStroke) => number,
 ): NetObservation {
   // The settled frame associates actual canvas strokes and text baselines with
   // exact relationship identities, as the existing physical way test does.
@@ -413,7 +414,8 @@ export function observeNet(
     const painted =
       strokes.length === 1 &&
       sameStroke(strokes[0]) &&
-      visibleLength(strokes[0], visible, erased) > 1e-6;
+      (visibleLength(strokes[0], visible, erased) > 1e-6 ||
+        (visibleStrokePixels?.(strokes[0]) ?? 0) > 0);
     const drawn = scene.lines.find((l) => l.own && l.line === line);
     const points = [0.5, 0.25, 0.75, 0.125, 0.375, 0.625, 0.875].map((t) => ({
       x: open.from.x + (open.to.x - open.from.x) * t,
