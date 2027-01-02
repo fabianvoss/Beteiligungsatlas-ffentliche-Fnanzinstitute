@@ -236,6 +236,7 @@ export function cloudCaption(
   board: Rect,
   original: Point,
   guide = false,
+  clearCores = false,
 ): Point | undefined {
   const middle = stars.reduce(
     ({ x, y }, p) => ({ x: x + p.x / stars.length, y: y + p.y / stars.length }),
@@ -267,8 +268,9 @@ export function cloudCaption(
       box.top < board.top ||
       box.bottom > board.bottom ||
       blocked.some((b) => overlaps(box, b)) ||
-      ownCores.some((core) => overlaps(box, core)) ||
-      otherCores.some((core) => overlaps(box, core))
+      (!clearCores &&
+        (ownCores.some((core) => overlaps(box, core)) ||
+          otherCores.some((core) => overlaps(box, core))))
     )
       return;
     const toCenter = (star: Point) => Math.hypot(star.x - x, star.y - y);
@@ -277,15 +279,20 @@ export function cloudCaption(
     const own = Math.min(...stars.map((star) => distance(point, star)));
     if (
       guide
-        ? ownCenter > Math.max(72, half + 32)
+        ? ownCenter > Math.max(96, half + 70)
         : ownCenter > foreignCenter || own > 24
     )
       return;
+    const cores = clearCores
+      ? [...ownCores, ...otherCores].filter((core) => overlaps(box, core))
+          .length
+      : 0;
     const score =
       fromMiddle * 0.22 +
       own +
       ownCenter * 0.35 +
-      Math.max(0, ownCenter - foreignCenter);
+      Math.max(0, ownCenter - foreignCenter) +
+      cores * 10;
     if (score >= cost) return;
     best = point;
     cost = score;
@@ -340,4 +347,73 @@ export function bendReserve(
     }
   }
   return points;
+}
+
+/** Make room for a measured caption by moving only the stars it covers.
+ * An attempted reservation never changes the arrangement if a core has no
+ * free nearby position within its original radial sector. */
+export function clearCaption(
+  caption: Rect,
+  clouds: readonly Cloud[],
+  positions: ReadonlyMap<string, Point>,
+  board: Rect,
+  blocked: readonly Rect[],
+  pinned: ReadonlySet<Point>,
+): Map<string, Point> | undefined {
+  const angleOf = ({ x, y }: Point) => Math.atan2(x, Math.abs(y));
+  const cores = new Map(
+    clouds.flatMap(({ members }) =>
+      members.map((id) => [id, positions.get(id)!] as const),
+    ),
+  );
+  const moved = new Map<string, Point>();
+  for (const { members } of clouds) {
+    const angles = members.map((id) => angleOf(cores.get(id)!));
+    const lo = Math.min(...angles);
+    const hi = Math.max(...angles);
+    for (const id of members) {
+      const origin = cores.get(id)!;
+      if (!overlaps(square(origin, starCore), caption)) continue;
+      if (pinned.has(origin)) return;
+      let slot: Point | undefined;
+      for (let distance = 4; distance <= 32 && !slot; distance += 4) {
+        const steps = Math.ceil(distance / 2);
+        for (let step = 0; step < steps; step++) {
+          const a = (step * Math.PI * 2) / steps;
+          const p = {
+            x: origin.x + Math.cos(a) * distance,
+            y: origin.y + Math.sin(a) * distance,
+          };
+          const angle = angleOf(p);
+          if (
+            p.y * origin.y <= 0 ||
+            p.x < board.left ||
+            p.x > board.right ||
+            p.y < board.top ||
+            p.y > board.bottom ||
+            angle < lo ||
+            angle > hi ||
+            !clear(p, [caption, ...blocked])
+          )
+            continue;
+          if (
+            [...cores].some(
+              ([other, q]) =>
+                id !== other &&
+                (Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) <
+                  separation ||
+                  (q.y * p.y > 0 && Math.abs(angleOf(q) - angle) < 0.001)),
+            )
+          )
+            continue;
+          slot = p;
+          break;
+        }
+      }
+      if (!slot) return;
+      cores.set(id, slot);
+      moved.set(id, slot);
+    }
+  }
+  return moved;
 }

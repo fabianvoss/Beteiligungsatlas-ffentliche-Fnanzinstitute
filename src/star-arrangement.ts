@@ -2,7 +2,12 @@
 // painting, camera or graph access; all positions are relative to the selection.
 import { sorts, type Member, type Sort } from "./circle.ts";
 import { type CloudQuote, leadingMembers } from "./cloud-quotas.ts";
-import { bendReserve, cloudCaption, shapeClouds } from "./cloud-shape.ts";
+import {
+  bendReserve,
+  clearCaption,
+  cloudCaption,
+  shapeClouds,
+} from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
 import { overlaps, square, type Point, type Rect } from "./point.ts";
@@ -443,7 +448,7 @@ export function arrange(
       const angle = Math.atan2(origin.x, Math.abs(origin.y));
       const max = screen.narrow
         ? Math.min(width / 3, Math.max(48, item.height + item.width / 2))
-        : Math.max(100, item.width + 55);
+        : Math.max(110, item.width + item.height);
       let best: Point | undefined;
       for (let distance = 0; distance <= max && !best; distance += 12) {
         const count = distance ? Math.ceil(distance / 8) * 4 : 1;
@@ -522,6 +527,7 @@ export function arrange(
   const visibleCaptions: (Rect | undefined)[] = clouds.map(({ heading }) =>
     captionBox(heading.text, heading.at),
   );
+  const leadersAt = new Set<Point>();
   for (let i = 0; i < clouds.length; i++) {
     const cloud = clouds[i];
     const { heading } = cloud;
@@ -552,7 +558,7 @@ export function arrange(
         bottom: bottomFocus,
       },
     ];
-    const here = (space: Rect, guide = false) =>
+    const here = (space: Rect, guide = false, clearCores = false) =>
       cloudCaption(
         ownStars,
         otherStars,
@@ -561,6 +567,7 @@ export function arrange(
         space,
         heading.at,
         guide,
+        clearCores,
       );
     // Edge sectors may have their nearest room beside the focus. If all
     // nearby free positions would be ambiguous, point back to an own star.
@@ -572,16 +579,41 @@ export function arrange(
         : board.bottom,
     };
     const nearby = here(board) ?? here(wider);
-    const point = nearby ?? here(wider, true);
+    let point = nearby ?? here(wider, true);
+    if (!point) {
+      const withSlot = here(wider, true, true);
+      const shifted =
+        withSlot &&
+        clearCaption(
+          captionBox(heading.text, withSlot),
+          clouds,
+          at,
+          {
+            left: -screen.width / 2 + 12,
+            right: screen.width / 2 - 12,
+            top: 12 - top,
+            bottom: height - top - 12,
+          },
+          reserved,
+          leadersAt,
+        );
+      if (shifted) {
+        for (const [id, p] of shifted) at.set(id, p);
+        point = withSlot;
+      }
+    }
     const leader =
       point && !nearby
-        ? ownStars.reduce((a, b) =>
-            Math.hypot(point.x - a.x, point.y - a.y) <
-            Math.hypot(point.x - b.x, point.y - b.y)
-              ? a
-              : b,
-          )
+        ? cloud.members
+            .map((id) => at.get(id)!)
+            .reduce((a, b) =>
+              Math.hypot(point.x - a.x, point.y - a.y) <
+              Math.hypot(point.x - b.x, point.y - b.y)
+                ? a
+                : b,
+            )
         : undefined;
+    if (leader) leadersAt.add(leader);
     visibleCaptions[i] = point && captionBox(heading.text, point);
     clouds[i] = {
       ...cloud,

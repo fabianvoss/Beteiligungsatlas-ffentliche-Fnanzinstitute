@@ -41,17 +41,29 @@ test("Ein belegter Anteil von 3 % hat im engen Raum Platz als Symbol auch ohne s
   assert.ok(narrow.opens.get("lang-0")!.name > 1);
   assert.ok(narrow.clouds.some(({ members }) => members.length > 10));
 
-  // Tie or missing comparisons cannot provide an exceptional symbol slot.
-  for (const rest of [3, null]) {
+  // Ties, near ties and missing comparisons cannot provide an exceptional slot.
+  const onlyNamedSymbols = (plan: ReturnType<typeof arrange>) =>
+    [...plan.opens.values()].every(({ sign, name }) => sign > 1 || name === 1);
+  for (const rest of [3, 2.9, null]) {
     const noLeader = group.map((member, i) => ({
       ...member,
       share: i === 0 ? 3 : rest,
     }));
-    const plan = arrange(noLeader, opening, names, "focus");
-    assert.ok(
-      [...plan.opens.values()].every(
-        ({ sign, name }) => sign > 1 || name === 1,
-      ),
-    );
+    assert.ok(onlyNamedSymbols(arrange(noLeader, opening, names, "focus")));
   }
+
+  const otherBases = group.map((member, index) => ({
+    ...member,
+    quotes: [
+      {
+        basis: index === 0 ? "Kapitalbeteiligung" : "Mitgliedschaft",
+        share: member.share!,
+      },
+    ],
+  }));
+  assert.ok(onlyNamedSymbols(arrange(otherBases, opening, names, "focus")));
+  assert.deepEqual(
+    narrow,
+    arrange([...group].reverse(), opening, names, "focus"),
+  );
 });
