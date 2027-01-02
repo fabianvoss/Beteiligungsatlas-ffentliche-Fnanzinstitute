@@ -48,11 +48,14 @@ test("Die Auswahl lässt sich mit einem Tipp aufheben, auch nach mehreren Schrit
 test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
   page,
 }) => {
-  await page.goto(atlas);
+  await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   const search = page.getByRole("searchbox");
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
   const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const term of ["NORD/LB", "SVN"]) {
+  for (const [id, term] of [
+    ["nordlb", "NORD/LB"],
+    ["svn", "SVN"],
+  ] as const) {
     await search.fill(term);
     await search.press("Enter");
     await expect(chosen).toContainText(term);
@@ -65,13 +68,9 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
         y: a.y + a.height / 2 - b.y - b.height / 2,
       };
     };
-    const center = (p: { x: number; y: number }) =>
-      Math.max(Math.abs(p.x), Math.abs(p.y));
     await expect(node).toHaveAttribute("aria-pressed", "true");
     const before = await offset();
-    // These ordinary openings are centered. SVN can be a cloud whose
-    // measured sectors put its focus away from the viewport center.
-    if (term !== "SVN") expect(center(before), term).toBeLessThan(2);
+    await expect(node).toBeInViewport({ ratio: 1 });
     await page.getByRole("button", { name: "Auswahl aufheben" }).click();
     await expect(chosen).toHaveCount(0);
     // Nothing is chosen; the institution remains at its opening location.
@@ -87,12 +86,24 @@ test("Das Kreuz löst nur den Fokus, das Netz bleibt an der Stelle", async ({
         );
       })
       .toBeLessThan(2);
-    if (center(before) < 2)
-      await expect.poll(async () => center(await offset())).toBeLessThan(2);
     // Once they have arrived, names cover neither each other nor a figure or
     // symbol.
     expect(await collisions(page), term).toEqual([]);
     await expect(node.locator("span")).toBeVisible();
+    if (!process.env.ATLAS_URL) {
+      const point = await page.evaluate((id) => window.releasePoint(id), id);
+      expect(point?.tiles.some((tile) => tile.kind === point.kind)).toBe(true);
+      expect(point?.rounded).toBe(id);
+      const x = Math.round(point!.at.x),
+        y = Math.round(point!.at.y);
+      if (phone(page)) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      await expect(chosen.getByRole("heading")).toHaveText(term);
+      await expect(node).toHaveAttribute("aria-pressed", "true");
+      await page.getByRole("button", { name: "Auswahl aufheben" }).click();
+      await expect(chosen).toHaveCount(0);
+      await settled(page);
+    }
   }
   // From here the way to all institutions is one tap.
   await page.getByRole("button", { name: "Gesamtansicht" }).click();

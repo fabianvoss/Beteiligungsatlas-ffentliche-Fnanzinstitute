@@ -19,6 +19,7 @@ import { calculatedLineCount, institutionId } from "./stock.ts";
 import { renderAtlas } from "./render.ts";
 import { pathToFileURL } from "node:url";
 import {
+  approachLine,
   back,
   onWay,
   phone,
@@ -252,7 +253,17 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
     ["Vermögen", ["kein Anspruch auf Auszahlung", "72,00 %"]],
   ] as const) {
     await show(page, sight);
-    await figure(page, "Brandkasse Hannover").click();
+    const quote = await approachLine(
+      page,
+      oldenburg,
+      "Brandkasse Hannover",
+      oldenburg,
+      true,
+    );
+    await expect(quote).toHaveText(
+      sight === "Einfluss" ? "90,00 %" : "72,00 %",
+    );
+    await quote.click();
     await page.getByRole("button", { name: "Rechenweg" }).click();
     for (const sentence of sentences)
       await expect(panel).toContainText(sentence);
@@ -453,9 +464,17 @@ test.describe(() => {
       );
       if (sight === "Einfluss")
         await expect(link(page, "SVN", "NORD/LB")).toHaveText("8,88 %");
-      if (sight === "Vermögen" && opening?.cloud) {
-        // The full opening and near proof has its own test at this size.
-        expect(opening.evidence.lines).toHaveLength(expected);
+      if (opening?.cloud) {
+        const wanted = calculatedLines(
+          sightNets(id)![sight === "Einfluss" ? "influence" : "assets"].net,
+        );
+        expect(wanted).toHaveLength(expected);
+        expect(
+          opening.evidence.lines
+            .filter((line) => line.painted)
+            .map(({ id }) => id)
+            .sort(),
+        ).toEqual(wanted.map(({ id }) => id).sort());
         cloud = true;
       } else await expect(lines, sight).toHaveCount(expected);
       if (opening)
@@ -785,7 +804,13 @@ test("Ein Weg über zwei Kreisstationen nennt den Eigenanteil der Helaba", async
 }) => {
   await open(page, "Land Hessen");
   await show(page, "Vermögen");
-  await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
+  const quote = await approachLine(
+    page,
+    "Land Hessen",
+    "Land Hessen",
+    "MBG Thüringen",
+  );
+  await quote.press("Enter");
   await expect(wayResult(page)).toContainText(helabaOwnPart);
   await expect(wayResult(page)).not.toContainText("SGVHT hält");
 });

@@ -8,6 +8,8 @@ import { visibleOpeningStroke } from "./opening-stroke.ts";
 import { completeMapName } from "./selected-name.ts";
 import { choose, settled, zoom } from "./controls.ts";
 import { arrow, drawn, onLine } from "./map.ts";
+import { releaseNativeUrl } from "./release-native.ts";
+import type {} from "./release-native-entry.ts";
 import { pathToFileURL } from "node:url";
 
 test("Sicherungsreserve und FIDES Beta bleiben beim Verkleinern als Institutionen erkennbar, bis der Himmel alle zeigt", async ({
@@ -91,19 +93,43 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
 test("Blasse Zeichen um die Auswahl zeigen den Namen bei Bedarf", async ({
   page,
 }, info) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-  );
+  await page.goto(process.env.ATLAS_URL || (await releaseNativeUrl()));
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
-  await choose(page, "BayernLB");
+  await choose(page, "WFB Bremen");
   const pale = network.locator(".planet.fade:not(:has(span))");
-  const name = (await pale.first().getAttribute("aria-label"))!;
+  expect(await pale.count()).toBeGreaterThan(0);
+  const candidates = await pale.evaluateAll((elements) =>
+    elements.map((el) => el.getAttribute("aria-label")!),
+  );
+  const mark = process.env.ATLAS_URL
+    ? undefined
+    : await page.evaluate((names) => {
+        for (const { id, name } of window.releaseZoom().points) {
+          if (!names.includes(name)) continue;
+          const point = window.releasePoint(id);
+          if (point?.rounded === id && point.tiles.length && !point.name)
+            return { name, point };
+        }
+      }, candidates);
+  if (!process.env.ATLAS_URL) expect(mark).toBeDefined();
+  const name = mark?.name ?? candidates[0];
   const node = network.getByRole("button", { name, exact: true });
   const label = network.locator(".map-tooltip");
   await expect(label).toHaveCount(0);
-  if (info.project.use.hasTouch) await node.tap();
-  else {
-    await node.hover();
+  if (info.project.use.hasTouch) {
+    if (mark)
+      await page.touchscreen.tap(
+        Math.round(mark.point.at.x),
+        Math.round(mark.point.at.y),
+      );
+    else await node.tap();
+  } else {
+    if (mark)
+      await page.mouse.move(
+        Math.round(mark.point.at.x),
+        Math.round(mark.point.at.y),
+      );
+    else await node.hover();
     await expect(label).toHaveText(name);
     await page.getByRole("button", { name: "Verkleinern" }).hover();
     await expect(label).toHaveCount(0);
