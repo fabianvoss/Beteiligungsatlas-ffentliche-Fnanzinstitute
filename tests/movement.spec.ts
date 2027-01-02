@@ -228,6 +228,36 @@ for (const name of ["S.V. Holding Dresden", "DSGV ö. K.", "BSK 1818 AG"])
     await page.setViewportSize(
       phone(page) ? { width: 393, height: 663 } : { width: 1264, height: 585 },
     );
+    await page.addInitScript(() => {
+      const { clearRect, drawImage } = CanvasRenderingContext2D.prototype;
+      const layer = document.createElement("canvas");
+      let captured = false;
+      const isMap = (canvas: HTMLCanvasElement) =>
+        canvas === document.querySelector(".viewport canvas");
+      CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+        if (isMap(this.canvas)) captured = false;
+        clearRect.apply(this, args);
+      };
+      CanvasRenderingContext2D.prototype.drawImage = function (
+        ...args: unknown[]
+      ) {
+        // Sample the erased line layer before background light is added to it.
+        if (
+          !captured &&
+          this.globalCompositeOperation === "destination-over" &&
+          isMap(this.canvas)
+        ) {
+          layer.width = this.canvas.width;
+          layer.height = this.canvas.height;
+          Reflect.apply(drawImage, layer.getContext("2d"), [this.canvas, 0, 0]);
+          captured = true;
+        }
+        Reflect.apply(drawImage, this, args);
+      } as typeof drawImage;
+      Object.defineProperty(window, "mapLineLayer", {
+        get: () => (captured ? layer : undefined),
+      });
+    });
     await page.goto(url);
     await choose(page, name);
     const names = page.locator(".viewport .planet > span");
@@ -240,9 +270,12 @@ for (const name of ["S.V. Holding Dresden", "DSGV ö. K.", "BSK 1818 AG"])
         document.querySelector<HTMLCanvasElement>(".viewport canvas")!;
       const box = canvas.getBoundingClientRect();
       const ratio = canvas.width / box.width;
+      const layer =
+        (window as Window & { mapLineLayer?: HTMLCanvasElement })
+          .mapLineLayer ?? canvas;
       return all.flatMap((el) => {
         const name = el.getBoundingClientRect();
-        const { data } = canvas
+        const { data } = layer
           .getContext("2d")!
           .getImageData(
             Math.ceil((name.x - box.x + 3) * ratio),
