@@ -129,9 +129,19 @@ test("Ins Leere heran bleibt die Stelle unter dem Finger, und heraus steht wiede
   page,
 }) => {
   const home = await places(page);
-  const { x, y, width, height } = (await net(page).boundingBox())!;
-  // In a corner of the sky nothing stands.
-  const corner = { x: x + width * 0.06, y: y + height * 0.94 };
+  const map = net(page);
+  const { x, y, width, height } = (await map.boundingBox())!;
+  // On a phone both fingers start above the filter button.
+  const corner = {
+    x: x + width * 0.06,
+    y: y + height * (phone(page) ? 0.88 : 0.94),
+  };
+  expect(
+    await map.evaluate(
+      (element, at) => element.contains(document.elementFromPoint(at.x, at.y)),
+      corner,
+    ),
+  ).toBe(true);
   expect(
     Math.min(...[...home.values()].map((p) => gap(p, corner))),
   ).toBeGreaterThan(15);
