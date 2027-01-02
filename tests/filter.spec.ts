@@ -31,7 +31,8 @@ for (const [width, height] of [
 
     test("öffnet die Legende und merkt, nennt und löscht die Wahl", async ({
       page,
-    }) => {
+      browserName,
+    }, { project }) => {
       await page.goto(url);
       await settled(page);
       const button = trigger(page);
@@ -135,7 +136,11 @@ for (const [width, height] of [
       const net = page.getByRole("region", { name: "Beteiligungsnetz" });
       const boundsOfMap = (await net.boundingBox())!;
       const clearMap = { x: width / 2, y: boundsOfMap.y + 110 };
-      await zoom(page, "in", clearMap);
+      // Wide viewports still offer zoom buttons on mobile WebKit, where the
+      // browser does not support a mouse wheel event.
+      const noWheel =
+        width > 760 && browserName === "webkit" && project.use.isMobile;
+      await zoom(page, "in", noWheel ? undefined : clearMap);
       await settled(page);
       await pan(page, clearMap, { x: clearMap.x + 30, y: clearMap.y - 20 });
       await settled(page);
