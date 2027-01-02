@@ -8,6 +8,7 @@ import {
   combinedQuote,
   euro,
   percent,
+  printedPercent,
   stakeOf,
 } from "./model.ts";
 import {
@@ -543,8 +544,7 @@ function PathCard({
               <ul>
                 {step.classes.map(({ id, name, share, printed, weight }) => (
                   <li key={id}>
-                    {name}:{" "}
-                    {printed ? printed.replace(".", ",") + " %" : figure(share)}
+                    {name}: {printed ? printedPercent(printed) : figure(share)}
                     {weight.bp !== 10000 && `, Gewicht ${figure(weight)}`}
                   </li>
                 ))}

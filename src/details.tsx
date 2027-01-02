@@ -1,3 +1,4 @@
+import { ClassEvidence } from "./class-evidence.tsx";
 import { AssociationContext } from "./association-presentation.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -250,6 +251,7 @@ function Relationship({ row: r, select }: { row: Connection; select: Select }) {
           )}
         </div>
       )}
+      <ClassEvidence row={r} />
       {r.associationShare && (
         <>
           <div

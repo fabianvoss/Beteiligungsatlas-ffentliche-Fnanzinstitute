@@ -148,3 +148,62 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
     }),
   ).toHaveAttribute("href", /#page=192$/);
 });
+
+test("Kapitalklassen im direkten Beziehungsblatt behalten ihre Fundstellen", async ({
+  page,
+}) => {
+  for (const [source, target, proofs] of [
+    [
+      "Sparkasse Ansbach",
+      "SVB",
+      [
+        [
+          "Anteil an dieser Klasse: 2,1 %",
+          "Nachweise zu Stammkapital I",
+          /sparkasse-ansbach\.de\/.*jahresabschluss_2025\.pdf.*#page=12$/i,
+        ],
+        [
+          "Anteil an dieser Klasse: 2,7 %",
+          "Nachweise zu Stammkapital II",
+          /sparkasse-ansbach\.de\/.*jahresabschluss_2025\.pdf.*#page=12$/i,
+        ],
+      ],
+    ],
+    [
+      "SVB",
+      "Versicherungskammer Bayern",
+      [
+        [
+          "Stammkapital I: 100 % dieser Beteiligung",
+          "Nachweise zur Klassenzuordnung",
+          /Jahresabschluss-2025-SVB\.pdf#page=68$/i,
+        ],
+      ],
+    ],
+  ] as const) {
+    await page.goto(
+      process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+    );
+    const search = page.getByRole("searchbox");
+    await search.fill(source);
+    await search.press("Enter");
+    await page.getByRole("button", { name: "Profil öffnen" }).click();
+    const panel = page.getByRole("dialog");
+    await panel
+      .getByRole("button", { name: "Beziehung zu " + target, exact: true })
+      .first()
+      .click();
+    for (const [text, label, href] of proofs) {
+      const section = panel
+        .locator("section")
+        .filter({ has: page.getByText(label, { exact: true }) })
+        .last();
+      await expect(section.getByText(text, { exact: true })).toBeVisible();
+      await section.getByText(label, { exact: true }).click();
+      await expect(section.getByRole("link").first()).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+  }
+});

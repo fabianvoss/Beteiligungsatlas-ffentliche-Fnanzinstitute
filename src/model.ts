@@ -265,6 +265,8 @@ export const euro = (cents: bigint | null) =>
 export const percent = (bp: number | null) =>
   bp === null ? "offen" : (bp / 100).toFixed(2).replace(".", ",") + " %";
 
+export const printedPercent = (text: string) => text.replace(".", ",") + " %";
+
 export function connectionLabel({
   kind,
   kinds,

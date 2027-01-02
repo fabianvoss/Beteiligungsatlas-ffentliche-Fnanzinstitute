@@ -8,6 +8,7 @@ import {
   atlas,
   date,
   percent,
+  printedPercent,
   sightNames,
   sightNotes,
   stepFigure,
@@ -200,7 +201,7 @@ function reasons(stake: ViewStake) {
     if (!classes) continue;
     const values = classes.map(
       ({ name, share }) =>
-        `${name}: ${share?.printed ? share.printed.replace(".", ",") + " %" : "offen"}`,
+        `${name}: ${share?.printed ? printedPercent(share.printed) : "offen"}`,
     );
     sentences.push(
       `${short(step.from)} an ${short(step.to)}: ${values.join(", ")}. Für Einfluss zählen die Anteile gewichtet nach den Beträgen der Kapitalklassen.`,
