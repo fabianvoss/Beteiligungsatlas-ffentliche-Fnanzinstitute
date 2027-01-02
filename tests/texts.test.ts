@@ -751,3 +751,32 @@ test("Eine Wolkenbeschriftung zeigt schon beim Öffnen den Namen und nur vollst�
   assert.deepEqual(nearer.labels.get(id)?.lines, [id]);
   assert.deepEqual(nearer.labels.get(id)?.rows, []);
 });
+
+test("Beim Herauszoomen behält ein Wolkenzeichen die kleinere freie Größe", () => {
+  const ids = ["Erster", "Zweiter"];
+  const { measure } = letters(graph(ids, []));
+  const wants = ids.map((id, index): Want => ({
+    id,
+    x: 150 + 24 * index,
+    y: 120,
+    degree: 2,
+    role: "neighbor",
+    alpha: 1,
+    size: 28,
+    name: false,
+    rows: [],
+    sides: [2],
+    cloudOpening: "symbol",
+  }));
+  const ground: Ground = {
+    screen: phone,
+    zoom: 4.9,
+    sparse: false,
+    open: [],
+    net: { way: false, cloud: true, figures: false, cloudZoom: 0.98 },
+  };
+  const placed = placeTexts(wants, ground, nowhere, measure);
+  assert.deepEqual([...placed.symbols], ids);
+  const diameter = placed.shrunk.get(ids[1])![0];
+  assert.ok(diameter > symbolFrom && diameter < wants[1].size);
+});

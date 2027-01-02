@@ -80,6 +80,54 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   expect(halfway.target.name).toBeUndefined();
 });
 
+test("Beim Herauszoomen behalten auch unbeschriftete Wolkenzeichen ihren Platz", async ({
+  page,
+}, info) => {
+  const desktop = info.project.name === "Desktop";
+  await openMap(page, desktop);
+  await choose(page, "VBG");
+  const id = desktop
+    ? "sparkasse-aschaffenburg-miltenberg"
+    : "sparkasse-eschenbach-neustadt-vohenstrauss";
+  const snapshot = () => page.evaluate(() => window.cloudSnapshot());
+  const before = await snapshot();
+  const opening = before.points.find((point) => point.id === id)!;
+  expect(opening.diameter).toBeCloseTo(desktop ? 34 : 28);
+  expect(opening.name).toBeDefined();
+  const net = (await page.locator(".viewport").boundingBox())!;
+  const center = { x: net.x + net.width / 2, y: net.y + net.height / 2 };
+  const move = async (factor: number) => {
+    await zoom(page, "out", center, factor);
+    await settled(page);
+    const current = await snapshot();
+    expect(current.focus).toBe("vbg");
+    const target = current.points.find((point) => point.id === id)!;
+    expect(target.painted).toBe(true);
+    expect(target.exact).toEqual({ institution: id });
+    expect(target.hit).toEqual({ institution: id });
+    return target;
+  };
+  const first = await move(0.98);
+  expect((await snapshot()).camera.k).toBeLessThan(before.camera.k);
+  expect(first.diameter).toBeCloseTo(opening.diameter);
+  await move(0.93);
+  await move(0.88);
+  const further = await move(0.8);
+  const unlabelled = desktop ? further : first;
+  expect(unlabelled.name).toBeUndefined();
+  expect(unlabelled.symbol).toBe(true);
+  const shrunk = await move(0.8);
+  expect(shrunk.symbol).toBe(true);
+  expect(shrunk.diameter).toBeGreaterThan(0);
+  expect(shrunk.diameter).toBeLessThan(opening.diameter);
+
+  for (let notch = 0; notch < 5; notch++) await zoom(page, "out", center);
+  await settled(page);
+  await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
+    0,
+  );
+});
+
 test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar", async ({
   page,
 }, info) => {

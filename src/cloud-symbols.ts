@@ -15,12 +15,15 @@ export function cloudSymbolSize(
   bodies: Iterable<Readonly<Point & { radius: number }>>,
   texts: Iterable<Rect>,
 ) {
-  // Match the painter's beginning of the crossfade. In open space a small
-  // gesture already adds visible ink, and a quarter step makes a full sign.
-  const wanted = Math.min(
-    usual,
-    symbolFrom + ((usual - symbolFrom) * (zoom - 1)) / (cloudFullAt - 1),
-  );
+  // Coming closer, begin at the painter's crossfade. On the way out the
+  // caller already knows the size to keep wherever there is room.
+  const wanted =
+    zoom < 1
+      ? usual
+      : Math.min(
+          usual,
+          symbolFrom + ((usual - symbolFrom) * (zoom - 1)) / (cloudFullAt - 1),
+        );
   let room = symbolBodyRadius(wanted);
   for (const body of bodies) room = Math.min(room, gap(at, body) - body.radius);
   for (const { left, right, top, bottom } of texts)
