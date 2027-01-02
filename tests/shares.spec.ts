@@ -344,7 +344,7 @@ const synthetic = snapshotOf(
   },
 );
 
-test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße sind am Schritt und im Ergebnis erklärt", async ({
+test("Kreis, Überschneidung, Widerspruch und Rundung sind am Schritt und im Ergebnis erklärt", async ({
   page,
 }) => {
   test.setTimeout(60_000);
@@ -352,8 +352,8 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
   await renderAtlas(page, synthetic);
   const { panel, result, paths } = parts(page);
   const openStep = panel.locator(".open-step");
-  const calculate = (name: string, holder = "A") =>
-    fromProfile(page, `${name} C`, `${name} ${holder}`);
+  const calculate = (name: string) =>
+    fromProfile(page, `${name} C`, `${name} A`);
 
   await calculate("Kreis");
   await expect(result).toContainText("Mindestens belegt30,00 %");
@@ -417,8 +417,17 @@ test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße s
     "nur deshalb über 100 %, weil die veröffentlichten Quoten gerundet sind",
   );
   await expect(openStep).toHaveCount(0);
+});
 
-  await calculate("Basis", "X");
+test("Eine strittige Bezugsgröße ist am Schritt und im Ergebnis erklärt", async ({
+  page,
+}) => {
+  test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
+  await renderAtlas(page, synthetic);
+  const { panel, result } = parts(page);
+  const openStep = panel.locator(".open-step");
+  // The incomplete Basis A remains the owner at the target's end of the net.
+  await fromProfile(page, "Basis X", "Basis C");
   await expect(result).toContainText("Zum Kapital von Basis C");
   await expect(result).toContainText("widersprechen sich die Quellen");
   await expect(openStep).toContainText("Stammkapital oder Haftkapital?");
