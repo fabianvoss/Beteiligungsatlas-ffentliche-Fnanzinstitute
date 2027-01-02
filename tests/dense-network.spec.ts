@@ -148,6 +148,10 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
   if (star) {
     await pan(page, anchor, middle);
     await settled(page);
+    const panned = await page.evaluate(() => window.holdingsPaintedPose());
+    expect(panned?.focus).toBe(opening!.focus);
+    expect(panned?.camera.k).toBe(opening!.camera.k);
+    expect(panned?.camera).not.toEqual(opening!.camera);
   }
   const fullName = star && atlas.profile(star.id).short;
   const name =
@@ -155,8 +159,7 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
     symbols.and(network.getByRole("button", { name: fullName, exact: true }));
   for (let i = 0; i < 8; i++) {
     if (
-      !(await hint.count()) &&
-      (!name || (await name.locator("span").count()))
+      name ? i && (await name.locator("span").count()) : !(await hint.count())
     )
       break;
     await zoom(page, "in", middle);
@@ -170,9 +173,31 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
     expect(member).toMatchObject({ painted: true, symbol: true, hit: true });
     expect(completeMapName(member?.name ?? [], fullName!)).toBe(true);
     expect(near.camera.k).toBeGreaterThan(opening!.camera.k);
+    expect(near.focus).toBe(opening!.focus);
+    const visible = near.evidence.members.filter(({ painted }) => painted);
+    const omitted = visible.filter(({ name }) => !name).map(({ id }) => id);
+    const written = visible.filter(({ name }) => name);
+    expect(written.map(({ id }) => id)).toContain(star.id);
+    for (const { id, name } of written)
+      expect(completeMapName(name!, atlas.profile(id).short), id).toBe(true);
+    await info.attach("Namen im Nahbild", {
+      body: JSON.stringify({
+        anchor: star.id,
+        camera: near.camera,
+        written: written.map(({ id }) => id),
+        omitted,
+        outside: near.evidence.members
+          .filter(({ painted }) => !painted)
+          .map(({ id }) => id),
+      }),
+      contentType: "application/json",
+    });
+    if (omitted.length) await expect(hint).toBeVisible();
+    else await expect(hint).toHaveCount(0);
+  } else {
+    await expect(hint).toHaveCount(0);
+    expect(await named(page)).toBe(1);
   }
-  await expect(hint).toHaveCount(0);
-  expect(await named(page)).toBe(1);
 });
 
 test("Ein Zahlenfeld führt zum Rechenweg und bleibt mit der Tastatur erreichbar", async ({
