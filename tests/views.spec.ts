@@ -869,7 +869,7 @@ test.describe(() => {
   }
 
   for (const sight of ["Einfluss", "Vermögen"] as const) {
-    test(`Offene Trägerschaft in „${sight}“: Fokus über die Landschaft, Weg über Linie und „offen“`, async ({
+    test(`Offene Trägerschaft in „${sight}“: Fokus über Zeichen und Namen der Landschaft`, async ({
       page,
     }) => {
       await open(page, brandkasse);
@@ -880,7 +880,23 @@ test.describe(() => {
       });
       const label = institution.locator("span");
       for (const target of [institution, label]) {
-        await expect(target).toBeInViewport();
+        if (target === label) {
+          // In a dense opening the star may be reachable before its name fits.
+          for (
+            let notch = 0;
+            notch < 8 && !(await label.isVisible());
+            notch++
+          ) {
+            await expect(institution).toBeInViewport();
+            const box = (await institution.boundingBox())!;
+            await zoom(page, "in", {
+              x: box.x + box.width / 2,
+              y: box.y + box.height / 2,
+            });
+            await settled(page);
+          }
+        }
+        await expect(target).toBeInViewport({ ratio: 1 });
         await tap(page, target);
         await expect(title(page)).toHaveText(owner);
         await expect(wayResult(page)).toHaveCount(0);
@@ -894,7 +910,13 @@ test.describe(() => {
         );
         await settled(page);
       }
+    });
 
+    test(`Offene Trägerschaft in „${sight}“: Weg über Linie und „offen“`, async ({
+      page,
+    }) => {
+      await open(page, brandkasse);
+      await show(page, sight);
       const quote = link(page, owner, brandkasse);
       for (const target of ["stroke", "quote"] as const) {
         await expect(quote).toHaveText("offen");
