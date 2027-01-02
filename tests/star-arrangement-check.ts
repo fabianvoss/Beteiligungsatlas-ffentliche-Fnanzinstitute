@@ -33,7 +33,7 @@ export function check(list: readonly CloudMember[], s: Screen, m: Measure) {
         bottom: p.y + radius + 3 + block.height,
       };
     }
-    return square(p, 3);
+    return square(p, open.sign === 1 ? radius : 3);
   });
   const headings = a.clouds
     .filter(({ heading }) => !heading.hidden)
@@ -62,7 +62,7 @@ export function check(list: readonly CloudMember[], s: Screen, m: Measure) {
     }
   }
   const hidden = list
-    .filter((x) => a.opens.get(x.id)!.name > 1)
+    .filter((x) => a.opens.get(x.id)!.sign > 1)
     .map((x) => x.id)
     .sort();
   assert.deepEqual(a.clouds.flatMap((c) => c.members).sort(), hidden);

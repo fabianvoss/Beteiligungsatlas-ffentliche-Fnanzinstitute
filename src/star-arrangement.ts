@@ -1,6 +1,7 @@
 // The pure arrangement of many neighbors around a selection (#174). No
 // painting, camera or graph access; all positions are relative to the selection.
 import { sorts, type Member, type Sort } from "./circle.ts";
+import { type CloudQuote, leadingMembers } from "./cloud-quotas.ts";
 import { bendReserve, cloudCaption, shapeClouds } from "./cloud-shape.ts";
 import { hintHeight, type Row } from "./frame.ts";
 import type { Measure, Screen } from "./open-sky.ts";
@@ -24,7 +25,9 @@ export type Arrangement = Readonly<{
   opens: ReadonlyMap<string, Readonly<{ sign: number; name: number }>>;
 }>;
 
-export type CloudMember = Readonly<Member & { rows?: readonly Row[] }>;
+export type CloudMember = Readonly<
+  Member & { rows?: readonly Row[]; quotes?: readonly CloudQuote[] }
+>;
 type Item = Readonly<{ member: CloudMember; width: number; height: number }>;
 type Group = Readonly<{ above: boolean; sort: Sort; items: readonly Item[] }>;
 type GroupPlan = {
@@ -50,30 +53,35 @@ function pack(
   group: Group,
   width: number,
   shown: ReadonlySet<string>,
+  symbols: ReadonlySet<string>,
   radius: number,
   measure: Measure,
   pitch: number,
 ): GroupPlan | undefined {
   const points = new Map<string, Point>();
   const stars = group.items
-    .filter((i) => !shown.has(i.member.id))
+    .filter((i) => !shown.has(i.member.id) && !symbols.has(i.member.id))
     .map((i) => i.member.id);
   let x = padding,
     y = padding,
     rowHeight = 0,
     textBottom = 0;
   for (const item of group.items) {
-    if (!shown.has(item.member.id)) continue;
-    if (item.width + 2 * padding > width) return;
-    if (x + item.width + padding > width) {
+    const named = shown.has(item.member.id);
+    if (!named && !symbols.has(item.member.id)) continue;
+    const markWidth = named ? item.width : radius * 2 + 2 * padding;
+    const markHeight = named ? item.height : radius * 2 + 2 * padding;
+    if (markWidth + 2 * padding > width) return;
+    if (x + markWidth + padding > width) {
       x = padding;
       y += rowHeight;
       rowHeight = 0;
     }
-    points.set(item.member.id, { x: x + item.width / 2, y: y + radius + 2 });
-    x += item.width;
-    rowHeight = Math.max(rowHeight, item.height);
-    textBottom = Math.max(textBottom, y + item.height - 2 * padding + 2);
+    points.set(item.member.id, { x: x + markWidth / 2, y: y + radius + 2 });
+    x += markWidth;
+    rowHeight = Math.max(rowHeight, markHeight);
+    if (named)
+      textBottom = Math.max(textBottom, y + item.height - 2 * padding + 2);
   }
   y += rowHeight;
   let heading: GroupPlan["heading"];
@@ -107,6 +115,7 @@ function side(
   groups: readonly Group[],
   width: number,
   shown: ReadonlySet<string>,
+  symbols: ReadonlySet<string>,
   radius: number,
   measure: Measure,
   pitch: number,
@@ -116,7 +125,7 @@ function side(
   const variants = groups.map((g) =>
     Array.from({ length: units + 1 }, (_, u) =>
       u
-        ? pack(g, (width * u) / units, shown, radius, measure, pitch)
+        ? pack(g, (width * u) / units, shown, symbols, radius, measure, pitch)
         : undefined,
     ),
   );
@@ -212,56 +221,84 @@ export function arrange(
   const upper = groups.filter((g) => g.above),
     lower = groups.filter((g) => !g.above);
   const shown = new Set(members.map((m) => m.id));
-  const attempt = (pitch = minimumPitch) => {
-    const up = side(upper, width, shown, radius, measure, pitch),
+  const symbols = new Set<string>();
+  const leaders = new Set(
+    groups.flatMap(({ items }) => [
+      ...leadingMembers(
+        items.map(({ member }) => ({
+          id: member.id,
+          quotes:
+            member.quotes ??
+            (member.share === null ? [] : [{ basis: "", share: member.share }]),
+        })),
+      ),
+    ]),
+  );
+  const starCount = (plan: Plan) =>
+    plan.rows.flat().reduce((n, group) => n + group.stars.length, 0);
+  const attempt = () => {
+    const up = side(
+        upper,
+        width,
+        shown,
+        symbols,
+        radius,
+        measure,
+        minimumPitch,
+      ),
       down = side(
         lower,
         width,
         shown,
+        symbols,
         radius,
         measure,
-        pitch,
+        minimumPitch,
         focusId !== undefined && shown.size < members.length ? hintHeight : 0,
       );
-    return up &&
-      down &&
-      up.height + down.height + topFocus + bottomFocus <= height
-      ? { up, down }
-      : undefined;
+    if (!up || !down) return;
+    if (up.height + down.height + topFocus + bottomFocus <= height)
+      return { up, down };
   };
   let planned = attempt();
   if (!planned) {
+    // Measured group footprints compete for room. Prefer retaining full
+    // groups in ascending size and keep exceptional symbol slots in the rest.
     shown.clear();
-    // Small groups have first claim on room. Large owners are then protected
-    // before promoting whole remaining groups in order of size.
-    const priority = [...groups].sort(
-      (a, b) =>
-        a.items.length - b.items.length || a.sort.localeCompare(b.sort, "de"),
-    );
     planned = attempt();
     if (!planned)
       throw new Error("Sternwolken passen nicht in den verfügbaren Raum");
-    const add = (list: readonly Item[]) => {
-      const ids = list.map((i) => i.member.id).filter((id) => !shown.has(id));
-      if (!ids.length) return;
-      ids.forEach((id) => shown.add(id));
-      const candidate = attempt();
-      if (candidate) planned = candidate;
-      else ids.forEach((id) => shown.delete(id));
+    const smallest = [...groups].sort(
+      (a, b) =>
+        a.items.length - b.items.length || a.sort.localeCompare(b.sort, "de"),
+    );
+    const name = (items: readonly Item[]) => {
+      const ids = items
+        .map(({ member }) => member.id)
+        .filter((id) => !shown.has(id));
+      for (const id of ids) shown.add(id);
+      const full = attempt();
+      if (full) planned = full;
+      else for (const id of ids) shown.delete(id);
     };
-    for (const g of priority.filter((g) => g.items.length <= 3)) add(g.items);
-    for (const item of all
-      .filter((i) => (i.member.share ?? -1) >= 5)
-      .sort((a, b) => order(a.member, b.member)))
-      add([item]);
-    for (const g of priority.filter((g) => g.items.length > 3)) add(g.items);
+    for (const { items } of smallest.filter((g) => g.items.length <= 3))
+      name(items);
+    for (const id of leaders) {
+      if (shown.has(id)) continue;
+      symbols.add(id);
+      const withSymbol = attempt();
+      if (withSymbol) planned = withSymbol;
+      else symbols.delete(id);
+    }
+    for (const { items } of smallest.filter((g) => g.items.length > 3))
+      name(items);
+    for (const id of symbols)
+      name(all.filter(({ member }) => member.id === id));
   }
   const { up, down } = planned;
   const spare = height - topFocus - bottomFocus - up.height - down.height;
-  const starCount = (plan: Plan) =>
-    plan.rows.flat().reduce((n, group) => n + group.stars.length, 0);
-  const upperStars = starCount(up);
-  const lowerStars = starCount(down);
+  const upperStars = Math.sqrt(starCount(up));
+  const lowerStars = Math.sqrt(starCount(down));
   const extra =
     upperStars + lowerStars
       ? (spare * upperStars) / (upperStars + lowerStars)
@@ -319,10 +356,13 @@ export function arrange(
     bottom: point.y + item.height - radius - 2 * padding + reach,
   });
   for (const item of all) {
-    if (!shown.has(item.member.id)) continue;
-    const point = at.get(item.member.id)!;
+    const id = item.member.id;
+    if (!shown.has(id) && !symbols.has(id)) continue;
+    const point = at.get(id)!;
     fixedPoints.push(point);
-    fixed.push(boxOf(item, point));
+    fixed.push(
+      shown.has(id) ? boxOf(item, point) : square(point, radius + reach),
+    );
   }
   const captionBox = (text: string, point: Point) => {
     const half = measure.row({ text }) / 2 + 2;
@@ -358,7 +398,9 @@ export function arrange(
   if (clouds.length) {
     const starBoxes = new Map(
       all
-        .filter((item) => !shown.has(item.member.id))
+        .filter(
+          (item) => !shown.has(item.member.id) && !symbols.has(item.member.id),
+        )
         .map(({ member }) => [member.id, square(at.get(member.id)!, 4)]),
     );
     // An index of painted star cores makes compound-space tests local,
@@ -388,11 +430,10 @@ export function arrange(
       box.bottom <= (above ? -topFocus : height - top - hintHeight - 2) &&
       clearOfStars(box, ignore) &&
       !captions.some((caption) => overlaps(box, caption));
-    // Promote the strongest individual star wherever its existing real
-    // location can support the entire symbol, name and figures. Do not need
-    // a whole group's names to fit at once.
+    // Fill an individual name slot wherever there is room for the measured
+    // symbol, name and figures. This does not require the entire group to fit.
     for (const item of all
-      .filter((i) => !shown.has(i.member.id))
+      .filter((i) => !shown.has(i.member.id) && !symbols.has(i.member.id))
       .sort((a, b) => order(a.member, b.member))) {
       const id = item.member.id;
       const origin = at.get(id)!;
@@ -400,7 +441,9 @@ export function arrange(
       // inherited from the size of the symbol/name block, not a layout quota.
       // A point converted on the edge of a group remains in that angular fan.
       const angle = Math.atan2(origin.x, Math.abs(origin.y));
-      const max = screen.narrow ? 48 : Math.max(100, item.width + 55);
+      const max = screen.narrow
+        ? Math.min(width / 3, Math.max(48, item.height + item.width / 2))
+        : Math.max(100, item.width + 55);
       let best: Point | undefined;
       for (let distance = 0; distance <= max && !best; distance += 12) {
         const count = distance ? Math.ceil(distance / 8) * 4 : 1;
@@ -574,7 +617,10 @@ export function arrange(
         ),
       );
     }
-    opens.set(id, { sign, name: Math.max(sign * 1.05, name) });
+    opens.set(id, {
+      sign: symbols.has(id) ? 1 : sign,
+      name: Math.max(symbols.has(id) ? 1.05 : sign * 1.05, name),
+    });
   }
   return {
     at,

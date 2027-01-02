@@ -16,6 +16,7 @@ import {
 } from "./camera.ts";
 import { sides } from "./closeup.ts";
 import { cloudHeadings, cloudLanes } from "./cloud-render.ts";
+import { neighborNameSides } from "./cloud-opening-room.ts";
 import { CloudFrameMemo } from "./cloud-frame.ts";
 import {
   compactWayFits,
@@ -1040,9 +1041,7 @@ export class Picture {
               ),
         first:
           beside ??
-          (opening || (active.clouds && narrow && role === "chosen")
-            ? 2
-            : undefined),
+          (opening || (active.clouds && role === "chosen") ? 2 : undefined),
         promised: certain ? (beside ?? 2) : undefined,
         sides: this.sidesFor(active, item, focus!, morph),
       };
@@ -1058,20 +1057,11 @@ export class Picture {
   ) {
     if (morph > 0.5 && !active.way?.sides.has(id)) {
       if (id === active.id) return active.sides;
-      if (active.members.has(id)) {
-        // Outward from the selection.
-        const dx = x - focus.x,
-          dy = y - focus.y;
-        const order =
-          Math.abs(dx) < (this.narrow ? 45 : 70)
-            ? dy < 0
-              ? [3, 0, 1, 6, 7, 2]
-              : [2, 0, 1, 4, 5, 3]
-            : dx > 0
-              ? [0, 2, 3, 4, 6, 1, 5, 7]
-              : [1, 2, 3, 5, 7, 0, 4, 6];
-        return [...order, 8, 9, 10, 11, 12, 13, 14, 15];
-      }
+      if (active.members.has(id))
+        return neighborNameSides(
+          { x: x - focus.x, y: y - focus.y },
+          this.narrow,
+        );
     }
     return [0, 1, 2, 3, 4, 5, 6, 7];
   }

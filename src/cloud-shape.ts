@@ -31,6 +31,7 @@ function cells(
   inner: number,
   step: number,
   blocked: readonly Rect[],
+  roundness = 3.2,
 ) {
   const available: Cell[] = [];
   let index = 0;
@@ -40,7 +41,8 @@ function cells(
       const py = y + (chance(index + 137) - 0.5) * step;
       const point = { x: px, y: py * dir };
       const angle = Math.atan2(px, py);
-      const reach = (Math.abs(px) / halfWidth) ** 3.2 + (py / depth) ** 3.2;
+      const reach =
+        (Math.abs(px) / halfWidth) ** roundness + (py / depth) ** roundness;
       if (
         Math.abs(px) > halfWidth ||
         py < 12 ||
@@ -134,13 +136,38 @@ export function shapeClouds(
   // Prefer the same rounded fan with less empty space between its stars.
   const halfWidth = width / 2 - 12;
   const availableDepth = depth - 12;
-  for (const [rim, lane, reach, rayGap, w, h] of [
+  // Start with a footprint scaled to its kernels. When the measured marks
+  // or neighboring sectors take real room, expand to the available fan.
+  const span = 42 + 7.5 * Math.sqrt(count);
+  const widthFit = Math.min(halfWidth, span * (width < 550 ? 1 : 1.3));
+  const depthFit = Math.min(availableDepth, span * 0.9);
+  for (const [rim, lane, reach, rayGap, w, h, roundness] of [
+    [1, 5, sweep, 0.0025, widthFit, depthFit, 2.4],
+    [
+      1,
+      4,
+      sweep,
+      0.0015,
+      Math.min(halfWidth, widthFit * 1.5),
+      availableDepth,
+      2.65,
+    ],
     [1, 5, sweep, 0.0025, halfWidth * 0.8, availableDepth * 0.8],
     [1, 5, sweep, 0.0025, halfWidth, availableDepth],
     [1, 3, 1.56, 0.0015, halfWidth, availableDepth],
     [1.32, 0, 1.57, 0.0008, halfWidth, availableDepth],
   ]) {
-    const area = cells(w, h, above ? -1 : 1, rim, reach, inner, 5, blocked);
+    const area = cells(
+      w,
+      h,
+      above ? -1 : 1,
+      rim,
+      reach,
+      inner,
+      5,
+      blocked,
+      roundness,
+    );
     const result = new Map<string, Point>();
     const placed = [...fixed];
     let used = 0;
@@ -248,7 +275,12 @@ export function cloudCaption(
     const ownCenter = Math.min(...stars.map(toCenter));
     const foreignCenter = Math.min(...other.map(toCenter));
     const own = Math.min(...stars.map((star) => distance(point, star)));
-    if (guide ? ownCenter > 72 : ownCenter > foreignCenter || own > 24) return;
+    if (
+      guide
+        ? ownCenter > Math.max(72, half + 32)
+        : ownCenter > foreignCenter || own > 24
+    )
+      return;
     const score =
       fromMiddle * 0.22 +
       own +
