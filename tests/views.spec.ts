@@ -1,4 +1,9 @@
-import { test as base, expect, type Page } from "@playwright/test";
+import {
+  test as base,
+  expect,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
 import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
@@ -14,11 +19,13 @@ import { calculatedLineCount, institutionId } from "./stock.ts";
 import { renderAtlas } from "./render.ts";
 import { pathToFileURL } from "node:url";
 import {
+  back,
   onWay,
   phone,
   settled,
   show,
   sightButton,
+  title,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -189,30 +196,43 @@ test.describe(() => {
   });
 });
 
-test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", async ({
+/** Both input devices activate the actual position on the map. */
+async function tap(page: Page, target: Locator) {
+  if (phone(page)) await target.tap();
+  else await target.click();
+}
+
+test("Linie und Wert öffnen den Weg, eine Institution wechselt den Fokus", async ({
   page,
 }) => {
   await open(page, oldenburg);
   await show(page, "Einfluss");
-  const back = page.getByRole("button", { name: "Zurück", exact: true });
-  for (const target of [
-    figure(page, "Brandkasse Hannover"),
-    net(page).getByRole("button", { name: "Brandkasse Hannover", exact: true }),
-  ]) {
-    await target.click();
-    // From the top down, with every institution between.
-    await expect(way(page)).toBeVisible();
-    expect(await names(page)).toEqual([
-      "Brandkasse Hannover",
-      "Landesbrandkasse Oldenburg",
-      oldenburg,
-    ]);
-    await back.click();
-    await expect(way(page)).toHaveCount(0);
-    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
-  }
-  const { x, y } = await onLine(page, "Brandkasse Hannover", oldenburg, 0.7);
-  await page.mouse.click(x, y);
+  const brandkasse = "Brandkasse Hannover";
+  const institution = net(page).getByRole("button", {
+    name: brandkasse,
+    exact: true,
+  });
+  await institution.press("Enter");
+  await expect(title(page)).toHaveText(brandkasse);
+  await expect(wayResult(page)).toHaveCount(0);
+  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
+  await back(page).click();
+  await expect(title(page)).toHaveText(oldenburg);
+  await settled(page);
+
+  await tap(page, figure(page, brandkasse));
+  await expect(way(page)).toBeVisible();
+  expect(await names(page)).toEqual([
+    brandkasse,
+    "Landesbrandkasse Oldenburg",
+    oldenburg,
+  ]);
+  await back(page).click();
+  await expect(way(page)).toHaveCount(0);
+  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Einfluss");
+  const { x, y } = await onLine(page, brandkasse, oldenburg, 0.7);
+  if (phone(page)) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
   await expect(way(page)).toBeVisible();
 });
 
@@ -813,30 +833,112 @@ test("Am Zweckverband selbst stehen Bruch, Prozentwert und der Hinweis zu den St
   ).toHaveText("7/18 (38,89 %)");
 });
 
-test("Auch ein Träger mit offenem Anteil öffnet den Weg, der zur Beziehung führt", async ({
-  page,
-}) => {
+test.describe(() => {
+  test.use({ observeHoldings: true });
   const owner = "Lüneburgische Landschaft";
-  await open(page, "Brandkasse Hannover");
-  for (const sight of ["Einfluss", "Vermögen"] as const) {
-    await show(page, sight);
-    await net(page).getByRole("button", { name: owner, exact: true }).click();
-    expect(await names(page)).toEqual([owner, "Brandkasse Hannover"]);
-    await expect(
-      net(page).getByRole("button", {
-        name: `${owner} → Brandkasse Hannover · `,
-      }),
-    ).toHaveText("offen");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Brandkasse Hannover",
-    );
-    await wayResult(page).getByRole("button", { name: "Beziehung" }).click();
-    const panel = page.getByRole("dialog");
-    await expect(panel).toContainText("ist Träger von");
-    await panel.getByRole("button", { name: "Schließen" }).click();
-    await page.getByRole("button", { name: "Zurück", exact: true }).click();
-    await expect(wayResult(page)).toHaveCount(0);
+  const brandkasse = "Brandkasse Hannover";
+  const relationId = "lueneburgische-landschaft-lbk";
+  const pair = "lueneburgische-landschaft landschaftliche-brandkasse-hannover";
+
+  async function tapStroke(page: Page, id: string) {
+    await settled(page);
+    const point = process.env.ATLAS_URL
+      ? await onLine(page, owner, brandkasse, 0.65)
+      : await page.evaluate((id) => window.holdingsStrokePoint(id), id);
+    expect(point, `Treffer auf dem gezeichneten Strich: ${id}`).toBeDefined();
+    const { x, y } = point!;
+    if (phone(page)) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
   }
+
+  async function expectTrägerschaft(page: Page) {
+    const panel = page.getByRole("dialog", { name: "Detailansicht" });
+    const connection = panel.getByRole("region", { name: "Verbindung" });
+    await expect(connection.getByRole("heading", { level: 2 })).toHaveText(
+      `${owner} → ${brandkasse}`,
+    );
+    await expect(connection).toContainText("ist Träger von");
+    await expect(
+      connection.getByRole("heading", { name: "Quelle" }),
+    ).toBeVisible();
+    await connection.getByRole("button", { name: "Wortlaut" }).click();
+    await expect(panel).toContainText(
+      "Träger der Brandkasse sind die sechs historischen Landschaften",
+    );
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  }
+
+  for (const sight of ["Einfluss", "Vermögen"] as const) {
+    test(`Offene Trägerschaft in „${sight}“: Fokus über die Landschaft, Weg über Linie und „offen“`, async ({
+      page,
+    }) => {
+      await open(page, brandkasse);
+      await show(page, sight);
+      const institution = net(page).getByRole("button", {
+        name: owner,
+        exact: true,
+      });
+      const label = institution.locator("span");
+      for (const target of [institution, label]) {
+        await expect(target).toBeInViewport();
+        await tap(page, target);
+        await expect(title(page)).toHaveText(owner);
+        await expect(wayResult(page)).toHaveCount(0);
+        await expect(sightButton(page)).toHaveAccessibleName(
+          `Ansicht: ${sight}`,
+        );
+        await back(page).click();
+        await expect(title(page)).toHaveText(brandkasse);
+        await expect(sightButton(page)).toHaveAccessibleName(
+          `Ansicht: ${sight}`,
+        );
+        await settled(page);
+      }
+
+      const quote = link(page, owner, brandkasse);
+      for (const target of ["stroke", "quote"] as const) {
+        await expect(quote).toHaveText("offen");
+        if (target === "stroke") await tapStroke(page, `total ${pair}`);
+        else await tap(page, quote);
+        await expect(wayResult(page)).toHaveAccessibleName(
+          `Weg von ${owner} zu ${brandkasse}`,
+        );
+        await expect(title(page)).toHaveText(brandkasse);
+        expect(await names(page)).toEqual([owner, brandkasse]);
+        await expect(net(page).locator(".quote:not(.beyond)")).toHaveCount(1);
+        await expect(quote).toHaveText("offen");
+        if (target === "stroke") await tapStroke(page, `step ${pair}`);
+        else await tap(page, quote);
+        await expectTrägerschaft(page);
+        await wayResult(page)
+          .getByRole("button", { name: "Beziehung" })
+          .click();
+        await expectTrägerschaft(page);
+        await back(page).click();
+        await expect(wayResult(page)).toHaveCount(0);
+        await settled(page);
+      }
+    });
+  }
+
+  test("In „Unmittelbar“ wechselt die Institution den Fokus, ihre Linie öffnet die Beziehung", async ({
+    page,
+  }) => {
+    await open(page, brandkasse);
+    await tap(
+      page,
+      net(page).getByRole("button", { name: owner, exact: true }),
+    );
+    await expect(title(page)).toHaveText(owner);
+    await expect(sightButton(page)).toHaveAccessibleName(
+      "Ansicht: Unmittelbar",
+    );
+    await back(page).click();
+    await expect(title(page)).toHaveText(brandkasse);
+    await tapStroke(page, relationId);
+    await expectTrägerschaft(page);
+    await expect(wayResult(page)).toHaveCount(0);
+  });
 });
 
 test("Escape schließt erst das Blatt, dann den Weg", async ({ page }) => {

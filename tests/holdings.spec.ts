@@ -7,6 +7,7 @@ import {
   settled,
   show,
   sightButton,
+  wayResult,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -552,9 +553,12 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     expect(exactRecordedStroke(line, evidence)).toBe(true);
   }
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
-  await expect(panel).toContainText("ist Träger von");
+  await wayResult(page).getByRole("button", { name: "Beziehung" }).click();
+  await expect(panel.getByRole("region", { name: "Verbindung" })).toContainText(
+    "ist Träger von",
+  );
   await expect(panel).not.toContainText("Berechnete Beteiligung");
-  await panel.getByRole("button", { name: "Schließen" }).click();
+  await backToNet(page);
   await choose("Öffentliche Leben Oldenburg");
   await expect(toggle).toHaveAccessibleDescription(
     assets("Öffentliche Leben Oldenburg").description,

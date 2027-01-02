@@ -7,7 +7,7 @@ import { spots } from "../src/closeup.ts";
 import { figureText, rowsOf } from "../src/lines.ts";
 import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
 import { halfSymbol, wayPointRoom } from "../src/sizes.ts";
-import { gap, overlaps, square } from "../src/point.ts";
+import { gap, holds, mix, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
 import {
   watchNet,
@@ -357,11 +357,47 @@ function paintedPose() {
   };
 }
 
+/** Find a native pointer position on the painted stroke, clear of its label. */
+function holdingsStrokePoint(id: string) {
+  if (!last || !live || !paintedPose()) throw Error("not final");
+  const { frame, paint } = last;
+  const open = frame.open.find((row) => row.own && row.line.id === id);
+  if (!open) return;
+  const stroke = paint.strokes.find(
+    ({ from, to }) => gap(from, open.from) < 1e-6 && gap(to, open.to) < 1e-6,
+  );
+  if (!stroke) return;
+  const zone = document
+    .querySelector(".viewport canvas")!
+    .getBoundingClientRect();
+  const { width, height, foot } = frame.screen;
+  const scale = zone.width / width;
+  const screen = {
+    left: 1,
+    top: 1,
+    right: width - 1,
+    bottom: height - foot - 1,
+  };
+  const labels = [...frame.labels.values(), ...frame.figures];
+  const length = Math.ceil(gap(stroke.from, stroke.to));
+  for (let i = 1; i < length; i++) {
+    const t = i / length;
+    const x = Math.round(zone.x + mix(stroke.from.x, stroke.to.x, t) * scale);
+    const y = Math.round(zone.y + mix(stroke.from.y, stroke.to.y, t) * scale);
+    const p = { x: (x - zone.x) / scale, y: (y - zone.y) / scale };
+    if (!holds(screen, p) || labels.some((label) => holds(label, p))) continue;
+    const found = live.hit(p);
+    if (found && "line" in found && found.line === open.line) return { x, y };
+  }
+}
+
 declare global {
   interface Window {
     holdingsObserved: typeof observed;
     holdingsPaintedPose: typeof paintedPose;
+    holdingsStrokePoint: typeof holdingsStrokePoint;
   }
 }
 window.holdingsObserved = observed;
 window.holdingsPaintedPose = paintedPose;
+window.holdingsStrokePoint = holdingsStrokePoint;

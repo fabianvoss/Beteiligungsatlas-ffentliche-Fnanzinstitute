@@ -135,10 +135,12 @@ export function HelpRules() {
       </p>
       <h3>Rechenweg und Nachweise</h3>
       <p>
-        Eine Linie, Quote oder Institution am Ende einer berechneten Verbindung
-        öffnet den Weg. „Rechenweg“ zeigt die Schritte samt Bezugsgrößen und
-        Fundstellen. Wortlaut und Fundstellen sind offline lesbar. Für das
-        Originaldokument öffnet der Link die Quelle.
+        Symbol, Stern und Name wählen die Institution in derselben Ansicht aus.
+        Linie und Quote öffnen den Weg einer berechneten Beteiligung. Bei
+        offener Trägerschaft öffnen die Linie und „offen“ den Weg. Von dort
+        führt „Beziehung“ zu den Belegen. „Rechenweg“ zeigt die Schritte samt
+        Bezugsgrößen und Fundstellen. Wortlaut und Fundstellen sind offline
+        lesbar. Für das Originaldokument öffnet der Link die Quelle.
       </p>
     </section>
   );
