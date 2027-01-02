@@ -410,8 +410,16 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await expect(panel).toContainText("Land Niedersachsen an NORD/LB");
   await expect(panel).toContainText("9,12 % + 48,99 % ≈ 58,11 %");
   await backToNet(page);
-  await toggle.click();
-  await expect(share).toHaveText("9,12 %");
+  await show(page, "Unmittelbar");
+  const direct = await approachLine(
+    page,
+    "Land Niedersachsen",
+    "Land Niedersachsen",
+    "NORD/LB",
+    true,
+  );
+  await expect(direct).toBeInViewport({ ratio: 1 });
+  await expect(direct).toHaveText("9,12 %");
 });
 
 async function verifyAssetOpening(page: Page, name: string) {
