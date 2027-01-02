@@ -294,6 +294,8 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
 }, info) => {
+  // The pixel check can build and open a second page with the map.
+  test.setTimeout(60_000);
   await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
