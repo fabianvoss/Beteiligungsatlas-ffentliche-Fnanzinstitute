@@ -99,7 +99,7 @@ export function OwnerChart({
         3;
       const next = {
         width: element.clientWidth,
-        height: Math.max(100, Math.min(maxHeight, Math.floor(available))),
+        height: Math.max(0, Math.min(maxHeight, Math.floor(available))),
       };
       resize((prior) =>
         prior.width === next.width && prior.height === next.height

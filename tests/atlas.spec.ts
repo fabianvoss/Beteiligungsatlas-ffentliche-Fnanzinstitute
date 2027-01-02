@@ -42,8 +42,12 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   }
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const owners = panel.getByRole("region", { name: "Eigentümer" });
+  await owners
+    .getByRole("button", { name: "Alle Eigentümer als Liste" })
+    .click();
   await expect(owners).toContainText("48,99 %");
   await expect(owners).not.toContainText("58,11 %");
+  await panel.getByRole("button", { name: "Zurück", exact: true }).click();
   await panel.getByText("Mehr", { exact: true }).click();
   await expect(
     panel.getByText("3.182.164.975,31 €", { exact: true }).first(),
