@@ -1,5 +1,6 @@
 import type { loadAtlas } from "./atlas.ts";
 import {
+  openAssociationShare,
   relationshipSources,
   reportedQuote,
   type SourceGroup,
@@ -35,8 +36,9 @@ function entries(atlas: Atlas, list: Entry[]): SheetEntry[] {
       }
       const row = atlas.relationship(entry.opens.relationship);
       const reported = reportedQuote(atlas, row);
-      const figure =
-        row.associationShare && row.bp === null
+      const figure = openAssociationShare(atlas, row)
+        ? "Verbandsanteil offen"
+        : row.associationShare && row.bp === null
           ? associationFigure(row)
           : entry.figure;
       return {
@@ -119,7 +121,9 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     .map((row) => ({
       relationship: row.id,
       id: row.source === p.id ? row.target : row.source,
-      figure: row.open ?? row.kind ?? "Prüfung offen",
+      figure: openAssociationShare(atlas, row)
+        ? "Verbandsanteil offen"
+        : (row.open ?? row.kind ?? "Prüfung offen"),
     }));
 
   const more: Fact[] = [];

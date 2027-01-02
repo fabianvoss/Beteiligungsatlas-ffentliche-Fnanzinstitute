@@ -64,6 +64,14 @@ export type ConnectionSelection =
   | { kind: "share"; source: string; target: string }
   | { kind: "way"; sight: Calculated; stake: ViewStake };
 
+/** Whether this member belongs to a documented but incomplete share allocation. */
+export function openAssociationShare(atlas: Atlas, row: Connection) {
+  return (
+    row.associationBp === null &&
+    (atlas.profile(row.target).association?.rows.includes(row) ?? false)
+  );
+}
+
 /** Wording for a published figure whose scope differs from direct ownership. */
 export function reportedQuote(atlas: Atlas, row: Connection) {
   if (!row.combined) return;
@@ -153,7 +161,11 @@ export function connection(atlas: Atlas, selection: ConnectionSelection) {
           direct.capitalParticipation
         ),
       }),
-      value: association ? associationFigure(direct) : undefined,
+      value: openAssociationShare(atlas, direct)
+        ? "Verbandsanteil offen"
+        : association
+          ? associationFigure(direct)
+          : undefined,
       bp: direct.bp ?? direct.associationBp,
       amount: direct.cents === null ? undefined : euro(direct.cents),
       groups,

@@ -484,11 +484,14 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
     shares.getByRole("button", { name: /Beziehung zu Sparkasse A/ }),
   ).toContainText("38,89 %");
   await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
-  await expect(
-    sheet
-      .getByRole("region", { name: "Mitglieder" })
-      .getByRole("button", { name: /Beziehung zu Sparkasse B/ }),
-  ).toContainText("offen");
+  const memberWithOpenShare = sheet
+    .getByRole("region", { name: "Mitglieder" })
+    .getByRole("button", { name: /Beziehung zu Sparkasse B/ });
+  await expect(memberWithOpenShare).toContainText("Verbandsanteil offen");
+  await memberWithOpenShare.click();
+  await expect(panel.getByRole("region", { name: "Verbindung" })).toContainText(
+    "Verbandsanteil offen",
+  );
   await fromProfile(page, "Landesbank", "Sparkasse A");
   await expect(result).toContainText("14,00 %");
   await expect(result).not.toContainText("rund");
