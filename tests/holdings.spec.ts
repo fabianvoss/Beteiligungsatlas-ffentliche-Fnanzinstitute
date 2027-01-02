@@ -281,6 +281,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
         ({ id }) => id === memberId,
       );
       expect(near.focus).toBe(institution);
+      expect(near.camera).not.toEqual(opening.camera);
       expect(nearQuote, line.id).toMatchObject({
         painted: true,
         hit: true,
