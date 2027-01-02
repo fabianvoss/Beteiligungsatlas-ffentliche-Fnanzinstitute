@@ -157,9 +157,11 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
   const name =
     fullName &&
     symbols.and(network.getByRole("button", { name: fullName, exact: true }));
+  const namedSymbol =
+    name && name.and(network.locator(".planet:not(.point):has(> span)"));
   for (let i = 0; i < 8; i++) {
     if (
-      name ? i && (await name.locator("span").count()) : !(await hint.count())
+      namedSymbol ? i > 0 && (await namedSymbol.count()) : !(await hint.count())
     )
       break;
     await zoom(page, "in", middle);
