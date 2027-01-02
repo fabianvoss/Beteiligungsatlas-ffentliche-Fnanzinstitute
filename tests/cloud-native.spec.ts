@@ -42,7 +42,7 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   const desktop = info.project.name === "Desktop";
   await openMap(page, desktop);
   await choose(page, "VBG");
-  const id = "kreis-und-stadtsparkasse-erding-dorfen";
+  const id = "sparkasse-suedwestpfalz";
   const sample = () => page.evaluate((id) => window.cloudTarget(id), id);
   const before = await sample();
   expect(before.target.symbol).toBe(false);
@@ -133,6 +133,7 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
   const closeup = await snapshot();
   const near = closeup.points.find((p) => p.id === star.id);
   expect(near?.symbol).toBe(true);
+  expect(near?.diameter).toBeCloseTo(desktop ? 34 : 28);
   expect(near?.name?.length).toBeGreaterThan(0);
   expect(near?.painted).toBe(true);
   expect(near?.exact).toEqual({ institution: star.id });
