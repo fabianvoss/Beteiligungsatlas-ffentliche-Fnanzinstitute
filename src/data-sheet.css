@@ -111,7 +111,7 @@
 
 .sheet-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(80px, auto);
+  grid-template-columns: minmax(0, 1fr) fit-content(60%);
   gap: 8px;
 }
 
@@ -121,6 +121,7 @@
 }
 
 .sheet-row button:last-child {
+  min-width: 80px;
   justify-content: flex-end;
   text-align: end;
   font-variant-numeric: tabular-nums;
