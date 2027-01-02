@@ -4,9 +4,9 @@ import { ends, type Frame } from "../src/frame.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { spots } from "../src/closeup.ts";
-import { rowsOf } from "../src/lines.ts";
+import { figureText, rowsOf } from "../src/lines.ts";
 import { lineHeight, nameWidth, rowBox } from "../src/lettering.ts";
-import { halfSymbol } from "../src/sizes.ts";
+import { halfSymbol, wayPointRoom } from "../src/sizes.ts";
 import { gap, overlaps, square } from "../src/point.ts";
 import type { Measure } from "../src/open-sky.ts";
 import {
@@ -84,13 +84,13 @@ Painter.prototype.paint = function (frame, step) {
   }
   return result;
 };
-function observed() {
+function observed(lineId?: string) {
   if (!last || !live) throw Error("no frame");
   const { frame, paint, dashes } = last;
   if ((live as unknown as { last: Frame }).last !== frame)
     throw Error("not final");
   const scene = sceneOf(frame),
-    own = frame.open.filter((o) => o.own),
+    own = frame.open.filter((o) => o.own && (!lineId || o.line.id === lineId)),
     members = [...new Set(own.flatMap((o) => [o.line.source, o.line.target]))];
   const evidence = observeNet(
     live,
@@ -103,15 +103,24 @@ function observed() {
   const zone = document
     .querySelector(".viewport canvas")!
     .getBoundingClientRect();
-  // Conservative room proof for a direct stake in a narrow, non-way net. Every
+  // Own names leave room for painted neighboring stars as well as symbols.
+  const hitStars = new Set(
+    evidence.members
+      .filter(({ painted, hit, symbol }) => painted && hit && !symbol)
+      .map(({ id }) => id),
+  );
+  const protectedStars = scene.institutions.filter(
+    (p) => !p.symbol && hitStars.has(p.id),
+  );
+  // Conservative room proof for a proven stake in a narrow, non-way net. Every
   // possible full name+quote slot must be blocked by the edge or an actual
   // painted own detail. Names and figures must have independent observed
   // paint evidence; an empty or merely planned slot is not a blocker.
-  const room = own.flatMap(({ line }) => {
+  const room = (lineId ? [] : own).flatMap(({ line }) => {
     if (
       !frame.screen.narrow ||
       frame.selection?.way ||
-      line.style !== "recorded" ||
+      line.style === "unproven" ||
       !line.value
     )
       return [];
@@ -216,6 +225,11 @@ function observed() {
           ...protectedSymbols
             .filter((p) => overlaps(box, square(p, p.size / 2)))
             .map((p) => p.id),
+          ...protectedStars
+            .filter(
+              (p) => p.id !== id && overlaps(box, square(p, wayPointRoom)),
+            )
+            .map((p) => "star:" + p.id),
           ...protectedDetails
             .filter((p) => overlaps(box, p.box))
             .map((p) => p.id),
@@ -226,15 +240,16 @@ function observed() {
       {
         id: line.id,
         member: id,
-        value: line.value,
+        value: figureText(line),
         block: { width: block.width, height: block.height, lines: block.lines },
         slots,
         protectedDetails,
       },
     ];
   });
+  const cloudSelection = lineId ? undefined : frame.selection;
   const cloud =
-    frame.selection?.clouds &&
+    cloudSelection?.clouds &&
     (() => {
       const ground = {
         left: 0,
@@ -274,7 +289,7 @@ function observed() {
           symbol,
           painted: painted.has(id),
         })),
-        lines: frame.selection.lines.map((l) => {
+        lines: cloudSelection.lines.map((l) => {
           const [from, to] = ends(l, frame);
           const matches = paint.strokes.filter(
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
@@ -308,6 +323,7 @@ function observed() {
       target: o.line.target,
       style: o.line.style,
       quote: o.line.value,
+      label: figureText(o.line),
       name: o.line.name,
       from: o.from,
       to: o.to,
@@ -324,9 +340,28 @@ function observed() {
     evidence,
   };
 }
+
+/** Use the frame that actually reached the canvas, including its way state. */
+function paintedPose() {
+  if (
+    !last ||
+    !live ||
+    (live as unknown as { last: Frame }).last !== last.frame
+  )
+    return undefined;
+  const { frame } = last;
+  return {
+    focus: frame.selection?.id,
+    camera: frame.camera,
+    way: Boolean(frame.selection?.way),
+  };
+}
+
 declare global {
   interface Window {
     holdingsObserved: typeof observed;
+    holdingsPaintedPose: typeof paintedPose;
   }
 }
 window.holdingsObserved = observed;
+window.holdingsPaintedPose = paintedPose;

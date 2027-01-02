@@ -1,11 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import {
-  calculation,
-  settled,
-  show,
-  sightButton,
-  toggleFilters,
-} from "./controls.ts";
+import { calculation, settled, show, sightButton } from "./controls.ts";
 import { pathToFileURL } from "node:url";
 import {
   combinedStake,
@@ -159,12 +153,6 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
 }) => {
   await page.goto(url);
   const { panel, result, paths } = parts(page);
-  await fromNet(page, "SVBW", "LBBW");
-  await expect(result).toContainText("40,53 %");
-  const note =
-    "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu";
-  await expect(paths).toContainText(note);
-  await expect(result).not.toContainText(note);
   await fromNet(page, "FIDES Gamma", "NORD/LB");
   await expect(result).toContainText("Der Rechenweg enthält eine Einordnung");
   // The Helaba and the SGVHT own shares in each other, by way of the
@@ -205,13 +193,13 @@ test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   );
 });
 
-test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, Beziehung und Profil erkennbar", async ({
+test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen Quoten, Beziehung und Profil erkennbar", async ({
   page,
 }) => {
   await page.goto(url);
   await choose(page, "SVBW");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const { panel, result, paths } = parts(page);
+  const { panel } = parts(page);
   const list = panel.getByRole("region", { name: "Mittelbare Beteiligungen" });
   for (const [name, value] of [
     ["Austria Beteiligung", "27,02 %"],
@@ -224,45 +212,40 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, Rechnung, B
         exact: true,
       }),
     ).toBeVisible();
-  await fromNet(page, "SVBW", "LBBW");
+  await panel.getByRole("button", { name: "Schließen" }).click();
+  await show(page, "Vermögen");
+  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  await expect(panel).toContainText(
+    "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
+  );
+  await panel.getByRole("button", { name: "Beziehung und Nachweise" }).click();
   const marker =
     "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
-  await expect(result).toContainText(
-    "Gesamt, einschließlich zugerechneter Anteile40,53 %",
-  );
-  await expect(result).toContainText(
-    "Unmittelbarnicht gesondert veröffentlicht",
-  );
-  await expect(result).toContainText(marker);
-  await expect(paths).toContainText("Unmittelbar und zugerechnet");
-  await paths.getByRole("button", { name: "Beziehung SVBW zu LBBW" }).click();
   await expect(panel).toContainText(marker);
   await panel.getByText("Nachweise zum Umfang der Quote").click();
   await expect(panel.getByRole("article").first()).toBeVisible();
   await expect(panel).toContainText("werden diese Anteile ihm zugerechnet");
+  await expect(panel).toContainText(
+    "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
+  );
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
   await expect(panel.getByRole("table")).toContainText("40,53 %");
   await expect(panel).toContainText(marker);
 });
 
-test("Die L-Bank-Quote an der BWK zählt als Mindestwert, solange ihr Umfang ungeklärt ist", async ({
+test("Bei der BWK stehen die belegte unmittelbare L-Bank-Quote und ihr mittelbarer Anteil getrennt", async ({
   page,
 }) => {
   await page.goto(url);
   await fromProfile(page, "BWK", "L-Bank");
   const { panel, result, paths } = parts(page);
-  await expect(result).toContainText("Mindestens belegt10,00 %");
-  await expect(result).toContainText("Gesamtoffen");
-  await expect(panel).not.toContainText("10,75 %");
-  await expect(result).toContainText(
-    "Die Quote L-Bank an BWK kann mittelbare Anteile schon enthalten",
-  );
-  await result.getByRole("button", { name: "Im Rechenweg zeigen" }).click();
-  const openStep = panel.locator(".open-step");
-  await expect(openStep).toBeFocused();
-  await expect(openStep).toContainText("L-Bank");
+  await expect(result).toContainText("Gesamt, soweit erfasst10,75 %");
+  await expect(result).toContainText("Unmittelbar10,00 %");
+  await expect(result).toContainText("Mittelbar0,75 %");
+  await expect(paths).toHaveCount(2);
+  await expect(paths.nth(0)).toContainText("getrennte Gesellschafter");
   await expect(paths.nth(1)).toContainText(
-    "Möglicherweise bereits enthalten in der Quote L-Bank an BWK. Zählt nicht zusätzlich.",
+    "über Landesbeteiligungen BW und LBBW",
   );
   // The LBBW quote is a direct holding.
   await expect(panel).not.toContainText("Quote LBBW an BWK auch mittelbar");
@@ -498,7 +481,7 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   await expect(panel.locator(".open-step")).toContainText("Offene Stelle");
 });
 
-test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter", async ({
+test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis und Kreis", async ({
   page,
 }) => {
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
@@ -569,13 +552,7 @@ test("Die Grundlage der Rechnung steht an Beziehung, Ergebnis, Kreis und Filter"
   await choose(page, "Stadt");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
-  await toggleFilters(page);
-  await page.getByRole("checkbox", { name: "Mitgliedschaft" }).uncheck();
-  await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
-  await expect(toggle).toHaveAccessibleDescription(
-    `Ohne Firma. Ohne Mitgliedschaften gerechnet. ${hint}`,
-  );
-  // These totals rest on capital alone, so the filter changes nothing here.
+  await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
   await choose(page, "Fonds");
   await expect(toggle).toHaveAccessibleDescription(`Ohne Firma. ${hint}`);
 });

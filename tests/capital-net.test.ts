@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadAtlas } from "../src/atlas.ts";
-import { add, greater, whole } from "../src/shares.ts";
+import { legacyAtlas } from "./legacy-atlas.ts";
+import { add, greater, reduce, whole } from "../src/shares.ts";
 import { evidence, snapshotOf } from "./example.ts";
 import { atlas, reference } from "../src/model.ts";
 // Select the relevant researched source package, independently of the model under test.
@@ -72,7 +73,7 @@ test("Das Netz um eine Institution endet bei den Eigentümern am Ende der Kette 
   );
 });
 
-test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
+test("Ohne Zwischenglied bleibt der Anteil unmittelbar, Kusels belegte Wege über den SVRP reichen bis andsafe", async () => {
   const { capitalNet, assetsNet } = loadAtlas(
     snapshotOf([
       ["A", "B", "50/100"],
@@ -89,7 +90,7 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   assert.deepEqual(direct.skipped, none);
   assert.deepEqual(assetsNet("D").supported, []);
   assert.equal(direct.differs, false);
-  const kusel = atlas.capitalNet("ksk-kusel");
+  const kusel = (await legacyAtlas()).capitalNet("ksk-kusel");
   assert.deepEqual(atlas.assetsNet("ksk-kusel").supported, []);
   // #33: Kusel GB 2025 PDF-S.15, SVRP Satzung §6 Abs.2, and the
   // SVRP's recorded holdings (286 bp × 158 bp VKB, 367 bp SVH).
@@ -192,6 +193,37 @@ test("Ohne Glied dazwischen gibt es nichts auszublenden", () => {
   assert.deepEqual(kusel.skipped.above, []);
   assert.deepEqual([...kusel.skipped.below].sort(), skippedBelow.sort());
   assert.equal(kusel.differs, rheinlandPfalz);
+  const active = atlas.capitalNet("ksk-kusel");
+  const current = totals(active);
+  // The earlier targets survive except the reported VKB group holding; its
+  // 100 % pension-fund quote is not evidenced as economic ownership.
+  for (const [pair, bp] of Object.entries(expected)) {
+    if (pair === "ksk-kusel > vkb-pensionskasse") assert.ok(!(pair in current));
+    else assert.equal(current[pair], bp, pair);
+  }
+  const reported = active.reportedAggregates?.find(
+    (r) => r.id === "vkb-vkb-pensionskasse",
+  );
+  assert.equal(reported?.reported.bp, 10000);
+  assert.equal(reported?.evidence[0].source, "vkb-aoer-gb-2025");
+  const andsafe = active.stakes.find((s) => s.target === "andsafe");
+  assert.deepEqual(
+    andsafe?.share.paths.map((p) => p.steps.map((s) => s.id)),
+    [
+      [
+        "ksk-kusel-mitglied-svrp",
+        "svrp-provinzial-rheinland-holding",
+        "provinzial-rheinland-holding-provinzial-holding",
+        "provinzial-holding-provinzial-next",
+        "provinzial-next-andsafe",
+      ],
+    ],
+  );
+  assert.deepEqual(
+    andsafe?.share.total.value,
+    reduce(286n * 3333n * 4450n, 10000n ** 3n),
+  );
+  assert.equal(andsafe?.share.total.bp, 42);
 });
 
 test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblendet wird", () => {
@@ -227,15 +259,54 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
   assert.equal(differing("saarlb"), true);
   assert.equal(saarStake?.share.indirect.bp, 520);
   assert.equal(saarStake?.share.total.state, "offen");
-  assert.equal(differing("provinzial-leben-hannover"), false);
+  const ph = atlas.capitalNet("provinzial-leben-hannover");
+  assert.ok(ph.differs);
+  const hannover = ph.stakes.find((s) => s.source === "region-hannover");
+  assert.deepEqual(
+    hannover?.share.paths.map((p) => p.steps.map((s) => s.id)),
+    [
+      [
+        "region-hannover-sparkasse-hannover",
+        "sparkasse-hannover-svn",
+        "svn-provinzial-leben-hannover",
+      ],
+    ],
+  );
+  assert.deepEqual(hannover?.share.total.value, reduce(1666n, 100000n));
+  assert.deepEqual(
+    ph.stakes.find((s) => s.source === "svn")?.unknownHolders?.value,
+    reduce(3416n, 100000n),
+  );
+  // SV Saar is a recorded shareholder (BBS Gesellschafterliste), its share
+  // at the reporting date is open. The entire unknown-holder factor remains
+  // with the association; the line now explicitly says „Halter nicht bekannt“.
+  const bbs = atlas.capitalNet("buergschaftsbank-saarland");
+  const svsaar = bbs.stakes.find((s) => s.source === "svsaar");
+  assert.equal(
+    atlas.relationship("svsaar-buergschaftsbank-saarland").capitalParticipation
+      ?.evidence[0].source,
+    "sl-sikb-bbs",
+  );
+  assert.equal(svsaar?.share.total.state, "offen");
+  assert.deepEqual(svsaar?.unknownHolderFactor?.value, whole);
+  assert.equal(svsaar?.unknownHolders?.value, null);
+  assert.ok(bbs.differs);
   for (const { id } of atlas.graph.institutions) {
-    const { stakes, skipped, differs } = atlas.capitalNet(id);
+    const {
+      stakes,
+      skipped,
+      differs,
+      unknownOwners,
+      nonDivisibleAttributed,
+      reportedAggregates,
+    } = atlas.capitalNet(id);
     const changed = stakes.filter((s) => {
       const recorded = atlas.graph.relationships.find(
         (r) => r.source === s.source && r.target === s.target,
       );
       return (
         !recorded ||
+        s.unknownHolders !== undefined ||
         (recorded.bp ?? recorded.associationBp) !== s.share.total.bp ||
         // Without any quote the line still shows that it is indirect as well.
         (s.indirect && s.share.total.bp === null)
@@ -243,7 +314,15 @@ test("Mittelbare Beteiligungen gibt es auch, wenn niemand dazwischen ausgeblende
     });
     // The button never appears where the picture would stay the same.
     if (differs)
-      assert.ok(changed.length + skipped.above.length + skipped.below.length);
+      assert.ok(
+        changed.length ||
+          skipped.above.length ||
+          skipped.below.length ||
+          unknownOwners ||
+          nonDivisibleAttributed?.length ||
+          reportedAggregates?.length,
+        id,
+      );
     // Without it nothing indirect is kept back.
     else assert.ok(stakes.every((s) => !s.indirect));
   }
@@ -426,22 +505,29 @@ test("Ein treuhänderisch gehaltener Anteil steht beim Treugeber neben dem eigen
 });
 
 /** The shares on one side of the net around an institution, in basis points. */
-const side = (id: string, from: "source" | "target", to: "source" | "target") =>
+const side = (
+  id: string,
+  from: "source" | "target",
+  to: "source" | "target",
+  model = atlas,
+) =>
   Object.fromEntries(
-    atlas
+    model
       .capitalNet(id)
       .stakes.filter((s) => s[from] === id)
       .map((s) => [s[to], s.share.total.bp ?? s.share.total.state]),
   );
-const owners = (id: string) => side(id, "target", "source");
+const owners = (id: string, model = atlas) =>
+  side(id, "target", "source", model);
 const investments = (id: string) => side(id, "source", "target");
 
-test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der Kette", () => {
+test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der Kette", async () => {
+  const legacy = await legacyAtlas();
   assert.deepEqual(owners("bayernlb"), { by: 8017, svb: 1983 });
   assert.deepEqual(atlas.capitalNet("bayernlb").skipped.above, [
     "bayernlb-holding",
   ]);
-  assert.deepEqual(owners("nordlb"), {
+  assert.deepEqual(owners("nordlb", legacy), {
     ni: 5811,
     svn: 888,
     st: 622,
@@ -450,11 +536,27 @@ test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der 
     sbv: 178,
     szv: 123,
   });
+  const nord = atlas
+    .capitalNet("nordlb")
+    .stakes.filter((s) => s.target === "nordlb");
+  const svnRest = nord.find((s) => s.source === "svn");
+  assert.deepEqual(
+    svnRest?.unknownHolders?.value,
+    reduce(3416n * 28253943226n, 10000n * 318216497531n),
+  );
+  assert.deepEqual(
+    nord.find((s) => s.source === "region-hannover")?.share.total.value,
+    reduce(1666n * 28253943226n, 10000n * 318216497531n),
+  );
+  assert.deepEqual(add(nord.map((s) => s.share.total.value!)), whole);
   assert.deepEqual(owners("sparkasse-osnabrueck"), {
     "stadt-osnabrueck": 5000,
     "landkreis-osnabrueck": 5000,
   });
   assert.deepEqual(owners("sparkasse-goettingen"), {
+    "zv-sparkasse-goettingen": 10000,
+  });
+  assert.deepEqual(owners("sparkasse-goettingen", legacy), {
     "stadt-goettingen": "offen",
     "landkreis-goettingen": "offen",
   });
@@ -465,7 +567,17 @@ test("Hinter den Landesbanken und Sparkassen stehen die Eigentümer am Ende der 
   assert.ok(!("hanbg" in country));
 });
 
-test("Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %", () => {
+test("Die Eigentümer decken den belegten wirtschaftlichen Anteil im Quellenband ab", () => {
+  // § 3 LBBW-Satzung: 141.217.335.177 von 348.391.286.765 Cent werden
+  // dem SVBW rechtlich zugerechnet. LBBW-Anteilsbesitz (HGB-Abschluss 2025):
+  // 100 % Berlin und MMV Bank, 66,67 % Austria. Nur der übrige Betrag ist verteilt.
+  const throughLbbw: Record<string, bigint> = {
+    lbbw: 10000n,
+    "lbbw-berlin-beteiligungs-ag": 10000n,
+    "mmv-bank": 10000n,
+    "austria-beteiligung": 6667n,
+  };
+  const separateChecked: string[] = [];
   const checked = atlas.graph.institutions.filter(({ id }) => {
     const { structure, association, stakes } = atlas.profile(id);
     const complete = {
@@ -474,16 +586,37 @@ test("Sind alle Anteile der Eigentümer bekannt, ergeben sie zusammen 100 %", ()
       "Alleinige Trägerschaft": stakes.rows.length > 0,
     }[stakes.basis];
     if (!complete) return false;
-    const shares = atlas
-      .capitalNet(id)
-      .stakes.filter((s) => s.target === id)
+    const net = atlas.capitalNet(id);
+    const shares = net.stakes
+      .filter((s) => s.target === id)
       .map((s) => s.share.total);
     if (!shares.every((s) => s.state === "berechnet")) return false;
     const min = add(shares.map((s) => s.min));
     const max = add(shares.map((s) => s.max));
-    assert.ok(!greater(min, whole) && !greater(whole, max), id);
+    const factor = throughLbbw[id];
+    if (factor) {
+      const base = 348391286765n * 10000n;
+      const economic = reduce(base - 141217335177n * factor, base);
+      assert.deepEqual(add(shares.map((s) => s.value!)), economic, id);
+      assert.ok(!greater(min, economic) && !greater(economic, max), id);
+      assert.deepEqual(
+        net.nonDivisibleAttributed?.map((r) => [
+          r.id,
+          r.capitalCents,
+          r.aggregate.value,
+        ]),
+        [["svbw-lbbw", 141217335177n, reduce(141217335177n, 348391286765n)]],
+        id,
+      );
+      separateChecked.push(id);
+    } else assert.ok(!greater(min, whole) && !greater(whole, max), id);
     return true;
   });
+  assert.equal(
+    atlas.relationship("svbw-lbbw").combined?.evidence[0].source,
+    "lbbw-satzung",
+  );
+  assert.deepEqual(separateChecked.sort(), Object.keys(throughLbbw).sort());
   assert.ok(checked.length > 40, String(checked.length));
 });
 
@@ -531,13 +664,11 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
       },
     ),
   );
-  const supported = (id: string, hidden?: string[]) =>
-    assetsNet(id, hidden).supported.map((s) => s.id);
+  const supported = (id: string) => assetsNet(id).supported.map((s) => s.id);
   assert.deepEqual(supported("Anstalt"), [
     "Träger-Anstalt",
     "Anstalt-Einrichtung",
   ]);
-  assert.deepEqual(supported("Anstalt", ["Trägerschaft"]), []);
   // Behind another institution they would add nothing to its share.
   assert.deepEqual(supported("Ziel"), []);
   // Whoever has a share stands there with it, and nobody stands there twice.
@@ -562,18 +693,41 @@ test("Träger ohne Anteil bleiben neben den Beteiligungen als Endpunkte stehen",
         mutual.includes([id, other].sort().join(" ")),
         "Unerwartet wechselseitig: " + id + " " + other,
       );
-    const others = [
-      ...above,
-      ...below.filter((other) => !above.includes(other)),
-      ...skipped.above,
-      ...skipped.below,
-      ...supported.map((r) => (r.source === id ? r.target : r.source)),
-    ];
-    assert.equal(new Set(others).size, others.length, id);
+    for (const entries of [
+      [...above, ...skipped.above],
+      [...below, ...skipped.below],
+    ])
+      assert.equal(new Set(entries).size, entries.length, id);
+    const supportedIds = supported.map((r) =>
+      r.source === id ? r.target : r.source,
+    );
+    assert.equal(new Set(supportedIds).size, supportedIds.length, id);
+    for (const other of supportedIds)
+      assert.ok(
+        ![...above, ...below, ...skipped.above, ...skipped.below].includes(
+          other,
+        ),
+        id,
+      );
+    if (id === "sparkasse-suedholstein") {
+      // 16,69 % SGVSH-Stammkapital (Satzung); umgekehrt hält der SGVSH
+      // 4,9 Mio. € an Südholstein. Seine bekannten Halter stehen oberhalb.
+      assert.equal(
+        stakes.find((s) => s.target === "sgvsh")?.share.direct.bp,
+        1669,
+      );
+      assert.equal(
+        atlas.relationship("sgvsh-sparkasse-suedholstein").cents,
+        490000000n,
+      );
+      assert.ok(skipped.above.includes("sgvsh"));
+      assert.ok(!above.includes("sgvsh"));
+    }
   }
 });
 
-test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften stehen", () => {
+test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften stehen", async () => {
+  const legacy = await legacyAtlas();
   const brandkasse = "landschaftliche-brandkasse-hannover";
   const net = atlas.capitalNet(brandkasse);
   assert.deepEqual(net.skipped, {
@@ -589,12 +743,22 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
   });
   assert.equal(investments(brandkasse)["provinzial-leben-hannover"], 9000);
   assert.equal(atlas.assetsNet(brandkasse).supported.length, 7);
-  assert.deepEqual(owners("oeffentliche-leben-oldenburg"), {
+  assert.deepEqual(owners("oeffentliche-leben-oldenburg", legacy), {
     [brandkasse]: 7200,
     ni: 1900,
     svn: 900,
   });
-  const dr = owners("deutsche-rueck");
+  const oldenburg = atlas.capitalNet("oeffentliche-leben-oldenburg").stakes;
+  // SVN holds 10 % of the Landesbrandkasse, which holds 90 % of ÖLV.
+  assert.deepEqual(
+    oldenburg.find((s) => s.source === "svn")?.unknownHolders?.value,
+    reduce(3416n * 9n, 1000000n),
+  );
+  assert.deepEqual(
+    oldenburg.find((s) => s.source === "region-hannover")?.share.total.value,
+    reduce(1666n * 9n, 1000000n),
+  );
+  const dr = owners("deutsche-rueck", legacy);
   const original = {
     [brandkasse]: 2029,
     "ostfriesische-landschaft": 58,
@@ -679,7 +843,21 @@ test("Um die öffentlichen Versicherer bleiben Versicherer und Landschaften steh
       }
     : {};
   assert.deepEqual(dr, { ...original, ...throughVkb, ...insurerAdditions });
-  assert.deepEqual(atlas.capitalNet("svn").skipped, {
+  const rueck = atlas.capitalNet("deutsche-rueck").stakes;
+  // SVN → Ostfriesische Brandkasse (25 %) → Deutsche Rück (1,15 %).
+  assert.deepEqual(
+    rueck.find((s) => s.source === "svn")?.unknownHolders?.value,
+    reduce(3416n * 25n * 115n, 10000n * 100n * 10000n),
+  );
+  assert.equal(
+    rueck.find((s) => s.source === brandkasse)?.share.total.bp,
+    2029,
+  );
+  assert.equal(
+    rueck.find((s) => s.source === "sv-gebaeude")?.share.total.bp,
+    2000,
+  );
+  assert.deepEqual(legacy.capitalNet("svn").skipped, {
     above: [],
     below: [
       ...(verbundunternehmen ? ["siz"] : []),

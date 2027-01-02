@@ -1028,7 +1028,7 @@ test("Der SVBW-Anteil an der LBBW enthält nach der Satzung zugerechnete Anteile
   assert.equal(share.direct.state, "offen");
 });
 
-test("Der Anteil der L-Bank an der BWK bleibt offen, weil 10 % die mittelbaren Anteile schon enthalten können", () => {
+test("Die BWK weist die unmittelbaren Anteile der L-Bank und der LBBW getrennt aus", () => {
   // The LBBW accounts mark indirect holdings with footnotes; the BWK carries neither of them.
   const direct = atlas.relationship("lbbw-bwk");
   assert.equal(direct.combined, undefined);
@@ -1036,15 +1036,14 @@ test("Der Anteil der L-Bank an der BWK bleibt offen, weil 10 % die mittelbaren A
     direct.note?.evidence.map((e) => e.extract),
     ["Mittelbar gehalten.", "Einschließlich mittelbar gehaltener Anteile."],
   );
-  // Nothing in the stored evidence decides it for the L-Bank.
-  const { combined } = atlas.relationship("lbank-bwk");
-  assert.deepEqual([combined?.value, combined?.evidence], ["ungeklärt", []]);
+  const lbank = atlas.relationship("lbank-bwk");
+  assert.equal(lbank.combined, undefined);
+  assert.equal(lbank.quote?.evidence[0].source, "lbbw-lbank-bericht2025");
+  assert.equal(lbank.note?.evidence[0].source, "bwk-gesellschafterstruktur");
   const share = atlas.capitalShare("lbank", "bwk");
-  assert.equal(share.total.state, "offen");
-  assert.equal(share.known.bp, 1000);
-  assert.deepEqual(share.open, [
-    { reason: "Überschneidung", connection: "lbank-bwk" },
-  ]);
+  assert.equal(share.direct.bp, 1000);
+  assert.equal(share.total.bp, 1075);
+  assert.deepEqual(share.open, []);
   const lbbw = atlas.capitalShare("lbbw", "bwk");
   assert.equal(lbbw.direct.bp, 4000);
   assert.equal(lbbw.total.bp, 4000);

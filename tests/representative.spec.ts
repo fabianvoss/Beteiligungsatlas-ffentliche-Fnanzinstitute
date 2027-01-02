@@ -1,5 +1,10 @@
 import { build } from "esbuild";
-import { expect, test, type Page } from "@playwright/test";
+import {
+  expect,
+  test as base,
+  type Page,
+  type TestInfo,
+} from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import { graphDigest as digestOfGraph } from "./graph-digest.ts";
 
@@ -20,22 +25,40 @@ import {
   qualifiedSelectedName,
 } from "./selected-name.ts";
 import { namedWayTitles } from "./named-way-risks.ts";
+import {
+  archivedOevWay,
+  associationWayRisks,
+  hasArchivedWayRelationships,
+  legacyAssociationRules,
+  originalWaySteps,
+} from "./association-way-risks.ts";
+
+const test = base.extend<{ preAssociationRules: boolean }>({
+  preAssociationRules: [false, { option: true }],
+});
 
 test.describe.configure({ mode: "parallel" });
 
-const bundle = build({
-  entryPoints: ["tests/all-nets.tsx", "src/style.css"],
-  bundle: true,
-  write: false,
-  outdir: "unused",
-  loader: { ".woff2": "dataurl" },
-  define: { "process.env.NODE_ENV": '"production"' },
-});
+const mapBundle = (legacy: boolean) =>
+  build({
+    entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+    bundle: true,
+    write: false,
+    outdir: "unused",
+    loader: { ".woff2": "dataurl" },
+    define: { "process.env.NODE_ENV": '"production"' },
+    plugins: legacy ? [legacyAssociationRules] : [],
+  });
+const bundle = mapBundle(false);
+let legacyBundle: ReturnType<typeof mapBundle> | undefined;
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, preAssociationRules }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setContent("<!doctype html><div id=root></div>");
-  for (const { path, text } of (await bundle).outputFiles)
+  const selected = preAssociationRules
+    ? (legacyBundle ??= mapBundle(true))
+    : bundle;
+  for (const { path, text } of (await selected).outputFiles)
     await (path.endsWith(".css")
       ? page.addStyleTag({ content: text })
       : page.addScriptTag({ content: text }));
@@ -84,8 +107,13 @@ for (const r of manifest.routes) {
   }, info) => {
     info.annotations.push({ type: "risk", description: r.reasons.join("; ") });
     const audit =
-      process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
-      namedWayTitles(info.project.name).includes(info.title);
+      (process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
+        namedWayTitles(info.project.name, atlas.associationEndpoints).includes(
+          info.title,
+        )) ||
+      (info.project.name === "Mobil" &&
+        r.focus === associationWayRisks.dense.active[0] &&
+        r.target === associationWayRisks.dense.active[1]);
     const resultFound = await page.evaluate(
       async ({ r, size, result, audit }) => {
         const map = await window.openMap(size);
@@ -123,31 +151,38 @@ for (const r of manifest.routes) {
     expect(resultFound.found).toEqual([]);
   });
 }
-// These two verified native Desktop geometry regressions are mandatory even
-// when another test already opens the same route. They are not a star waiver.
-for (const focus of physicalFocuses) {
-  const route = manifest.routes.find(
+function physicalOpening(
+  focus: (typeof physicalFocuses)[number],
+  previous = false,
+) {
+  const active = manifest.routes.find(
     (r) =>
       r.view === "assets" &&
       r.focus === focus &&
       r.source === focus &&
       r.target === physicalTarget,
   );
-  test(`Physische OEV-Öffnung: ${focus} → ${physicalTarget}`, async ({
-    page,
-  }, info) => {
+  const title = previous
+    ? "Physische OEV-Öffnung vor #190"
+    : "Physische OEV-Öffnung";
+  test(`${title}: ${focus} → ${physicalTarget}`, async ({ page }, info) => {
     test.skip(
       info.project.name !== "Desktop",
       "Confirmed native Desktop regression",
     );
+    const route = previous ? archivedOevWay(focus) : active;
+    const available =
+      route && (!previous || hasArchivedWayRelationships(atlas, route));
     test.skip(
-      !route,
+      !available && process.env.ATLAS_REQUIRE_FULL_STOCK !== "1",
       "Mandatory physical route absent; full candidate coverage incomplete",
     );
-    if (!route) throw Error("Missing mandatory physical route");
+    if (!route || !available) throw Error("Missing mandatory physical route");
     const audit =
       process.env.ATLAS_NAMED_PATH_AUDIT === "1" &&
-      namedWayTitles(info.project.name).includes(info.title);
+      namedWayTitles(info.project.name).includes(
+        `Physische OEV-Öffnung: ${focus} → ${physicalTarget}`,
+      );
     const measured = await page.evaluate(
       async ({ size, route, audit }) =>
         (await window.openMap(size)).physicalWay(
@@ -179,6 +214,15 @@ for (const focus of physicalFocuses) {
     expect(measured.members).toBe(route.members.length);
     expect(measured.lines).toBe(route.steps.length);
     expect(measured.errors).toEqual([]);
+  });
+}
+
+// Keep the physical Desktop regressions even when other tests open these ways.
+for (const focus of physicalFocuses) physicalOpening(focus);
+if (atlas.associationEndpoints) {
+  test.describe("Archivierte OEV-Geometrien", () => {
+    test.use({ preAssociationRules: true });
+    for (const focus of physicalFocuses) physicalOpening(focus, true);
   });
 }
 async function visibleFullHeader(
@@ -535,43 +579,47 @@ for (const pace of [16, 90, 400]) {
   }
 }
 for (const step of [1.05, 1.5]) {
-  test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
-    browserName,
-    page,
-  }, info) => {
-    // The full 1.5 gesture sweep exceeded 30 s on both Chromium profiles.
-    if (step === 1.05) test.setTimeout(120_000);
-    else if (browserName === "chromium") test.setTimeout(60_000);
-    const got = await page.evaluate(
-      async ({ size, step, foot, ids }) =>
-        (await window.openMap(size)).regained(ids, "assets", foot, step, true),
-      {
-        size: { ...wayScreen(page), graphDigest },
-        step,
-        foot: result(page).foot,
-        ids: manifest.gestureIds,
-      },
-    );
-    await info.attach("gesture coverage", {
-      body: JSON.stringify(
-        { observations: got.observations, recovery: got.recovery },
-        null,
-        2,
-      ),
-      contentType: "application/json",
-    });
-    expect
-      .soft(
-        gestureCoverageErrors(
-          manifest.gestureIds,
-          ["regained"],
-          got.observations ?? [],
+  const parts =
+    step === 1.05 ? [manifest.gestureIds] : chunk(manifest.gestureIds, 4);
+  for (const [i, ids] of parts.entries()) {
+    const part = parts.length > 1 ? `, Teil ${i + 1}: ${ids.join(",")}` : "";
+    test(`Wiederöffnung echter Treffer bei Schritt ${step}${part}`, async ({
+      page,
+    }, info) => {
+      // Keep each focus and its full hit/recovery assertions within the WebKit budget.
+      test.setTimeout(step === 1.05 ? 120_000 : 60_000);
+      const got = await page.evaluate(
+        async ({ size, step, foot, ids }) =>
+          (await window.openMap(size)).regained(
+            ids,
+            "assets",
+            foot,
+            step,
+            true,
+          ),
+        {
+          size: { ...wayScreen(page), graphDigest },
+          step,
+          foot: result(page).foot,
+          ids,
+        },
+      );
+      await info.attach("gesture coverage", {
+        body: JSON.stringify(
+          { observations: got.observations, recovery: got.recovery },
+          null,
+          2,
         ),
-      )
-      .toEqual([]);
-    expect(got.count).toBeGreaterThan(8);
-    expect(got.lost).toEqual([]);
-  });
+        contentType: "application/json",
+      });
+      expect
+        .soft(gestureCoverageErrors(ids, ["regained"], got.observations ?? []))
+        .toEqual([]);
+      if (step === 1.05) expect(got.count).toBeGreaterThan(8);
+      else expect(got.count).toBeGreaterThanOrEqual(ids.length);
+      expect(got.lost).toEqual([]);
+    });
+  }
 }
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
@@ -679,17 +727,16 @@ test("VBG: tatsächlich gedrehte Geräteansicht, Rückkehr und Ansichtswechsel",
   await show(page, "Vermögen");
   await verify();
 });
-test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
-  page,
-}, info) => {
-  // The four route/step comparisons exceed 30 s across browser CI engines.
-  test.setTimeout(90_000);
+async function checkDissolve(
+  page: Page,
+  info: TestInfo,
+  routes: readonly (readonly [string, string])[],
+) {
   let others = 0;
-  for (const [from, to] of [
-    ["Sparkasse Saarbrücken", "BBS Saarland"],
-    ["Land Niedersachsen", "NORD/LB"],
-  ] as const)
+  for (const [source, target] of routes)
     for (const step of [1.05, 1.5]) {
+      const from = atlas.profile(source).short;
+      const to = atlas.profile(target).short;
       const { wrong, apart, qualified } = await page.evaluate(
         async ([size, from, to, foot, step]) => {
           const map = await window.openMap(size);
@@ -706,7 +753,75 @@ test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten In
       others += apart - 1;
     }
   expect(others).toBeGreaterThan(4);
+}
+
+test("Ganz herausgezoomt löst sich ein Weg auf, und nur an der ausgewählten Institution holt Heranzoomen ihn zurück", async ({
+  page,
+}, info) => {
+  // The four route/step comparisons exceed 30 s across browser CI engines.
+  test.setTimeout(90_000);
+  await checkDissolve(page, info, [
+    atlas.associationEndpoints
+      ? associationWayRisks.dissolve.active
+      : associationWayRisks.dissolve.original,
+    ["ni", "nordlb"],
+  ]);
 });
+
+if (atlas.associationEndpoints) {
+  test.describe("Originale Pflichtwege vor der Verbandsrechnung", () => {
+    test.use({ preAssociationRules: true });
+
+    for (const risk of Object.values(associationWayRisks)) {
+      const [source, target] = risk.original;
+      test(`Weg vor #190: ${source}/${target}`, async ({ page }, info) => {
+        const expectedSteps = originalWaySteps(atlas, source, target).map(
+          ({ id, from, to }) => ({ id, from, to }),
+        );
+        expect(expectedSteps).toHaveLength(risk.lines);
+        const audit =
+          risk === associationWayRisks.dense && info.project.name === "Mobil";
+        const observed = await page.evaluate(
+          async ({ size, foot, source, target, expectedSteps, audit }) =>
+            (await window.openMap(size)).ways(
+              [source],
+              "assets",
+              foot,
+              { source, target, expectedSteps },
+              audit,
+            ),
+          {
+            size: wayScreen(page),
+            foot: result(page),
+            source,
+            target,
+            expectedSteps,
+            audit,
+          },
+        );
+        if (audit) {
+          await info.attach("original-named-way-audit", {
+            body: JSON.stringify(observed.audits),
+            contentType: "application/json",
+          });
+          expect(observed.audits).toHaveLength(1);
+        }
+        expect(observed.count).toBe(1);
+        expect(observed.found).toEqual([]);
+      });
+    }
+
+    test("Der ursprüngliche Saarbrücken-Weg löst sich auf und kommt am selben Fokus zurück", async ({
+      page,
+    }, info) => {
+      test.setTimeout(90_000);
+      await checkDissolve(page, info, [
+        associationWayRisks.dissolve.original,
+        ["ni", "nordlb"],
+      ]);
+    });
+  });
+}
 
 test("Dicht neben der Auswahl heraus und wieder heran: Was unter dem Finger liegt, bleibt dort", async ({
   page,

@@ -33,12 +33,7 @@ function Example() {
   const navigation = useNavigation();
   return (
     <main className="map" style={{ height: "100vh" }}>
-      <Network
-        full={network}
-        graph={network}
-        navigation={navigation}
-        select={() => {}}
-      />
+      <Network full={network} navigation={navigation} select={() => {}} />
     </main>
   );
 }

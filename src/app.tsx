@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo, type ReactNode } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import {
   CalendarDays,
   ArrowLeft,
@@ -16,7 +16,6 @@ import { usePhone } from "./phone.ts";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
 import { atlas, date, historical, hyphenated, sightNames } from "./model.ts";
-import { RelationshipFilters, useRelationshipFilters } from "./filters.tsx";
 import { SightButton, sightNets } from "./holdings.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
@@ -26,14 +25,11 @@ function Header({
   select,
   openResult,
   home,
-  tools,
 }: {
   select: Select;
   openResult: (id: string) => void;
   /** Leaves any selection for the whole net. */
   home: () => void;
-  /** What stands beside the search. */
-  tools: ReactNode;
 }) {
   const phone = usePhone();
   const [query, setQuery] = useState("");
@@ -129,7 +125,6 @@ function Header({
           )}
         </div>
         <div className="resources">
-          {tools}
           <button
             aria-label="Hilfe"
             title="Hilfe"
@@ -177,7 +172,6 @@ function App() {
   const warned = phone && historical;
   const [selected, select] = useState<Selection>();
   const navigation = useNavigation();
-  const filters = useRelationshipFilters(graph);
   const current = navigation.view.focus
     ? atlas.profile(navigation.view.focus)
     : undefined;
@@ -190,11 +184,7 @@ function App() {
         ? "zum Netz"
         : "zu " + atlas.profile(last.focus).short);
   const { focus } = navigation.view;
-  const { hiddenKinds } = filters;
-  const nets = useMemo(
-    () => (focus ? sightNets(focus, hiddenKinds) : undefined),
-    [focus, hiddenKinds],
-  );
+  const nets = useMemo(() => (focus ? sightNets(focus) : undefined), [focus]);
   const { sight } = navigation;
   const { way } = navigation.view;
   /** The calculated view shown, if the focus has one and it is chosen. */
@@ -206,18 +196,23 @@ function App() {
       (l) => l.source === way.source && l.target === way.target,
     );
   const result = useRef<HTMLElement>(null);
-  // A filter can take the way out of the net. Then "Zurück" must not lead back
-  // from it.
-  const lost = !!way && !wayLine;
   const { back } = navigation;
-  useEffect(() => {
-    if (lost) back();
-  }, [lost]);
   const sightButton = nets && (
     <SightButton
       sight={sight}
       notes={shown?.notes ?? []}
       change={navigation.nextSight}
+      context={
+        shown?.context && focus
+          ? () =>
+              select({
+                kind: "association-context",
+                id: focus,
+                view: shown.context!,
+                notes: shown.notes,
+              })
+          : undefined
+      }
     />
   );
   return (
@@ -227,7 +222,6 @@ function App() {
           select={select}
           openResult={navigation.focus}
           home={navigation.reset}
-          tools={<RelationshipFilters filters={filters} />}
         />
         <main>
           <div className={"controls" + (current ? " focused" : "")}>
@@ -317,7 +311,6 @@ function App() {
             )}
             <Network
               full={graph}
-              graph={filters.graph}
               navigation={navigation}
               holdings={shown?.net}
               way={wayLine}

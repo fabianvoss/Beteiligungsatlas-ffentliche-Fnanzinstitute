@@ -4,6 +4,7 @@ import {
   type Connection,
   type RelationshipKind,
 } from "./atlas.ts";
+import { currentAssociationOptions } from "./association-policy.ts";
 import { loadRegionalOverview } from "./regions.ts";
 import { loadSparkassenUniverse } from "./sparkassen.ts";
 import type { WayStep } from "./views.ts";
@@ -69,6 +70,7 @@ const versions = loadAtlasVersions([
   },
   {
     id: "aktuell",
+    options: currentAssociationOptions,
     snapshot: composeSnapshot(
       {
         ...snapshot,

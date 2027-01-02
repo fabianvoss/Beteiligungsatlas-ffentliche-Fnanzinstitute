@@ -1,6 +1,8 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import { named, onLine } from "./map.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
+import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
+import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
 import type {} from "./holdings-native-entry.ts";
 import type {} from "./all-nets.tsx";
 import { build } from "esbuild";
@@ -17,7 +19,6 @@ import {
   settled,
   show,
   sightButton,
-  toggleFilters,
   wayResult,
   zoom,
 } from "./controls.ts";
@@ -25,7 +26,15 @@ import {
 // „Einfluss“ und „Vermögen“ in der Oberfläche (#94). Die Regeln prüft views.test.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
+const test = base.extend<{ observeHoldings: boolean | "narrow" }>({
+  observeHoldings: [false, { option: true }],
+});
+const observesHoldings = (page: Page, option: boolean | "narrow") =>
+  !process.env.ATLAS_URL &&
+  (option === true || (option === "narrow" && phone(page)));
 const oldenburg = "Öffentliche Leben Oldenburg";
+const helabaOwnPart =
+  "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
 
 async function open(page: Page, name: string) {
   await page.getByRole("searchbox").fill(name);
@@ -40,6 +49,46 @@ const link = (page: Page, from: string, to: string) =>
   net(page).getByRole("button", { name: `${from} → ${to} · ` });
 const way = (page: Page) =>
   page.getByRole("region", { name: `Weg von Brandkasse Hannover zu ` });
+
+async function openAssetsHolding(
+  page: Page,
+  from: string,
+  to: string,
+  amount: RegExp,
+) {
+  const search = page.getByRole("searchbox");
+  await search.fill(to);
+  await search.press("Enter");
+  await show(page, "Vermögen");
+  const stake = link(page, from, to);
+  if (process.env.ATLAS_URL || (await stake.isVisible())) {
+    await expect(stake).toHaveAccessibleName(amount);
+    await stake.click();
+  } else {
+    const source = institutionId(atlas, from);
+    const target = institutionId(atlas, to);
+    const lineId = `total ${source} ${target}`;
+    const opening = await page.evaluate(
+      (id) => window.holdingsObserved(id),
+      lineId,
+    );
+    expect(opening.focus).toBe(target);
+    const line = opening.lines.find(
+      (row) => row.source === source && row.target === target,
+    );
+    expect(line?.name).toMatch(amount);
+    const witness = opening.evidence.lines.find((row) => row.id === lineId);
+    await test.info().attach("Gezeichnete Vermögenslinie", {
+      body: JSON.stringify({ line, witness }),
+      contentType: "application/json",
+    });
+    await tapPaintedHolding(page, opening, lineId);
+  }
+  await expect(
+    page.getByRole("region", { name: `Weg von ${from} zu ${to}`, exact: true }),
+  ).toBeVisible();
+}
+
 /** The institutions of the way as they stand on the map: top down or rightwards. */
 const names = async (page: Page) => {
   await settled(page);
@@ -57,42 +106,92 @@ const names = async (page: Page) => {
   );
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, observeHoldings }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(
+    observesHoldings(page, observeHoldings) ? await holdingsNativeUrl() : url,
+  );
 });
 
-test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
-  page,
-}) => {
-  await open(page, oldenburg);
-  const button = sightButton(page);
-  const preview = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const [sight, shares] of [
-    [
-      "Einfluss",
-      { "Brandkasse Hannover": "90,00 %", "Land Niedersachsen": "10,00 %" },
-    ],
-    [
-      "Vermögen",
-      {
-        "Brandkasse Hannover": "72,00 %",
-        "Land Niedersachsen": "19,00 %",
-        SVN: "9,00 %",
-      },
-    ],
-  ] as const) {
+test.describe(() => {
+  test.use({ observeHoldings: "narrow" });
+
+  test("Ein Knopf schaltet der Reihe nach durch und nennt die Ansicht", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    await open(page, oldenburg);
+    const button = sightButton(page);
+    const preview = page.getByRole("region", { name: "Kurzvorschau" });
+    for (const [sight, shares] of [
+      [
+        "Einfluss",
+        { "Brandkasse Hannover": "90,00 %", "Land Niedersachsen": "10,00 %" },
+      ],
+      [
+        "Vermögen",
+        {
+          "Brandkasse Hannover": "72,00 %",
+          "Land Niedersachsen": "19,00 %",
+          SVN: "3,07 % Halter nicht bekannt",
+        },
+      ],
+    ] as const) {
+      await button.click();
+      if (observed) await settled(page);
+      await expect(button).toHaveAccessibleName(`Ansicht: ${sight}`);
+      for (const [from, share] of Object.entries(shares)) {
+        const quote = figure(page, from);
+        if (
+          !observed ||
+          !share.endsWith("Halter nicht bekannt") ||
+          (await quote.textContent())
+        ) {
+          await expect(quote).toHaveText(share);
+          continue;
+        }
+        await expect(quote).toHaveAccessibleName(
+          /Gesamtanteil 3,07 % · Halter nicht bekannt, nur mittelbar/,
+        );
+        const opening = await page.evaluate(() => window.holdingsObserved());
+        const source = institutionId(atlas, from);
+        const target = institutionId(atlas, oldenburg);
+        expect(opening.focus).toBe(target);
+        const line = opening.lines.find(
+          (l) => l.source === source && l.target === target,
+        );
+        expect(line?.label).toBe(share);
+        const near = await proveQuoteRoom(page, opening, line!, {
+          expected: share,
+        });
+        await tapPaintedHolding(page, near, line!.id);
+        const way = page.getByRole("region", {
+          name: `Weg von ${from} zu ${oldenburg}`,
+          exact: true,
+        });
+        await expect(way).toContainText("3,07 %");
+        await expect(way).toContainText("Halter nicht bekannt");
+        await page.getByRole("button", { name: "Rechenweg" }).click();
+        const panel = page.getByRole("dialog");
+        await expect(panel).toContainText(
+          "3,07 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+        );
+        await expect(panel).toContainText(
+          "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+        );
+        await panel.getByRole("button", { name: "Schließen" }).click();
+        await page.getByRole("button", { name: "Zurück", exact: true }).click();
+      }
+      // On a phone the name of the view stands below the institution, on a wide
+      // screen on the button.
+      if (phone(page))
+        await expect(preview.locator(".shown")).toHaveText(sight);
+      else await expect(button).toHaveText(sight);
+    }
     await button.click();
-    await expect(button).toHaveAccessibleName(`Ansicht: ${sight}`);
-    for (const [from, share] of Object.entries(shares))
-      await expect(figure(page, from)).toHaveText(share);
-    // On a phone the name of the view stands below the institution, on a wide
-    // screen on the button.
-    if (phone(page)) await expect(preview.locator(".shown")).toHaveText(sight);
-    else await expect(button).toHaveText(sight);
-  }
-  await button.click();
-  await expect(button).toHaveAccessibleName("Ansicht: Unmittelbar");
+    await expect(button).toHaveAccessibleName("Ansicht: Unmittelbar");
+  });
 });
 
 test("Linie, Wert und Institution öffnen den Weg, der Pfeil führt zurück", async ({
@@ -142,120 +241,306 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
     await page.getByRole("button", { name: "Rechenweg" }).click();
     for (const sentence of sentences)
       await expect(panel).toContainText(sentence);
+    if (sight === "Vermögen")
+      await expect(
+        panel.getByRole("heading", { name: "Berechnete Beteiligung" }),
+      ).toBeVisible();
     await panel.getByRole("button", { name: "Schließen" }).click();
     await page.getByRole("button", { name: "Zurück", exact: true }).click();
   }
 });
 
-test("Auf einem niedrigen Handy nennen dichte Netze in den berechneten Ansichten jeden Anteil an seiner Linie und beim Vergrößern jeden Namen", async ({
-  page,
-}) => {
-  // An iPhone with the bars of its browser.
-  await page.setViewportSize({ width: 393, height: 659 });
-  const observed = !process.env.ATLAS_URL;
-  if (observed) await page.goto(await holdingsNativeUrl());
-  await open(page, "NORD/LB");
-  const openings = [];
-  const lines = net(page).locator(".quote:not(.beyond)");
-  const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
-  for (const sight of ["Einfluss", "Vermögen"] as const) {
-    await show(page, sight);
-    // Those without room stand in the name of their line.
-    await expect(lines, sight).toHaveCount(
-      calculatedLineCount(atlas, institutionId(atlas, "NORD/LB"), sight),
-    );
-    expect(await figures.count(), sight).toBeGreaterThan(9);
-    for (const line of await lines.all())
-      await expect(line).toHaveAccessibleName(/( %|offen|Trägerschaft)/);
-    if (observed)
-      openings.push({
-        view:
-          sight === "Einfluss" ? ("influence" as const) : ("assets" as const),
-        opening: await page.evaluate(() => window.holdingsObserved()),
-      });
-  }
-  expect(await named(page)).toBeLessThan(1);
-  for (let i = 0; i < 3; i++) await zoom(page, "in");
-  const legacy = await named(page);
-  if (!Number.isNaN(legacy) || !observed) {
-    expect(legacy).toBe(1);
-    return;
-  }
-  // An empty interior after zooming is NaN, not a proof of absent names.
-  // Keep the original three actual zooms and inspect the same opening, then
-  // prove every identity, full name, symbol, exact quote and individual hit
-  // over bounded physical pans/zooms. Missing opening detail still needs a
-  // concrete geometric shortage; a genuine missing mark or line stays red.
-  test.setTimeout(60_000);
-  const afterZoom = await page.evaluate(() => window.holdingsObserved());
-  expect(afterZoom.camera.k).toBeGreaterThan(openings.at(-1)!.opening.camera.k);
-  const id = institutionId(atlas, "NORD/LB");
-  const { outputFiles } = await build({
-    entryPoints: ["tests/all-nets.tsx", "src/style.css"],
-    bundle: true,
-    write: false,
-    outdir: "unused",
-    loader: { ".woff2": "dataurl" },
-    define: { "process.env.NODE_ENV": '"production"' },
+test.describe(() => {
+  test.use({ observeHoldings: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
   });
-  const audit = await page.context().newPage();
-  try {
-    await audit.setContent("<!doctype html><div id=root></div>");
-    for (const { path, text } of outputFiles)
-      await (path.endsWith(".css")
-        ? audit.addStyleTag({ content: text })
-        : audit.addScriptTag({ content: text }));
-    for (const { opening, view } of openings) {
-      expect(opening.focus).toBe(id);
-      const wanted = calculatedLines(sightNets(id, [])![view].net);
-      const expected = {
-        lineIds: wanted.map((l) => l.id).sort(),
-        memberIds: [
-          ...new Set([id, ...wanted.flatMap((l) => [l.source, l.target])]),
-        ].sort(),
-      };
-      const got = await audit.evaluate(
-        async ({ id, view, expected, size }) =>
-          (await window.openMap(size)).netReachability(
+
+  test("Der Vermögensrechenweg VBG zu Consal trennt Netzanteil und Gruppenmeldung", async ({
+    page,
+  }, info) => {
+    await openAssetsHolding(page, "VBG", "Consal", /mindestens 0,06 %/);
+    await expect(wayResult(page)).toContainText("mindestens 0,06 %");
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+
+    const panel = page.getByRole("dialog");
+    await expect(panel).toBeVisible();
+    await info.attach("Rechenblatt VBG zu Consal", {
+      body: await panel.innerText(),
+      contentType: "text/plain",
+    });
+    await expect(
+      panel.getByText("Im Vermögensnetz mindestens 0,06 %."),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole("heading", {
+        name: "Beteiligungsweg mit gemeldeten Quoten",
+      }),
+    ).toBeVisible();
+    await expect(panel).toContainText(
+      /Im Vermögensnetz mindestens 0,06 %\.[\s\S]*Beteiligungsweg mit gemeldeten Quoten/,
+    );
+    await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+      "59,92 %",
+    );
+    await expect(panel).toContainText(
+      "mögliche Überschneidung: Versicherungskammer Bayern → Consal",
+    );
+    const report = panel.getByRole("button", {
+      name: "Beziehung Versicherungskammer Bayern zu Consal",
+    });
+    await expect(report).toContainText("71,40 %");
+    await report.click();
+    await expect(panel).toContainText("Veröffentlichte 71,40 %");
+    await panel
+      .getByText("Nachweise zum Umfang der Quote", { exact: true })
+      .click();
+    await expect(
+      panel.getByText(
+        "Der Wert berücksichtigt die von allen abhängigen Unternehmen gehaltenen Anteile vollständig",
+      ),
+    ).toBeVisible();
+    await expect(
+      panel.getByRole("link", { name: "Geschäftsbericht 2025" }),
+    ).toHaveAttribute("href", /VKB_GB25_VKB_AoeR\.pdf#page=56$/);
+  });
+
+  test("Der Vermögensrechenweg an der NORD/LB trennt den SVN-Halterrest von seiner Rechtsquote", async ({
+    page,
+  }) => {
+    await openAssetsHolding(
+      page,
+      "SVN",
+      "NORD/LB",
+      /3,03 %.*Halter nicht bekannt/,
+    );
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+
+    const panel = page.getByRole("dialog");
+    await expect(panel).toContainText(
+      "3,03 % am Ziel werden für unbekannte Halter beim Verband SVN belassen.",
+    );
+    await expect(panel).toContainText(
+      "34,16 % der Verbandsanteile entfallen auf unbekannte Halter.",
+    );
+    await expect(
+      panel.getByRole("heading", {
+        name: "Gesondert: rechtlicher Beteiligungsweg",
+      }),
+    ).toBeVisible();
+    await expect(panel.getByRole("region", { name: "Ergebnis" })).toContainText(
+      "8,88 %",
+    );
+  });
+});
+
+test.describe(() => {
+  test.use({ observeHoldings: true });
+
+  test("Die Vermögensnotiz der Sparkasse Südholstein zählt nur ausgelassene Institutionen", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const name = "Sparkasse Südholstein";
+    await open(page, name);
+    await show(page, "Vermögen");
+    const stake = link(page, name, "SGVSH");
+    if (observesHoldings(page, observeHoldings)) {
+      const id = "total sparkasse-suedholstein sgvsh";
+      const opening = await page.evaluate(
+        (id) => window.holdingsObserved(id),
+        id,
+      );
+      expect(opening.focus).toBe("sparkasse-suedholstein");
+      const line = opening.evidence.lines.find((line) => line.id === id);
+      expect(line).toMatchObject({ painted: true });
+    } else await expect(stake).toBeVisible();
+    const notes = page.locator(".holdings");
+    await expect(notes).toContainText(
+      "Ohne Zweckverband Sparkasse Südholstein und 19 weitere.",
+    );
+    await expect(notes).not.toContainText("Ohne SGVSH");
+  });
+});
+
+test.describe(() => {
+  // An iPhone with the bars of its browser.
+  test.use({ viewport: { width: 393, height: 659 }, observeHoldings: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
+  });
+
+  test("Auf einem niedrigen Handy öffnen sich die berechneten Ansichten und bleiben beim Vergrößern ausgewählt", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    const id = institutionId(atlas, "NORD/LB");
+    await open(page, "NORD/LB");
+    const openings = [];
+    let cloud = false;
+    const lines = net(page).locator(".quote:not(.beyond)");
+    const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
+    for (const sight of ["Einfluss", "Vermögen"] as const) {
+      await show(page, sight);
+      const opening = observed
+        ? await page.evaluate(() => window.holdingsObserved())
+        : undefined;
+      const expected = calculatedLineCount(atlas, id, sight);
+      expect(await figures.count(), sight).toBeGreaterThan(9);
+      const labels = await lines.evaluateAll((all) =>
+        all.map((line) => line.getAttribute("aria-label")),
+      );
+      for (const label of labels)
+        expect(label, sight).toMatch(/( %|offen|Trägerschaft)/);
+      await expect(link(page, "Land Niedersachsen", "NORD/LB")).toHaveText(
+        "58,11 %",
+      );
+      if (sight === "Einfluss")
+        await expect(link(page, "SVN", "NORD/LB")).toHaveText("8,88 %");
+      if (sight === "Vermögen" && opening?.cloud) {
+        // The full opening and near proof has its own test at this size.
+        expect(opening.evidence.lines).toHaveLength(expected);
+        cloud = true;
+      } else await expect(lines, sight).toHaveCount(expected);
+      if (opening)
+        openings.push({
+          view:
+            sight === "Einfluss" ? ("influence" as const) : ("assets" as const),
+          opening,
+        });
+    }
+    if (!cloud) expect(await named(page)).toBeLessThan(1);
+    for (let i = 0; i < 3; i++) await zoom(page, "in");
+    if (cloud) {
+      await settled(page);
+      const near = await page.evaluate(() => window.holdingsPaintedPose());
+      expect(near?.focus).toBe(id);
+      expect(near!.camera.k).toBeGreaterThan(openings.at(-1)!.opening.camera.k);
+      return;
+    }
+    const legacy = await named(page);
+    if (!Number.isNaN(legacy) || !observed) {
+      expect(legacy).toBe(1);
+      return;
+    }
+    // An empty interior after zooming is NaN, not a proof of absent names.
+    // Keep the original three actual zooms and inspect the same opening, then
+    // prove every identity, full name, symbol, exact quote and individual hit
+    // over bounded physical pans/zooms. Missing opening detail still needs a
+    // concrete geometric shortage; a genuine missing mark or line stays red.
+    test.setTimeout(60_000);
+    const afterZoom = await page.evaluate(() => window.holdingsObserved());
+    expect(afterZoom.camera.k).toBeGreaterThan(
+      openings.at(-1)!.opening.camera.k,
+    );
+    const { outputFiles } = await build({
+      entryPoints: ["tests/all-nets.tsx", "src/style.css"],
+      bundle: true,
+      write: false,
+      outdir: "unused",
+      loader: { ".woff2": "dataurl" },
+      define: { "process.env.NODE_ENV": '"production"' },
+    });
+    const audit = await page.context().newPage();
+    try {
+      await audit.setContent("<!doctype html><div id=root></div>");
+      for (const { path, text } of outputFiles)
+        await (path.endsWith(".css")
+          ? audit.addStyleTag({ content: text })
+          : audit.addScriptTag({ content: text }));
+      for (const { opening, view } of openings) {
+        expect(opening.focus).toBe(id);
+        const wanted = calculatedLines(sightNets(id)![view].net);
+        const expected = {
+          lineIds: wanted.map((l) => l.id).sort(),
+          memberIds: [
+            ...new Set([id, ...wanted.flatMap((l) => [l.source, l.target])]),
+          ].sort(),
+        };
+        const got = await audit.evaluate(
+          async ({ id, view, expected, size }) =>
+            (await window.openMap(size)).netReachability(
+              id,
+              view,
+              expected,
+              true,
+            ),
+          {
             id,
             view,
             expected,
-            true,
-          ),
-        {
-          id,
-          view,
-          expected,
-          size: { width: opening.screen.width, height: opening.screen.height },
-        },
-      );
-      await test
-        .info()
-        .attach("legacy interior ratio and exact low-phone net audit " + view, {
-          body: JSON.stringify({
-            legacy: String(legacy),
-            afterZoom,
-            opening,
-            got,
-          }),
-          contentType: "application/json",
-        });
-      const { pose: _actualPose, ...actual } = opening.evidence;
-      const { pose: _auditPose, ...audited } = got.observations[0];
-      // The independent picture must match the marks/controls of the actual
-      // app, not an easier viewport or a different arrangement.
-      const byId = <T extends { id: string }>(items: T[]) =>
-        [...items].sort((a, b) => a.id.localeCompare(b.id));
-      expect(byId(audited.members)).toEqual(byId(actual.members));
-      expect(byId(audited.lines)).toEqual(byId(actual.lines));
-      expect(got.openingErrors).toEqual([]);
-      expect(got.opening).toEqual([]);
-      expect(got.pendingMembers).toEqual([]);
-      expect(got.pendingLines).toEqual([]);
+            size: {
+              width: opening.screen.width,
+              height: opening.screen.height,
+            },
+          },
+        );
+        await test
+          .info()
+          .attach(
+            "legacy interior ratio and exact low-phone net audit " + view,
+            {
+              body: JSON.stringify({
+                legacy: String(legacy),
+                afterZoom,
+                opening,
+                got,
+              }),
+              contentType: "application/json",
+            },
+          );
+        const { pose: _actualPose, ...actual } = opening.evidence;
+        const { pose: _auditPose, ...audited } = got.observations[0];
+        // The independent picture must match the marks/controls of the actual
+        // app, not an easier viewport or a different arrangement.
+        const byId = <T extends { id: string }>(items: T[]) =>
+          [...items].sort((a, b) => a.id.localeCompare(b.id));
+        expect(byId(audited.members)).toEqual(byId(actual.members));
+        expect(byId(audited.lines)).toEqual(byId(actual.lines));
+        expect(got.openingErrors).toEqual([]);
+        expect(got.opening).toEqual([]);
+        expect(got.pendingMembers).toEqual([]);
+        expect(got.pendingLines).toEqual([]);
+      }
+    } finally {
+      await audit.close();
     }
-  } finally {
-    await audit.close();
-  }
+  });
+
+  test("Auf einem niedrigen Handy bleiben alle Anteile und Namen im dichten Vermögensnetz der NORD/LB erreichbar", async ({
+    page,
+    observeHoldings,
+  }) => {
+    test.skip(
+      !observesHoldings(page, observeHoldings),
+      "Needs local paint evidence",
+    );
+    test.setTimeout(60_000);
+    const id = institutionId(atlas, "NORD/LB");
+    await open(page, "NORD/LB");
+    await show(page, "Vermögen");
+    const opening = await page.evaluate(() => window.holdingsObserved());
+    if (!opening.cloud) {
+      await expect(net(page).locator(".quote:not(.beyond)")).toHaveCount(
+        calculatedLineCount(atlas, id, "Vermögen"),
+      );
+      return;
+    }
+    const nearDetails = await proveHoldingsCloud(
+      page,
+      id,
+      {
+        count: await net(page).locator(".quote:not(.beyond)").count(),
+        expected: calculatedLineCount(atlas, id, "Vermögen"),
+      },
+      { viaDirect: true },
+    );
+    expect(nearDetails.get("total ni nordlb")?.quote).toBe("58,11 %");
+    expect(nearDetails.get("total svn nordlb")?.quote).toBe(
+      "3,03 % Halter nicht bekannt",
+    );
+  });
 });
 
 test("Der Rechenweg sagt, für wen ein Treuhänder hält und wo der Anteil zählt", async ({
@@ -369,44 +654,84 @@ test("Zählt die Linie bei Vermögen nur einen Teil, nennt der Weg den Grund", a
     "Die Zahl im Netz gilt ohne den Teil über Landesbeteiligungen BW, der dort eigens steht.",
   );
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
-  await link(page, "SVBW", "LBBW").click();
-  await expect(wayResult(page)).toBeVisible();
-  await expect(wayResult(page)).not.toContainText("ohne den Teil");
+  await expect(link(page, "SVBW", "LBBW")).toHaveCount(0);
+  await page.getByRole("button", { name: "Besondere Quoten" }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
+  );
 });
 
-test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
+test.describe(() => {
+  test.use({ observeHoldings: "narrow" });
+
+  test("Bei einem Kreis nennen Weg und Rechenweg den Eigenanteil", async ({
+    page,
+    observeHoldings,
+  }) => {
+    const observed = observesHoldings(page, observeHoldings);
+    const panel = page.getByRole("dialog");
+    const source = institutionId(atlas, "SGVHT");
+    const target = institutionId(atlas, "Helaba");
+    const lineId = `total ${source} ${target}`;
+    await open(page, "Helaba");
+    await show(page, "Vermögen");
+    const opening = observed
+      ? await page.evaluate(() => window.holdingsPaintedPose())
+      : undefined;
+    if (observed) expect(opening).toMatchObject({ focus: target, way: false });
+    await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
+    await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
+    await expect(wayResult(page)).toContainText(
+      `${helabaOwnPart}, das erhöht den Anteil der übrigen Eigentümer.`,
+    );
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+
+    // The missing holders keep their share of the adjusted stake in the circle.
+    // The legal path still starts from the original 50% tranche.
+    if (opening)
+      await expect
+        .poll(() => page.evaluate(() => window.holdingsPaintedPose()))
+        .toEqual(opening);
+    const sgvht = link(page, "SGVHT", "Helaba");
+    if (!opening || (await sgvht.count())) await sgvht.dispatchEvent("click");
+    else {
+      const restored = await page.evaluate(
+        (id) => window.holdingsObserved(id),
+        lineId,
+      );
+      expect(restored.focus).toBe(opening.focus);
+      expect(restored.camera).toEqual(opening.camera);
+      const line = restored.lines.find(
+        (l) => l.source === source && l.target === target,
+      );
+      expect(line?.label).toBe("32,73 % Halter nicht bekannt");
+      await tapPaintedHolding(page, restored, line!.id);
+    }
+    await expect(wayResult(page)).toContainText("Halter nicht bekannt");
+    await expect(wayResult(page)).toContainText("32,73 %");
+    await expect(wayResult(page)).toContainText(helabaOwnPart);
+    await page.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText(
+      "32,73 % am Ziel werden für unbekannte Halter beim Verband SGVHT belassen.",
+    );
+    await expect(panel).toContainText(
+      "60,38 % der Verbandsanteile entfallen auf unbekannte Halter.",
+    );
+    await expect(panel).toContainText("Gesondert: rechtlicher Beteiligungsweg");
+    await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
+  });
+});
+
+test("Ein Weg über zwei Kreisstationen nennt den Eigenanteil der Helaba", async ({
   page,
 }) => {
-  const own =
-    "Helaba hält über Frankfurter Sparkasse und SGVHT 7,77 % an sich selbst";
-  const panel = page.getByRole("dialog");
-  await open(page, "Helaba");
-  await show(page, "Vermögen");
-  await link(page, "Land Hessen", "Helaba").dispatchEvent("click");
-  await expect(wayResult(page)).toContainText("Gesamtanteil32,61 %");
-  await expect(wayResult(page)).toContainText(
-    `${own}, das erhöht den Anteil der übrigen Eigentümer.`,
-  );
-  await page.getByRole("button", { name: "Rechenweg" }).click();
-  await expect(panel).toContainText("30,07 % ÷ (100 % − 7,77 %) ≈ 32,61 %");
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Zurück", exact: true }).click();
-
-  // An owner in the circle has less than its quote, the calculation says why.
-  await link(page, "SGVHT", "Helaba").dispatchEvent("click");
-  const deducted = `${own}, dieser Teil zählt bei SGVHT nicht mit und verteilt sich auf alle Eigentümer.`;
-  await expect(wayResult(page)).toContainText("Gesamtanteil45,79 %");
-  await expect(wayResult(page)).toContainText(deducted);
-  await page.getByRole("button", { name: "Rechenweg" }).click();
-  await expect(panel).toContainText(`Im Netz um Helaba: 45,79 %. ${deducted}`);
-  await expect(panel).toContainText("Gesamt, soweit erfasst50,00 %");
-
-  // This way passes two institutions of the same circle. One sentence is enough.
-  await page.keyboard.press("Escape");
   await open(page, "Land Hessen");
   await show(page, "Vermögen");
   await link(page, "Land Hessen", "MBG Thüringen").dispatchEvent("click");
-  await expect(wayResult(page)).toContainText(own);
+  await expect(wayResult(page)).toContainText(helabaOwnPart);
   await expect(wayResult(page)).not.toContainText("SGVHT hält");
 });
 
@@ -534,7 +859,7 @@ test("Der Fokus kommt zurück, auch wenn der Weg eben erst zur Ruhe kam", async 
   await expect(share).toBeFocused();
 });
 
-test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", async ({
+test("Zurück führt vom vollständigen Weg über das Netz zur vorigen Institution", async ({
   page,
 }) => {
   await open(page, "Helaba");
@@ -542,12 +867,9 @@ test("Nimmt ein Filter den offenen Weg aus dem Netz, wirkt Zurück gleich", asyn
   await show(page, "Vermögen");
   await link(page, "Land Niedersachsen", "NORD/LB").click();
   await expect(wayResult(page)).toBeVisible();
-  await toggleFilters(page);
-  await page
-    .getByRole("checkbox", { name: "Kapitalbeteiligung", exact: true })
-    .uncheck();
+  await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(wayResult(page)).toHaveCount(0);
-  await toggleFilters(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("NORD/LB");
   await page.getByRole("button", { name: "Zurück", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Helaba");
 });

@@ -5,7 +5,7 @@ import { figureText } from "../src/lines.ts";
 import { relationshipColors } from "../src/symbols.ts";
 import { visibleOpeningStroke } from "./opening-stroke.ts";
 import { completeMapName } from "./selected-name.ts";
-import { choose, settled, toggleFilters, zoom } from "./controls.ts";
+import { choose, settled, zoom } from "./controls.ts";
 import { arrow, drawn, onLine } from "./map.ts";
 import { pathToFileURL } from "node:url";
 
@@ -309,18 +309,9 @@ test("Direkte Nachbarn bleiben untereinander sichtbar und auswählbar", async ({
     await expect(active).toHaveAttribute("aria-pressed", "true");
   }
   await choose(page, "NORD/LB");
-  await toggleFilters(page);
-  const capital = page.getByRole("checkbox", {
-    name: "Kapitalbeteiligung",
-    exact: true,
-  });
   const cross = network.getByRole("button", {
     name: /^Land Niedersachsen → HanBG · /,
   });
-  await expect(cross).toHaveCount(1);
-  await capital.uncheck();
-  await expect(cross).toHaveCount(0);
-  await capital.check();
   await expect(cross).toHaveCount(1);
 });
 

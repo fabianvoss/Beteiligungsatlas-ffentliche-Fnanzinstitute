@@ -823,19 +823,27 @@ function Calculation({
 export function ShareCalculation({
   source,
   target,
+  reportedOverlap,
   select,
 }: {
   source: string;
   target: string;
+  reportedOverlap?: boolean;
   select: Select;
 }) {
   return (
     <>
-      <h2>Berechnete Beteiligung</h2>
-      <p>
-        Welchen Anteil hat eine Institution an einer anderen, unmittelbar und
-        über Zwischengesellschaften oder Zweckverbände?
-      </p>
+      <h2>
+        {reportedOverlap
+          ? "Beteiligungsweg mit gemeldeten Quoten"
+          : "Berechnete Beteiligung"}
+      </h2>
+      {!reportedOverlap && (
+        <p>
+          Welchen Anteil hat eine Institution an einer anderen, unmittelbar und
+          über Zwischengesellschaften oder Zweckverbände?
+        </p>
+      )}
       <Calculation share={atlas.capitalShare(source, target)} select={select} />
     </>
   );

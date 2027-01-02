@@ -47,6 +47,7 @@ import { completeMapName } from "./selected-name.ts";
 import { closeupWitnesses, type CloseupWitness } from "./closeup-witness.ts";
 import type { GestureObservation } from "./representative-gestures.ts";
 import {
+  compositedStrokePixels,
   observeNet,
   paintedCloudMembers,
   watchNet,
@@ -133,6 +134,28 @@ async function open({ width, height, count }: Survey) {
     picture.dress(sprites);
   });
   const short = new Map(full.institutions.map((n) => [n.id, n.short]));
+
+  /** Match the camera of the app when it switches from its immediate view. */
+  function beforeCalculatedView(id: string, view: View, foot: number) {
+    const direct = recorded.filter((l) => touches(l, id));
+    rest(() =>
+      picture.show(
+        { recorded, focus: id, own: direct, calculated: false, foot: 0 },
+        "home",
+      ),
+    );
+    if (view === "assets") {
+      const influence = calculatedLines(sightNets(id)!.influence.net).filter(
+        (l) => touches(l, id),
+      );
+      rest(() =>
+        picture.show(
+          { recorded, focus: id, own: influence, calculated: true, foot },
+          "here",
+        ),
+      );
+    }
+  }
 
   /** Where stars and symbols are drawn in the picture after this. */
   function drawn(act: () => void) {
@@ -400,7 +423,7 @@ async function open({ width, height, count }: Survey) {
         throw Error("Expected one selected net");
       const found: string[] = [];
       for (const id of ids) {
-        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        const sight = view === "direct" ? undefined : sightNets(id)?.[view];
         if (view !== "direct" && !sight) {
           if (expected) found.push(`Missing selected net: ${view}/${id}`);
           continue;
@@ -452,8 +475,13 @@ async function open({ width, height, count }: Survey) {
       return found;
     },
     /** A star cloud advertises details individually, not every control at opening. */
-    cloudNetReachability(id: string, view: View, expected: NetIdentity) {
-      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+    cloudNetReachability(
+      id: string,
+      view: View,
+      expected: NetIdentity,
+      viaDirect = false,
+    ) {
+      const sight = view === "direct" ? undefined : sightNets(id)?.[view];
       if (view !== "direct" && !sight) return undefined;
       const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
         touches(l, id),
@@ -469,8 +497,9 @@ async function open({ width, height, count }: Survey) {
         foot: sight && width <= 760 ? 28 : 0,
       };
       const frame = () => (picture as unknown as { last: Frame }).last;
+      if (viaDirect && sight) beforeCalculatedView(id, view, shown.foot);
       let paint = watchNet(below, above, sprites, () =>
-        rest(() => picture.show(shown, "home")),
+        rest(() => picture.show(shown, viaDirect && sight ? "here" : "home")),
       );
       const first = frame();
       if (!first.selection?.clouds) return undefined;
@@ -545,17 +574,32 @@ async function open({ width, height, count }: Survey) {
             (s) => gap(s.from, from) < 1e-6 && gap(s.to, to) < 1e-6,
           );
           const stroke = matches.length === 1 ? matches[0] : undefined;
+          const dash = stroke?.dash ?? [];
+          const expectedDash =
+            l.style === "computed"
+              ? [6, 4]
+              : l.style === "unproven"
+                ? [1, 4]
+                : [];
+          const residual = stroke ? visibleLength(stroke, ground, erased) : 0;
+          const paintedPixels =
+            stroke && residual < 1 && dash.join(",") === expectedDash.join(",")
+              ? compositedStrokePixels(
+                  below,
+                  above,
+                  sprites,
+                  stroke,
+                  { width, height, foot: shown.foot },
+                  () => rest(() => picture.draw()),
+                )
+              : undefined;
           return {
             id: l.id,
             painted: !!stroke,
-            residual: stroke ? visibleLength(stroke, ground, erased) : 0,
-            dash: stroke?.dash ?? [],
-            expectedDash:
-              l.style === "computed"
-                ? [6, 4]
-                : l.style === "unproven"
-                  ? [1, 4]
-                  : [],
+            residual,
+            paintedPixels,
+            dash,
+            expectedDash,
           };
         }),
       };
@@ -729,7 +773,7 @@ async function open({ width, height, count }: Survey) {
       expected: NetIdentity,
       viaDirect = false,
     ) {
-      const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+      const sight = view === "direct" ? undefined : sightNets(id)?.[view];
       if (view !== "direct" && !sight)
         throw Error(`Missing selected net: ${view}/${id}`);
       const own = (sight ? calculatedLines(sight.net) : recorded).filter((l) =>
@@ -777,26 +821,7 @@ async function open({ width, height, count }: Survey) {
       // comparing a switched view against the independent paint witness:
       // entering a calculated view directly at "home" shifts the net by half
       // the note height, even though its size and identities are unchanged.
-      if (viaDirect && sight) {
-        const direct = recorded.filter((l) => touches(l, id));
-        rest(() =>
-          picture.show(
-            { recorded, focus: id, own: direct, calculated: false, foot: 0 },
-            "home",
-          ),
-        );
-        if (view === "assets") {
-          const influence = calculatedLines(
-            sightNets(id, [])!.influence.net,
-          ).filter((l) => touches(l, id));
-          rest(() =>
-            picture.show(
-              { recorded, focus: id, own: influence, calculated: true, foot },
-              "here",
-            ),
-          );
-        }
-      }
+      if (viaDirect && sight) beforeCalculatedView(id, view, foot);
       take("opening", () =>
         picture.show(
           { recorded, focus: id, own, calculated: !!sight, foot },
@@ -964,7 +989,7 @@ async function open({ width, height, count }: Survey) {
     ) {
       if (width !== 1264 || height !== 418 || count !== undefined)
         throw Error("Physical way requires the actual Desktop frame");
-      const sight = sightNets(id, [])?.assets;
+      const sight = sightNets(id)?.assets;
       const route = sight?.net.lines.find(
         (line) => line.source === id && line.target === target,
       );
@@ -1273,7 +1298,7 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       const down = width <= height;
       for (const id of ids) {
-        const sight = sightNets(id, [])?.[view];
+        const sight = sightNets(id)?.[view];
         if (!sight) continue;
         const own = calculatedLines(sight.net);
         for (const { source, target, steps, stake } of sight.net.lines) {
@@ -1552,7 +1577,7 @@ async function open({ width, height, count }: Survey) {
       step: number,
     ) {
       const id = full.institutions.find((n) => n.short === from)!.id;
-      const { net } = sightNets(id, [])![view]!;
+      const { net } = sightNets(id)![view]!;
       const route = net.lines.find((l) => short.get(l.target) === to)!;
       const { steps } = route;
       const own = calculatedLines(net);
@@ -1790,7 +1815,7 @@ async function open({ width, height, count }: Survey) {
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
-        const sight = view === "direct" ? undefined : sightNets(id, [])?.[view];
+        const sight = view === "direct" ? undefined : sightNets(id)?.[view];
         const route = sight?.net.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (view !== "direct" && !steps) continue;
@@ -1886,7 +1911,7 @@ async function open({ width, height, count }: Survey) {
       let count = 0;
       const middle = { x: width / 2, y: height / 2 };
       for (const id of ids) {
-        const net = sightNets(id, [])?.[view]?.net;
+        const net = sightNets(id)?.[view]?.net;
         const route = net?.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (!net || !route || !steps) {
@@ -2002,7 +2027,7 @@ async function open({ width, height, count }: Survey) {
       const middle = { x: width / 2, y: height / 2 };
       const star = (id: string) => picture.look(id)!;
       for (const id of ids) {
-        const net = sightNets(id, [])?.[view]?.net;
+        const net = sightNets(id)?.[view]?.net;
         const route = net?.lines.find((l) => l.steps);
         const steps = route?.steps;
         if (!net || !route || !steps) {
@@ -2114,7 +2139,7 @@ async function open({ width, height, count }: Survey) {
       const found: string[] = [];
       let count = 0;
       for (const id of ids) {
-        const sight = sightNets(id, [])?.assets;
+        const sight = sightNets(id)?.assets;
         if (!sight) continue;
         count++;
         const direct = {

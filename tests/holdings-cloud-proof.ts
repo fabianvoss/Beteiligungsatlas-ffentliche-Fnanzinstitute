@@ -16,10 +16,11 @@ export async function proveHoldingsCloud(
   page: Page,
   id: string,
   raw: { count: number; expected: number },
+  { viaDirect = false } = {},
 ) {
   const opening = await page.evaluate(() => window.holdingsObserved());
   expect(opening.focus).toBe(id);
-  const wanted = calculatedLines(sightNets(id, [])!.assets.net);
+  const wanted = calculatedLines(sightNets(id)!.assets.net);
   const memberIds = [
     ...new Set(wanted.flatMap((l) => [l.source, l.target])),
   ].sort();
@@ -91,16 +92,18 @@ export async function proveHoldingsCloud(
         ? auditPage.addStyleTag({ content: text })
         : auditPage.addScriptTag({ content: text }));
     const got = await auditPage.evaluate(
-      async ({ size, expected, id }) =>
+      async ({ size, expected, id, viaDirect }) =>
         (await window.openMap(size)).cloudNetReachability(
           id,
           "assets",
           expected,
+          viaDirect,
         ),
       {
         size: { width: opening.screen.width, height: opening.screen.height },
         expected,
         id,
+        viaDirect,
       },
     );
     await test.info().attach("every actual near cloud detail", {

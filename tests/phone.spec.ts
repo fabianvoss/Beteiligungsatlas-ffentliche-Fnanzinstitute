@@ -7,7 +7,6 @@ import {
   phone,
   settled,
   show,
-  toggleFilters,
   wholeNet,
   zoom,
 } from "./controls.ts";
@@ -295,15 +294,15 @@ test("Auch auf einem Laptop passt das Netz samt Bedienung auf einen Bildschirm",
   }
 });
 
-test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen", async ({
-  page,
-}) => {
-  await page.goto(atlas);
-  const search = page.getByRole("searchbox");
-  const net = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const chosen = page.getByRole("region", { name: "Kurzvorschau" });
-  for (const width of [761, 900, 1050]) {
+for (const width of [761, 900, 1050]) {
+  test(`Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Namen bei ${width} × 600`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 600 });
+    await page.goto(atlas);
+    const search = page.getByRole("searchbox");
+    const net = page.getByRole("region", { name: "Beteiligungsnetz" });
+    const chosen = page.getByRole("region", { name: "Kurzvorschau" });
     await search.fill("SV Saar");
     await search.press("Enter");
     await show(page, "Unmittelbar");
@@ -312,8 +311,12 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
     const name = chosen.getByRole("heading");
     // One line, not broken into letters or words.
     expect((await name.boundingBox())!.height, `${width}`).toBeLessThan(30);
-    // Who is left out and what the figures mean.
-    await expect(page.locator(".holdings p")).toContainText(/^Ohne /);
+    // The control for the note fits below the map itself.
+    const context = page.getByRole("button", {
+      name: "Besondere Quoten",
+      exact: true,
+    });
+    await expect(context).toBeVisible();
     const note = (await page.locator(".holdings p").boundingBox())!;
     const picture = (await net.boundingBox())!;
     expect(note.y).toBeGreaterThanOrEqual(picture.y + picture.height);
@@ -326,21 +329,47 @@ test("Im schmalen Fenster am Rechner behält die Auswahlzeile Platz für den Nam
       expect(box.y).toBeGreaterThanOrEqual(note.y + note.height);
       expect(box.y + box.height).toBeLessThanOrEqual(600);
     }
-  }
-});
+    await context.click();
+    const panel = page.getByRole("dialog");
+    await expect(panel.getByText(/^Ohne /)).toBeVisible();
+    await expect(
+      panel.getByText("Rechnerischer Anteil, kein Anspruch auf Auszahlung."),
+    ).toBeVisible();
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  });
+}
 
-test("Der Filter behält seinen Namen, wenn eine Art abgewählt ist", async ({
+test("Kopfzeile und Hilfe zeigen die Beziehungsarten ohne Filter", async ({
   page,
-}) => {
+}, { project }) => {
   await page.goto(atlas);
-  const filter = page.locator(".relationship-filters summary");
-  await toggleFilters(page);
-  await page.getByRole("checkbox").first().uncheck();
-  for (const width of [393, 900, 1264]) {
-    await page.setViewportSize({ width, height: 663 });
-    await expect(filter).toHaveAccessibleName(
-      /^Beziehungen filtern, \d+ von \d+ Arten$/,
+  const native = page.viewportSize()!;
+  const sizes =
+    project.name === "Desktop"
+      ? [393, 820, 1264].map((width) => ({ width, height: 663 }))
+      : [native];
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await expect(page.getByTitle("Beziehungen filtern")).toHaveCount(0);
+    const helpButton = page.getByRole("button", { name: "Hilfe", exact: true });
+    if (project.use.hasTouch) await helpButton.tap();
+    else await helpButton.click();
+    const help = page.getByRole("dialog");
+    await expect(help).not.toContainText("Beziehungen filtern");
+    await expect(help).toContainText(
+      "Die Pfeilfarben kennzeichnen die Beziehungsarten",
     );
+    for (const kind of [
+      "Trägerschaft",
+      "Mitgliedschaft",
+      "Zentralbankfunktion",
+      "Organisatorische Zuordnung",
+      "Treuhand",
+      "Komplementärstellung",
+      "Kapitalbeteiligung",
+    ])
+      await expect(help.getByText(kind, { exact: true })).toBeVisible();
+    await help.getByRole("button", { name: "Schließen" }).click();
   }
 });
 

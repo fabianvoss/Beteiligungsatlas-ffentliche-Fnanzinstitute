@@ -5,6 +5,7 @@ import { hintHeight, type Frame } from "../src/frame.ts";
 import type { Measure } from "../src/open-sky.ts";
 import { figureWidth } from "../src/lines.ts";
 import { halfSymbol } from "../src/sizes.ts";
+import { gap, type Point } from "../src/point.ts";
 import { layoutWay } from "../src/way-layout.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
@@ -57,6 +58,26 @@ function snapshot() {
     compact:
       "compact" in frame.selection!.way! && !!frame.selection!.way!.compact,
   };
+}
+
+function lineWitnesses(points: readonly { id: string; at: Point }[]) {
+  const { frame, paint, picture } = current();
+  return points.map(({ id, at }) => {
+    const open = frame.open.find((step) => step.own && step.line.id === id);
+    const stroke =
+      open &&
+      paint.strokes.find(
+        (s) => gap(s.from, open.from) < 1e-6 && gap(s.to, open.to) < 1e-6,
+      );
+    const hit = picture.hit(at);
+    return {
+      id,
+      at,
+      stroke,
+      hit: hit && "line" in hit ? hit.line.id : undefined,
+      relationship: hit && "line" in hit ? hit.line.recorded : undefined,
+    };
+  });
 }
 function ordinaryGeometry() {
   const { frame, picture } = current(),
@@ -112,12 +133,14 @@ function near() {
 declare global {
   interface Window {
     nativeWaySnapshot: typeof snapshot;
+    nativeWayLineWitnesses: typeof lineWitnesses;
     nativeOrdinaryGeometry: typeof ordinaryGeometry;
     nativeWayNear: typeof near;
     nativeWayFocus: () => string | undefined;
   }
 }
 window.nativeWaySnapshot = snapshot;
+window.nativeWayLineWitnesses = lineWitnesses;
 window.nativeOrdinaryGeometry = ordinaryGeometry;
 window.nativeWayNear = near;
 window.nativeWayFocus = () =>

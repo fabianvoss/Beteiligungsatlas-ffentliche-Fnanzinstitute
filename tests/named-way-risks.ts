@@ -1,3 +1,5 @@
+import { associationWayRisks } from "./association-way-risks.ts";
+
 // Actual red path identities from #216's native baseline 52789848362.
 // This list is a diagnosis selector, not a replacement of the sealed manifest.
 const risks = [
@@ -51,13 +53,18 @@ const risks = [
   ["assets/zv-sparkasse-vorderpfalz/zv-sparkasse-vorderpfalz/reha-assist", "I"],
 ] as const;
 
-export function namedWayTitles(project: string) {
+export function namedWayTitles(project: string, associationEndpoints = false) {
   const code = { Desktop: "D", Mobil: "M", iPhone: "I" }[project];
   if (!code) return [];
   return [
     ...risks
       .filter(([, devices]) => devices.includes(code))
       .map(([key]) => "Weg: " + key),
+    ...(associationEndpoints && project === "Mobil"
+      ? [
+          `Weg: assets/${associationWayRisks.dense.active[0]}/${associationWayRisks.dense.active.join("/")}`,
+        ]
+      : []),
     ...(project === "Desktop"
       ? [
           "Physische OEV-Öffnung: sparkasse-vorderpfalz → oev-online-dienste",

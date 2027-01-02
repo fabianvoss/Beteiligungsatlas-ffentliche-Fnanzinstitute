@@ -98,7 +98,7 @@ const scenarios = {
       yield ["loslassen", () => stage.show(stage.sky(), "here")];
     }
   },
-  /** 3: Opens ways, also with a filter, and comes back with "Zurück". */
+  /** 3: Opens ways and comes back with "Zurück". */
   *Wege(stage: Stage, part: Part, view: View): Steps {
     const { middle, picture } = stage;
     const ids = stage.some(part);
@@ -123,13 +123,6 @@ const scenarios = {
         () => stage.show(stage.net(other, "direct")!, "home"),
       ];
       yield [`${at}: Zurück`, () => stage.show(stage.way(id, view)!, place)];
-      // The first kind of line that the way rests on is taken from it.
-      const hidden = [way.way!.lines[0].kind];
-      const rest = stage.way(id, view, hidden) ?? stage.net(id, view, hidden);
-      yield [
-        `${at}: ohne ${hidden}`,
-        () => stage.show(rest ?? stage.sky(hidden), "here"),
-      ];
       yield* zoom(middle, times(3, 1.6));
     }
   },

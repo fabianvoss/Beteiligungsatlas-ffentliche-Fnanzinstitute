@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
-import { choose } from "./controls.ts";
+import { choose, sightButton } from "./controls.ts";
 import { collisions } from "./map.ts";
 import snapshot from "../data/atlas-2025-12-31.json" with { type: "json" };
 
@@ -162,7 +162,7 @@ for (const [width, height] of [
     if (width > 760) {
       for (let sight = 0; sight < 3; sight++) {
         await apart();
-        await page.locator(".holdings button").click();
+        await sightButton(page).click();
       }
       await record.click();
       await expect(page.getByRole("dialog")).toContainText("Abdeckung");

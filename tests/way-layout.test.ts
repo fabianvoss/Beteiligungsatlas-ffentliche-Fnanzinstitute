@@ -7,6 +7,10 @@ import { atlas, hyphenated, stepFigure } from "../src/model.ts";
 import type { Point, Rect } from "../src/point.ts";
 import { layoutWay } from "../src/way-layout.ts";
 import type { WayStep } from "../src/views.ts";
+import {
+  associationWayRisks,
+  originalWaySteps,
+} from "./association-way-risks.ts";
 
 /** What the map leaves for a way above its result, as measured in the browser. */
 const phone = { width: 393, height: 415, down: true, symbol: 28 };
@@ -404,8 +408,8 @@ function allWays() {
   const ways = new Map<string, { steps: WayStep[]; target: string }>();
   for (const { id } of atlas.graph.institutions)
     for (const [view, net] of Object.entries({
-      Einfluss: atlas.influenceNet(id, []),
-      Vermögen: atlas.assetsNet(id, []),
+      Einfluss: atlas.influenceNet(id),
+      Vermögen: atlas.assetsNet(id),
     }))
       for (const { source, target, steps } of net.stakes)
         ways.set(`${view} ${id}: ${source} → ${target}`, { steps, target });
@@ -556,7 +560,7 @@ test("Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mitte
 
 test("Der NRW-Weg vom Kreis Paderborn zur Helaba lässt Platz für jeden Anteil", () => {
   const way = atlas
-    .assetsNet("kreis-paderborn", [])
+    .assetsNet("kreis-paderborn")
     .stakes.find(({ target }) => target === "helaba");
   assert.ok(way);
   const steps = way.steps.map((step) => ({
@@ -572,30 +576,60 @@ test("Der NRW-Weg vom Kreis Paderborn zur Helaba lässt Platz für jeden Anteil"
   }
 });
 
-test("Der NRW-Weg von Bad Oeynhausen zur Helaba lässt am Handy Platz für jeden Anteil", () => {
-  const way = atlas
-    .assetsNet("stadt-bad-oeynhausen", [])
-    .stakes.find(({ target }) => target === "helaba");
-  assert.ok(way);
-  const steps = way.steps.map((step) => ({
-    from: step.from,
-    to: step.to,
-    figure: step.share ? stepFigure(step) : undefined,
-  }));
-  for (const [name, screen] of Object.entries(screens)) {
-    const arranged = arrange(steps, screen, (id) =>
-      hyphenated(atlas.profile(id).short),
-    );
-    assert.deepEqual(flaws(arranged, screen), [], name);
+test("Bad Oeynhausen belegt zwei institutionelle Wege zur Helaba und behält seine historische Weggeometrie", () => {
+  const city = "stadt-bad-oeynhausen";
+  const zv = "zv-sparkasse-bad-oeynhausen-porta-westfalica";
+  const bank = "sparkasse-bad-oeynhausen-porta-westfalica";
+  const membership = (from: string) => atlas.relationship(from + "-svwl");
+  assert.equal(atlas.relationship(city + "-" + zv).associationBp, 6300);
+  assert.ok(atlas.relationship(zv + "-" + bank).soleHolder);
+  for (const from of [zv, bank]) {
+    const r = membership(from);
+    assert.ok(r.kinds.includes("Mitgliedschaft"));
+    assert.equal(r.bp, null);
+    assert.equal(r.associationShare, undefined);
+  }
+  assert.equal(atlas.relationship("svwl-helaba").cents, 3177870069n);
+  assert.ok(!atlas.assetsNet(city).stakes.some((s) => s.target === "helaba"));
+  const original = originalWaySteps(atlas, city, "helaba");
+  assert.deepEqual(
+    original.map((s) => s.id),
+    [city + "-" + zv, zv + "-" + bank, bank + "-svwl", "svwl-helaba"],
+  );
+  // Dieselben vier Linien mit belegten Quoten: Kreis → Zweckverband → Sparkasse → SVWL → Helaba.
+  const replacement = atlas
+    .assetsNet("kreis-steinfurt")
+    .stakes.find((s) => s.target === "helaba");
+  assert.deepEqual(
+    replacement?.steps.map((s) => s.id),
+    [
+      "kreis-steinfurt-zv-kreissparkasse-steinfurt",
+      "zv-kreissparkasse-steinfurt-kreissparkasse-steinfurt",
+      "kreissparkasse-steinfurt-svwl",
+      "svwl-helaba",
+    ],
+  );
+  for (const way of [original, replacement!.steps]) {
+    const steps = way.map((step) => ({
+      from: step.from,
+      to: step.to,
+      figure: step.share ? stepFigure(step) : undefined,
+    }));
+    for (const [name, screen] of Object.entries(screens)) {
+      const arranged = arrange(steps, screen, (id) =>
+        hyphenated(atlas.profile(id).short),
+      );
+      assert.equal(arranged.places.size, 5, name);
+      assert.deepEqual(flaws(arranged, screen), [], name);
+    }
   }
 });
 
 test("Der verzweigte Weg von Sparkasse Saarbrücken zur Bürgschaftsbank hat keine Kreuzung", () => {
-  const way = atlas
-    .assetsNet("sparkasse-saarbruecken", [])
-    .stakes.find(({ target }) => target === "buergschaftsbank-saarland");
-  assert.ok(way);
-  const steps = way.steps.map((step) => ({
+  const steps = originalWaySteps(
+    atlas,
+    ...associationWayRisks.dissolve.original,
+  ).map((step) => ({
     from: step.from,
     to: step.to,
     figure: step.share ? stepFigure(step) : undefined,

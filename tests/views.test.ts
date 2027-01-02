@@ -1,8 +1,9 @@
 // „Einfluss“ und „Vermögen“ (#94): jede Regel an kleinen Netzen, dazu der ganze Bestand.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadAtlas } from "../src/atlas.ts";
+import { loadAtlas, type Connection } from "../src/atlas.ts";
 import { atlas } from "../src/model.ts";
+import { add } from "../src/shares.ts";
 import type { NetView } from "../src/views.ts";
 import { evidence, snapshotOf, type Stake } from "./example.ts";
 
@@ -36,6 +37,17 @@ const trust = (source: string, target: string) => ({
   role: { value: "Treuhand", evidence },
 });
 const full = "vollständig";
+const separateInfluenceReports = [
+  "bayernlb-voeb-immobilienanalyse",
+  "svb-deka-erwerbsgesellschaft",
+  "svb-deutsche-leasing-kg",
+];
+
+const unquotedMembership = (target: string, row: Connection) =>
+  atlas.profile(target).kind === "Verband" &&
+  row.kinds.includes("Mitgliedschaft") &&
+  row.bp === null &&
+  row.associationBp === null;
 
 test("Wer mehr als 50 % hat, dem zählen deren Anteile voll, zusammen mit den eigenen", () => {
   const net = load(
@@ -407,7 +419,15 @@ test("Unmittelbare Anteile am Regionalverband im Bestand", () => {
   assert.equal(holdings(atlas.assetsNet(district), district).svn, 572);
 });
 
-test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen genannt", () => {
+test("Einfluss erfasst unmittelbare Beteiligungen von der Quellseite und trennt offene Mitgliedschaften und Berichte", () => {
+  const outgoing = new Map<string, Connection[]>();
+  for (const { id } of atlas.graph.institutions) {
+    for (const row of atlas.profile(id).stakes.rows) {
+      const rows = outgoing.get(row.source) ?? [];
+      rows.push(row);
+      outgoing.set(row.source, rows);
+    }
+  }
   let checked = 0;
   for (const { id, short } of atlas.graph.institutions) {
     const view = atlas.influenceNet(id);
@@ -417,11 +437,28 @@ test("Jede unmittelbare Beteiligung steht in Einfluss oder ist als übersprungen
         .flatMap((s) => [s.target, ...s.via]),
       ...view.skipped.below,
     ]);
-    for (const other of atlas.graph.institutions)
-      if (atlas.profile(other.id).stakes.rows.some((r) => r.source === id)) {
-        checked++;
-        assert.ok(shown.has(other.id), `${short} → ${other.short}`);
+    for (const row of outgoing.get(id) ?? []) {
+      checked++;
+      if (separateInfluenceReports.includes(row.id)) {
+        assert.ok(
+          view.reportedAggregates?.some((report) => report.id === row.id),
+          row.id,
+        );
+      } else if (unquotedMembership(row.target, row)) {
+        assert.ok(
+          !view.stakes.some(
+            (stake) =>
+              stake.target === row.target && stake.holders.includes(id),
+          ),
+          row.id,
+        );
+      } else {
+        assert.ok(
+          shown.has(row.target),
+          `${short} → ${atlas.profile(row.target).short}`,
+        );
       }
+    }
   }
   assert.ok(checked > 300, String(checked));
 });
@@ -447,35 +484,60 @@ test("Die vier Fälle des Entwurfs", () => {
     "landschaftliche-brandkasse-hannover": 9000,
     ni: 1000,
   });
-  assert.deepEqual(owners(atlas.assetsNet(ol), ol), {
-    "landschaftliche-brandkasse-hannover": 7200,
-    ni: 1900,
-    svn: 900,
-  });
-  for (const view of [
-    atlas.influenceNet("nordlb"),
-    atlas.assetsNet("nordlb"),
-  ]) {
-    assert.equal(owners(view, "nordlb").ni, 5811);
-    assert.equal(holdings(atlas.influenceNet("ni"), "ni").nordlb, 5811);
-  }
   const brandkasse = "ostfriesische-brandkasse";
-  for (const view of [
-    atlas.influenceNet(brandkasse),
-    atlas.assetsNet(brandkasse),
-  ])
-    assert.deepEqual(owners(view, brandkasse), {
-      "ostfriesische-landschaft": 5000,
-      "landschaftliche-brandkasse-hannover": 2500,
-      svn: 2500,
-    });
-  for (const view of [
-    atlas.influenceNet("saarlb"),
-    atlas.assetsNet("saarlb"),
+  assert.deepEqual(owners(atlas.influenceNet(brandkasse), brandkasse), {
+    "ostfriesische-landschaft": 5000,
+    "landschaftliche-brandkasse-hannover": 2500,
+    svn: 2500,
+  });
+  assert.equal(owners(atlas.influenceNet("nordlb"), "nordlb").ni, 5811);
+  assert.equal(holdings(atlas.influenceNet("ni"), "ni").nordlb, 5811);
+
+  for (const { id, retained, goettingen, otherOwners } of [
+    {
+      id: ol,
+      retained: 307,
+      goettingen: 5,
+      otherOwners: { "landschaftliche-brandkasse-hannover": 7200, ni: 1900 },
+    },
+    {
+      id: brandkasse,
+      retained: 854,
+      goettingen: 14,
+      otherOwners: {
+        "ostfriesische-landschaft": 5000,
+        "landschaftliche-brandkasse-hannover": 2500,
+      },
+    },
+    { id: "nordlb", retained: 303, goettingen: 5, otherOwners: { ni: 5811 } },
   ]) {
-    const values = Object.values(owners(view, "saarlb"));
-    assert.ok(values.length && values.every((v) => v === "offen"));
+    const view = atlas.assetsNet(id);
+    const shares = owners(view, id);
+    for (const [source, bp] of Object.entries(otherOwners))
+      assert.equal(shares[source], bp, `${source} → ${id}`);
+    const rows = view.stakes.filter((stake) => stake.target === id);
+    const svn = rows.find((stake) => stake.source === "svn");
+    assert.equal(svn?.total.bp, retained, id);
+    assert.equal(svn?.unknownHolders?.bp, retained, id);
+    assert.equal(svn?.unknownHolderFactor?.bp, 3416, id);
+    // Landkreis Göttingen is known to hold 40% of the Osterode association,
+    // which holds its Sparkasse; the Sparkasse holds 1.38% of SVN.
+    assert.equal(
+      shares["landkreis-goettingen"],
+      "mindestens " + goettingen,
+      id,
+    );
+    const known = add(
+      rows.flatMap(({ known }) => (known.value ? [known.value] : [])),
+    );
+    assert.deepEqual(known, { numerator: 1n, denominator: 1n }, id);
   }
+  for (const view of [atlas.influenceNet("saarlb"), atlas.assetsNet("saarlb")])
+    assert.deepEqual(owners(view, "saarlb"), {
+      sl: "offen",
+      svsaar: "offen",
+      "srv-kg": "offen",
+    });
 });
 
 test("Hinter einem Zweckverband mit bekannten Anteilen stehen in Vermögen seine Mitglieder", () => {
@@ -532,13 +594,46 @@ test("Treuhand an NORD/LB und Helaba: Die Fonds stehen statt der FIDES-Gesellsch
     });
 });
 
-test("Ausgeblendete Treuhand zählt nicht, auch der Treuhänder gilt dann nicht als solcher", () => {
-  const held = (hidden: string[]) =>
-    atlas
-      .influenceNet("gamma", hidden)
-      .stakes.find((s) => s.target === "nordlb")!.principals;
-  assert.deepEqual(held([]), ["sparkassenstuetzungsfonds"]);
-  assert.deepEqual(held(["Treuhand"]), []);
+test("Treuhand zählt vollständig und der Treugeber bleibt benannt", () => {
+  const held = atlas
+    .influenceNet("gamma")
+    .stakes.find((s) => s.target === "nordlb")!;
+  assert.deepEqual(held.principals, ["sparkassenstuetzungsfonds"]);
+});
+
+test("Eine belegte Kapitalbeteiligung an einem Verband bleibt in beiden Richtungen offen", () => {
+  const source = "sgvsh";
+  const target = "dsgv-oek";
+  for (const focus of [source, target]) {
+    const net = atlas.influenceNet(focus);
+    const stake = net.stakes.find(
+      (row) => row.source === source && row.target === target,
+    );
+    assert.ok(stake, focus);
+    assert.equal(stake.kind, "Kapitalbeteiligung");
+    assert.equal(stake.known.bp, null);
+    assert.equal(stake.total.state, "offen");
+    assert.deepEqual(
+      stake.steps.map((step) => step.id),
+      ["sgvsh-dsgv-oek"],
+    );
+  }
+});
+
+test("Eine unbezifferte Mitgliedschaft mit Kapitalbezug bleibt in beiden Einflussrichtungen beim Verband", () => {
+  const { source, target } = atlas.relationship(
+    "landessparkasse-oldenburg-svn",
+  );
+  for (const focus of [source, target]) {
+    assert.ok(
+      !atlas
+        .influenceNet(focus)
+        .stakes.some(
+          (stake) => stake.target === target && stake.holders.includes(source),
+        ),
+      focus,
+    );
+  }
 });
 
 test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 100 %", () => {
@@ -573,21 +668,43 @@ test("Zu jeder Institution mit vollständig belegten Anteilen ergibt Einfluss 10
   assert.ok(checked > 80, String(checked));
 });
 
-test("Nach Einfluss zählt jeder unmittelbare Anteil genau einmal", () => {
+test("Einfluss zählt unmittelbare Anteile genau einmal und weist offene Mitgliedschaften und Sonderberichte getrennt aus", () => {
+  const outgoingReports = new Map(
+    separateInfluenceReports.map((id) => {
+      const { source } = atlas.relationship(id);
+      const report = atlas
+        .influenceNet(source)
+        .reportedAggregates?.find((row) => row.id === id);
+      assert.ok(report, id);
+      return [id, report];
+    }),
+  );
+  const checkedReports = new Set<string>();
   for (const { id, short } of atlas.graph.institutions) {
-    const counted = atlas
-      .influenceNet(id)
-      .stakes.filter((s) => s.target === id)
-      .flatMap((s) => s.holders);
+    const net = atlas.influenceNet(id);
+    const counted = net.stakes.filter((stake) => stake.target === id);
+    const profile = atlas.profile(id);
+    const expected = profile.stakes.rows.filter((row) => {
+      const report = outgoingReports.get(row.id);
+      if (report) {
+        assert.deepEqual(
+          net.reportedAggregates?.find((report) => report.id === row.id),
+          report,
+          row.id,
+        );
+        assert.ok(!counted.some((stake) => stake.holders.includes(row.source)));
+        checkedReports.add(row.id);
+        return false;
+      }
+      return !unquotedMembership(id, row);
+    });
     assert.deepEqual(
-      counted.toSorted(),
-      atlas
-        .profile(id)
-        .stakes.rows.map((r) => r.source)
-        .toSorted(),
+      counted.flatMap((stake) => stake.holders).sort(),
+      expected.map((row) => row.source).sort(),
       short,
     );
   }
+  assert.deepEqual(checkedReports, new Set(separateInfluenceReports));
 });
 
 test("Der Einfluss ist bei jeder Institution schnell berechnet", (t) => {

@@ -194,7 +194,7 @@ test("Vollständige Verbandsanteile lassen keine Lücke, institutionelle Wege wi
   assert.deepEqual(share.institutional.paths, []);
 });
 
-test("Ausgeblendete Beziehungsarten zählen auch im Netz der mittelbaren Beteiligungen nicht mit", () => {
+test("Mitgliedschaft und Trägerschaft zählen vollständig im Netz der mittelbaren Beteiligungen", () => {
   const { capitalNet } = network(
     [
       member("Kreis", "Zweckverband", 6000),
@@ -205,12 +205,10 @@ test("Ausgeblendete Beziehungsarten zählen auch im Netz der mittelbaren Beteili
     {},
     { Zweckverband: { type: "Sparkassenzweckverband" } },
   );
-  const holders = (hidden?: string[]) =>
-    capitalNet("Bank", hidden).stakes.map((s) => s.source);
-  assert.deepEqual(holders(), ["Kreis", "Stadt"]);
-  assert.deepEqual(holders(["Kapitalbeteiligung"]), holders());
-  assert.deepEqual(holders(["Mitgliedschaft"]), ["Zweckverband"]);
-  assert.deepEqual(holders(["Trägerschaft"]), []);
+  assert.deepEqual(
+    capitalNet("Bank").stakes.map((s) => s.source),
+    ["Kreis", "Stadt"],
+  );
 });
 
 test("Verbandsanteil und alleinige Trägerschaft werden nur widerspruchsfrei angenommen", () => {

@@ -132,8 +132,9 @@ async function record(page: Page) {
 
 test("Ein Schritt von Knopf oder Mausrad gleitet, und die Auswahl darunter bleibt an ihrer Stelle", async ({
   page,
-}) => {
+}, info) => {
   await page.setViewportSize({ width: 1264, height: 585 });
+  await installClock(page);
   await record(page);
   await choose(page, "Land Niedersachsen");
   const net = page.getByRole("region", { name: "Beteiligungsnetz" });
@@ -144,19 +145,26 @@ test("Ein Schritt von Knopf oder Mausrad gleitet, und die Auswahl darunter bleib
   const on = (await star.boundingBox())!;
   const box = (await net.boundingBox())!;
   const at = { x: on.x + on.width / 2, y: on.y + on.height / 2 };
-  for (const step of [
-    () => page.getByRole("button", { name: "Vergrößern" }).click(),
+  await freeze(page);
+  const paintedLengths: Record<string, number[]> = {};
+  for (const [input, step] of [
+    ["Knopf", () => page.getByRole("button", { name: "Vergrößern" }).click()],
     // WebKit on a phone has no wheel to turn, but takes its event.
-    () =>
-      net.dispatchEvent("wheel", {
-        deltaY: -100,
-        clientX: at.x,
-        clientY: at.y,
-      }),
-  ]) {
+    [
+      "Mausrad",
+      () =>
+        net.dispatchEvent("wheel", {
+          deltaY: -100,
+          clientX: at.x,
+          clientY: at.y,
+        }),
+    ],
+  ] as const) {
     await page.evaluate(() => (window.drawnFrames = []));
     await step();
-    await settled(page);
+    // Deliver each animation frame even if a slow runner misses display turns.
+    await page.clock.runFor(1000);
+    await expect(net).toHaveAttribute("aria-busy", "false");
     const frames = await page.evaluate(() => window.drawnFrames);
     const lengths = new Set<number>();
     for (const { symbols, lines } of frames) {
@@ -167,9 +175,13 @@ test("Ein Schritt von Knopf oder Mausrad gleitet, und die Auswahl darunter bleib
       );
       expect(Math.min(...off)).toBeLessThan(2);
     }
-    // More than the beginning and the end, however slowly it is drawn.
-    expect(lengths.size).toBeGreaterThan(2);
+    expect(lengths.size, input).toBeGreaterThan(2);
+    paintedLengths[input] = [...lengths];
   }
+  await info.attach("Gemalte Linienlängen pro Eingabe", {
+    body: JSON.stringify(paintedLengths),
+    contentType: "application/json",
+  });
 });
 
 test("Linien und Symbole bewegen sich gemeinsam", async ({ page }) => {

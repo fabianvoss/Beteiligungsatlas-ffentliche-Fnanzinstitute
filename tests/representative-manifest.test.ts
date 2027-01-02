@@ -1,11 +1,15 @@
 import { test } from "node:test";
 import { ok } from "node:assert/strict";
 import { representativeManifest } from "./representative-manifest.ts";
+import { atlas } from "../src/model.ts";
+import { associationWayRisks } from "./association-way-risks.ts";
 
-test("native baseline red route identities are mandatory regardless of metric ranking", () => {
+test("Native baseline and association route risks stay mandatory regardless of metric ranking", () => {
   const manifest = representativeManifest();
   for (const [focus, target] of [
-    ["alb-donau-kreis", "mbg-baden-wuerttemberg"],
+    atlas.associationEndpoints
+      ? associationWayRisks.dense.active
+      : associationWayRisks.dense.original,
     ["landkreis-mayen-koblenz", "assistance-partner-verwaltung"],
     ["landkreis-mayen-koblenz", "oev-online-dienste"],
   ]) {
@@ -44,5 +48,20 @@ test("native baseline red route identities are mandatory regardless of metric ra
         ),
       identity,
     );
+  }
+  if (!atlas.associationEndpoints) return;
+  for (const {
+    active: [focus, target],
+    reason,
+  } of Object.values(associationWayRisks)) {
+    const route = manifest.routes.find(
+      (row) =>
+        row.view === "assets" &&
+        row.focus === focus &&
+        row.source === focus &&
+        row.target === target,
+    );
+    ok(route && route.reasons.includes(reason), `${focus} → ${target}`);
+    ok(route.branching > 1, `${focus} → ${target}`);
   }
 });

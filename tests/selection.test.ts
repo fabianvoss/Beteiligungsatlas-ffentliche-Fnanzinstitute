@@ -41,7 +41,7 @@ function netsOf(graph: Graph = atlas.graph, lines = recorded) {
 /** A way on which others stand between its two ends. */
 const focus = "kreis-paderborn";
 const way = stepLines(
-  atlas.assetsNet(focus, []).stakes.find(({ target }) => target === "helaba")!
+  atlas.assetsNet(focus).stakes.find(({ target }) => target === "helaba")!
     .steps,
 );
 const onWay = new Set(way.flatMap((l) => [l.source, l.target]));

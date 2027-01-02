@@ -365,7 +365,7 @@ export class Picture {
     this.shown = shown;
     this.aim = aim;
     const { screen } = this;
-    // A filter can take steps from an open way. All of what is left is shown.
+    // A changed open way is shown in full.
     const shorter =
       aim === "here" &&
       !!shown.way &&

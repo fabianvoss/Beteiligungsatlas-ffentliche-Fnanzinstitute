@@ -26,3 +26,5 @@ Wechselseitig Beteiligte bleiben Endpunkte wie in ADR-0007. Hinter der Helaba ih
 Ein veröffentlichter Gruppenwert tritt hinter einem gelösten Kreis wie sonst an die Stelle offener Einzelanteile. An einer Institution im Kreis selbst nicht, denn sein Anteil am Eigenanteil lässt sich nicht aufteilen.
 
 Verworfen ist, auch im Netz die 50 % des SGVHT zu zeigen: Die Eigentümer der Helaba ergäben dann zusammen mehr als 100 %. Verworfen ist ebenso, den Rechenweg auf 45,79 % umzustellen: Die Zahl folgt nicht aus den Beteiligungen des SGVHT, sondern aus der Aufteilung der Helaba. Er nennt sie nur und sagt, warum sie abweicht.
+
+_Mit der geprüften Umsetzung von [ADR-0013](0013-regionalverbaende-durchrechnen.md) werden auch freigegebene Verbands-Zwischenstufen durchgerechnet. Die Trennung von Netzverteilung und rechtlicher Beteiligung bleibt bestehen; unbekannte Halterreste und nicht aufteilbare gemeldete Gesamtquoten werden gesondert ausgewiesen._

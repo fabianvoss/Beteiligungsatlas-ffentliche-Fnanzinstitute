@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  ATLAS_WAY_LAYOUT_TEST: '^Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mittelpunkte$'
+
 concurrency:
   group: pages-${{ github.ref }}
   # A newer push makes a pull request's run obsolete. A run on main publishes
@@ -16,10 +19,10 @@ concurrency:
 
 jobs:
   # Together the jobs run what `pnpm test` runs, and the iPhone on top. A step
-  # added to that script needs its place here.
+  # added to that script needs its place here. The way-domain matrix runs the
+  # one full-stock route test skipped by check.
   check:
     runs-on: ubuntu-24.04
-    # Full-stock verification took 19m50s including setup; allow bounded headroom.
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -30,16 +33,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm format:check
-      - run: pnpm test:domain
-        env:
-          ATLAS_WAY_LAYOUT_SHARD: "0"
+      - run: node --test --test-skip-pattern="$ATLAS_WAY_LAYOUT_TEST" tests/*.test.ts
       - run: pnpm build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
 
-  # Every distinct pure route still runs on both screen sizes. Shard 0 runs
-  # in check with all ordinary domain tests; these seven complete the partition.
+  # The eight shards run the full-stock route test on both screen sizes for
+  # every distinct route. Check runs the other domain tests.
   way-domain:
     name: way-domain (${{ matrix.shard }})
     runs-on: ubuntu-24.04
@@ -47,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -55,7 +56,7 @@ jobs:
           node-version: 24
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - run: pnpm install --frozen-lockfile
-      - run: node --test --test-name-pattern='^Jeder Weg des Bestands besitzt vollständige, gültige und geordnete Mittelpunkte$' tests/way-layout.test.ts
+      - run: node --test --test-name-pattern="$ATLAS_WAY_LAYOUT_TEST" tests/way-layout.test.ts
         env:
           ATLAS_WAY_LAYOUT_SHARD: ${{ matrix.shard }}
 

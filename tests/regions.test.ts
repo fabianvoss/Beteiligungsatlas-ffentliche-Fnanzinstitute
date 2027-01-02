@@ -177,7 +177,9 @@ test("Der Länderabgleich verwirft fehlende Verbandsfunktionen, doppelte Identit
     () => loadRegionalOverview(atlas, invalid, institutes),
     /Quelle des Länderabgleichs/,
   );
-  const expired = { ...countries, checked: "2027-01-01" };
+  const next = new Date(atlas.updated + "T00:00:00Z");
+  next.setUTCDate(next.getUTCDate() + 1);
+  const expired = { ...countries, checked: next.toISOString().slice(0, 10) };
   assert.throws(
     () => loadRegionalOverview(atlas, expired, institutes),
     /Prüfzeitpunkt/,

@@ -64,3 +64,5 @@ Der freigehaltene Platz am Weg entscheidet nur selten etwas. Damit der Vergleich
 ## Bekannte Abweichung aus #168
 
 Beim offenen Himmel hängt die Nahansicht nicht mehr davon ab, was gerade ausgewählt ist. Vorher fehlte darin der Platz für „noch ohne erfasste Beziehungen“, wenn der Himmel neu berechnet wurde (Schrift trifft ein, Bildschirm gedreht), während eine Institution ohne erfasste, aber mit berechneten Beziehungen offen war. Das betrifft fünf Institutionen. In einem eigenen Versuch mit allen fünf auf beiden Bildschirmen wichen nur die Abläufe der SRV Beteiligungs-GmbH am Rechner ab: Einige Namen stehen danach auf einer anderen Seite. Die Abläufe des Werkzeugs berühren den Fall nicht.
+
+Mit #181 entfällt der alte Beziehungsartenfilter. Der Kartenvergleich enthält deshalb nur die gemeinsamen ungefilterten Abläufe (Himmel, Netze, Wege mit Rückkehr und Verlassen); die frühere absichtliche Änderung „ohne Beziehungsart“ ist nicht mehr Bedienung der Karte. Die vollständige Rechnung bleibt unabhängig davon Prüfgegenstand.

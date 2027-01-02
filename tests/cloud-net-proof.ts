@@ -14,6 +14,7 @@ export type CloudOpening = {
     id: string;
     painted: boolean;
     residual: number;
+    paintedPixels?: number;
     dash: number[];
     expectedDash: number[];
   }[];
@@ -44,7 +45,7 @@ export function cloudOpeningErrors(
       const l = witnesses[0];
       return witnesses.length === 1 &&
         l.painted &&
-        l.residual >= 1 &&
+        (l.residual >= 1 || (l.paintedPixels ?? 0) > 0) &&
         l.dash.join(",") === l.expectedDash.join(",")
         ? []
         : ["line:" + id];

@@ -1,5 +1,8 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
+import { holdingsNativeUrl } from "./holdings-native.ts";
+import { tapPaintedHolding } from "./holdings-quote-proof.ts";
+import type {} from "./holdings-native-entry.ts";
 import {
   back,
   choose,
@@ -11,7 +14,6 @@ import {
   show,
   sightButton,
   title,
-  toggleFilters,
   zoom,
   wayResult as way,
 } from "./controls.ts";
@@ -20,6 +22,16 @@ import {
 // lesbar steht, prüfen way-layout.test.ts und all-nets.spec.ts.
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
+const test = base.extend<{ observeWay: boolean }>({
+  observeWay: [false, { option: true }],
+});
+// The unquoted SV Saar membership no longer contributes a BBS assets way.
+// The separately tested historical BBS opening remains at 8/9.
+const saarbruecken = {
+  source: "Sparkasse Saarbrücken",
+  target: "Deutsche Rück",
+  members: 9,
+};
 
 /** Where every institution stands on the screen. */
 async function places(page: Page) {
@@ -44,14 +56,17 @@ const moved = (before: Places, after: Places) =>
 /** Stands as before, up to the rounding of a pixel. */
 const still = (before: Places, after: Places) => {
   expect(after.size).toBe(before.size);
+  expect([...after.keys()].sort()).toEqual([...before.keys()].sort());
   expect(
     moved(before, after).filter(({ x, y }) => Math.hypot(x, y) > 1),
   ).toEqual([]);
 };
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, observeWay }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(url);
+  await page.goto(
+    observeWay && !process.env.ATLAS_URL ? await holdingsNativeUrl() : url,
+  );
 });
 
 test("Der Weg hebt nur seine Institutionen hervor, je Schritt mit dem eigenen Anteil, und nennt darunter das Ergebnis", async ({
@@ -72,24 +87,24 @@ test("Der Weg hebt nur seine Institutionen hervor, je Schritt mit dem eigenen An
   );
 });
 
-test("Der ganze Weg steht beim Öffnen über dem Ergebnis, in der Reihenfolge seiner Schritte", async ({
-  page,
-}) => {
-  // The seven viewport/route combinations exceeded 30 s across native CI profiles.
-  test.setTimeout(90_000);
-  for (const [width, height, sight, from, to, count] of [
-    [393, 663, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland", 8],
-    [1264, 585, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland", 8],
-    [820, 1180, "Vermögen", "Landkreis Mittelsachsen", "MBG Sachsen", 11],
-    [393, 663, "Vermögen", "Landkreis Mittelsachsen", "MBG Sachsen", 11],
-    [393, 663, "Vermögen", "Regionalverband Saarbrücken", "BBS Saarland", 10],
-    [1920, 1080, "Vermögen", "Regionalverband Saarbrücken", "BBS Saarland", 10],
-    // The result has a sentence more here.
-    [393, 663, "Vermögen", "Land Baden-Württemberg", "LBBW", 0],
-  ] as const) {
+for (const [width, height, from, to, count] of [
+  [393, 663, saarbruecken.source, saarbruecken.target, saarbruecken.members],
+  [1264, 585, saarbruecken.source, saarbruecken.target, saarbruecken.members],
+  [820, 1180, "Landkreis Mittelsachsen", "MBG Sachsen", 11],
+  [393, 663, "Landkreis Mittelsachsen", "MBG Sachsen", 11],
+  [393, 663, "Regionalverband Saarbrücken", "Deutsche Rück", 11],
+  [1920, 1080, "Regionalverband Saarbrücken", "Deutsche Rück", 11],
+  // The result has a sentence more here.
+  [393, 663, "Land Baden-Württemberg", "LBBW", 0],
+] as const) {
+  const what = `${from} → ${to} ${width}`;
+  test(`Der ganze Weg steht beim Öffnen über dem Ergebnis, in der Reihenfolge seiner Schritte (${what})`, async ({
+    page,
+  }) => {
+    // Keep the existing budget for this native opening proof.
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height });
-    const what = `${from} → ${to} ${width}`;
-    await openWay(page, sight, from, to);
+    await openWay(page, "Vermögen", from, to);
     if (count) await expect(onWay(page), what).toHaveCount(count);
     const { left, right, top } = await net(page).evaluate((el) =>
       el.getBoundingClientRect(),
@@ -132,13 +147,13 @@ test("Der ganze Weg steht beim Öffnen über dem Ergebnis, in der Reihenfolge se
       );
     }
     await back(page).click();
-  }
-});
+  });
+}
 
 test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern zeigt alle Namen und Anteile", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  await openWay(page, "Vermögen", saarbruecken.source, saarbruecken.target);
   const before = await places(page);
   const box = (await net(page).boundingBox())!;
   const x = box.x + box.width / 2;
@@ -154,7 +169,7 @@ test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern ze
     [],
   );
   await expect(way(page)).toBeVisible();
-  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
+  await expect(title(page)).toHaveText(saarbruecken.source);
   // Until the hint is gone that something is missing.
   for (let i = 0; i < 6 && (await page.locator(".dense-hint").count()); i++) {
     await zoom(page, "in");
@@ -164,58 +179,125 @@ test("Schieben ordnet den Weg nicht neu und wählt nichts Neues, Vergrößern ze
   await expect(way(page)).toBeVisible();
 });
 
-test("Zurück führt zum unveränderten Netz", async ({ page }) => {
-  await choose(page, "NORD/LB");
-  await show(page, "Vermögen");
-  // Zoomed, so that the net is not simply at its usual place.
-  await zoom(page, "in");
-  const before = await places(page);
-  await link(page, "Land Niedersachsen", "NORD/LB").dispatchEvent("click");
-  await expect(way(page)).toBeVisible();
-  await back(page).click();
-  await expect(way(page)).toHaveCount(0);
-  still(before, await places(page));
-});
+test.describe(() => {
+  test.use({ observeWay: true });
+  test.beforeAll(async () => {
+    if (!process.env.ATLAS_URL) await holdingsNativeUrl();
+  });
 
-test("Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg", async ({
-  page,
-}) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
-  await zoom(page, "in");
-  const before = await places(page);
-  // By keyboard, as on the map.
-  const next = net(page).getByRole("button", { name: "SaarLB", exact: true });
-  await next.press("Enter");
-  await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText("SaarLB");
-  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
-  // Another view of the next net does not lose the way.
-  await show(page, "Unmittelbar");
-  await back(page).click();
-  await expect(way(page)).toBeVisible();
-  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
-  await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
-  still(before, await places(page));
-  await back(page).click();
-  await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
+  test("Zurück führt zum unveränderten Netz", async ({ page }) => {
+    const local = !process.env.ATLAS_URL;
+    const source = "Land Niedersachsen";
+    const target = "NORD/LB";
+    const id = "total ni nordlb";
+    await choose(page, target);
+    await show(page, "Vermögen");
+    const share = link(page, source, target);
+    const opening = local
+      ? await page.evaluate((id) => window.holdingsObserved(id), id)
+      : undefined;
+    const point = opening?.evidence.lines.find((line) => line.id === id)?.at;
+    const box = local ? undefined : await share.boundingBox();
+    if (opening) expect(point).toBeDefined();
+    if (!local) expect(box).not.toBeNull();
+    const anchor = opening
+      ? { x: opening.zone.x + point!.x, y: opening.zone.y + point!.y }
+      : { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 };
+    // Magnify the exact relationship, so it remains under an ordinary gesture.
+    await zoom(page, "in", anchor);
+    const before = await places(page);
+    const magnified = local
+      ? await page.evaluate((id) => window.holdingsObserved(id), id)
+      : undefined;
+    if (magnified) {
+      expect(magnified.focus).toBe("nordlb");
+      expect(magnified.camera.k).toBeGreaterThan(opening!.camera.k);
+      await tapPaintedHolding(page, magnified, id);
+    } else await share.click();
+    await expect(way(page)).toHaveAccessibleName(
+      `Weg von ${source} zu ${target}`,
+    );
+    await expect(way(page).locator(".way-result strong")).toHaveText("58,11 %");
+    await back(page).click();
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(target);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    still(before, await places(page));
+    if (magnified) {
+      const restored = await page.evaluate(() => window.holdingsPaintedPose());
+      expect(restored).toEqual({
+        focus: magnified.focus,
+        camera: magnified.camera,
+        way: false,
+      });
+    }
+  });
+
+  test("Eine Institution des Wegs zeigt ihr Netz, Zurück führt wieder zum Weg", async ({
+    page,
+  }) => {
+    const local = !process.env.ATLAS_URL;
+    const source = "Land Niedersachsen";
+    const destination = "NORD/LB";
+    const station = "HanBG";
+    const route = `Weg von ${source} zu ${destination}`;
+    await choose(page, source);
+    await show(page, "Vermögen");
+    await link(page, source, destination).press("Enter");
+    await expect(way(page)).toHaveAccessibleName(route);
+    await settled(page);
+    const next = onWay(page).and(
+      net(page).getByRole("button", { name: station, exact: true }),
+    );
+    await expect(next).toBeVisible();
+    const box = (await next.boundingBox())!;
+    await zoom(page, "in", {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+    });
+    const before = await places(page);
+    const pose = local
+      ? await page.evaluate(() => window.holdingsPaintedPose())
+      : undefined;
+    if (local) expect(pose).toMatchObject({ focus: "ni", way: true });
+    await next.focus();
+    await expect(next).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(station);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    await show(page, "Unmittelbar");
+    await back(page).click();
+    await expect(way(page)).toHaveAccessibleName(route);
+    await expect(title(page)).toHaveText(source);
+    await expect(sightButton(page)).toHaveAccessibleName("Ansicht: Vermögen");
+    await expect(next).toBeVisible();
+    still(before, await places(page));
+    if (pose)
+      expect(await page.evaluate(() => window.holdingsPaintedPose())).toEqual(
+        pose,
+      );
+    await back(page).click();
+    await expect(way(page)).toHaveCount(0);
+    await expect(title(page)).toHaveText(source);
+  });
 });
 
 test("Auch das Ende des Wegs zeigt sein Netz, statt den Weg noch einmal zu öffnen", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  await openWay(page, "Vermögen", saarbruecken.source, saarbruecken.target);
   await net(page)
-    .getByRole("button", { name: "BBS Saarland", exact: true })
+    .getByRole("button", { name: saarbruecken.target, exact: true })
     .press("Enter");
   await expect(way(page)).toHaveCount(0);
-  await expect(title(page)).toHaveText("BBS Saarland");
+  await expect(title(page)).toHaveText(saarbruecken.target);
 });
 
 test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wieder", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  await openWay(page, "Vermögen", saarbruecken.source, saarbruecken.target);
   for (let i = 0; i < 20 && (await way(page).count()); i++) {
     await zoom(page, "out");
     await settled(page);
@@ -224,11 +306,12 @@ test("Ganz herausgezoomt löst sich der Weg im Himmel auf, Zurück bringt ihn wi
   await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
     0,
   );
-  await choose(page, "Helaba");
+  await choose(page, "MBG Sachsen");
+  await expect(title(page)).toHaveText("MBG Sachsen");
   await back(page).click();
   await expect(way(page)).toBeVisible();
   await settled(page);
-  await expect(onWay(page)).toHaveCount(8);
+  await expect(onWay(page)).toHaveCount(saarbruecken.members);
 });
 
 test("Der Weg fließt aus dem Netz, statt zu springen", async ({ page }) => {
@@ -279,12 +362,12 @@ test("Ein Schritt öffnet seine Beziehung, am Anteil und auf der Linie", async (
 test("Unter dem Ergebnis öffnet ein Tipp nichts, was man kaum sieht", async ({
   page,
 }) => {
-  await openWay(page, "Vermögen", "Sparkasse Saarbrücken", "BBS Saarland");
+  await openWay(page, "Vermögen", saarbruecken.source, saarbruecken.target);
   // The end of the way slides under the text of the result.
   const text = (await way(page).locator(".way-result").boundingBox())!;
   const on = { x: text.x + 30, y: text.y + text.height / 2 };
   const end = net(page).getByRole("button", {
-    name: "BBS Saarland",
+    name: saarbruecken.target,
     exact: true,
   });
   const at = (await end.boundingBox())!;
@@ -299,7 +382,7 @@ test("Unter dem Ergebnis öffnet ein Tipp nichts, was man kaum sieht", async ({
   await page.mouse.click(on.x, on.y);
   await settled(page);
   await expect(way(page)).toBeVisible();
-  await expect(title(page)).toHaveText("Sparkasse Saarbrücken");
+  await expect(title(page)).toHaveText(saarbruecken.source);
 });
 
 test("Von einer Institution des Wegs zurück, steht der Fokus am Ende wieder auf der Zahl im Netz", async ({
@@ -338,7 +421,7 @@ test("Eine andere Ansicht und ein neuer Fokus verlassen den Weg", async ({
   await expect(way(page)).toBeVisible();
 });
 
-test("Nimmt ein Filter dem Weg einige Schritte, steht der Rest wieder ganz im Bild", async ({
+test("Nach Zurück und erneutem Öffnen steht der vollständige lange Weg wieder ganz im Bild", async ({
   page,
 }) => {
   await openWay(
@@ -350,14 +433,15 @@ test("Nimmt ein Filter dem Weg einige Schritte, steht der Rest wieder ganz im Bi
   const steps = net(page).locator("button.quote:not(.beyond)");
   await expect(steps).toHaveCount(10);
   for (let i = 0; i < 5; i++) await zoom(page, "in");
-  await toggleFilters(page);
-  await page
-    .getByRole("checkbox", { name: "Mitgliedschaft", exact: true })
-    .uncheck();
-  await toggleFilters(page);
+  await back(page).click();
+  await net(page)
+    .getByRole("button", {
+      name: /^Landkreis Vorpommern-Greifswald → Bürgschaftsbank MV/,
+    })
+    .click();
   await settled(page);
   await expect(way(page)).toBeVisible();
-  await expect(steps).toHaveCount(6);
+  await expect(steps).toHaveCount(10);
   for (const one of await onWay(page).all())
     await expect(one).toBeInViewport({ ratio: 1 });
 });

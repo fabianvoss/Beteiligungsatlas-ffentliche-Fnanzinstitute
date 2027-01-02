@@ -44,7 +44,12 @@ export function assetExpectation(atlas: Atlas, id: string) {
   const { stakes, supported, skipped } = atlas.assetsNet(id);
   const links = [...stakes, ...supported];
   const short = (id: string) => atlas.profile(id).short;
-  const without = omitted([...skipped.above, ...skipped.below].map(short));
+  const visible = new Set(links.flatMap((l) => [l.source, l.target]));
+  const without = omitted(
+    [...new Set([...skipped.above, ...skipped.below])]
+      .filter((id) => !visible.has(id))
+      .map(short),
+  );
   return {
     without,
     description: [
@@ -55,9 +60,7 @@ export function assetExpectation(atlas: Atlas, id: string) {
       .join(" "),
     lines: links.length,
     figures: stakes.length + supported.filter((s) => s.open).length,
-    members: [
-      ...new Set([id, ...links.flatMap((l) => [l.source, l.target])]),
-    ].map(short),
+    members: [...new Set([id, ...visible])].map(short),
     owners: links.filter((l) => l.target === id).length,
     stakeValues: stakes.map(displayedNumber),
   };

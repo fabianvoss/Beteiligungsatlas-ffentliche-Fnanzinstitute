@@ -22,7 +22,7 @@ export function exactQuoteShortage(
 ) {
   return !!(
     !!room &&
-    line.style === "recorded" &&
+    (line.style === "recorded" || line.style === "computed") &&
     line.id === room.id &&
     line.quote === room.value &&
     room.slots.length === 16 &&

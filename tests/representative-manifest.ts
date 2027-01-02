@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { atlas } from "../src/model.ts";
 import { pathToFileURL } from "node:url";
+import { associationWayRisks } from "./association-way-risks.ts";
 type View = "direct" | "influence" | "assets";
 type Calculated = Exclude<View, "direct">;
 type Step = { id: string; from: string; to: string };
@@ -179,6 +180,11 @@ export function representativeManifest() {
   }
   const m = (view: Calculated, focus: string, target: string, reason: string) =>
     mandatory(view, focus, focus, target, reason);
+  const associationRoute = (risk: keyof typeof associationWayRisks) => {
+    const { original, active, reason } = associationWayRisks[risk];
+    const [focus, target] = atlas.associationEndpoints ? active : original;
+    m("assets", focus, target, reason);
+  };
   m(
     "influence",
     "svb",
@@ -246,27 +252,17 @@ export function representativeManifest() {
     "nordlb",
     "trust path",
   );
-  m("assets", "stadt-velbert", "siz-service", "branched actual path");
+  associationRoute("branched");
   m(
     "assets",
     "kreissparkasse-freudenstadt",
     "mbg-baden-wuerttemberg",
     "dense actual path",
   );
-  m(
-    "assets",
-    "sparkasse-saarbruecken",
-    "buergschaftsbank-saarland",
-    "historical dissolve",
-  );
+  associationRoute("dissolve");
   m("assets", "ni", "nordlb", "historical dissolve");
   // Actual native failures, not replaceable by changing metric winners.
-  m(
-    "assets",
-    "alb-donau-kreis",
-    "mbg-baden-wuerttemberg",
-    "native baseline 52789848362 (Mobil)",
-  );
+  associationRoute("dense");
   m(
     "assets",
     "landkreis-mayen-koblenz",
