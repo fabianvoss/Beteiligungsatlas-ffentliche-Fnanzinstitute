@@ -32,7 +32,9 @@ Bei „Vermögen“ zählt die Treuhand am oberen Ende der Kette. Steht ein Treu
 
 ## Weg
 
-Ein Tipp auf Linie, Wert oder Institution am Ende zeigt den Weg in der Karte selbst ([#128](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/128), seit 28.12.2026): Seine Institutionen ordnen sich in der Reihenfolge der Schritte, das übrige Netz bleibt blass dahinter. Jede Linie ist ein einzelner Schritt mit seinem Anteil.
+Seit [#128](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/128) vom 28.12.2026 steht der Weg in der Karte selbst. Seine Institutionen ordnen sich in der Reihenfolge der Schritte, das übrige Netz bleibt blass dahinter. Jede Linie ist ein einzelner Schritt mit seinem Anteil.
+
+Mit [#233](https://github.com/fabianvoss/Beteiligungsgalaxy-oeffentliche-Finanzinstitute/issues/233) wechseln Symbol, Stern und Name den Fokus in derselben Ansicht. Damit ist der in #128 eingeführte Einstieg über die Institution am Ende überholt. Linie und Wert öffnen den Weg, bei einer offenen Trägerschaft auch die Beschriftung „offen“.
 
 Zuvor stand hier zuerst eine Liste von oben nach unten (#94), dann ein eigenes Bild anstelle des Netzes ([#116](https://github.com/fabianvoss/Beteiligungsatlas-ffentliche-Fnanzinstitute/issues/116)). Das Bild musste jeden Weg in einen festen Rahmen setzen. Lange und verzweigte Wege standen dort am Handy gedrängt, und ihre Linien liefen weite Umwege. In der Karte bekommt ein Weg den Platz, den er braucht, und wird mit Zoomen und Schieben erkundet wie alles andere.
 

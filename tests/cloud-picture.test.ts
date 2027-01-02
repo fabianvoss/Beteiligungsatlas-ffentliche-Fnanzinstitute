@@ -74,7 +74,7 @@ test("Sternwolken zeigen alle Identitäten und öffnen einzelne Sterne aus der N
   flush();
   assert.equal(scene.institutions.length, 301);
   const selected = scene.institutions.find(({ id }) => id === focus)!;
-  assert.ok(selected.name);
+  assert.ok(selected.symbol && selected.name);
   // All owners above the selected point: the measured opening no longer
   // wastes half the visible space on an empty lower side.
   assert.ok(selected.y > 0.65 * (545 - 28), String(selected.y));
@@ -98,14 +98,11 @@ test("Sternwolken zeigen alle Identitäten und öffnen einzelne Sterne aus der N
     (i) => i.id !== focus && !i.symbol && !i.name,
   )!;
   assert.ok(star);
-  assert.equal(picture.isCloudStar(star.id), true);
-  assert.equal(picture.isCloudStar(focus), false);
   // Real camera grip from the visible star, not an arbitrary open at zoom.
   picture.move(100, star);
   flush();
   const near = scene.institutions.find(({ id }) => id === star.id);
   assert.ok(near?.symbol && near.name, star.id);
-  assert.equal(picture.isCloudStar(star.id), false);
   assert.ok(!scene.headings?.length);
 
   assert.deepEqual(picture.hit(near), { institution: star.id });
