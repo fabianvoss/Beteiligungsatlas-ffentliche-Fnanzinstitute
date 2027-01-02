@@ -31,7 +31,6 @@ test("release point requires measured offscreen state or painted exact identity,
     { ...point, tiles: [] },
     { ...point, tiles: [{ kind: "other", symbol: true, diameter: 20 }] },
     { ...point, exact: "y" },
-    { ...point, rounded: "y" },
     { ...point, id: "y" },
     { ...point, selected: "y" },
     { ...point, step: 0.9 },
@@ -82,6 +81,11 @@ test("release point requires measured offscreen state or painted exact identity,
   );
   assert.equal(
     releaseOpeningStar({ ...unnamed, rounded: "y" }, "x", "Full name"),
+    true,
+  );
+  assert.equal(releasePointState({ ...unnamed, rounded: "y" }, "x"), "visible");
+  assert.equal(
+    reopenedReleasePoint({ ...point, rounded: "y" }, "x", "Full name"),
     false,
   );
   assert.equal(
