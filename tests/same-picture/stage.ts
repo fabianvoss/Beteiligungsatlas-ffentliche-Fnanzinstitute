@@ -111,6 +111,9 @@ export class Stage {
         ([kind, i]) => [i, "Zeichen " + kind] as const,
       ),
       ...[...sprites.stars].map(([kind, i]) => [i, "Stern " + kind] as const),
+      ...[...(sprites.glows ?? [])].map(
+        ([kind, i]) => [i, "Wolkensaum " + kind] as const,
+      ),
       ...sprites.clouds.map((i, n) => [i, "Wolke " + n] as const),
     ]);
     this.layers = ["unten", "oben"].map((layer) => {
