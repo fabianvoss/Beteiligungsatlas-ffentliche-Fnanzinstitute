@@ -290,86 +290,98 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   await expect(share).toHaveText("9,12 %");
 });
 
+async function verifyAssetOpening(page: Page, name: string) {
+  if (process.env.ATLAS_URL)
+    await expect(parts(page).figures).toHaveCount(assets(name).figures);
+  else await assetsOpening(page, name);
+}
+
+async function verifyAssetQuote(
+  page: Page,
+  from: string,
+  to: string,
+  share: string,
+) {
+  const control = parts(page).figure(from, to);
+  if (
+    process.env.ATLAS_URL ||
+    ((await control.count()) && (await control.textContent()))
+  ) {
+    await expect(control).toHaveText(share);
+    return;
+  }
+
+  const source = institutionId(atlas, from);
+  const target = institutionId(atlas, to);
+  const opening = await page.evaluate(() => window.holdingsObserved());
+  const line = opening.lines.find(
+    (line) => line.source === source && line.target === target,
+  );
+  if (!line || !opening.focus)
+    throw new Error(`Missing line from ${from} to ${to}`);
+  expect(line.label).toBe(share);
+  // The full figure can be painted beside the station without a DOM label.
+  const visible = opening.evidence.lines.find(
+    (witness) => witness.id === line.id,
+  );
+  const near =
+    visible?.quote === share
+      ? opening
+      : await proveQuoteRoom(page, opening, line, { expected: share });
+  await tapPaintedHolding(page, near, line.id);
+  const way = page.getByRole("region", {
+    name: `Weg von ${from} zu ${to}`,
+    exact: true,
+  });
+  await expect(way).toContainText(share);
+  // Continue the remaining checks at the regular opening zoom.
+  await choose(page, atlas.profile(opening.focus).short);
+}
+
+const osnabrueckBank = "Sparkasse Osnabrück";
+
 test("Belegte Anteile gehen durch den Zweckverband Osnabrück", async ({
   page,
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
-  const { choose, toggle, figure, figures } = parts(page);
-  const verifyOpening = async (name: string) => {
-    if (process.env.ATLAS_URL)
-      await expect(figures).toHaveCount(assets(name).figures);
-    else await assetsOpening(page, name);
-  };
-  const savingsBank = "Sparkasse Osnabrück";
-  const verifyShare = async (from: string, to: string, share: string) => {
-    const control = figure(from, to);
-    if (
-      process.env.ATLAS_URL ||
-      ((await control.count()) && (await control.textContent()))
-    ) {
-      await expect(control).toHaveText(share);
-      return;
-    }
-
-    const source = institutionId(atlas, from);
-    const target = institutionId(atlas, to);
-    const opening = await page.evaluate(() => window.holdingsObserved());
-    const line = opening.lines.find(
-      (line) => line.source === source && line.target === target,
-    );
-    if (!line || !opening.focus)
-      throw new Error(`Missing line from ${from} to ${to}`);
-    expect(line.label).toBe(share);
-    // The full figure can be painted beside the station without a DOM label.
-    const visible = opening.evidence.lines.find(
-      (witness) => witness.id === line.id,
-    );
-    const near =
-      visible?.quote === share
-        ? opening
-        : await proveQuoteRoom(page, opening, line, { expected: share });
-    await tapPaintedHolding(page, near, line.id);
-    const way = page.getByRole("region", {
-      name: `Weg von ${from} zu ${to}`,
-      exact: true,
-    });
-    await expect(way).toContainText(share);
-    // Continue the remaining checks at the regular opening zoom.
-    await choose(atlas.profile(opening.focus).short);
-  };
+  const { choose, toggle } = parts(page);
   await choose("Landkreis Osnabrück");
   await show(page, "Vermögen");
   await expect(toggle).toHaveAccessibleDescription(
     assets("Landkreis Osnabrück").description,
   );
   // Three Sparkassen and the SVN with its researched holdings.
-  await verifyOpening("Landkreis Osnabrück");
+  await verifyAssetOpening(page, "Landkreis Osnabrück");
   for (const [bank, share] of [
     ["SVN", "5,72 %"],
     ["NORD/LB", "0,51 %"],
-    [savingsBank, "50,00 %"],
+    [osnabrueckBank, "50,00 %"],
     ["Kreissparkasse Bersenbrück", "100 %"],
     ["Kreissparkasse Melle", "100 %"],
   ])
-    await verifyShare("Landkreis Osnabrück", bank, share);
-  await choose(savingsBank);
-  // Its two owners, the SVN and its researched holdings.
-  await verifyOpening(savingsBank);
+    await verifyAssetQuote(page, "Landkreis Osnabrück", bank, share);
+});
+
+test("In der Vermögensansicht der Sparkasse Osnabrück stehen beide Träger", async ({
+  page,
+}) => {
+  await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
+  await choose(page, osnabrueckBank);
+  await show(page, "Vermögen");
+  await verifyAssetOpening(page, osnabrueckBank);
   for (const owner of ["Stadt Osnabrück", "Landkreis Osnabrück"])
-    await verifyShare(owner, savingsBank, "50,00 %");
+    await verifyAssetQuote(page, owner, osnabrueckBank, "50,00 %");
 });
 
 test("Beim Göttinger Zweckverband bleibt die unbekannte Quote beim Verband", async ({
   page,
 }) => {
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
-  const { choose, toggle, figure, figures } = parts(page);
+  const { choose, toggle, figure } = parts(page);
   // The sole sponsoring association stays at 100%; its members' shares are open.
   await choose("Sparkasse Göttingen");
   await show(page, "Vermögen");
-  if (process.env.ATLAS_URL)
-    await expect(figures).toHaveCount(assets("Sparkasse Göttingen").figures);
-  else await assetsOpening(page, "Sparkasse Göttingen");
+  await verifyAssetOpening(page, "Sparkasse Göttingen");
   await expect(
     figure("Zweckverband Göttingen", "Sparkasse Göttingen"),
   ).toHaveAccessibleName(/100 % · Halter nicht bekannt/);
