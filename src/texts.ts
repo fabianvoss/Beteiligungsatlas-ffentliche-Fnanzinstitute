@@ -731,11 +731,15 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       if (!symbol) board.take([square(want, star)]);
       if (!own && !paired && role !== "share") board.spare--;
     };
-    const leastRows =
-      cloudZoom && want.cloudOpening && want.cloudOpening !== "name"
-        ? 0
-        : want.rows.length;
-    for (let count = want.rows.length; count >= leastRows; count--) {
+    const counts = [want.rows.length];
+    if (cloudZoom && want.cloudOpening && want.cloudOpening !== "name") {
+      // A value and its qualification describe the same relationship. They
+      // either fit together or give the room to the name and earlier values.
+      for (let count = want.rows.length - 1; count >= 0; count--)
+        if (!count || want.rows[count - 1].line !== want.rows[count].line)
+          counts.push(count);
+    }
+    for (const count of counts) {
       const rows =
         count === want.rows.length ? want.rows : want.rows.slice(0, count);
       for (const wrap of wide ? [wideName, nameWidth] : [nameWidth]) {

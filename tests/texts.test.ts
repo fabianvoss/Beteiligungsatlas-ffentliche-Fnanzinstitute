@@ -696,3 +696,35 @@ test("Wachsende Wolkenzeichen teilen ihre Lücke und geben dem örtlichen Spitze
     priority.shrunk.get(leader.id)![0] > peers.shrunk.get(leader.id)![0],
   );
 });
+
+
+test("Eine Wolkenbeschriftung wartet mit einer Quote, bis auch ihr Hinweis hineinpasst", () => {
+  const id = "Verband";
+  const { measure } = letters(graph([id], []));
+  const line = recorded[0];
+  const want: Want = {
+    id,
+    x: 150,
+    y: 42,
+    degree: 2,
+    role: "neighbor",
+    alpha: 1,
+    size: 28,
+    name: true,
+    rows: [{ text: "12 %", line }, { text: "davon zugerechnet", line }],
+    sides: [2],
+    cloudOpening: "symbol",
+  };
+  const ground: Ground = {
+    screen: { ...phone, height: 115 },
+    zoom: 5.8,
+    sparse: false,
+    open: [],
+    net: { way: false, cloud: true, figures: false, cloudZoom: 1.16 },
+  };
+  const narrow = placeTexts([want], ground, nowhere, measure);
+  assert.deepEqual(narrow.labels.get(id)?.lines, [id]);
+  assert.deepEqual(narrow.labels.get(id)?.rows, []);
+  const roomy = placeTexts([want], { ...ground, screen: { ...phone, height: 140 } }, nowhere, measure);
+  assert.deepEqual(roomy.labels.get(id)?.rows, want.rows);
+});
