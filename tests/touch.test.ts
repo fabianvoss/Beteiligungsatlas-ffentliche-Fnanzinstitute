@@ -525,10 +525,17 @@ test("Ein kompaktes Bild behält alle Stationen und Linien und verwirft Fremdlin
 test("Sternwolken: eine lange Linie hat erst am eröffneten Stern einen echten robusten Nah-Treffraum", () => {
   const edge = line("focus", "n");
   const ordinary = chosenOf("focus", { own: [edge] });
-  const clouds = {
-    at: new Map([["n", { x: 300, y: -100 }]]),
+  const clouds: NonNullable<Selection["clouds"]> = {
+    at: new Map([["n", { x: 300, y: 100 }]]),
     middle: { x: 0, y: 0 },
-    clouds: [],
+    clouds: [
+      {
+        sort: "Banken",
+        above: false,
+        members: ["n"],
+        heading: { text: "1 Banken", at: { x: 300, y: 75 } },
+      },
+    ],
     opens: new Map([["n", { sign: 4, name: 5 }]]),
   };
   const selection = { ...ordinary, clouds };
@@ -577,7 +584,7 @@ test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn ers
     short = line("focus", "a"),
     own = [long, short];
   const normal = chosenOf("focus", { own });
-  const selection = {
+  const selection: Selection = {
     ...normal,
     clouds: {
       at: new Map([
@@ -585,7 +592,14 @@ test("Eine echte sichtbare Beziehungsart ergänzt einen eröffneten Nachbarn ers
         ["b", { x: 300, y: 300 }],
       ]),
       middle: { x: 0, y: 0 },
-      clouds: [],
+      clouds: [
+        {
+          sort: "Banken",
+          above: false,
+          members: ["a", "b"],
+          heading: { text: "2 Banken", at: { x: 250, y: 275 } },
+        },
+      ],
       opens: new Map([
         ["a", { sign: 4, name: 5 }],
         ["b", { sign: 4, name: 5 }],
@@ -787,7 +801,8 @@ test("Sternwolken: räumliche Vorwahl liefert für jeden echten Treffer exakt di
 
 test("Sternwolke: benachbarte Linien behalten über den Zellrand hinweg ihre genauen Tippflächen", () => {
   const edges = [line("a", "b"), line("c", "d")];
-  const selection = chosenOf("focus");
+  // The distant group enables the spatial index for the two background lines.
+  const selection = chosenOf("focus", { own: [line("focus", "n")] });
   const ordinary = frame(
     {
       focus: [200, 200],
@@ -795,6 +810,7 @@ test("Sternwolke: benachbarte Linien behalten über den Zellrand hinweg ihre gen
       b: [140, 319],
       c: [100, 327],
       d: [140, 327],
+      n: [260, 275],
     },
     {
       active: true,
@@ -803,15 +819,22 @@ test("Sternwolke: benachbarte Linien behalten über den Zellrand hinweg ihre gen
       open: edges.map((line) => ({ line, own: false })),
     },
   );
-  const cloud = {
+  const cloud: Tappable = {
     ...ordinary,
     selection: {
       ...selection,
       clouds: {
-        at: new Map(),
-        middle: { x: 200, y: 200 },
-        clouds: [],
-        opens: new Map(),
+        at: new Map([["n", { x: 60, y: 75 }]]),
+        middle: { x: 0, y: 0 },
+        clouds: [
+          {
+            sort: "Banken",
+            above: false,
+            members: ["n"],
+            heading: { text: "1 Banken", at: { x: 60, y: 50 } },
+          },
+        ],
+        opens: new Map([["n", { sign: 4, name: 5 }]]),
       },
     },
   };
