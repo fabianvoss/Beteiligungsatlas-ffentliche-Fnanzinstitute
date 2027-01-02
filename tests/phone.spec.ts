@@ -243,6 +243,8 @@ for (const [width, height] of [
   test(`Die Kopfzeile hält den Ansichtsknopf sichtbar und kündigt die Ansicht an bei ${width} px`, async ({
     page,
   }) => {
+    // The full stock boots and opens two nets at each width.
+    test.setTimeout(60_000);
     await page.setViewportSize({ width, height });
     await page.goto(atlas);
     const header = page.getByRole("banner");
