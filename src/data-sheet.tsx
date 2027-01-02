@@ -310,36 +310,6 @@ export function DataSheet({
                 </ul>
               </section>
             )}
-            {!!view.coverage.length && (
-              <section>
-                <h3>Abdeckungsstatus</h3>
-                <ul className="region-coverage">
-                  {view.coverage.map((row) => (
-                    <li
-                      key={JSON.stringify([
-                        row.region,
-                        row.group,
-                        row.relationship,
-                      ])}
-                    >
-                      <span className="status" data-status={row.status}>
-                        {row.status}
-                      </span>{" "}
-                      {row.group} · {row.relationship}
-                      <small>
-                        Prüfbereich {row.region} · {date(row.checked)}
-                      </small>
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  className="sheet-link"
-                  onClick={() => select({ kind: "coverage" })}
-                >
-                  Datenstand und Abdeckung <ChevronRight size={16} />
-                </button>
-              </section>
-            )}
             <button className="sheet-link" onClick={close}>
               <MapPin size={16} /> Auf Karte zeigen
             </button>

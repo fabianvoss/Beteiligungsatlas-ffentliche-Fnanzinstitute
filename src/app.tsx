@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   CircleHelp,
   Search,
-  Database,
   Info,
   X,
 } from "lucide-react";
@@ -18,14 +17,7 @@ import { usePhone } from "./phone.ts";
 import { DataSheet } from "./data-sheet.tsx";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
-import {
-  atlas,
-  date,
-  filterLands,
-  historical,
-  hyphenated,
-  type Sight,
-} from "./model.ts";
+import { atlas, date, filterLands, hyphenated, type Sight } from "./model.ts";
 import { SightNotes } from "./holdings.tsx";
 import { netOf, recordedNetLines } from "./net-of.ts";
 import { SightButton } from "./sight-button.tsx";
@@ -164,38 +156,8 @@ function Header({
   );
 }
 
-function CoverageButton({
-  select,
-  below,
-}: {
-  select: Select;
-  /** Beside the zoom, as the row above belongs to the selection. */
-  below?: boolean;
-}) {
-  return (
-    <button
-      className={
-        "coverage" + (historical ? " historical" : "") + (below ? " below" : "")
-      }
-      title={
-        (historical ? "Historischer Datenstand" : "Datenstand") +
-        " und Abdeckung"
-      }
-      onClick={() => select({ kind: "coverage" })}
-    >
-      <Database size={18} />
-      <span className="on-wide">
-        {historical ? "Historischer Datenstand" : "Datenstand"}{" "}
-        <span>{date(atlas.updated)}</span>
-      </span>
-    </button>
-  );
-}
-
 function App() {
   const phone = usePhone();
-  /** A phone keeps a line below the net for this warning. */
-  const warned = phone && historical;
   const [selected, setSelected] =
     useState<Exclude<Selection, { kind: "profile" }>>();
   const [profileShown, showProfile] = useState(false);
@@ -364,7 +326,6 @@ function App() {
                   </div>
                 )}
               </div>
-              {!warned && !current && <CoverageButton select={select} />}
             </div>
             <div className="net-area">
               <InstitutionFilter
@@ -406,7 +367,6 @@ function App() {
                 result={result}
                 select={(id) => select({ kind: "relationship", id })}
               />
-              {(warned || current) && <CoverageButton select={select} below />}
             </div>
           </main>
           {profileShown && focus && (

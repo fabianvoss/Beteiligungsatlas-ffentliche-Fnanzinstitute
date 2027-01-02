@@ -110,9 +110,6 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
       id: row.source === p.id ? row.target : row.source,
       figure: row.open ?? row.kind ?? "Prüfung offen",
     }));
-  const coverage = atlas.coverage.filter((row) =>
-    row.institutions?.includes(id),
-  );
 
   const more: Fact[] = [];
   function fact(label: string, value: string | null | undefined) {
@@ -245,7 +242,6 @@ export function sheet(atlas: Atlas, id: string, sight: Sight) {
     gaps,
     more,
     additional,
-    coverage,
     sources,
     sourceCount: new Set(
       sources.flatMap(({ items }) => items.map(({ source }) => source)),

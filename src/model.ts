@@ -63,19 +63,17 @@ import badenWuerttembergUniverse from "../data/universe/sparkassen-baden-wuertte
 import versichererLbs from "../data/versicherer-lbs-2025-12-31.json" with { type: "json" };
 import verbundunternehmen from "../data/verbundunternehmen-2025-12-31.json" with { type: "json" };
 import foerderinstitute from "../data/foerderinstitute-2025-12-31.json" with { type: "json" };
+// The reference records no shares in the SVN or SZV.
+export const referenceSnapshot = {
+  ...snapshot,
+  institutions: snapshot.institutions.map((institution) =>
+    institution.id === "svn" || institution.id === "szv"
+      ? { ...institution, structure: "entfällt" }
+      : institution,
+  ),
+};
 const versions = loadAtlasVersions([
-  {
-    id: "nordlb-2025-12-31",
-    // The historical stand records no shares in the SVN or SZV, so none are open there.
-    snapshot: {
-      ...snapshot,
-      institutions: snapshot.institutions.map((institution) =>
-        institution.id === "svn" || institution.id === "szv"
-          ? { ...institution, structure: "entfällt" }
-          : institution,
-      ),
-    },
-  },
+  { id: "nordlb-2025-12-31", snapshot: referenceSnapshot },
   {
     id: "aktuell",
     options: currentAssociationOptions,
@@ -151,11 +149,7 @@ const versions = loadAtlasVersions([
   },
 ]);
 export const reference = versions.at("nordlb-2025-12-31");
-export const historical =
-  typeof window !== "undefined" &&
-  new URLSearchParams(window.location.search).get("datenstand") ===
-    "nordlb-2025-12-31";
-export const atlas = historical ? reference : versions.current;
+export const atlas = versions.current;
 const currentOverview =
   laenderUniverse === null && instituteUniverse === null
     ? undefined
@@ -164,7 +158,7 @@ const currentOverview =
         laenderUniverse,
         instituteUniverse,
       );
-export const regionalOverview = historical ? undefined : currentOverview;
+export const regionalOverview = currentOverview;
 const landNames = new Map(
   currentOverview?.regions.map(({ id, name }) => [id, name]),
 );

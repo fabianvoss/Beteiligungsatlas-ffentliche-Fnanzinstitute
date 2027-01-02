@@ -10,8 +10,7 @@ export type Selection =
   | { kind: "evidence"; label: string; referral: Evidence[number] }
   | { kind: "association-context"; id: string; view: NetView; notes: string[] }
   | { kind: "help" }
-  | { kind: "coverage" }
-  | { kind: "historical" };
+  | { kind: "help-rules" };
 export type Select = (next: Selection, opener?: HTMLElement) => void;
 export function Name({ id, select }: { id: string; select: Select }) {
   const profile = atlas.profile(id);

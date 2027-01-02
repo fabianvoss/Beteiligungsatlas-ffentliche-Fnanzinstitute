@@ -1,3 +1,4 @@
+import { renderHistoricalAtlas } from "./render.ts";
 import { test, expect, type Page } from "@playwright/test";
 import { pathToFileURL } from "node:url";
 import { clamp, gap, type Point } from "../src/point.ts";
@@ -910,7 +911,7 @@ test("Eine unterbrochene Gesamtansicht lässt sich an der Auswahl wieder öffnen
 test("Auch im kleinen Netz: anderswo gelöst, nach der Gesamtansicht wieder zu öffnen", async ({
   page,
 }) => {
-  await page.goto(`${url}?datenstand=nordlb-2025-12-31`);
+  await renderHistoricalAtlas(page);
   await choose(page, "SVN");
   await steps(page, "out", 2);
   const all = await places(page);

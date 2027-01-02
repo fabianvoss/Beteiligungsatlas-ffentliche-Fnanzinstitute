@@ -1,3 +1,4 @@
+import { renderHistoricalAtlas } from "./render.ts";
 import { test, expect, type Page } from "@playwright/test";
 import {
   backToNet,
@@ -149,7 +150,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   expect(await dash("SVB", "BayernLB")).toBe("dashed");
   await page.getByRole("button", { name: "Hilfe", exact: true }).click();
   await expect(
-    panel.getByText(/gestrichelte laufen ganz oder teilweise über andere/),
+    panel.getByText(/Gestrichelt · ganz oder teilweise mittelbar/),
   ).toBeVisible();
   await panel.getByRole("button", { name: "Schließen" }).click();
 
@@ -703,9 +704,7 @@ test("Der Knopf schaltet auch ohne abweichende Beteiligungen oder besondere Quot
   await choose("Land Niedersachsen");
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
 
-  const historical = new URL(url);
-  historical.searchParams.set("datenstand", "nordlb-2025-12-31");
-  await page.goto(historical.href);
+  await renderHistoricalAtlas(page);
   await choose("NORD/LB");
   await expect(figure("Land Niedersachsen", "NORD/LB")).toHaveText("9,12 %");
   await expect(toggle).toBeEnabled();
@@ -1012,7 +1011,7 @@ test("Offene Summen nennen den belegten Teil, nicht belegte Beteiligungen sind g
   expect(await dash("Land Saarland", "SRV Beteiligungs-GmbH")).toBe("dotted");
   await page.getByRole("button", { name: "Hilfe", exact: true }).click();
   await expect(
-    panel.getByText(/Gepunktete Beteiligungen sind zum Stichtag nicht belegt/),
+    panel.getByText(/Gepunktet · zum Stichtag nicht belegt/),
   ).toBeVisible();
 });
 

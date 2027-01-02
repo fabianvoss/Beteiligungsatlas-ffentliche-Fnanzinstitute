@@ -1,3 +1,4 @@
+import { renderHistoricalAtlas } from "./render.ts";
 import { test, expect, type Locator } from "@playwright/test";
 import { atlas } from "../src/model.ts";
 import { recordedLines } from "../src/surroundings.ts";
@@ -344,10 +345,7 @@ test("Auch ohne Auswahl zeigen Linien aus der Nähe Art und Richtung", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(
-    (process.env.ATLAS_URL || pathToFileURL("dist/index.html").href) +
-      "?datenstand=nordlb-2025-12-31",
-  );
+  await renderHistoricalAtlas(page);
   await expect(page.getByRole("region", { name: "Kurzvorschau" })).toHaveCount(
     0,
   );

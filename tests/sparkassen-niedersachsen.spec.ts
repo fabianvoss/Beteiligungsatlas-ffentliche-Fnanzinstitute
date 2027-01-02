@@ -100,30 +100,9 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
   if (hasRing)
     await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
   await sheet.getByText("Mehr", { exact: true }).click();
-  await expect(
-    sheet.getByText("teilweise erfasst", { exact: true }).first(),
-  ).toBeVisible();
-  await expect(sheet).toContainText("Sparkassen und kommunale Träger");
-  await sheet.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
-  await expect(panel).toContainText("37 Sparkassen");
-  await expect(panel).toContainText("teilweise erfasst");
-});
-
-test("Der Datenstand führt ohne Kenntnis des Namens über das Land zum Referenzfall", async ({
-  page,
-}) => {
-  await page.goto(
-    process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  await expect(sheet.getByRole("button", { name: /Datenstand/ })).toHaveCount(
+    0,
   );
-  await page.getByRole("button", { name: /Datenstand/ }).click();
-  const panel = page.getByRole("dialog", { name: "Detailansicht" });
-  const land = panel.getByRole("group", { name: "Niedersachsen", exact: true });
-  await land.locator(":scope > summary").click();
-  await land
-    .getByRole("button", { name: "Sparkasse Aurich-Norden", exact: true })
-    .click();
-  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
-  await sheet.getByText("Mehr", { exact: true }).click();
   await sheet.getByRole("button", { name: "Auf Karte zeigen" }).click();
-  await expect(page.getByRole("main")).toContainText("Sparkasse Aurich-Norden");
+  await expect(preview.getByRole("heading")).toHaveText(bank);
 });

@@ -7,10 +7,7 @@ import { atlas } from "../src/model.ts";
 import { direction, separate, sky } from "../src/sky.ts";
 import { gap } from "../src/point.ts";
 
-const historicalUrl = new URL(
-  process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
-);
-historicalUrl.searchParams.set("datenstand", "nordlb-2025-12-31");
+import { renderHistoricalAtlas } from "./render.ts";
 
 test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
   page,
@@ -119,7 +116,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
 test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", async ({
   page,
 }) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const dialog = page.getByRole("dialog");
   await expect(graph).toBeVisible();
@@ -141,6 +138,7 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
     await expect(node).toBeInViewport({ ratio: 0.99 });
     await node.click({ timeout: 3000 });
     await expect(dialog).toContainText(name);
+    await dialog.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(dialog).toContainText("Stammkapital");
     await dialog.getByRole("button", { name: "Schließen" }).click();
   }
@@ -149,7 +147,7 @@ test("Das Netz zeigt alle gerichteten Kapitalbeteiligungen ohne Gruppierung", as
 test("Vom NORD/LB-Profil zurück in den Himmel und zu den Beteiligten", async ({
   page,
 }) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const dialog = page.getByRole("dialog");
   await expect(graph).toBeVisible();
@@ -185,7 +183,7 @@ test("Vom NORD/LB-Profil zurück in den Himmel und zu den Beteiligten", async ({
 test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
   page,
 }) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = (name: string) =>
     graph.getByRole("button", { name, exact: true });
@@ -244,7 +242,7 @@ test("Ohne Suche vom Land über die NORD/LB zur HanBG und zurück", async ({
 test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht", async ({
   page,
 }, info) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const node = graph.getByRole("button", { name: "NORD/LB", exact: true });
   await expect(node).toBeVisible();
@@ -295,7 +293,7 @@ test("Verschieben und Zoomen per Maus und Touch mit Rückkehr zur Gesamtansicht"
 test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte hervor", async ({
   page,
 }, info) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const graph = page.getByRole("region", { name: "Beteiligungsnetz" });
   const institutions = graph.locator('button[aria-pressed="false"]');
   await expect(institutions).toHaveCount(9);
@@ -309,12 +307,11 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   await expect(graph.locator(".point")).toHaveCount(0);
   await page.getByRole("searchbox").press("Enter");
   await expect(institutions).toHaveCount(9);
-  await expect(page).toHaveTitle(
-    "Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen",
-  );
-
   await page.goto(
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
+  );
+  await expect(page).toHaveTitle(
+    "Beteiligungsgalaxie — Öffentliche Finanzinstitute und ihre Verbindungen",
   );
   await settled(page);
   // Only the hubs carry names, all of them as stars.
@@ -563,7 +560,7 @@ test("Aus der Nähe sind alle gleich groß, aus der Ferne treten Knotenpunkte he
   expect(bright.integrated).toBeGreaterThan(faint.integrated);
   expect(bright.integrated).toBeGreaterThan(1.4 * comparable.integrated);
 });
-test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
+test("Die Karte zeigt die Navigation und einen Zugang zur Hilfe", async ({
   page,
 }) => {
   await page.goto(
@@ -575,18 +572,14 @@ test("Die Karte zeigt nur Navigation und den Zugang zur Abdeckung", async ({
     }),
   ).toHaveCount(0);
   await expect(page.getByText(/Weisungsrechte/)).toHaveCount(0);
-  await page.getByRole("button", { name: /Datenstand/ }).click();
+  await expect(page.getByRole("button", { name: /Datenstand/ })).toHaveCount(0);
   const panel = page.getByRole("dialog");
-  await expect(panel).toContainText("NORD/LB und unmittelbare Träger");
-  await expect(panel).toContainText("22.12.2026");
-  await expect(panel).toContainText("31.12.2025");
-  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Hilfe" }).click();
   await expect(panel).not.toContainText(/NORD|HanBG|Zusammengefasst/);
 });
 
 test("Datenblatt und Karte folgen derselben Auswahl", async ({ page }) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
   const panel = page.getByRole("dialog");
   await page.getByRole("searchbox").fill("HanBG");
@@ -620,7 +613,7 @@ test("Datenblatt und Karte folgen derselben Auswahl", async ({ page }) => {
 test("Zurück erhält die ausgewählte Fundstelle und den gezoomten Kartenausschnitt", async ({
   page,
 }) => {
-  await page.goto(historicalUrl.href);
+  await renderHistoricalAtlas(page);
   const search = page.getByRole("searchbox");
   await search.fill("NORD/LB");
   await search.press("Enter");

@@ -4,9 +4,9 @@ So sollen sich Karte und Profile auf `main` verhalten. Geplante Änderungen steh
 
 ## Auf der Karte
 
-Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom, Hilfe und ein dezenter Zugang zum Datenstand. Die bisherige Fußzeile und die globale Quellenliste entfallen. Die Hilfe erklärt die Bedienung unabhängig vom aktuellen Datenbestand.
+Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom und Hilfe. Die Hilfe erklärt die Bedienung und nennt den Stichtag sowie die Zahl der erfassten Institutionen und Verbindungen.
 
-Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Sterne und Symbole zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung, bei den einzeln anwählbaren auch beim Tastaturfokus. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ führt zum vollständigen Institutionenprofil. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
+Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Sterne und Symbole zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung, bei den einzeln anwählbaren auch beim Tastaturfokus. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ öffnet das Datenblatt zur Auswahl. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
 Ein Tipp gilt für das, was beim Aufsetzen dort stand, auch wenn sich die Seite währenddessen verschiebt. Eine Linie ohne Zahl ist bei ausreichendem Platz auf ihrer ganzen Länge zu treffen, die Linien der Auswahl haben Vorrang. Bei Platzmangel gilt die [gemeinsame Platzregel](#platz-und-erreichbarkeit). Eine blasse Linie der Umgebung öffnet sich nur, wo sie allein liegt, damit ein Tipp daneben nichts öffnet.
 
@@ -18,21 +18,20 @@ Das Kreuz neben „Profil“ hebt nur die Auswahl auf, gleich wie viele Schritte
 
 Das Netz samt Bedienung passt ohne Rollen in das Fenster eines Laptops (1264 × 585 px bei Full HD und 150 Prozent Skalierung).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Bis 940 px Breite stehen die Schalter dort ohne Beschriftung.
-- Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Unten links öffnet der Filter eine schmale Spalte mit Zeichen, Farben und Anzahl je Institutionenart. Datenstand und Zoom stehen rechts unter dem Netz.
+- Die Kopfzeile enthält das Zeichen des Atlas, die Suche, den Ansichtsknopf mit Namen und die Hilfe.
+- Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück als Pfeil, Name, Art und Zahl der Verbindungen, Profil und Kreuz. Ohne Auswahl nennt sie den Stichtag.
+- Unten links öffnet der Filter eine schmale Spalte mit Zeichen, Farben und Anzahl je Institutionenart. Der Zoom steht rechts unter dem Netz.
 - Auf großen Bildschirmen wachsen Symbole und Schrift der Karte mit, ab 1500 × 800 px Kartenfläche und höchstens auf das Doppelte.
 
 ### Auf dem Handy
 
 Bis 760 px Breite soll das Netz samt Bedienung auf einen Bildschirm passen, auch mit den Leisten des Browsers (393 × 663 px beim iPhone).
 
-- Der Kopf ist eine Zeile: Zeichen des Atlas, Suche, Hilfe. Darunter steht eine einzige weitere Zeile. Mit Auswahl enthält sie Zurück, Name, die Ansicht, Profil und Kreuz, sonst Stichtag und Datenstand.
-- Die Schalter im Kopf und in der Auswahlzeile zeigen Symbole. Ihr Name bleibt für Vorleseprogramme erhalten, die Hilfe erklärt sie.
-- Das Zeichen für die Ansicht wechselt mit ihr. Bei „Einfluss“ und „Vermögen“ ist es farbig gefüllt, unter dem Namen der Institution steht dann die Ansicht und unter dem Netz der Hinweis.
+- Die Kopfzeile enthält das Zeichen des Atlas, die Suche, den Ansichtsknopf mit lesbarem Namen und die Hilfe. Darunter stehen mit Auswahl Zurück, Name, Profil und Kreuz. Ohne Auswahl nennt die Zeile den Stichtag.
+- Die Symbolknöpfe haben Namen für Vorleseprogramme. Die Hilfe erklärt die Zeichen.
+- Zeichen und Name im Ansichtsknopf wechseln mit der Ansicht. Ein fachlicher Hinweis zur berechneten Auswahl steht unter dem Netz.
 - Zoomknöpfe gibt es nicht, dafür zwei Finger. „Gesamtansicht“ erscheint nur, wenn das Netz ohne Auswahl verschoben oder vergrößert ist.
 - Der Filter öffnet ein flaches Feld am unteren Rand. Die Hilfe erklärt die Farben und einzelnen Zeichen.
-- Der Hinweis auf den historischen Datenstand hat eine eigene Zeile unter dem Netz.
 - Das Suchfeld hat 16 px Schrift, weil ein iPhone sonst beim Antippen in die Seite zoomt.
 
 ## Filter
@@ -143,23 +142,25 @@ Die Browser-Abnahme nach [#216](https://github.com/fabianvoss/Beteiligungsatlas-
 
 Eine Linie ohne Anteil öffnet die Beziehung. Ein Tipp auf die Institution dahinter zeigt auch bei „offen“ den Weg, von dort führt „Beziehung“ weiter. Mit der Tastatur führt der Weg vom Knopf „Rechenweg“ zu den Institutionen und dann zu den Zahlen. Erst danach kommt, was blass dahinter steht. Escape schließt erst das Blatt, dann den Weg.
 
-## Datenstand und Abdeckung
+<a id="datenstand-und-abdeckung"></a>
 
-„Datenstand und Abdeckung“ zeigt Recherchestand, erfassten Bestand, die datierten Soll-Ist-Abgleiche und Abgrenzungen für die Länder, Landesbank-Konzerne und Regionalverbandsfunktionen und die Abdeckung je Land. Der Berliner Sonderfall zählt als Regionalverbandsfunktion.
+## Hilfe und Abdeckung
 
-Jedes der 16 Länder lässt sich einzeln aufklappen. Zugeklappt stehen dort die Zahlen der Abdeckungsstände und gegebenenfalls „Landesbankzuständigkeit offen“. Aufgeklappt folgen der Zugang zum Profil des Landes, die zugeordneten Institutionen mit Rolle, Abdeckungsstatus und Fundstellen der Zuordnung und der Abdeckungsstatus nach Untersuchungsgruppe und Beziehungsart mit Prüfbereich, Erläuterung und Nachweisen. Eine länderübergreifende Landesbank oder ein Regionalverband verwendet in allen Ländern dieselbe Kennung. Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz. Historische Referenzfälle bleiben in ihrem damaligen Rechercheumfang verfügbar. Code: `src/coverage.tsx`.
+Die Hilfe passt am Handy und am Rechner auf einen Bildschirm. Sie zeigt die Zeichen der Institutionen, die Farben und Stricharten der Linien und erklärt Bewegen und Ansichtswechsel. „So wird gerechnet“ öffnet die ausführlichen Regeln. Der Fuß der Hilfe nennt Stichtag, Bestandszahlen und noch nicht vollständige Erfassung.
 
-## Im Profil
+Die datierten Länderabgleiche, Abdeckungsdaten und der historische NORD/LB-Referenzfall bleiben mit ihren Belegen und Prüfungen im [Projektbestand](../data). Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz. Die Anwendung zeigt den aktuellen Bestand.
 
-Das Profil öffnet sich auf dem Desktop seitlich neben der sichtbaren Karte und auf dem Smartphone bildschirmfüllend. Alle Institutionen verwenden denselben Aufbau. Aus den erfassten Angaben ergeben sich die relevanten Abschnitte für Stammdaten, Träger, Kapitalstruktur, eigene Beteiligungen und weitere Beziehungen.
+## Im Datenblatt
 
-Die Kapitalstruktur zeigt die Einzelanteile am Kapital der ausgewählten Institution. Zusammengefasste Kapitalanteile stehen ergänzend mit Rechenweg und Nachweisen dabei. So erscheint „Niedersachsen gesamt“ bei der Kapitalstruktur der NORD/LB. Im Profil der HanBG gehört ihr Anteil an der NORD/LB unter „Eigene Beteiligungen“.
+Am Rechner steht das Datenblatt neben der Karte. Am Handy öffnet es sich von unten bis zur halben Höhe. Ziehen oder Antippen des Griffs vergrößert oder verkleinert es. Kurzname, gegebenenfalls voller Name, Art, Sitz und ein kurzer Funktionssatz stehen am Anfang.
 
-Legt ein Verband feste Anteile seiner Mitglieder fest, steht an der Stelle der Kapitalstruktur der Abschnitt „Anteile am Zweckverband“, bei anderen Verbänden „Anteile am Verband“. Er zeigt Ringdiagramm und Tabelle ohne Beträge. Fehlt ein Anteil, bleibt nur die Tabelle mit „offen“. Ein Hinweis erklärt, wofür der Anteil gilt und dass Stimmen davon abweichen können.
+Der Ring zeigt Eigentümeranteile. Ein Segment öffnet Name, Anteil und belegten Betrag sowie den Zugang zu Beziehung und Profil. Kleine und nicht beschriftbare Segmente fasst „Sonstige“ zusammen. Der unbekannte Rest ist grau. Ohne bekannte Anteile steht eine Liste an der Stelle des Rings. Beteiligungen und die Listen zeigen Balken je Anteil. Die Karte und das Datenblatt wechseln die Ansicht gemeinsam. Mitglieder ohne Anteil stehen in „Unmittelbar“ unter „Mitglieder“, sonst nennt das Blatt nur ihre Zahl. Eine Liste zeigt zuerst bis zu fünf Einträge und lässt sich vollständig öffnen.
+
+„Mehr“ enthält unter anderem Rechtsform, Rechtsgrundlagen, Kapital und zugehörige Einheiten. „Nachweise“ enthält die Fundstellen und den sichtbaren Stichtag. Eine Verbindung zeigt zunächst ihre Aussage und Quelle, dann bei Bedarf die Besonderheiten oder den Rechenweg.
 
 ## Berechnete Beteiligung
 
-Die Berechnung öffnet sich über den Rechenweg in „Vermögen“ oder aus der Liste „Mittelbare Beteiligungen“ im Profil. Ausgangs- und Zielinstitution stehen damit fest, frei wählen lassen sie sich nicht. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Anteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Bei jedem Schritt steht, ob er eine Kapitalquote, ein Anteil am Zweckverband oder eine alleinige Trägerschaft ist. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
+Die Berechnung öffnet sich über „Rechenweg“ in der Karte oder an einer berechneten Verbindung im Datenblatt. Ausgangs- und Zielinstitution stehen damit fest, frei wählen lassen sie sich nicht. Das Ergebnis trennt den unmittelbaren, den mittelbaren und den gesamten Anteil. Der Rechenweg nennt jeden Pfad mit Beträgen oder veröffentlichten Quoten, Bezugsgröße und Nachweisen. Bei jedem Schritt steht, ob er eine Kapitalquote, ein Anteil am Zweckverband oder eine alleinige Trägerschaft ist. Exakte Beträge gehen ungerundet ein, gerundet wird erst das Ergebnis.
 
 - **Verbandsanteil und alleinige Trägerschaft.** Beide sind genau, auch wenn ein Verband Brüche wie 7/18 festlegt. Profil und Rechenweg nennen dann den Bruch und den gerundeten Prozentwert, die Linie nur Prozent. Eine Trägerschaft zählt nur mit 100 %, wenn die Belege einen einzigen Träger nennen und am Ziel keine Kapitalbeteiligung erfasst ist. Mehrere Träger ohne Quoten ergeben keinen Prozentwert. Ist an einem Ziel Kapital erfasst, zählt allein das Kapital. Das steht dann auch bei der Trägerschaft und im Ergebnis. Fehlt ein Verbandsanteil, bleibt das Ergebnis offen und nennt die Lücke.
 - **Veröffentlichte Zusammenfassung.** Sie steht neben der berechneten Summe und wird nicht addiert. Sind Einzelanteile ihrer Mitglieder offen, tritt sie in der Gesamtsumme an deren Stelle. Voraussetzung ist, dass alle Mitglieder der Ausgangsinstitution in gleicher Höhe zuzurechnen sind. Ein Gruppenwert, der die Ausgangsinstitution enthält und sich nicht aufteilen lässt, erscheint mit diesem Hinweis. Widerspricht er den belegten Einzelanteilen, ersetzt er sie nicht. Das Ergebnis und das Profil nennen den Widerspruch.
@@ -171,23 +172,21 @@ Die Berechnung öffnet sich über den Rechenweg in „Vermögen“ oder aus der 
 - **Gerundete Quoten.** Liegt für eine Beteiligung nur eine veröffentlichte Prozentzahl vor, ist das Ergebnis nur so genau wie diese Angabe. In einer Formel steht „≈“ statt „=“, sobald gerundet wird. Beträgt die Unschärfe mehr als 0,05 Prozentpunkte, nennt das Ergebnis die Spanne. Hält ein Beteiligter allein das gesamte, vollständig erfasste Kapital, steht dort genau „100 %“. Eine Summe über 100 % aus gerundeten Quoten wird erklärt.
 - **Institutionelle Verbindungen.** Wege, die etwa über eine Mitgliedschaft ohne festgelegten Anteil oder über Treuhand führen, stehen in einem eigenen Abschnitt. Aus ihnen folgt kein Kapitalanteil.
 - **Grenzen.** Sind die Beteiligten auf dem Weg zum Ziel noch nicht vollständig erfasst, heißt das Ergebnis „Gesamt, soweit erfasst“. Die betroffenen Institutionen lassen sich darunter aufklappen. Über sie können weitere mittelbare Anteile bestehen. Eine alleinige Trägerschaft gilt nicht als Lücke. Ob daneben jemand Kapital hält und das nicht erfasst ist, steht in einem eigenen aufklappbaren Satz.
-- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. Im Profil und in der Liste wird der Anteil dem Treugeber nicht angerechnet, nur die Ansichten „Einfluss“ und „Vermögen“ zählen ihn dort. Rechnet man den Anteil des Treugebers an demselben Ziel, steht er dort unter „Über Treuhänder“ und führt zur Rechnung des Treuhänders. Das setzt eine eigene Kapitalkette des Treugebers zum Ziel voraus.
+- **Einordnungen und Treuhand.** Die Einordnung einer Beteiligung steht am jeweiligen Schritt, ein vollständiges Ergebnis verweist darauf. Handelt ein Beteiligter nach einer erfassten Treuhandbeziehung für einen anderen, weist die Berechnung auf die ungeklärte wirtschaftliche Zuordnung hin. Ist die gewählte Institution unabhängig davon am Ziel beteiligt, steht der Hinweis nur bei den institutionellen Verbindungen. In „Unmittelbar“ bleibt die belegte Treuhand als erfasste Beziehung sichtbar. Die Ansichten „Einfluss“ und „Vermögen“ rechnen den Anteil dem Treugeber zu, im Netz ebenso wie im Datenblatt. Rechnet man den Anteil des Treugebers an demselben Ziel, steht er dort unter „Über Treuhänder“ und führt zur Rechnung des Treuhänders. Das setzt eine eigene Kapitalkette des Treugebers zum Ziel voraus.
 
 ## Zwischen Profilen und Karte wechseln
 
-Verlinkte Institutionsnamen öffnen das jeweilige Profil. „Zurück“ im Detailfenster führt zum vorherigen Inhalt. So lässt sich von der HanBG über die NORD/LB zum Land Niedersachsen und wieder zurück navigieren, während der Kartenausschnitt erhalten bleibt.
-
-Schließen kehrt zum unveränderten Kartenausschnitt mit dem bisherigen Fokus zurück. „Auf Karte zeigen“ fokussiert ausdrücklich die gerade betrachtete Institution im Netz. „Zurück“ auf der Karte stellt den vorherigen Fokus samt Ausschnitt wieder her.
+Verlinkte Institutionsnamen öffnen das Datenblatt und wählen die Institution auf der Karte. „Zurück“ im Blatt führt aus der vollständigen Liste, der Verbindungsansicht oder einer Fundstelle zum vorherigen Inhalt. Schließen oder „Auf Karte zeigen“ gibt die Karte frei und lässt die Auswahl stehen. „Zurück“ auf der Karte stellt den vorherigen Fokus samt Ausschnitt wieder her.
 
 ## Nachweise und Datenlücken
 
-Nachweise lassen sich direkt bei der jeweiligen Angabe, Beziehung oder Berechnung aufklappen. Fundstellen und Belegauszüge bleiben offline lesbar. Ein zusammengefasster Kapitalanteil weist die veröffentlichte Quote und die Berechnung aus den Einzelbeträgen getrennt aus.
+Das Datenblatt ordnet Nachweise nach Angaben. Verbindungen und Rechenwege nennen ihre Fundstellen. Dokument, Seite und Link führen zur Quelle. Wortlaut und Abrufdatum bleiben aus der Einzeldatei zugänglich. Ein zusammengefasster Kapitalanteil weist die veröffentlichte Quote und die Berechnung aus den Einzelbeträgen getrennt aus.
 
-Der Datenstand öffnet eine Übersicht über Recherchefortschritt und Abdeckung. Der fachliche Stichtag bleibt vom Stand der Recherche unterscheidbar. Nicht zutreffende Abschnitte entfallen. Für noch nicht recherchierte Bereiche genügt ein kurzer Hinweis. Konkrete offene Fragen stehen bei der betroffenen Institution oder Beziehung, etwa die ungeklärten Weisungsrechte bei FIDES Gamma und FIDES Delta. Fehlende Angaben lassen keinen Schluss auf eine Quote von null oder das Fehlen einer Beziehung zu.
+Konkrete offene Fragen stehen bei der betroffenen Institution oder Beziehung, etwa die ungeklärten Weisungsrechte bei FIDES Gamma und FIDES Delta. Fehlende Angaben lassen keinen Schluss auf eine Quote von null oder das Fehlen einer Beziehung zu.
 
 ## Beträge, Quoten und mehrere Rollen
 
-Bei vollständiger, belegter und widerspruchsfreier Kapitalstruktur zeigt das Profil Ringdiagramm und Tabelle. Mit centgenauen, gegen die belegte Bezugsgröße abgestimmten Kapitalbeträgen richten sich die Segmente nach diesen Beträgen. Sind sämtliche Kapitalquoten belegt und unter Berücksichtigung der quellenseitigen Rundung abgestimmt, kann die Kapitalstruktur auch bei offenen Beträgen als Ring erscheinen. Die Beschriftung weist die gerundeten Quoten und ihre veröffentlichte bzw. berechnete Summe aus. Bei einer Teilerhebung, fehlenden Quoten oder einem Quellenkonflikt zeigt die Tabelle die belegten Angaben und kennzeichnet offene Werte.
+Bei belegter Kapitalstruktur zeigt das Datenblatt die Eigentümeranteile als Ring und als Liste. Mit centgenauen, gegen die belegte Bezugsgröße abgestimmten Kapitalbeträgen richten sich die Segmente nach diesen Beträgen. Die Beschriftung weist die veröffentlichten bzw. berechneten Quoten aus. Offene Werte bleiben in der Liste erkennbar. Bei einem Quellenkonflikt in der Kapitalstruktur oder überlappenden Anteilen steht die Liste zur Verfügung.
 
 Eine Linie kann sowohl eine Trägerschaft als auch eine Kapitalbeteiligung in derselben Richtung darstellen. Die Details unterscheiden beide Rollen und ihre Rechtsgrundlagen. Eine Trägerschaft allein begründet keine Kapitalquote, auch die alleinige nicht, die in der Rechnung mit 100 % zählt.
 
