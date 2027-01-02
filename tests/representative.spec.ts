@@ -303,33 +303,10 @@ const netCases = manifest.nets.some(
   ? manifest.nets
   : [...manifest.nets, historicalDirect];
 for (const n of netCases) {
-  test(`Netz: ${n.view}/${n.focus}`, async ({ page, browserName }, info) => {
+  test(`Netz: ${n.view}/${n.focus}`, async ({ page }, info) => {
     info.annotations.push({ type: "risk", description: n.reasons.join("; ") });
-    // Computed net proofs on WebKit can exceed 30s before reaching assertions.
-    if (browserName === "webkit" && n.view !== "direct")
-      test.setTimeout(60_000);
-    // The full MBG Sachsen assets audit exceeded 30s in narrow Chromium CI.
-    if (
-      browserName === "chromium" &&
-      info.project.name === "Mobil" &&
-      n.view === "assets" &&
-      n.focus === "mbg-sachsen"
-    )
-      test.setTimeout(60_000);
-    // The full 336-member VBG assets cloud has exceeded 30s during
-    // physical reachability proof on both desktop CI and narrow Chromium.
-    // BSOE also needs the actual all-ID audit and a public header witness.
-    // Stuttgart and Freiburg exceeded 30s in their native assets proofs.
-    if (
-      n.view === "assets" &&
-      [
-        "vbg",
-        "bsoe",
-        "sv-holding-stuttgart",
-        "sparkasse-freiburg-noerdlicher-breisgau",
-      ].includes(n.focus)
-    )
-      test.setTimeout(60_000);
+    // Computed nets can exceed 30s in the native audit or map header proof.
+    if (n.view !== "direct") test.setTimeout(60_000);
     // The SVB direct network proof exceeded 30s on the Bund main run.
     if (
       info.project.name === "Desktop" &&
