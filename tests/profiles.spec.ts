@@ -115,6 +115,7 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
     .click();
   await expect(owners).toContainText("200,00 €");
   await owners.getByRole("button", { name: "Beziehung zu Holding" }).click();
+  await detail.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(detail).toContainText("200,00 € von 200,00 €");
   await expect(detail).not.toContainText("Trägerschaft");
   await detail.getByRole("button", { name: "Schließen" }).click();

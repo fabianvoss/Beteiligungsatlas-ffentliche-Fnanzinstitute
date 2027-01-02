@@ -58,6 +58,10 @@ async function fromProfile(page: Page, profile: string, row: string) {
     }
   }
   await button.click();
+  await page
+    .getByRole("dialog", { name: "Detailansicht" })
+    .getByRole("button", { name: "Rechenweg" })
+    .click();
 }
 
 /** The calculation behind a figure in the net, which alone leads to a direct share. */
@@ -210,6 +214,7 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
     "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
   );
   await panel.getByRole("button", { name: "Beziehung und Nachweise" }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   const marker =
     "Die veröffentlichte Quote SVBW an LBBW kann Anteile anderer enthalten, die nur zugerechnet sind.";
   await expect(panel).toContainText(marker);
@@ -229,6 +234,7 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
     sheet.getByRole("button", { name: /Beziehung zu SVBW/ }),
   ).toContainText("40,53 %");
   await sheet.getByRole("button", { name: /Beziehung zu SVBW/ }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText(marker);
 });
 
@@ -249,6 +255,7 @@ test("Bei der BWK stehen die belegte unmittelbare L-Bank-Quote und ihr mittelbar
   // The LBBW quote is a direct holding.
   await expect(panel).not.toContainText("Quote LBBW an BWK auch mittelbar");
   await paths.getByRole("button", { name: "Beziehung LBBW zu BWK" }).click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("Unmittelbar gehalten");
   await expect(panel).not.toContainText("Umfang der Quote");
 });
@@ -430,6 +437,7 @@ test("Ein Treuhänderanteil steht neben dem eigenen Kapital und führt zu seiner
   const entrusted = panel.getByRole("region", { name: "Über Treuhänder" });
   await expect(entrusted).toContainText("nicht als eigenes Kapital");
   await entrusted.getByRole("button", { name: "Hand an Ziel 30,00 %" }).click();
+  await panel.getByRole("button", { name: "Rechenweg" }).click();
   await expect(result).toContainText("Hand an Ziel");
   await expect(result).toContainText("30,00 %");
 });

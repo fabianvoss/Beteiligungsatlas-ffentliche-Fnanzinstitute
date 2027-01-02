@@ -38,6 +38,7 @@ test("Regionalverband und Berliner Landesbank-Nachfolger sind offline auffindbar
     .getByRole("button", { name: "Beziehung zu BSK 1818 Holding" })
     .click();
   const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  await detail.getByRole("button", { name: "Besonderheiten" }).click();
   await detail.getByText("Nachweise zur Kapitalbeteiligung").click();
   await expect(detail).toContainText("Konzernverbund zum 31.12.2025");
 });

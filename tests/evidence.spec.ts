@@ -110,15 +110,30 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const panel = page.getByRole("dialog", { name: "Datenblatt" });
   const table = panel.getByRole("region", { name: "Eigentümer" });
+  await expect(panel).toContainText("Quellenkonflikt in der Kapitalstruktur");
+  await panel.getByRole("button", { name: "Alle Eigentümer anzeigen" }).click();
   await expect(
     table.getByRole("listitem").filter({ hasText: "HanBG" }),
   ).toContainText("offen");
   await expect(panel.getByRole("img", { name: /Kapitalstruktur/ })).toHaveCount(
     0,
   );
-  await expect(panel).toContainText("Quellenkonflikt in der Kapitalstruktur");
   await table.getByRole("button", { name: "Beziehung zu HanBG" }).click();
   const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  await expect(
+    detail.getByRole("region", { name: "Verbindung" }),
+  ).toContainText(/HanBG.*NORD\/LB/);
+  const first = detail.getByRole("button", { name: "Wortlaut", exact: true });
+  await expect(detail.getByRole("link").first()).toHaveAttribute(
+    "href",
+    /^https:/,
+  );
+  await first.click();
+  await expect(detail.getByText(/Abruf /)).toBeVisible();
+  await expect(detail.locator("q").first()).toBeVisible();
+  await detail.getByRole("button", { name: "Zurück", exact: true }).click();
+  await expect(first).toBeFocused();
+  await detail.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(detail).toContainText("Welcher Betrag ist maßgeblich?");
   await expect(detail).toContainText("Keine Rundungsdifferenz");
   await detail.getByText("Nachweise zur Kapitalbeteiligung").click();

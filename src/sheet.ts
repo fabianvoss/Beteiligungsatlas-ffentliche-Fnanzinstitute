@@ -1,9 +1,9 @@
-import type {
-  Connection,
-  Evidence,
-  SourceConflict,
-  loadAtlas,
-} from "./atlas.ts";
+import type { loadAtlas } from "./atlas.ts";
+import {
+  relationshipSources,
+  type SourceGroup,
+  type Sourced,
+} from "./connection.ts";
 import { netOf, type Entry } from "./net-of.ts";
 import {
   associationFigure,
@@ -19,53 +19,6 @@ type Atlas = ReturnType<typeof loadAtlas>;
 
 export type SheetEntry = Entry & { amount?: string; notice?: string };
 type Fact = { label: string; value: string };
-type SourceGroup = {
-  label: string;
-  items: Evidence;
-  conflict?: SourceConflict;
-};
-
-type Sourced = { evidence: Evidence; conflict?: SourceConflict };
-
-function relationshipSources(atlas: Atlas, row: Connection) {
-  const target = atlas.profile(row.target);
-  const fields: [string, Sourced | undefined][] = [
-    ...row.roles.map((role): [string, Sourced] => [
-      role.value ?? "Beziehungsart",
-      role,
-    ]),
-    ["Kapitalbeteiligung", row.capitalParticipation],
-    ["Kapitalbetrag", row.capital],
-    ["Kapitalquote", row.quote],
-    ["Umfang der Quote", row.combined],
-    ["Verbandsanteil", row.associationShare],
-    ["Stimmenmehrheit", row.noVotingMajority],
-    ["Einordnung", row.note],
-  ];
-  if (row.capital || row.quote || row.capitalParticipation) {
-    fields.push(
-      ["Bezugsgröße", target.capitalBasis],
-      [target.structure.basisLabel, target.capital],
-    );
-  }
-  for (const { id, share } of row.classShares ?? []) {
-    const name =
-      target.capitalClasses?.find((one) => one.id === id)?.name ?? id;
-    fields.push([name, share]);
-  }
-  for (const { onward, shares } of row.classAllocations ?? []) {
-    const via = onward.map(
-      (id) => atlas.profile(atlas.relationship(id).target).short,
-    );
-    fields.push([["Zuordnung zu Kapitalklassen", ...via].join(" · "), shares]);
-  }
-  fields.push(["Weitere Nachweise", { evidence: row.context }]);
-  const name = atlas.profile(row.source).short + " → " + target.short;
-  return fields.map(([label, fact]): [string, Sourced | undefined] => [
-    name + " · " + label,
-    fact,
-  ]);
-}
 
 function entries(atlas: Atlas, list: Entry[]): SheetEntry[] {
   return list

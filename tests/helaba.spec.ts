@@ -34,6 +34,7 @@ test("Helaba aus Hessen und Thüringen: gemeinsames Profil und getrennte Fundste
     await expect(table).toContainText("FIDES Alpha");
     await expect(table).toContainText("FIDES Beta");
     await table.getByRole("button", { name: "Beziehung zu " + land }).click();
+    await detail.getByRole("button", { name: "Besonderheiten" }).click();
     await detail
       .getByText("Nachweise zur Trägerschaft", { exact: true })
       .click();

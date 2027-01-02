@@ -30,6 +30,7 @@ for (const { bank, holder, source, location } of [
       })
       .click();
     const panel = page.getByRole("dialog");
+    await panel.getByRole("button", { name: "Besonderheiten" }).click();
     await panel
       .getByText("Nachweise zur Trägerschaft", { exact: true })
       .click();

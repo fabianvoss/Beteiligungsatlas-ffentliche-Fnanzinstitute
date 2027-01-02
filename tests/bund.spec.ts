@@ -21,6 +21,7 @@ test("Bund und Land bleiben im Netz und im Profil unterscheidbar", async ({
 
   await map.getByRole("button", { name: /Bund → Bank A/ }).click();
   const panel = page.getByRole("dialog");
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(
     panel.getByText("Nachweise zur Kapitalbeteiligung"),
   ).toBeVisible();

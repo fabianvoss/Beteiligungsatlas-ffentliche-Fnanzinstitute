@@ -69,12 +69,12 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { level: 2 })).toContainText(owner);
-  await expect(dialog).toContainText("Treuhand");
+  await expect(dialog).toContainText("handelt treuhänderisch für");
   await expect(dialog).not.toContainText("Kapitalquote");
   await dialog.getByRole("button", { name: "Schließen" }).click();
   if (info.project.use.hasTouch) await trust.tap();
   else await trust.click();
-  await expect(dialog).toContainText("Treuhand");
+  await expect(dialog).toContainText("handelt treuhänderisch für");
   await dialog.getByRole("button", { name: "Schließen" }).click();
   // The line opens it too, not only the middle of it.
   const point = await onLine(page, owner, "FIDES Beta", 0.7);
@@ -84,7 +84,7 @@ test("Pfeile tragen die Beziehungsart, Richtung und belegte Kapitalquote ohne da
     await expect(network).toHaveCSS("cursor", "pointer");
     await page.mouse.click(point.x, point.y);
   }
-  await expect(dialog).toContainText("Treuhand");
+  await expect(dialog).toContainText("handelt treuhänderisch für");
 });
 
 test("Blasse Zeichen um die Auswahl zeigen den Namen bei Bedarf", async ({

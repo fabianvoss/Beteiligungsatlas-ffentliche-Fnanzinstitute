@@ -4,6 +4,27 @@ import { atlas, date } from "./model.ts";
 import type { Evidence, SourceConflict } from "./atlas.ts";
 const { sources } = atlas;
 type Source = (typeof sources)[number];
+export function EvidenceLink({
+  source,
+  referral,
+  iconOnly = false,
+}: {
+  source: Source;
+  referral: Pick<Evidence[number], "location">;
+  iconOnly?: boolean;
+}) {
+  return (
+    <a
+      href={evidenceHref(source.url, referral.location)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={iconOnly ? "Dokument öffnen: " + source.title : undefined}
+    >
+      {!iconOnly && source.title} <ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  );
+}
+
 export function EvidenceReference({
   source,
   referral,
@@ -15,7 +36,6 @@ export function EvidenceReference({
   asOf: string;
   inlineMetadata?: boolean;
 }) {
-  const href = evidenceHref(source.url, referral.location);
   const metadata = (
     <p>
       {source.announcement ? (
@@ -36,9 +56,7 @@ export function EvidenceReference({
   );
   return (
     <article>
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {source.title} <ArrowUpRight size={16} />
-      </a>
+      <EvidenceLink source={source} referral={referral} />
       <strong>{referral.location}</strong>
       <q>{referral.extract}</q>
       {inlineMetadata ? (

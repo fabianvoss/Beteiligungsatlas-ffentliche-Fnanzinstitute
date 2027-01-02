@@ -92,6 +92,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
       .getByRole("button", { name: "Beziehung zu " + name + " ·" })
       .click();
     await expect(detail).toContainText(name);
+    await detail.getByRole("button", { name: "Besonderheiten" }).click();
     await detail.getByText("Nachweise zur Trägerschaft").click();
     await detail.getByText("Nachweise zur Kapitalbeteiligung").click();
     await expect(detail.getByText(/§ 2 Abs. 1/).first()).toBeVisible();
@@ -671,6 +672,7 @@ test("HanBG zeigt das Stammkapital des Landes Niedersachsen im aktuellen Profil"
   await expect(share).toContainText("100,00 %");
   await share.click();
   const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  await detail.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(detail).toContainText(
     "315.978.000,00 € von 315.978.000,00 € Stammkapital",
   );

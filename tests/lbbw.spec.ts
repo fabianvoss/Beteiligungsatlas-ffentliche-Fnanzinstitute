@@ -124,6 +124,7 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
     await expect(
       heading.getByRole("button", { name: "OSV", exact: true }),
     ).toBeVisible();
+    await dialog.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(dialog).toContainText("Mitgliedschaft");
     await dialog.getByText("Nachweise zur Mitgliedschaft").click();
     await expect(dialog).toContainText("Die Mitgliedssparkassen des OSV");
@@ -142,6 +143,7 @@ test("Dieselbe sächsische Sparkasse ist über Mitgliedschaft und Zentralbankfun
     [centralBank, "§ 4 Abs. 4", "Zentralbankfunktion"],
   ] as const) {
     await edge.click();
+    await dialog.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(dialog).toContainText(kind);
     await dialog.getByText("Nachweise zur " + kind).click();
     await expect(dialog).toContainText(source);
@@ -201,6 +203,7 @@ test("LBBW hat vier satzungsmäßige Trägerpositionen und gesondert auffindbare
     ).toHaveCount(0);
     await dialog.getByRole("button", { name: "Beziehung zu LBBW" }).click();
     await expect(detail).toContainText("Organisatorische Zuordnung");
+    await detail.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(detail).toContainText(
       "Eine unselbstständige Einheit gehört zu einem Rechtsträger. Die organisatorische Zuordnung begründet keine Kapitalbeteiligung.",
     );

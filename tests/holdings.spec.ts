@@ -551,7 +551,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     expect(exactRecordedStroke(line, evidence)).toBe(true);
   }
   await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
-  await expect(panel).toContainText("Trägerschaft");
+  await expect(panel).toContainText("ist Träger von");
   await expect(panel).not.toContainText("Berechnete Beteiligung");
   await panel.getByRole("button", { name: "Schließen" }).click();
   await choose("Öffentliche Leben Oldenburg");

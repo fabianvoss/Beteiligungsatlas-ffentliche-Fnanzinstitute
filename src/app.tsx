@@ -385,7 +385,12 @@ function App() {
                   open={() => {
                     const { stake, recorded } = wayLine;
                     if (stake)
-                      select({ kind: "way", sight: calculated, stake });
+                      select({
+                        kind: "way",
+                        sight: calculated,
+                        stake,
+                        expanded: true,
+                      });
                     else select({ kind: "relationship", id: recorded! });
                   }}
                 />

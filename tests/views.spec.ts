@@ -245,6 +245,45 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
   }
 });
 
+test("Eine berechnete Verbindung im Blatt zeigt erst Quote und Rechengrundlage", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await open(page, oldenburg);
+  await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
+  for (const [sight, quote, calculation] of [
+    ["Einfluss", "90,00 %", "deren Anteile zählen voll"],
+    ["Vermögen", "72,00 %", "kein Anspruch auf Auszahlung"],
+  ] as const) {
+    await show(page, sight);
+    const relation = sheet.getByRole("button", {
+      name: /^Beziehung zu Brandkasse Hannover/,
+    });
+    if (!(await relation.count())) {
+      await sheet
+        .getByRole("button", { name: "Alle Eigentümer als Liste" })
+        .click();
+    }
+    await relation.click();
+    await expect(
+      panel.getByRole("region", { name: "Verbindung" }),
+    ).toContainText(quote);
+    await expect(
+      panel.getByRole("heading", { name: "Quelle zum Rechenweg" }),
+    ).toBeVisible();
+    await expect(panel.getByRole("link").first()).toHaveAttribute(
+      "href",
+      /^https:/,
+    );
+    await expect(panel).not.toContainText(calculation);
+    await panel.getByRole("button", { name: "Rechenweg" }).click();
+    await expect(panel).toContainText(calculation);
+    await panel.getByRole("button", { name: "Schließen" }).click();
+  }
+});
+
 test.describe(() => {
   test.use({ observeHoldings: true });
   test.beforeAll(async () => {
@@ -286,6 +325,7 @@ test.describe(() => {
     });
     await expect(report).toContainText("71,40 %");
     await report.click();
+    await panel.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(panel).toContainText("Veröffentlichte 71,40 %");
     await panel
       .getByText("Nachweise zum Umfang der Quote", { exact: true })
@@ -792,7 +832,7 @@ test("Auch ein Träger mit offenem Anteil öffnet den Weg, der zur Beziehung fü
     );
     await wayResult(page).getByRole("button", { name: "Beziehung" }).click();
     const panel = page.getByRole("dialog");
-    await expect(panel).toContainText("Trägerschaft");
+    await expect(panel).toContainText("ist Träger von");
     await panel.getByRole("button", { name: "Schließen" }).click();
     await page.getByRole("button", { name: "Zurück", exact: true }).click();
     await expect(wayResult(page)).toHaveCount(0);

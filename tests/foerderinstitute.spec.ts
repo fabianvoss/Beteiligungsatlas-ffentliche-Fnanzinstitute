@@ -49,6 +49,7 @@ test("Der Bund trägt die KfW und hält 80 Prozent ihres Grundkapitals", async (
     "Bund → KfW · Trägerschaft und Kapitalbeteiligung · 80,00 %",
     "80,00 %",
   );
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   const endpoints = panel.getByRole("heading", { level: 2 });
   await expect(
     endpoints.getByRole("button", { name: "Bund", exact: true }),
@@ -91,6 +92,7 @@ test("Trägerschaft und Treuhand der Rentenbank erscheinen ohne Kapitalquote", a
     "bund-rentenbank",
     "Bund → Rentenbank · Trägerschaft",
   );
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(
     panel.getByRole("heading", { name: "Trägerschaft" }),
   ).toBeVisible();
@@ -104,6 +106,7 @@ test("Trägerschaft und Treuhand der Rentenbank erscheinen ohne Kapitalquote", a
     "rentenbank-zweckvermoegen-treuhand",
     "Zweckvermögen Bund (LR) → Rentenbank · Treuhand",
   );
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel.getByRole("heading", { name: "Treuhand" })).toBeVisible();
   await expect(panel).toContainText("Rechtlicher Treugeber ist der Bund");
   await expect(panel).not.toContainText("Kapitalquote");

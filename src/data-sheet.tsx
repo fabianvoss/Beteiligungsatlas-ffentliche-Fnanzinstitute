@@ -1,6 +1,10 @@
 import { ArrowLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { EvidenceConflict, EvidenceReference } from "./evidence.tsx";
+import {
+  EvidenceConflict,
+  EvidenceLink,
+  EvidenceReference,
+} from "./evidence.tsx";
 import type { Select } from "./links.tsx";
 import { OwnerChart } from "./owner-chart.tsx";
 import { atlas, date } from "./model.ts";
@@ -355,7 +359,7 @@ export function DataSheet({
                 {conflict && <EvidenceConflict conflict={conflict} />}
                 <ul className="sheet-rows">
                   {items.map(({ source, location }, item) => (
-                    <li key={item}>
+                    <li key={item} className="sheet-citation">
                       <button
                         className="sheet-link"
                         onClick={(event) =>
@@ -368,6 +372,11 @@ export function DataSheet({
                         </span>
                         <ChevronRight size={16} />
                       </button>
+                      <EvidenceLink
+                        source={sourceById.get(source)!}
+                        referral={{ location }}
+                        iconOnly
+                      />
                     </li>
                   ))}
                 </ul>

@@ -41,6 +41,7 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
   ) {
     // Die Pfeilbeschriftung nennt Richtung und Art.
     await network.getByRole("button", { name: new RegExp(title) }).click();
+    await panel.getByRole("button", { name: "Besonderheiten" }).click();
     await expect(panel).toContainText(kind);
     await panel.getByText("Nachweise zur " + kind).click();
     await expect(panel).toContainText(extract);

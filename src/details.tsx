@@ -1,3 +1,8 @@
+import {
+  ConnectionPreview,
+  ConnectionSources,
+  ConnectionEvidence,
+} from "./connection-preview.tsx";
 import { ClassEvidence } from "./class-evidence.tsx";
 import { AssociationContext } from "./association-presentation.tsx";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -534,10 +539,15 @@ export function Panel({
     null,
   );
   const [stack, setStack] = useState<
-    { selection: typeof initial; scroll: number; expanded: boolean[] }[]
+    {
+      selection: typeof initial;
+      scroll: number;
+      expanded: boolean[];
+      focus?: number;
+    }[]
   >([{ selection: initial, scroll: 0, expanded: [] }]);
-  const { selection, scroll, expanded } = stack.at(-1)!;
-  const select: Select = (next) => {
+  const { selection, scroll, expanded, focus } = stack.at(-1)!;
+  const select: Select = (next, opener) => {
     if (next.kind === "profile") {
       const active = document.activeElement;
       profileOpener.current = {
@@ -557,9 +567,14 @@ export function Panel({
       dialog.querySelectorAll("details"),
       (item) => item.open,
     );
+    const controls = Array.from(
+      dialog.querySelectorAll("button, a[href], summary"),
+    );
+    const trigger = opener ?? document.activeElement;
+    const focus = trigger ? controls.indexOf(trigger) : -1;
     setStack([
       ...previous,
-      { selection, scroll: dialog.scrollTop, expanded },
+      { selection, scroll: dialog.scrollTop, expanded, focus },
       { selection: next, scroll: 0, expanded: [] },
     ]);
   };
@@ -577,12 +592,17 @@ export function Panel({
   }, [suspended]);
   useLayoutEffect(() => {
     const el = ref.current!;
-    el.querySelector("button")?.focus({ preventScroll: true });
     el.querySelectorAll("details").forEach((item, index) => {
       item.open = expanded[index] ?? false;
     });
     el.scrollTop = scroll;
-  }, [stack.length, scroll, expanded]);
+    const controls = el.querySelectorAll<HTMLElement>(
+      "button, a[href], summary",
+    );
+    (controls[focus ?? -1] ?? el.querySelector("button"))?.focus({
+      preventScroll: true,
+    });
+  }, [stack.length, scroll, expanded, focus]);
   return (
     <dialog
       ref={ref}
@@ -618,6 +638,12 @@ export function Panel({
             <HistoricalReference />
           ) : selection.kind === "association-context" ? (
             <AssociationContext {...selection} select={select} />
+          ) : selection.kind === "connection-sources" ? (
+            <ConnectionSources groups={selection.groups} select={select} />
+          ) : selection.kind === "evidence" ? (
+            <ConnectionEvidence {...selection} />
+          ) : !selection.expanded ? (
+            <ConnectionPreview selection={selection} select={select} />
           ) : selection.kind === "way" ? (
             <WayCalculation {...selection} select={select} />
           ) : selection.kind === "share" ? (

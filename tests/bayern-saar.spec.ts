@@ -23,6 +23,7 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await owners
     .getByRole("button", { name: "Beziehung zu BayernLB Holding AG" })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText(
     "2.800.000.000,00 € von 2.800.000.000,00 € Grundkapital",
   );
@@ -45,6 +46,7 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await owners
     .getByRole("button", { name: /Beziehung zu Freistaat Bayern/ })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("mittelbarer Träger");
   await panel
     .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })
@@ -81,6 +83,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await table
     .getByRole("button", { name: "Beziehung zu Land Saarland" })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("74,9 %");
   await expect(panel).toContainText("31.12.2025 offen");
   await panel.getByRole("button", { name: "Schließen" }).click();
@@ -95,6 +98,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await table
     .getByRole("button", { name: "Beziehung zu Land Rheinland-Pfalz" })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("Quote am 31.12.2025 offen");
   await panel.getByText("Weitere Nachweise", { exact: true }).click();
   await expect(
@@ -108,6 +112,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
     .filter({ hasText: "Komplementärstellung" })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("0 EUR Haftkapital");
   await expect(panel.getByText("Kapitalquote", { exact: true })).toHaveCount(0);
   await panel.getByRole("button", { name: "Schließen" }).click();
@@ -115,6 +120,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
     .filter({ hasText: "wirtschaftlichen Zuordnung" })
     .click();
+  await panel.getByRole("button", { name: "Besonderheiten" }).click();
   await expect(panel).toContainText("Quellenkonflikt · Aussage offen");
   await panel
     .getByText("Nachweise zur Kapitalbeteiligung", { exact: true })
@@ -182,6 +188,7 @@ test("Kapitalklassen im direkten Beziehungsblatt behalten ihre Fundstellen", asy
       .getByRole("button", { name: "Beziehung zu " + target })
       .first()
       .click();
+    await panel.getByRole("button", { name: "Besonderheiten" }).click();
     for (const [text, label, href] of proofs) {
       const section = panel
         .locator("section")
