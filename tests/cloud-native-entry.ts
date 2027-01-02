@@ -2,6 +2,7 @@ import { Picture } from "../src/picture.ts";
 import { Painter } from "../src/paint.ts";
 import { ends, type Frame } from "../src/frame.ts";
 import { center, gap } from "../src/point.ts";
+import { glow } from "../src/symbols.ts";
 import type { Sprites } from "../src/sprites.tsx";
 import { sceneOf } from "../src/touch.ts";
 import { watchNet, paintedCloudMembers } from "./net-observation.ts";
@@ -48,6 +49,14 @@ function cloudSnapshot() {
     frame.institutions,
     paint.marks,
   );
+  const tileDiameter = (p: { id: string; x: number; y: number }) => {
+    const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
+    const kind = frame.institutions.get(p.id)!.kind;
+    return (
+      (paint.marks.get(at)?.find((tile) => tile.symbol && tile.kind === kind)
+        ?.diameter ?? 0) / glow
+    );
+  };
   return {
     focus: scene.focus,
     camera: frame.camera,
@@ -60,6 +69,7 @@ function cloudSnapshot() {
       x: Math.round(p.x),
       y: Math.round(p.y),
       symbol: p.symbol,
+      diameter: tileDiameter(p),
       name: p.name?.lines,
       painted: painted.has(p.id),
       exact: picture!.hit(p),

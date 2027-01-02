@@ -1,19 +1,11 @@
 import { build } from "esbuild";
-import { expect, test } from "@playwright/test";
-import { back, choose, settled, zoom } from "./controls.ts";
+import { expect, test, type Page } from "@playwright/test";
+import { back, choose, fingers, settled, zoom } from "./controls.ts";
 import { atlas } from "../src/model.ts";
 import { recordedLines } from "../src/surroundings.ts";
 import type {} from "./cloud-native-entry.ts";
 
-test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar", async ({
-  page,
-}, info) => {
-  const desktop = info.project.name === "Desktop";
-  const focus = desktop ? "SVB" : "SVWL";
-  const focusId = focus.toLowerCase();
-  const point = (x: number, y: number) =>
-    desktop ? page.mouse.click(x, y) : page.touchscreen.tap(x, y);
-  test.setTimeout(60_000);
+async function openMap(page: Page, desktop: boolean) {
   const { outputFiles } = await build({
     entryPoints: ["tests/cloud-native-entry.ts", "src/style.css"],
     outdir: "dist",
@@ -42,6 +34,59 @@ test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar
     await document.fonts.load("500 12px Plex");
     await document.fonts.load("400 11px Plex");
   });
+}
+
+test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen", async ({
+  page,
+}, info) => {
+  const desktop = info.project.name === "Desktop";
+  await openMap(page, desktop);
+  await choose(page, "VBG");
+  const id = "sparkasse-im-landkreis-schwandorf";
+  const sample = async () => {
+    const frame = await page.evaluate(() => window.cloudSnapshot());
+    return { camera: frame.camera, target: frame.points.find((p) => p.id === id)! };
+  };
+  const before = await sample();
+  expect(before.target.symbol).toBe(false);
+  expect(before.target.diameter).toBe(0);
+  const net = page.locator(".viewport");
+  const box = (await net.boundingBox())!;
+  const x = box.x + before.target.x;
+  const y = box.y + before.target.y;
+  const touch = desktop ? undefined : await fingers(page, net, y);
+  const move = async (from: number, to: number) => {
+    if (touch) await touch("touchMove", x - 60 * to, x + 60 * to);
+    else {
+      await page.mouse.move(x, y);
+      await page.mouse.wheel(0, -Math.log(to / from) / 0.002);
+    }
+    await expect.poll(async () => (await sample()).camera.k / before.camera.k).toBeGreaterThan(to - 0.01);
+    return sample();
+  };
+  if (touch) await touch("touchStart", x - 60, x + 60);
+  const halfway = await move(1, 1.14);
+  const after = await move(1.14, 1.26);
+  if (touch) await touch("touchEnd");
+  expect(halfway.target.diameter).toBeGreaterThan(0);
+  expect(after.target.diameter).toBeGreaterThan(halfway.target.diameter);
+  for (const { target } of [halfway, after]) {
+    expect(target.x).toBe(before.target.x);
+    expect(target.y).toBe(before.target.y);
+  }
+  expect(halfway.target.name).toBeUndefined();
+});
+
+test("Sternwolken öffnen in der Karte und ein gewöhnlicher Kreis bleibt lesbar", async ({
+  page,
+}, info) => {
+  const desktop = info.project.name === "Desktop";
+  const focus = desktop ? "SVB" : "SVWL";
+  const focusId = focus.toLowerCase();
+  const point = (x: number, y: number) =>
+    desktop ? page.mouse.click(x, y) : page.touchscreen.tap(x, y);
+  test.setTimeout(60_000);
+  await openMap(page, desktop);
   await choose(page, focus);
   const snapshot = () => page.evaluate(() => window.cloudSnapshot());
   const opening = await snapshot();
