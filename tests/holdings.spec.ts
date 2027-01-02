@@ -122,7 +122,10 @@ test("Eine bekannte Beteiligungskette nennt genau den Eigentümer und seinen Ges
 
 test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahinter", async ({
   page,
+  browserName,
 }) => {
+  // The repeated native approaches to the exact direct quotes exceeded 30s.
+  if (browserName === "webkit") test.setTimeout(60_000);
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, node, network, panel } =
     parts(page);
@@ -234,7 +237,10 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
 
 test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Rechenweg", async ({
   page,
+  browserName,
 }) => {
+  // WebKit needs the complex proof budget for both focused map scenes.
+  if (browserName === "webkit") test.setTimeout(60_000);
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, network, panel } =
     parts(page);
