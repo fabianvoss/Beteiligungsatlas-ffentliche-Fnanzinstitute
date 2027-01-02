@@ -641,7 +641,10 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Datenblatt folg
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
   page,
+  browserName,
 }) => {
+  // The full WebKit cloud audit, native quote opening and holder proof took 64s.
+  if (browserName === "webkit") test.setTimeout(90_000);
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, panel } = parts(page);
   await choose("Brandkasse Hannover");
