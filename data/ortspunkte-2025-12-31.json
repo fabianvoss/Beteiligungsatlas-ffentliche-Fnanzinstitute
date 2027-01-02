@@ -1,0 +1,6421 @@
+{
+  "asOf": "2025-12-31",
+  "evidence": "sitze-2025-12-31.json",
+  "places": {
+    "Aach": {
+      "ags": "08335001",
+      "longitude": 8.851043,
+      "latitude": 47.8428
+    },
+    "Aachen": {
+      "ags": "05334002",
+      "longitude": 6.0848,
+      "latitude": 50.773516
+    },
+    "Aalen": {
+      "ags": "08136088",
+      "longitude": 10.092337,
+      "latitude": 48.835057
+    },
+    "Abtsteinach": {
+      "ags": "06431001",
+      "longitude": 8.786237,
+      "latitude": 49.544051
+    },
+    "Achern": {
+      "ags": "08317001",
+      "longitude": 8.074429,
+      "latitude": 48.628851
+    },
+    "Adelsheim": {
+      "ags": "08225001",
+      "longitude": 9.391601,
+      "latitude": 49.401957
+    },
+    "Aglasterhausen": {
+      "ags": "08225002",
+      "longitude": 8.989348,
+      "latitude": 49.35493
+    },
+    "Ahaus": {
+      "ags": "05554004",
+      "longitude": 7.005037,
+      "latitude": 52.076104
+    },
+    "Ahlen": {
+      "ags": "05570004",
+      "longitude": 7.889882,
+      "latitude": 51.762985
+    },
+    "Ahorn (Main-Tauber-Kreis)": {
+      "ags": "08128138",
+      "longitude": 9.540368,
+      "latitude": 49.501528
+    },
+    "Aichach": {
+      "ags": "09771113",
+      "longitude": 11.129767,
+      "latitude": 48.459481
+    },
+    "Aitern": {
+      "ags": "08336004",
+      "longitude": 7.894621,
+      "latitude": 47.803346
+    },
+    "Albbruck": {
+      "ags": "08337002",
+      "longitude": 8.130079,
+      "latitude": 47.591149
+    },
+    "Allendorf (Eder)": {
+      "ags": "06635001",
+      "longitude": 8.670062,
+      "latitude": 51.026336
+    },
+    "Allendorf (Lumda)": {
+      "ags": "06531001",
+      "longitude": 8.822783,
+      "latitude": 50.677705
+    },
+    "Allensbach": {
+      "ags": "08335002",
+      "longitude": 9.070194,
+      "latitude": 47.715742
+    },
+    "Altena": {
+      "ags": "05962004",
+      "longitude": 7.67459,
+      "latitude": 51.298662
+    },
+    "Altenberge": {
+      "ags": "05566004",
+      "longitude": 7.465557,
+      "latitude": 52.045876
+    },
+    "Altenburg": {
+      "ags": "16077001",
+      "longitude": 12.438124,
+      "latitude": 50.987493
+    },
+    "Altlußheim": {
+      "ags": "08226003",
+      "longitude": 8.498339,
+      "latitude": 49.301347
+    },
+    "Altomünster": {
+      "ags": "09174111",
+      "longitude": 11.256047,
+      "latitude": 48.387627
+    },
+    "Alzey": {
+      "ags": "07331003",
+      "longitude": 8.112469,
+      "latitude": 49.745225
+    },
+    "Ammerndorf": {
+      "ags": "09573111",
+      "longitude": 10.853041,
+      "latitude": 49.421097
+    },
+    "Angelbachtal": {
+      "ags": "08226102",
+      "longitude": 8.773413,
+      "latitude": 49.233855
+    },
+    "Annaberg-Buchholz": {
+      "ags": "14521020",
+      "longitude": 13.003162,
+      "latitude": 50.580572
+    },
+    "Anröchte": {
+      "ags": "05974004",
+      "longitude": 8.327462,
+      "latitude": 51.561271
+    },
+    "Apolda": {
+      "ags": "16071001",
+      "longitude": 11.517678,
+      "latitude": 51.025292
+    },
+    "Appenweier": {
+      "ags": "08317005",
+      "longitude": 7.978133,
+      "latitude": 48.537224
+    },
+    "Arnsberg": {
+      "ags": "05958004",
+      "longitude": 8.064801,
+      "latitude": 51.395795
+    },
+    "Arnstadt": {
+      "ags": "16070004",
+      "longitude": 10.946529,
+      "latitude": 50.8333
+    },
+    "Arzberg": {
+      "ags": "09479112",
+      "longitude": 12.185347,
+      "latitude": 50.057171
+    },
+    "Assamstadt": {
+      "ags": "08128006",
+      "longitude": 9.686743,
+      "latitude": 49.427324
+    },
+    "Attendorn": {
+      "ags": "05966004",
+      "longitude": 7.905217,
+      "latitude": 51.125217
+    },
+    "Au (Breisgau-Hochschwarzwald)": {
+      "ags": "08315003",
+      "longitude": 7.828914,
+      "latitude": 47.955421
+    },
+    "Au am Rhein": {
+      "ags": "08216002",
+      "longitude": 8.236454,
+      "latitude": 48.951487
+    },
+    "Auerbach i.d.OPf.": {
+      "ags": "09371113",
+      "longitude": 11.6291,
+      "latitude": 49.691728
+    },
+    "Auggen": {
+      "ags": "08315004",
+      "longitude": 7.596879,
+      "latitude": 47.787301
+    },
+    "Aurich": {
+      "ags": "03452001",
+      "longitude": 7.482377,
+      "latitude": 53.469895
+    },
+    "Aßlar": {
+      "ags": "06532001",
+      "longitude": 8.464722,
+      "latitude": 50.5893
+    },
+    "Babenhausen": {
+      "ags": "06432002",
+      "longitude": 8.95236,
+      "latitude": 49.962864
+    },
+    "Bad Bellingen": {
+      "ags": "08336006",
+      "longitude": 7.556809,
+      "latitude": 47.731696
+    },
+    "Bad Belzig": {
+      "ags": "12069020",
+      "longitude": 12.586743,
+      "latitude": 52.140642
+    },
+    "Bad Berleburg": {
+      "ags": "05970004",
+      "longitude": 8.392854,
+      "latitude": 51.049858
+    },
+    "Bad Dürkheim": {
+      "ags": "07332002",
+      "longitude": 8.169191,
+      "latitude": 49.460397
+    },
+    "Bad Dürrheim": {
+      "ags": "08326003",
+      "longitude": 8.530554,
+      "latitude": 48.022026
+    },
+    "Bad Ems": {
+      "ags": "07141006",
+      "longitude": 7.712321,
+      "latitude": 50.33497
+    },
+    "Bad Fallingbostel": {
+      "ags": "03358008",
+      "longitude": 9.693984,
+      "latitude": 52.865924
+    },
+    "Bad Hersfeld": {
+      "ags": "06632002",
+      "longitude": 9.706008,
+      "latitude": 50.867805
+    },
+    "Bad Homburg v. d. Höhe": {
+      "ags": "06434001",
+      "longitude": 8.61299,
+      "latitude": 50.228406
+    },
+    "Bad Homburg v.d.H.": {
+      "ags": "06434001",
+      "longitude": 8.61299,
+      "latitude": 50.228406
+    },
+    "Bad Kreuznach": {
+      "ags": "07133006",
+      "longitude": 7.861839,
+      "latitude": 49.844515
+    },
+    "Bad Krozingen": {
+      "ags": "08315006",
+      "longitude": 7.699949,
+      "latitude": 47.916377
+    },
+    "Bad Laasphe": {
+      "ags": "05970028",
+      "longitude": 8.41223,
+      "latitude": 50.927285
+    },
+    "Bad Lauterberg im Harz": {
+      "ags": "03159003",
+      "longitude": 10.46544,
+      "latitude": 51.626737
+    },
+    "Bad Marienberg": {
+      "ags": "07143206",
+      "longitude": 7.950685,
+      "latitude": 50.651469
+    },
+    "Bad Neuenahr-Ahrweiler": {
+      "ags": "07131007",
+      "longitude": 7.120457,
+      "latitude": 50.545218
+    },
+    "Bad Oeynhausen": {
+      "ags": "05770004",
+      "longitude": 8.805514,
+      "latitude": 52.205258
+    },
+    "Bad Oldesloe": {
+      "ags": "01062004",
+      "longitude": 10.373196,
+      "latitude": 53.810046
+    },
+    "Bad Peterstal-Griesbach": {
+      "ags": "08317008",
+      "longitude": 8.205832,
+      "latitude": 48.428963
+    },
+    "Bad Pyrmont": {
+      "ags": "03252003",
+      "longitude": 9.263703,
+      "latitude": 51.985333
+    },
+    "Bad Rappenau": {
+      "ags": "08125006",
+      "longitude": 9.103117,
+      "latitude": 49.240303
+    },
+    "Bad Reichenhall": {
+      "ags": "09172114",
+      "longitude": 12.876699,
+      "latitude": 47.725886
+    },
+    "Bad Rippoldsau-Schapbach": {
+      "ags": "08237075",
+      "longitude": 8.291422,
+      "latitude": 48.378284
+    },
+    "Bad Rodach": {
+      "ags": "09473158",
+      "longitude": 10.778713,
+      "latitude": 50.341213
+    },
+    "Bad Sachsa": {
+      "ags": "03159004",
+      "longitude": 10.552027,
+      "latitude": 51.594452
+    },
+    "Bad Salzuflen": {
+      "ags": "05766008",
+      "longitude": 8.741876,
+      "latitude": 52.084998
+    },
+    "Bad Salzungen": {
+      "ags": "16063003",
+      "longitude": 10.232333,
+      "latitude": 50.810471
+    },
+    "Bad Sassendorf": {
+      "ags": "05974008",
+      "longitude": 8.164329,
+      "latitude": 51.585642
+    },
+    "Bad Schwalbach": {
+      "ags": "06439002",
+      "longitude": 8.069825,
+      "latitude": 50.140276
+    },
+    "Bad Schönborn": {
+      "ags": "08215100",
+      "longitude": 8.652877,
+      "latitude": 49.219375
+    },
+    "Bad Segeberg": {
+      "ags": "01060005",
+      "longitude": 10.304193,
+      "latitude": 53.937059
+    },
+    "Bad Staffelstein": {
+      "ags": "09478165",
+      "longitude": 10.999853,
+      "latitude": 50.10147
+    },
+    "Bad Säckingen": {
+      "ags": "08337096",
+      "longitude": 7.948758,
+      "latitude": 47.552535
+    },
+    "Bad Tölz": {
+      "ags": "09173112",
+      "longitude": 11.563912,
+      "latitude": 47.759148
+    },
+    "Bad Weißenstadt": {
+      "ags": "09479166",
+      "longitude": 11.885088,
+      "latitude": 50.101234
+    },
+    "Bad Windsheim": {
+      "ags": "09575112",
+      "longitude": 10.4192,
+      "latitude": 49.502758
+    },
+    "Baden-Baden": {
+      "ags": "08211000",
+      "longitude": 8.239951,
+      "latitude": 48.761794
+    },
+    "Badenweiler": {
+      "ags": "08315007",
+      "longitude": 7.672322,
+      "latitude": 47.801935
+    },
+    "Bahlingen am Kaiserstuhl": {
+      "ags": "08316002",
+      "longitude": 7.738996,
+      "latitude": 48.1229
+    },
+    "Balingen": {
+      "ags": "08417002",
+      "longitude": 8.851588,
+      "latitude": 48.274036
+    },
+    "Ballrechten-Dottingen": {
+      "ags": "08315008",
+      "longitude": 7.691108,
+      "latitude": 47.85776
+    },
+    "Balve": {
+      "ags": "05962008",
+      "longitude": 7.864187,
+      "latitude": 51.330545
+    },
+    "Bamberg": {
+      "ags": "09461000",
+      "longitude": 10.886786,
+      "latitude": 49.893387
+    },
+    "Bammental": {
+      "ags": "08226006",
+      "longitude": 8.77808,
+      "latitude": 49.357303
+    },
+    "Barntrup": {
+      "ags": "05766012",
+      "longitude": 9.116339,
+      "latitude": 51.990496
+    },
+    "Barsinghausen": {
+      "ags": "03241002",
+      "longitude": 9.465004,
+      "latitude": 52.301868
+    },
+    "Battenberg (Eder)": {
+      "ags": "06635004",
+      "longitude": 8.647673,
+      "latitude": 51.013769
+    },
+    "Bautzen": {
+      "ags": "14625020",
+      "longitude": 14.427688,
+      "latitude": 51.180868
+    },
+    "Bayreuth": {
+      "ags": "09462000",
+      "longitude": 11.575301,
+      "latitude": 49.943752
+    },
+    "Beckum": {
+      "ags": "05570008",
+      "longitude": 8.042672,
+      "latitude": 51.75574
+    },
+    "Beelen": {
+      "ags": "05570012",
+      "longitude": 8.118191,
+      "latitude": 51.930124
+    },
+    "Beeskow": {
+      "ags": "12067036",
+      "longitude": 14.24693,
+      "latitude": 52.172338
+    },
+    "Benediktbeuern": {
+      "ags": "09173113",
+      "longitude": 11.411896,
+      "latitude": 47.707913
+    },
+    "Bensheim": {
+      "ags": "06431002",
+      "longitude": 8.622171,
+      "latitude": 49.680002
+    },
+    "Berghaupten": {
+      "ags": "08317009",
+      "longitude": 7.987138,
+      "latitude": 48.407309
+    },
+    "Bergheim": {
+      "ags": "05362008",
+      "longitude": 6.640252,
+      "latitude": 50.955113
+    },
+    "Bergisch Gladbach": {
+      "ags": "05378004",
+      "longitude": 7.130608,
+      "latitude": 50.992244
+    },
+    "Bergkamen": {
+      "ags": "05978004",
+      "longitude": 7.643344,
+      "latitude": 51.615888
+    },
+    "Bergneustadt": {
+      "ags": "05374004",
+      "longitude": 7.648337,
+      "latitude": 51.021118
+    },
+    "Berlin": {
+      "ags": "11000000",
+      "longitude": 13.405538,
+      "latitude": 52.51767
+    },
+    "Bermatingen": {
+      "ags": "08435005",
+      "longitude": 9.348092,
+      "latitude": 47.731114
+    },
+    "Bernau im Schwarzwald": {
+      "ags": "08337013",
+      "longitude": 8.036108,
+      "latitude": 47.80166
+    },
+    "Bernburg (Saale)": {
+      "ags": "15089030",
+      "longitude": 11.737192,
+      "latitude": 51.794389
+    },
+    "Bernkastel-Kues": {
+      "ags": "07231008",
+      "longitude": 7.075291,
+      "latitude": 49.915468
+    },
+    "Bersenbrück": {
+      "ags": "03459010",
+      "longitude": 7.947724,
+      "latitude": 52.555167
+    },
+    "Bestwig": {
+      "ags": "05958008",
+      "longitude": 8.398158,
+      "latitude": 51.36108
+    },
+    "Biberach (Ortenaukreis)": {
+      "ags": "08317011",
+      "longitude": 8.028167,
+      "latitude": 48.338696
+    },
+    "Biberach an der Riß": {
+      "ags": "08426021",
+      "longitude": 9.79203,
+      "latitude": 48.097465
+    },
+    "Biblis": {
+      "ags": "06431003",
+      "longitude": 8.450353,
+      "latitude": 49.683253
+    },
+    "Biebertal": {
+      "ags": "06531002",
+      "longitude": 8.597507,
+      "latitude": 50.619052
+    },
+    "Biederbach": {
+      "ags": "08316003",
+      "longitude": 8.034739,
+      "latitude": 48.193856
+    },
+    "Bielefeld": {
+      "ags": "05711000",
+      "longitude": 8.534049,
+      "latitude": 52.021995
+    },
+    "Bietigheim (Landkreis Rastatt)": {
+      "ags": "08216005",
+      "longitude": 8.246052,
+      "latitude": 48.91379
+    },
+    "Billerbeck": {
+      "ags": "05558008",
+      "longitude": 7.290998,
+      "latitude": 51.977524
+    },
+    "Billigheim": {
+      "ags": "08225009",
+      "longitude": 9.254676,
+      "latitude": 49.347877
+    },
+    "Binau": {
+      "ags": "08225010",
+      "longitude": 9.059764,
+      "latitude": 49.367567
+    },
+    "Binzen": {
+      "ags": "08336008",
+      "longitude": 7.627773,
+      "latitude": 47.631528
+    },
+    "Birkenau": {
+      "ags": "06431004",
+      "longitude": 8.705575,
+      "latitude": 49.562425
+    },
+    "Birkenfeld": {
+      "ags": "07134010",
+      "longitude": 7.168182,
+      "latitude": 49.650147
+    },
+    "Bischoffen": {
+      "ags": "06532002",
+      "longitude": 8.448298,
+      "latitude": 50.705583
+    },
+    "Bischweier": {
+      "ags": "08216006",
+      "longitude": 8.28315,
+      "latitude": 48.838747
+    },
+    "Bitburg": {
+      "ags": "07232018",
+      "longitude": 6.524756,
+      "latitude": 49.975769
+    },
+    "Bitterfeld-Wolfen": {
+      "ags": "15082015",
+      "longitude": 12.325417,
+      "latitude": 51.625079
+    },
+    "Blomberg": {
+      "ags": "05766016",
+      "longitude": 9.091039,
+      "latitude": 51.943469
+    },
+    "Blumberg": {
+      "ags": "08326005",
+      "longitude": 8.534256,
+      "latitude": 47.839705
+    },
+    "Bocholt": {
+      "ags": "05554008",
+      "longitude": 6.61564,
+      "latitude": 51.837931
+    },
+    "Bochum": {
+      "ags": "05911000",
+      "longitude": 7.217177,
+      "latitude": 51.482699
+    },
+    "Bodenwerder": {
+      "ags": "03255003",
+      "longitude": 9.515591,
+      "latitude": 51.977346
+    },
+    "Bodenwöhr": {
+      "ags": "09376116",
+      "longitude": 12.304076,
+      "latitude": 49.270013
+    },
+    "Bodman-Ludwigshafen": {
+      "ags": "08335098",
+      "longitude": 9.05777,
+      "latitude": 47.821518
+    },
+    "Bogen": {
+      "ags": "09278118",
+      "longitude": 12.689145,
+      "latitude": 48.909881
+    },
+    "Bollschweil": {
+      "ags": "08315014",
+      "longitude": 7.77976,
+      "latitude": 47.91996
+    },
+    "Bonn": {
+      "ags": "05314000",
+      "longitude": 7.099187,
+      "latitude": 50.734245
+    },
+    "Bonndorf im Schwarzwald": {
+      "ags": "08337022",
+      "longitude": 8.343011,
+      "latitude": 47.819632
+    },
+    "Bordesholm": {
+      "ags": "01058022",
+      "longitude": 10.026065,
+      "latitude": 54.175613
+    },
+    "Borken": {
+      "ags": "05554012",
+      "longitude": 6.858415,
+      "latitude": 51.843222
+    },
+    "Borken (Hessen)": {
+      "ags": "06634001",
+      "longitude": 9.287087,
+      "latitude": 51.046041
+    },
+    "Borna": {
+      "ags": "14729050",
+      "longitude": 12.49747,
+      "latitude": 51.123285
+    },
+    "Bothel": {
+      "ags": "03357006",
+      "longitude": 9.503907,
+      "latitude": 53.07374
+    },
+    "Bottrop": {
+      "ags": "05512000",
+      "longitude": 6.927126,
+      "latitude": 51.521059
+    },
+    "Boxberg": {
+      "ags": "08128014",
+      "longitude": 9.641258,
+      "latitude": 49.481118
+    },
+    "Brake/Unterweser": {
+      "ags": "03461002",
+      "longitude": 8.478138,
+      "latitude": 53.326342
+    },
+    "Brakel": {
+      "ags": "05762016",
+      "longitude": 9.184377,
+      "latitude": 51.716841
+    },
+    "Brandenburg an der Havel": {
+      "ags": "12051000",
+      "longitude": 12.563364,
+      "latitude": 52.408651
+    },
+    "Braunfels": {
+      "ags": "06532003",
+      "longitude": 8.38959,
+      "latitude": 50.514702
+    },
+    "Braunschweig": {
+      "ags": "03101000",
+      "longitude": 10.520525,
+      "latitude": 52.26249
+    },
+    "Breckerfeld": {
+      "ags": "05954004",
+      "longitude": 7.46522,
+      "latitude": 51.261435
+    },
+    "Breisach am Rhein": {
+      "ags": "08315015",
+      "longitude": 7.583227,
+      "latitude": 48.031142
+    },
+    "Breitnau": {
+      "ags": "08315016",
+      "longitude": 8.075349,
+      "latitude": 47.940646
+    },
+    "Breitscheid": {
+      "ags": "06532004",
+      "longitude": 8.188855,
+      "latitude": 50.684661
+    },
+    "Bremen": {
+      "ags": "04011000",
+      "longitude": 8.809338,
+      "latitude": 53.075606
+    },
+    "Bremerhaven": {
+      "ags": "04012000",
+      "longitude": 8.578068,
+      "latitude": 53.543032
+    },
+    "Bretten": {
+      "ags": "08215007",
+      "longitude": 8.707641,
+      "latitude": 49.036665
+    },
+    "Brigachtal": {
+      "ags": "08326075",
+      "longitude": 8.470163,
+      "latitude": 48.016006
+    },
+    "Brilon": {
+      "ags": "05958012",
+      "longitude": 8.568121,
+      "latitude": 51.395499
+    },
+    "Brockel": {
+      "ags": "03357009",
+      "longitude": 9.520542,
+      "latitude": 53.095016
+    },
+    "Bruchsal": {
+      "ags": "08215009",
+      "longitude": 8.5977,
+      "latitude": 49.125785
+    },
+    "Bruck i.d.OPf.": {
+      "ags": "09376117",
+      "longitude": 12.308227,
+      "latitude": 49.250185
+    },
+    "Bräunlingen": {
+      "ags": "08326006",
+      "longitude": 8.448829,
+      "latitude": 47.930249
+    },
+    "Brühl": {
+      "ags": "08226009",
+      "longitude": 8.534338,
+      "latitude": 49.395199
+    },
+    "Buchen (Odenwald)": {
+      "ags": "08225014",
+      "longitude": 9.323179,
+      "latitude": 49.521795
+    },
+    "Buchenbach": {
+      "ags": "08315020",
+      "longitude": 8.009933,
+      "latitude": 47.960986
+    },
+    "Buggingen": {
+      "ags": "08315022",
+      "longitude": 7.637582,
+      "latitude": 47.847351
+    },
+    "Burbach": {
+      "ags": "05970008",
+      "longitude": 8.080321,
+      "latitude": 50.745639
+    },
+    "Burg": {
+      "ags": "15086015",
+      "longitude": 11.854736,
+      "latitude": 52.269775
+    },
+    "Burgbernheim": {
+      "ags": "09575115",
+      "longitude": 10.324447,
+      "latitude": 49.450379
+    },
+    "Burgdorf": {
+      "ags": "03241003",
+      "longitude": 10.008766,
+      "latitude": 52.446741
+    },
+    "Burgkunstadt": {
+      "ags": "09478116",
+      "longitude": 11.249566,
+      "latitude": 50.142232
+    },
+    "Buseck": {
+      "ags": "06531003",
+      "longitude": 8.788294,
+      "latitude": 50.608968
+    },
+    "Buxtehude": {
+      "ags": "03359010",
+      "longitude": 9.698611,
+      "latitude": 53.475851
+    },
+    "Böblingen": {
+      "ags": "08115003",
+      "longitude": 9.009663,
+      "latitude": 48.685296
+    },
+    "Böllen": {
+      "ags": "08336010",
+      "longitude": 7.839713,
+      "latitude": 47.801742
+    },
+    "Bönen": {
+      "ags": "05978008",
+      "longitude": 7.756717,
+      "latitude": 51.598348
+    },
+    "Bötzingen": {
+      "ags": "08315013",
+      "longitude": 7.720789,
+      "latitude": 48.069628
+    },
+    "Bückeburg": {
+      "ags": "03257009",
+      "longitude": 9.050444,
+      "latitude": 52.260372
+    },
+    "Büdelsdorf": {
+      "ags": "01058034",
+      "longitude": 9.677817,
+      "latitude": 54.315687
+    },
+    "Bühl": {
+      "ags": "08216007",
+      "longitude": 8.136444,
+      "latitude": 48.696265
+    },
+    "Bühlertal": {
+      "ags": "08216008",
+      "longitude": 8.191679,
+      "latitude": 48.682789
+    },
+    "Bünde": {
+      "ags": "05758004",
+      "longitude": 8.58371,
+      "latitude": 52.197547
+    },
+    "Bürstadt": {
+      "ags": "06431005",
+      "longitude": 8.45334,
+      "latitude": 49.640458
+    },
+    "Büsingen am Hochrhein": {
+      "ags": "08335015",
+      "longitude": 8.690368,
+      "latitude": 47.697114
+    },
+    "Cadolzburg": {
+      "ags": "09573114",
+      "longitude": 10.853014,
+      "latitude": 49.457442
+    },
+    "Castrop-Rauxel": {
+      "ags": "05562004",
+      "longitude": 7.310311,
+      "latitude": 51.548997
+    },
+    "Celle": {
+      "ags": "03351006",
+      "longitude": 10.08067,
+      "latitude": 52.626307
+    },
+    "Cham": {
+      "ags": "09372116",
+      "longitude": 12.667061,
+      "latitude": 49.219124
+    },
+    "Chemnitz": {
+      "ags": "14511000",
+      "longitude": 12.921602,
+      "latitude": 50.833593
+    },
+    "Cloppenburg": {
+      "ags": "03453004",
+      "longitude": 8.042518,
+      "latitude": 52.848368
+    },
+    "Coburg": {
+      "ags": "09463000",
+      "longitude": 10.964232,
+      "latitude": 50.258421
+    },
+    "Cochem": {
+      "ags": "07135020",
+      "longitude": 7.16384,
+      "latitude": 50.144672
+    },
+    "Coesfeld": {
+      "ags": "05558012",
+      "longitude": 7.166744,
+      "latitude": 51.944948
+    },
+    "Cottbus": {
+      "ags": "12052000",
+      "longitude": 14.335117,
+      "latitude": 51.759345
+    },
+    "Cottbus/Chóśebuz": {
+      "ags": "12052000",
+      "longitude": 14.335117,
+      "latitude": 51.759345
+    },
+    "Crailsheim": {
+      "ags": "08127014",
+      "longitude": 10.071139,
+      "latitude": 49.135752
+    },
+    "Cuxhaven": {
+      "ags": "03352011",
+      "longitude": 8.69747,
+      "latitude": 53.864463
+    },
+    "Dachau": {
+      "ags": "09174115",
+      "longitude": 11.437493,
+      "latitude": 48.263327
+    },
+    "Dachsberg (Südschwarzwald)": {
+      "ags": "08337027",
+      "longitude": 8.100949,
+      "latitude": 47.729949
+    },
+    "Daisendorf": {
+      "ags": "08435010",
+      "longitude": 9.265766,
+      "latitude": 47.711716
+    },
+    "Darmstadt": {
+      "ags": "06411000",
+      "longitude": 8.653838,
+      "latitude": 49.872238
+    },
+    "Datteln": {
+      "ags": "05562008",
+      "longitude": 7.342615,
+      "latitude": 51.653082
+    },
+    "Dauchingen": {
+      "ags": "08326010",
+      "longitude": 8.552862,
+      "latitude": 48.090373
+    },
+    "Daun": {
+      "ags": "07233501",
+      "longitude": 6.830555,
+      "latitude": 50.196727
+    },
+    "Deggendorf": {
+      "ags": "09271119",
+      "longitude": 12.960122,
+      "latitude": 48.842204
+    },
+    "Deggenhausertal": {
+      "ags": "08435067",
+      "longitude": 9.390459,
+      "latitude": 47.78158
+    },
+    "Delbrück": {
+      "ags": "05774020",
+      "longitude": 8.562506,
+      "latitude": 51.76505
+    },
+    "Delmenhorst": {
+      "ags": "03401000",
+      "longitude": 8.630108,
+      "latitude": 53.049883
+    },
+    "Denzlingen": {
+      "ags": "08316009",
+      "longitude": 7.883854,
+      "latitude": 48.066785
+    },
+    "Dessau-Roßlau": {
+      "ags": "15001000",
+      "longitude": 12.245715,
+      "latitude": 51.834703
+    },
+    "Detmold": {
+      "ags": "05766020",
+      "longitude": 8.878641,
+      "latitude": 51.935357
+    },
+    "Dettenheim": {
+      "ags": "08215111",
+      "longitude": 8.415615,
+      "latitude": 49.161291
+    },
+    "Dettighofen": {
+      "ags": "08337030",
+      "longitude": 8.483506,
+      "latitude": 47.623497
+    },
+    "Dieburg": {
+      "ags": "06432004",
+      "longitude": 8.840041,
+      "latitude": 49.899272
+    },
+    "Dielheim": {
+      "ags": "08226010",
+      "longitude": 8.734802,
+      "latitude": 49.282607
+    },
+    "Diepenau": {
+      "ags": "03256004",
+      "longitude": 8.732764,
+      "latitude": 52.421591
+    },
+    "Diepholz": {
+      "ags": "03251012",
+      "longitude": 8.370605,
+      "latitude": 52.606393
+    },
+    "Dietzenbach": {
+      "ags": "06438001",
+      "longitude": 8.781779,
+      "latitude": 50.008939
+    },
+    "Dietzhölztal": {
+      "ags": "06532005",
+      "longitude": 8.315583,
+      "latitude": 50.832704
+    },
+    "Dießen am Ammersee": {
+      "ags": "09181114",
+      "longitude": 11.095037,
+      "latitude": 47.949176
+    },
+    "Dillenburg": {
+      "ags": "06532006",
+      "longitude": 8.287324,
+      "latitude": 50.739424
+    },
+    "Dillingen a.d.Donau": {
+      "ags": "09773125",
+      "longitude": 10.496633,
+      "latitude": 48.577159
+    },
+    "Dinkelsbühl": {
+      "ags": "09571136",
+      "longitude": 10.320207,
+      "latitude": 49.068879
+    },
+    "Dinslaken": {
+      "ags": "05170008",
+      "longitude": 6.734967,
+      "latitude": 51.562266
+    },
+    "Dogern": {
+      "ags": "08337032",
+      "longitude": 8.172428,
+      "latitude": 47.60884
+    },
+    "Donaueschingen": {
+      "ags": "08326012",
+      "longitude": 8.497777,
+      "latitude": 47.951414
+    },
+    "Dorfen": {
+      "ags": "09177115",
+      "longitude": 12.154454,
+      "latitude": 48.271966
+    },
+    "Dorsten": {
+      "ags": "05562012",
+      "longitude": 6.964689,
+      "latitude": 51.660837
+    },
+    "Dortmund": {
+      "ags": "05913000",
+      "longitude": 7.464165,
+      "latitude": 51.514171
+    },
+    "Dreieich": {
+      "ags": "06438002",
+      "longitude": 8.69546,
+      "latitude": 50.017689
+    },
+    "Drensteinfurt": {
+      "ags": "05570016",
+      "longitude": 7.741663,
+      "latitude": 51.797048
+    },
+    "Dresden": {
+      "ags": "14612000",
+      "longitude": 13.736883,
+      "latitude": 51.051697
+    },
+    "Driedorf": {
+      "ags": "06532007",
+      "longitude": 8.185288,
+      "latitude": 50.63466
+    },
+    "Drolshagen": {
+      "ags": "05966008",
+      "longitude": 7.775835,
+      "latitude": 51.024727
+    },
+    "Duderstadt": {
+      "ags": "03159010",
+      "longitude": 10.260897,
+      "latitude": 51.511503
+    },
+    "Duisburg": {
+      "ags": "05112000",
+      "longitude": 6.765477,
+      "latitude": 51.433259
+    },
+    "Durbach": {
+      "ags": "08317021",
+      "longitude": 8.015098,
+      "latitude": 48.494785
+    },
+    "Durmersheim": {
+      "ags": "08216009",
+      "longitude": 8.268461,
+      "latitude": 48.931418
+    },
+    "Döbeln": {
+      "ags": "14522080",
+      "longitude": 13.121007,
+      "latitude": 51.121669
+    },
+    "Dülmen": {
+      "ags": "05558016",
+      "longitude": 7.277621,
+      "latitude": 51.830966
+    },
+    "Düren": {
+      "ags": "05358008",
+      "longitude": 6.482964,
+      "latitude": 50.801678
+    },
+    "Düsseldorf": {
+      "ags": "05111000",
+      "longitude": 6.780068,
+      "latitude": 51.22422
+    },
+    "Eberbach": {
+      "ags": "08226013",
+      "longitude": 8.989557,
+      "latitude": 49.461538
+    },
+    "Eberswalde": {
+      "ags": "12060052",
+      "longitude": 13.820369,
+      "latitude": 52.834577
+    },
+    "Ebringen": {
+      "ags": "08315028",
+      "longitude": 7.77867,
+      "latitude": 47.957718
+    },
+    "Edenkoben": {
+      "ags": "07337020",
+      "longitude": 8.127001,
+      "latitude": 49.282672
+    },
+    "Edingen-Neckarhausen": {
+      "ags": "08226105",
+      "longitude": 8.611007,
+      "latitude": 49.448784
+    },
+    "Efringen-Kirchen": {
+      "ags": "08336014",
+      "longitude": 7.565548,
+      "latitude": 47.649597
+    },
+    "Egelsbach": {
+      "ags": "06438003",
+      "longitude": 8.666586,
+      "latitude": 49.969305
+    },
+    "Eggenfelden": {
+      "ags": "09277116",
+      "longitude": 12.76246,
+      "latitude": 48.403576
+    },
+    "Eggenstein-Leopoldshafen": {
+      "ags": "08215102",
+      "longitude": 8.392996,
+      "latitude": 49.08108
+    },
+    "Eggingen": {
+      "ags": "08337124",
+      "longitude": 8.387665,
+      "latitude": 47.700751
+    },
+    "Ehrenkirchen": {
+      "ags": "08315131",
+      "longitude": 7.739988,
+      "latitude": 47.921491
+    },
+    "Ehringshausen": {
+      "ags": "06532008",
+      "longitude": 8.381612,
+      "latitude": 50.596447
+    },
+    "Eichstetten am Kaiserstuhl": {
+      "ags": "08315030",
+      "longitude": 7.745233,
+      "latitude": 48.094289
+    },
+    "Eigeltingen": {
+      "ags": "08335021",
+      "longitude": 8.897744,
+      "latitude": 47.8592
+    },
+    "Eimeldingen": {
+      "ags": "08336019",
+      "longitude": 7.595534,
+      "latitude": 47.630772
+    },
+    "Einbeck": {
+      "ags": "03155013",
+      "longitude": 9.86606,
+      "latitude": 51.816626
+    },
+    "Einhausen": {
+      "ags": "06431006",
+      "longitude": 8.545053,
+      "latitude": 49.672282
+    },
+    "Eisenach": {
+      "ags": "16063105",
+      "longitude": 10.322388,
+      "latitude": 50.977287
+    },
+    "Eisenbach (Hochschwarzwald)": {
+      "ags": "08315031",
+      "longitude": 8.270993,
+      "latitude": 47.962172
+    },
+    "Eisenberg": {
+      "ags": "16074018",
+      "longitude": 11.901252,
+      "latitude": 50.967401
+    },
+    "Elchesheim-Illingen": {
+      "ags": "08216012",
+      "longitude": 8.208194,
+      "latitude": 48.933733
+    },
+    "Ellingen": {
+      "ags": "09577125",
+      "longitude": 10.967915,
+      "latitude": 49.060787
+    },
+    "Elmshorn": {
+      "ags": "01056015",
+      "longitude": 9.655259,
+      "latitude": 53.754958
+    },
+    "Elsdorf": {
+      "ags": "03357013",
+      "longitude": 9.35309,
+      "latitude": 53.242622
+    },
+    "Elzach": {
+      "ags": "08316010",
+      "longitude": 8.069355,
+      "latitude": 48.172277
+    },
+    "Elztal": {
+      "ags": "08225117",
+      "longitude": 9.191576,
+      "latitude": 49.384876
+    },
+    "Emden": {
+      "ags": "03402000",
+      "longitude": 7.205946,
+      "latitude": 53.370558
+    },
+    "Emmendingen": {
+      "ags": "08316011",
+      "longitude": 7.847625,
+      "latitude": 48.122053
+    },
+    "Emmerich am Rhein": {
+      "ags": "05154008",
+      "longitude": 6.242771,
+      "latitude": 51.831485
+    },
+    "Emmingen-Liptingen": {
+      "ags": "08327057",
+      "longitude": 8.85409,
+      "latitude": 47.932278
+    },
+    "Emsdetten": {
+      "ags": "05566008",
+      "longitude": 7.527511,
+      "latitude": 52.172195
+    },
+    "Emskirchen": {
+      "ags": "09575121",
+      "longitude": 10.717297,
+      "latitude": 49.551754
+    },
+    "Endingen am Kaiserstuhl": {
+      "ags": "08316012",
+      "longitude": 7.701325,
+      "latitude": 48.142314
+    },
+    "Engen": {
+      "ags": "08335022",
+      "longitude": 8.772115,
+      "latitude": 47.854017
+    },
+    "Ennepetal": {
+      "ags": "05954008",
+      "longitude": 7.367678,
+      "latitude": 51.297193
+    },
+    "Ennigerloh": {
+      "ags": "05570020",
+      "longitude": 8.024092,
+      "latitude": 51.835127
+    },
+    "Ense": {
+      "ags": "05974012",
+      "longitude": 7.959552,
+      "latitude": 51.503923
+    },
+    "Epfenbach": {
+      "ags": "08226017",
+      "longitude": 8.910056,
+      "latitude": 49.336931
+    },
+    "Eppelheim": {
+      "ags": "08226018",
+      "longitude": 8.631011,
+      "latitude": 49.401236
+    },
+    "Eppertshausen": {
+      "ags": "06432005",
+      "longitude": 8.848665,
+      "latitude": 49.944519
+    },
+    "Eppingen": {
+      "ags": "08125026",
+      "longitude": 8.909012,
+      "latitude": 49.137701
+    },
+    "Erbach": {
+      "ags": "06437006",
+      "longitude": 8.99268,
+      "latitude": 49.657653
+    },
+    "Erbendorf": {
+      "ags": "09377116",
+      "longitude": 12.048098,
+      "latitude": 49.838063
+    },
+    "Erfurt": {
+      "ags": "16051000",
+      "longitude": 11.027236,
+      "latitude": 50.977122
+    },
+    "Erkelenz": {
+      "ags": "05370004",
+      "longitude": 6.314104,
+      "latitude": 51.078671
+    },
+    "Erlangen": {
+      "ags": "09562000",
+      "longitude": 11.003274,
+      "latitude": 49.59508
+    },
+    "Erndtebrück": {
+      "ags": "05970012",
+      "longitude": 8.256223,
+      "latitude": 50.988732
+    },
+    "Erwitte": {
+      "ags": "05974016",
+      "longitude": 8.336195,
+      "latitude": 51.611473
+    },
+    "Eschbach": {
+      "ags": "08315033",
+      "longitude": 7.652386,
+      "latitude": 47.891226
+    },
+    "Eschelbronn": {
+      "ags": "08226020",
+      "longitude": 8.868014,
+      "latitude": 49.32007
+    },
+    "Eschenbach i.d.OPf.": {
+      "ags": "09374117",
+      "longitude": 11.834496,
+      "latitude": 49.753093
+    },
+    "Eschenburg": {
+      "ags": "06532009",
+      "longitude": 8.337467,
+      "latitude": 50.813851
+    },
+    "Eschwege": {
+      "ags": "06636003",
+      "longitude": 10.057981,
+      "latitude": 51.185804
+    },
+    "Eslarn": {
+      "ags": "09374118",
+      "longitude": 12.520525,
+      "latitude": 49.582547
+    },
+    "Eslohe (Sauerland)": {
+      "ags": "05958016",
+      "longitude": 8.170291,
+      "latitude": 51.254307
+    },
+    "Essen": {
+      "ags": "05113000",
+      "longitude": 7.012583,
+      "latitude": 51.455843
+    },
+    "Esslingen am Neckar": {
+      "ags": "08116019",
+      "longitude": 9.309565,
+      "latitude": 48.741347
+    },
+    "Ettenheim": {
+      "ags": "08317026",
+      "longitude": 7.812984,
+      "latitude": 48.254555
+    },
+    "Ettlingen": {
+      "ags": "08215017",
+      "longitude": 8.405904,
+      "latitude": 48.942
+    },
+    "Euskirchen": {
+      "ags": "05366016",
+      "longitude": 6.786098,
+      "latitude": 50.660933
+    },
+    "Eutin": {
+      "ags": "01055012",
+      "longitude": 10.614962,
+      "latitude": 54.138933
+    },
+    "Everswinkel": {
+      "ags": "05570024",
+      "longitude": 7.848037,
+      "latitude": 51.925521
+    },
+    "Fahrenbach": {
+      "ags": "08225024",
+      "longitude": 9.149875,
+      "latitude": 49.430872
+    },
+    "Feldberg (Schwarzwald)": {
+      "ags": "08315037",
+      "longitude": 8.109674,
+      "latitude": 47.856404
+    },
+    "Fernwald": {
+      "ags": "06531004",
+      "longitude": 8.778451,
+      "latitude": 50.550186
+    },
+    "Feuchtwangen": {
+      "ags": "09571145",
+      "longitude": 10.331415,
+      "latitude": 49.167757
+    },
+    "Finnentrop": {
+      "ags": "05966012",
+      "longitude": 7.973076,
+      "latitude": 51.171888
+    },
+    "Finsterwalde": {
+      "ags": "12062140",
+      "longitude": 13.707896,
+      "latitude": 51.629598
+    },
+    "Fintel": {
+      "ags": "03357015",
+      "longitude": 9.667823,
+      "latitude": 53.172334
+    },
+    "Fischbachtal": {
+      "ags": "06432007",
+      "longitude": 8.813216,
+      "latitude": 49.769587
+    },
+    "Fischerbach": {
+      "ags": "08317029",
+      "longitude": 8.110824,
+      "latitude": 48.287203
+    },
+    "Fischingen": {
+      "ags": "08336024",
+      "longitude": 7.597834,
+      "latitude": 47.650526
+    },
+    "Flensburg": {
+      "ags": "01001000",
+      "longitude": 9.43751,
+      "latitude": 54.78252
+    },
+    "Floß": {
+      "ags": "09374121",
+      "longitude": 12.27584,
+      "latitude": 49.723961
+    },
+    "Forbach": {
+      "ags": "08216013",
+      "longitude": 8.358737,
+      "latitude": 48.680136
+    },
+    "Forchheim": {
+      "ags": "09474126",
+      "longitude": 11.0594,
+      "latitude": 49.720292
+    },
+    "Forst (Landkreis Karlsruhe)": {
+      "ags": "08215021",
+      "longitude": 8.586918,
+      "latitude": 49.152909
+    },
+    "Forst(Lausitz)": {
+      "ags": "12071076",
+      "longitude": 14.644601,
+      "latitude": 51.744632
+    },
+    "Frankenthal (Pfalz)": {
+      "ags": "07311000",
+      "longitude": 8.354282,
+      "latitude": 49.535556
+    },
+    "Frankfurt (Oder)": {
+      "ags": "12053000",
+      "longitude": 14.551151,
+      "latitude": 52.344651
+    },
+    "Frankfurt am Main": {
+      "ags": "06412000",
+      "longitude": 8.683123,
+      "latitude": 50.114074
+    },
+    "Freiamt": {
+      "ags": "08316054",
+      "longitude": 7.898241,
+      "latitude": 48.186707
+    },
+    "Freiberg": {
+      "ags": "14522180",
+      "longitude": 13.344344,
+      "latitude": 50.914868
+    },
+    "Freiburg im Breisgau": {
+      "ags": "08311000",
+      "longitude": 7.849877,
+      "latitude": 47.994786
+    },
+    "Freilassing": {
+      "ags": "09172118",
+      "longitude": 12.978135,
+      "latitude": 47.842101
+    },
+    "Freudenberg": {
+      "ags": "05970016",
+      "longitude": 7.876633,
+      "latitude": 50.897439
+    },
+    "Freudenberg (Main-Tauber-Kreis)": {
+      "ags": "08128039",
+      "longitude": 9.324222,
+      "latitude": 49.742099
+    },
+    "Freudenstadt": {
+      "ags": "08237028",
+      "longitude": 8.411368,
+      "latitude": 48.463876
+    },
+    "Freyung": {
+      "ags": "09272118",
+      "longitude": 13.54759,
+      "latitude": 48.808968
+    },
+    "Frickingen": {
+      "ags": "08435015",
+      "longitude": 9.273089,
+      "latitude": 47.81517
+    },
+    "Friedberg": {
+      "ags": "06440008",
+      "longitude": 8.754091,
+      "latitude": 50.33776
+    },
+    "Friedberg (Bayern)": {
+      "ags": "09771130",
+      "longitude": 10.980953,
+      "latitude": 48.355216
+    },
+    "Friedberg (Hessen)": {
+      "ags": "06440008",
+      "longitude": 8.754091,
+      "latitude": 50.33776
+    },
+    "Friedenweiler": {
+      "ags": "08315039",
+      "longitude": 8.255208,
+      "latitude": 47.916528
+    },
+    "Friedrichshafen": {
+      "ags": "08435016",
+      "longitude": 9.479614,
+      "latitude": 47.652205
+    },
+    "Friedrichstadt": {
+      "ags": "01054033",
+      "longitude": 9.087943,
+      "latitude": 54.37346
+    },
+    "Friesenheim (Ortenaukreis)": {
+      "ags": "08317031",
+      "longitude": 7.881795,
+      "latitude": 48.373236
+    },
+    "Fröhnd": {
+      "ags": "08336025",
+      "longitude": 7.883067,
+      "latitude": 47.758286
+    },
+    "Fröndenberg/Ruhr": {
+      "ags": "05978012",
+      "longitude": 7.767252,
+      "latitude": 51.473212
+    },
+    "Fulda": {
+      "ags": "06631009",
+      "longitude": 9.675061,
+      "latitude": 50.55323
+    },
+    "Furth im Wald": {
+      "ags": "09372126",
+      "longitude": 12.842882,
+      "latitude": 49.308018
+    },
+    "Furtwangen im Schwarzwald": {
+      "ags": "08326017",
+      "longitude": 8.205476,
+      "latitude": 48.051584
+    },
+    "Fürstenfeldbruck": {
+      "ags": "09179121",
+      "longitude": 11.253092,
+      "latitude": 48.182775
+    },
+    "Fürth": {
+      "ags": "06431007",
+      "longitude": 8.782414,
+      "latitude": 49.650424
+    },
+    "Fürth (Bayern)": {
+      "ags": "09563000",
+      "longitude": 10.987404,
+      "latitude": 49.478592
+    },
+    "Füssen": {
+      "ags": "09777129",
+      "longitude": 10.70045,
+      "latitude": 47.569686
+    },
+    "Gaggenau": {
+      "ags": "08216015",
+      "longitude": 8.317525,
+      "latitude": 48.807364
+    },
+    "Gaiberg": {
+      "ags": "08226022",
+      "longitude": 8.750258,
+      "latitude": 49.366268
+    },
+    "Gaienhofen": {
+      "ags": "08335025",
+      "longitude": 8.981837,
+      "latitude": 47.68226
+    },
+    "Gailingen am Hochrhein": {
+      "ags": "08335026",
+      "longitude": 8.754804,
+      "latitude": 47.696988
+    },
+    "Garding": {
+      "ags": "01054036",
+      "longitude": 8.778217,
+      "latitude": 54.327962
+    },
+    "Gauting": {
+      "ags": "09188120",
+      "longitude": 11.37745,
+      "latitude": 48.069152
+    },
+    "Geisenfeld": {
+      "ags": "09186122",
+      "longitude": 11.612053,
+      "latitude": 48.684143
+    },
+    "Geisingen": {
+      "ags": "08327018",
+      "longitude": 8.650319,
+      "latitude": 47.922537
+    },
+    "Gelnhausen": {
+      "ags": "06435010",
+      "longitude": 9.191488,
+      "latitude": 50.203103
+    },
+    "Gelsenkirchen": {
+      "ags": "05513000",
+      "longitude": 7.096064,
+      "latitude": 51.510892
+    },
+    "Gemmingen": {
+      "ags": "08125034",
+      "longitude": 8.982537,
+      "latitude": 49.156795
+    },
+    "Gengenbach": {
+      "ags": "08317034",
+      "longitude": 8.013343,
+      "latitude": 48.405617
+    },
+    "Gera": {
+      "ags": "16052000",
+      "longitude": 12.080429,
+      "latitude": 50.876147
+    },
+    "Gernsbach": {
+      "ags": "08216017",
+      "longitude": 8.337715,
+      "latitude": 48.763758
+    },
+    "Geseke": {
+      "ags": "05974020",
+      "longitude": 8.508216,
+      "latitude": 51.640122
+    },
+    "Geseke Westf": {
+      "ags": "05974020",
+      "longitude": 8.508216,
+      "latitude": 51.640122
+    },
+    "Gevelsberg": {
+      "ags": "05954012",
+      "longitude": 7.337464,
+      "latitude": 51.324271
+    },
+    "Gießen": {
+      "ags": "06531005",
+      "longitude": 8.674877,
+      "latitude": 50.586195
+    },
+    "Gifhorn": {
+      "ags": "03151009",
+      "longitude": 10.54687,
+      "latitude": 52.484369
+    },
+    "Gladbeck": {
+      "ags": "05562014",
+      "longitude": 6.984239,
+      "latitude": 51.572222
+    },
+    "Glottertal": {
+      "ags": "08315041",
+      "longitude": 7.936459,
+      "latitude": 48.049481
+    },
+    "Glückstadt": {
+      "ags": "01061029",
+      "longitude": 9.423724,
+      "latitude": 53.787808
+    },
+    "Goch": {
+      "ags": "05154016",
+      "longitude": 6.158868,
+      "latitude": 51.674645
+    },
+    "Gondelsheim": {
+      "ags": "08215025",
+      "longitude": 8.657949,
+      "latitude": 49.05879
+    },
+    "Gorxheimertal": {
+      "ags": "06431008",
+      "longitude": 8.732527,
+      "latitude": 49.530895
+    },
+    "Goslar": {
+      "ags": "03153017",
+      "longitude": 10.429312,
+      "latitude": 51.906508
+    },
+    "Gotha": {
+      "ags": "16067029",
+      "longitude": 10.70337,
+      "latitude": 50.948759
+    },
+    "Gotha/Thür.": {
+      "ags": "16067029",
+      "longitude": 10.70337,
+      "latitude": 50.948759
+    },
+    "Gottenheim": {
+      "ags": "08315043",
+      "longitude": 7.728669,
+      "latitude": 48.050063
+    },
+    "Gottmadingen": {
+      "ags": "08335028",
+      "longitude": 8.777019,
+      "latitude": 47.735149
+    },
+    "Graben-Neudorf": {
+      "ags": "08215099",
+      "longitude": 8.496271,
+      "latitude": 49.172696
+    },
+    "Grafenau": {
+      "ags": "09272120",
+      "longitude": 13.397607,
+      "latitude": 48.85871
+    },
+    "Grafenhausen": {
+      "ags": "08337039",
+      "longitude": 8.262034,
+      "latitude": 47.772892
+    },
+    "Grafenwöhr": {
+      "ags": "09374124",
+      "longitude": 11.90618,
+      "latitude": 49.720869
+    },
+    "Grasellenbach": {
+      "ags": "06431009",
+      "longitude": 8.860779,
+      "latitude": 49.630273
+    },
+    "Grebenstein": {
+      "ags": "06633010",
+      "longitude": 9.414625,
+      "latitude": 51.446845
+    },
+    "Greifenstein": {
+      "ags": "06532010",
+      "longitude": 8.291417,
+      "latitude": 50.62267
+    },
+    "Greifswald": {
+      "ags": "13075039",
+      "longitude": 13.379627,
+      "latitude": 54.09581
+    },
+    "Greiz": {
+      "ags": "16076022",
+      "longitude": 12.201545,
+      "latitude": 50.654739
+    },
+    "Grenzach-Wyhlen": {
+      "ags": "08336105",
+      "longitude": 7.658946,
+      "latitude": 47.553081
+    },
+    "Greven": {
+      "ags": "05566012",
+      "longitude": 7.613202,
+      "latitude": 52.092652
+    },
+    "Grimma": {
+      "ags": "14729160",
+      "longitude": 12.72714,
+      "latitude": 51.235476
+    },
+    "Gronau (Westf.)": {
+      "ags": "05554020",
+      "longitude": 7.019103,
+      "latitude": 52.212285
+    },
+    "Groß-Bieberau": {
+      "ags": "06432009",
+      "longitude": 8.827307,
+      "latitude": 49.801184
+    },
+    "Groß-Gerau": {
+      "ags": "06433006",
+      "longitude": 8.482423,
+      "latitude": 49.92162
+    },
+    "Groß-Rohrheim": {
+      "ags": "06431010",
+      "longitude": 8.476234,
+      "latitude": 49.718002
+    },
+    "Groß-Umstadt": {
+      "ags": "06432010",
+      "longitude": 8.926007,
+      "latitude": 49.867962
+    },
+    "Groß-Zimmern": {
+      "ags": "06432011",
+      "longitude": 8.830208,
+      "latitude": 49.87222
+    },
+    "Großhabersdorf": {
+      "ags": "09573115",
+      "longitude": 10.78977,
+      "latitude": 49.40395
+    },
+    "Großrinderfeld": {
+      "ags": "08128045",
+      "longitude": 9.733541,
+      "latitude": 49.665421
+    },
+    "Grünberg": {
+      "ags": "06531006",
+      "longitude": 8.959065,
+      "latitude": 50.592526
+    },
+    "Grünendeich": {
+      "ags": "03359020",
+      "longitude": 9.622879,
+      "latitude": 53.568752
+    },
+    "Grünsfeld": {
+      "ags": "08128047",
+      "longitude": 9.744701,
+      "latitude": 49.607521
+    },
+    "Guderhandviertel": {
+      "ags": "03359021",
+      "longitude": 9.61065,
+      "latitude": 53.543716
+    },
+    "Gummersbach": {
+      "ags": "05374012",
+      "longitude": 7.568149,
+      "latitude": 51.028326
+    },
+    "Gundelfingen": {
+      "ags": "08315047",
+      "longitude": 7.8668,
+      "latitude": 48.042406
+    },
+    "Gundelfingen a.d.Donau": {
+      "ags": "09773136",
+      "longitude": 10.367549,
+      "latitude": 48.549064
+    },
+    "Gunzenhausen": {
+      "ags": "09577136",
+      "longitude": 10.759225,
+      "latitude": 49.113471
+    },
+    "Gutach (Schwarzwaldbahn)": {
+      "ags": "08317039",
+      "longitude": 8.209934,
+      "latitude": 48.251539
+    },
+    "Gutach im Breisgau": {
+      "ags": "08316014",
+      "longitude": 7.986537,
+      "latitude": 48.117019
+    },
+    "Gyhum": {
+      "ags": "03357018",
+      "longitude": 9.311117,
+      "latitude": 53.219784
+    },
+    "Göppingen": {
+      "ags": "08117026",
+      "longitude": 9.653964,
+      "latitude": 48.703267
+    },
+    "Görlitz": {
+      "ags": "14626110",
+      "longitude": 14.988035,
+      "latitude": 51.155287
+    },
+    "Görwihl": {
+      "ags": "08337038",
+      "longitude": 8.07848,
+      "latitude": 47.641249
+    },
+    "Göttingen": {
+      "ags": "03159016",
+      "longitude": 9.935418,
+      "latitude": 51.533337
+    },
+    "Güstrow": {
+      "ags": "13072043",
+      "longitude": 12.175691,
+      "latitude": 53.794458
+    },
+    "Gütenbach": {
+      "ags": "08326020",
+      "longitude": 8.138596,
+      "latitude": 48.044875
+    },
+    "Gütersloh": {
+      "ags": "05754008",
+      "longitude": 8.375587,
+      "latitude": 51.907302
+    },
+    "Haan": {
+      "ags": "05158008",
+      "longitude": 7.010639,
+      "latitude": 51.192305
+    },
+    "Hagen": {
+      "ags": "05914000",
+      "longitude": 7.467406,
+      "latitude": 51.360171
+    },
+    "Hagnau am Bodensee": {
+      "ags": "08435018",
+      "longitude": 9.320022,
+      "latitude": 47.67625
+    },
+    "Haiger": {
+      "ags": "06532011",
+      "longitude": 8.204719,
+      "latitude": 50.742898
+    },
+    "Hainburg": {
+      "ags": "06438004",
+      "longitude": 8.941007,
+      "latitude": 50.082103
+    },
+    "Halberstadt": {
+      "ags": "15085135",
+      "longitude": 11.04731,
+      "latitude": 51.896112
+    },
+    "Haldensleben": {
+      "ags": "15083270",
+      "longitude": 11.411083,
+      "latitude": 52.291363
+    },
+    "Halle (Saale)": {
+      "ags": "15002000",
+      "longitude": 11.970666,
+      "latitude": 51.482478
+    },
+    "Hallenberg": {
+      "ags": "05958020",
+      "longitude": 8.621165,
+      "latitude": 51.111987
+    },
+    "Haltern am See": {
+      "ags": "05562016",
+      "longitude": 7.187214,
+      "latitude": 51.743737
+    },
+    "Halver": {
+      "ags": "05962012",
+      "longitude": 7.497997,
+      "latitude": 51.186749
+    },
+    "Hambrücken": {
+      "ags": "08215029",
+      "longitude": 8.544792,
+      "latitude": 49.186033
+    },
+    "Hamburg": {
+      "ags": "02000000",
+      "longitude": 9.99697,
+      "latitude": 53.550678
+    },
+    "Hamburg-Harburg": {
+      "ags": "02000000",
+      "longitude": 9.99697,
+      "latitude": 53.550678
+    },
+    "Hameln": {
+      "ags": "03252006",
+      "longitude": 9.356316,
+      "latitude": 52.104402
+    },
+    "Hamm": {
+      "ags": "05915000",
+      "longitude": 7.816947,
+      "latitude": 51.678312
+    },
+    "Hamminkeln": {
+      "ags": "05170012",
+      "longitude": 6.589158,
+      "latitude": 51.730832
+    },
+    "Hanau": {
+      "ags": "06435014",
+      "longitude": 8.915189,
+      "latitude": 50.135573
+    },
+    "Hannover": {
+      "ags": "03241001",
+      "longitude": 9.738084,
+      "latitude": 52.374551
+    },
+    "Harburg (Schwaben)": {
+      "ags": "09779155",
+      "longitude": 10.692591,
+      "latitude": 48.786821
+    },
+    "Hardheim": {
+      "ags": "08225032",
+      "longitude": 9.474484,
+      "latitude": 49.608193
+    },
+    "Hartheim am Rhein": {
+      "ags": "08315048",
+      "longitude": 7.624495,
+      "latitude": 47.936423
+    },
+    "Hasel": {
+      "ags": "08336034",
+      "longitude": 7.897903,
+      "latitude": 47.654288
+    },
+    "Haslach im Kinzigtal": {
+      "ags": "08317040",
+      "longitude": 8.087753,
+      "latitude": 48.276357
+    },
+    "Hattingen": {
+      "ags": "05954016",
+      "longitude": 7.184107,
+      "latitude": 51.399035
+    },
+    "Hattingen Ruhr": {
+      "ags": "05954016",
+      "longitude": 7.184107,
+      "latitude": 51.399035
+    },
+    "Hatzfeld (Eder)": {
+      "ags": "06635014",
+      "longitude": 8.547851,
+      "latitude": 50.993022
+    },
+    "Hausach": {
+      "ags": "08317041",
+      "longitude": 8.171188,
+      "latitude": 48.28416
+    },
+    "Hausen im Wiesental": {
+      "ags": "08336036",
+      "longitude": 7.8401,
+      "latitude": 47.681727
+    },
+    "Haßmersheim": {
+      "ags": "08225033",
+      "longitude": 9.14612,
+      "latitude": 49.301027
+    },
+    "Heddesbach": {
+      "ags": "08226027",
+      "longitude": 8.827181,
+      "latitude": 49.480066
+    },
+    "Heddesheim": {
+      "ags": "08226028",
+      "longitude": 8.603136,
+      "latitude": 49.504679
+    },
+    "Heide": {
+      "ags": "01051044",
+      "longitude": 9.091156,
+      "latitude": 54.193962
+    },
+    "Heidelberg": {
+      "ags": "08221000",
+      "longitude": 8.69269,
+      "latitude": 49.406607
+    },
+    "Heidenheim (Bayern)": {
+      "ags": "09577140",
+      "longitude": 10.743353,
+      "latitude": 49.017099
+    },
+    "Heidenheim an der Brenz": {
+      "ags": "08135019",
+      "longitude": 10.154639,
+      "latitude": 48.677736
+    },
+    "Heilbad Heiligenstadt": {
+      "ags": "16061045",
+      "longitude": 10.137999,
+      "latitude": 51.378474
+    },
+    "Heilbronn": {
+      "ags": "08121000",
+      "longitude": 9.217953,
+      "latitude": 49.140428
+    },
+    "Heiligenberg": {
+      "ags": "08435020",
+      "longitude": 9.312802,
+      "latitude": 47.821299
+    },
+    "Heiligenhaus": {
+      "ags": "05158012",
+      "longitude": 6.966531,
+      "latitude": 51.326038
+    },
+    "Heiligkreuzsteinach": {
+      "ags": "08226029",
+      "longitude": 8.797006,
+      "latitude": 49.485877
+    },
+    "Heilsbronn": {
+      "ags": "09571165",
+      "longitude": 10.786643,
+      "latitude": 49.339366
+    },
+    "Heinsberg": {
+      "ags": "05370016",
+      "longitude": 6.094538,
+      "latitude": 51.061906
+    },
+    "Heitersheim": {
+      "ags": "08315050",
+      "longitude": 7.664915,
+      "latitude": 47.871917
+    },
+    "Helmbrechts": {
+      "ags": "09475136",
+      "longitude": 11.715874,
+      "latitude": 50.236794
+    },
+    "Helmstadt-Bargen": {
+      "ags": "08226106",
+      "longitude": 8.975061,
+      "latitude": 49.326395
+    },
+    "Helvesiek": {
+      "ags": "03357023",
+      "longitude": 9.490545,
+      "latitude": 53.215831
+    },
+    "Hemer": {
+      "ags": "05962016",
+      "longitude": 7.765233,
+      "latitude": 51.385395
+    },
+    "Hemsbach": {
+      "ags": "08226031",
+      "longitude": 8.656453,
+      "latitude": 49.592797
+    },
+    "Hemslingen": {
+      "ags": "03357025",
+      "longitude": 9.597826,
+      "latitude": 53.087928
+    },
+    "Hengersberg": {
+      "ags": "09271125",
+      "longitude": 13.051305,
+      "latitude": 48.773446
+    },
+    "Heppenheim": {
+      "ags": "06431011",
+      "longitude": 8.644017,
+      "latitude": 49.641185
+    },
+    "Heppenheim (Bergstraße)": {
+      "ags": "06431011",
+      "longitude": 8.644017,
+      "latitude": 49.641185
+    },
+    "Herbolzheim": {
+      "ags": "08316017",
+      "longitude": 7.777447,
+      "latitude": 48.222221
+    },
+    "Herborn": {
+      "ags": "06532012",
+      "longitude": 8.302982,
+      "latitude": 50.682575
+    },
+    "Herdecke": {
+      "ags": "05954020",
+      "longitude": 7.430129,
+      "latitude": 51.3994
+    },
+    "Herdwangen-Schönach": {
+      "ags": "08437124",
+      "longitude": 9.168242,
+      "latitude": 47.862679
+    },
+    "Herford": {
+      "ags": "05758012",
+      "longitude": 8.673516,
+      "latitude": 52.115598
+    },
+    "Herne": {
+      "ags": "05916000",
+      "longitude": 7.222793,
+      "latitude": 51.540365
+    },
+    "Herrischried": {
+      "ags": "08337049",
+      "longitude": 8.001829,
+      "latitude": 47.665518
+    },
+    "Hersbruck": {
+      "ags": "09574132",
+      "longitude": 11.429693,
+      "latitude": 49.507981
+    },
+    "Herscheid": {
+      "ags": "05962020",
+      "longitude": 7.745898,
+      "latitude": 51.177282
+    },
+    "Herten": {
+      "ags": "05562020",
+      "longitude": 7.140236,
+      "latitude": 51.59465
+    },
+    "Herzberg/Elster": {
+      "ags": "12062224",
+      "longitude": 13.23544,
+      "latitude": 51.69229
+    },
+    "Herzogenaurach": {
+      "ags": "09572132",
+      "longitude": 10.883873,
+      "latitude": 49.568566
+    },
+    "Hessisch Oldendorf": {
+      "ags": "03252007",
+      "longitude": 9.252506,
+      "latitude": 52.168347
+    },
+    "Heuchelheim a. d. Lahn": {
+      "ags": "06531007",
+      "longitude": 8.631242,
+      "latitude": 50.582394
+    },
+    "Heusenstamm": {
+      "ags": "06438005",
+      "longitude": 8.806283,
+      "latitude": 50.059432
+    },
+    "Heuweiler": {
+      "ags": "08315051",
+      "longitude": 7.903166,
+      "latitude": 48.052008
+    },
+    "Hilchenbach": {
+      "ags": "05970020",
+      "longitude": 8.113101,
+      "latitude": 50.995897
+    },
+    "Hildburghausen": {
+      "ags": "16069024",
+      "longitude": 10.729007,
+      "latitude": 50.425612
+    },
+    "Hilden": {
+      "ags": "05158016",
+      "longitude": 6.933705,
+      "latitude": 51.168245
+    },
+    "Hildesheim": {
+      "ags": "03254021",
+      "longitude": 9.948181,
+      "latitude": 52.150623
+    },
+    "Hilzingen": {
+      "ags": "08335035",
+      "longitude": 8.777866,
+      "latitude": 47.765627
+    },
+    "Hinterzarten": {
+      "ags": "08315052",
+      "longitude": 8.105627,
+      "latitude": 47.903858
+    },
+    "Hirschberg an der Bergstraße": {
+      "ags": "08226107",
+      "longitude": 8.656323,
+      "latitude": 49.49855
+    },
+    "Hirschhorn (Neckar)": {
+      "ags": "06431012",
+      "longitude": 8.896627,
+      "latitude": 49.447519
+    },
+    "Hockenheim": {
+      "ags": "08226032",
+      "longitude": 8.547437,
+      "latitude": 49.318938
+    },
+    "Hof": {
+      "ags": "09464000",
+      "longitude": 11.913545,
+      "latitude": 50.316521
+    },
+    "Hofheim a. T.": {
+      "ags": "06436007",
+      "longitude": 8.446053,
+      "latitude": 50.088576
+    },
+    "Hofstetten": {
+      "ags": "08317046",
+      "longitude": 8.068304,
+      "latitude": 48.257209
+    },
+    "Hohberg": {
+      "ags": "08317047",
+      "longitude": 7.908087,
+      "latitude": 48.423963
+    },
+    "Hohenahr": {
+      "ags": "06532013",
+      "longitude": 8.525823,
+      "latitude": 50.67496
+    },
+    "Hohenberg a.d.Eger": {
+      "ags": "09479127",
+      "longitude": 12.222982,
+      "latitude": 50.096856
+    },
+    "Hohenfels": {
+      "ags": "08335096",
+      "longitude": 9.109328,
+      "latitude": 47.885245
+    },
+    "Hohentengen am Hochrhein": {
+      "ags": "08337053",
+      "longitude": 8.434369,
+      "latitude": 47.570554
+    },
+    "Hollern-Twielenfleth": {
+      "ags": "03359026",
+      "longitude": 9.550708,
+      "latitude": 53.592055
+    },
+    "Holzwickede": {
+      "ags": "05978016",
+      "longitude": 7.617843,
+      "latitude": 51.502798
+    },
+    "Homberg (Efze)": {
+      "ags": "06634009",
+      "longitude": 9.407119,
+      "latitude": 51.032974
+    },
+    "Homburg": {
+      "ags": "10045114",
+      "longitude": 7.342736,
+      "latitude": 49.323778
+    },
+    "Hopsten": {
+      "ags": "05566020",
+      "longitude": 7.602873,
+      "latitude": 52.383026
+    },
+    "Horben": {
+      "ags": "08315056",
+      "longitude": 7.858704,
+      "latitude": 47.935189
+    },
+    "Horn-Bad Meinberg": {
+      "ags": "05766032",
+      "longitude": 8.945418,
+      "latitude": 51.87278
+    },
+    "Hornberg": {
+      "ags": "08317051",
+      "longitude": 8.229573,
+      "latitude": 48.212461
+    },
+    "Horstmar": {
+      "ags": "05566024",
+      "longitude": 7.305156,
+      "latitude": 52.080812
+    },
+    "Hoyerswerda / Wojerecy": {
+      "ags": "14625240",
+      "longitude": 14.244028,
+      "latitude": 51.438944
+    },
+    "Hungen": {
+      "ags": "06531008",
+      "longitude": 8.901404,
+      "latitude": 50.475592
+    },
+    "Husum": {
+      "ags": "01054056",
+      "longitude": 9.051328,
+      "latitude": 54.476434
+    },
+    "Häg-Ehrsberg": {
+      "ags": "08336106",
+      "longitude": 7.906265,
+      "latitude": 47.742861
+    },
+    "Häusern": {
+      "ags": "08337045",
+      "longitude": 8.16842,
+      "latitude": 47.754099
+    },
+    "Höchenschwand": {
+      "ags": "08337051",
+      "longitude": 8.166213,
+      "latitude": 47.735352
+    },
+    "Höchstädt a.d.Donau": {
+      "ags": "09773139",
+      "longitude": 10.567234,
+      "latitude": 48.611681
+    },
+    "Höpfingen": {
+      "ags": "08225039",
+      "longitude": 9.428764,
+      "latitude": 49.601552
+    },
+    "Hörstel": {
+      "ags": "05566016",
+      "longitude": 7.587248,
+      "latitude": 52.300221
+    },
+    "Höxter": {
+      "ags": "05762020",
+      "longitude": 9.381623,
+      "latitude": 51.775666
+    },
+    "Hüffenhardt": {
+      "ags": "08225042",
+      "longitude": 9.082798,
+      "latitude": 49.291052
+    },
+    "Hüfingen": {
+      "ags": "08326027",
+      "longitude": 8.488945,
+      "latitude": 47.9255
+    },
+    "Hügelsheim": {
+      "ags": "08216022",
+      "longitude": 8.111634,
+      "latitude": 48.797453
+    },
+    "Hünxe": {
+      "ags": "05170016",
+      "longitude": 6.766381,
+      "latitude": 51.642308
+    },
+    "Hüttenberg": {
+      "ags": "06532014",
+      "longitude": 8.57712,
+      "latitude": 50.520459
+    },
+    "Ibach": {
+      "ags": "08337059",
+      "longitude": 8.067051,
+      "latitude": 47.743143
+    },
+    "Ibbenbüren": {
+      "ags": "05566028",
+      "longitude": 7.714734,
+      "latitude": 52.275364
+    },
+    "Idar-Oberstein": {
+      "ags": "07134045",
+      "longitude": 7.312126,
+      "latitude": 49.713356
+    },
+    "Iffezheim": {
+      "ags": "08216023",
+      "longitude": 8.140588,
+      "latitude": 48.822716
+    },
+    "Ihringen": {
+      "ags": "08315059",
+      "longitude": 7.64615,
+      "latitude": 48.045815
+    },
+    "Illertissen": {
+      "ags": "09775129",
+      "longitude": 10.10286,
+      "latitude": 48.222701
+    },
+    "Illmensee": {
+      "ags": "08437056",
+      "longitude": 9.37451,
+      "latitude": 47.862015
+    },
+    "Ilmenau": {
+      "ags": "16070029",
+      "longitude": 10.915563,
+      "latitude": 50.688839
+    },
+    "Ilvesheim": {
+      "ags": "08226036",
+      "longitude": 8.567892,
+      "latitude": 49.472324
+    },
+    "Immendingen": {
+      "ags": "08327025",
+      "longitude": 8.733578,
+      "latitude": 47.939111
+    },
+    "Immenstaad am Bodensee": {
+      "ags": "08435024",
+      "longitude": 9.37146,
+      "latitude": 47.666622
+    },
+    "Immenstadt im Allgäu": {
+      "ags": "09780124",
+      "longitude": 10.218869,
+      "latitude": 47.560431
+    },
+    "Ingelheim am Rhein": {
+      "ags": "07339030",
+      "longitude": 8.056342,
+      "latitude": 49.974439
+    },
+    "Ingolstadt": {
+      "ags": "09161000",
+      "longitude": 11.423387,
+      "latitude": 48.76542
+    },
+    "Inzlingen": {
+      "ags": "08336043",
+      "longitude": 7.690549,
+      "latitude": 47.587829
+    },
+    "Iphofen": {
+      "ags": "09675139",
+      "longitude": 10.259423,
+      "latitude": 49.70383
+    },
+    "Iserlohn": {
+      "ags": "05962024",
+      "longitude": 7.699212,
+      "latitude": 51.374541
+    },
+    "Isselburg": {
+      "ags": "05554032",
+      "longitude": 6.46301,
+      "latitude": 51.833522
+    },
+    "Ittlingen": {
+      "ags": "08125047",
+      "longitude": 8.933835,
+      "latitude": 49.192169
+    },
+    "Itzehoe": {
+      "ags": "01061046",
+      "longitude": 9.512178,
+      "latitude": 53.926549
+    },
+    "Jena": {
+      "ags": "16053000",
+      "longitude": 11.591842,
+      "latitude": 50.93006
+    },
+    "Jestetten": {
+      "ags": "08337060",
+      "longitude": 8.567756,
+      "latitude": 47.649692
+    },
+    "Jever": {
+      "ags": "03455007",
+      "longitude": 7.900312,
+      "latitude": 53.575606
+    },
+    "Jork": {
+      "ags": "03359028",
+      "longitude": 9.680838,
+      "latitude": 53.53298
+    },
+    "Kaarst": {
+      "ags": "05162016",
+      "longitude": 6.614471,
+      "latitude": 51.231804
+    },
+    "Kaiserslautern": {
+      "ags": "07312000",
+      "longitude": 7.768864,
+      "latitude": 49.445456
+    },
+    "Kamen": {
+      "ags": "05978020",
+      "longitude": 7.662404,
+      "latitude": 51.592335
+    },
+    "Kamp-Lintfort": {
+      "ags": "05170020",
+      "longitude": 6.551987,
+      "latitude": 51.500067
+    },
+    "Kandel": {
+      "ags": "07334013",
+      "longitude": 8.192761,
+      "latitude": 49.081369
+    },
+    "Kandern": {
+      "ags": "08336045",
+      "longitude": 7.662899,
+      "latitude": 47.714834
+    },
+    "Kappel-Grafenhausen": {
+      "ags": "08317152",
+      "longitude": 7.743559,
+      "latitude": 48.291847
+    },
+    "Kappelrodeck": {
+      "ags": "08317056",
+      "longitude": 8.117423,
+      "latitude": 48.591492
+    },
+    "Karlsbad": {
+      "ags": "08215096",
+      "longitude": 8.50601,
+      "latitude": 48.916735
+    },
+    "Karlsdorf-Neuthard": {
+      "ags": "08215103",
+      "longitude": 8.545484,
+      "latitude": 49.136151
+    },
+    "Karlsruhe": {
+      "ags": "08212000",
+      "longitude": 8.405282,
+      "latitude": 49.009626
+    },
+    "Kassel": {
+      "ags": "06611000",
+      "longitude": 9.495199,
+      "latitude": 51.314684
+    },
+    "Kaufbeuren": {
+      "ags": "09762000",
+      "longitude": 10.620583,
+      "latitude": 47.879698
+    },
+    "Kehl": {
+      "ags": "08317057",
+      "longitude": 7.813177,
+      "latitude": 48.572447
+    },
+    "Kemnath": {
+      "ags": "09377129",
+      "longitude": 11.887026,
+      "latitude": 49.870144
+    },
+    "Kempten (Allgäu)": {
+      "ags": "09763000",
+      "longitude": 10.317823,
+      "latitude": 47.724016
+    },
+    "Kenzingen": {
+      "ags": "08316020",
+      "longitude": 7.769903,
+      "latitude": 48.193031
+    },
+    "Ketsch": {
+      "ags": "08226037",
+      "longitude": 8.526937,
+      "latitude": 49.366957
+    },
+    "Kevelaer": {
+      "ags": "05154032",
+      "longitude": 6.24718,
+      "latitude": 51.58178
+    },
+    "Kiel": {
+      "ags": "01002000",
+      "longitude": 10.13727,
+      "latitude": 54.321775
+    },
+    "Kierspe": {
+      "ags": "05962028",
+      "longitude": 7.586453,
+      "latitude": 51.136194
+    },
+    "Kippenheim": {
+      "ags": "08317059",
+      "longitude": 7.82454,
+      "latitude": 48.294627
+    },
+    "Kirchardt": {
+      "ags": "08125049",
+      "longitude": 8.990394,
+      "latitude": 49.205097
+    },
+    "Kirchenlamitz": {
+      "ags": "09479129",
+      "longitude": 11.950309,
+      "latitude": 50.151691
+    },
+    "Kirchheimbolanden": {
+      "ags": "07333039",
+      "longitude": 8.010665,
+      "latitude": 49.664151
+    },
+    "Kirchhundem": {
+      "ags": "05966016",
+      "longitude": 8.090176,
+      "latitude": 51.086248
+    },
+    "Kirchzarten": {
+      "ags": "08315064",
+      "longitude": 7.955318,
+      "latitude": 47.965089
+    },
+    "Kleines Wiesental": {
+      "ags": "08336107",
+      "longitude": 7.794808,
+      "latitude": 47.71944
+    },
+    "Klettgau": {
+      "ags": "08337062",
+      "longitude": 8.420527,
+      "latitude": 47.658934
+    },
+    "Kleve": {
+      "ags": "05154036",
+      "longitude": 6.138858,
+      "latitude": 51.787781
+    },
+    "Koblenz": {
+      "ags": "07111000",
+      "longitude": 7.597956,
+      "latitude": 50.359516
+    },
+    "Kochel am See": {
+      "ags": "09173133",
+      "longitude": 11.368269,
+      "latitude": 47.658845
+    },
+    "Konstanz": {
+      "ags": "08335043",
+      "longitude": 9.175957,
+      "latitude": 47.662757
+    },
+    "Korbach": {
+      "ags": "06635015",
+      "longitude": 8.873194,
+      "latitude": 51.27186
+    },
+    "Korschenbroich": {
+      "ags": "05162020",
+      "longitude": 6.515709,
+      "latitude": 51.190965
+    },
+    "Kraichtal": {
+      "ags": "08215097",
+      "longitude": 8.714528,
+      "latitude": 49.122597
+    },
+    "Krautheim": {
+      "ags": "08126045",
+      "longitude": 9.634435,
+      "latitude": 49.384904
+    },
+    "Krefeld": {
+      "ags": "05114000",
+      "longitude": 6.56089,
+      "latitude": 51.332637
+    },
+    "Kreuztal": {
+      "ags": "05970024",
+      "longitude": 7.988096,
+      "latitude": 50.961831
+    },
+    "Kronau": {
+      "ags": "08215039",
+      "longitude": 8.634487,
+      "latitude": 49.219296
+    },
+    "Krumbach (Schwaben)": {
+      "ags": "09774150",
+      "longitude": 10.360594,
+      "latitude": 48.242164
+    },
+    "Kulmbach": {
+      "ags": "09477128",
+      "longitude": 11.455614,
+      "latitude": 50.10807
+    },
+    "Kuppenheim": {
+      "ags": "08216024",
+      "longitude": 8.254177,
+      "latitude": 48.827747
+    },
+    "Kusel": {
+      "ags": "07336055",
+      "longitude": 7.400548,
+      "latitude": 49.537633
+    },
+    "Köln": {
+      "ags": "05315000",
+      "longitude": 6.957068,
+      "latitude": 50.938107
+    },
+    "Königheim": {
+      "ags": "08128061",
+      "longitude": 9.592932,
+      "latitude": 49.618084
+    },
+    "Königsberg i.Bay.": {
+      "ags": "09674164",
+      "longitude": 10.569258,
+      "latitude": 50.080997
+    },
+    "Königsfeld im Schwarzwald": {
+      "ags": "08326031",
+      "longitude": 8.421452,
+      "latitude": 48.138624
+    },
+    "Köthen (Anhalt)": {
+      "ags": "15082180",
+      "longitude": 11.973406,
+      "latitude": 51.751224
+    },
+    "Külsheim": {
+      "ags": "08128064",
+      "longitude": 9.517596,
+      "latitude": 49.670835
+    },
+    "Künzelsau": {
+      "ags": "08126046",
+      "longitude": 9.687069,
+      "latitude": 49.277894
+    },
+    "Kürnbach": {
+      "ags": "08215040",
+      "longitude": 8.844275,
+      "latitude": 49.076664
+    },
+    "Küssaberg": {
+      "ags": "08337125",
+      "longitude": 8.305426,
+      "latitude": 47.589996
+    },
+    "Ladbergen": {
+      "ags": "05566032",
+      "longitude": 7.737293,
+      "latitude": 52.136598
+    },
+    "Ladenburg": {
+      "ags": "08226038",
+      "longitude": 8.610298,
+      "latitude": 49.471947
+    },
+    "Laer": {
+      "ags": "05566036",
+      "longitude": 7.357204,
+      "latitude": 52.054322
+    },
+    "Lage": {
+      "ags": "05766040",
+      "longitude": 8.79254,
+      "latitude": 51.991233
+    },
+    "Lahnau": {
+      "ags": "06532015",
+      "longitude": 8.565071,
+      "latitude": 50.576168
+    },
+    "Lahr/Schwarzwald": {
+      "ags": "08317065",
+      "longitude": 7.874292,
+      "latitude": 48.339132
+    },
+    "Lampertheim": {
+      "ags": "06431013",
+      "longitude": 8.46255,
+      "latitude": 49.595788
+    },
+    "Landau a.d.Isar": {
+      "ags": "09279122",
+      "longitude": 12.691842,
+      "latitude": 48.666545
+    },
+    "Landau in der Pfalz": {
+      "ags": "07313000",
+      "longitude": 8.112414,
+      "latitude": 49.196595
+    },
+    "Landesbergen": {
+      "ags": "03256017",
+      "longitude": 9.119921,
+      "latitude": 52.55829
+    },
+    "Landsberg am Lech": {
+      "ags": "09181130",
+      "longitude": 10.877828,
+      "latitude": 48.049514
+    },
+    "Landshut": {
+      "ags": "09261000",
+      "longitude": 12.152143,
+      "latitude": 48.536978
+    },
+    "Landstuhl": {
+      "ags": "07335022",
+      "longitude": 7.568755,
+      "latitude": 49.410247
+    },
+    "Langen (Hessen)": {
+      "ags": "06438006",
+      "longitude": 8.679424,
+      "latitude": 49.989495
+    },
+    "Langenfeld": {
+      "ags": "05158020",
+      "longitude": 6.948927,
+      "latitude": 51.107416
+    },
+    "Langenfeld (Rheinland)": {
+      "ags": "05158020",
+      "longitude": 6.948927,
+      "latitude": 51.107416
+    },
+    "Langenzenn": {
+      "ags": "09573120",
+      "longitude": 10.794782,
+      "latitude": 49.493317
+    },
+    "Langgöns": {
+      "ags": "06531009",
+      "longitude": 8.660092,
+      "latitude": 50.497561
+    },
+    "Langquaid": {
+      "ags": "09273141",
+      "longitude": 12.051748,
+      "latitude": 48.823679
+    },
+    "Laubach": {
+      "ags": "06531010",
+      "longitude": 8.99015,
+      "latitude": 50.542551
+    },
+    "Lauchringen": {
+      "ags": "08337065",
+      "longitude": 8.304688,
+      "latitude": 47.630759
+    },
+    "Lauda-Königshofen": {
+      "ags": "08128139",
+      "longitude": 9.70108,
+      "latitude": 49.57011
+    },
+    "Laudenbach (Rhein-Neckar-Kreis)": {
+      "ags": "08226040",
+      "longitude": 8.6545,
+      "latitude": 49.611097
+    },
+    "Lauenbrück": {
+      "ags": "03357033",
+      "longitude": 9.552211,
+      "latitude": 53.200735
+    },
+    "Lauf": {
+      "ags": "08317068",
+      "longitude": 8.131381,
+      "latitude": 48.649219
+    },
+    "Laufen": {
+      "ags": "09172122",
+      "longitude": 12.932686,
+      "latitude": 47.936943
+    },
+    "Laufenburg (Baden)": {
+      "ags": "08337066",
+      "longitude": 8.061623,
+      "latitude": 47.565321
+    },
+    "Lauingen (Donau)": {
+      "ags": "09773144",
+      "longitude": 10.429935,
+      "latitude": 48.570341
+    },
+    "Lautenbach": {
+      "ags": "08317067",
+      "longitude": 8.116643,
+      "latitude": 48.521148
+    },
+    "Lauterbach": {
+      "ags": "06535011",
+      "longitude": 9.397967,
+      "latitude": 50.635729
+    },
+    "Lautertal (Odenwald)": {
+      "ags": "06431014",
+      "longitude": 8.692303,
+      "latitude": 49.712209
+    },
+    "Leer": {
+      "ags": "03457013",
+      "longitude": 7.451416,
+      "latitude": 53.22947
+    },
+    "Leer (Ostfriesland)": {
+      "ags": "03457013",
+      "longitude": 7.451416,
+      "latitude": 53.22947
+    },
+    "Leer/Ostfriesland": {
+      "ags": "03457013",
+      "longitude": 7.451416,
+      "latitude": 53.22947
+    },
+    "Leese": {
+      "ags": "03256018",
+      "longitude": 9.11604,
+      "latitude": 52.505729
+    },
+    "Leibertingen": {
+      "ags": "08437072",
+      "longitude": 9.01618,
+      "latitude": 48.042912
+    },
+    "Leimen": {
+      "ags": "08226041",
+      "longitude": 8.688782,
+      "latitude": 49.349054
+    },
+    "Leinefelde-Worbis": {
+      "ags": "16061115",
+      "longitude": 10.321641,
+      "latitude": 51.387677
+    },
+    "Leipheim": {
+      "ags": "09774155",
+      "longitude": 10.223257,
+      "latitude": 48.448055
+    },
+    "Leipzig": {
+      "ags": "14713000",
+      "longitude": 12.377931,
+      "latitude": 51.338288
+    },
+    "Lemgo": {
+      "ags": "05766044",
+      "longitude": 8.900886,
+      "latitude": 52.027912
+    },
+    "Lengerich": {
+      "ags": "05566040",
+      "longitude": 7.85266,
+      "latitude": 52.189765
+    },
+    "Lenggries": {
+      "ags": "09173135",
+      "longitude": 11.576728,
+      "latitude": 47.682625
+    },
+    "Lennestadt": {
+      "ags": "05966020",
+      "longitude": 8.073677,
+      "latitude": 51.103245
+    },
+    "Lenzkirch": {
+      "ags": "08315068",
+      "longitude": 8.200446,
+      "latitude": 47.869062
+    },
+    "Leun": {
+      "ags": "06532016",
+      "longitude": 8.357168,
+      "latitude": 50.549638
+    },
+    "Leverkusen": {
+      "ags": "05316000",
+      "longitude": 6.979767,
+      "latitude": 51.03245
+    },
+    "Lich": {
+      "ags": "06531011",
+      "longitude": 8.81911,
+      "latitude": 50.519349
+    },
+    "Lichtenau": {
+      "ags": "08216028",
+      "longitude": 8.007707,
+      "latitude": 48.726111
+    },
+    "Lichtenberg": {
+      "ags": "09475146",
+      "longitude": 11.675154,
+      "latitude": 50.382765
+    },
+    "Lichtenfels": {
+      "ags": "09478139",
+      "longitude": 11.064046,
+      "latitude": 50.146042
+    },
+    "Lienen": {
+      "ags": "05566044",
+      "longitude": 7.97575,
+      "latitude": 52.146807
+    },
+    "Limbach": {
+      "ags": "08225052",
+      "longitude": 9.211652,
+      "latitude": 49.461025
+    },
+    "Limburg": {
+      "ags": "06533009",
+      "longitude": 8.064098,
+      "latitude": 50.387254
+    },
+    "Limburg a. d. Lahn": {
+      "ags": "06533009",
+      "longitude": 8.064098,
+      "latitude": 50.387254
+    },
+    "Lindau (Bodensee)": {
+      "ags": "09776116",
+      "longitude": 9.692912,
+      "latitude": 47.553889
+    },
+    "Linden": {
+      "ags": "06531012",
+      "longitude": 8.652659,
+      "latitude": 50.530078
+    },
+    "Lindenfels": {
+      "ags": "06431015",
+      "longitude": 8.77983,
+      "latitude": 49.68301
+    },
+    "Linkenheim-Hochstetten": {
+      "ags": "08215105",
+      "longitude": 8.408502,
+      "latitude": 49.124733
+    },
+    "Lippetal": {
+      "ags": "05974024",
+      "longitude": 8.143621,
+      "latitude": 51.656454
+    },
+    "Lippstadt": {
+      "ags": "05974028",
+      "longitude": 8.346206,
+      "latitude": 51.674054
+    },
+    "Lobbach": {
+      "ags": "08226104",
+      "longitude": 8.888514,
+      "latitude": 49.376151
+    },
+    "Loffenau": {
+      "ags": "08216029",
+      "longitude": 8.387066,
+      "latitude": 48.773965
+    },
+    "Lohr a.Main": {
+      "ags": "09677155",
+      "longitude": 9.575872,
+      "latitude": 49.993219
+    },
+    "Lollar": {
+      "ags": "06531013",
+      "longitude": 8.705492,
+      "latitude": 50.650039
+    },
+    "Lorsch": {
+      "ags": "06431016",
+      "longitude": 8.567793,
+      "latitude": 49.653854
+    },
+    "Lotte": {
+      "ags": "05566048",
+      "longitude": 7.915207,
+      "latitude": 52.274892
+    },
+    "Lottstetten": {
+      "ags": "08337070",
+      "longitude": 8.573676,
+      "latitude": 47.627729
+    },
+    "Luckenwalde": {
+      "ags": "12072232",
+      "longitude": 13.173009,
+      "latitude": 52.089253
+    },
+    "Ludwigsburg": {
+      "ags": "08118048",
+      "longitude": 9.190393,
+      "latitude": 48.896233
+    },
+    "Lupburg": {
+      "ags": "09373143",
+      "longitude": 11.756015,
+      "latitude": 49.154803
+    },
+    "Lutherstadt Eisleben": {
+      "ags": "15087130",
+      "longitude": 11.545175,
+      "latitude": 51.527265
+    },
+    "Lutherstadt Wittenberg": {
+      "ags": "15091375",
+      "longitude": 12.645554,
+      "latitude": 51.867003
+    },
+    "Löffingen": {
+      "ags": "08315070",
+      "longitude": 8.343862,
+      "latitude": 47.883793
+    },
+    "Löhne": {
+      "ags": "05758024",
+      "longitude": 8.713864,
+      "latitude": 52.191104
+    },
+    "Lörrach": {
+      "ags": "08336050",
+      "longitude": 7.659191,
+      "latitude": 47.612096
+    },
+    "Lübben(Spreewald)": {
+      "ags": "12061316",
+      "longitude": 13.896595,
+      "latitude": 51.942032
+    },
+    "Lübeck": {
+      "ags": "01003000",
+      "longitude": 10.683932,
+      "latitude": 53.866269
+    },
+    "Lüchow": {
+      "ags": "03354018",
+      "longitude": 11.161706,
+      "latitude": 52.967743
+    },
+    "Lüdenscheid": {
+      "ags": "05962032",
+      "longitude": 7.63358,
+      "latitude": 51.21582
+    },
+    "Lüneburg": {
+      "ags": "03355022",
+      "longitude": 10.408793,
+      "latitude": 53.249157
+    },
+    "Lünen": {
+      "ags": "05978024",
+      "longitude": 7.523533,
+      "latitude": 51.614327
+    },
+    "Magdeburg": {
+      "ags": "15003000",
+      "longitude": 11.632726,
+      "latitude": 52.126248
+    },
+    "Mahlberg": {
+      "ags": "08317073",
+      "longitude": 7.809923,
+      "latitude": 48.288279
+    },
+    "Mainhausen": {
+      "ags": "06438007",
+      "longitude": 8.994485,
+      "latitude": 50.015014
+    },
+    "Mainz": {
+      "ags": "07315000",
+      "longitude": 8.271855,
+      "latitude": 50.001959
+    },
+    "Malsburg-Marzell": {
+      "ags": "08336104",
+      "longitude": 7.708589,
+      "latitude": 47.731941
+    },
+    "Malsch (Landkreis Karlsruhe)": {
+      "ags": "08215046",
+      "longitude": 8.334952,
+      "latitude": 48.879543
+    },
+    "Malsch (Rhein-Neckar-Kreis)": {
+      "ags": "08226046",
+      "longitude": 8.684476,
+      "latitude": 49.245462
+    },
+    "Malterdingen": {
+      "ags": "08316024",
+      "longitude": 7.792722,
+      "latitude": 48.161274
+    },
+    "Mannheim": {
+      "ags": "08222000",
+      "longitude": 8.466275,
+      "latitude": 49.48778
+    },
+    "Marburg": {
+      "ags": "06534014",
+      "longitude": 8.769147,
+      "latitude": 50.809004
+    },
+    "March": {
+      "ags": "08315132",
+      "longitude": 7.78046,
+      "latitude": 48.053089
+    },
+    "Markdorf": {
+      "ags": "08435034",
+      "longitude": 9.389138,
+      "latitude": 47.72035
+    },
+    "Markt Indersdorf": {
+      "ags": "09174131",
+      "longitude": 11.373487,
+      "latitude": 48.361167
+    },
+    "Marktleuthen": {
+      "ags": "09479135",
+      "longitude": 11.994074,
+      "latitude": 50.127998
+    },
+    "Marktredwitz": {
+      "ags": "09479136",
+      "longitude": 12.086076,
+      "latitude": 50.001792
+    },
+    "Marktschorgast": {
+      "ags": "09477139",
+      "longitude": 11.654665,
+      "latitude": 50.093518
+    },
+    "Marl": {
+      "ags": "05562024",
+      "longitude": 7.101811,
+      "latitude": 51.658211
+    },
+    "Marsberg": {
+      "ags": "05958024",
+      "longitude": 8.854984,
+      "latitude": 51.459563
+    },
+    "Marxzell": {
+      "ags": "08215047",
+      "longitude": 8.448322,
+      "latitude": 48.863172
+    },
+    "Mauer": {
+      "ags": "08226048",
+      "longitude": 8.799892,
+      "latitude": 49.339572
+    },
+    "Maulburg": {
+      "ags": "08336057",
+      "longitude": 7.77816,
+      "latitude": 47.640837
+    },
+    "Mayen": {
+      "ags": "07137068",
+      "longitude": 7.222333,
+      "latitude": 50.328707
+    },
+    "Meckesheim": {
+      "ags": "08226049",
+      "longitude": 8.81789,
+      "latitude": 49.32267
+    },
+    "Medebach": {
+      "ags": "05958028",
+      "longitude": 8.704871,
+      "latitude": 51.198074
+    },
+    "Meersburg": {
+      "ags": "08435036",
+      "longitude": 9.273408,
+      "latitude": 47.695076
+    },
+    "Meinerzhagen": {
+      "ags": "05962036",
+      "longitude": 7.638497,
+      "latitude": 51.107434
+    },
+    "Meiningen": {
+      "ags": "16066042",
+      "longitude": 10.415674,
+      "latitude": 50.573947
+    },
+    "Meißen": {
+      "ags": "14627140",
+      "longitude": 13.468635,
+      "latitude": 51.159993
+    },
+    "Meißenheim": {
+      "ags": "08317075",
+      "longitude": 7.775836,
+      "latitude": 48.408333
+    },
+    "Melle": {
+      "ags": "03459024",
+      "longitude": 8.335672,
+      "latitude": 52.201721
+    },
+    "Melsungen": {
+      "ags": "06634014",
+      "longitude": 9.543745,
+      "latitude": 51.131059
+    },
+    "Memmingen": {
+      "ags": "09764000",
+      "longitude": 10.181558,
+      "latitude": 47.984959
+    },
+    "Menden (Sauerland)": {
+      "ags": "05962040",
+      "longitude": 7.795344,
+      "latitude": 51.439281
+    },
+    "Meppen": {
+      "ags": "03454035",
+      "longitude": 7.291674,
+      "latitude": 52.690751
+    },
+    "Merdingen": {
+      "ags": "08315072",
+      "longitude": 7.686737,
+      "latitude": 48.017737
+    },
+    "Merkendorf": {
+      "ags": "09571177",
+      "longitude": 10.701601,
+      "latitude": 49.203432
+    },
+    "Merseburg": {
+      "ags": "15088220",
+      "longitude": 11.992794,
+      "latitude": 51.3571
+    },
+    "Merzhausen": {
+      "ags": "08315073",
+      "longitude": 7.828697,
+      "latitude": 47.966362
+    },
+    "Merzig": {
+      "ags": "10042113",
+      "longitude": 6.64256,
+      "latitude": 49.44354
+    },
+    "Meschede": {
+      "ags": "05958032",
+      "longitude": 8.285176,
+      "latitude": 51.346881
+    },
+    "Messel": {
+      "ags": "06432012",
+      "longitude": 8.7412,
+      "latitude": 49.939275
+    },
+    "Metelen": {
+      "ags": "05566052",
+      "longitude": 7.211686,
+      "latitude": 52.144232
+    },
+    "Mettingen": {
+      "ags": "05566056",
+      "longitude": 7.779092,
+      "latitude": 52.315593
+    },
+    "Mettmann": {
+      "ags": "05158024",
+      "longitude": 6.978743,
+      "latitude": 51.251915
+    },
+    "Meßkirch": {
+      "ags": "08437078",
+      "longitude": 9.111166,
+      "latitude": 47.992608
+    },
+    "Minden": {
+      "ags": "05770024",
+      "longitude": 8.914559,
+      "latitude": 52.288271
+    },
+    "Mittelnkirchen": {
+      "ags": "03359032",
+      "longitude": 9.61251,
+      "latitude": 53.548293
+    },
+    "Mittenaar": {
+      "ags": "06532017",
+      "longitude": 8.379217,
+      "latitude": 50.692135
+    },
+    "Mitterteich": {
+      "ags": "09377141",
+      "longitude": 12.239074,
+      "latitude": 49.949306
+    },
+    "Moers": {
+      "ags": "05170024",
+      "longitude": 6.628027,
+      "latitude": 51.453559
+    },
+    "Monheim (Bayern)": {
+      "ags": "09779186",
+      "longitude": 10.855355,
+      "latitude": 48.841433
+    },
+    "Montabaur": {
+      "ags": "07143048",
+      "longitude": 7.827159,
+      "latitude": 50.436232
+    },
+    "Moos": {
+      "ags": "08335055",
+      "longitude": 8.934137,
+      "latitude": 47.726042
+    },
+    "Moosburg a.d.Isar": {
+      "ags": "09178143",
+      "longitude": 11.935504,
+      "latitude": 48.467702
+    },
+    "Mosbach": {
+      "ags": "08225058",
+      "longitude": 9.146596,
+      "latitude": 49.352037
+    },
+    "Mudau": {
+      "ags": "08225060",
+      "longitude": 9.205835,
+      "latitude": 49.532775
+    },
+    "Muggensturm": {
+      "ags": "08216033",
+      "longitude": 8.276717,
+      "latitude": 48.869678
+    },
+    "Murg": {
+      "ags": "08337076",
+      "longitude": 8.020644,
+      "latitude": 47.55475
+    },
+    "Murnau a.Staffelsee": {
+      "ags": "09180124",
+      "longitude": 11.200765,
+      "latitude": 47.678768
+    },
+    "Möhnesee": {
+      "ags": "05974032",
+      "longitude": 8.131657,
+      "latitude": 51.497716
+    },
+    "Mölln": {
+      "ags": "01053090",
+      "longitude": 10.691022,
+      "latitude": 53.629521
+    },
+    "Mönchengladbach": {
+      "ags": "05116000",
+      "longitude": 6.43161,
+      "latitude": 51.194473
+    },
+    "Mönchweiler": {
+      "ags": "08326037",
+      "longitude": 8.429216,
+      "latitude": 48.101001
+    },
+    "Mörlenbach": {
+      "ags": "06431017",
+      "longitude": 8.737691,
+      "latitude": 49.597539
+    },
+    "Mühlenbach": {
+      "ags": "08317078",
+      "longitude": 8.111663,
+      "latitude": 48.253642
+    },
+    "Mühlhausen": {
+      "ags": "16064046",
+      "longitude": 10.458418,
+      "latitude": 51.209777
+    },
+    "Mühlhausen (Rhein-Neckar-Kreis)": {
+      "ags": "08226054",
+      "longitude": 8.726913,
+      "latitude": 49.248138
+    },
+    "Mühlhausen-Ehingen": {
+      "ags": "08335097",
+      "longitude": 8.810044,
+      "latitude": 47.810044
+    },
+    "Mühlhausen/Thüringen": {
+      "ags": "16064046",
+      "longitude": 10.458418,
+      "latitude": 51.209777
+    },
+    "Mühlheim am Main": {
+      "ags": "06438008",
+      "longitude": 8.835525,
+      "latitude": 50.122715
+    },
+    "Mühlingen": {
+      "ags": "08335057",
+      "longitude": 9.017365,
+      "latitude": 47.912992
+    },
+    "Mülheim an der Ruhr": {
+      "ags": "05117000",
+      "longitude": 6.88505,
+      "latitude": 51.428107
+    },
+    "Müllheim im Markgräflerland": {
+      "ags": "08315074",
+      "longitude": 7.630871,
+      "latitude": 47.808248
+    },
+    "Münchberg": {
+      "ags": "09475154",
+      "longitude": 11.789822,
+      "latitude": 50.191739
+    },
+    "München": {
+      "ags": "09162000",
+      "longitude": 11.575997,
+      "latitude": 48.137683
+    },
+    "Münchhausen": {
+      "ags": "06534015",
+      "longitude": 8.716153,
+      "latitude": 50.960477
+    },
+    "Münster": {
+      "ags": "05515000",
+      "longitude": 7.626804,
+      "latitude": 51.961908
+    },
+    "Münster (Hessen)": {
+      "ags": "06432015",
+      "longitude": 8.859343,
+      "latitude": 49.925685
+    },
+    "Münstertal/Schwarzwald": {
+      "ags": "08315130",
+      "longitude": 7.784148,
+      "latitude": 47.854495
+    },
+    "Nachrodt-Wiblingwerde": {
+      "ags": "05962044",
+      "longitude": 7.63618,
+      "latitude": 51.336185
+    },
+    "Naila": {
+      "ags": "09475156",
+      "longitude": 11.706881,
+      "latitude": 50.330343
+    },
+    "Naumburg (Saale)": {
+      "ags": "15084355",
+      "longitude": 11.809386,
+      "latitude": 51.152814
+    },
+    "Neckarbischofsheim": {
+      "ags": "08226055",
+      "longitude": 8.960914,
+      "latitude": 49.294478
+    },
+    "Neckargemünd": {
+      "ags": "08226056",
+      "longitude": 8.7973,
+      "latitude": 49.394478
+    },
+    "Neckargerach": {
+      "ags": "08225064",
+      "longitude": 9.070811,
+      "latitude": 49.400962
+    },
+    "Neckarsteinach": {
+      "ags": "06431018",
+      "longitude": 8.839114,
+      "latitude": 49.40797
+    },
+    "Neckarzimmern": {
+      "ags": "08225067",
+      "longitude": 9.133187,
+      "latitude": 49.318459
+    },
+    "Neidenstein": {
+      "ags": "08226058",
+      "longitude": 8.887375,
+      "latitude": 49.317522
+    },
+    "Netphen": {
+      "ags": "05970032",
+      "longitude": 8.098414,
+      "latitude": 50.915322
+    },
+    "Neu-Isenburg": {
+      "ags": "06438009",
+      "longitude": 8.6953,
+      "latitude": 50.054636
+    },
+    "Neu-Ulm": {
+      "ags": "09775135",
+      "longitude": 9.998683,
+      "latitude": 48.392999
+    },
+    "Neubrandenburg": {
+      "ags": "13071107",
+      "longitude": 13.25996,
+      "latitude": 53.557345
+    },
+    "Neuburg an der Donau": {
+      "ags": "09185149",
+      "longitude": 11.177543,
+      "latitude": 48.736677
+    },
+    "Neuenburg am Rhein": {
+      "ags": "08315076",
+      "longitude": 7.559796,
+      "latitude": 47.813974
+    },
+    "Neuendettelsau": {
+      "ags": "09571180",
+      "longitude": 10.788624,
+      "latitude": 49.284493
+    },
+    "Neuenkirchen": {
+      "ags": "03359033",
+      "longitude": 9.60691,
+      "latitude": 53.527407
+    },
+    "Neuenkirchen (Kreis Steinfurt)": {
+      "ags": "05566060",
+      "longitude": 7.373611,
+      "latitude": 52.243608
+    },
+    "Neuenrade": {
+      "ags": "05962048",
+      "longitude": 7.77967,
+      "latitude": 51.281925
+    },
+    "Neuhardenberg": {
+      "ags": "12064340",
+      "longitude": 14.237179,
+      "latitude": 52.596345
+    },
+    "Neukirchen-Vluyn": {
+      "ags": "05170028",
+      "longitude": 6.573385,
+      "latitude": 51.447044
+    },
+    "Neulußheim": {
+      "ags": "08226059",
+      "longitude": 8.522135,
+      "latitude": 49.293561
+    },
+    "Neumarkt i.d.OPf.": {
+      "ags": "09373147",
+      "longitude": 11.45894,
+      "latitude": 49.279417
+    },
+    "Neumünster": {
+      "ags": "01004000",
+      "longitude": 9.988422,
+      "latitude": 54.069895
+    },
+    "Neunburg vorm Wald": {
+      "ags": "09376147",
+      "longitude": 12.381852,
+      "latitude": 49.348813
+    },
+    "Neunkirchen": {
+      "ags": "10043114",
+      "longitude": 7.178148,
+      "latitude": 49.345482
+    },
+    "Neunkirchen (Kreis Siegen-Wittgenstein)": {
+      "ags": "05970036",
+      "longitude": 7.993355,
+      "latitude": 50.787894
+    },
+    "Neunkirchen (Neckar-Odenwald-Kreis)": {
+      "ags": "08225068",
+      "longitude": 9.009215,
+      "latitude": 49.387558
+    },
+    "Neuried (Ortenaukreis)": {
+      "ags": "08317151",
+      "longitude": 7.807163,
+      "latitude": 48.467234
+    },
+    "Neuruppin": {
+      "ags": "12068320",
+      "longitude": 12.806498,
+      "latitude": 52.923365
+    },
+    "Neuss": {
+      "ags": "05162024",
+      "longitude": 6.691409,
+      "latitude": 51.198873
+    },
+    "Neustadt a.d.Aisch": {
+      "ags": "09575153",
+      "longitude": 10.612689,
+      "latitude": 49.579782
+    },
+    "Neustadt a.d.Waldnaab": {
+      "ags": "09374139",
+      "longitude": 12.175697,
+      "latitude": 49.732495
+    },
+    "Neustadt an der Weinstraße": {
+      "ags": "07316000",
+      "longitude": 8.140755,
+      "latitude": 49.351983
+    },
+    "Neustadt bei Coburg": {
+      "ags": "09473151",
+      "longitude": 11.122297,
+      "latitude": 50.327062
+    },
+    "Neustrelitz": {
+      "ags": "13071110",
+      "longitude": 13.062278,
+      "latitude": 53.363118
+    },
+    "Neuwied": {
+      "ags": "07138045",
+      "longitude": 7.459692,
+      "latitude": 50.429018
+    },
+    "Niedereschach": {
+      "ags": "08326041",
+      "longitude": 8.528615,
+      "latitude": 48.132561
+    },
+    "Nienburg (Weser)": {
+      "ags": "03256022",
+      "longitude": 9.211648,
+      "latitude": 52.640859
+    },
+    "Nienburg/Weser": {
+      "ags": "03256022",
+      "longitude": 9.211648,
+      "latitude": 52.640859
+    },
+    "Norden": {
+      "ags": "03452019",
+      "longitude": 7.202462,
+      "latitude": 53.59498
+    },
+    "Nordhausen": {
+      "ags": "16062041",
+      "longitude": 10.791619,
+      "latitude": 51.500441
+    },
+    "Nordhorn": {
+      "ags": "03456015",
+      "longitude": 7.071263,
+      "latitude": 52.435804
+    },
+    "Nordrach": {
+      "ags": "08317085",
+      "longitude": 8.078796,
+      "latitude": 48.397329
+    },
+    "Nordwalde": {
+      "ags": "05566064",
+      "longitude": 7.480649,
+      "latitude": 52.084294
+    },
+    "Northeim": {
+      "ags": "03155011",
+      "longitude": 10.000406,
+      "latitude": 51.705681
+    },
+    "Nußloch": {
+      "ags": "08226060",
+      "longitude": 8.69587,
+      "latitude": 49.322794
+    },
+    "Nördlingen": {
+      "ags": "09779194",
+      "longitude": 10.489272,
+      "latitude": 48.85157
+    },
+    "Nümbrecht": {
+      "ags": "05374032",
+      "longitude": 7.540904,
+      "latitude": 50.902351
+    },
+    "Nürnberg": {
+      "ags": "09564000",
+      "longitude": 11.075269,
+      "latitude": 49.450938
+    },
+    "Oberderdingen": {
+      "ags": "08215059",
+      "longitude": 8.80201,
+      "latitude": 49.062716
+    },
+    "Oberharmersbach": {
+      "ags": "08317088",
+      "longitude": 8.126396,
+      "latitude": 48.373266
+    },
+    "Oberhausen": {
+      "ags": "05119000",
+      "longitude": 6.852291,
+      "latitude": 51.470317
+    },
+    "Oberkirch": {
+      "ags": "08317089",
+      "longitude": 8.077097,
+      "latitude": 48.531805
+    },
+    "Oberkotzau": {
+      "ags": "09475158",
+      "longitude": 11.930278,
+      "latitude": 50.263757
+    },
+    "Obernkirchen": {
+      "ags": "03257028",
+      "longitude": 9.130876,
+      "latitude": 52.270718
+    },
+    "Oberried": {
+      "ags": "08315084",
+      "longitude": 7.945766,
+      "latitude": 47.932544
+    },
+    "Obertshausen": {
+      "ags": "06438010",
+      "longitude": 8.848662,
+      "latitude": 50.072108
+    },
+    "Oberwolfach": {
+      "ags": "08317093",
+      "longitude": 8.216772,
+      "latitude": 48.317073
+    },
+    "Obrigheim": {
+      "ags": "08225074",
+      "longitude": 9.089945,
+      "latitude": 49.353176
+    },
+    "Ochsenfurt": {
+      "ags": "09679170",
+      "longitude": 10.060849,
+      "latitude": 49.665427
+    },
+    "Ochtrup": {
+      "ags": "05566068",
+      "longitude": 7.18865,
+      "latitude": 52.208516
+    },
+    "Oelde": {
+      "ags": "05570028",
+      "longitude": 8.146074,
+      "latitude": 51.827467
+    },
+    "Oer-Erkenschwick": {
+      "ags": "05562028",
+      "longitude": 7.260829,
+      "latitude": 51.639877
+    },
+    "Oettingen i.Bay.": {
+      "ags": "09779197",
+      "longitude": 10.605363,
+      "latitude": 48.955274
+    },
+    "Offenbach": {
+      "ags": "06413000",
+      "longitude": 8.764442,
+      "latitude": 50.105567
+    },
+    "Offenbach am Main": {
+      "ags": "06413000",
+      "longitude": 8.764442,
+      "latitude": 50.105567
+    },
+    "Offenburg": {
+      "ags": "08317096",
+      "longitude": 7.944214,
+      "latitude": 48.469474
+    },
+    "Oftersheim": {
+      "ags": "08226062",
+      "longitude": 8.585149,
+      "latitude": 49.368098
+    },
+    "Ohlsbach": {
+      "ags": "08317097",
+      "longitude": 7.993608,
+      "latitude": 48.43135
+    },
+    "Oldenburg": {
+      "ags": "03403000",
+      "longitude": 8.212993,
+      "latitude": 53.140025
+    },
+    "Oldenburg (Oldb)": {
+      "ags": "03403000",
+      "longitude": 8.212993,
+      "latitude": 53.140025
+    },
+    "Olpe": {
+      "ags": "05966024",
+      "longitude": 7.843584,
+      "latitude": 51.02756
+    },
+    "Olpe / Biggesee": {
+      "ags": "05966024",
+      "longitude": 7.843584,
+      "latitude": 51.02756
+    },
+    "Olsberg": {
+      "ags": "05958036",
+      "longitude": 8.489819,
+      "latitude": 51.354567
+    },
+    "Oppenau": {
+      "ags": "08317098",
+      "longitude": 8.165057,
+      "latitude": 48.474717
+    },
+    "Oranienburg": {
+      "ags": "12065256",
+      "longitude": 13.236623,
+      "latitude": 52.754051
+    },
+    "Orsingen-Nenzingen": {
+      "ags": "08335099",
+      "longitude": 8.958608,
+      "latitude": 47.843112
+    },
+    "Ortenberg (Ortenaukreis)": {
+      "ags": "08317100",
+      "longitude": 7.971409,
+      "latitude": 48.451257
+    },
+    "Oschersleben (Bode)": {
+      "ags": "15083415",
+      "longitude": 11.227157,
+      "latitude": 52.026437
+    },
+    "Osnabrück": {
+      "ags": "03404000",
+      "longitude": 8.04205,
+      "latitude": 52.27692
+    },
+    "Ostbevern": {
+      "ags": "05570032",
+      "longitude": 7.839408,
+      "latitude": 52.036085
+    },
+    "Osterburken": {
+      "ags": "08225075",
+      "longitude": 9.426233,
+      "latitude": 49.428346
+    },
+    "Osterhofen": {
+      "ags": "09271141",
+      "longitude": 13.022845,
+      "latitude": 48.699902
+    },
+    "Osterholz-Scharmbeck": {
+      "ags": "03356007",
+      "longitude": 8.782826,
+      "latitude": 53.230402
+    },
+    "Osterode am Harz": {
+      "ags": "03159026",
+      "longitude": 10.248155,
+      "latitude": 51.728407
+    },
+    "Ostheim vor der Rhön": {
+      "ags": "09673153",
+      "longitude": 10.230125,
+      "latitude": 50.457945
+    },
+    "Ottenhöfen im Schwarzwald": {
+      "ags": "08317102",
+      "longitude": 8.152611,
+      "latitude": 48.567952
+    },
+    "Ottersweier": {
+      "ags": "08216041",
+      "longitude": 8.11188,
+      "latitude": 48.669485
+    },
+    "Ottweiler": {
+      "ags": "10043115",
+      "longitude": 7.16207,
+      "latitude": 49.402493
+    },
+    "Otzberg": {
+      "ags": "06432017",
+      "longitude": 8.901184,
+      "latitude": 49.83567
+    },
+    "Owingen": {
+      "ags": "08435047",
+      "longitude": 9.175628,
+      "latitude": 47.810832
+    },
+    "Paderborn": {
+      "ags": "05774032",
+      "longitude": 8.757301,
+      "latitude": 51.719601
+    },
+    "Papenburg": {
+      "ags": "03454041",
+      "longitude": 7.393067,
+      "latitude": 53.078104
+    },
+    "Pappenheim": {
+      "ags": "09577158",
+      "longitude": 10.974589,
+      "latitude": 48.934776
+    },
+    "Parchim": {
+      "ags": "13076108",
+      "longitude": 11.847644,
+      "latitude": 53.425581
+    },
+    "Parsberg": {
+      "ags": "09373151",
+      "longitude": 11.714998,
+      "latitude": 49.160047
+    },
+    "Pasewalk": {
+      "ags": "13075105",
+      "longitude": 13.990282,
+      "latitude": 53.505112
+    },
+    "Passau": {
+      "ags": "09262000",
+      "longitude": 13.458449,
+      "latitude": 48.572926
+    },
+    "Pegnitz": {
+      "ags": "09472175",
+      "longitude": 11.544194,
+      "latitude": 49.756304
+    },
+    "Peine": {
+      "ags": "03157006",
+      "longitude": 10.227076,
+      "latitude": 52.321764
+    },
+    "Peißenberg": {
+      "ags": "09190139",
+      "longitude": 11.063263,
+      "latitude": 47.792462
+    },
+    "Pennigsehl": {
+      "ags": "03256023",
+      "longitude": 9.026812,
+      "latitude": 52.642381
+    },
+    "Penzberg": {
+      "ags": "09190141",
+      "longitude": 11.376279,
+      "latitude": 47.751761
+    },
+    "Perleberg": {
+      "ags": "12070296",
+      "longitude": 11.864297,
+      "latitude": 53.076035
+    },
+    "Petershagen": {
+      "ags": "05770028",
+      "longitude": 8.969816,
+      "latitude": 52.378264
+    },
+    "Pfaffenweiler": {
+      "ags": "08315089",
+      "longitude": 7.75878,
+      "latitude": 47.935869
+    },
+    "Pfeffenhausen": {
+      "ags": "09274172",
+      "longitude": 11.964285,
+      "latitude": 48.665303
+    },
+    "Pfinztal": {
+      "ags": "08215101",
+      "longitude": 8.541756,
+      "latitude": 48.986457
+    },
+    "Pforzheim": {
+      "ags": "08231000",
+      "longitude": 8.699166,
+      "latitude": 48.891285
+    },
+    "Pfreimd": {
+      "ags": "09376153",
+      "longitude": 12.181982,
+      "latitude": 49.494048
+    },
+    "Pfullendorf": {
+      "ags": "08437088",
+      "longitude": 9.255547,
+      "latitude": 47.923774
+    },
+    "Philippsburg": {
+      "ags": "08215066",
+      "longitude": 8.453544,
+      "latitude": 49.236173
+    },
+    "Pirna": {
+      "ags": "14628270",
+      "longitude": 13.938938,
+      "latitude": 50.960723
+    },
+    "Plankstadt": {
+      "ags": "08226063",
+      "longitude": 8.593962,
+      "latitude": 49.392183
+    },
+    "Plattling": {
+      "ags": "09271146",
+      "longitude": 12.873601,
+      "latitude": 48.776597
+    },
+    "Plauen": {
+      "ags": "14523320",
+      "longitude": 12.135285,
+      "latitude": 50.496039
+    },
+    "Plettenberg": {
+      "ags": "05962052",
+      "longitude": 7.874142,
+      "latitude": 51.212418
+    },
+    "Pleystein": {
+      "ags": "09374147",
+      "longitude": 12.409987,
+      "latitude": 49.645547
+    },
+    "Plön": {
+      "ags": "01057057",
+      "longitude": 10.416369,
+      "latitude": 54.158288
+    },
+    "Pohlheim": {
+      "ags": "06531014",
+      "longitude": 8.716165,
+      "latitude": 50.534353
+    },
+    "Porta Westfalica": {
+      "ags": "05770032",
+      "longitude": 8.914539,
+      "latitude": 52.22962
+    },
+    "Potsdam": {
+      "ags": "12054000",
+      "longitude": 13.05358,
+      "latitude": 52.400355
+    },
+    "Preetz": {
+      "ags": "01057062",
+      "longitude": 10.280512,
+      "latitude": 54.231866
+    },
+    "Prenzlau": {
+      "ags": "12073452",
+      "longitude": 13.861671,
+      "latitude": 53.315519
+    },
+    "Pressath": {
+      "ags": "09374149",
+      "longitude": 11.935175,
+      "latitude": 49.769201
+    },
+    "Pritzwalk": {
+      "ags": "12070316",
+      "longitude": 12.17456,
+      "latitude": 53.149444
+    },
+    "Pöttmes": {
+      "ags": "09771156",
+      "longitude": 11.089143,
+      "latitude": 48.584611
+    },
+    "Rabenau": {
+      "ags": "06531015",
+      "longitude": 8.861779,
+      "latitude": 50.674571
+    },
+    "Raddestorf": {
+      "ags": "03256024",
+      "longitude": 8.961702,
+      "latitude": 52.455222
+    },
+    "Radolfzell am Bodensee": {
+      "ags": "08335063",
+      "longitude": 8.968663,
+      "latitude": 47.739107
+    },
+    "Rahden": {
+      "ags": "05770040",
+      "longitude": 8.613029,
+      "latitude": 52.432924
+    },
+    "Rain": {
+      "ags": "09779201",
+      "longitude": 10.921054,
+      "latitude": 48.690496
+    },
+    "Rastatt": {
+      "ags": "08216043",
+      "longitude": 8.202529,
+      "latitude": 48.857703
+    },
+    "Rathenow": {
+      "ags": "12063252",
+      "longitude": 12.332831,
+      "latitude": 52.60768
+    },
+    "Ratingen": {
+      "ags": "05158028",
+      "longitude": 6.849646,
+      "latitude": 51.297037
+    },
+    "Ratzeburg": {
+      "ags": "01053100",
+      "longitude": 10.774492,
+      "latitude": 53.699024
+    },
+    "Rauenberg": {
+      "ags": "08226065",
+      "longitude": 8.70473,
+      "latitude": 49.266186
+    },
+    "Ravensburg": {
+      "ags": "08436064",
+      "longitude": 9.615089,
+      "latitude": 47.78366
+    },
+    "Ravenstein": {
+      "ags": "08225114",
+      "longitude": 9.508202,
+      "latitude": 49.401829
+    },
+    "Recke": {
+      "ags": "05566072",
+      "longitude": 7.718617,
+      "latitude": 52.370571
+    },
+    "Recklinghausen": {
+      "ags": "05562032",
+      "longitude": 7.197544,
+      "latitude": 51.614576
+    },
+    "Rees": {
+      "ags": "05154044",
+      "longitude": 6.39621,
+      "latitude": 51.759506
+    },
+    "Regen": {
+      "ags": "09276138",
+      "longitude": 13.126196,
+      "latitude": 48.970244
+    },
+    "Regensburg": {
+      "ags": "09362000",
+      "longitude": 12.101745,
+      "latitude": 49.015249
+    },
+    "Rehau": {
+      "ags": "09475162",
+      "longitude": 12.035833,
+      "latitude": 50.248373
+    },
+    "Rehburg-Loccum": {
+      "ags": "03256025",
+      "longitude": 9.225712,
+      "latitude": 52.470153
+    },
+    "Reichartshausen": {
+      "ags": "08226066",
+      "longitude": 8.94521,
+      "latitude": 49.355552
+    },
+    "Reichenau": {
+      "ags": "08335066",
+      "longitude": 9.060705,
+      "latitude": 47.698036
+    },
+    "Reilingen": {
+      "ags": "08226068",
+      "longitude": 8.566677,
+      "latitude": 49.29268
+    },
+    "Reinheim": {
+      "ags": "06432019",
+      "longitude": 8.834738,
+      "latitude": 49.826054
+    },
+    "Reiskirchen": {
+      "ags": "06531016",
+      "longitude": 8.832437,
+      "latitude": 50.595897
+    },
+    "Remscheid": {
+      "ags": "05120000",
+      "longitude": 7.194356,
+      "latitude": 51.179878
+    },
+    "Renchen": {
+      "ags": "08317110",
+      "longitude": 8.013581,
+      "latitude": 48.587888
+    },
+    "Rendsburg": {
+      "ags": "01058135",
+      "longitude": 9.663206,
+      "latitude": 54.306495
+    },
+    "Reute": {
+      "ags": "08316036",
+      "longitude": 7.821489,
+      "latitude": 48.082424
+    },
+    "Reutlingen": {
+      "ags": "08415061",
+      "longitude": 9.212006,
+      "latitude": 48.49208
+    },
+    "Rheda-Wiedenbrück": {
+      "ags": "05754028",
+      "longitude": 8.293327,
+      "latitude": 51.855343
+    },
+    "Rheinau": {
+      "ags": "08317153",
+      "longitude": 7.939856,
+      "latitude": 48.664363
+    },
+    "Rheinberg": {
+      "ags": "05170032",
+      "longitude": 6.602755,
+      "latitude": 51.545023
+    },
+    "Rheine": {
+      "ags": "05566076",
+      "longitude": 7.438651,
+      "latitude": 52.279214
+    },
+    "Rheinfelden (Baden)": {
+      "ags": "08336069",
+      "longitude": 7.78365,
+      "latitude": 47.561128
+    },
+    "Rheinhausen im Breisgau": {
+      "ags": "08316053",
+      "longitude": 7.710299,
+      "latitude": 48.224065
+    },
+    "Rheinmünster": {
+      "ags": "08216063",
+      "longitude": 8.046134,
+      "latitude": 48.746539
+    },
+    "Rheinstetten": {
+      "ags": "08215108",
+      "longitude": 8.292901,
+      "latitude": 48.959096
+    },
+    "Rickenbach": {
+      "ags": "08337090",
+      "longitude": 7.980212,
+      "latitude": 47.619901
+    },
+    "Riegel am Kaiserstuhl": {
+      "ags": "08316037",
+      "longitude": 7.747913,
+      "latitude": 48.151551
+    },
+    "Rielasingen-Worblingen": {
+      "ags": "08335100",
+      "longitude": 8.846,
+      "latitude": 47.728398
+    },
+    "Riesa": {
+      "ags": "14627230",
+      "longitude": 13.304633,
+      "latitude": 51.30251
+    },
+    "Rietberg": {
+      "ags": "05754032",
+      "longitude": 8.427337,
+      "latitude": 51.808062
+    },
+    "Rimbach": {
+      "ags": "06431019",
+      "longitude": 8.756412,
+      "latitude": 49.623998
+    },
+    "Ringsheim": {
+      "ags": "08317113",
+      "longitude": 7.778635,
+      "latitude": 48.24673
+    },
+    "Rinteln": {
+      "ags": "03257031",
+      "longitude": 9.079841,
+      "latitude": 52.186989
+    },
+    "Rockenhausen": {
+      "ags": "07333502",
+      "longitude": 7.823609,
+      "latitude": 49.628859
+    },
+    "Rodgau": {
+      "ags": "06438011",
+      "longitude": 8.88533,
+      "latitude": 50.024355
+    },
+    "Roding": {
+      "ags": "09372153",
+      "longitude": 12.51827,
+      "latitude": 49.193203
+    },
+    "Rosenberg (Neckar-Odenwald-Kreis)": {
+      "ags": "08225082",
+      "longitude": 9.474974,
+      "latitude": 49.456285
+    },
+    "Rostock": {
+      "ags": "13003000",
+      "longitude": 12.135993,
+      "latitude": 54.088548
+    },
+    "Rotenburg (Wümme)": {
+      "ags": "03357039",
+      "longitude": 9.403666,
+      "latitude": 53.110417
+    },
+    "Rotenburg/Wümme": {
+      "ags": "03357039",
+      "longitude": 9.403666,
+      "latitude": 53.110417
+    },
+    "Roth": {
+      "ags": "09576143",
+      "longitude": 11.090664,
+      "latitude": 49.244523
+    },
+    "Rothenburg ob der Tauber": {
+      "ags": "09571193",
+      "longitude": 10.179283,
+      "latitude": 49.377149
+    },
+    "Rottenburg a.d.Laaber": {
+      "ags": "09274176",
+      "longitude": 12.027732,
+      "latitude": 48.702367
+    },
+    "Rottweil": {
+      "ags": "08325049",
+      "longitude": 8.627337,
+      "latitude": 48.167866
+    },
+    "Roßdorf": {
+      "ags": "06432020",
+      "longitude": 8.756709,
+      "latitude": 49.85762
+    },
+    "Roßtal": {
+      "ags": "09573125",
+      "longitude": 10.886133,
+      "latitude": 49.398892
+    },
+    "Rust": {
+      "ags": "08317114",
+      "longitude": 7.726081,
+      "latitude": 48.269294
+    },
+    "Rödermark": {
+      "ags": "06438012",
+      "longitude": 8.827442,
+      "latitude": 49.978893
+    },
+    "Röthenbach a.d.Pegnitz": {
+      "ags": "09574152",
+      "longitude": 11.238754,
+      "latitude": 49.482066
+    },
+    "Rümmingen": {
+      "ags": "08336073",
+      "longitude": 7.642922,
+      "latitude": 47.641307
+    },
+    "Rüthen": {
+      "ags": "05974036",
+      "longitude": 8.431127,
+      "latitude": 51.491486
+    },
+    "Saalfeld": {
+      "ags": "16073077",
+      "longitude": 11.361357,
+      "latitude": 50.647648
+    },
+    "Saalfeld/Saale": {
+      "ags": "16073077",
+      "longitude": 11.361357,
+      "latitude": 50.647648
+    },
+    "Saarbrücken": {
+      "ags": "10041100",
+      "longitude": 6.995542,
+      "latitude": 49.236608
+    },
+    "Saarlouis": {
+      "ags": "10044115",
+      "longitude": 6.75122,
+      "latitude": 49.31506
+    },
+    "Saerbeck": {
+      "ags": "05566080",
+      "longitude": 7.633669,
+      "latitude": 52.173086
+    },
+    "Salem": {
+      "ags": "08435052",
+      "longitude": 9.310691,
+      "latitude": 47.759725
+    },
+    "Salzwedel": {
+      "ags": "15081455",
+      "longitude": 11.153862,
+      "latitude": 52.852801
+    },
+    "Sandhausen": {
+      "ags": "08226076",
+      "longitude": 8.658493,
+      "latitude": 49.342601
+    },
+    "Sangerhausen": {
+      "ags": "15087370",
+      "longitude": 11.298597,
+      "latitude": 51.473662
+    },
+    "Sasbach (Ortenaukreis)": {
+      "ags": "08317116",
+      "longitude": 8.091829,
+      "latitude": 48.638758
+    },
+    "Sasbach am Kaiserstuhl": {
+      "ags": "08316038",
+      "longitude": 7.616064,
+      "latitude": 48.13972
+    },
+    "Sasbachwalden": {
+      "ags": "08317118",
+      "longitude": 8.125871,
+      "latitude": 48.618538
+    },
+    "Sassenberg": {
+      "ags": "05570036",
+      "longitude": 8.041446,
+      "latitude": 51.988098
+    },
+    "Sauldorf": {
+      "ags": "08437123",
+      "longitude": 9.106323,
+      "latitude": 47.94256
+    },
+    "Schaafheim": {
+      "ags": "06432021",
+      "longitude": 9.007365,
+      "latitude": 49.921287
+    },
+    "Schalksmühle": {
+      "ags": "05962056",
+      "longitude": 7.529389,
+      "latitude": 51.241352
+    },
+    "Schallbach": {
+      "ags": "08336075",
+      "longitude": 7.626845,
+      "latitude": 47.654705
+    },
+    "Schallstadt": {
+      "ags": "08315098",
+      "longitude": 7.760755,
+      "latitude": 47.957208
+    },
+    "Scheeßel": {
+      "ags": "03357041",
+      "longitude": 9.482765,
+      "latitude": 53.168787
+    },
+    "Schefflenz": {
+      "ags": "08225115",
+      "longitude": 9.279178,
+      "latitude": 49.401352
+    },
+    "Scheinfeld": {
+      "ags": "09575161",
+      "longitude": 10.462384,
+      "latitude": 49.665093
+    },
+    "Schenkenzell": {
+      "ags": "08325050",
+      "longitude": 8.371174,
+      "latitude": 48.310998
+    },
+    "Schermbeck": {
+      "ags": "05170036",
+      "longitude": 6.87098,
+      "latitude": 51.692901
+    },
+    "Schifferstadt": {
+      "ags": "07338025",
+      "longitude": 8.374595,
+      "latitude": 49.385557
+    },
+    "Schiltach": {
+      "ags": "08325051",
+      "longitude": 8.342344,
+      "latitude": 48.290209
+    },
+    "Schleiz": {
+      "ags": "16075098",
+      "longitude": 11.807287,
+      "latitude": 50.577418
+    },
+    "Schleswig": {
+      "ags": "01059075",
+      "longitude": 9.566657,
+      "latitude": 54.514941
+    },
+    "Schliengen": {
+      "ags": "08336078",
+      "longitude": 7.577673,
+      "latitude": 47.754977
+    },
+    "Schluchsee": {
+      "ags": "08315102",
+      "longitude": 8.179958,
+      "latitude": 47.818958
+    },
+    "Schlüchtern": {
+      "ags": "06435025",
+      "longitude": 9.524202,
+      "latitude": 50.347107
+    },
+    "Schmallenberg": {
+      "ags": "05958040",
+      "longitude": 8.285496,
+      "latitude": 51.153811
+    },
+    "Schnaittach": {
+      "ags": "09574155",
+      "longitude": 11.341063,
+      "latitude": 49.559467
+    },
+    "Schonach im Schwarzwald": {
+      "ags": "08326055",
+      "longitude": 8.199878,
+      "latitude": 48.143166
+    },
+    "Schopfheim": {
+      "ags": "08336081",
+      "longitude": 7.822962,
+      "latitude": 47.650141
+    },
+    "Schriesheim": {
+      "ags": "08226082",
+      "longitude": 8.664038,
+      "latitude": 49.47608
+    },
+    "Schrobenhausen": {
+      "ags": "09185158",
+      "longitude": 11.264967,
+      "latitude": 48.561245
+    },
+    "Schuttertal": {
+      "ags": "08317121",
+      "longitude": 7.956647,
+      "latitude": 48.269141
+    },
+    "Schutterwald": {
+      "ags": "08317122",
+      "longitude": 7.887414,
+      "latitude": 48.453676
+    },
+    "Schwabach": {
+      "ags": "09565000",
+      "longitude": 11.024451,
+      "latitude": 49.328888
+    },
+    "Schwabmünchen": {
+      "ags": "09772200",
+      "longitude": 10.757701,
+      "latitude": 48.179039
+    },
+    "Schwalmstadt": {
+      "ags": "06634022",
+      "longitude": 9.188384,
+      "latitude": 50.912032
+    },
+    "Schwanau": {
+      "ags": "08317150",
+      "longitude": 7.757697,
+      "latitude": 48.386219
+    },
+    "Schwandorf": {
+      "ags": "09376161",
+      "longitude": 12.108976,
+      "latitude": 49.327638
+    },
+    "Schwarzach": {
+      "ags": "08225116",
+      "longitude": 8.983173,
+      "latitude": 49.373813
+    },
+    "Schwarzenbach a.d.Saale": {
+      "ags": "09475168",
+      "longitude": 11.938077,
+      "latitude": 50.221068
+    },
+    "Schwedt/Oder": {
+      "ags": "12073532",
+      "longitude": 14.287861,
+      "latitude": 53.055494
+    },
+    "Schweinfurt": {
+      "ags": "09662000",
+      "longitude": 10.230301,
+      "latitude": 50.045505
+    },
+    "Schwelm": {
+      "ags": "05954024",
+      "longitude": 7.29187,
+      "latitude": 51.284
+    },
+    "Schwenningen (Landkreis Sigmaringen)": {
+      "ags": "08437102",
+      "longitude": 8.997429,
+      "latitude": 48.10473
+    },
+    "Schwerin": {
+      "ags": "13004000",
+      "longitude": 11.414434,
+      "latitude": 53.628545
+    },
+    "Schwerte": {
+      "ags": "05978028",
+      "longitude": 7.568982,
+      "latitude": 51.441141
+    },
+    "Schwetzingen": {
+      "ags": "08226084",
+      "longitude": 8.574386,
+      "latitude": 49.384642
+    },
+    "Schwäbisch Hall": {
+      "ags": "08127076",
+      "longitude": 9.735145,
+      "latitude": 49.112856
+    },
+    "Schwörstadt": {
+      "ags": "08336082",
+      "longitude": 7.881039,
+      "latitude": 47.594036
+    },
+    "Schöffengrund": {
+      "ags": "06532018",
+      "longitude": 8.471066,
+      "latitude": 50.496449
+    },
+    "Schönau (Rhein-Neckar-Kreis)": {
+      "ags": "08226080",
+      "longitude": 8.808894,
+      "latitude": 49.435936
+    },
+    "Schönau im Schwarzwald": {
+      "ags": "08336079",
+      "longitude": 7.894115,
+      "latitude": 47.786085
+    },
+    "Schönbrunn": {
+      "ags": "08226081",
+      "longitude": 8.92908,
+      "latitude": 49.410744
+    },
+    "Schönenberg": {
+      "ags": "08336080",
+      "longitude": 7.880934,
+      "latitude": 47.793602
+    },
+    "Schönwald": {
+      "ags": "09479150",
+      "longitude": 12.088155,
+      "latitude": 50.198824
+    },
+    "Schönwald im Schwarzwald": {
+      "ags": "08326054",
+      "longitude": 8.201148,
+      "latitude": 48.101542
+    },
+    "Seckach": {
+      "ags": "08225091",
+      "longitude": 9.335898,
+      "latitude": 49.442654
+    },
+    "Seebach (Ortenaukreis)": {
+      "ags": "08317126",
+      "longitude": 8.169128,
+      "latitude": 48.57575
+    },
+    "Seelbach (Ortenaukreis)": {
+      "ags": "08317127",
+      "longitude": 7.940929,
+      "latitude": 48.310109
+    },
+    "Seelow": {
+      "ags": "12064448",
+      "longitude": 14.381058,
+      "latitude": 52.533809
+    },
+    "Selb": {
+      "ags": "09479152",
+      "longitude": 12.13074,
+      "latitude": 50.169756
+    },
+    "Selbitz": {
+      "ags": "09475171",
+      "longitude": 11.7481,
+      "latitude": 50.31501
+    },
+    "Seligenstadt": {
+      "ags": "06438013",
+      "longitude": 8.972603,
+      "latitude": 50.04432
+    },
+    "Selm": {
+      "ags": "05978032",
+      "longitude": 7.468573,
+      "latitude": 51.70035
+    },
+    "Sendenhorst": {
+      "ags": "05570040",
+      "longitude": 7.82746,
+      "latitude": 51.84466
+    },
+    "Senftenberg": {
+      "ags": "12066304",
+      "longitude": 14.004312,
+      "latitude": 51.518751
+    },
+    "Seukendorf": {
+      "ags": "09573126",
+      "longitude": 10.877123,
+      "latitude": 49.489647
+    },
+    "Sexau": {
+      "ags": "08316039",
+      "longitude": 7.90734,
+      "latitude": 48.102953
+    },
+    "Siegbach": {
+      "ags": "06532019",
+      "longitude": 8.417402,
+      "latitude": 50.734708
+    },
+    "Siegburg": {
+      "ags": "05382060",
+      "longitude": 7.2049,
+      "latitude": 50.796665
+    },
+    "Siegelsbach": {
+      "ags": "08125087",
+      "longitude": 9.089791,
+      "latitude": 49.271185
+    },
+    "Siegen": {
+      "ags": "05970040",
+      "longitude": 8.024625,
+      "latitude": 50.874559
+    },
+    "Sigmaringen": {
+      "ags": "08437104",
+      "longitude": 9.214788,
+      "latitude": 48.086623
+    },
+    "Simbach a.Inn": {
+      "ags": "09277145",
+      "longitude": 13.015233,
+      "latitude": 48.262787
+    },
+    "Simmern": {
+      "ags": "07140144",
+      "longitude": 7.522062,
+      "latitude": 49.985095
+    },
+    "Simonswald": {
+      "ags": "08316042",
+      "longitude": 8.056469,
+      "latitude": 48.10043
+    },
+    "Singen (Hohentwiel)": {
+      "ags": "08335075",
+      "longitude": 8.835117,
+      "latitude": 47.759711
+    },
+    "Sinn": {
+      "ags": "06532020",
+      "longitude": 8.33121,
+      "latitude": 50.652878
+    },
+    "Sinsheim": {
+      "ags": "08226085",
+      "longitude": 8.878701,
+      "latitude": 49.252996
+    },
+    "Sinzheim": {
+      "ags": "08216049",
+      "longitude": 8.163518,
+      "latitude": 48.760234
+    },
+    "Sipplingen": {
+      "ags": "08435053",
+      "longitude": 9.098441,
+      "latitude": 47.79642
+    },
+    "Soest": {
+      "ags": "05974040",
+      "longitude": 8.106308,
+      "latitude": 51.572543
+    },
+    "Solingen": {
+      "ags": "05122000",
+      "longitude": 7.085665,
+      "latitude": 51.171718
+    },
+    "Solms": {
+      "ags": "06532021",
+      "longitude": 8.405659,
+      "latitude": 50.538809
+    },
+    "Soltau": {
+      "ags": "03358021",
+      "longitude": 9.837525,
+      "latitude": 52.987347
+    },
+    "Sondershausen": {
+      "ags": "16065067",
+      "longitude": 10.871992,
+      "latitude": 51.368377
+    },
+    "Sonneberg": {
+      "ags": "16072018",
+      "longitude": 11.175725,
+      "latitude": 50.357569
+    },
+    "Spalt": {
+      "ags": "09576147",
+      "longitude": 10.92494,
+      "latitude": 49.176045
+    },
+    "Spechbach": {
+      "ags": "08226086",
+      "longitude": 8.884229,
+      "latitude": 49.346244
+    },
+    "Speyer": {
+      "ags": "07318000",
+      "longitude": 8.436572,
+      "latitude": 49.316172
+    },
+    "Sprockhövel": {
+      "ags": "05954028",
+      "longitude": 7.244016,
+      "latitude": 51.361402
+    },
+    "St. Blasien": {
+      "ags": "08337097",
+      "longitude": 8.125605,
+      "latitude": 47.761671
+    },
+    "St. Georgen im Schwarzwald": {
+      "ags": "08326052",
+      "longitude": 8.332259,
+      "latitude": 48.126225
+    },
+    "St. Leon-Rot": {
+      "ags": "08226103",
+      "longitude": 8.599891,
+      "latitude": 49.267197
+    },
+    "St. Märgen": {
+      "ags": "08315094",
+      "longitude": 8.092884,
+      "latitude": 48.007889
+    },
+    "St. Peter": {
+      "ags": "08315095",
+      "longitude": 8.033628,
+      "latitude": 48.015753
+    },
+    "St. Wendel": {
+      "ags": "10046117",
+      "longitude": 7.173032,
+      "latitude": 49.468359
+    },
+    "Stade": {
+      "ags": "03359038",
+      "longitude": 9.475977,
+      "latitude": 53.601302
+    },
+    "Stadthagen": {
+      "ags": "03257035",
+      "longitude": 9.205815,
+      "latitude": 52.323705
+    },
+    "Stadtlohn": {
+      "ags": "05554056",
+      "longitude": 6.918003,
+      "latitude": 51.992602
+    },
+    "Staufen im Breisgau": {
+      "ags": "08315108",
+      "longitude": 7.729921,
+      "latitude": 47.880529
+    },
+    "Staufenberg": {
+      "ags": "06531017",
+      "longitude": 8.732286,
+      "latitude": 50.659884
+    },
+    "Staßfurt": {
+      "ags": "15089310",
+      "longitude": 11.584398,
+      "latitude": 51.850762
+    },
+    "Stegen": {
+      "ags": "08315109",
+      "longitude": 7.964023,
+      "latitude": 47.983828
+    },
+    "Stein": {
+      "ags": "09573127",
+      "longitude": 11.015582,
+      "latitude": 49.414352
+    },
+    "Steinach": {
+      "ags": "08317129",
+      "longitude": 8.0571,
+      "latitude": 48.303005
+    },
+    "Steinen": {
+      "ags": "08336084",
+      "longitude": 7.73952,
+      "latitude": 47.643739
+    },
+    "Steinfurt": {
+      "ags": "05566084",
+      "longitude": 7.395195,
+      "latitude": 52.125169
+    },
+    "Steinkirchen": {
+      "ags": "03359039",
+      "longitude": 9.610086,
+      "latitude": 53.565364
+    },
+    "Steinmauern": {
+      "ags": "08216052",
+      "longitude": 8.198767,
+      "latitude": 48.900452
+    },
+    "Steißlingen": {
+      "ags": "08335077",
+      "longitude": 8.92425,
+      "latitude": 47.79781
+    },
+    "Stemmen": {
+      "ags": "03357046",
+      "longitude": 9.554485,
+      "latitude": 53.223891
+    },
+    "Stendal": {
+      "ags": "15090535",
+      "longitude": 11.858833,
+      "latitude": 52.605755
+    },
+    "Stetten (Bodenseekreis)": {
+      "ags": "08435054",
+      "longitude": 9.300569,
+      "latitude": 47.692691
+    },
+    "Stetten am kalten Markt": {
+      "ags": "08437107",
+      "longitude": 9.077554,
+      "latitude": 48.121999
+    },
+    "Steyerberg": {
+      "ags": "03256030",
+      "longitude": 9.026193,
+      "latitude": 52.56739
+    },
+    "Stockach": {
+      "ags": "08335079",
+      "longitude": 9.00899,
+      "latitude": 47.848855
+    },
+    "Stolzenau": {
+      "ags": "03256032",
+      "longitude": 9.07761,
+      "latitude": 52.510921
+    },
+    "Straelen": {
+      "ags": "05154052",
+      "longitude": 6.266608,
+      "latitude": 51.444776
+    },
+    "Stralsund": {
+      "ags": "13073088",
+      "longitude": 13.089973,
+      "latitude": 54.313975
+    },
+    "Strausberg": {
+      "ags": "12064472",
+      "longitude": 13.881977,
+      "latitude": 52.579644
+    },
+    "Stutensee": {
+      "ags": "08215109",
+      "longitude": 8.470789,
+      "latitude": 49.063748
+    },
+    "Stuttgart": {
+      "ags": "08111000",
+      "longitude": 9.177734,
+      "latitude": 48.775817
+    },
+    "Stühlingen": {
+      "ags": "08337106",
+      "longitude": 8.445849,
+      "latitude": 47.745475
+    },
+    "Suhl": {
+      "ags": "16054000",
+      "longitude": 10.691867,
+      "latitude": 50.609218
+    },
+    "Sulzbach-Rosenberg": {
+      "ags": "09371151",
+      "longitude": 11.756146,
+      "latitude": 49.495802
+    },
+    "Sulzburg": {
+      "ags": "08315111",
+      "longitude": 7.710087,
+      "latitude": 47.839883
+    },
+    "Sulzfeld": {
+      "ags": "08215082",
+      "longitude": 8.856733,
+      "latitude": 49.103766
+    },
+    "Sundern (Sauerland)": {
+      "ags": "05958044",
+      "longitude": 8.005553,
+      "latitude": 51.330125
+    },
+    "Syke": {
+      "ags": "03251041",
+      "longitude": 8.816336,
+      "latitude": 52.914548
+    },
+    "Sylt": {
+      "ags": "01054168",
+      "longitude": 8.30875,
+      "latitude": 54.90786
+    },
+    "Sögel": {
+      "ags": "03454047",
+      "longitude": 7.522411,
+      "latitude": 52.839563
+    },
+    "Sölden": {
+      "ags": "08315107",
+      "longitude": 7.809109,
+      "latitude": 47.932118
+    },
+    "Sömmerda": {
+      "ags": "16068051",
+      "longitude": 11.118975,
+      "latitude": 51.159368
+    },
+    "Tauberbischofsheim": {
+      "ags": "08128115",
+      "longitude": 9.662778,
+      "latitude": 49.622047
+    },
+    "Tecklenburg": {
+      "ags": "05566088",
+      "longitude": 7.814244,
+      "latitude": 52.219392
+    },
+    "Teisendorf": {
+      "ags": "09172134",
+      "longitude": 12.820465,
+      "latitude": 47.849858
+    },
+    "Telgte": {
+      "ags": "05570044",
+      "longitude": 7.784719,
+      "latitude": 51.983637
+    },
+    "Tengen": {
+      "ags": "08335080",
+      "longitude": 8.661028,
+      "latitude": 47.821272
+    },
+    "Teningen": {
+      "ags": "08316043",
+      "longitude": 7.810263,
+      "latitude": 48.126973
+    },
+    "Thannhausen": {
+      "ags": "09774185",
+      "longitude": 10.470124,
+      "latitude": 48.282534
+    },
+    "Thiersheim": {
+      "ags": "09479158",
+      "longitude": 12.128961,
+      "latitude": 50.075961
+    },
+    "Thurnau": {
+      "ags": "09477157",
+      "longitude": 11.392859,
+      "latitude": 50.025545
+    },
+    "Titisee-Neustadt": {
+      "ags": "08315113",
+      "longitude": 8.208431,
+      "latitude": 47.916511
+    },
+    "Todtmoos": {
+      "ags": "08337108",
+      "longitude": 8.000825,
+      "latitude": 47.739405
+    },
+    "Todtnau": {
+      "ags": "08336087",
+      "longitude": 7.947591,
+      "latitude": 47.82939
+    },
+    "Torgau": {
+      "ags": "14730310",
+      "longitude": 13.004299,
+      "latitude": 51.558563
+    },
+    "Treuchtlingen": {
+      "ags": "09577173",
+      "longitude": 10.905634,
+      "latitude": 48.9582
+    },
+    "Triberg im Schwarzwald": {
+      "ags": "08326060",
+      "longitude": 8.231158,
+      "latitude": 48.128904
+    },
+    "Tunau": {
+      "ags": "08336089",
+      "longitude": 7.923595,
+      "latitude": 47.786246
+    },
+    "Tuttlingen": {
+      "ags": "08327050",
+      "longitude": 8.818761,
+      "latitude": 47.983725
+    },
+    "Tönning": {
+      "ags": "01054138",
+      "longitude": 8.941868,
+      "latitude": 54.31662
+    },
+    "Tübingen": {
+      "ags": "08416041",
+      "longitude": 9.054572,
+      "latitude": 48.520863
+    },
+    "Ubstadt-Weiher": {
+      "ags": "08215084",
+      "longitude": 8.631072,
+      "latitude": 49.160402
+    },
+    "Uchte": {
+      "ags": "03256033",
+      "longitude": 8.907246,
+      "latitude": 52.499408
+    },
+    "Uelzen": {
+      "ags": "03360025",
+      "longitude": 10.560601,
+      "latitude": 52.96495
+    },
+    "Uetersen": {
+      "ags": "01056049",
+      "longitude": 9.662396,
+      "latitude": 53.684196
+    },
+    "Uffenheim": {
+      "ags": "09575168",
+      "longitude": 10.23417,
+      "latitude": 49.544139
+    },
+    "Uhldingen-Mühlhofen": {
+      "ags": "08435066",
+      "longitude": 9.245612,
+      "latitude": 47.735636
+    },
+    "Ulm": {
+      "ags": "08421000",
+      "longitude": 9.990402,
+      "latitude": 48.398454
+    },
+    "Umkirch": {
+      "ags": "08315115",
+      "longitude": 7.761774,
+      "latitude": 48.032065
+    },
+    "Unna": {
+      "ags": "05978036",
+      "longitude": 7.689932,
+      "latitude": 51.534878
+    },
+    "Unterkirnach": {
+      "ags": "08326065",
+      "longitude": 8.366416,
+      "latitude": 48.078557
+    },
+    "Utzenfeld": {
+      "ags": "08336090",
+      "longitude": 7.916875,
+      "latitude": 47.801761
+    },
+    "Vahlde": {
+      "ags": "03357049",
+      "longitude": 9.63205,
+      "latitude": 53.184661
+    },
+    "Vechta": {
+      "ags": "03460009",
+      "longitude": 8.284656,
+      "latitude": 52.726848
+    },
+    "Velbert": {
+      "ags": "05158032",
+      "longitude": 7.041629,
+      "latitude": 51.340048
+    },
+    "Verden (Aller)": {
+      "ags": "03361012",
+      "longitude": 9.231105,
+      "latitude": 52.923403
+    },
+    "Versmold": {
+      "ags": "05754048",
+      "longitude": 8.155495,
+      "latitude": 52.040049
+    },
+    "Viechtach": {
+      "ags": "09276144",
+      "longitude": 12.884245,
+      "latitude": 49.081812
+    },
+    "Viernheim": {
+      "ags": "06431020",
+      "longitude": 8.581954,
+      "latitude": 49.537068
+    },
+    "Viersen": {
+      "ags": "05166032",
+      "longitude": 6.388284,
+      "latitude": 51.25896
+    },
+    "Villingen-Schwenningen": {
+      "ags": "08326074",
+      "longitude": 8.459649,
+      "latitude": 48.058255
+    },
+    "Vilshofen an der Donau": {
+      "ags": "09275154",
+      "longitude": 13.184559,
+      "latitude": 48.634144
+    },
+    "Vlotho": {
+      "ags": "05758036",
+      "longitude": 8.860068,
+      "latitude": 52.165489
+    },
+    "Voerde (Niederrhein)": {
+      "ags": "05170044",
+      "longitude": 6.684584,
+      "latitude": 51.595497
+    },
+    "Vogtsburg im Kaiserstuhl": {
+      "ags": "08315133",
+      "longitude": 7.629966,
+      "latitude": 48.088977
+    },
+    "Vohenstrauß": {
+      "ags": "09374162",
+      "longitude": 12.341779,
+      "latitude": 49.623078
+    },
+    "Volkertshausen": {
+      "ags": "08335081",
+      "longitude": 8.869619,
+      "latitude": 47.821701
+    },
+    "Vreden": {
+      "ags": "05554068",
+      "longitude": 6.824021,
+      "latitude": 52.036087
+    },
+    "Vöhrenbach": {
+      "ags": "08326068",
+      "longitude": 8.304492,
+      "latitude": 48.045545
+    },
+    "Vöhringen": {
+      "ags": "09775162",
+      "longitude": 10.076052,
+      "latitude": 48.277272
+    },
+    "Völklingen": {
+      "ags": "10041519",
+      "longitude": 6.85431,
+      "latitude": 49.249592
+    },
+    "Vörstetten": {
+      "ags": "08316045",
+      "longitude": 7.849274,
+      "latitude": 48.065026
+    },
+    "Wadersloh": {
+      "ags": "05570048",
+      "longitude": 8.245997,
+      "latitude": 51.73696
+    },
+    "Waghäusel": {
+      "ags": "08215106",
+      "longitude": 8.514287,
+      "latitude": 49.250734
+    },
+    "Waiblingen": {
+      "ags": "08119079",
+      "longitude": 9.314525,
+      "latitude": 48.83001
+    },
+    "Waibstadt": {
+      "ags": "08226091",
+      "longitude": 8.920252,
+      "latitude": 49.299852
+    },
+    "Waidhaus": {
+      "ags": "09374164",
+      "longitude": 12.494017,
+      "latitude": 49.641236
+    },
+    "Wald-Michelbach": {
+      "ags": "06431021",
+      "longitude": 8.83014,
+      "latitude": 49.570696
+    },
+    "Waldbronn": {
+      "ags": "08215110",
+      "longitude": 8.461134,
+      "latitude": 48.931426
+    },
+    "Waldbrunn": {
+      "ags": "08225118",
+      "longitude": 9.076699,
+      "latitude": 49.463217
+    },
+    "Waldkirch": {
+      "ags": "08316056",
+      "longitude": 7.961225,
+      "latitude": 48.093941
+    },
+    "Waldkirchen": {
+      "ags": "09272151",
+      "longitude": 13.599855,
+      "latitude": 48.730908
+    },
+    "Waldsassen": {
+      "ags": "09377158",
+      "longitude": 12.30533,
+      "latitude": 50.003499
+    },
+    "Waldshut-Tiengen": {
+      "ags": "08337126",
+      "longitude": 8.271113,
+      "latitude": 47.632439
+    },
+    "Waldsolms": {
+      "ags": "06532022",
+      "longitude": 8.494888,
+      "latitude": 50.433995
+    },
+    "Walldorf": {
+      "ags": "08226095",
+      "longitude": 8.642764,
+      "latitude": 49.303151
+    },
+    "Walldürn": {
+      "ags": "08225109",
+      "longitude": 9.368531,
+      "latitude": 49.582516
+    },
+    "Walsrode": {
+      "ags": "03358024",
+      "longitude": 9.59609,
+      "latitude": 52.861848
+    },
+    "Waltrop": {
+      "ags": "05562036",
+      "longitude": 7.400687,
+      "latitude": 51.622128
+    },
+    "Walzbachtal": {
+      "ags": "08215089",
+      "longitude": 8.611602,
+      "latitude": 49.010197
+    },
+    "Warburg": {
+      "ags": "05762036",
+      "longitude": 9.145955,
+      "latitude": 51.488934
+    },
+    "Waren (Müritz)": {
+      "ags": "13071156",
+      "longitude": 12.686242,
+      "latitude": 53.513209
+    },
+    "Warendorf": {
+      "ags": "05570052",
+      "longitude": 7.988499,
+      "latitude": 51.950713
+    },
+    "Warmsen": {
+      "ags": "03256034",
+      "longitude": 8.848914,
+      "latitude": 52.456444
+    },
+    "Warstein": {
+      "ags": "05974044",
+      "longitude": 8.353834,
+      "latitude": 51.442787
+    },
+    "Wasserburg am Inn": {
+      "ags": "09187182",
+      "longitude": 12.232253,
+      "latitude": 48.060937
+    },
+    "Wassertrüdingen": {
+      "ags": "09571214",
+      "longitude": 10.59722,
+      "latitude": 49.041141
+    },
+    "Wedel": {
+      "ags": "01056050",
+      "longitude": 9.697314,
+      "latitude": 53.583806
+    },
+    "Weener": {
+      "ags": "03457021",
+      "longitude": 7.349834,
+      "latitude": 53.165511
+    },
+    "Weeze": {
+      "ags": "05154064",
+      "longitude": 6.198205,
+      "latitude": 51.626753
+    },
+    "Wehr": {
+      "ags": "08337116",
+      "longitude": 7.904562,
+      "latitude": 47.629747
+    },
+    "Weiden i.d.OPf.": {
+      "ags": "09363000",
+      "longitude": 12.160209,
+      "latitude": 49.676076
+    },
+    "Weil am Rhein": {
+      "ags": "08336091",
+      "longitude": 7.629579,
+      "latitude": 47.594284
+    },
+    "Weilburg": {
+      "ags": "06533017",
+      "longitude": 8.264057,
+      "latitude": 50.484392
+    },
+    "Weilheim (Landkreis Waldshut)": {
+      "ags": "08337118",
+      "longitude": 8.24114,
+      "latitude": 47.658072
+    },
+    "Weilheim i.OB": {
+      "ags": "09190157",
+      "longitude": 11.144997,
+      "latitude": 47.839999
+    },
+    "Weimar": {
+      "ags": "16055000",
+      "longitude": 11.329741,
+      "latitude": 50.980761
+    },
+    "Weingarten (Baden)": {
+      "ags": "08215090",
+      "longitude": 8.531712,
+      "latitude": 49.050225
+    },
+    "Weinheim": {
+      "ags": "08226096",
+      "longitude": 8.670732,
+      "latitude": 49.550558
+    },
+    "Weisenbach": {
+      "ags": "08216059",
+      "longitude": 8.354952,
+      "latitude": 48.728726
+    },
+    "Weisweil": {
+      "ags": "08316049",
+      "longitude": 7.677646,
+      "latitude": 48.197178
+    },
+    "Weißenburg i.Bay.": {
+      "ags": "09577177",
+      "longitude": 10.971667,
+      "latitude": 49.030107
+    },
+    "Welver": {
+      "ags": "05974048",
+      "longitude": 7.957742,
+      "latitude": 51.618557
+    },
+    "Wembach": {
+      "ags": "08336094",
+      "longitude": 7.888029,
+      "latitude": 47.772937
+    },
+    "Wemding": {
+      "ags": "09779228",
+      "longitude": 10.723207,
+      "latitude": 48.874451
+    },
+    "Wenden": {
+      "ags": "05966028",
+      "longitude": 7.873424,
+      "latitude": 50.969338
+    },
+    "Werbach": {
+      "ags": "08128128",
+      "longitude": 9.638538,
+      "latitude": 49.670749
+    },
+    "Werdohl": {
+      "ags": "05962060",
+      "longitude": 7.766853,
+      "latitude": 51.259614
+    },
+    "Werl": {
+      "ags": "05974052",
+      "longitude": 7.913783,
+      "latitude": 51.553548
+    },
+    "Wermelskirchen": {
+      "ags": "05378032",
+      "longitude": 7.216722,
+      "latitude": 51.140138
+    },
+    "Werne": {
+      "ags": "05978040",
+      "longitude": 7.635119,
+      "latitude": 51.663179
+    },
+    "Wernigerode": {
+      "ags": "15085370",
+      "longitude": 10.7843,
+      "latitude": 51.834471
+    },
+    "Wertheim": {
+      "ags": "08128131",
+      "longitude": 9.516823,
+      "latitude": 49.759581
+    },
+    "Wertingen": {
+      "ags": "09773182",
+      "longitude": 10.682594,
+      "latitude": 48.561872
+    },
+    "Wesel": {
+      "ags": "05170048",
+      "longitude": 6.617306,
+      "latitude": 51.65733
+    },
+    "Westerkappeln": {
+      "ags": "05566092",
+      "longitude": 7.877587,
+      "latitude": 52.314798
+    },
+    "Westerstede": {
+      "ags": "03451007",
+      "longitude": 7.923336,
+      "latitude": 53.25741
+    },
+    "Wettenberg": {
+      "ags": "06531018",
+      "longitude": 8.635015,
+      "latitude": 50.621103
+    },
+    "Wetter (Ruhr)": {
+      "ags": "05954032",
+      "longitude": 7.390737,
+      "latitude": 51.383741
+    },
+    "Wettringen": {
+      "ags": "05566096",
+      "longitude": 7.319404,
+      "latitude": 52.209339
+    },
+    "Wetzlar": {
+      "ags": "06532023",
+      "longitude": 8.501069,
+      "latitude": 50.554439
+    },
+    "Wickede (Ruhr)": {
+      "ags": "05974056",
+      "longitude": 7.870363,
+      "latitude": 51.49641
+    },
+    "Wieden": {
+      "ags": "08336096",
+      "longitude": 7.88345,
+      "latitude": 47.841721
+    },
+    "Wiedensahl": {
+      "ags": "03257037",
+      "longitude": 9.1198,
+      "latitude": 52.383095
+    },
+    "Wiehl": {
+      "ags": "05374048",
+      "longitude": 7.547029,
+      "latitude": 50.949871
+    },
+    "Wiesbaden": {
+      "ags": "06414000",
+      "longitude": 8.239138,
+      "latitude": 50.081698
+    },
+    "Wiesenbach": {
+      "ags": "08226097",
+      "longitude": 8.803146,
+      "latitude": 49.361319
+    },
+    "Wiesloch": {
+      "ags": "08226098",
+      "longitude": 8.701276,
+      "latitude": 49.293493
+    },
+    "Wildeshausen": {
+      "ags": "03458014",
+      "longitude": 8.431942,
+      "latitude": 52.894686
+    },
+    "Wilhelmsdorf": {
+      "ags": "09575181",
+      "longitude": 10.737654,
+      "latitude": 49.563552
+    },
+    "Wilhelmsfeld": {
+      "ags": "08226099",
+      "longitude": 8.753624,
+      "latitude": 49.470322
+    },
+    "Wilhelmshaven": {
+      "ags": "03405000",
+      "longitude": 8.111156,
+      "latitude": 53.520302
+    },
+    "Wilhermsdorf": {
+      "ags": "09573133",
+      "longitude": 10.717409,
+      "latitude": 49.482063
+    },
+    "Willich": {
+      "ags": "05166036",
+      "longitude": 6.547787,
+      "latitude": 51.262051
+    },
+    "Willstätt": {
+      "ags": "08317141",
+      "longitude": 7.893251,
+      "latitude": 48.541564
+    },
+    "Wilnsdorf": {
+      "ags": "05970044",
+      "longitude": 8.103838,
+      "latitude": 50.815392
+    },
+    "Winden im Elztal": {
+      "ags": "08316055",
+      "longitude": 8.035037,
+      "latitude": 48.145109
+    },
+    "Windsbach": {
+      "ags": "09571226",
+      "longitude": 10.830957,
+      "latitude": 49.249157
+    },
+    "Winsen (Luhe)": {
+      "ags": "03353040",
+      "longitude": 10.209159,
+      "latitude": 53.362425
+    },
+    "Winsen/Luhe": {
+      "ags": "03353040",
+      "longitude": 10.209159,
+      "latitude": 53.362425
+    },
+    "Winterberg": {
+      "ags": "05958048",
+      "longitude": 8.533102,
+      "latitude": 51.194349
+    },
+    "Wirsberg": {
+      "ags": "09477163",
+      "longitude": 11.605966,
+      "latitude": 50.106282
+    },
+    "Wismar": {
+      "ags": "13074087",
+      "longitude": 11.466024,
+      "latitude": 53.891577
+    },
+    "Witten": {
+      "ags": "05954036",
+      "longitude": 7.337177,
+      "latitude": 51.438718
+    },
+    "Wittighausen": {
+      "ags": "08128137",
+      "longitude": 9.838518,
+      "latitude": 49.612832
+    },
+    "Wittlich": {
+      "ags": "07231134",
+      "longitude": 6.889134,
+      "latitude": 49.98627
+    },
+    "Wittlingen": {
+      "ags": "08336100",
+      "longitude": 7.648466,
+      "latitude": 47.65692
+    },
+    "Wittmund": {
+      "ags": "03462019",
+      "longitude": 7.780018,
+      "latitude": 53.575515
+    },
+    "Wittnau": {
+      "ags": "08315125",
+      "longitude": 7.816038,
+      "latitude": 47.946229
+    },
+    "Wolfach": {
+      "ags": "08317145",
+      "longitude": 8.222231,
+      "latitude": 48.298549
+    },
+    "Wolframs-Eschenbach": {
+      "ags": "09571229",
+      "longitude": 10.723299,
+      "latitude": 49.226119
+    },
+    "Wolfsburg": {
+      "ags": "03103000",
+      "longitude": 10.784975,
+      "latitude": 52.421938
+    },
+    "Wolnzach": {
+      "ags": "09186162",
+      "longitude": 11.627682,
+      "latitude": 48.603872
+    },
+    "Worms": {
+      "ags": "07319000",
+      "longitude": 8.361704,
+      "latitude": 49.629828
+    },
+    "Wunsiedel": {
+      "ags": "09479169",
+      "longitude": 12.002966,
+      "latitude": 50.037027
+    },
+    "Wuppertal": {
+      "ags": "05124000",
+      "longitude": 7.195874,
+      "latitude": 51.271288
+    },
+    "Wutach": {
+      "ags": "08337127",
+      "longitude": 8.444351,
+      "latitude": 47.837555
+    },
+    "Wutöschingen": {
+      "ags": "08337123",
+      "longitude": 8.366501,
+      "latitude": 47.659937
+    },
+    "Wyhl am Kaiserstuhl": {
+      "ags": "08316051",
+      "longitude": 7.64869,
+      "latitude": 48.165834
+    },
+    "Würzburg": {
+      "ags": "09663000",
+      "longitude": 9.93725,
+      "latitude": 49.79393
+    },
+    "Zaisenhausen": {
+      "ags": "08215094",
+      "longitude": 8.812919,
+      "latitude": 49.105526
+    },
+    "Zeitz": {
+      "ags": "15084590",
+      "longitude": 12.134473,
+      "latitude": 51.050371
+    },
+    "Zell am Harmersbach": {
+      "ags": "08317146",
+      "longitude": 8.062103,
+      "latitude": 48.346261
+    },
+    "Zell im Wiesental": {
+      "ags": "08336103",
+      "longitude": 7.852117,
+      "latitude": 47.707567
+    },
+    "Zeven": {
+      "ags": "03357057",
+      "longitude": 9.278731,
+      "latitude": 53.295695
+    },
+    "Ziemetshausen": {
+      "ags": "09774198",
+      "longitude": 10.532308,
+      "latitude": 48.293618
+    },
+    "Zittau": {
+      "ags": "14626610",
+      "longitude": 14.806367,
+      "latitude": 50.896384
+    },
+    "Zuzenhausen": {
+      "ags": "08226101",
+      "longitude": 8.824093,
+      "latitude": 49.295599
+    },
+    "Zweibrücken": {
+      "ags": "07320000",
+      "longitude": 7.363114,
+      "latitude": 49.249189
+    },
+    "Zwickau": {
+      "ags": "14524330",
+      "longitude": 12.495641,
+      "latitude": 50.718556
+    },
+    "Zwiesel": {
+      "ags": "09276148",
+      "longitude": 13.23347,
+      "latitude": 49.014587
+    },
+    "Zwingenberg": {
+      "ags": "06431022",
+      "longitude": 8.612274,
+      "latitude": 49.726069
+    },
+    "Zwingenberg (Neckar-Odenwald-Kreis)": {
+      "ags": "08225113",
+      "longitude": 9.047849,
+      "latitude": 49.412627
+    },
+    "Öhningen": {
+      "ags": "08335061",
+      "longitude": 8.885442,
+      "latitude": 47.661803
+    },
+    "Öhringen": {
+      "ags": "08126066",
+      "longitude": 9.501119,
+      "latitude": 49.200104
+    },
+    "Östringen": {
+      "ags": "08215064",
+      "longitude": 8.712417,
+      "latitude": 49.218783
+    },
+    "Ötigheim": {
+      "ags": "08216039",
+      "longitude": 8.231643,
+      "latitude": 48.893206
+    },
+    "Überlingen": {
+      "ags": "08435059",
+      "longitude": 9.159266,
+      "latitude": 47.768547
+    },
+    "Ühlingen-Birkendorf": {
+      "ags": "08337128",
+      "longitude": 8.317652,
+      "latitude": 47.718673
+    }
+  },
+  "missing": {
+    "Altenkirchen (Westerwald)": {
+      "reason": "noMunicipalityKey"
+    },
+    "Altötting": {
+      "reason": "noMunicipalityKey"
+    },
+    "Amberg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Ansbach": {
+      "reason": "noMunicipalityKey"
+    },
+    "Aschaffenburg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Augsburg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Bad Kissingen": {
+      "reason": "noMunicipalityKey"
+    },
+    "Bad Neustadt an der Saale": {
+      "reason": "noMunicipalityKey"
+    },
+    "Calw": {
+      "reason": "noMunicipalityKey"
+    },
+    "Dingolfing": {
+      "reason": "noMunicipalityKey"
+    },
+    "Donauwörth": {
+      "reason": "noMunicipalityKey"
+    },
+    "Ebersberg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Eichstätt": {
+      "reason": "noMunicipalityKey"
+    },
+    "Erding": {
+      "reason": "noMunicipalityKey"
+    },
+    "Freising": {
+      "reason": "noMunicipalityKey"
+    },
+    "Garmisch-Partenkirchen": {
+      "reason": "noMunicipalityKey"
+    },
+    "Germersheim": {
+      "reason": "noMunicipalityKey"
+    },
+    "Günzburg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Haßfurt": {
+      "reason": "noMunicipalityKey"
+    },
+    "Karlstadt": {
+      "reason": "noMunicipalityKey"
+    },
+    "Kelheim": {
+      "reason": "noMunicipalityKey"
+    },
+    "Kitzingen": {
+      "reason": "noMunicipalityKey"
+    },
+    "Kronach": {
+      "reason": "noMunicipalityKey"
+    },
+    "Lauf a.d.Pegnitz": {
+      "reason": "noMunicipalityKey"
+    },
+    "Ludwigshafen am Rhein": {
+      "reason": "noMunicipalityKey"
+    },
+    "Marktoberdorf": {
+      "reason": "noMunicipalityKey"
+    },
+    "Miesbach": {
+      "reason": "noMunicipalityKey"
+    },
+    "Miltenberg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Mindelheim": {
+      "reason": "noMunicipalityKey"
+    },
+    "Mühldorf am Inn": {
+      "reason": "noMunicipalityKey"
+    },
+    "Pfaffenhofen a.d.Ilm": {
+      "reason": "noMunicipalityKey"
+    },
+    "Pfarrkirchen": {
+      "reason": "noMunicipalityKey"
+    },
+    "Pirmasens": {
+      "reason": "noMunicipalityKey"
+    },
+    "Rosenheim": {
+      "reason": "noMunicipalityKey"
+    },
+    "Sonthofen": {
+      "reason": "noMunicipalityKey"
+    },
+    "Starnberg": {
+      "reason": "noMunicipalityKey"
+    },
+    "Straubing": {
+      "reason": "noMunicipalityKey"
+    },
+    "Tirschenreuth": {
+      "reason": "noMunicipalityKey"
+    },
+    "Traunstein": {
+      "reason": "noMunicipalityKey"
+    },
+    "Trier": {
+      "reason": "noMunicipalityKey"
+    },
+    "Zirndorf": {
+      "reason": "noMunicipalityKey"
+    }
+  }
+}

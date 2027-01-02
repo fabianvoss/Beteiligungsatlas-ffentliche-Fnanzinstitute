@@ -4,7 +4,7 @@ So sollen sich Karte und Profile auf `main` verhalten. Geplante Änderungen steh
 
 ## Auf der Karte
 
-Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom und Hilfe. Die Hilfe erklärt die Bedienung und nennt den Stichtag sowie die Zahl der erfassten Institutionen und Verbindungen.
+Der Atlas öffnet das gesamte erfasste Beziehungsnetz ohne Vorauswahl. Auf der Karte bleiben Titel, Suche, Navigation, Zoom und Hilfe. Die Hilfe erklärt die Bedienung und nennt den Stichtag, die Zahl der erfassten Institutionen und Verbindungen sowie die Quelle der amtlichen Ortspunkte.
 
 Ein Klick, ein Tipp oder ein Suchtreffer fokussiert die Institution. Unbeschriftete Sterne und Symbole zeigen beim Überfahren mit der Maus ihre Kurzbezeichnung, bei den einzeln anwählbaren auch beim Tastaturfokus. Die Kurzvorschau zeigt Kurzbezeichnung, gegebenenfalls den abweichenden vollständigen Namen, die Art der Institution und die Zahl ihrer Verbindungen. „Profil“ öffnet das Datenblatt zur Auswahl. Belegte Kapitalquoten und festgelegte Anteile an einem Verband stehen an den jeweiligen Verbindungen. Mitgliedschaften ohne festgelegten Anteil tragen keinen Prozentwert. Die Farbe des Pfeils kennzeichnet die Beziehungsart. Beim Überfahren mit der Maus erscheinen die Beziehungsarten und die Richtung als Hinweis. Eine Linie oder Quote öffnet die zugehörigen Beziehungsdetails. Treuhandpfeile führen vom Treugeber zum Treuhänder.
 
@@ -66,7 +66,7 @@ Die Anordnung von Netz und Weg, der Platzgeber, das Einzelbild und der Berührun
 
 ### Himmel
 
-Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Sanft zieht dazu das Land des belegten Sitzes. Wer keinen belegten Sitz hat, etwa ein Zweckverband, folgt dem Land der Institutionen, mit denen er verbunden ist. Derselbe Bestand ergibt immer dasselbe Bild.
+Die Gesamtansicht ist ein Sternenhimmel mit allen Institutionen. Ihre Lage folgt allen erfassten Verbindungen: Verbundene Institutionen ziehen sich an, wer nur eine Verbindung hat, umkreist seinen Knotenpunkt wie ein Planet. Der amtliche Punkt eines belegten Sitzes zieht sanft in seine geografische Richtung. Bei mehreren Sitzen zählt jeder eindeutige Ort gleich zum Mittelwert. Fehlt auch nur ein Ortspunkt, gilt die bisherige Richtung der belegten Länder. Ein Land behält die Richtung seiner Landesmitte. Ohne eigene Sitzrichtung folgt die Institution der Anordnung über ihre Verbindungen. Derselbe Bestand ergibt immer dasselbe Bild. [Import der amtlichen Ortspunkte](research/sitzortpunkte.md)
 
 Je mehr Verbindungen, desto heller der Stern. Nebel liegt, wo viele Institutionen beieinanderstehen. Die Linien sind von fern zart und zeigen aus der Nähe Art und Richtung. Namen tragen anfangs nur die größten Knotenpunkte, soweit sie Platz haben.
 

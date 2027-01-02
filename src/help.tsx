@@ -84,6 +84,29 @@ export function Help({ select }: { select: Select }) {
           {atlas.graph.relationships.length} Verbindungen
         </p>
         <p>Noch ist nicht alles erfasst.</p>
+        <p>
+          Sitzortpunkte aus VG250 (Stand 31.12.2025) ausgewählt und übertragen.
+          <br />©{" "}
+          <a href="https://www.bkg.bund.de" target="_blank" rel="noreferrer">
+            BKG
+          </a>{" "}
+          2027 ·{" "}
+          <a
+            href="https://www.govdata.de/dl-de/by-2-0"
+            target="_blank"
+            rel="noreferrer"
+          >
+            dl-de/by-2-0
+          </a>{" "}
+          ·{" "}
+          <a
+            href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Datenquellen
+          </a>
+        </p>
       </footer>
     </section>
   );

@@ -92,3 +92,7 @@ dialog.help-dialog .panel {
   border-top: 1px solid var(--line);
   padding-top: 3px;
 }
+
+.atlas-help footer a {
+  color: var(--blue);
+}

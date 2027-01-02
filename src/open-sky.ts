@@ -5,6 +5,7 @@ import { closeUp } from "./closeup.ts";
 import { loneNote, type Row } from "./frame.ts";
 import { atlas } from "./model.ts";
 import type { Point, Rect } from "./point.ts";
+import { seatAnchor } from "./seat-anchor.ts";
 import { fullSize, symbolSizes } from "./sizes.ts";
 import {
   boxOf,
@@ -87,7 +88,6 @@ export type OpenSky = Readonly<{
   at(zoom: number): ReadonlyMap<string, Grown>;
 }>;
 
-const seat = (id: string) => direction(atlas.landsOf(id));
 /** What stands under a name, as far as the sky keeps room for it. */
 const figure: Row[] = [{ text: "100,00 %" }];
 const note: Row[] = loneNote.map((text) => ({ text }));
@@ -129,6 +129,11 @@ export class Skies {
   for(screen: Screen): OpenSky {
     const upright = screen.width <= screen.height;
     if (this.shape?.upright !== upright) {
+      // Only the active graph has the matching seat profiles.
+      const seat =
+        this.graph === atlas.graph
+          ? (id: string) => seatAnchor(atlas, id).point
+          : (id: string) => direction(atlas.landsOf(id));
       const shape = arrange(this.graph, upright ? 0.75 : 1.8, seat);
       this.shape = { ...shape, upright };
       this.forget();

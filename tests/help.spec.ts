@@ -33,6 +33,22 @@ for (const [width, height] of [
     );
     await expect(panel).toContainText("Stichtag 31.12.2025");
     await expect(panel).toContainText("Noch ist nicht alles erfasst.");
+    await expect(panel).toContainText(
+      "Sitzortpunkte aus VG250 (Stand 31.12.2025) ausgewählt und übertragen.",
+    );
+    await expect(panel).toContainText("© BKG 2027");
+    for (const [name, href] of [
+      ["BKG", "https://www.bkg.bund.de"],
+      ["dl-de/by-2-0", "https://www.govdata.de/dl-de/by-2-0"],
+      [
+        "Datenquellen",
+        "https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf",
+      ],
+    ]) {
+      const link = panel.getByRole("link", { name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", href);
+    }
     for (const style of [/Durchgezogen/, /Gestrichelt/, /Gepunktet/])
       await expect(panel.getByText(style)).toBeVisible();
     expect(

@@ -1,6 +1,6 @@
 // The sky of all institutions. No shape is given: where each one stands follows
-// from the connections, and the Land of its seat gently pulls it its way. Without
-// a seat it goes the way of those it is connected with.
+// from the connections, with a gentle pull toward its seat. Without a seat it
+// goes the way of those it is connected with.
 import type { Graph } from "./atlas.ts";
 import { groups } from "./groups.ts";
 import type { Point, Rect } from "./point.ts";
@@ -48,8 +48,13 @@ export function direction(lands: string[]): Point | undefined {
   if (!known.length) return;
   const mean = (i: 0 | 1) =>
     known.reduce((sum, at) => sum + at[i], 0) / known.length;
+  return projectDirection(mean(0), mean(1));
+}
+
+/** Projects the geographic direction from the middle of the country. */
+export function projectDirection(longitude: number, latitude: number): Point {
   // A degree of longitude is shorter here than one of latitude.
-  return { x: (mean(0) - 10.2) * 0.63, y: 51.3 - mean(1) };
+  return { x: (longitude - 10.2) * 0.63, y: 51.3 - latitude };
 }
 
 /** Who is connected with whom, in both directions and in a fixed order. */
