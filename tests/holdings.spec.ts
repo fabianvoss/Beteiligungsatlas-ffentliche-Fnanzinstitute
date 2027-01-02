@@ -15,6 +15,8 @@ import {
 import { pathToFileURL } from "node:url";
 import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
+import { figureText } from "../src/lines.ts";
+import { recordedLinesOf } from "../src/net-of.ts";
 import { assetExpectation, assetStakeValue, institutionId } from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
@@ -168,34 +170,44 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   await settled(page);
   const expected = directFigures("BayernLB");
   const count = await figures.count();
-  if (process.env.ATLAS_URL || count === expected)
-    await expect(figures).toHaveCount(expected);
+  if (process.env.ATLAS_URL) await expect(figures).toHaveCount(expected);
   else {
     const opening = await page.evaluate(() => window.holdingsObserved());
-    const missing = opening.lines.filter(
-      (l) =>
-        l.quote &&
-        !opening.evidence.lines.some(
-          (e) => e.id === l.id && e.quote === l.quote,
-        ),
-    );
     const institution = institutionId(atlas, "BayernLB");
-    const recorded = atlas.graph.relationships.filter(
-      (r) =>
-        (r.source === institution || r.target === institution) &&
-        (r.bp !== null || r.associationBp != null),
+    const recorded = recordedLinesOf(
+      atlas.graph,
+      (id) => atlas.profile(id).short,
+    ).filter(
+      (line) => line.source === institution || line.target === institution,
     );
+    const recordedIds = recorded.map(({ id }) => id).sort();
+    const quotes = recorded.filter(({ value }) => value);
+    expect(opening.focus).toBe(institution);
+    expect(opening.lines.map(({ id }) => id).sort()).toEqual(recordedIds);
+    expect(opening.evidence.lines.map(({ id }) => id).sort()).toEqual(
+      recordedIds,
+    );
+    expect(quotes).toHaveLength(expected);
     expect(
       opening.lines
         .filter((l) => l.quote)
         .map((l) => l.id)
         .sort(),
-    ).toEqual(recorded.map((r) => r.id).sort());
-    expect(opening.evidence.lines.length).toBe(opening.lines.length);
+    ).toEqual(quotes.map(({ id }) => id).sort());
     expect(opening.evidence.lines.every((l) => l.painted && l.hit)).toBe(true);
-    expect(missing.length).toBe(expected - count);
-    for (const line of missing) {
-      await proveQuoteRoom(page, opening, line, { expected, count });
+    for (const quote of quotes) {
+      const line = opening.lines.find(({ id }) => id === quote.id)!;
+      const witness = opening.evidence.lines.find(({ id }) => id === quote.id)!;
+      const text = figureText(quote);
+      expect(line.label, quote.id).toBe(text);
+      if (witness.quote !== undefined)
+        expect(witness.quote, quote.id).toBe(text);
+      else {
+        await choose("BayernLB");
+        const start = await page.evaluate(() => window.holdingsObserved());
+        expect(start.camera).toEqual(opening.camera);
+        await proveQuoteRoom(page, start, line, { expected, count });
+      }
     }
   }
   await wholeNet(page);
@@ -212,7 +224,15 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   const share = figure("Land Niedersachsen", "NORD/LB");
   await expect(share).toHaveText("9,12 %");
   await show(page, "Vermögen");
-  await expect(share).toHaveText("58,11 %");
+  await expect(
+    await approachLine(
+      page,
+      "Land Niedersachsen",
+      "Land Niedersachsen",
+      "NORD/LB",
+      true,
+    ),
+  ).toHaveText("58,11 %");
   await expect(toggle).toHaveAccessibleDescription(
     assets("Land Niedersachsen").description,
   );
@@ -274,7 +294,14 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   }
   await page.getByRole("button", { name: /^Zurück/ }).click();
   await expect(toggle).toHaveAccessibleName("Ansicht: Vermögen");
-  await calculation(page, share);
+  const calculated = await approachLine(
+    page,
+    "Land Niedersachsen",
+    "Land Niedersachsen",
+    "NORD/LB",
+    true,
+  );
+  await calculation(page, calculated);
   await expect(panel).toContainText("Land Niedersachsen an NORD/LB");
   await expect(panel).toContainText("9,12 % + 48,99 % ≈ 58,11 %");
   await backToNet(page);
@@ -497,9 +524,14 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
       new RegExp(`(?:^|\\D)${consal}(?:$|\\D)`),
     );
   // A genuine intermediate remains an independent example of indirect capital.
-  await expect(
-    figure("Brandkasse Hannover", "ALTE OLDENBURGER Kranken"),
-  ).toHaveAccessibleName(/60,00 %/);
+  const oldenburg = await approachLine(
+    page,
+    "Brandkasse Hannover",
+    "Brandkasse Hannover",
+    "ALTE OLDENBURGER Kranken",
+    true,
+  );
+  await expect(oldenburg).toHaveText("60,00 %");
   const oldDash = await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken");
   if (process.env.ATLAS_URL) expect(oldDash).toBe("dashed");
   else {
@@ -518,6 +550,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     expect(lines).toHaveLength(1);
     expect(exactComputedStroke(line, evidence)).toBe(true);
   }
+  await choose("Brandkasse Hannover");
   const life = figure("Brandkasse Hannover", "Provinzial Leben Hannover");
   if (await life.count())
     await expect(life).toHaveAccessibleName(
@@ -529,9 +562,12 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     "Provinzial Leben Hannover",
     "90,00 %",
   );
-  await expect(
-    figure("Brandkasse Hannover", "Provinzial Kranken Hannover"),
-  ).toHaveAccessibleName(/60,00 %/);
+  await verifyAssetQuote(
+    page,
+    "Brandkasse Hannover",
+    "Provinzial Kranken Hannover",
+    "60,00 %",
+  );
   const holderDash = await dash(
     "Lüneburgische Landschaft",
     "Brandkasse Hannover",
