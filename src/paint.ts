@@ -164,7 +164,9 @@ export class Painter {
     for (const item of items) {
       let state = this.seen.get(item.id);
       if (!state) this.seen.set(item.id, (state = { size: 0, name: 0 }));
-      state.size = fade(state.size, item.size, step * large);
+      state.size = item.growing
+        ? item.size
+        : fade(state.size, item.size, step * large);
       state.name = fade(state.name, labels.has(item) ? 1 : 0);
     }
 

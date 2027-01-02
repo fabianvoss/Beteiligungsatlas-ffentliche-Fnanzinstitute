@@ -45,7 +45,10 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   const id = "sparkasse-im-landkreis-schwandorf";
   const sample = async () => {
     const frame = await page.evaluate(() => window.cloudSnapshot());
-    return { camera: frame.camera, target: frame.points.find((p) => p.id === id)! };
+    return {
+      camera: frame.camera,
+      target: frame.points.find((p) => p.id === id)!,
+    };
   };
   const before = await sample();
   expect(before.target.symbol).toBe(false);
@@ -61,7 +64,9 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
       await page.mouse.move(x, y);
       await page.mouse.wheel(0, -Math.log(to / from) / 0.002);
     }
-    await expect.poll(async () => (await sample()).camera.k / before.camera.k).toBeGreaterThan(to - 0.01);
+    await expect
+      .poll(async () => (await sample()).camera.k / before.camera.k)
+      .toBeGreaterThan(to - 0.01);
     return sample();
   };
   if (touch) await touch("touchStart", x - 60, x + 60);

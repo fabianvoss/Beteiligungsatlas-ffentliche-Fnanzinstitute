@@ -4,6 +4,7 @@
 // where they stand now comes out: nothing is kept in between. The plan of the sky
 // asks here as well, before there is any picture, so what it promises holds.
 import { nameGap, spots } from "./closeup.ts";
+import { cloudCore, cloudSymbolSize } from "./cloud-symbols.ts";
 import {
   hintHeight,
   ends,
@@ -40,7 +41,9 @@ import {
   symbolFull,
   textScreenMargin as margin,
   wayPointRoom,
+  symbolSizes,
 } from "./sizes.ts";
+import { symbolBodyRadius } from "./symbols.ts";
 import {
   figurePlace,
   stepCrossesStation,
@@ -71,6 +74,8 @@ export type Want = Readonly<
      * 0 for a mere star.
      */
     size: number;
+    /** The detail given to a cloud neighbor in its opening view. */
+    cloudOpening?: "star" | "symbol" | "name";
     /** Whether it wants a name at all. */
     name: boolean;
     /** In a filtered sky, chosen institutions ask before their neighbors. */
@@ -118,6 +123,8 @@ export type Ground = Readonly<{
     way: boolean;
     /** A cloud keeps the cores of its own stars free of background figures. */
     cloud?: boolean;
+    /** The scale relative to the cloud opening, while zoomed into it. */
+    cloudZoom?: number;
     /** Other lines tell their figures as well. */
     figures: boolean;
     /** Opening of a measured whole-way alternative. */
@@ -596,7 +603,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const own = wants.filter(isOwn),
     others = wants.filter((want) => !isOwn(want));
   const way = ground.net!.way ? ground.open.filter((o) => o.own) : [];
-  const compact = ground.net!.compact;
+  const { compact, cloudZoom } = ground.net!;
   const bare =
     narrow && !ground.net!.way
       ? ground.open.filter(
@@ -615,6 +622,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       (other) => other !== want && test(other, gap(want, other)),
     );
   const symbols = new Set<Want>();
+  const grown = new Map<string, number[]>();
+  const sizeOf = (want: Want) => grown.get(want.id)?.[0] ?? want.size;
   const symbolRoom = (want: Want) =>
     square(
       want,
@@ -629,7 +638,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       want,
       (other, apart) =>
         symbols.has(other) &&
-        apart < Math.max(want.size + 2, (other.size + want.size) / 2),
+        apart < Math.max(want.size + 2, (sizeOf(other) + want.size) / 2),
     );
     if (stands) return false;
     const box = symbolRoom(want);
@@ -680,6 +689,8 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   const label = (want: Want, leave: () => Rect[] = () => []) => {
     const { id, role, first, promised } = want;
     if (!want.name || labels.has(id)) return;
+    if (cloudZoom && want.cloudOpening === "star" && sizeOf(want) < symbolFull)
+      return;
     const own = isOwn(want);
     const symbol = symbols.has(want);
     /** Beside its symbol, room was made for its name. */
@@ -691,7 +702,9 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     if (!symbol && !own && board.hides(want)) return;
     // A neighbor shows its name even as a point, if the name finds room.
     const radius = symbol
-      ? halfSymbol(role === "chosen", narrow)
+      ? grown.has(id)
+        ? symbolBodyRadius(sizeOf(want))
+        : halfSymbol(role === "chosen", narrow)
       : compact && own
         ? wayPointRoom
         : star;
@@ -716,35 +729,43 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       if (!symbol) board.take([square(want, star)]);
       if (!own && !paired && role !== "share") board.spare--;
     };
-    for (const wrap of wide ? [wideName, nameWidth] : [nameWidth]) {
-      const at = labelAt(want, radius, measure.block(id, want.rows, wrap));
-      for (const side of order) {
-        const box = at(side);
-        if (!board.inside(box) || !board.free(box)) continue;
-        if (avoid.some((t) => overlaps(box, t))) continue;
-        // On the way a name belongs where nothing passes it.
-        const passed = way.some(
-          ({ line, from, to }) =>
-            (side !== first || !touches(line, id)) && crosses(from, to, box),
-        );
-        if (passed) continue;
-        // Where it was promised its room is kept, elsewhere it leaves theirs to
-        // the others.
-        if (
-          promised !== undefined &&
-          (side !== promised || wrap !== nameWidth) &&
-          kept.some(
-            ({ want: other, room }) =>
-              other !== want && !labels.has(other.id) && overlaps(box, room),
+    const leastRows =
+      cloudZoom && want.cloudOpening && want.cloudOpening !== "name"
+        ? 0
+        : want.rows.length;
+    for (let count = want.rows.length; count >= leastRows; count--) {
+      const rows =
+        count === want.rows.length ? want.rows : want.rows.slice(0, count);
+      for (const wrap of wide ? [wideName, nameWidth] : [nameWidth]) {
+        const at = labelAt(want, radius, measure.block(id, rows, wrap));
+        for (const side of order) {
+          const box = at(side);
+          if (!board.inside(box) || !board.free(box)) continue;
+          if (avoid.some((t) => overlaps(box, t))) continue;
+          // On the way a name belongs where nothing passes it.
+          const passed = way.some(
+            ({ line, from, to }) =>
+              (side !== first || !touches(line, id)) && crosses(from, to, box),
+          );
+          if (passed) continue;
+          // Where it was promised its room is kept, elsewhere it leaves theirs to
+          // the others.
+          if (
+            promised !== undefined &&
+            (side !== promised || wrap !== nameWidth) &&
+            kept.some(
+              ({ want: other, room }) =>
+                other !== want && !labels.has(other.id) && overlaps(box, room),
+            )
           )
-        )
-          continue;
-        if (incident.some((line) => blocksBareLine(box, line))) {
-          fallback ??= { side, box };
-          continue;
+            continue;
+          if (incident.some((line) => blocksBareLine(box, line))) {
+            fallback ??= { side, box };
+            continue;
+          }
+          write(side, box);
+          return;
         }
-        write(side, box);
-        return;
       }
     }
     if (fallback) {
@@ -785,7 +806,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
     0,
     sure ? own.length : Math.round((width * height) / 20000),
   );
-  if (sure && !compact) for (const want of own) symbol(want);
+  if (sure && !compact && !cloudZoom) for (const want of own) symbol(want);
   const points = own.map((want) => ({ want, box: square(want, wayPointRoom) }));
   const labelOwn = (own: Want) =>
     label(own, () =>
@@ -863,12 +884,47 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
       steps,
     };
   }
-  for (const want of lead) {
-    if (!sure) symbol(want);
-    labelOwn(want);
+  if (cloudZoom) {
+    // Keep the opening detail first. Only the text that actually found a
+    // place and the visible bodies constrain the new symbols.
+    for (const want of own) symbol(want);
+    for (const want of own)
+      if (want.role === "chosen" || want.cloudOpening === "name")
+        labelOwn(want);
+    const usual = symbolSizes(narrow).small;
+    for (const want of own) {
+      if (want.cloudOpening !== "star") continue;
+      const nearby = [...all.near([square(want, 48)])]
+        .filter((other) => other !== want && isOwn(other))
+        .map((other) => ({
+          x: other.x,
+          y: other.y,
+          radius: !symbols.has(other)
+            ? cloudCore
+            : other.role === "chosen"
+              ? halfSymbol(true, narrow)
+              : symbolBodyRadius(sizeOf(other)),
+        }));
+      const size = cloudSymbolSize(
+        want,
+        usual,
+        cloudZoom,
+        nearby,
+        labels.values(),
+      );
+      if (!size) continue;
+      symbols.add(want);
+      grown.set(want.id, [size]);
+      board.take([square(want, symbolBodyRadius(size))]);
+    }
+  } else {
+    for (const want of lead) {
+      if (!sure) symbol(want);
+      labelOwn(want);
+    }
+    // Neighbors before the rest: nothing pale stands on their names.
+    for (const want of own.slice(lead.length)) symbol(want);
   }
-  // Neighbors before the rest: nothing pale stands on their names.
-  for (const want of own.slice(lead.length)) symbol(want);
   for (const want of own) labelOwn(want);
   const missing = own.filter(({ id, name }) => name && !labels.has(id));
   if (missing.length <= 8)
@@ -883,7 +939,7 @@ function aroundSelection(wants: readonly Want[], board: Board): Given {
   for (const want of others) label(want);
   return {
     symbols: new Set([...symbols].map(({ id }) => id)),
-    shrunk: new Map(),
+    shrunk: grown,
     steps,
   };
 }

@@ -52,7 +52,7 @@ export type Tappable = Pick<
 /** An institution as it stands there. */
 export type Placed = Point & {
   id: string;
-  /** Full symbol or only a point of light. */
+  /** A symbol is visible, possibly still growing out of its point of light. */
   symbol: boolean;
   size: number;
   /** Neither the focus nor one of its neighbors or its way, and not looked at. */
@@ -528,7 +528,7 @@ function relationFigures(
   const candidates = frame.open.flatMap((o) => {
     const cloud = cloudNeighbor(frame, o);
     if (!cloud || !openedCloudNeighbor(frame, cloud)) return [];
-    const item = frame.items.find((i) => i.id === cloud.id)!;
+    const item = frame.items.find((i) => i.id === cloud)!;
     const label = frame.labels.get(item);
     if (!label) return [];
     return [
@@ -624,18 +624,12 @@ function cloudNeighbor(frame: Tappable, { line, own }: Open) {
   const active = chosen(frame);
   if (!own || !active?.clouds || active.way) return;
   const id = line.source === active.id ? line.target : line.source;
-  const opening = active.clouds.opens.get(id);
-  if (opening) return { id, opening };
+  if (active.clouds.opens.has(id)) return id;
 }
-function openedCloudNeighbor(
-  frame: Tappable,
-  cloud: NonNullable<ReturnType<typeof cloudNeighbor>>,
-) {
-  const selection = chosen(frame)!;
-  const item = frame.items.find((i) => i.id === cloud.id);
+function openedCloudNeighbor(frame: Tappable, id: string) {
+  const item = frame.items.find((i) => i.id === id);
   return (
     frame.morph >= 0.99 &&
-    frame.camera.k / selection.k0 + 1e-6 >= cloud.opening.sign &&
     !!item &&
     frame.symbols.has(item) &&
     item.x >= 0 &&

@@ -76,6 +76,8 @@ export type Item = Point & {
   clear: number;
   /** The diameter of its symbol, 0 for a mere star. */
   size: number;
+  /** Its cloud symbol is already sized for this exact frame. */
+  growing?: true;
 };
 
 /**
@@ -113,7 +115,7 @@ export type Frame = Readonly<{
   positions: ReadonlyMap<string, Point>;
   /** Those in or near the picture, the most important first. */
   items: readonly Item[];
-  /** Who of them gets a symbol. */
+  /** Who of them gets a symbol, including a growing cloud symbol. */
   symbols: ReadonlySet<Item>;
   labels: ReadonlyMap<Item, Label>;
   /** What no pale star may stand on. */

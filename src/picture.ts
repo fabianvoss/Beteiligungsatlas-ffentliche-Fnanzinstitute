@@ -817,6 +817,8 @@ export class Picture {
     items.sort((a, b) => b.rank - a.rank);
 
     const cloudPart = morph * (glide?.part ?? 1);
+    const cloudZoom =
+      active?.clouds && cloudPart >= 0.99 && z > 1 + 1e-6 ? z : undefined;
     const lanes = cloudLanes(active, this.lanes, cloudPart);
     const open = this.openLines(
       active,
@@ -829,7 +831,7 @@ export class Picture {
     );
     const grown = this.sky.at(camera.k / this.sky.fit);
     const wants = active
-      ? this.netWants(active, items, camera, standings, shares, hub)
+      ? this.netWants(active, items, camera, standings, shares, hub, cloudZoom)
       : this.skyWants(items, camera, grown);
     const ground: Ground = {
       screen: this.screen,
@@ -851,6 +853,7 @@ export class Picture {
       net: active && {
         way: !!active.way,
         cloud: !!active.clouds,
+        cloudZoom,
         figures: explore >= 0.5,
         ...(active.way?.compact &&
           active.way.destination &&
@@ -869,9 +872,14 @@ export class Picture {
       : placeTexts(wants, ground, memory, this.text);
     const byItem = new Map(items.map((item) => [item.id, item]));
     const { large, small: usual } = symbolSizes(this.narrow);
-    for (const item of items) {
+    for (const [i, item] of items.entries()) {
       const { id } = item;
       const { size } = grown.get(id)!;
+      if (cloudZoom && wants[i].cloudOpening === "star") {
+        item.growing = true;
+        item.size = placed.shrunk.get(id)?.[0] ?? 0;
+        continue;
+      }
       if (!active) item.size = placed.shrunk.get(id)?.[0] ?? size;
       else if (placed.symbols.has(id))
         item.size =
@@ -983,7 +991,8 @@ export class Picture {
     camera: Camera,
     { morph, z, focus }: Standing,
     shares: ReadonlyMap<string, Line>,
-    hub?: Item,
+    hub: Item | undefined,
+    cloudZoom: number | undefined,
   ): Want[] {
     const { sky, narrow } = this;
     const { small, large } = symbolSizes(narrow);
@@ -1004,8 +1013,15 @@ export class Picture {
       /** On which side of its symbol the name stands on the way. */
       const beside = active.way?.sides.get(id);
       const opening = active.clouds?.opens.get(id);
-      const nameReady = !opening || z + 1e-6 >= opening.name;
-      const signReady = !opening || z + 1e-6 >= opening.sign;
+      const cloudOpening =
+        opening &&
+        (opening.name === 1 ? "name" : opening.sign === 1 ? "symbol" : "star");
+      const nameReady =
+        !opening ||
+        (cloudZoom ? cloudOpening === "name" : z + 1e-6 >= opening.name);
+      const signReady =
+        !opening ||
+        (cloudZoom ? cloudOpening !== "star" : z + 1e-6 >= opening.sign);
       // Close enough, each has its room under its symbol, whatever else is there.
       const certain =
         morph === 1 &&
@@ -1021,6 +1037,7 @@ export class Picture {
         alpha,
         degree: sky.degree(id),
         role,
+        cloudOpening,
         size:
           alpha <= 0.2 || (stars && !own) || !signReady
             ? 0
@@ -1029,7 +1046,9 @@ export class Picture {
               : small,
         // Around a selection, only what one looks at is told.
         name:
-          nameReady && alpha >= 0.5 && (!!role || morph <= 0.5 || clear >= 0.5),
+          (nameReady || (cloudZoom !== undefined && !!opening)) &&
+          alpha >= 0.5 &&
+          (!!role || morph <= 0.5 || clear >= 0.5),
         rows:
           beside !== undefined
             ? []
