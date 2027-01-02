@@ -1,9 +1,9 @@
 dialog.help-dialog .panel {
-  padding-bottom: 12px;
+  padding-bottom: 6px;
 }
 
 .help-dialog .panelBar {
-  margin-bottom: 10px;
+  margin-bottom: 4px;
   padding-block: 4px;
 }
 
@@ -23,7 +23,7 @@ dialog.help-dialog .panel {
 }
 
 .atlas-help h3 {
-  margin: 8px 0 3px;
+  margin: 5px 0 3px;
   font-size: 14px;
 }
 
@@ -85,7 +85,7 @@ dialog.help-dialog .panel {
 
 .atlas-help .outline {
   min-height: 44px;
-  margin: 7px 0;
+  margin: 6px 0;
 }
 
 .atlas-help footer {
