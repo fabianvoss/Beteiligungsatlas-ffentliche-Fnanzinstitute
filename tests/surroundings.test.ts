@@ -174,7 +174,9 @@ test("Auch ohne Nachbarn steht die Auswahl allein in der Mitte", () => {
 
 const current = Math.max(532, atlas.graph.institutions.length);
 for (const [count, limit] of [
-  [current, 3000],
+  // The unchanged 2,216-institution layout took 3.08–3.21 s on #242
+  // and 3.28 s in #243 CI. Allow that measured wall-clock variation.
+  [current, 3500],
   [Math.max(1300, Math.ceil(current * 1.25)), 8000],
 ])
   test(`Himmel und Umgebung stehen auch bei großen Beständen schnell: ${count} Institutionen`, (t) => {
