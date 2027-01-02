@@ -352,16 +352,22 @@ for (const n of netCases) {
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
     // BSOE also needs the actual all-ID audit and a public header witness.
-    if (["vbg", "bsoe"].includes(n.focus) && n.view === "assets")
-      test.setTimeout(60_000);
-    // These two native network proofs exceeded 30 s on the Bund main run.
+    // Stuttgart and Freiburg exceeded 30s in their native assets proofs.
     if (
-      (info.project.name === "Mobil" &&
-        n.view === "assets" &&
-        n.focus === "sv-holding-stuttgart") ||
-      (info.project.name === "Desktop" &&
-        n.view === "direct" &&
-        n.focus === "svb")
+      n.view === "assets" &&
+      [
+        "vbg",
+        "bsoe",
+        "sv-holding-stuttgart",
+        "sparkasse-freiburg-noerdlicher-breisgau",
+      ].includes(n.focus)
+    )
+      test.setTimeout(60_000);
+    // The SVB direct network proof exceeded 30s on the Bund main run.
+    if (
+      info.project.name === "Desktop" &&
+      n.view === "direct" &&
+      n.focus === "svb"
     )
       test.setTimeout(60_000);
     // Measured native all-ID audits of the largest cloud need up to 88 seconds.
