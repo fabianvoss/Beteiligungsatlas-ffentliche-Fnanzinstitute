@@ -93,7 +93,9 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
   await open("Holding");
   await panel.getByText("Mehr", { exact: true }).click();
-  await expect(panel.getByText("100,00 €", { exact: true })).toBeVisible();
+  await expect(
+    panel.getByRole("definition").filter({ hasText: "100,00 €" }),
+  ).toBeVisible();
   await panel.getByRole("button", { name: "Bank A", exact: true }).click();
   await expect(preview.getByRole("heading")).toHaveText("Bank A");
   await expect(panel).toContainText("teilweise");
