@@ -556,22 +556,22 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     true,
   );
   await expect(oldenburg).toHaveText("60,00 %");
-  const oldDash = await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken");
-  if (process.env.ATLAS_URL) expect(oldDash).toBe("dashed");
+  if (process.env.ATLAS_URL)
+    expect(await dash("Brandkasse Hannover", "ALTE OLDENBURGER Kranken")).toBe(
+      "dashed",
+    );
   else {
-    const actual = await page.evaluate(() => window.holdingsObserved());
     const source = institutionId(atlas, "Brandkasse Hannover");
     const target = institutionId(atlas, "ALTE OLDENBURGER Kranken");
-    const lines = actual.lines.filter(
-      (l) => l.source === source && l.target === target,
-    );
-    const line = lines[0];
-    const evidence = actual.evidence.lines.find((l) => l.id === line?.id);
-    await test.info().attach("actual-stroke-vs-pixel-proxy", {
-      body: JSON.stringify({ oldDash, lines, evidence }),
+    const id = `total ${source} ${target}`;
+    const actual = await page.evaluate((id) => window.holdingsObserved(id), id);
+    const line = actual.lines.find((line) => line.id === id);
+    const evidence = actual.evidence.lines.find((line) => line.id === id);
+    await test.info().attach("actual-computed-stroke", {
+      body: JSON.stringify({ line, evidence }),
       contentType: "application/json",
     });
-    expect(lines).toHaveLength(1);
+    expect(actual.lines).toHaveLength(1);
     expect(exactComputedStroke(line, evidence)).toBe(true);
   }
   await choose("Brandkasse Hannover");
@@ -592,24 +592,22 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     "Provinzial Kranken Hannover",
     "60,00 %",
   );
-  const holderDash = await dash(
-    "Lüneburgische Landschaft",
-    "Brandkasse Hannover",
-  );
-  if (process.env.ATLAS_URL) expect(holderDash).toBe("solid");
-  else {
+  if (process.env.ATLAS_URL) {
+    expect(await dash("Lüneburgische Landschaft", "Brandkasse Hannover")).toBe(
+      "solid",
+    );
+    await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
+  } else {
     await settled(page);
-    const actual = await page.evaluate(() => window.holdingsObserved());
     const source = institutionId(atlas, "Lüneburgische Landschaft");
     const target = institutionId(atlas, "Brandkasse Hannover");
-    const holderLines = actual.lines.filter(
-      (l) => l.source === source && l.target === target,
-    );
-    expect(holderLines).toHaveLength(1);
-    const line = holderLines[0];
-    const evidence = actual.evidence.lines.find((l) => l.id === line.id);
-    await test.info().attach("actual-holder-stroke-vs-pixel-proxy", {
-      body: JSON.stringify({ holderDash, line, evidence }),
+    const id = `total ${source} ${target}`;
+    const actual = await page.evaluate((id) => window.holdingsObserved(id), id);
+    expect(actual.lines).toHaveLength(1);
+    const line = actual.lines[0];
+    const evidence = actual.evidence.lines.find((line) => line.id === id);
+    await test.info().attach("actual-holder-stroke", {
+      body: JSON.stringify({ line, evidence }),
       contentType: "application/json",
     });
     expect(line.name).toBe(
@@ -617,18 +615,7 @@ test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", 
     );
     expect(line.quote).toBe("offen");
     expect(exactRecordedStroke(line, evidence)).toBe(true);
-  }
-  if (process.env.ATLAS_URL)
-    await figure("Lüneburgische Landschaft", "Brandkasse Hannover").click();
-  else {
-    const from = institutionId(atlas, "Lüneburgische Landschaft");
-    const to = institutionId(atlas, "Brandkasse Hannover");
-    const id = `total ${from} ${to}`;
-    await tapPaintedHolding(
-      page,
-      await page.evaluate((id) => window.holdingsObserved(id), id),
-      id,
-    );
+    await tapPaintedHolding(page, actual, id);
   }
   await wayResult(page).getByRole("button", { name: "Beziehung" }).click();
   await expect(panel.getByRole("region", { name: "Verbindung" })).toContainText(
