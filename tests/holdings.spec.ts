@@ -24,6 +24,7 @@ import { holdingsNativeUrl } from "./holdings-native.ts";
 import { exactComputedStroke, exactRecordedStroke } from "./holdings-stroke.ts";
 import { proveHoldingsCloud } from "./holdings-cloud-proof.ts";
 import { proveQuoteRoom, tapPaintedHolding } from "./holdings-quote-proof.ts";
+import { completeMapName } from "./selected-name.ts";
 import type {} from "./holdings-native-entry.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
@@ -136,6 +137,9 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   await expect(figure("BayernLB Holding AG", "BayernLB")).toHaveText(
     "100,00 %",
   );
+  const fresh = process.env.ATLAS_URL
+    ? undefined
+    : await page.evaluate(() => window.holdingsObserved());
   await show(page, "Vermögen");
   await openAssetsNotes(page, "BayernLB");
   await expect(panel).toContainText("Als mittelbar gemeldete Quote: 20,00 %");
@@ -217,8 +221,24 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
       ),
       contentType: "application/json",
     });
-    const missing = observed.filter(({ painted }) => painted === null);
-    for (const [index, { line }] of missing.entries()) {
+    const { width, height, foot } = opening.screen;
+    const missing = observed
+      .filter(({ painted }) => painted === null)
+      .map(({ line, text }) => {
+        const outgoing = line.source === institution;
+        const endpoint = outgoing ? line.to : line.from;
+        const memberId = outgoing ? line.target : line.source;
+        const { x, y } = endpoint;
+        return {
+          line,
+          text,
+          endpoint,
+          memberId,
+          clipped: x < 0 || x >= width || y < 0 || y >= height - foot,
+        };
+      });
+    const crowded = missing.filter(({ clipped }) => !clipped);
+    for (const [index, { line }] of crowded.entries()) {
       if (index) {
         await choose("BayernLB");
         const start = await page.evaluate(() => window.holdingsPaintedPose());
@@ -229,6 +249,64 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
         });
       }
       await proveQuoteRoom(page, opening, line, { expected, count });
+    }
+    // Returning from the way retains the camera. It can crop neighbors
+    // which were fully shown when BayernLB was first chosen.
+    for (const { line, text, memberId, endpoint } of missing.filter(
+      ({ clipped }) => clipped,
+    )) {
+      const firstQuote = fresh?.evidence.lines.find(({ id }) => id === line.id);
+      const firstMember = fresh?.evidence.members.find(
+        ({ id }) => id === memberId,
+      );
+      expect(fresh?.focus).toBe(institution);
+      expect(firstQuote, line.id).toMatchObject({
+        painted: true,
+        hit: true,
+        quote: text,
+      });
+      expect(firstMember, memberId).toMatchObject({ painted: true, hit: true });
+
+      const from = atlas.profile(line.source).short;
+      const to = atlas.profile(line.target).short;
+      const quote = await approachLine(page, "BayernLB", from, to, true);
+      await expect(quote).toBeInViewport({ ratio: 1 });
+      await expect(quote).toHaveText(text);
+      const near = await page.evaluate(
+        (id) => window.holdingsObserved(id),
+        line.id,
+      );
+      const nearQuote = near.evidence.lines.find(({ id }) => id === line.id);
+      const nearMember = near.evidence.members.find(
+        ({ id }) => id === memberId,
+      );
+      expect(near.focus).toBe(institution);
+      expect(nearQuote, line.id).toMatchObject({
+        painted: true,
+        hit: true,
+        quote: text,
+      });
+      expect(nearMember, memberId).toMatchObject({
+        painted: true,
+        symbol: true,
+        hit: true,
+      });
+      expect(
+        completeMapName(nearMember?.name ?? [], atlas.profile(memberId).short),
+      ).toBe(true);
+      await test
+        .info()
+        .attach("Direktquote am zuvor abgeschnittenen Kartenrand", {
+          body: JSON.stringify({
+            id: line.id,
+            endpoint,
+            screen: opening.screen,
+            fresh: { quote: firstQuote, member: firstMember },
+            returned: { camera: opening.camera },
+            near: { camera: near.camera, quote: nearQuote, member: nearMember },
+          }),
+          contentType: "application/json",
+        });
     }
   }
   await wholeNet(page);
