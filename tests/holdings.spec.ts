@@ -242,8 +242,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
   // WebKit needs the complex proof budget for both focused map scenes.
   if (browserName === "webkit") test.setTimeout(60_000);
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
-  const { choose, toggle, figure, figures, lines, dash, network, panel } =
-    parts(page);
+  const { choose, toggle, figure, lines, dash, network, panel } = parts(page);
   await choose("Land Niedersachsen");
   const share = figure("Land Niedersachsen", "NORD/LB");
   await expect(share).toHaveText("9,12 %");
@@ -295,7 +294,9 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
         ),
       ];
   expect(shares.sort()).toEqual(assets("NORD/LB").stakeValues.sort());
-  expect(await figures.count()).toBeGreaterThan(9);
+  const focusShare = figure("Land Niedersachsen", "NORD/LB");
+  await expect(focusShare).toBeInViewport({ ratio: 1 });
+  await expect(focusShare).toHaveText("58,11 %");
   // The owners together hold all of it.
   expect(holders).toHaveLength(assets("NORD/LB").owners);
   const sum = holders.reduce(
@@ -311,6 +312,7 @@ test("Unmittelbare und mittelbare Anteile zählen zusammen und führen zum Reche
     const combined = line("ni");
     const remaining = line("svn");
     expect(exactComputedStroke(combined, witness(combined))).toBe(true);
+    expect(witness(combined)?.quote).toBe("58,11 %");
     expect(exactRecordedStroke(remaining, witness(remaining))).toBe(true);
   } else {
     expect(await dash("Land Niedersachsen", "NORD/LB")).toBe("dashed");
