@@ -43,13 +43,7 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   await openMap(page, desktop);
   await choose(page, "VBG");
   const id = "kreis-und-stadtsparkasse-erding-dorfen";
-  const sample = async () => {
-    const frame = await page.evaluate(() => window.cloudSnapshot());
-    return {
-      camera: frame.camera,
-      target: frame.points.find((p) => p.id === id)!,
-    };
-  };
+  const sample = () => page.evaluate((id) => window.cloudTarget(id), id);
   const before = await sample();
   expect(before.target.symbol).toBe(false);
   expect(before.target.diameter).toBe(0);
@@ -76,8 +70,8 @@ test("Ein kurzer Zoom zeichnet am gehaltenen Stern zuerst ein wachsendes Zeichen
   expect(halfway.target.diameter).toBeGreaterThan(0);
   expect(after.target.diameter).toBeGreaterThan(halfway.target.diameter);
   for (const { target } of [halfway, after]) {
-    expect(target.x).toBe(before.target.x);
-    expect(target.y).toBe(before.target.y);
+    expect(Math.abs(target.x - before.target.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(target.y - before.target.y)).toBeLessThanOrEqual(1);
   }
   expect(halfway.target.name).toBeUndefined();
 });

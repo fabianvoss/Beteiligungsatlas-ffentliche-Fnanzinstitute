@@ -659,3 +659,40 @@ test("Eine fremde Quote bleibt neben einem Stern der Wolke frei", () => {
   const [ordinary] = place([star], { ...ground, net }).figures;
   assert.ok(overlaps(ordinary, square(star, 3)));
 });
+
+test("Wachsende Wolkenzeichen teilen ihre Lücke und geben dem örtlichen Spitzenreiter Vorrang", () => {
+  const ids = ["Nachbar", "Spitzenreiter"];
+  const { measure } = letters(graph(ids, []));
+  const [neighbor, leader] = ids.map((id, i): Want => ({
+    id,
+    x: 150 + 14 * i,
+    y: 120,
+    degree: 2,
+    role: "neighbor",
+    alpha: 1,
+    size: 0,
+    name: false,
+    rows: [],
+    sides: anySide,
+    cloudOpening: "star",
+  }));
+  const ground: Ground = {
+    screen: phone,
+    zoom: 5.8,
+    sparse: false,
+    open: [],
+    net: { way: false, cloud: true, figures: false, cloudZoom: 1.16 },
+  };
+  const peers = placeTexts([neighbor, leader], ground, nowhere, measure);
+  assert.deepEqual([...peers.symbols], ids);
+  const priority = placeTexts(
+    [neighbor, { ...leader, cloudLeader: true }],
+    ground,
+    nowhere,
+    measure,
+  );
+  assert.deepEqual([...priority.symbols], [leader.id]);
+  assert.ok(
+    priority.shrunk.get(leader.id)![0] > peers.shrunk.get(leader.id)![0],
+  );
+});

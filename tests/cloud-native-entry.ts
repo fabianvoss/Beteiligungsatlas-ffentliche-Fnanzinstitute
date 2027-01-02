@@ -32,6 +32,35 @@ Painter.prototype.paint = function (frame, step) {
   return moving;
 };
 
+function tileDiameter(
+  frame: Frame,
+  paint: ReturnType<typeof watchNet>,
+  p: { id: string; x: number; y: number },
+) {
+  const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
+  const kind = frame.institutions.get(p.id)!.kind;
+  return (
+    (paint.marks.get(at)?.find((tile) => tile.symbol && tile.kind === kind)
+      ?.diameter ?? 0) / glow
+  );
+}
+
+function cloudTarget(id: string) {
+  if (!last || !picture) throw Error("No painted selection");
+  const { frame, paint } = last;
+  const item = frame.items.find((p) => p.id === id)!;
+  return {
+    camera: frame.camera,
+    target: {
+      x: Math.round(item.x),
+      y: Math.round(item.y),
+      symbol: frame.symbols.has(item),
+      diameter: tileDiameter(frame, paint, item),
+      name: frame.labels.get(item)?.lines,
+    },
+  };
+}
+
 function cloudSnapshot() {
   if (!last || !picture) throw Error("No painted selection");
   const { frame, paint } = last;
@@ -49,14 +78,6 @@ function cloudSnapshot() {
     frame.institutions,
     paint.marks,
   );
-  const tileDiameter = (p: { id: string; x: number; y: number }) => {
-    const at = [p.x, p.y].map((n) => n.toFixed(3)).join();
-    const kind = frame.institutions.get(p.id)!.kind;
-    return (
-      (paint.marks.get(at)?.find((tile) => tile.symbol && tile.kind === kind)
-        ?.diameter ?? 0) / glow
-    );
-  };
   return {
     focus: scene.focus,
     camera: frame.camera,
@@ -69,7 +90,7 @@ function cloudSnapshot() {
       x: Math.round(p.x),
       y: Math.round(p.y),
       symbol: p.symbol,
-      diameter: tileDiameter(p),
+      diameter: tileDiameter(frame, paint, p),
       name: p.name?.lines,
       painted: painted.has(p.id),
       exact: picture!.hit(p),
@@ -100,6 +121,8 @@ function cloudSnapshot() {
 declare global {
   interface Window {
     cloudSnapshot: typeof cloudSnapshot;
+    cloudTarget: typeof cloudTarget;
   }
 }
 window.cloudSnapshot = cloudSnapshot;
+window.cloudTarget = cloudTarget;
