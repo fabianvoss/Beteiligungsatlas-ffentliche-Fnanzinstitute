@@ -28,7 +28,7 @@ function ListRows({
 }) {
   return (
     <ul className="sheet-rows">
-      {rows.map(({ id, figure, share, opens, amount }) => {
+      {rows.map(({ id, figure, share, opens, amount, notice }) => {
         const name = atlas.profile(id).short;
         return (
           <li key={"relationship" in opens ? opens.relationship : id}>
@@ -48,6 +48,7 @@ function ListRows({
                 <span>
                   {figure}
                   {amount && <small>{amount}</small>}
+                  {notice && <small>{notice}</small>}
                 </span>
                 <ChevronRight size={16} aria-hidden="true" />
               </button>

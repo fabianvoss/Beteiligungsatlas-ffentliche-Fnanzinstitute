@@ -16,7 +16,7 @@ import type { Sight } from "./sights.ts";
 
 type Atlas = ReturnType<typeof loadAtlas>;
 
-export type SheetEntry = Entry & { amount?: string };
+export type SheetEntry = Entry & { amount?: string; notice?: string };
 type Fact = { label: string; value: string };
 type SourceGroup = {
   label: string;
@@ -78,6 +78,11 @@ function entries(atlas: Atlas, list: Entry[]): SheetEntry[] {
             ? associationFigure(row)
             : entry.figure,
         ...(row.cents !== null && { amount: euro(row.cents) }),
+        ...(row.capital && row.bp === null && entry.figure !== "offen"
+          ? { notice: "Kapitalquote offen" }
+          : row.capital && row.cents === null
+            ? { notice: "Betrag offen" }
+            : {}),
       };
     })
     .sort((a, b) => (b.share ?? -1) - (a.share ?? -1));

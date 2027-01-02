@@ -101,7 +101,7 @@ test("Profile folgen der ausgewählten Institution auch ohne Referenzbank", asyn
   await expect(panel).toContainText("teilweise");
   await expect(
     owners.getByRole("button", { name: /Beziehung zu Land/ }),
-  ).toHaveText("Trägerschaft");
+  ).toContainText("Trägerschaft");
   await expect(owners).toContainText("offen");
   await expect(owners).toContainText("75,00 %");
   await expect(owners).not.toContainText("100,00 %");

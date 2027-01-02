@@ -75,6 +75,8 @@ for (const [width, height] of [
     await expect(sheet.locator("details")).toHaveCount(2);
     await expect(sheet.locator("details details")).toHaveCount(0);
     const owners = sheet.getByRole("region", { name: "Eigentümer" });
+    if (width === 393)
+      await page.screenshot({ path: info.outputPath("datenblatt-393.png") });
     const all = owners.getByRole("button", {
       name: "Alle Eigentümer anzeigen",
     });
