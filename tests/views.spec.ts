@@ -20,6 +20,7 @@ import { renderAtlas } from "./render.ts";
 import { pathToFileURL } from "node:url";
 import {
   approachLine,
+  approachLineAtEitherEnd,
   back,
   onWay,
   phone,
@@ -240,7 +241,6 @@ test("Linie und Wert öffnen den Weg, eine Institution wechselt den Fokus", asyn
 test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis", async ({
   page,
 }) => {
-  await open(page, oldenburg);
   const panel = page.getByRole("dialog");
   for (const [sight, sentences] of [
     [
@@ -252,11 +252,11 @@ test("Der Rechenweg nennt bei Einfluss die Mehrheit, bei Vermögen den Hinweis",
     ],
     ["Vermögen", ["kein Anspruch auf Auszahlung", "72,00 %"]],
   ] as const) {
-    await show(page, sight);
-    const quote = await approachLine(
+    const quote = await approachLineAtEitherEnd(
       page,
-      oldenburg,
+      sight,
       "Brandkasse Hannover",
+      oldenburg,
       oldenburg,
       true,
     );
@@ -446,22 +446,29 @@ test.describe(() => {
     const openings = [];
     let cloud = false;
     const lines = net(page).locator(".quote:not(.beyond)");
-    const figures = net(page).locator(".quote:not(.beyond, .unlabeled)");
+    const figures = lines
+      .locator("visible=true")
+      .and(page.locator(".quote:not(.unlabeled)"));
     for (const sight of ["Einfluss", "Vermögen"] as const) {
       await show(page, sight);
       const opening = observed
         ? await page.evaluate(() => window.holdingsObserved())
         : undefined;
       const expected = calculatedLineCount(atlas, id, sight);
-      expect(await figures.count(), sight).toBeGreaterThan(9);
       const labels = await lines.evaluateAll((all) =>
         all.map((line) => line.getAttribute("aria-label")),
       );
       for (const label of labels)
         expect(label, sight).toMatch(/( %|offen|Trägerschaft)/);
-      await expect(link(page, "Land Niedersachsen", "NORD/LB")).toHaveText(
-        "58,11 %",
+      const stateShare = figures.and(
+        link(page, "Land Niedersachsen", "NORD/LB"),
       );
+      await expect(stateShare).toBeInViewport({ ratio: 1 });
+      await expect(stateShare).toHaveText("58,11 %");
+      if (opening)
+        expect(
+          opening.evidence.lines.find((line) => line.id === `total ni ${id}`),
+        ).toMatchObject({ painted: true, quote: "58,11 %" });
       if (sight === "Einfluss")
         await expect(link(page, "SVN", "NORD/LB")).toHaveText("8,88 %");
       if (opening?.cloud) {

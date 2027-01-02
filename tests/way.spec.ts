@@ -4,6 +4,7 @@ import { holdingsNativeUrl } from "./holdings-native.ts";
 import { tapPaintedHolding } from "./holdings-quote-proof.ts";
 import type {} from "./holdings-native-entry.ts";
 import {
+  approachLine,
   back,
   choose,
   link,
@@ -243,7 +244,8 @@ test.describe(() => {
     const route = `Weg von ${source} zu ${destination}`;
     await choose(page, source);
     await show(page, "Vermögen");
-    await link(page, source, destination).press("Enter");
+    const share = await approachLine(page, source, source, destination);
+    await share.press("Enter");
     await expect(way(page)).toHaveAccessibleName(route);
     await settled(page);
     const next = onWay(page).and(
@@ -318,25 +320,42 @@ test("Der Weg fließt aus dem Netz, statt zu springen", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await choose(page, "Land Niedersachsen");
   await show(page, "Vermögen");
-  const share = link(page, "Land Niedersachsen", "NORD/LB");
-  // Each frame of the way there is another picture.
-  const frames = await share.evaluate(async (share: HTMLElement) => {
-    const canvas =
-      document.querySelectorAll<HTMLCanvasElement>(".viewport canvas")[1];
-    const net = document.querySelector(".viewport")!;
+  const share = await approachLine(
+    page,
+    "Land Niedersachsen",
+    "Land Niedersachsen",
+    "NORD/LB",
+  );
+  // Start sampling before activating the real map control.
+  const animation = await net(page).evaluateHandle((net) => {
+    const canvas = net.querySelectorAll("canvas")[1];
     const frame = () => new Promise(requestAnimationFrame);
-    share.click();
-    while (net.getAttribute("aria-busy") !== "true") await frame();
-    const seen = new Set<string>();
-    while (net.getAttribute("aria-busy") === "true") {
-      seen.add(canvas.toDataURL());
-      await frame();
-    }
-    return seen.size;
+    const busy = () => net.getAttribute("aria-busy") === "true";
+    return {
+      frames: (async () => {
+        while (!busy()) await frame();
+        const seen = new Set<string>();
+        while (busy()) {
+          seen.add(canvas.toDataURL());
+          await frame();
+        }
+        return seen.size;
+      })(),
+    };
   });
+  await share.press("Enter");
+  await expect(way(page)).toHaveAccessibleName(
+    "Weg von Land Niedersachsen zu NORD/LB",
+  );
+  const frames = await animation.evaluate(({ frames }) => frames);
   expect(frames).toBeGreaterThan(3);
   await settled(page);
+  await expect(net(page)).not.toHaveAttribute("aria-busy", "true");
   await expect(onWay(page)).toHaveCount(3);
+  for (const name of ["Land Niedersachsen", "HanBG", "NORD/LB"])
+    await expect(
+      onWay(page).and(net(page).getByRole("button", { name, exact: true })),
+    ).toBeVisible();
 });
 
 test("Ein Schritt öffnet seine Beziehung, am Anteil und auf der Linie", async ({
@@ -390,7 +409,14 @@ test("Von einer Institution des Wegs zurück, steht der Fokus am Ende wieder auf
 }) => {
   await choose(page, "Land Niedersachsen");
   await show(page, "Vermögen");
-  const share = link(page, "Land Niedersachsen", "NORD/LB");
+  const share = await approachLine(
+    page,
+    "Land Niedersachsen",
+    "Land Niedersachsen",
+    "NORD/LB",
+    true,
+  );
+  await expect(share).toHaveText("58,11 %");
   await share.press("Enter");
   await expect(way(page)).toBeVisible();
   await settled(page);
