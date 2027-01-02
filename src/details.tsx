@@ -7,16 +7,11 @@ import {
   CircleHelp,
   Database,
   Info,
-  MapPin,
   MoveRight,
   X,
   ChevronRight,
 } from "lucide-react";
-import {
-  relationshipKinds,
-  type ProfileData,
-  type Connection,
-} from "./atlas.ts";
+import { relationshipKinds, type Connection } from "./atlas.ts";
 import { categories, relationshipColors } from "./symbols.ts";
 import {
   associationFigure,
@@ -31,7 +26,6 @@ import {
   date,
   euro,
   percent,
-  connectionLabel,
   sightNames,
   sightNotes,
 } from "./model.ts";
@@ -39,187 +33,11 @@ import { useNarrow, usePhone } from "./phone.ts";
 import { SightIcon } from "./sight-button.tsx";
 import { Proof } from "./evidence.tsx";
 import { Countries, OverviewTotals } from "./coverage.tsx";
-import { Association } from "./association.tsx";
-import { Capital } from "./capital.tsx";
-import { IndirectShares, ShareCalculation } from "./share-view.tsx";
+import { ShareCalculation } from "./share-view.tsx";
 import { Name, type Select, type Selection } from "./links.tsx";
 import { WayCalculation } from "./way.tsx";
 
 const category = (id: string) => categories[atlas.profile(id).kind];
-
-function Connections({
-  title,
-  rows,
-  current,
-  select,
-  caption = connectionLabel,
-}: {
-  title: string;
-  rows: Connection[];
-  caption?: (row: Connection) => string;
-  current: string;
-  select: Select;
-}) {
-  if (!rows.length) return null;
-  return (
-    <section>
-      <h3>{title}</h3>
-      {rows.map((r) => {
-        const id = r.source === current ? r.target : r.source;
-        return (
-          <div key={r.id} className="connection">
-            <Name id={id} select={select} />
-            <button
-              aria-label={"Beziehung zu " + atlas.profile(id).short}
-              onClick={() => select({ kind: "relationship", id: r.id })}
-            >
-              {caption(r)} <ChevronRight size={15} />
-            </button>
-          </div>
-        );
-      })}
-    </section>
-  );
-}
-function Profile({
-  profile: p,
-  select,
-  show,
-}: {
-  profile: ProfileData;
-  select: Select;
-  show: () => void;
-}) {
-  const { Icon, color } = category(p.id);
-  const coverage = atlas.coverage.filter((row) =>
-    row.institutions?.includes(p.id),
-  );
-  const fields = [
-    ["Rechtsform", p.form],
-    ["Sitz", p.seats],
-    ["Funktion", p.function],
-    ["Rechtsgrundlagen", p.basis],
-  ] as const;
-  return (
-    <>
-      <div className="identity">
-        <Icon className="badge" size={52} style={{ color }} />
-        <div>
-          <small>{p.kind}</small>
-          <h2>{p.short}</h2>
-        </div>
-      </div>
-      {p.name !== p.short && <p>{p.name ?? "Name offen"}</p>}
-      <button className="outline" onClick={show}>
-        <MapPin size={16} />
-        Auf Karte zeigen
-      </button>
-      <Proof items={p.identity} label="Identitätsnachweis" />
-      {fields.some(([, field]) => field) && (
-        <dl>
-          {fields.map(
-            ([label, field]) =>
-              field && (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>
-                    {field.value ?? "offen"}
-                    <Proof
-                      items={field.evidence}
-                      conflict={field.conflict}
-                      label={"Nachweise · " + label}
-                    />
-                  </dd>
-                </div>
-              ),
-          )}
-        </dl>
-      )}
-      {p.context.length > 0 && (
-        <Proof items={p.context} label="Weitere Grundlagen" />
-      )}
-      <Connections
-        title="Unmittelbare Träger"
-        rows={p.holders}
-        caption={() => "Trägerschaft"}
-        current={p.id}
-        select={select}
-      />
-      {p.association ? (
-        <Association id={p.id} association={p.association} select={select} />
-      ) : (
-        <Capital profile={p} select={select} />
-      )}
-      <Connections
-        title="Eigene Beteiligungen"
-        rows={p.investments}
-        current={p.id}
-        select={select}
-      />
-      <IndirectShares id={p.id} select={select} />
-      <Connections
-        title="Weitere Trägerschaften"
-        rows={p.sponsorships}
-        caption={() => "Trägerschaft"}
-        current={p.id}
-        select={select}
-      />
-      <Connections
-        title="Weitere institutionelle Beziehungen"
-        rows={p.institutionalConnections.filter(
-          (r) => !p.association?.rows.includes(r),
-        )}
-        caption={(r) =>
-          r.kinds
-            .filter(
-              (kind) =>
-                kind !== "Trägerschaft" && kind !== "Kapitalbeteiligung",
-            )
-            .join(" und ") +
-          (r.associationBp === null ? "" : " · " + percent(r.associationBp))
-        }
-        current={p.id}
-        select={select}
-      />
-      <Connections
-        title="Offene Fragen"
-        rows={p.pending}
-        caption={(r) => r.open ?? "Prüfung offen"}
-        current={p.id}
-        select={select}
-      />
-      {coverage.length > 0 && (
-        <section>
-          <h3>Abdeckungsstatus</h3>
-          <ul className="region-coverage">
-            {coverage.map((row) => (
-              <li
-                key={JSON.stringify([row.region, row.group, row.relationship])}
-              >
-                <span className="status" data-status={row.status}>
-                  {row.status}
-                </span>
-                {row.group} · {row.relationship}
-                <small>
-                  Prüfbereich {row.region} · {date(row.checked)}
-                </small>
-              </li>
-            ))}
-          </ul>
-          <button
-            className="outline"
-            onClick={() => select({ kind: "coverage" })}
-          >
-            Datenstand und Abdeckung <ChevronRight size={16} />
-          </button>
-        </section>
-      )}
-      {!p.investments.length && (
-        <p>Eigene Beteiligungen sind in diesem Datenstand nicht erfasst.</p>
-      )}
-    </>
-  );
-}
 
 function Relationship({ row: r, select }: { row: Connection; select: Select }) {
   const target = atlas.profile(r.target);
@@ -703,18 +521,35 @@ function HistoricalReference() {
 export function Panel({
   initial,
   close,
-  focus,
+  openProfile,
+  suspended,
 }: {
-  initial: Selection;
+  initial: Exclude<Selection, { kind: "profile" }>;
   close: () => void;
-  focus: (id: string) => void;
+  openProfile: (id: string) => void;
+  suspended: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const profileOpener = useRef<{ button: HTMLElement | null; scroll: number }>(
+    null,
+  );
   const [stack, setStack] = useState<
-    { selection: Selection; scroll: number; expanded: boolean[] }[]
+    { selection: typeof initial; scroll: number; expanded: boolean[] }[]
   >([{ selection: initial, scroll: 0, expanded: [] }]);
   const { selection, scroll, expanded } = stack.at(-1)!;
   const select: Select = (next) => {
+    if (next.kind === "profile") {
+      const active = document.activeElement;
+      profileOpener.current = {
+        button:
+          active instanceof HTMLElement && ref.current!.contains(active)
+            ? active
+            : null,
+        scroll: ref.current!.scrollTop,
+      };
+      openProfile(next.id);
+      return;
+    }
     const previous = stack.slice(0, -1);
     const dialog = ref.current!;
     // Each entry renders the same ordered disclosures from the immutable snapshot.
@@ -730,9 +565,16 @@ export function Panel({
   };
   useLayoutEffect(() => {
     const dialog = ref.current!;
-    dialog.showModal();
+    if (!suspended) {
+      dialog.showModal();
+      if (profileOpener.current) {
+        dialog.scrollTop = profileOpener.current.scroll;
+        profileOpener.current.button?.focus({ preventScroll: true });
+        profileOpener.current = null;
+      }
+    }
     return () => dialog.close();
-  }, []);
+  }, [suspended]);
   useLayoutEffect(() => {
     const el = ref.current!;
     el.querySelector("button")?.focus({ preventScroll: true });
@@ -780,19 +622,10 @@ export function Panel({
             <WayCalculation {...selection} select={select} />
           ) : selection.kind === "share" ? (
             <ShareCalculation {...selection} select={select} />
-          ) : selection.kind === "relationship" ? (
+          ) : (
             <Relationship
               row={atlas.relationship(selection.id)}
               select={select}
-            />
-          ) : (
-            <Profile
-              profile={atlas.profile(selection.id)}
-              select={select}
-              show={() => {
-                close();
-                focus(selection.id);
-              }}
             />
           )}
         </div>

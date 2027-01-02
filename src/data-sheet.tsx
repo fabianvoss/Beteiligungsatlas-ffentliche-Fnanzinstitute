@@ -1,0 +1,388 @@
+import { ArrowLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { EvidenceConflict, EvidenceReference } from "./evidence.tsx";
+import type { Select } from "./links.tsx";
+import { atlas, date } from "./model.ts";
+import { sheet, type SheetEntry } from "./sheet.ts";
+import { sightNames, type Sight } from "./sights.ts";
+import { categories } from "./symbols.ts";
+
+const sourceById = new Map(atlas.sources.map((source) => [source.id, source]));
+
+type List = "owners" | "members" | "holdings";
+const labels: Record<List, string> = {
+  owners: "Eigentümer",
+  members: "Mitglieder",
+  holdings: "Beteiligungen",
+};
+type Page = { list: List } | { group: number; item: number };
+
+function ListRows({
+  rows,
+  sight,
+  select,
+}: {
+  rows: SheetEntry[];
+  sight: Sight;
+  select: Select;
+}) {
+  return (
+    <ul className="sheet-rows">
+      {rows.map(({ id, figure, share, opens, amount }) => {
+        const name = atlas.profile(id).short;
+        return (
+          <li key={"relationship" in opens ? opens.relationship : id}>
+            <div className="sheet-row">
+              <button onClick={() => select({ kind: "profile", id })}>
+                {name}
+              </button>
+              <button
+                aria-label={"Beziehung zu " + name + " · " + figure}
+                onClick={() => {
+                  if ("relationship" in opens)
+                    select({ kind: "relationship", id: opens.relationship });
+                  else if (sight !== "direct")
+                    select({ kind: "way", sight, stake: opens.stake });
+                }}
+              >
+                <span>
+                  {figure}
+                  {amount && <small>{amount}</small>}
+                </span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+            {share !== null && (
+              <span className="sheet-track" aria-hidden="true">
+                <span style={{ width: Math.min(100, share) + "%" }} />
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Grip({
+  expanded,
+  setExpanded,
+}: {
+  expanded: boolean;
+  setExpanded: (next: boolean) => void;
+}) {
+  const start = useRef<number | null>(null);
+  const dragged = useRef(false);
+  return (
+    <button
+      className="sheet-grip"
+      aria-label={expanded ? "Datenblatt verkleinern" : "Datenblatt vergrößern"}
+      aria-expanded={expanded}
+      aria-controls="sheet-content"
+      onPointerDown={(event) => {
+        if (event.button !== 0) return;
+        start.current = event.clientY;
+        dragged.current = false;
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerCancel={() => {
+        start.current = null;
+        dragged.current = false;
+      }}
+      onPointerUp={(event) => {
+        if (start.current === null) return;
+        const distance = event.clientY - start.current;
+        start.current = null;
+        if (Math.abs(distance) < 18) return;
+        dragged.current = true;
+        setExpanded(distance < 0);
+      }}
+      onClick={(event) => {
+        if (dragged.current && event.detail > 0) {
+          dragged.current = false;
+          return;
+        }
+        setExpanded(!expanded);
+      }}
+    >
+      <span />
+    </button>
+  );
+}
+
+export function DataSheet({
+  id,
+  sight,
+  close,
+  returnToDetails,
+  select,
+}: {
+  id: string;
+  sight: Sight;
+  close: () => void;
+  returnToDetails?: () => void;
+  select: Select;
+}) {
+  const view = useMemo(() => sheet(atlas, id, sight), [id, sight]);
+  const { Icon, color } = categories[view.kind];
+  const [expanded, setExpanded] = useState(false);
+  const [page, setPage] = useState<Page>();
+  const contents = useRef<HTMLDivElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  const previous = useRef<{ button: HTMLElement | null; scroll: number }>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
+  useLayoutEffect(() => {
+    const area = contents.current;
+    if (!area || !previous.current) return;
+    if (page) {
+      area.scrollTop = 0;
+      backButton.current?.focus({ preventScroll: true });
+    } else {
+      area.scrollTop = previous.current.scroll;
+      previous.current.button?.focus({ preventScroll: true });
+      previous.current = null;
+    }
+  }, [page]);
+  useLayoutEffect(() => {
+    if (page && "list" in page && page.list === "members" && sight !== "direct")
+      setPage(undefined);
+  }, [page, sight]);
+  function open(next: Page, opener: HTMLElement) {
+    previous.current = {
+      button: opener,
+      scroll: contents.current!.scrollTop,
+    };
+    setPage(next);
+  }
+  const hideEmpty =
+    sight !== "direct" && !view.owners.length && !view.holdings.length;
+
+  return (
+    <aside
+      role="dialog"
+      aria-label="Datenblatt"
+      className={"data-sheet" + (expanded ? " sheet-expanded" : "")}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.stopPropagation();
+          if (page) setPage(undefined);
+          else if (returnToDetails) returnToDetails();
+          else close();
+        }
+      }}
+    >
+      <div className="sheet-top">
+        <Grip expanded={expanded} setExpanded={setExpanded} />
+        {returnToDetails && !page && (
+          <button className="sheet-return" onClick={returnToDetails}>
+            <ArrowLeft size={16} /> Zurück
+          </button>
+        )}
+        <button className="sheet-close" aria-label="Schließen" onClick={close}>
+          <X size={20} />
+        </button>
+      </div>
+      <div className="sheet-content" id="sheet-content" ref={contents}>
+        <div hidden={!!page}>
+          <div className="sheet-identity">
+            <Icon size={28} style={{ color }} aria-hidden="true" />
+            <div>
+              <h2 tabIndex={-1} ref={heading}>
+                {view.title}
+              </h2>
+              {view.fullName && <p>{view.fullName}</p>}
+              <p>{[view.kind, view.seat].filter(Boolean).join(" · ")}</p>
+            </div>
+          </div>
+          {view.purpose && <p>{view.purpose}</p>}
+          {hideEmpty ? (
+            <p>
+              Für „{sightNames[sight]}“ sind keine Eigentümer oder Beteiligungen
+              erfasst.
+            </p>
+          ) : null}
+          {(["owners", "members", "holdings"] as const).map((list) => {
+            const rows = view[list];
+            const gap = list === "members" ? undefined : view.gaps[list];
+            if (list === "members" && !rows.length) return null;
+            if (hideEmpty && !gap) return null;
+            return (
+              <section key={list} aria-label={labels[list]}>
+                <h3>{labels[list]}</h3>
+                <ListRows
+                  rows={rows.slice(0, 5)}
+                  sight={sight}
+                  select={select}
+                />
+                {rows.length > 5 && (
+                  <button
+                    className="sheet-link"
+                    onClick={(event) => open({ list }, event.currentTarget)}
+                  >
+                    Alle {labels[list]} anzeigen <ChevronRight size={16} />
+                  </button>
+                )}
+                {gap && <p className="sheet-note">{gap}</p>}
+                {!rows.length && !gap && (
+                  <p className="sheet-note">Keine Angaben erfasst.</p>
+                )}
+              </section>
+            );
+          })}
+          {sight !== "direct" && view.memberCount > 0 && (
+            <p className="sheet-note">
+              {view.memberCount} Mitglieder ohne Anteil stehen in „Unmittelbar“.
+            </p>
+          )}
+          <details>
+            <summary>Mehr</summary>
+            {view.more.length > 0 && (
+              <dl>
+                {view.more.map(({ label, value }, i) => (
+                  <div key={i}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {view.additional.length > 0 && (
+              <section aria-label="Weitere Beziehungen">
+                <h3>Weitere Beziehungen</h3>
+                <ul className="sheet-rows">
+                  {view.additional.map(
+                    ({ relationship, id: other, figure }) => {
+                      const name = atlas.profile(other).short;
+                      return (
+                        <li key={relationship} className="sheet-row">
+                          <button
+                            onClick={() =>
+                              select({ kind: "profile", id: other })
+                            }
+                          >
+                            {name}
+                          </button>
+                          <button
+                            aria-label={"Beziehung zu " + name + " · " + figure}
+                            onClick={() =>
+                              select({ kind: "relationship", id: relationship })
+                            }
+                          >
+                            {figure} <ChevronRight size={16} />
+                          </button>
+                        </li>
+                      );
+                    },
+                  )}
+                </ul>
+              </section>
+            )}
+            {!!view.coverage.length && (
+              <section>
+                <h3>Abdeckungsstatus</h3>
+                <ul className="region-coverage">
+                  {view.coverage.map((row) => (
+                    <li
+                      key={JSON.stringify([
+                        row.region,
+                        row.group,
+                        row.relationship,
+                      ])}
+                    >
+                      <span className="status" data-status={row.status}>
+                        {row.status}
+                      </span>{" "}
+                      {row.group} · {row.relationship}
+                      <small>
+                        Prüfbereich {row.region} · {date(row.checked)}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  className="sheet-link"
+                  onClick={() => select({ kind: "coverage" })}
+                >
+                  Datenstand und Abdeckung <ChevronRight size={16} />
+                </button>
+              </section>
+            )}
+            <button className="sheet-link" onClick={close}>
+              <MapPin size={16} /> Auf Karte zeigen
+            </button>
+          </details>
+          <details>
+            <summary>
+              Nachweise{" "}
+              <span>
+                {view.sourceCount}{" "}
+                {view.sourceCount === 1 ? "Quelle" : "Quellen"} · Stand{" "}
+                {date(view.asOf)}
+              </span>
+            </summary>
+            {view.sources.map(({ label, items, conflict }, group) => (
+              <section key={group} aria-label={label}>
+                <h3>{label}</h3>
+                {conflict && <EvidenceConflict conflict={conflict} />}
+                <ul className="sheet-rows">
+                  {items.map(({ source, location }, item) => (
+                    <li key={item}>
+                      <button
+                        className="sheet-link"
+                        onClick={(event) =>
+                          open({ group, item }, event.currentTarget)
+                        }
+                      >
+                        <span>
+                          {sourceById.get(source)!.title}
+                          <small>{location}</small>
+                        </span>
+                        <ChevronRight size={16} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </details>
+        </div>
+        {page && (
+          <>
+            <button
+              className="sheet-link"
+              ref={backButton}
+              onClick={() => setPage(undefined)}
+            >
+              <ArrowLeft size={16} /> Zurück
+            </button>
+            {"list" in page ? (
+              <section aria-label={labels[page.list]}>
+                <h2>{labels[page.list]}</h2>
+                <ListRows
+                  rows={view[page.list]}
+                  sight={sight}
+                  select={select}
+                />
+              </section>
+            ) : (
+              <section className="sheet-proof">
+                <h2>{view.sources[page.group].label}</h2>
+                <EvidenceReference
+                  source={sourceById.get(
+                    view.sources[page.group].items[page.item].source,
+                  )!}
+                  referral={view.sources[page.group].items[page.item]}
+                  asOf={view.asOf}
+                  inlineMetadata
+                />
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </aside>
+  );
+}

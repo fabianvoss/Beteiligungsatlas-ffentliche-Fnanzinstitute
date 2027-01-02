@@ -15,6 +15,7 @@ import { Network } from "./network.tsx";
 import { useNavigation } from "./navigation.ts";
 import { useOutsidePress } from "./outside.ts";
 import { usePhone } from "./phone.ts";
+import { DataSheet } from "./data-sheet.tsx";
 import { Panel } from "./details.tsx";
 import type { Select, Selection } from "./links.tsx";
 import {
@@ -195,8 +196,35 @@ function App() {
   const phone = usePhone();
   /** A phone keeps a line below the net for this warning. */
   const warned = phone && historical;
-  const [selected, select] = useState<Selection>();
+  const [selected, setSelected] =
+    useState<Exclude<Selection, { kind: "profile" }>>();
+  const [profileShown, showProfile] = useState(false);
+  const [panelSuspended, suspendPanel] = useState(false);
+  const [panelKey, setPanelKey] = useState(0);
+  const profileButton = useRef<HTMLButtonElement>(null);
   const navigation = useNavigation();
+  function openProfile(id: string, fromPanel = false) {
+    if (id !== navigation.view.focus) navigation.focus(id);
+    if (fromPanel) suspendPanel(true);
+    showProfile(true);
+  }
+  function select(selection: Selection) {
+    if (selection.kind === "profile") openProfile(selection.id);
+    else {
+      suspendPanel(false);
+      setPanelKey((key) => key + 1);
+      setSelected(selection);
+    }
+  }
+  function closeProfile() {
+    showProfile(false);
+    if (panelSuspended) {
+      suspendPanel(false);
+      setSelected(undefined);
+    }
+    profileButton.current?.focus({ preventScroll: true });
+  }
+
   const [choice, setChoice] = useState<Choice>({ groups: new Set() });
   const { land } = choice;
   const filterTotals = useMemo(() => counts(graph, landsOf, land), [land]);
@@ -213,6 +241,15 @@ function App() {
         ? "zum Netz"
         : "zu " + atlas.profile(last.focus).short);
   const { focus } = navigation.view;
+  useEffect(() => {
+    if (!focus) {
+      showProfile(false);
+      if (panelSuspended) {
+        setSelected(undefined);
+        suspendPanel(false);
+      }
+    }
+  }, [focus, panelSuspended]);
   const { sight } = navigation;
   const focused = useMemo(
     () => (focus ? netOf(atlas, focus, sight) : undefined),
@@ -260,115 +297,139 @@ function App() {
           hasFocus={!!current}
           sightHint={shown ? sightHint : undefined}
         />
-        <main>
-          <div className={"controls" + (current ? " focused" : "")}>
-            <div className="heading">
-              {current ? (
-                <div
-                  className="preview"
-                  role="region"
-                  aria-label="Kurzvorschau"
-                >
-                  <button
-                    className="back"
-                    onClick={navigation.back}
-                    aria-label="Zurück"
-                    title={"Zurück" + (previous ? " " + previous : "")}
+        <div className="map-content">
+          <main>
+            <div className={"controls" + (current ? " focused" : "")}>
+              <div className="heading">
+                {current ? (
+                  <div
+                    className="preview"
+                    role="region"
+                    aria-label="Kurzvorschau"
                   >
-                    <ArrowLeft size={18} />
-                  </button>
-                  <div className="title">
-                    <h1>{hyphenated(current.short)}</h1>
-                    <p>
-                      {current.name && current.name !== current.short && (
-                        <span>{current.name}</span>
-                      )}
-                      <span>
-                        {current.kind} · {current.connections}{" "}
-                        {current.connections === 1
-                          ? "erfasste Verbindung"
-                          : "erfasste Verbindungen"}
-                      </span>
-                    </p>
-                  </div>
-                  <div className="actions">
-                    {sightNotes}
                     <button
-                      className="profile"
-                      aria-label="Profil öffnen"
-                      title="Profil öffnen"
-                      onClick={() =>
-                        select({ kind: "profile", id: current.id })
-                      }
+                      className="back"
+                      onClick={navigation.back}
+                      aria-label="Zurück"
+                      title={"Zurück" + (previous ? " " + previous : "")}
                     >
-                      <Info size={phone ? 20 : 17} />
-                      <span className="on-wide">Profil</span>
+                      <ArrowLeft size={18} />
                     </button>
-                    <button
-                      className="release"
-                      aria-label="Auswahl aufheben"
-                      title="Auswahl aufheben"
-                      onClick={navigation.release}
-                    >
-                      <X size={18} />
-                    </button>
+                    <div className="title">
+                      <h1>{hyphenated(current.short)}</h1>
+                      <p>
+                        {current.name && current.name !== current.short && (
+                          <span>{current.name}</span>
+                        )}
+                        <span>
+                          {current.kind} · {current.connections}{" "}
+                          {current.connections === 1
+                            ? "erfasste Verbindung"
+                            : "erfasste Verbindungen"}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="actions">
+                      {sightNotes}
+                      <button
+                        ref={profileButton}
+                        className="profile"
+                        aria-label="Profil öffnen"
+                        title="Profil öffnen"
+                        onClick={() =>
+                          select({ kind: "profile", id: current.id })
+                        }
+                      >
+                        <Info size={phone ? 20 : 17} />
+                        <span className="on-wide">Profil</span>
+                      </button>
+                      <button
+                        className="release"
+                        aria-label="Auswahl aufheben"
+                        title="Auswahl aufheben"
+                        onClick={navigation.release}
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div>
-                  <h1>Beziehungsnetz</h1>
-                  <div className="date">
-                    <CalendarDays size={14} /> Stichtag {date(atlas.asOf)} <i />
-                    {graph.institutions.length} Institutionen
+                ) : (
+                  <div>
+                    <h1>Beziehungsnetz</h1>
+                    <div className="date">
+                      <CalendarDays size={14} /> Stichtag {date(atlas.asOf)}{" "}
+                      <i />
+                      {graph.institutions.length} Institutionen
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
+              {!warned && !current && <CoverageButton select={select} />}
             </div>
-            {!warned && !current && <CoverageButton select={select} />}
-          </div>
-          <div className="net-area">
-            <InstitutionFilter
-              totals={filterTotals}
-              lands={filterLands}
-              choice={choice}
-              paused={!!(focus || way)}
-              onChange={setChoice}
-            />
-            {/* Before the map, so that Tab leads on into the way. */}
-            {calculated && wayLine && (
-              <WayResult
-                key={wayLine.source + " " + wayLine.target}
-                sight={calculated}
-                line={wayLine}
-                ref={result}
-                close={back}
-                open={() => {
-                  const { stake, recorded } = wayLine;
-                  if (stake) select({ kind: "way", sight: calculated, stake });
-                  else select({ kind: "relationship", id: recorded! });
-                }}
+            <div className="net-area">
+              <InstitutionFilter
+                totals={filterTotals}
+                lands={filterLands}
+                choice={choice}
+                paused={!!(focus || way)}
+                onChange={setChoice}
               />
-            )}
-            <Network
-              full={graph}
-              highlight={filter}
-              navigation={navigation}
-              holdings={shown?.calculated}
-              backgroundLines={recordedNetLines(atlas)}
-              focusedLines={focused?.lines}
-              way={wayLine}
-              result={result}
-              select={(id) => select({ kind: "relationship", id })}
+              {/* Before the map, so that Tab leads on into the way. */}
+              {calculated && wayLine && (
+                <WayResult
+                  key={wayLine.source + " " + wayLine.target}
+                  sight={calculated}
+                  line={wayLine}
+                  ref={result}
+                  close={back}
+                  open={() => {
+                    const { stake, recorded } = wayLine;
+                    if (stake)
+                      select({ kind: "way", sight: calculated, stake });
+                    else select({ kind: "relationship", id: recorded! });
+                  }}
+                />
+              )}
+              <Network
+                full={graph}
+                highlight={filter}
+                navigation={navigation}
+                holdings={shown?.calculated}
+                backgroundLines={recordedNetLines(atlas)}
+                focusedLines={focused?.lines}
+                way={wayLine}
+                result={result}
+                select={(id) => select({ kind: "relationship", id })}
+              />
+              {(warned || current) && <CoverageButton select={select} below />}
+            </div>
+          </main>
+          {profileShown && focus && (
+            <DataSheet
+              key={focus}
+              id={focus}
+              sight={sight}
+              close={closeProfile}
+              returnToDetails={
+                panelSuspended
+                  ? () => {
+                      showProfile(false);
+                      suspendPanel(false);
+                    }
+                  : undefined
+              }
+              select={select}
             />
-            {(warned || current) && <CoverageButton select={select} below />}
-          </div>
-        </main>
+          )}
+        </div>
       </div>
       {selected && (
         <Panel
+          key={panelKey}
+          suspended={panelSuspended}
           initial={selected}
-          close={() => select(undefined)}
-          focus={navigation.focus}
+          close={() => setSelected(undefined)}
+          openProfile={(id) => openProfile(id, true)}
         />
       )}
     </>

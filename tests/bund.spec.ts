@@ -30,7 +30,9 @@ test("Bund und Land bleiben im Netz und im Profil unterscheidbar", async ({
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(
-    panel.getByRole("heading", { name: "Bund", exact: true }),
+    page
+      .getByRole("dialog", { name: "Datenblatt" })
+      .getByRole("heading", { name: "Bund", exact: true }),
   ).toBeVisible();
   await expect(
     panel.locator("small").getByText("Bund", { exact: true }),

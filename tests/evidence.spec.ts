@@ -108,21 +108,22 @@ test("Ein Quellenkonflikt zeigt beide Fundstellen und hält die Quote offen", as
   await page.getByRole("searchbox").fill("NORD/LB");
   await page.getByRole("searchbox").press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const panel = page.getByRole("dialog");
-  const table = panel.getByRole("table");
-  await expect(table.getByRole("row", { name: /HanBG/ })).toContainText(
-    "offen",
-  );
+  const panel = page.getByRole("dialog", { name: "Datenblatt" });
+  const table = panel.getByRole("region", { name: "Eigentümer" });
+  await expect(
+    table.getByRole("listitem").filter({ hasText: "HanBG" }),
+  ).toContainText("offen");
   await expect(panel.getByRole("img", { name: /Kapitalstruktur/ })).toHaveCount(
     0,
   );
   await expect(panel).toContainText("Quellenkonflikt in der Kapitalstruktur");
   await table.getByRole("button", { name: "Beziehung zu HanBG" }).click();
-  await expect(panel).toContainText("Welcher Betrag ist maßgeblich?");
-  await expect(panel).toContainText("Keine Rundungsdifferenz");
-  await panel.getByText("Nachweise zur Kapitalbeteiligung").click();
-  await expect(panel.getByText("S. 1 · Testkonflikt")).toBeVisible();
-  await expect(panel.getByText(/§ 3 Abs. 1/).first()).toBeVisible();
+  const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  await expect(detail).toContainText("Welcher Betrag ist maßgeblich?");
+  await expect(detail).toContainText("Keine Rundungsdifferenz");
+  await detail.getByText("Nachweise zur Kapitalbeteiligung").click();
+  await expect(detail.getByText("S. 1 · Testkonflikt")).toBeVisible();
+  await expect(detail.getByText(/§ 3 Abs. 1/).first()).toBeVisible();
 });
 
 for (const [width, height] of [

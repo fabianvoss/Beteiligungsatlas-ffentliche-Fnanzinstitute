@@ -1,5 +1,8 @@
 import {
+  associationFigure,
   associationLabelOf,
+  associationNoteText,
+  euro,
   isZweckverbandName,
   percent,
 } from "./share-figure.ts";
@@ -260,14 +263,6 @@ if (badenWuerttembergUniverse !== null)
   });
 export const date = (iso: string | null) =>
   iso?.split("-").reverse().join(".") ?? "offen";
-export const euro = (cents: bigint | null) =>
-  cents === null
-    ? "offen"
-    : (cents / 100n).toLocaleString("de-DE") +
-      "," +
-      String(cents % 100n).padStart(2, "0") +
-      " €";
-
 export const printedPercent = (text: string) => text.replace(".", ",") + " %";
 
 export function connectionLabel({
@@ -303,19 +298,7 @@ export const associationLabel = (id: string) =>
   associationLabelOf(atlas.profile(id));
 /** What the Verbandsanteil decides, as far as that holds for all of these Verbände. */
 export const associationNote = (...ids: string[]) =>
-  ids.every(isZweckverband)
-    ? "Den Anteil legt die Verbandsordnung oder Satzung fest. Danach richten sich in der Regel Gewinn und Vermögen. Die Stimmen können davon abweichen, etwa weil nur ganze Sitze vergeben werden."
-    : "Den Anteil legt die Satzung fest. Die Stimmen können davon abweichen.";
-/** A Verbandsanteil in percent, after the fraction that the statutes lay down. */
-export function associationFigure({
-  associationShare,
-  associationBp,
-}: Pick<Connection, "associationShare" | "associationBp">) {
-  const fraction = associationShare?.value?.fraction;
-  return fraction
-    ? `${fraction} (${percent(associationBp)})`
-    : percent(associationBp);
-}
+  associationNoteText(ids.every(isZweckverband));
 
 /**
  * What stands on a step of a way: its share, "offen" if not proven, after the
@@ -371,5 +354,5 @@ export function combinedQuote({
     : `Die veröffentlichte ${quote} kann Anteile anderer enthalten, die nur zugerechnet sind.`;
 }
 
-export { percent } from "./share-figure.ts";
+export { associationFigure, euro, percent } from "./share-figure.ts";
 export { sights, sightNames, sightNotes, type Sight } from "./sights.ts";

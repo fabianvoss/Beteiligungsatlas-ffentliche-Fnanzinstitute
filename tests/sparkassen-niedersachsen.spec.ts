@@ -79,10 +79,11 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
   await network.getByRole("button", { name: bank, exact: true }).click();
   await expect(preview.getByRole("heading")).toHaveText(bank);
   await preview.getByRole("button", { name: "Profil öffnen" }).click();
-  await expect(panel).toContainText("Unmittelbare Träger");
-  await expect(panel).toContainText(zv);
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(sheet).toContainText("Eigentümer");
+  await expect(sheet).toContainText(zv);
   // „Trägerschaft“ bleibt in einer Zeile.
-  const lines = await panel
+  const lines = await sheet
     .getByRole("button", { name: "Beziehung zu " + zv })
     .evaluate((button) => {
       const range = document.createRange();
@@ -90,9 +91,12 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
       return range.getClientRects().length;
     });
   expect(lines).toBe(1);
-  await expect(panel).toContainText("teilweise erfasst");
-  await expect(panel).toContainText("Sparkassen und kommunale Träger");
-  await panel.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(
+    sheet.getByText("teilweise erfasst", { exact: true }).first(),
+  ).toBeVisible();
+  await expect(sheet).toContainText("Sparkassen und kommunale Träger");
+  await sheet.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
   await expect(panel).toContainText("37 Sparkassen");
   await expect(panel).toContainText("teilweise erfasst");
 });
@@ -110,6 +114,8 @@ test("Der Datenstand führt ohne Kenntnis des Namens über das Land zum Referenz
   await land
     .getByRole("button", { name: "Sparkasse Aurich-Norden", exact: true })
     .click();
-  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await sheet.getByRole("button", { name: "Auf Karte zeigen" }).click();
   await expect(page.getByRole("main")).toContainText("Sparkasse Aurich-Norden");
 });

@@ -50,11 +50,10 @@ test("Das Profil zeigt die gerundete Summe der Steinfurt-Anteile", async ({
   await search.fill("Zweckverband Kreissparkasse Steinfurt");
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const shares = page.getByRole("dialog").getByRole("region", {
-    name: "Anteile am Zweckverband",
-  });
-  await expect(shares.getByRole("row", { name: /Summe/ })).toContainText(
-    "99,90 %",
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(sheet.getByText("99,90 %", { exact: true })).toBeVisible();
+  await expect(sheet).toContainText(
+    "Die veröffentlichten Anteile sind gerundet.",
   );
-  await expect(shares).toContainText("Die Anteile sind gerundet.");
 });

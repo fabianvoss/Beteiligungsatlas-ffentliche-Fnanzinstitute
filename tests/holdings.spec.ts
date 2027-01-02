@@ -12,12 +12,7 @@ import {
 import { pathToFileURL } from "node:url";
 import { drawn, places } from "./map.ts";
 import { atlas } from "../src/model.ts";
-import {
-  assetExpectation,
-  assetStakeValue,
-  indirectShareLabels,
-  institutionId,
-} from "./stock.ts";
+import { assetExpectation, assetStakeValue, institutionId } from "./stock.ts";
 import { example } from "./example.ts";
 import { renderAtlas } from "./render.ts";
 import { holdingsNativeUrl } from "./holdings-native.ts";
@@ -410,11 +405,11 @@ test("Eine Stiftung als Mitträgerin steht am Ende der Kette", async ({
     await expect(figure(owner, "Weser-Elbe Sparkasse")).toHaveText("50,00 %");
 });
 
-test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt alle", async ({
+test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Datenblatt folgt dem Netz", async ({
   page,
 }) => {
   await page.goto(url);
-  const { choose, toggle, figure, network, panel } = parts(page);
+  const { choose, figure, network } = parts(page);
   await choose("Sparkasse Hannover");
   await show(page, "Vermögen");
   await expect(figure("Sparkasse Hannover", "NORD/LB")).toHaveText("1,48 %");
@@ -435,28 +430,22 @@ test("Hinter dem SVN stehen nur seine eigenen Beteiligungen, das Profil nennt al
     0,
   );
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const expected = indirectShareLabels(
-    atlas,
-    institutionId(atlas, "Sparkasse Hannover"),
-  );
-  const indirect = panel.getByRole("region", {
-    name: "Mittelbare Beteiligungen",
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const holdings = sheet.getByRole("region", { name: "Beteiligungen" });
+  const all = holdings.getByRole("button", {
+    name: "Alle Beteiligungen anzeigen",
   });
-  const voevRow = indirect.getByRole("button", { name: /^VöV Rück/ });
-  if (expected.includes("VöV Rück"))
-    await expect(voevRow.first()).toBeVisible();
-  else await expect(voevRow).toHaveCount(0);
-  const rows = indirect.getByRole("button");
-  await expect(rows).toHaveCount(expected.length);
-  for (const label of new Set(expected)) {
-    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const name = new RegExp(
-      `^${escaped}(?: inkl\\. zugerechneter)? (?:mindestens )?(?:unter )?(?:[\\d,]+ %|offen|nicht erfasst)$`,
-    );
-    await expect(indirect.getByRole("button", { name })).toHaveCount(
-      expected.filter((other) => other === label).length,
-    );
-  }
+  if (await all.count()) await all.click();
+  const names = await holdings
+    .getByRole("button", { name: /^Beziehung zu / })
+    .allTextContents();
+  expect(names.length).toBeGreaterThan(0);
+  await expect(
+    holdings.getByRole("button", { name: /^Beziehung zu NORD\/LB · / }),
+  ).toContainText("1,48 %");
+  await expect(
+    holdings.getByRole("button", { name: /^Beziehung zu VöV Rück/ }),
+  ).toHaveCount(0);
 });
 
 test("Um einen Versicherer bleiben Versicherer und Träger ohne Anteil stehen", async ({
@@ -1082,9 +1071,13 @@ test("Treuhand steht im Netz, im Profil und neben dem eigenen Kapital in der Rec
   // Über die Helaba ist der DSGV e.V. mittelbar an der GLB beteiligt.
   await expect(toggle).toHaveCount(1);
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await expect(panel).toContainText("Treuhand");
-  await expect(panel).toContainText("DSGV e.V.");
-  await panel.getByRole("button", { name: "Schließen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(
+    sheet.getByRole("button", { name: /Beziehung zu .*Treuhand/ }).first(),
+  ).toBeVisible();
+  await expect(sheet).toContainText("DSGV e.V.");
+  await sheet.getByRole("button", { name: "Schließen" }).click();
   await choose("FIDES Beta");
   await show(page, "Vermögen");
   await calculation(page, figure("FIDES Beta", "Helaba"));
@@ -1135,15 +1128,16 @@ test("Anteile am Zweckverband stehen an der Linie, im Profil und zählen bis zur
   // Without a recorded share the line has no figure.
   await expect(figure(zv, bank)).toHaveText("");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const shares = panel.getByRole("region", { name: "Anteile am Zweckverband" });
-  await expect(shares.getByRole("img")).toBeVisible();
-  await expect(shares.locator("circle")).toHaveCount(2);
-  await expect(shares.getByRole("row", { name: district })).toContainText(
-    "60,00 %",
-  );
-  await expect(shares).toContainText("Die Stimmen können davon abweichen");
-  await expect(panel).not.toContainText(/Kapital(?!beteiligung)|€/);
-  await panel.getByRole("button", { name: "Schließen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const shares = sheet.getByRole("region", { name: "Eigentümer" });
+  await expect(shares.getByRole("listitem")).toHaveCount(2);
+  await expect(
+    shares.getByRole("button", { name: "Beziehung zu " + district }),
+  ).toContainText("60,00 %");
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(sheet).toContainText("Die Stimmen können davon abweichen");
+  await expect(shares).not.toContainText(/Kapital(?!beteiligung)|€/);
+  await sheet.getByRole("button", { name: "Schließen" }).click();
 
   await choose(district);
   await show(page, "Vermögen");
@@ -1207,10 +1201,11 @@ test("Als Bruch festgelegte Anteile stehen im Profil und im Rechenweg im Wortlau
   await choose(zv);
   await expect(figure(city, zv)).toHaveText("33,33 %");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await expect(panel.getByRole("row", { name: city })).toContainText(
-    "6/18 (33,33 %)",
-  );
-  await panel.getByRole("button", { name: "Schließen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(
+    sheet.getByRole("button", { name: "Beziehung zu " + city }),
+  ).toContainText("6/18 (33,33 %)");
+  await sheet.getByRole("button", { name: "Schließen" }).click();
   await choose(city);
   await show(page, "Vermögen");
   await calculation(page, figure(city, "Sparkasse LeerWittmund"));

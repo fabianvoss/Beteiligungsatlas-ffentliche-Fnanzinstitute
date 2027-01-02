@@ -8,7 +8,7 @@ test("Regionalverband und Berliner Landesbank-Nachfolger sind offline auffindbar
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   const search = page.getByRole("searchbox");
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Datenblatt" });
   await search.fill("Hanseatischer Sparkassen- und Giroverband");
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
@@ -23,12 +23,18 @@ test("Regionalverband und Berliner Landesbank-Nachfolger sind offline auffindbar
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await expect(panel).toContainText("BSK 1818 AG");
-  await expect(panel).toContainText("Grundkapital");
-  await expect(panel.getByRole("table")).toContainText("1.200.000.000,00 €");
-  await expect(panel.getByRole("table")).toContainText("100,00 %");
+  await panel.getByText("Mehr", { exact: true }).click();
+  await expect(panel.getByText("Grundkapital", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("region", { name: "Eigentümer" })).toContainText(
+    "1.200.000.000,00 €",
+  );
+  await expect(panel.getByRole("region", { name: "Eigentümer" })).toContainText(
+    "100,00 %",
+  );
   await panel
     .getByRole("button", { name: "Beziehung zu BSK 1818 Holding" })
     .click();
-  await panel.getByText("Nachweise zur Kapitalbeteiligung").click();
-  await expect(panel).toContainText("Konzernverbund zum 31.12.2025");
+  const detail = page.getByRole("dialog", { name: "Detailansicht" });
+  await detail.getByText("Nachweise zur Kapitalbeteiligung").click();
+  await expect(detail).toContainText("Konzernverbund zum 31.12.2025");
 });

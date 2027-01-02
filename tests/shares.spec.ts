@@ -30,19 +30,28 @@ async function choose(page: Page, name: string) {
   await settled(page);
 }
 
-/** The calculation behind a row under "Mittelbare Beteiligungen" in a profile. */
+/** The calculation behind an entry in the assets view of the sheet. */
 async function fromProfile(page: Page, profile: string, row: string) {
   await choose(page, profile);
+  await show(page, "Vermögen");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  // "NORD/LB" alone would also match "NORD/LB Luxembourg".
-  await page
-    .getByRole("region", { name: "Mittelbare Beteiligungen" })
-    .getByRole("button", {
-      name: new RegExp(
-        `^${row}( inkl\\. zugerechneter)? ?(mindestens|offen|\\d)`,
-      ),
-    })
-    .click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const button = sheet.getByRole("button", {
+    name: "Beziehung zu " + row + " ·",
+    exact: false,
+  });
+  if ((await button.count()) === 0) {
+    for (const list of ["Eigentümer", "Beteiligungen"]) {
+      const all = sheet.getByRole("button", {
+        name: "Alle " + list + " anzeigen",
+      });
+      if (!(await all.count())) continue;
+      await all.click();
+      if (await button.count()) break;
+      await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+    }
+  }
+  await button.click();
 }
 
 /** The calculation behind a figure in the net, which alone leads to a direct share. */
@@ -98,22 +107,12 @@ test("Profile führen von beiden Seiten zur Berechnung der mittelbaren Beteiligu
   page,
 }) => {
   await page.goto(url);
-  const search = page.getByRole("searchbox");
   const { panel, result } = parts(page);
   for (const [term, other] of [
     ["NORD/LB", "Land Niedersachsen"],
     ["Land Niedersachsen", "NORD/LB"],
   ]) {
-    await search.fill(term);
-    await search.press("Enter");
-    await page.getByRole("button", { name: "Profil öffnen" }).click();
-    const section = panel.getByRole("region", {
-      name: "Mittelbare Beteiligungen",
-    });
-    // "NORD/LB" alone would also match "NORD/LB Luxembourg".
-    await section
-      .getByRole("button", { name: new RegExp(`^${other} \\d`) })
-      .click();
+    await fromProfile(page, term, other);
     await expect(result).toContainText("Land Niedersachsen an NORD/LB");
     await expect(result).toContainText("Gesamt, soweit erfasst58,11 %");
     await panel.getByRole("button", { name: "Schließen" }).click();
@@ -198,22 +197,8 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
 }) => {
   await page.goto(url);
   await choose(page, "SVBW");
-  await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const { panel } = parts(page);
-  const list = panel.getByRole("region", { name: "Mittelbare Beteiligungen" });
-  for (const [name, value] of [
-    ["Austria Beteiligung", "27,02 %"],
-    ["BWK", "16,21 %"],
-    ["LBBW Berlin Beteiligungs-AG", "40,53 %"],
-  ])
-    await expect(
-      list.getByRole("button", {
-        name: `${name} inkl. zugerechneter ${value}`,
-        exact: true,
-      }),
-    ).toBeVisible();
-  await panel.getByRole("button", { name: "Schließen" }).click();
   await show(page, "Vermögen");
+  const { panel } = parts(page);
   await page.getByRole("button", { name: "Besondere Quoten" }).click();
   await expect(panel).toContainText(
     "Rechtliche Gesamtquote mit zugerechneten Anteilen: 40,53 %. Eigenes wirtschaftliches Eigentum: offen.",
@@ -229,7 +214,12 @@ test("Zugerechnete Anteile in der LBBW-Quote des SVBW sind in Liste, besonderen 
     "direkt von Mitgliedssparkassen aufgebrachte Teile der Quote dem SVBW zu",
   );
   await panel.getByRole("button", { name: "LBBW", exact: true }).click();
-  await expect(panel.getByRole("table")).toContainText("40,53 %");
+  await show(page, "Unmittelbar");
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(
+    sheet.getByRole("button", { name: /Beziehung zu SVBW/ }),
+  ).toContainText("40,53 %");
+  await sheet.getByRole("button", { name: /Beziehung zu SVBW/ }).click();
   await expect(panel).toContainText(marker);
 });
 
@@ -460,15 +450,17 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   const { panel, result, paths } = parts(page);
   await choose(page, "Regionalverband");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  const shares = panel.getByRole("region", { name: "Anteile am Verband" });
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const shares = sheet.getByRole("region", { name: "Eigentümer" });
   await expect(shares).toContainText("noch nicht vollständig erfasst");
-  await expect(shares.getByRole("img")).toHaveCount(0);
-  await expect(shares.getByRole("row", { name: "Sparkasse A" })).toContainText(
-    "38,89 %",
-  );
-  await expect(shares.getByRole("row", { name: "Sparkasse B" })).toContainText(
-    "offen",
-  );
+  await expect(
+    shares.getByRole("button", { name: /Beziehung zu Sparkasse A/ }),
+  ).toContainText("38,89 %");
+  await expect(
+    sheet
+      .getByRole("region", { name: "Mitglieder" })
+      .getByRole("button", { name: /Beziehung zu Sparkasse B/ }),
+  ).toContainText("offen");
   await fromProfile(page, "Landesbank", "Sparkasse A");
   await expect(result).toContainText("14,00 %");
   await expect(result).not.toContainText("rund");

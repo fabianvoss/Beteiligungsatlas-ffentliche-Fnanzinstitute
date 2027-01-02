@@ -70,9 +70,14 @@ for (const [width, height] of [
     // Coming back from a profile, the Land is still open.
     await hesse.getByRole("button", { name: "Helaba", exact: true }).click();
     await expect(
-      panel.getByRole("heading", { name: "Helaba", exact: true }),
+      page
+        .getByRole("dialog", { name: "Datenblatt" })
+        .getByRole("heading", { name: "Helaba", exact: true }),
     ).toBeVisible();
-    await panel.getByRole("button", { name: "Zurück" }).click();
+    await page
+      .getByRole("dialog", { name: "Datenblatt" })
+      .getByRole("button", { name: "Zurück" })
+      .click();
     await expect(sources.getByRole("link").first()).toBeVisible();
   });
 
@@ -106,7 +111,9 @@ test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den
 
   // A phone leads to the record from the profile, not while one is chosen.
   await page.getByRole("button", { name: "Profil öffnen" }).click();
-  await panel.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await sheet.getByRole("button", { name: /Datenstand und Abdeckung/ }).click();
   for (const name of ["Hessen", "Thüringen"]) {
     const entry = land(panel, name);
     await entry.locator(":scope > summary").click();
@@ -118,7 +125,13 @@ test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den
   await land(panel, "Thüringen")
     .getByRole("button", { name: "Helaba", exact: true })
     .click();
-  await panel.getByRole("button", { name: "Auf Karte zeigen" }).click();
+  await expect(sheet).toBeVisible();
+  const more = sheet.getByText("Mehr", { exact: true });
+  if (
+    !(await sheet.getByRole("button", { name: "Auf Karte zeigen" }).isVisible())
+  )
+    await more.click();
+  await sheet.getByRole("button", { name: "Auf Karte zeigen" }).click();
   await expect(panel).toHaveCount(0);
   await expect(helaba).toHaveCount(1);
   await expect(helaba).toHaveAttribute("aria-pressed", "true");

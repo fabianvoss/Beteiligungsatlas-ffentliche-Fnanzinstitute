@@ -63,19 +63,18 @@ test("Der Bund trägt die KfW und hält 80 Prozent ihres Grundkapitals", async (
   );
 
   await endpoints.getByRole("button", { name: "KfW", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
   await expect(
-    panel.getByRole("heading", { name: "KfW", exact: true }),
+    sheet.getByRole("heading", { name: "KfW", exact: true }),
   ).toBeVisible();
-  const table = panel.getByRole("table", {
-    name: "Unmittelbare Kapitalbeteiligungen",
-  });
-  const federalShare = table.getByRole("row").filter({
+  const table = sheet.getByRole("region", { name: "Eigentümer" });
+  const federalShare = table.getByRole("listitem").filter({
     has: page.getByRole("button", { name: "Bund", exact: true }),
   });
   await expect(federalShare).toContainText("3.000.000.000,00 €");
   await expect(
     federalShare.getByRole("button", { name: "Beziehung zu Bund" }),
-  ).toHaveText("80,00 %");
+  ).toContainText("80,00 %");
 });
 
 test("Trägerschaft und Treuhand der Rentenbank erscheinen ohne Kapitalquote", async ({
@@ -110,24 +109,27 @@ test("Trägerschaft und Treuhand der Rentenbank erscheinen ohne Kapitalquote", a
     .getByRole("heading", { level: 2 })
     .getByRole("button", { name: "Rentenbank", exact: true })
     .click();
-  await expect(panel).toContainText("Landwirtschaftliche Rentenbank");
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  await expect(sheet).toContainText("Landwirtschaftliche Rentenbank");
   await expect(
-    panel.getByRole("table", { name: "Unmittelbare Kapitalbeteiligungen" }),
+    sheet
+      .getByRole("region", { name: "Eigentümer" })
+      .getByRole("button", { name: /%/ }),
   ).toHaveCount(0);
   await expect(
-    panel.getByRole("button", { name: "Beziehung zu Bund" }),
+    sheet.getByRole("button", { name: "Beziehung zu Bund" }),
   ).toHaveText("Trägerschaft");
-  await panel.getByRole("button", { name: "Bund", exact: true }).click();
+  await sheet.getByRole("button", { name: "Bund", exact: true }).click();
   await expect(
-    panel.getByRole("heading", { name: "Bund", exact: true }),
+    sheet.getByRole("heading", { name: "Bund", exact: true }),
   ).toBeVisible();
   await expect(
     panel.getByText("Bundesrepublik Deutschland", { exact: true }),
   ).toBeVisible();
   await expect(
-    panel.getByRole("button", { name: "Beziehung zu KfW" }),
+    sheet.getByRole("button", { name: "Beziehung zu KfW" }),
   ).toHaveText("80,00 %");
   await expect(
-    panel.getByRole("button", { name: "Beziehung zu Rentenbank" }),
+    sheet.getByRole("button", { name: "Beziehung zu Rentenbank" }),
   ).toHaveText("Trägerschaft");
 });
