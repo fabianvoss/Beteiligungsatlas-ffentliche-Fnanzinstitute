@@ -579,41 +579,47 @@ for (const pace of [16, 90, 400]) {
   }
 }
 for (const step of [1.05, 1.5]) {
-  test(`Wiederöffnung echter Treffer bei Schritt ${step}`, async ({
-    page,
-  }, info) => {
-    // The full 1.5 gesture sweep exceeded 30 s on Chromium and WebKit.
-    test.setTimeout(step === 1.05 ? 120_000 : 60_000);
-    const got = await page.evaluate(
-      async ({ size, step, foot, ids }) =>
-        (await window.openMap(size)).regained(ids, "assets", foot, step, true),
-      {
-        size: { ...wayScreen(page), graphDigest },
-        step,
-        foot: result(page).foot,
-        ids: manifest.gestureIds,
-      },
-    );
-    await info.attach("gesture coverage", {
-      body: JSON.stringify(
-        { observations: got.observations, recovery: got.recovery },
-        null,
-        2,
-      ),
-      contentType: "application/json",
-    });
-    expect
-      .soft(
-        gestureCoverageErrors(
-          manifest.gestureIds,
-          ["regained"],
-          got.observations ?? [],
+  const parts =
+    step === 1.05 ? [manifest.gestureIds] : chunk(manifest.gestureIds, 4);
+  for (const [i, ids] of parts.entries()) {
+    const part = parts.length > 1 ? `, Teil ${i + 1}: ${ids.join(",")}` : "";
+    test(`Wiederöffnung echter Treffer bei Schritt ${step}${part}`, async ({
+      page,
+    }, info) => {
+      // Keep each focus and its full hit/recovery assertions within the WebKit budget.
+      test.setTimeout(step === 1.05 ? 120_000 : 60_000);
+      const got = await page.evaluate(
+        async ({ size, step, foot, ids }) =>
+          (await window.openMap(size)).regained(
+            ids,
+            "assets",
+            foot,
+            step,
+            true,
+          ),
+        {
+          size: { ...wayScreen(page), graphDigest },
+          step,
+          foot: result(page).foot,
+          ids,
+        },
+      );
+      await info.attach("gesture coverage", {
+        body: JSON.stringify(
+          { observations: got.observations, recovery: got.recovery },
+          null,
+          2,
         ),
-      )
-      .toEqual([]);
-    expect(got.count).toBeGreaterThan(8);
-    expect(got.lost).toEqual([]);
-  });
+        contentType: "application/json",
+      });
+      expect
+        .soft(gestureCoverageErrors(ids, ["regained"], got.observations ?? []))
+        .toEqual([]);
+      if (step === 1.05) expect(got.count).toBeGreaterThan(8);
+      else expect(got.count).toBeGreaterThanOrEqual(ids.length);
+      expect(got.lost).toEqual([]);
+    });
+  }
 }
 test("Nach dem Verschieben zählt beim Heranzoomen die Mitte", async ({
   page,
