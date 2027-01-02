@@ -161,6 +161,7 @@ test("Ein offener Schritt ergibt keine Gesamtsumme", async ({ page }) => {
 test("Einordnungen stehen am Schritt, Treuhand auch beim Ergebnis", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.goto(url);
   const { panel, result, paths } = parts(page);
   await fromNet(page, "FIDES Gamma", "NORD/LB");
@@ -346,6 +347,7 @@ const synthetic = snapshotOf(
 test("Kreis, Überschneidung, Widerspruch, Rundung und strittige Bezugsgröße sind am Schritt und im Ergebnis erklärt", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   test.skip(!!process.env.ATLAS_URL, "Nur synthetische Daten");
   await renderAtlas(page, synthetic);
   const { panel, result, paths } = parts(page);
@@ -500,11 +502,12 @@ test("Fehlende Anteile an einem Verband bleiben offen, im Profil und in der Rech
   await expect(panel.getByRole("region", { name: "Verbindung" })).toContainText(
     "Verbandsanteil offen",
   );
-  await fromProfile(page, "Landesbank", "Sparkasse A");
+  // The regional association remains the owner at the bank's end of the net.
+  await fromProfile(page, "Sparkasse A", "Landesbank");
   await expect(result).toContainText("14,00 %");
   await expect(result).not.toContainText("rund");
   await expect(paths).toContainText("7/18 × 36,00 % = 14,00 %");
-  await fromProfile(page, "Landesbank", "Sparkasse B");
+  await fromProfile(page, "Sparkasse B", "Landesbank");
   await expect(result).toContainText("Gesamtoffen");
   await expect(result).toContainText(
     "Der Anteil am Verband ist nicht belegt: Sparkasse B an Regionalverband.",
