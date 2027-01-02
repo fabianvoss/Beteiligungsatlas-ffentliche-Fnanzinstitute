@@ -727,6 +727,14 @@ test("Eine Wolkenbeschriftung zeigt schon beim √ñffnen den Namen und nur vollst√
   const narrow = placeTexts([want], ground, nowhere, measure);
   assert.deepEqual(narrow.labels.get(id)?.lines, [id]);
   assert.deepEqual(narrow.labels.get(id)?.rows, []);
+  const earlier = { text: "4 %", line: recorded[1] };
+  const partial = placeTexts(
+    [{ ...want, rows: [earlier, ...want.rows] }],
+    ground,
+    nowhere,
+    measure,
+  );
+  assert.deepEqual(partial.labels.get(id)?.rows, [earlier]);
   const roomy = placeTexts(
     [want],
     { ...ground, screen: { ...phone, height: 140 } },
