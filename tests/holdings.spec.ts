@@ -124,7 +124,7 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
   page,
   browserName,
 }) => {
-  // The repeated native approaches to the exact direct quotes exceeded 30s.
+  // WebKit reached 30s on the return to the direct net, before its quote audit.
   if (browserName === "webkit") test.setTimeout(60_000);
   await page.goto(process.env.ATLAS_URL || (await holdingsNativeUrl()));
   const { choose, toggle, figure, figures, lines, dash, node, network, panel } =

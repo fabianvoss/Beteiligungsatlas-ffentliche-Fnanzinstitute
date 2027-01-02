@@ -188,9 +188,6 @@ test("Bei sehr vielen Verbindungen bleibt das Netz geordnet und weist den Weg zu
         camera: near.camera,
         written: written.map(({ id }) => id),
         omitted,
-        outside: near.evidence.members
-          .filter(({ painted }) => !painted)
-          .map(({ id }) => id),
       }),
       contentType: "application/json",
     });
