@@ -12,7 +12,7 @@ import { renderAtlas } from "./render.ts";
 
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   return {
     panel,
     result: panel.getByRole("region", { name: "Ergebnis" }),
@@ -22,8 +22,12 @@ const parts = (page: Page) => {
 
 /** A search that starts over, with the panel of the previous step closed. */
 async function choose(page: Page, name: string) {
-  const close = page.getByRole("button", { name: "Schließen" });
-  if (await page.getByRole("dialog").count()) await close.click();
+  for (const name of ["Detailansicht", "Datenblatt"]) {
+    const close = page
+      .getByRole("dialog", { name })
+      .getByRole("button", { name: "Schließen" });
+    if (await close.count()) await close.click();
+  }
   const search = page.getByRole("searchbox");
   await search.fill(name);
   await search.press("Enter");

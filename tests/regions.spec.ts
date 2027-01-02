@@ -22,7 +22,7 @@ for (const [width, height] of [
       page.getByRole("button", { name: "Länderübersicht" }),
     ).toHaveCount(0);
     await page.getByRole("button", { name: /Datenstand/ }).click();
-    const panel = page.getByRole("dialog");
+    const panel = page.getByRole("dialog", { name: "Detailansicht" });
     await expect(panel).toContainText(
       "Die regionalen Zuordnungen bilden keine eigenen Kanten im Netz.",
     );
@@ -96,7 +96,7 @@ test("Die länderübergreifende Identität und Auswahl bleiben beim Blick in den
   await search.press("Enter");
   await expect(helaba).toHaveCount(1);
   await network.getByRole("button", { name: /Land Hessen → Helaba/ }).click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   await panel.getByText("Nachweise zur Trägerschaft", { exact: true }).click();
   await expect(panel.getByText("§ 4 Abs. 1, S. 7").first()).toBeVisible();
   await panel
@@ -160,7 +160,7 @@ test("Trägerschaft und Kapitalbeteiligung bleiben gemeinsam im Netz und Nachwei
     /Trägerschaft und Kapitalbeteiligung/,
   );
   await shared.click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   await expect(
     panel.getByText("Nachweise zur Trägerschaft", { exact: true }),
   ).toBeVisible();

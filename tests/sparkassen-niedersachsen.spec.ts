@@ -8,7 +8,7 @@ test("Von der Stadt Norden über den Zweckverband zur Sparkasse navigieren", asy
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   const search = page.getByRole("searchbox");
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   const preview = page.getByRole("region", { name: "Kurzvorschau" });
   const network = page.getByRole("main");
   const zv = "Zweckverband Aurich-Norden";
@@ -108,7 +108,7 @@ test("Der Datenstand führt ohne Kenntnis des Namens über das Land zum Referenz
     process.env.ATLAS_URL || pathToFileURL("dist/index.html").href,
   );
   await page.getByRole("button", { name: /Datenstand/ }).click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   const land = panel.getByRole("group", { name: "Niedersachsen", exact: true });
   await land.locator(":scope > summary").click();
   await land

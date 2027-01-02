@@ -24,7 +24,7 @@ import type {} from "./holdings-native-entry.ts";
 const url = process.env.ATLAS_URL || pathToFileURL("dist/index.html").href;
 const parts = (page: Page) => {
   const network = page.getByRole("region", { name: "Beteiligungsnetz" });
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   return {
     network,
     panel,
@@ -54,7 +54,7 @@ async function openAssetsNotes(page: Page, name: string) {
   const label = "Besondere Quoten";
   await expect(sightButton(page)).toHaveAccessibleDescription(label);
   await page.getByRole("button", { name: label, exact: true }).click();
-  const panel = page.getByRole("dialog");
+  const panel = page.getByRole("dialog", { name: "Detailansicht" });
   await expect(panel.getByRole("heading", { name: label })).toBeVisible();
   await expect(panel.getByRole("heading", { name, exact: true })).toBeVisible();
   const omitted = assets(name).without;
