@@ -542,7 +542,8 @@ export class Painter {
     // In a cloud overview, neighboring heads at the focus would overprint
     // each other. Their strokes all remain visible, and close views show
     // the head of every individual relationship again.
-    const overview = active?.clouds && camera.k / active.k0 < 1.7;
+    const overview =
+      active?.clouds?.clouds.length && camera.k / active.k0 < 1.7;
     const shownHeads: number[] = [];
     const headSpace = Math.cos(0.3);
     for (const line of selection.lines) {

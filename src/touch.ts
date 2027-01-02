@@ -403,7 +403,8 @@ function scene(frame: Tappable, reuse: boolean): Scene {
       figureOf.set(line, { ...box, top: known?.top ?? box.top });
     });
   const lines: Drawn[] = [];
-  const set = tapPlaces(cloud && !active?.way);
+  const grouped = !!active?.clouds?.clouds.length && !active?.way;
+  const set = tapPlaces(grouped);
   for (const { line, own, from, to } of open) {
     const box = figureOf.get(line);
     if (!box) continue;
@@ -424,7 +425,7 @@ function scene(frame: Tappable, reuse: boolean): Scene {
   const bare = open
     .filter(({ line }) => !figureOf.has(line))
     .flatMap((o) => {
-      const cloud = cloudNeighbor(frame, o);
+      const cloud = grouped ? cloudNeighbor(frame, o) : undefined;
       if (cloud && !openedCloudNeighbor(frame, cloud)) return [];
       return [
         {
