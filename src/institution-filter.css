@@ -185,6 +185,10 @@
     bottom: calc(var(--below) + 12px);
     max-width: calc(100% - 80px);
   }
+  /* A paused filter without a choice leaves the map tappable. */
+  .institution-filter-button[data-paused="true"][data-active="false"] {
+    display: none;
+  }
   .institution-filter-panel {
     inset: auto 0 var(--below);
     width: auto;

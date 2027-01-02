@@ -80,6 +80,7 @@ export function InstitutionFilter({
         className="institution-filter-button"
         hidden={expanded}
         data-active={active}
+        data-paused={paused}
       >
         <button
           ref={opener}
