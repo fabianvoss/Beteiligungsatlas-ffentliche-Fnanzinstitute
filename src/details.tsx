@@ -448,7 +448,8 @@ function Help() {
             <SightIcon sight="direct" size={18} /> Ansicht: {sightNames.direct}
           </li>
           <li>
-            <SightIcon sight="influence" size={18} /> Ansicht: {sightNames.influence}
+            <SightIcon sight="influence" size={18} /> Ansicht:{" "}
+            {sightNames.influence}
           </li>
           <li>
             <SightIcon sight="assets" size={18} /> Ansicht: {sightNames.assets}
@@ -498,12 +499,12 @@ function Help() {
       <h3>Einfluss und Vermögen</h3>
       <p>
         Manche Anteile laufen über andere, etwa über eine Holding, einen
-        Zweckverband oder eine Bank, oder ein Treuhänder hält sie. Der Knopf
-        in der Kopfzeile schaltet die Ansichten der Reihe nach durch:{" "}
-        {sightNames.direct}, {sightNames.influence},{" "}
-        {sightNames.assets}. Beide zeigen um die gewählte Institution die
-        Eigentümer und die Beteiligungen in Prozent. Der Hinweis bei der Ansicht
-        nennt die ausgeblendeten Zwischenstufen.
+        Zweckverband oder eine Bank, oder ein Treuhänder hält sie. Der Knopf in
+        der Kopfzeile schaltet die Ansichten der Reihe nach durch:{" "}
+        {sightNames.direct}, {sightNames.influence}, {sightNames.assets}. Beide
+        zeigen um die gewählte Institution die Eigentümer und die Beteiligungen
+        in Prozent. Der Hinweis bei der Ansicht nennt die ausgeblendeten
+        Zwischenstufen.
       </p>
       <p>
         <strong>{sightNames.influence}</strong> fragt, wer über die Anteile

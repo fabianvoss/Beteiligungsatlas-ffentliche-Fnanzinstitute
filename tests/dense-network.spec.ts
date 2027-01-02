@@ -1,11 +1,5 @@
 import { test, expect } from "@playwright/test";
-import {
-  fingers,
-  choose,
-  settled,
-  show,
-  zoom,
-} from "./controls.ts";
+import { fingers, choose, settled, show, zoom } from "./controls.ts";
 import { collisions, named } from "./map.ts";
 import { pathToFileURL } from "node:url";
 import { holdingsNativeUrl } from "./holdings-native.ts";
