@@ -195,27 +195,37 @@ test("Vermögen blendet die Holding aus und zeigt nur noch die Eigentümer dahin
         .sort(),
     ).toEqual(quotes.map(({ id }) => id).sort());
     expect(opening.evidence.lines.every((l) => l.painted && l.hit)).toBe(true);
-    let atOpening = true;
-    for (const quote of quotes) {
+    const observed = quotes.map((quote) => {
       const line = opening.lines.find(({ id }) => id === quote.id)!;
       const witness = opening.evidence.lines.find(({ id }) => id === quote.id)!;
       const text = figureText(quote);
       expect(line.label, quote.id).toBe(text);
       if (witness.quote !== undefined)
         expect(witness.quote, quote.id).toBe(text);
-      else {
-        if (!atOpening) {
-          await choose("BayernLB");
-          const start = await page.evaluate(() => window.holdingsPaintedPose());
-          expect(start).toMatchObject({
-            focus: institution,
-            camera: opening.camera,
-            way: false,
-          });
-        }
-        await proveQuoteRoom(page, opening, line, { expected, count });
-        atOpening = false;
+      return { line, text, painted: witness.quote ?? null };
+    });
+    await test.info().attach("Direkte BayernLB-Quoten im Öffnungsbild", {
+      body: JSON.stringify(
+        observed.map(({ line, text, painted }) => ({
+          id: line.id,
+          expected: text,
+          painted,
+        })),
+      ),
+      contentType: "application/json",
+    });
+    const missing = observed.filter(({ painted }) => painted === null);
+    for (const [index, { line }] of missing.entries()) {
+      if (index) {
+        await choose("BayernLB");
+        const start = await page.evaluate(() => window.holdingsPaintedPose());
+        expect(start).toMatchObject({
+          focus: institution,
+          camera: opening.camera,
+          way: false,
+        });
       }
+      await proveQuoteRoom(page, opening, line, { expected, count });
     }
   }
   await wholeNet(page);
