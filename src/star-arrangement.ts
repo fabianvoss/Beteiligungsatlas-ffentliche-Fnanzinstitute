@@ -310,7 +310,21 @@ export function arrange(
       : up.height + down.height
         ? (spare * up.height) / (up.height + down.height)
         : spare / 2;
-  let top = topFocus + up.height + extra;
+  // Keep the side with fewer stars eligible for its own detail slots. A
+  // radial fan shares spare room with a measured row of neighboring text.
+  const lowerHeights = lower
+    .flatMap(({ items }) => items)
+    .filter(({ member }) => !shown.has(member.id))
+    .map(({ height }) => height)
+    .sort((a, b) => a - b);
+  const localRoom =
+    screen.narrow && upperStars && lowerStars
+      ? Math.min(
+          spare / 2,
+          2 * lowerHeights[Math.floor(lowerHeights.length / 2)],
+        )
+      : 0;
+  let top = topFocus + up.height + Math.min(extra, spare - localRoom);
   if (
     screen.narrow &&
     focusId !== undefined &&
