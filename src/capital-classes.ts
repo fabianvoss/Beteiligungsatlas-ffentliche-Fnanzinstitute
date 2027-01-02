@@ -1,5 +1,5 @@
 import type { Band } from "./owner-partition.ts";
-import { add, equal, greater, reduce, whole } from "./shares.ts";
+import { add, equal, greater, reduce, whole } from "./ratio.ts";
 import type { Evidence } from "./atlas.ts";
 
 type Ratio = Band["value"];
