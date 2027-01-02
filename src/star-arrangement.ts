@@ -518,9 +518,21 @@ export function arrange(
   if (clouds.length && at.size) {
     const epsilon = 0.000001;
     const minY = Math.min(...[...at.values()].map((p) => p.y));
-    const maxY = Math.max(...[...at.values()].map((p) => p.y));
     const rimLow = 12 - minY + epsilon;
-    const rimHigh = height - 12 - maxY - epsilon;
+    // The hint covers the bottom of the canvas. Leave the actual bodies of
+    // both stars and symbols above it while retaining every relative anchor.
+    const rimHigh = Math.min(
+      ...[...at].map(
+        ([id, p]) =>
+          height -
+          hintHeight -
+          p.y -
+          (shown.has(id) || symbols.has(id)
+            ? symbolBodyRadius(2 * radius)
+            : 7) -
+          epsilon,
+      ),
+    );
     if (top < rimLow || top > rimHigh) {
       let low = rimLow,
         high = rimHigh;
@@ -651,7 +663,7 @@ export function arrange(
       left: -screen.width / 2 + textScreenMargin,
       right: screen.width / 2 - textScreenMargin,
       top: textScreenMargin - top,
-      bottom: height - top - textScreenMargin,
+      bottom: height - top - hintHeight - textScreenMargin,
     };
     const focusHalf = Math.max(
       focus,
