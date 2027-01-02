@@ -117,7 +117,11 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await sheet.getByText(/^Nachweise \d+ Quellen/).click();
   for (const [location, extract, date] of [
     [/Allgemeine Angaben.*PDF-S\. 164/, "Haftkapital · 25.000", "30.09.2025"],
-    [/Allgemeine Angaben.*PDF-S\. 158/, "Haftkapital 25.000 €", "30.09.2026"],
+    [
+      /Allgemeine Angaben zum Unternehmen.*PDF-S\. 158/,
+      "Haftkapital 25.000 €",
+      "30.09.2026",
+    ],
   ] as const) {
     await grounds.getByRole("button", { name: location }).click();
     await expect(sheet).toContainText(extract);
