@@ -46,6 +46,9 @@ for (const [width, height] of [
         .getByRole("button", { name: "Datenblatt verkleinern" })
         .click();
       await expect(grip).toHaveAttribute("aria-expanded", "false");
+      await expect
+        .poll(async () => (await sheet.boundingBox())!.height)
+        .toBeCloseTo(half.height, 0);
       const mapBounds = (await map.boundingBox())!;
       const clear = { x: mapBounds.x + 8, y: mapBounds.y + 8 };
       expect(clear.y).toBeLessThan(half.y);
