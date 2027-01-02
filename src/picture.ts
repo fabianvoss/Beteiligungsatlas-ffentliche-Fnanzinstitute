@@ -700,7 +700,7 @@ export class Picture {
     if (active && focus) {
       // Away from the selection, what is in the middle gets told. A way stays
       // alone, however close one comes to it.
-      const { way } = active;
+      const { way, clouds } = active;
       const beyond =
         way &&
         Math.hypot(
@@ -716,14 +716,17 @@ export class Picture {
           ),
         );
       if (way) explore = smooth((beyond! / small - 0.08) / 0.25);
-      else
+      else {
+        // A cloud can open with its selection off-center. The middle of the
+        // arranged net, rather than its focus alone, measures a later pan.
+        const middle = clouds?.middle;
+        const dx = focus.x + (middle?.x ?? 0) * z * morph - mid.x;
+        const dy = focus.y + (middle?.y ?? 0) * z * morph - mid.y;
         explore = Math.max(
-          smooth(
-            (Math.hypot(focus.x - mid.x, focus.y - mid.y) / small - 0.08) /
-              0.25,
-          ),
+          smooth((Math.hypot(dx, dy) / small - 0.08) / 0.25),
           smooth((z - 1.3) / 0.7),
         );
+      }
     }
 
     const positions = new Map(this.ids.map((id) => [id, stand(id)]));
