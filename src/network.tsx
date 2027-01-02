@@ -11,14 +11,13 @@ import { Maximize, Minus, Plus } from "lucide-react";
 import type { Graph } from "./atlas.ts";
 import type { Highlight } from "./frame.ts";
 import { listen } from "./gestures.ts";
-import type { TotalLine, TotalNet } from "./holdings.tsx";
+import type { TotalLine, TotalNet } from "./net-of.ts";
 import { wayDestination } from "./lines.ts";
 import type { Navigation } from "./navigation.ts";
 import { phoneWidth, type Point, type Rect } from "./point.ts";
 import { Picture, type Drawn, type Placed, type Scene } from "./picture.ts";
 import { loadSprites } from "./sprites.tsx";
 import {
-  calculatedLines,
   recordedLines,
   stepLines,
   touches,
@@ -50,6 +49,8 @@ export function Network({
   highlight,
   navigation,
   holdings,
+  backgroundLines,
+  focusedLines,
   way,
   result,
   select,
@@ -60,6 +61,8 @@ export function Network({
   navigation: Navigation;
   /** The owners and holdings of the focused institution in the view shown, if not the direct one. */
   holdings?: TotalNet;
+  backgroundLines?: Line[];
+  focusedLines?: Line[];
   /** The way that stands in it, from an owner down to what it holds. */
   way?: TotalLine;
   /** What it comes to stands on the map, which leaves it free. */
@@ -79,15 +82,15 @@ export function Network({
     () => new Map(full.institutions.map((n) => [n.id, n])),
     [full],
   );
-  const recorded = useMemo(() => recordedLines(full), [full]);
+  const recorded = useMemo(
+    () => backgroundLines ?? recordedLines(full),
+    [backgroundLines, full],
+  );
   const own = useMemo(
     () =>
-      focus
-        ? (holdings ? calculatedLines(holdings) : recorded).filter((line) =>
-            touches(line, focus),
-          )
-        : [],
-    [focus, holdings, recorded],
+      focusedLines ??
+      (focus ? recorded.filter((line) => touches(line, focus)) : []),
+    [focus, focusedLines, recorded],
   );
 
   const steps = useMemo(() => way?.steps && stepLines(way.steps), [way]);

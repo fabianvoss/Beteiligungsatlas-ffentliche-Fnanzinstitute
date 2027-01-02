@@ -14,8 +14,9 @@ import {
   stepFigure,
 } from "./model.ts";
 import { Name, type Select } from "./links.tsx";
-import { ShareCalculation, brief, ownSentence } from "./share-view.tsx";
-import type { Calculated, TotalLine } from "./holdings.tsx";
+import { ShareCalculation, ownSentence } from "./share-view.tsx";
+import { brief } from "./share-figure.ts";
+import type { Calculated, TotalLine } from "./net-of.ts";
 import { equal, half, type Share } from "./shares.ts";
 import type { ViewStake } from "./views.ts";
 

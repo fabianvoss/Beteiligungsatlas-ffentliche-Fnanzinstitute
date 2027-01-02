@@ -1,5 +1,5 @@
 import { atlas } from "./model.ts";
-import type { Calculated } from "./holdings.tsx";
+import type { Calculated } from "./net-of.ts";
 import type { NetView, ViewStake } from "./views.ts";
 
 export type Selection =

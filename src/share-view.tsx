@@ -1,3 +1,4 @@
+import { brief, figure } from "./share-figure.ts";
 import { useId, useMemo, useRef } from "react";
 import { ArrowRight, ChevronRight, CircleAlert } from "lucide-react";
 import {
@@ -27,29 +28,8 @@ type Path = CapitalShare["paths"][number];
 const short = (id: string) => atlas.profile(id).short;
 const listing = new Intl.ListFormat("de");
 const names = (ids: string[]) => listing.format(ids.map(short));
-/** A proven share below the displayed precision must not read as zero. */
-const figure = (share: Share) =>
-  share.state !== "berechnet"
-    ? share.state
-    : share.exact && share.value.numerator === share.value.denominator
-      ? "100 %"
-      : share.bp === 0 && share.value.numerator > 0n
-        ? "unter 0,01 %"
-        : percent(share.bp);
 const alphabetical = (a: string, b: string) =>
   short(a).localeCompare(short(b), "de");
-
-/** The total or, while it is open, the proven part of it. */
-export function brief({
-  total,
-  known,
-  attributed,
-}: Pick<CapitalShare, "total" | "known" | "attributed">) {
-  const least = total.state === "offen" && known.state === "berechnet";
-  const share = least ? known : total;
-  const bp = share.state === "berechnet" ? share.bp : null;
-  return { least, value: figure(share), bp, attributed };
-}
 
 function ShareRow({
   source,

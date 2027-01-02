@@ -11,14 +11,6 @@ const relationName = (id: string) => {
   return atlas.profile(source).short + " → " + atlas.profile(target).short;
 };
 
-export function hasAssociationContext(view: NetView) {
-  return !!(
-    view.unknownOwners ||
-    view.nonDivisibleAttributed?.length ||
-    view.reportedAggregates?.length ||
-    view.skippedInfluenceAttributions?.length
-  );
-}
 function Sources({
   items,
 }: {

@@ -3,7 +3,7 @@
 // or touches lines doesn't load them.
 import type { RelationshipKind } from "./atlas.ts";
 import type { Row } from "./frame.ts";
-import type { TotalLine } from "./holdings.tsx";
+import type { TotalLine } from "./net-of.ts";
 import type { Measure } from "./open-sky.ts";
 
 /** A line between two institutions, with all it says and opens. */

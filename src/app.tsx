@@ -25,7 +25,8 @@ import {
   hyphenated,
   type Sight,
 } from "./model.ts";
-import { SightNotes, sightNets } from "./holdings.tsx";
+import { SightNotes } from "./holdings.tsx";
+import { netOf, recordedNetLines } from "./net-of.ts";
 import { SightButton } from "./sight-button.tsx";
 import { WayResult } from "./way.tsx";
 import { nameFont, figureFont } from "./lettering.ts";
@@ -212,15 +213,19 @@ function App() {
         ? "zum Netz"
         : "zu " + atlas.profile(last.focus).short);
   const { focus } = navigation.view;
-  const nets = useMemo(() => (focus ? sightNets(focus) : undefined), [focus]);
   const { sight } = navigation;
+  const focused = useMemo(
+    () => (focus ? netOf(atlas, focus, sight) : undefined),
+    [focus, sight],
+  );
   const { way } = navigation.view;
   /** The calculated view shown, if the focus has one and it is chosen. */
-  const calculated = sight === "direct" || !nets ? undefined : sight;
-  const shown = calculated && nets![calculated];
+  const calculated =
+    sight !== "direct" && focused?.calculated ? sight : undefined;
+  const shown = calculated ? focused : undefined;
   const wayLine =
     way &&
-    shown?.net.lines.find(
+    shown?.calculated?.lines.find(
       (l) => l.source === way.source && l.target === way.target,
     );
   const result = useRef<HTMLElement>(null);
@@ -348,7 +353,9 @@ function App() {
               full={graph}
               highlight={filter}
               navigation={navigation}
-              holdings={shown?.net}
+              holdings={shown?.calculated}
+              backgroundLines={recordedNetLines(atlas)}
+              focusedLines={focused?.lines}
               way={wayLine}
               result={result}
               select={(id) => select({ kind: "relationship", id })}
