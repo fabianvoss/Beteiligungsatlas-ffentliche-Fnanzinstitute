@@ -308,6 +308,14 @@ for (const n of netCases) {
     // Computed net proofs on WebKit can exceed 30s before reaching assertions.
     if (browserName === "webkit" && n.view !== "direct")
       test.setTimeout(60_000);
+    // The full MBG Sachsen assets audit exceeded 30s in narrow Chromium CI.
+    if (
+      browserName === "chromium" &&
+      info.project.name === "Mobil" &&
+      n.view === "assets" &&
+      n.focus === "mbg-sachsen"
+    )
+      test.setTimeout(60_000);
     // The full 336-member VBG assets cloud has exceeded 30s during
     // physical reachability proof on both desktop CI and narrow Chromium.
     // BSOE also needs the actual all-ID audit and a public header witness.
