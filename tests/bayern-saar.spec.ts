@@ -106,12 +106,26 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
     .click();
   await sheet.getByText("Mehr", { exact: true }).click();
   await expect(
-    sheet.getByRole("definition").filter({ hasText: /^Haftkapital$/ }),
-  ).toBeVisible();
-  await expect(table).toContainText("offen");
+    sheet
+      .locator("dl > div")
+      .filter({ hasText: "Bezugsgröße" })
+      .getByRole("definition"),
+  ).toHaveText("offen");
+  await expect(table.getByRole("listitem")).toHaveCount(0);
   await expect(table).not.toContainText("55,00 %");
   await expect(table).not.toContainText("45,00 %");
-  await table
+  await sheet.getByText(/^Nachweise \d+ Quellen/).click();
+  for (const [location, extract, date] of [
+    [/Allgemeine Angaben.*PDF-S\. 164/, "Haftkapital · 25.000", "30.09.2025"],
+    [/Allgemeine Angaben.*PDF-S\. 158/, "Haftkapital 25.000 €", "30.09.2026"],
+  ] as const) {
+    await grounds.getByRole("button", { name: location }).click();
+    await expect(sheet).toContainText(extract);
+    await expect(sheet).toContainText("Stichtag " + date);
+    await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  }
+  const further = sheet.getByRole("region", { name: "Weitere Beziehungen" });
+  await further
     .getByRole("button", { name: "Beziehung zu Land Rheinland-Pfalz" })
     .click();
   await panel.getByRole("button", { name: "Besonderheiten" }).click();
@@ -123,8 +137,8 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
       .first(),
   ).toHaveAttribute("href", /#page=158$/);
   await panel.getByRole("button", { name: "Schließen" }).click();
-  await expect(sheet).toContainText("Komplementärstellung");
-  await sheet
+  await expect(further).toContainText("Komplementärstellung am 31.12.2025");
+  await further
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
     .filter({ hasText: "Komplementärstellung" })
     .click();
@@ -132,7 +146,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await expect(panel).toContainText("0 EUR Haftkapital");
   await expect(panel.getByText("Kapitalquote", { exact: true })).toHaveCount(0);
   await panel.getByRole("button", { name: "Schließen" }).click();
-  await sheet
+  await further
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
     .filter({ hasText: "wirtschaftlichen Zuordnung" })
     .click();
