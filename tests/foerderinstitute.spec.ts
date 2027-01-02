@@ -132,9 +132,11 @@ test("Trägerschaft und Treuhand der Rentenbank erscheinen ohne Kapitalquote", a
   await expect(
     panel.getByText("Bundesrepublik Deutschland", { exact: true }),
   ).toBeVisible();
+  const kfw = sheet.getByRole("button", { name: "Beziehung zu KfW" });
+  await expect(kfw).toHaveAccessibleName("Beziehung zu KfW · 80,00 %");
   await expect(
-    sheet.getByRole("button", { name: "Beziehung zu KfW" }),
-  ).toHaveText("80,00 %");
+    kfw.getByText("3.000.000.000,00 €", { exact: true }),
+  ).toBeVisible();
   await expect(
     sheet.getByRole("button", { name: "Beziehung zu Rentenbank" }),
   ).toHaveText("Trägerschaft");

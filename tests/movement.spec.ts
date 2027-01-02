@@ -35,8 +35,12 @@ test("Ein Tipp ohne Bewegung öffnet die Beziehung, auch wenn sich die Seite dab
   // A resting finger reports itself again, less than a pixel further.
   await page.mouse.move(x + 0.5, y);
   await page.mouse.up();
-  await expect(page.getByRole("dialog")).toContainText(
-    "Trägerschaft und Kapitalbeteiligung",
+  const connection = page
+    .getByRole("dialog", { name: "Detailansicht" })
+    .getByRole("region", { name: "Verbindung" });
+  await expect(connection).toContainText("Land Hessen ist Träger von Helaba");
+  await expect(connection).toContainText(
+    "Land Hessen hält 30,07 % am Kapital von Helaba",
   );
 });
 

@@ -30,15 +30,13 @@ test("Bund und Land bleiben im Netz und im Profil unterscheidbar", async ({
   await search.fill("Bundesrepublik Deutschland");
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
+  const sheet = page.getByRole("dialog", { name: "Datenblatt" });
+  const identity = sheet.locator(".sheet-identity");
   await expect(
-    page
-      .getByRole("dialog", { name: "Datenblatt" })
-      .getByRole("heading", { name: "Bund", exact: true }),
+    identity.getByRole("heading", { name: "Bund", exact: true }),
   ).toBeVisible();
   await expect(
-    panel.locator("small").getByText("Bund", { exact: true }),
+    identity.locator("p").filter({ hasText: /^Bund$/ }),
   ).toBeVisible();
-  await expect(
-    panel.getByText("Bundesrepublik Deutschland", { exact: true }),
-  ).toBeVisible();
+  await expect(identity.getByText("Bundesrepublik Deutschland")).toBeVisible();
 });

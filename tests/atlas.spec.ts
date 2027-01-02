@@ -31,17 +31,18 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
     await panel.getByText("Mehr", { exact: true }).click();
     await expect(
       panel
-        .getByText("Anstalt des öffentlichen Rechts", { exact: true })
-        .first(),
+        .getByRole("definition")
+        .filter({ hasText: /^Rechtsfähige Anstalt des öffentlichen Rechts$/ }),
     ).toBeVisible();
     await expect(panel).toContainText("Staatsvertrag");
     await panel.getByRole("button", { name: "Schließen" }).click();
   }
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   const owners = panel.getByRole("region", { name: "Eigentümer" });
-  await owners
-    .getByRole("button", { name: "Alle Eigentümer als Liste" })
-    .click();
+  const allOwners = owners.getByRole("button", {
+    name: /^Alle Eigentümer (als Liste|anzeigen)$/,
+  });
+  await allOwners.click();
   await expect(owners).toContainText("48,99 %");
   await expect(owners).not.toContainText("58,11 %");
   await panel.getByRole("button", { name: "Zurück", exact: true }).click();
@@ -72,9 +73,7 @@ test("Suche, Trägerschaft, Originalbelege und Niedersachsen", async ({
       breakdown.getByText(new RegExp("^Anm\\. " + i + "(?:$| ·)")).first(),
     ).toBeVisible();
   await panel.getByText(/^Nachweise \d+ Quellen/).click();
-  await owners
-    .getByRole("button", { name: "Alle Eigentümer als Liste" })
-    .click();
+  await allOwners.click();
   for (const name of [
     "HanBG",
     "Land Niedersachsen",

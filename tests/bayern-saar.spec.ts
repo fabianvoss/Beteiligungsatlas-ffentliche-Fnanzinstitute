@@ -14,11 +14,19 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await search.press("Enter");
   await page.getByRole("button", { name: "Profil öffnen" }).click();
   await sheet.getByText("Mehr", { exact: true }).click();
-  await expect(sheet.getByText("Grundkapital", { exact: true })).toBeVisible();
+  await expect(
+    sheet.getByRole("term").filter({ hasText: /^Grundkapital$/ }),
+  ).toBeVisible();
+  await expect(
+    sheet
+      .getByRole("definition")
+      .filter({ hasText: /^2\.800\.000\.000,00 €$/ }),
+  ).toBeVisible();
   const owners = sheet.getByRole("region", { name: "Eigentümer" });
-  await sheet
-    .getByRole("button", { name: "Alle Eigentümer als Liste" })
-    .click();
+  const allOwners = sheet.getByRole("button", {
+    name: "Alle Eigentümer als Liste",
+  });
+  await allOwners.click();
   await expect(owners).toContainText("2.800.000.000,00 €");
   await owners
     .getByRole("button", { name: "Beziehung zu BayernLB Holding AG" })
@@ -36,13 +44,13 @@ test("BayernLB: von der Bank zur Holding mit dem Grundkapital und belegten Antei
   await panel
     .getByRole("button", { name: "BayernLB Holding AG", exact: true })
     .click();
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await expect(
+    sheet.getByRole("definition").filter({ hasText: /^100,00 %$/ }),
+  ).toBeVisible();
+  if (await allOwners.isVisible()) await allOwners.click();
   await expect(owners).toContainText("80,17 %");
   await expect(owners).toContainText("19,83 %");
-  await sheet.getByText("Mehr", { exact: true }).click();
-  await expect(sheet.getByText("100,00 %", { exact: true })).toBeVisible();
-  await sheet
-    .getByRole("button", { name: "Alle Eigentümer als Liste" })
-    .click();
   await owners
     .getByRole("button", { name: /Beziehung zu Freistaat Bayern/ })
     .click();
@@ -73,13 +81,16 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await expect(table).not.toContainText("39,28 %");
   await expect(table).toContainText("offen");
   await sheet.getByText(/^Nachweise \d+ Quellen/).click();
-  const old = sheet
-    .getByRole("region", { name: "Weitere Grundlagen" })
-    .getByRole("button", { name: /Anteil am gezeichneten Kapital/ });
-  await old.click();
-  await expect(sheet).toContainText("Stammkapital 254,6");
-  await expect(sheet).toContainText("Stichtag 31.12.2022");
-  await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  const grounds = sheet.getByRole("region", { name: "Weitere Grundlagen" });
+  for (const [location, extract, date] of [
+    [/Passiva 12 a aa/, "Stammkapital 254,6 254,6", "31.12.2025"],
+    [/Anteil am gezeichneten Kapital/, "254.619.407,03 EUR", "31.12.2022"],
+  ] as const) {
+    await grounds.getByRole("button", { name: location }).click();
+    await expect(sheet).toContainText(extract);
+    await expect(sheet).toContainText("Stichtag " + date);
+    await sheet.getByRole("button", { name: "Zurück", exact: true }).click();
+  }
   await table
     .getByRole("button", { name: "Beziehung zu Land Saarland" })
     .click();
@@ -87,11 +98,15 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
   await expect(panel).toContainText("74,9 %");
   await expect(panel).toContainText("31.12.2025 offen");
   await panel.getByRole("button", { name: "Schließen" }).click();
-  await table
+  await sheet.getByText("Mehr", { exact: true }).click();
+  await sheet
+    .getByRole("region", { name: "Weitere Beziehungen" })
     .getByRole("button", { name: "SRV GmbH & Co. KG", exact: true })
     .click();
   await sheet.getByText("Mehr", { exact: true }).click();
-  await expect(sheet.getByText("Haftkapital", { exact: true })).toBeVisible();
+  await expect(
+    sheet.getByRole("definition").filter({ hasText: /^Haftkapital$/ }),
+  ).toBeVisible();
   await expect(table).toContainText("offen");
   await expect(table).not.toContainText("55,00 %");
   await expect(table).not.toContainText("45,00 %");
@@ -107,7 +122,7 @@ test("SaarLB: Trägerschaft und Beteiligung der SRV mit eigener KG-Bezugsgröße
       .first(),
   ).toHaveAttribute("href", /#page=158$/);
   await panel.getByRole("button", { name: "Schließen" }).click();
-  await expect(panel).toContainText("Komplementärstellung");
+  await expect(sheet).toContainText("Komplementärstellung");
   await sheet
     .getByRole("button", { name: "Beziehung zu SRV Komplementär-GmbH" })
     .filter({ hasText: "Komplementärstellung" })
